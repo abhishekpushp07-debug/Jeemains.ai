@@ -1,0 +1,300 @@
+{
+"specs": {
+"Aromatic aldehydes are synthesized by the hydrolysis of benzal chloride.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1C(Cl)Cl"
+],
+"products": [
+"c1ccccc1C=O"
+],
+"conditions": "H2O, 373K",
+"caption": "Hydrolysis of benzal chloride to benzaldehyde"
+},
+"Oxidation of secondary alcohols is a standard method for preparing ketones.": {
+"family": "scheme",
+"reactants": [
+"CC(O)C"
+],
+"products": [
+"CC(=O)C"
+],
+"conditions": "CrO3",
+"caption": "Oxidation of propan-2-ol to propanone"
+},
+"Alkenes undergo ozonolysis to yield both aldehydes and ketones.": {
+"family": "scheme",
+"reactants": [
+"CC=C(C)C"
+],
+"products": [
+"CC=O",
+"CC(C)=O"
+],
+"conditions": "1. O3, 2. Zn/H2O",
+"caption": "Ozonolysis of 2-methylbut-2-ene"
+},
+"The alpha-hydrogens in aldehydes and ketones are weakly acidic.": {
+"family": "inductive",
+"group": "C=O",
+"effect": "-I",
+"caption": "-I effect of carbonyl group increasing alpha-H acidity"
+},
+"Aldehydes and ketones with alpha-hydrogens undergo Aldol condensation in basic conditions.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"CC=O"
+],
+"products": [
+"CC(O)CC=O"
+],
+"conditions": "dil. NaOH",
+"caption": "Aldol condensation of ethanal"
+},
+"Aldol condensation of aldehydes yields alpha-hydroxyaldehydes, commonly called aldols.": {
+"family": "skeletal",
+"smiles": "CC(O)CC=O",
+"name": "3-hydroxybutanal"
+},
+"Aldol condensation of ketones produces alpha-hydroxyketones, known as ketols.": {
+"family": "skeletal",
+"smiles": "CC(O)(C)CC(=O)C",
+"name": "4-hydroxy-4-methylpentan-2-one"
+},
+"Aldehydes lacking alpha-hydrogens undergo the Cannizzaro reaction with concentrated alkali.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1C=O"
+],
+"products": [
+"c1ccccc1CO",
+"c1ccccc1C(=O)[O-]"
+],
+"conditions": "conc. NaOH",
+"caption": "Cannizzaro reaction of benzaldehyde"
+},
+"Cross aldol condensation occurs between two different aldehydes or ketones.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"CCC=O"
+],
+"products": [
+"CC(O)C(C)C=O"
+],
+"conditions": "NaOH",
+"caption": "Cross aldol condensation between ethanal and propanal"
+},
+"The IUPAC name for 2-methylcyclopentanecarboxylic acid follows specific ring-acid rules.": {
+"family": "skeletal",
+"smiles": "CC1CCCC1C(=O)O",
+"name": "2-methylcyclopentanecarboxylic acid"
+},
+"The compound 2,4,6-trinitrobenzoic acid contains three nitro groups on the benzene ring.": {
+"family": "skeletal",
+"smiles": "O=[N+]([O-])c1cc([N+]([O-])=O)cc([N+]([O-])=O)c1C(=O)O",
+"name": "2,4,6-trinitrobenzoic acid"
+},
+"Esterification Step 3: Elimination of water and proton loss yields the final ester.": {
+"family": "scheme",
+"reactants": [
+"CC(O)(O)OCC"
+],
+"products": [
+"CC(=O)OCC",
+"O"
+],
+"conditions": "-H+",
+"caption": "Final step of esterification: dehydration and deprotonation"
+},
+"PCl5, PCl3, or SOCl2 replace the carboxylic hydroxyl group with chlorine.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"ClP(Cl)(Cl)(Cl)Cl"
+],
+"products": [
+"CC(=O)Cl",
+"O=P(Cl)(Cl)Cl",
+"Cl"
+],
+"caption": "Reaction of ethanoic acid with PCl5"
+},
+"Butan-1-ol is transformed into butanoic acid via strong oxidation.": {
+"family": "scheme",
+"reactants": [
+"CCCCO"
+],
+"products": [
+"CCCC(=O)O"
+],
+"conditions": "KMnO4 / H2SO4",
+"caption": "Oxidation of butan-1-ol to butanoic acid"
+},
+"Benzyl alcohol can be converted to phenylethanoic acid through a halide-nitrile sequence.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1CO"
+],
+"products": [
+"c1ccccc1CC(=O)O"
+],
+"conditions": "1.PCl3 2.KCN 3.H3O+",
+"caption": "Conversion of benzyl alcohol to phenylethanoic acid"
+},
+"4-Methylacetophenone can be transformed into benzene-1,4-dicarboxylic acid via vigorous oxidation.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)c1ccc(C)cc1"
+],
+"products": [
+"O=C(O)c1ccc(C(=O)O)cc1"
+],
+"conditions": "KMnO4 / KOH, heat",
+"caption": "Vigorous oxidation of 4-methylacetophenone"
+},
+"Oxidative cleavage of cyclohexene yields hexane-1,6-dioic acid (adipic acid).": {
+"family": "scheme",
+"reactants": [
+"C1CC=CCC1"
+],
+"products": [
+"OC(=O)CCCCC(=O)O"
+],
+"conditions": "KMnO4 / H+, heat",
+"caption": "Oxidative cleavage of cyclohexene to adipic acid"
+},
+"Butanal is readily oxidized to butanoic acid.": {
+"family": "scheme",
+"reactants": [
+"CCCC=O"
+],
+"products": [
+"CCCC(=O)O"
+],
+"conditions": "Tollens' reagent",
+"caption": "Oxidation of butanal to butanoic acid"
+},
+"Ethylbenzene, acetophenone, and styrene can all be oxidized to benzoic acid.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1C=C"
+],
+"products": [
+"c1ccccc1C(=O)O"
+],
+"conditions": "KMnO4 / KOH, heat",
+"caption": "Oxidation of styrene to benzoic acid"
+},
+"Solubility of carboxylic acids in water decreases as the carbon chain lengthens.": {
+"family": "graph",
+"x": {
+"label": "Carbon chain length",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Solubility (g/100mL)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100/(1+exp(2*(x-5)))",
+"label": "Solubility"
+}
+],
+"caption": "Solubility of carboxylic acids vs chain length"
+},
+"Carboxylic acids react with electropositive metals to evolve hydrogen gas.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"[Na]"
+],
+"products": [
+"CC(=O)[O-]",
+"[H][H]"
+],
+"caption": "Reaction of ethanoic acid with sodium metal"
+}
+},
+"report": {
+"template_planned": 40,
+"spec_written": 32,
+"code_ok": 29,
+"judged_ok": 21,
+"ideas": 56,
+"template_coverage_after": 0.375
+},
+"why": {
+"Carboxylic acids are prepared by oxidizing primary alcohols, aldehydes, or alkenes.": "Oxidation of ethanol gives ethanoic acid, but structure shows ethanoic acid directly.",
+"The IUPAC name for (CH3)2C=CHCOOH is 3-methylbut-2-enoic acid.": "Structure shows 3-methylbut-3-enoic acid instead of 3-methylbut-2-enoic acid.",
+"Kolbe electrolysis of alkali carboxylates produces hydrocarbons with twice the alkyl carbons.": "Kolbe electrolysis product missing alkane hydrocarbon.",
+"Nitriles are hydrolysed to amides and subsequently to carboxylic acids using H+ or OH-.": "Reaction sequence in propanenitrile hydrolysis incorrect.",
+"Mild conditions can stop nitrile hydrolysis at the intermediate amide stage.": "Starting material structure for propanenitrile incorrect."
+},
+"figplan": {
+"Aromatic aldehydes are synthesized by the hydrolysis of benzal chloride.": "scheme",
+"Oxidation of secondary alcohols is a standard method for preparing ketones.": "scheme",
+"Alkenes undergo ozonolysis to yield both aldehydes and ketones.": "scheme",
+"The alpha-hydrogens in aldehydes and ketones are weakly acidic.": "inductive",
+"Aldehydes and ketones with alpha-hydrogens undergo Aldol condensation in basic conditions.": "scheme",
+"Aldol condensation of aldehydes yields alpha-hydroxyaldehydes, commonly called aldols.": "skeletal",
+"Aldol condensation of ketones produces alpha-hydroxyketones, known as ketols.": "skeletal",
+"Aldehydes lacking alpha-hydrogens undergo the Cannizzaro reaction with concentrated alkali.": "scheme",
+"Carboxylic acids are prepared by oxidizing primary alcohols, aldehydes, or alkenes.": "concept",
+"The hydrolysis of nitriles is a standard method for preparing carboxylic acids.": "scheme",
+"In aromatic carboxylic acids, the carboxyl group is deactivating and meta-directing for electrophilic substitution.": "concept",
+"Aromatic carboxylic acids do not undergo Friedel-Crafts reactions.": "concept",
+"Friedel-Crafts fails because AlCl3 catalyst bonds to the deactivating carboxyl group.": "concept",
+"Acid strength: CH2FCO2H is stronger than CH3CO2H and stronger than CH2ClCO2H.": "concept",
+"Acid strength: CH3CHFCH2CO2H is stronger than CH2FCH2CH2CO2H due to closer substituent proximity.": "concept",
+"Soaps and detergents are manufactured from higher fatty acids.": "photo:soap",
+"Acid strength order: Propanoic < Isobutyric < 3-Bromobutanoic < 2-Bromobutanoic acid.": "concept",
+"Distinguish: Propanal reduces Tollens' reagent; Acetophenone gives a positive iodoform test.": "photo:silver mirror",
+"Distinguish: Pentan-2-one gives iodoform precipitate; Benzaldehyde forms a silver mirror with Tollens'.": "photo:iodoform test",
+"Ethanal gives a positive iodoform test, distinguishing it from propanal.": "scheme",
+"Cannizzaro reaction: Aldehydes without alpha-H undergo self-oxidation and reduction in concentrated alkali.": "scheme",
+"Cross aldol condensation occurs between two different aldehydes or ketones.": "scheme",
+"Boiling point order: Propane < Dimethyl ether < Ethanal < Ethanol.": "concept",
+"The IUPAC name for (CH3)2C=CHCOOH is 3-methylbut-2-enoic acid.": "concept",
+"The IUPAC name for 2-methylcyclopentanecarboxylic acid follows specific ring-acid rules.": "skeletal",
+"The compound 2,4,6-trinitrobenzoic acid contains three nitro groups on the benzene ring.": "skeletal",
+"The pKa of acetic acid (ethanoic acid) is 4.76.": "concept",
+"Acidity: CF3COOH > CCl3COOH > CHCl2COOH > NO2CH2COOH > NC-CH2COOH > FCH2COOH > ClCH2COOH > BrCH2COOH.": "concept",
+"Acidity: HCOOH > ClCH2CH2COOH > C6H5COOH > C6H5CH2COOH > CH3COOH > CH3CH2COOH.": "concept",
+"The pKa of 4-methoxybenzoic acid is 4.46.": "concept",
+"Esterification Step 3: Elimination of water and proton loss yields the final ester.": "scheme",
+"PCl5, PCl3, or SOCl2 replace the carboxylic hydroxyl group with chlorine.": "scheme",
+"SOCl2 is preferred for chlorination because gaseous SO2 and HCl by-products escape.": "concept",
+"Kolbe electrolysis of alkali carboxylates produces hydrocarbons with twice the alkyl carbons.": "concept",
+"Nitriles are hydrolysed to amides and subsequently to carboxylic acids using H+ or OH-.": "concept",
+"Mild conditions can stop nitrile hydrolysis at the intermediate amide stage.": "concept",
+"Butan-1-ol is transformed into butanoic acid via strong oxidation.": "scheme",
+"Benzyl alcohol can be converted to phenylethanoic acid through a halide-nitrile sequence.": "scheme",
+"3-Nitrobromobenzene is transformed into 3-nitrobenzoic acid using Grignard and CO2.": "concept",
+"4-Methylacetophenone can be transformed into benzene-1,4-dicarboxylic acid via vigorous oxidation.": "scheme",
+"Oxidative cleavage of cyclohexene yields hexane-1,6-dioic acid (adipic acid).": "scheme",
+"Butanal is readily oxidized to butanoic acid.": "scheme",
+"Ethylbenzene, acetophenone, and styrene can all be oxidized to benzoic acid.": "scheme",
+"Aliphatic carboxylic acids with up to nine carbons are colourless, unpleasant liquids.": "photo:liquid",
+"Higher carboxylic acids are wax-like, odourless solids due to low volatility.": "photo:wax",
+"Carboxylic acids have higher boiling points than comparable alcohols, aldehydes, and ketones.": "concept",
+"Extensive intermolecular hydrogen bonding causes the high boiling points of carboxylic acids.": "concept",
+"Hydrogen bonds in carboxylic acids persist even in the vapour phase.": "concept",
+"Most carboxylic acids exist as dimers in aprotic solvents or the vapour phase.": "concept",
+"Simple aliphatic carboxylic acids (up to C4) are completely miscible in water.": "photo:water miscibility",
+"Solubility of carboxylic acids in water decreases as the carbon chain lengthens.": "graph",
+"Hydrophobic interactions make higher carboxylic acids practically insoluble in water.": "concept",
+"Benzoic acid, the simplest aromatic acid, is nearly insoluble in cold water.": "photo:benzoic acid",
+"Carboxylic acids react with electropositive metals to evolve hydrogen gas.": "scheme",
+"The IUPAC name for benzoic acid is benzenecarboxylic acid.": "concept",
+"Bonds to the carboxyl carbon in carboxylic acids are coplanar.": "concept",
+"Bond angles around the carboxyl carbon are approximately 120°.": "concept",
+"Common names of carboxylic acids are identified by the suffix -ic acid.": "concept",
+"The name formic acid is derived from 'formica', Latin for ant.": "photo:red ant",
+"The name acetic acid comes from 'acetum', Latin for vinegar.": "photo:vinegar"
+}
+}

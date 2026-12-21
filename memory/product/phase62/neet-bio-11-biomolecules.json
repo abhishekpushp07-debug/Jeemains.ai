@@ -3596,10 +3596,7 @@
    "caption": "Filtration of tissue slurry into two fractions"
   },
   "wc-bio11-b-v3-003": {
-   "family": "flow",
-   "steps": [
-    "The Acid-Soluble Pool: Small Organic Biomolecules"
-   ]
+   "family": "acidsol"
   },
   "wc-bio11-b-v3-004": {
    "family": "flow",
@@ -3669,18 +3666,43 @@
    ]
   },
   "wc-bio11-b-v3-009": {
-   "family": "flow",
-   "steps": [
-    "Inorganic Constituents of Living Tissues",
-    "Beyond organic molecules"
+   "family": "ctable",
+   "title": "Inorganic Constituents",
+   "columns": [
+    "Component",
+    "Formula"
+   ],
+   "rows": [
+    [
+     "Sodium",
+     "Na+"
+    ],
+    [
+     "Potassium",
+     "K+"
+    ],
+    [
+     "Calcium",
+     "Ca++"
+    ],
+    [
+     "Magnesium",
+     "Mg++"
+    ],
+    [
+     "Water",
+     "H2O"
+    ],
+    [
+     "Compounds",
+     "NaCl, CaCO3"
+    ]
    ]
   },
   "wc-bio11-b-v3-010": {
-   "family": "flow",
-   "steps": [
-    "Biological Classification of Biomolecules",
-    "a biologist classifies them by their cellular function"
-   ]
+   "family": "skeletal",
+   "smiles": "N[C@@H](C)C(=O)O",
+   "name": "alanine"
   },
   "wc-bio11-b-v3-011": {
    "family": "skeletal",
@@ -3714,20 +3736,9 @@
    "caption": "Serine: R group is a hydroxy methyl group"
   },
   "wc-bio11-b-v3-016": {
-   "family": "compare",
-   "labels": [
-    "Acidic",
-    "Basic",
-    "Neutral"
-   ],
-   "data": [
-    [
-     "Glutamic acid",
-     "Lysine",
-     "Valine"
-    ]
-   ],
-   "caption": "Classification based on functional group count"
+   "family": "skeletal",
+   "smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+   "name": "glutamic acid"
   },
   "wc-bio11-b-v3-017": {
    "family": "photo"
@@ -3775,24 +3786,30 @@
    "family": "photo"
   },
   "wc-bio11-b-v3-022": {
-   "family": "compare",
-   "left": {
-    "title": "Product",
-    "items": [
-     "Vinblastin",
+   "family": "ctable",
+   "title": "Secondary Metabolites",
+   "columns": [
+    "Type",
+    "Example",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Alkaloids",
+     "Vinblastine",
+     "Anticancer"
+    ],
+    [
+     "Polymer",
      "Rubber",
-     "Curcumin"
+     "Industrial"
+    ],
+    [
+     "Spices",
+     "Curcumin",
+     "Medicine"
     ]
-   },
-   "right": {
-    "title": "Human Use",
-    "items": [
-     "Anti-cancer drug",
-     "Industrial Polymer",
-     "Medicine/Spice"
-    ]
-   },
-   "caption": "Human welfare applications of metabolites"
+   ]
   },
   "wc-bio11-b-v3-023": {
    "family": "flow",
@@ -4168,12 +4185,11 @@
    "caption": "Inhibitor binding shuts off catalytic activity"
   },
   "wc-bio11-b-v3-068": {
-   "family": "flow",
-   "steps": [
-    "Competitive Inhibition: Substrate Mimicry",
-    "Km, app = Kₘ(1 + ([I])/Kᵢ)",
-    "Vmax remains the same"
-   ]
+   "family": "enzyme",
+   "kind": "mm",
+   "km": 4,
+   "vmax": 1,
+   "caption": "Competitive Inhibition: Malonate increases apparent Km of Succinate Dehydrogenase"
   },
   "wc-bio11-b-v3-069": {
    "family": "flow",
@@ -4190,17 +4206,38 @@
    ]
   },
   "wc-bio11-b-v3-071": {
-   "family": "flow",
-   "steps": [
-    "Lyases: Class 4 Enzymes",
-    "X-C-C-Y → X-Y + C=C"
+   "family": "scheme",
+   "reactants": [
+    "OC(=O)CC(O)C(=O)O"
+   ],
+   "products": [
+    "OC(=O)C=CC(=O)O",
+    "O"
+   ],
+   "conditions": "Fumarase",
+   "arrows": [
+    [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      1
+     ]
+    ]
    ]
   },
   "wc-bio11-b-v3-072": {
-   "family": "flow",
-   "steps": [
-    "Isomerases: Class 5 Enzymes"
-   ]
+   "family": "scheme",
+   "reactants": [
+    "C(O)[C@H](O)[C@@H](O)[C@H](O)[C@H](O)C=O"
+   ],
+   "products": [
+    "OC[C@@H](O)[C@@H](O)[C@H](O)C(=O)CO"
+   ],
+   "conditions": "Isomerase",
+   "arrows": []
   },
   "wc-bio11-b-v3-073": {
    "family": "scheme",
@@ -4340,115 +4377,172 @@
      "label": "Human"
     }
    ]
+  },
+  "wc-bio11-b-v3-082": {
+   "family": "ctable",
+   "title": "State at Room Temperature",
+   "columns": [
+    "Lipid",
+    "State",
+    "Melting Point"
+   ],
+   "rows": [
+    [
+     "Gingelly Oil",
+     "Liquid",
+     "Low"
+    ],
+    [
+     "Butter (Fat)",
+     "Solid",
+     "High"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-bio11-b-v3-091": {
+   "family": "ctable",
+   "title": "Protein Functions",
+   "columns": [
+    "Protein",
+    "Function",
+    "Mechanism"
+   ],
+   "rows": [
+    [
+     "Insulin",
+     "Hormone",
+     "Messenger"
+    ],
+    [
+     "Trypsin",
+     "Enzyme",
+     "Catalyst"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-b-v3-126": {
+   "family": "ctable",
+   "title": "Secondary Metabolites and Examples",
+   "columns": [
+    "Category",
+    "Examples"
+   ],
+   "rows": [
+    [
+     "Alkaloids",
+     "Morphine, Codeine"
+    ],
+    [
+     "Toxins",
+     "Abrin, Ricin"
+    ],
+    [
+     "Drugs",
+     "Vinblastin, Curcumin"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-b-v3-110": {
+   "family": "ctable",
+   "title": "Octameric Protein",
+   "columns": [
+    "Property",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Subunits",
+     "8"
+    ],
+    [
+     "Arrangement",
+     "Cube corners"
+    ],
+    [
+     "Subunit Mass",
+     "50 kDa"
+    ],
+    [
+     "Total Mass",
+     "400 kDa"
+    ]
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-b-v3-001",
-   "wc-bio11-b-v3-007",
-   "wc-bio11-b-v3-008",
-   "wc-bio11-b-v3-042",
-   "wc-bio11-b-v3-046",
-   "wc-bio11-b-v3-064",
-   "wc-bio11-b-v3-073",
-   "wc-bio11-b-v3-079",
-   "wc-bio11-b-v3-080",
-   "wc-bio11-b-v3-086",
-   "wc-bio11-b-v3-090",
-   "wc-bio11-b-v3-094",
-   "wc-bio11-b-v3-099",
-   "wc-bio11-b-v3-102",
-   "wc-bio11-b-v3-112",
-   "wc-bio11-b-v3-119",
-   "wc-bio11-b-v3-051",
-   "wc-bio11-b-v3-067",
-   "wc-bio11-b-v3-076",
-   "wc-bio11-b-v3-083",
-   "wc-bio11-b-v3-084",
-   "wc-bio11-b-v3-111",
-   "wc-bio11-b-v3-115",
-   "wc-bio11-b-v3-121"
+   "wc-bio11-b-v3-003",
+   "wc-bio11-b-v3-009",
+   "wc-bio11-b-v3-010",
+   "wc-bio11-b-v3-016",
+   "wc-bio11-b-v3-022",
+   "wc-bio11-b-v3-068",
+   "wc-bio11-b-v3-082",
+   "wc-bio11-b-v3-091",
+   "wc-bio11-b-v3-126",
+   "wc-bio11-b-v3-071",
+   "wc-bio11-b-v3-072",
+   "wc-bio11-b-v3-110"
   ],
   "unresolved": {
-   "wc-bio11-b-v3-003": [
-    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (138.0546875, 11.18, 341.9453125, 24.82)"
-   ],
    "wc-bio11-b-v3-004": [
     "text family again"
    ],
    "wc-bio11-b-v3-005": [
     "text family again"
    ],
-   "wc-bio11-b-v3-009": [
-    "text family again"
-   ],
-   "wc-bio11-b-v3-010": [
-    "text family again"
-   ],
    "wc-bio11-b-v3-012": [
-    "text family again"
-   ],
-   "wc-bio11-b-v3-016": [
-    "judge: Diagram shows zwitterion resonance instead of acidic, basic, and neutral classification examples like glutamic acid."
+    "judge: Diagram shows protein structure levels instead of the twenty specific proteinaceous amino acids."
    ],
    "wc-bio11-b-v3-020": [
-    "text family again"
-   ],
-   "wc-bio11-b-v3-022": [
     "text family again"
    ],
    "wc-bio11-b-v3-023": [
     "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (134.345703125, 11.18, 345.654296875, 24.82)"
    ],
    "wc-bio11-b-v3-024": [
-    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (116.15234375, 11.18, 363.84765625, 24.82)"
+    "judge: The table header text for molecular weight is cut off at the right edge."
    ],
    "wc-bio11-b-v3-025": [
     "text family again"
    ],
    "wc-bio11-b-v3-026": [
-    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (133.9609375, 11.18, 346.0390625, 24.82)"
-   ],
-   "wc-bio11-b-v3-028": [
     "text family again"
    ],
-   "wc-bio11-b-v3-030": [
-    "judge: Diagram focuses on protein structures instead of the 20 amino acid heteropolymer concept."
+   "wc-bio11-b-v3-028": [
+    "judge: Diagram shows ecological pyramid of numbers, not cell chemical composition percentages."
    ],
    "wc-bio11-b-v3-031": [
     "text family again"
    ],
    "wc-bio11-b-v3-040": [
-    "judge: Diagram shows general protein structure instead of specific ribozyme concepts."
+    "judge: Diagram shows protein structure levels instead of ribozymes and non-protein catalytic nucleic acids."
    ],
    "wc-bio11-b-v3-043": [
-    "duplicate figure"
+    "judge: Diagram shows a normal enzyme optimum at 37 C, not thermophilic enzymes at 90 C."
    ],
    "wc-bio11-b-v3-044": [
-    "text family again"
+    "curve '5' uses 5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-b-v3-047": [
-    "curve '200/3600*x' uses 3600 - not in the card's text (plot the card's own equation)"
+    "judge: Diagram shows gas transport percentages, mismatching the card's enzyme catalysis example."
    ],
    "wc-bio11-b-v3-052": [
-    "judge: Diagram shows enzyme kinetics with inhibitors, which does not match the card's ES complex topic."
+    "curve '20 + 60*exp(-(x-5)**2/2) - 0.5*x' uses 60 - not in the card's text (plot the card's own equation)",
+    "curve '20 + 60*exp(-(x-5)**2/2) - 0.5*x' uses 5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-b-v3-053": [
-    "curve '5+7*exp(-(x-5)**2/2)-0.3*x' uses 5 - not in the card's text (plot the card's own equation)",
-    "curve '5+7*exp(-(x-5)**2/2)-0.3*x' uses 7 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-b-v3-054": [
-    "point (1, 10) is not on its curve",
-    "point (9, 4) is not on its curve"
+    "curve '20 + 60*exp(-(x-5)**2/2)' uses 20 - not in the card's text (plot the card's own equation)",
+    "curve '20 + 60*exp(-(x-5)**2/2)' uses 60 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-b-v3-056": [
-    "curve '5+7*exp(-(x-5)**2/2)' uses 7 - not in the card's text (plot the card's own equation)",
-    "curve '5+3*exp(-(x-5)**2/2)' uses 3 - not in the card's text (plot the card's own equation)"
+    "curve '20 + 60*exp(-(x-5)**2/2)' uses 60 - not in the card's text (plot the card's own equation)",
+    "curve '20 + 30*exp(-(x-5)**2/2)' uses 30 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-b-v3-059": [
-    "text family again"
-   ],
-   "wc-bio11-b-v3-060": [
     "text family again"
    ],
    "wc-bio11-b-v3-061": [
@@ -4457,20 +4551,11 @@
    "wc-bio11-b-v3-062": [
     "text family again"
    ],
-   "wc-bio11-b-v3-068": [
-    "point (20, 1.0) is not on its curve"
-   ],
    "wc-bio11-b-v3-069": [
-    "text family again"
+    "duplicate figure"
    ],
    "wc-bio11-b-v3-070": [
-    "judge: The chemical structures and text overlap messily and do not accurately depict hexokinase reaction."
-   ],
-   "wc-bio11-b-v3-071": [
-    "text family again"
-   ],
-   "wc-bio11-b-v3-072": [
-    "text family again"
+    "judge: Diagram shows a generic amino acid transfer, but the card specifies hexokinase phosphate transfer."
    ],
    "wc-bio11-b-v3-074": [
     "text family again"
@@ -4479,34 +4564,26 @@
     "text family again"
    ],
    "wc-bio11-b-v3-081": [
-    "duplicate figure"
-   ],
-   "wc-bio11-b-v3-082": [
-    "text family again"
+    "judge: The diagram is visually cluttered with overlapping text and symbols, making it unreadable."
    ],
    "wc-bio11-b-v3-085": [
-    "text family again"
+    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (149.724609375, 11.18, 330.275390625, 24.82)"
    ],
    "wc-bio11-b-v3-088": [
-    "label (90.5078125, 22.560000000000002, 389.4921875, 37.44) overlaps label (118.3203125, 11.18, 361.6796875, 24.82)"
-   ],
-   "wc-bio11-b-v3-091": [
-    "judge: Diagram shows protein structure levels (primary to quaternary), not insulin and trypsin hormones/enzymes."
+    "judge: Diagram shows protein structure levels, but card is about the cytoplasmic acid-soluble fraction."
    ],
    "wc-bio11-b-v3-092": [
-    "duplicate figure"
+    "no spec"
    ],
    "wc-bio11-b-v3-093": [
-    "judge: Diagram shows polysaccharides (cellulose, starch, glycogen), completely mismatching the card about Trypsin enzyme."
+    "judge: The diagram shows general digestive system steps instead of focusing specifically on trypsin."
    ],
    "wc-bio11-b-v3-098": [
-    "judge: Diagram shows N-acetyl glucosamine instead of starch helical structure."
+    "figure shows 600 ('Absorbance (600nm)') - not in the card's text",
+    "curve '0.05*x' uses 0.05 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-b-v3-101": [
     "text family again"
-   ],
-   "wc-bio11-b-v3-103": [
-    "no spec"
    ],
    "wc-bio11-b-v3-105": [
     "text family again"
@@ -4514,29 +4591,23 @@
    "wc-bio11-b-v3-106": [
     "text family again"
    ],
-   "wc-bio11-b-v3-110": [
-    "label (320.57421875, 277.94, 427.42578125, 294.06) overlaps label (350.9609375, 282.7, 460.0, 301.3)"
-   ],
    "wc-bio11-b-v3-116": [
-    "label (302.5546875, 277.94, 445.4453125, 294.06) overlaps label (321.12890625, 282.7, 460.0, 301.3)"
+    "text family again"
    ],
    "wc-bio11-b-v3-117": [
-    "bad curve '(x<2)?(20):(x<5)?(20+80*sin((x-2)*pi/6)):(x<8)?(10+90*cos((x-5)*pi/6)):(10)': bad function: (x<2)?(20):(x<5)?(20+80*sin((x-2)*pi/6)):(x<8)?(10+90*cos((x-5)*pi/6)):(10)",
-    "bad curve '(x<2)?(20):(x<5)?(20+30*sin((x-2)*pi/6)):(x<8)?(10+40*cos((x-5)*pi/6)):(10)': bad function: (x<2)?(20):(x<5)?(20+30*sin((x-2)*pi/6)):(x<8)?(10+40*cos((x-5)*pi/6)):(10)"
+    "point (1, 20) is not on its curve",
+    "point (9, 10) is not on its curve"
    ],
    "wc-bio11-b-v3-120": [
     "text family again"
    ],
    "wc-bio11-b-v3-122": [
-    "judge: The crust bar is missing or completely zero, making comparison hard to read."
+    "text family again"
    ],
    "wc-bio11-b-v3-123": [
     "text family again"
    ],
    "wc-bio11-b-v3-125": [
-    "text family again"
-   ],
-   "wc-bio11-b-v3-126": [
     "text family again"
    ],
    "wc-bio11-b-v3-128": [
@@ -4558,7 +4629,7 @@
     "text family again"
    ],
    "wc-bio11-b-v3-137": [
-    "judge: Diagram shows enzyme inhibitors instead of Zinc co-factors in carboxypeptidase."
+    "duplicate figure"
    ]
   },
   "stopped": null

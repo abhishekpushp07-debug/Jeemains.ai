@@ -1,0 +1,97 @@
+{
+"specs": {
+"Reduction identity for Quadrant II: sin (π/2 + x) = cos x": {
+"family": "unitcircle",
+"deg": 120,
+"caption": "sin(π/2 + 30°) = cos 30° at 120° in Quadrant II"
+},
+"Sine periodicity: sin (2nπ + x) = sin x for any integer n": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Sine periodicity: sin(2nπ + x) = sin x"
+},
+"Quadrant II transformation: sin (π/2 + x) equals cos x": {
+"family": "unitcircle",
+"deg": 150,
+"caption": "sin(π/2 + 60°) = cos 60° at 150° in Quadrant II"
+},
+"Quadrantal values at π (180°): sin=0, cos=-1, tan=0": {
+"family": "unitcircle",
+"deg": 180,
+"caption": "Quadrantal values at π (180°): sin=0, cos=-1"
+},
+"Bounds for sine and cosine: –1 ≤ sin x ≤ 1 and –1 ≤ cos x ≤ 1": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Sine function bounded between -1 and 1"
+},
+"Example 8 evaluation: sin(31π/3) simplifies to sin(10π + π/3) due to periodicity": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Example 8: Evaluating sin(31π/3) via periodicity"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 6,
+"ideas": 14,
+"template_coverage_after": 0.429
+},
+"why": {},
+"figplan": {
+"In NCERT Figure 3.14, the angle formed as P4OP3 is defined as (-y)": "concept",
+"The identity cos (π/2 – x) = sin x relates complementary angles in a circle": "concept",
+"The identity sin (π/2 – x) = cos x relates complementary angles in a circle": "unitcircle",
+"Sum identity for sine: sin(x + y) = sin x cos y + cos x sin y": "concept",
+"Difference identity for sine: sin(x – y) = sin x cos y – cos x sin y": "concept",
+"Reduction identity for Quadrant II: sin (π/2 + x) = cos x": "unitcircle",
+"Reduction identity for Quadrant III: cos (π + x) = – cos x": "unitcircle",
+"Reduction identity for Quadrant III: sin (π + x) = – sin x": "unitcircle",
+"Reduction identity for Quadrant IV: sin (2π – x) = – sin x": "unitcircle",
+"Tangent identity for double angles: cos 2x = (1–tan²x)/(1+tan²x), x ≠ nπ + π/2": "concept",
+"Triple angle identity for sine: sin 3x = 3 sin x – 4 sin³ x": "concept",
+"The exact value of sin 15° is (√3 – 1) / (2√2)": "concept",
+"The exact value of sin 75° is (√3 + 1) / (2√2)": "concept",
+"Multiple angle expansion: cos 4x = 1 – 8 sin² x cos² x": "concept",
+"Sextuple angle identity: cos 6x = 32 cos⁶ x – 48 cos⁴ x + 18 cos² x – 1": "concept",
+"If tan x = 3/4 and π < x < 3π/2, then sin(x/2) = 3/√10": "unitcircle",
+"Fundamental Pythagorean identity: The sum of cos² x and sin² x is always 1": "unitcircle",
+"Sine periodicity: sin (2nπ + x) = sin x for any integer n": "trigplot",
+"Complementary angle identity: sin (π/2 – x) equals cos x": "unitcircle",
+"Quadrant II transformation: sin (π/2 + x) equals cos x": "unitcircle",
+"Quadrant III transformation: sin (π + x) equals – sin x": "unitcircle",
+"Quadrant IV transformation: sin (2π – x) equals – sin x": "unitcircle",
+"Identity for sine of triple angles: sin 3x = 3 sin x – 4 sin³ x": "concept",
+"Identity for cosine of triple angles: cos 3x = 4 cos³ x – 3 cos x": "concept",
+"Identity for tangent of triple angles: tan 3x = (3 tan x – tan³ x)/(1 – 3 tan² x)": "concept",
+"Sum-to-product identity: cos x + cos y = 2 cos((x+y)/2) cos((x-y)/2)": "concept",
+"Difference-to-product identity: cos x – cos y = – 2 sin((x+y)/2) sin((x-y)/2)": "concept",
+"Product-to-sum identity: 2 cos x cos y = cos(x + y) + cos(x – y)": "concept",
+"Product-to-sum identity: – 2 sin x sin y = cos(x + y) – cos(x – y)": "concept",
+"Standard values at π/6 (30°): sin=1/2, cos=√3/2, tan=1/√3": "concept",
+"Standard values at π/4 (45°): sin=1/√2, cos=1/√2, tan=1": "unitcircle",
+"Standard values at π/3 (60°): sin=√3/2, cos=1/2, tan=√3": "unitcircle",
+"Quadrantal values at π (180°): sin=0, cos=-1, tan=0": "unitcircle",
+"Parity of functions: cos(–x) = cos x and sin(–x) = –sin x": "unitcircle",
+"Bounds for sine and cosine: –1 ≤ sin x ≤ 1 and –1 ≤ cos x ≤ 1": "trigplot",
+"In Example 6 (Quadrant III), if cos x = -3/5, then tan x = 4/3": "unitcircle",
+"In Example 7 (Quadrant II), if cot x = -5/12, then tan x = -12/5": "unitcircle",
+"In Example 7 (Quadrant II), the value of cos x is -5/13": "concept",
+"In Example 7 (Quadrant II), the value of sin x is 12/13": "unitcircle",
+"Example 8 evaluation: sin(31π/3) simplifies to sin(10π + π/3) due to periodicity": "trigplot",
+"Exercise 3.1 Q1(iv): The radian measure of 520° is 26π/9": "concept",
+"Angular calculation: A wheel making 360 revolutions in one minute": "photo:spinning wheel",
+"Circle Problem (Q4): Radius 100 cm, arc 22 cm, angle θ = 12.6°": "concept"
+}
+}

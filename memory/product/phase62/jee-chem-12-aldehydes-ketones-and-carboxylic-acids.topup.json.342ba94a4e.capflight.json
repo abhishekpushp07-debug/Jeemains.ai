@@ -1,0 +1,374 @@
+{
+"specs": {
+"Aromatic aldehydes like benzaldehyde are manufactured commercially by the hydrolysis of benzal chloride.": {
+"family": "scheme",
+"reactants": [
+"ClC(Cl)c1ccccc1",
+"O"
+],
+"products": [
+"O=Cc1ccccc1",
+"Cl[H]"
+],
+"conditions": "373 K, hydrolysis",
+"caption": "Hydrolysis of benzal chloride to benzaldehyde"
+},
+"Secondary alcohols yield ketones upon oxidation with reagents like chromic anhydride (CrO3).": {
+"family": "scheme",
+"reactants": [
+"CC(O)C"
+],
+"products": [
+"CC(=O)C"
+],
+"conditions": "CrO3",
+"caption": "Oxidation of propan-2-ol to acetone"
+},
+"Ozonolysis of alkenes followed by reduction with zinc and water yields aldehydes or ketones.": {
+"family": "scheme",
+"reactants": [
+"CC=CC"
+],
+"products": [
+"CC=O"
+],
+"conditions": "1. O3, 2. Zn/H2O",
+"caption": "Ozonolysis of but-2-ene to ethanal"
+},
+"Cyclopentane with a -COOH and a 2-methyl group is named 2-Methylcyclopentanecarboxylic acid.": {
+"family": "skeletal",
+"smiles": "CC1CCCC1C(=O)O",
+"name": "2-Methylcyclopentanecarboxylic acid",
+"caption": "Structure of 2-methylcyclopentanecarboxylic acid"
+},
+"Primary alcohols like butan-1-ol are oxidized to butanoic acid using Jones reagent (CrO3/H2SO4).": {
+"family": "scheme",
+"reactants": [
+"CCCCO"
+],
+"products": [
+"CCCC(=O)O"
+],
+"conditions": "CrO3, H2SO4 (Jones reagent)",
+"caption": "Oxidation of butan-1-ol to butanoic acid"
+},
+"Aldehydes like butanal are easily oxidized to corresponding carboxylic acids using mild or strong oxidants.": {
+"family": "scheme",
+"reactants": [
+"CCCC=O"
+],
+"products": [
+"CCCC(=O)O"
+],
+"conditions": "KMnO4",
+"caption": "Oxidation of butanal to butanoic acid"
+},
+"In nucleophilic addition, the nucleophile attacks the sp2 carbonyl carbon perpendicularly to the molecular plane.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 10,
+"label": "Nu",
+"angle_label": "90°"
+}
+],
+"caption": "Perpendicular nucleophilic attack on carbonyl carbon"
+},
+"DIBAL-H selectively reduces nitriles to imines, which then hydrolyze to form aldehydes.": {
+"family": "scheme",
+"reactants": [
+"CC#N"
+],
+"products": [
+"CC=O"
+],
+"conditions": "1. DIBAL-H, 2. H2O",
+"caption": "Selective reduction of ethanenitrile to ethanal"
+},
+"Chlorination of toluene in the presence of light yields benzal chloride (C6H5CHCl2).": {
+"family": "scheme",
+"reactants": [
+"Cc1ccccc1",
+"ClCl"
+],
+"products": [
+"ClC(Cl)c1ccccc1"
+],
+"conditions": "hv (light)",
+"caption": "Side-chain chlorination of toluene to benzal chloride"
+},
+"Reaction of nitriles with Grignard reagents followed by acid hydrolysis produces ketones.": {
+"family": "scheme",
+"reactants": [
+"CC#N",
+"C[Mg]Br"
+],
+"products": [
+"CC(=O)C"
+],
+"conditions": "1. ether, 2. H3O+",
+"caption": "Reaction of ethanenitrile with Grignard reagent"
+},
+"Pyridinium chlorochromate (PCC) oxidizes primary alcohols like hexan-1-ol specifically to aldehydes like hexanal.": {
+"family": "scheme",
+"reactants": [
+"CCCCCCO"
+],
+"products": [
+"CCCCCC=O"
+],
+"conditions": "PCC",
+"caption": "Oxidation of hexan-1-ol to hexanal using PCC"
+},
+"Anhydrous chromic anhydride (CrO3) effectively oxidizes secondary alcohols like cyclohexanol to ketones like cyclohexanone.": {
+"family": "scheme",
+"reactants": [
+"C1CCC(O)CC1"
+],
+"products": [
+"C1CCC(=O)CC1"
+],
+"conditions": "CrO3",
+"caption": "Oxidation of cyclohexanol to cyclohexanone"
+},
+"Ethanenitrile is converted to ethanal via DIBAL-H reduction followed by hydrolysis.": {
+"family": "scheme",
+"reactants": [
+"CC#N"
+],
+"products": [
+"CC=O"
+],
+"conditions": "1. DIBAL-H, 2. H2O",
+"caption": "Conversion of ethanenitrile to ethanal"
+},
+"Allyl alcohol (CH2=CHCH2OH) is oxidized to propenal (CH2=CHCHO) using the mild oxidant PCC.": {
+"family": "scheme",
+"reactants": [
+"C=CCO"
+],
+"products": [
+"C=CC=O"
+],
+"conditions": "PCC",
+"caption": "Mild oxidation of allyl alcohol to propenal"
+},
+"Ozonolysis of symmetrical but-2-ene followed by reductive workup with Zn/H2O produces two molecules of ethanal.": {
+"family": "scheme",
+"reactants": [
+"CC=CC"
+],
+"products": [
+"CC=O"
+],
+"conditions": "1. O3, 2. Zn/H2O",
+"caption": "Reductive ozonolysis of but-2-ene"
+},
+"Non-polar n-butane (molecular mass 58) has a relatively low boiling point of 273 K.": {
+"family": "graph",
+"x": {
+"label": "Mol. Mass ~58-60",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 250,
+"max": 300
+},
+"bars": [
+{
+"x": 1,
+"y": 273,
+"label": "n-Butane"
+}
+],
+"caption": "Boiling point of non-polar n-butane"
+},
+"Weakly polar methoxyethane (molecular mass 60) boils at 281 K due to weak dipole-dipole interactions.": {
+"family": "graph",
+"x": {
+"label": "Mol. Mass ~58-60",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 250,
+"max": 300
+},
+"bars": [
+{
+"x": 1,
+"y": 281,
+"label": "Methoxyethane"
+}
+],
+"caption": "Boiling point of weakly polar methoxyethane"
+},
+"Acetone (molecular mass 58) boils at 329 K, higher than its isomeric aldehyde propanal.": {
+"family": "graph",
+"x": {
+"label": "Isomers",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "BP (K)",
+"min": 300,
+"max": 350
+},
+"bars": [
+{
+"x": 1,
+"y": 322,
+"label": "Propanal"
+},
+{
+"x": 2,
+"y": 329,
+"label": "Acetone"
+}
+],
+"caption": "Boiling point comparison: Acetone vs Propanal"
+},
+"Propan-1-ol boils at 370 K due to extensive intermolecular hydrogen bonding.": {
+"family": "graph",
+"x": {
+"label": "Mol. Mass ~58-60",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 350,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 370,
+"label": "Propan-1-ol"
+}
+],
+"caption": "Boiling point of propan-1-ol due to H-bonding"
+},
+"alpha-Methoxypropionaldehyde contains a methoxy group on the carbon adjacent to the aldehyde group (CH3CH(OCH3)CHO).": {
+"family": "skeletal",
+"smiles": "CC(OC)C=O",
+"name": "2-Methoxypropanal",
+"caption": "Structure of alpha-methoxypropionaldehyde"
+},
+"2-Hydroxycyclopentane carbaldehyde features a formyl group and a hydroxyl group on adjacent ring carbons.": {
+"family": "skeletal",
+"smiles": "OC1CCCC1C=O",
+"name": "2-Hydroxycyclopentanecarbaldehyde",
+"caption": "Structure of 2-hydroxycyclopentane carbaldehyde"
+},
+"4-Oxopentanal is a five-carbon chain with an aldehyde at C1 and a ketone at C4.": {
+"family": "skeletal",
+"smiles": "CC(=O)CCC=O",
+"name": "4-Oxopentanal",
+"caption": "Skeletal structure of 4-oxopentanal"
+},
+"Di-sec. butyl ketone consists of two secondary butyl groups attached to a central carbonyl carbon.": {
+"family": "skeletal",
+"smiles": "CCC(C)C(=O)C(C)CC",
+"name": "Di-sec-butyl ketone",
+"caption": "Skeletal structure of di-sec-butyl ketone"
+},
+"4-Fluoroacetophenone is an aromatic ketone with a fluorine atom at the para position of the ring.": {
+"family": "skeletal",
+"smiles": "CC(=O)c1ccc(F)cc1",
+"name": "4-Fluoroacetophenone",
+"caption": "Structure of 4-fluoroacetophenone"
+},
+"Oxidation of secondary alcohols using reagents like K2Cr2O7 or CrO3 is a standard preparation for ketones.": {
+"family": "scheme",
+"reactants": [
+"CC(O)C"
+],
+"products": [
+"CC(=O)C"
+],
+"conditions": "K2Cr2O7, H2SO4",
+"caption": "Standard oxidation of sec-alcohol to ketone"
+},
+"Ozonolysis of alkenes is a versatile method to synthesize aldehydes or ketones from hydrocarbons.": {
+"family": "scheme",
+"reactants": [
+"CC(C)=C(C)C"
+],
+"products": [
+"CC(=O)C"
+],
+"conditions": "1. O3, 2. Zn/H2O",
+"caption": "Ozonolysis of tetramethylethylene to acetone"
+}
+},
+"report": {
+"template_planned": 35,
+"spec_written": 35,
+"code_ok": 31,
+"judged_ok": 26,
+"ideas": 41,
+"template_coverage_after": 0.634
+},
+"why": {
+"CH2FCOOH is more acidic than CH3COOH and CH2ClCOOH due to fluorine's higher electronegativity.": "Repeated template from #4, text at bottom clipped.",
+"Inductive effect decreases with distance; 3-fluorobutanoic acid is stronger than 4-fluorobutanoic acid.": "Text at bottom clipped.",
+"The IUPAC name for CH3C(CH3)=CHCOOH is 3-Methylbut-2-enoic acid.": "Structure shows an acid (OH and =O), but numbering or formula mismatch.",
+"Ozonolysis involves treating an alkene with ozone (O3) followed by reductive cleavage with Zn/H2O.": "Ozonide structure is chemically incorrect and lacks Zn/H2O step.",
+"Alkenes with at least one hydrogen on the double-bonded carbon yield aldehydes upon ozonolysis.": "Ozonolysis products of propene are drawn incorrectly."
+},
+"figplan": {
+"Aromatic aldehydes like benzaldehyde are manufactured commercially by the hydrolysis of benzal chloride.": "scheme",
+"Secondary alcohols yield ketones upon oxidation with reagents like chromic anhydride (CrO3).": "scheme",
+"Ozonolysis of alkenes followed by reduction with zinc and water yields aldehydes or ketones.": "scheme",
+"CH2FCOOH is more acidic than CH3COOH and CH2ClCOOH due to fluorine's higher electronegativity.": "concept",
+"Inductive effect decreases with distance; 3-fluorobutanoic acid is stronger than 4-fluorobutanoic acid.": "concept",
+"Acid strength increases with electron-withdrawing groups and decreases with electron-donating alkyl groups.": "inductive",
+"The IUPAC name for CH3C(CH3)=CHCOOH is 3-Methylbut-2-enoic acid.": "concept",
+"Cyclopentane with a -COOH and a 2-methyl group is named 2-Methylcyclopentanecarboxylic acid.": "skeletal",
+"Carboxylic acid acidity increases as the electron-withdrawing power of the alpha-substituent increases (CF3 is strongest).": "inductive",
+"Primary alcohols like butan-1-ol are oxidized to butanoic acid using Jones reagent (CrO3/H2SO4).": "scheme",
+"3-Nitrobromobenzene converts to 3-nitrobenzoic acid via Grignard reaction with CO2 followed by acidification.": "concept",
+"Aldehydes like butanal are easily oxidized to corresponding carboxylic acids using mild or strong oxidants.": "scheme",
+"Side-chain substituted benzenes are converted to benzoic acid by vigorous oxidation with alkaline KMnO4.": "scheme",
+"Bernhard Tollens, who developed the ammoniacal silver nitrate test, was a Professor at Gottingen University.": "photo:Bernhard Tollens",
+"The carbonyl group in aromatic compounds is meta-directing and deactivating toward electrophilic aromatic substitution.": "concept",
+"Methanal (formaldehyde) reacts with phenol to produce Bakelite, a commercially important thermosetting polymer.": "photo:Bakelite product",
+"Methanal is industrially used in the synthesis of urea-formaldehyde resins for glues and adhesives.": "photo:industrial glue",
+"In nucleophilic addition, the nucleophile attacks the sp2 carbonyl carbon perpendicularly to the molecular plane.": "vectors",
+"Boiling point order: CH3CH2CH3 < CH3OCH3 < CH3CHO < CH3CH2OH (hydrocarbon < ether < aldehyde < alcohol).": "concept",
+"DIBAL-H selectively reduces nitriles to imines, which then hydrolyze to form aldehydes.": "scheme",
+"Esters are selectively reduced to aldehydes at low temperatures using DIBAL-H.": "scheme",
+"Chlorination of toluene in the presence of light yields benzal chloride (C6H5CHCl2).": "scheme",
+"Commercial manufacture of benzaldehyde involves the boiling and hydrolysis of benzal chloride with water.": "concept",
+"Reaction of nitriles with Grignard reagents followed by acid hydrolysis produces ketones.": "scheme",
+"Pyridinium chlorochromate (PCC) oxidizes primary alcohols like hexan-1-ol specifically to aldehydes like hexanal.": "scheme",
+"Anhydrous chromic anhydride (CrO3) effectively oxidizes secondary alcohols like cyclohexanol to ketones like cyclohexanone.": "scheme",
+"Ethanenitrile is converted to ethanal via DIBAL-H reduction followed by hydrolysis.": "scheme",
+"Allyl alcohol (CH2=CHCH2OH) is oxidized to propenal (CH2=CHCHO) using the mild oxidant PCC.": "scheme",
+"Ozonolysis of symmetrical but-2-ene followed by reductive workup with Zn/H2O produces two molecules of ethanal.": "scheme",
+"Non-polar n-butane (molecular mass 58) has a relatively low boiling point of 273 K.": "graph",
+"Weakly polar methoxyethane (molecular mass 60) boils at 281 K due to weak dipole-dipole interactions.": "graph",
+"Propanal (molecular mass 58) boils at 322 K due to stronger dipole-dipole associations than ethers.": "graph",
+"Acetone (molecular mass 58) boils at 329 K, higher than its isomeric aldehyde propanal.": "graph",
+"Propan-1-ol boils at 370 K due to extensive intermolecular hydrogen bonding.": "graph",
+"Carbonyl compounds show high solubility in organic solvents like ether, benzene, methanol, and chloroform.": "photo:solvent bottles",
+"alpha-Methoxypropionaldehyde contains a methoxy group on the carbon adjacent to the aldehyde group (CH3CH(OCH3)CHO).": "skeletal",
+"2-Hydroxycyclopentane carbaldehyde features a formyl group and a hydroxyl group on adjacent ring carbons.": "skeletal",
+"4-Oxopentanal is a five-carbon chain with an aldehyde at C1 and a ketone at C4.": "skeletal",
+"Di-sec. butyl ketone consists of two secondary butyl groups attached to a central carbonyl carbon.": "skeletal",
+"4-Fluoroacetophenone is an aromatic ketone with a fluorine atom at the para position of the ring.": "skeletal",
+"Oxidation of secondary alcohols using reagents like K2Cr2O7 or CrO3 is a standard preparation for ketones.": "scheme",
+"Passing alcohol vapors over a heated silver (Ag) catalyst is an industrial method for dehydrogenation.": "photo:silver catalyst",
+"Copper (Cu) at 573 K is a common heavy metal catalyst for converting alcohols to carbonyls.": "photo:copper turnings",
+"Dehydrogenation of secondary alcohols over heated Ag or Cu catalysts yields ketones.": "concept",
+"Ozonolysis involves treating an alkene with ozone (O3) followed by reductive cleavage with Zn/H2O.": "concept",
+"Alkenes with at least one hydrogen on the double-bonded carbon yield aldehydes upon ozonolysis.": "concept",
+"Ozonolysis of alkenes is a versatile method to synthesize aldehydes or ketones from hydrocarbons.": "scheme"
+}
+}

@@ -1,0 +1,228 @@
+{
+"specs": {
+"Bond distance in Cl2 is 198 pm; its covalent radius is 99 pm.": {
+"family": "trend",
+"elements": [
+"Cl-Cl Bond",
+"Cl Radius"
+],
+"values": [
+198,
+99
+],
+"property": "Distance (pm)",
+"caption": "Cl2 Bond Distance and Covalent Radius"
+},
+"Copper has a metallic radius of 128 pm (half its internuclear distance).": {
+"family": "trend",
+"elements": [
+"Cu-Cu Dist",
+"Cu Radius"
+],
+"values": [
+256,
+128
+],
+"property": "Distance (pm)",
+"caption": "Copper Internuclear Distance vs Metallic Radius"
+},
+"Group 17 radii (pm): F(64), Cl(99), Br(114), I(133), At(140).": {
+"family": "trend",
+"elements": [
+"F",
+"Cl",
+"Br",
+"I",
+"At"
+],
+"values": [
+64,
+99,
+114,
+133,
+140
+],
+"property": "Atomic Radius (pm)",
+"caption": "Atomic Radii of Group 17 Elements"
+},
+"Ionic radii of Group 2 cations: Be2+ (31 pm) and Mg2+ (72 pm).": {
+"family": "trend",
+"elements": [
+"Be2+",
+"Mg2+"
+],
+"values": [
+31,
+72
+],
+"property": "Ionic Radius (pm)",
+"caption": "Ionic Radii of Group 2 Cations"
+},
+"Metals are the dominant element type, comprising over 78% of the periodic table.": {
+"family": "ptable",
+"highlight": "metals",
+"caption": "Metals Comprise Over 78% of the Periodic Table"
+},
+"The fifth period (n=5) starts at Rubidium and includes the 4d transition series.": {
+"family": "ptable",
+"highlight": "period:5",
+"caption": "Period 5 and the 4d Transition Series"
+},
+"Seaborg reconfigured the table by placing the actinoid series below the lanthanoid series.": {
+"family": "ptable",
+"highlight": "f",
+"caption": "Seaborg's f-block: Lanthanoids and Actinoids"
+},
+"Element 101: IUPAC name Unnilunium (Unu) and official name Mendelevium (Md).": {
+"family": "ptable",
+"Z": 101,
+"caption": "Element 101: Mendelevium (Md)"
+},
+"Element 110: IUPAC name Ununnillium (Uun) and official name Darmstadtium (Ds).": {
+"family": "ptable",
+"Z": 110,
+"caption": "Element 110: Darmstadtium (Ds)"
+},
+"Element 115: IUPAC name Ununpentium (Uup) and official name Moscovium (Mc).": {
+"family": "ptable",
+"Z": 115,
+"caption": "Element 115: Moscovium (Mc)"
+},
+"Elements with atomic numbers ranging up to 118 have now been discovered.": {
+"family": "ptable",
+"Z": 118,
+"caption": "Discovery of Elements up to Z=118"
+},
+"IUPAC has announced official names for all elements up to atomic number 118.": {
+"family": "ptable",
+"Z": 118,
+"caption": "Official IUPAC Names for Elements up to Z=118"
+},
+"The 'long form' of the periodic table is the standard, most convenient version.": {
+"family": "ptable",
+"highlight": "d",
+"caption": "The Modern 'Long Form' Periodic Table"
+},
+"The fourth and fifth periods each contain exactly 18 elements.": {
+"family": "ptable",
+"highlight": "period:4",
+"caption": "Period 4: One of the Periods with 18 Elements"
+},
+"Lothar Meyer identified changing lengths in the repeating patterns of element properties.": {
+"family": "graph",
+"x": {
+"label": "Atomic Weight (u)",
+"min": 0,
+"max": 140
+},
+"y": {
+"label": "Atomic Volume",
+"min": 0,
+"max": 60
+},
+"curves": [
+{
+"fn": "(10 + x/5) * sin(x/(6 + x/50))**2 + 10",
+"label": "Meyer Curve"
+}
+],
+"caption": "Lothar Meyer's Atomic Volume Periodic Curve"
+},
+"Mendeleev prioritized property similarity over atomic weight order, assuming measurement errors existed.": {
+"family": "ptable",
+"elements": [
+"Te",
+"I"
+],
+"caption": "Mendeleev's Correction for Te and I Placement"
+},
+"Iodine (lower weight) was placed in Group VII after Tellurium (Group VI).": {
+"family": "ptable",
+"elements": [
+"Te",
+"I"
+],
+"caption": "Iodine (Group 17) Placed After Tellurium (Group 16)"
+},
+"Eka-aluminium predicted weight: 68; Gallium experimental weight: 70.": {
+"family": "mendeleev",
+"element": "eka-aluminium",
+"caption": "Eka-aluminium (68) vs Gallium (70) Weight"
+},
+"Eka-silicon predicted density: 5.5 g/cm3; Germanium experimental density: 5.36 g/cm3.": {
+"family": "mendeleev",
+"element": "eka-silicon",
+"caption": "Eka-silicon (5.5) vs Germanium (5.36) Density"
+},
+"Mendeleev predicted a low melting point for Eka-aluminium; Gallium's is 302.93 K.": {
+"family": "mendeleev",
+"element": "eka-aluminium",
+"caption": "Predicted Melting Point vs Gallium (302.93 K)"
+},
+"Predicted oxide formulas: E2O3 for Eka-aluminium and EO2 for Eka-silicon.": {
+"family": "mendeleev",
+"element": "eka-silicon",
+"caption": "Predicted Oxide Formulas: E2O3 and EO2"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 24,
+"code_ok": 24,
+"judged_ok": 21,
+"ideas": 38,
+"template_coverage_after": 0.553
+},
+"why": {},
+"figplan": {
+"Bond distance in Cl2 is 198 pm; its covalent radius is 99 pm.": "trend",
+"Copper has a metallic radius of 128 pm (half its internuclear distance).": "trend",
+"Group 17 radii (pm): F(64), Cl(99), Br(114), I(133), At(140).": "trend",
+"Ionic radii of Group 2 cations: Be2+ (31 pm) and Mg2+ (72 pm).": "trend",
+"Sodium oxide reacts with water to form sodium hydroxide: Na2O + H2O → 2NaOH.": "oxides",
+"Dichlorine heptoxide reacts with water to form perchloric acid: Cl2O7 + H2O → 2HClO4.": "oxides",
+"Period elements have different valencies as electrons increase incrementally from left to right.": "concept",
+"Metals are the dominant element type, comprising over 78% of the periodic table.": "ptable",
+"Beryllium has a higher first ionization enthalpy than Boron due to penetration effects.": "ptrend",
+"The fifth period (n=5) starts at Rubidium and includes the 4d transition series.": "ptable",
+"All Group 1 alkali metals share an ns1 valence shell electronic configuration.": "ptable",
+"Seaborg reconfigured the table by placing the actinoid series below the lanthanoid series.": "ptable",
+"Element 101: IUPAC name Unnilunium (Unu) and official name Mendelevium (Md).": "ptable",
+"Element 110: IUPAC name Ununnillium (Uun) and official name Darmstadtium (Ds).": "ptable",
+"Element 114: IUPAC name Ununquadium (Uuq) and official name Flerovium (Fl).": "ptable",
+"Element 115: IUPAC name Ununpentium (Uup) and official name Moscovium (Mc).": "ptable",
+"Elements with atomic numbers ranging up to 118 have now been discovered.": "ptable",
+"IUPAC has announced official names for all elements up to atomic number 118.": "ptable",
+"Mendeleev developed his table before scientists discovered the internal structure of the atom.": "photo:Mendeleev's periodic table",
+"There are 94 elements that occur naturally in the environment.": "concept",
+"Pitchblende is a primary ore used for the extraction of uranium.": "photo:pitchblende ore",
+"The elements Actinium and Protoactinium are naturally present in pitchblende ore.": "photo:pitchblende ore",
+"Neptunium and Plutonium occur naturally in minute quantities within pitchblende.": "photo:pitchblende ore",
+"The 'long form' of the periodic table is the standard, most convenient version.": "ptable",
+"Mendeleev used the term 'series' to refer to horizontal rows of elements.": "concept",
+"The fourth and fifth periods each contain exactly 18 elements.": "ptable",
+"The seventh period of the periodic table is classified as incomplete.": "concept",
+"Dobereiner’s Law of Triads was dismissed as coincidence for working only on few elements.": "concept",
+"The Li-Na-K triad has atomic weights of 7, 23, and 39 respectively.": "concept",
+"The Ca-Sr-Ba triad has atomic weights of 40, 88, and 137 respectively.": "ptable",
+"De Chancourtois (1862) arranged elements by atomic weight on a cylindrical table.": "photo:telluric helix",
+"John Newlands was awarded the Davy Medal in 1887 for his chemical classification.": "photo:Davy Medal",
+"Newlands' first octave row: Li(7), Be(9), B(11), C(12), N(14), O(16), F(19).": "concept",
+"Newlands' second octave row: Na(23), Mg(24), Al(27), Si(29), P(31), S(32), Cl(35.5).": "concept",
+"Newlands' third octave begins with the elements Potassium (39) and Calcium (40).": "concept",
+"Lothar Meyer identified changing lengths in the repeating patterns of element properties.": "graph",
+"By 1868, Lothar Meyer's element table closely resembled the Modern Periodic Table.": "concept",
+"Mendeleev used empirical formulas and compound properties to classify elements periodically.": "concept",
+"Mendeleev prioritized property similarity over atomic weight order, assuming measurement errors existed.": "ptable",
+"Iodine (lower weight) was placed in Group VII after Tellurium (Group VI).": "ptable",
+"Eka-aluminium predicted weight: 68; Gallium experimental weight: 70.": "mendeleev",
+"Eka-silicon predicted weight: 72; Germanium experimental weight: 72.6.": "mendeleev",
+"Eka-aluminium predicted density: 5.9 g/cm3; Gallium experimental density: 5.94 g/cm3.": "mendeleev",
+"Eka-silicon predicted density: 5.5 g/cm3; Germanium experimental density: 5.36 g/cm3.": "mendeleev",
+"Mendeleev predicted a low melting point for Eka-aluminium; Gallium's is 302.93 K.": "mendeleev",
+"Mendeleev predicted a high melting point for Eka-silicon; Germanium's is 1231 K.": "mendeleev",
+"Predicted oxide formulas: E2O3 for Eka-aluminium and EO2 for Eka-silicon.": "mendeleev",
+"Predicted chloride formulas: ECl3 for Eka-aluminium and ECl4 for Eka-silicon.": "mendeleev",
+"Elements serve as the fundamental units for all types of matter.": "concept"
+}
+}

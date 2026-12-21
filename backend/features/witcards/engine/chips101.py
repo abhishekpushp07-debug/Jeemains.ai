@@ -156,3 +156,69 @@ def chips(d: dict, scripts, term: str) -> list[tuple[str, str]]:
                 add("noun", c)
     got.sort(key=lambda x: ORDER[x[0]])
     return got
+
+
+# ---- root (20 Dec, Phase 76 gallery): rules-only chip defects, gated here so new faces are refused the same way ----
+FUNC_WORDS = {"in", "of", "for", "the", "and", "to", "with", "by", "at", "as", "is", "are", "on", "from", "or", "into", "than", "that",
+              "an", "be", "was", "were", "its", "per", "via", "if", "when", "where", "which", "then", "so", "but", "nor", "a"}
+SUP = dict(zip("0123456789+-−=()niabcdefghjklmoprstuvwxyzABDEGHIJKLMNOPRTUVW",
+               "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ"))
+SUP_FALLBACK = {"°": "°", "C": "ᶜ", "F": "ᶠ", "S": "ˢ", "X": "ˣ", "Y": "ʸ", "Z": "ᶻ"}  # capitals with no superscript form: the modifier letter (S = CAᶻ)
+CARET = re.compile(r"(\^|\*\*)\s*(\(([^()]{1,8})\)|[+\-−]?[A-Za-z0-9°]{1,4})")
+DANGLE = "=+−-×/·^→<>≤≥∝≈,;:"
+
+
+def _fw(tok: str) -> bool:
+    return tok.lower() in FUNC_WORDS and len(tok) > 1  # 'a' alone is a variable (a² + b² = c²), never a function word
+
+
+def chip_defect(c: str) -> str:
+    """'' or the defect: a leading / trailing function word, ASCII exponent notation, an unbalanced bracket, a dangling operator,
+    or a bare unit."""
+    c = (c or "").strip()
+    w = c.split()
+    if w and (_fw(w[0]) or _fw(w[-1])):
+        return "function word at " + ("start" if _fw(w[0]) else "end")
+    if CARET.search(c) or "^" in c or "**" in c:
+        return "ASCII exponent notation"
+    if not _balanced(c):
+        return "unbalanced bracket"
+    from .texscan76 import leaked  # root (20 Dec): a LaTeX command word without its backslash ('oplus =Q K₍₅₎')
+    lk = leaked(c, True)
+    if lk:
+        return "leaked LaTeX word: " + ", ".join(lk)
+    if re.search(r"[₍₎]", c):  # subscript parentheses: a garbled K(5) / C(n, r) ('K₍₅₎', 'ⁿC₍ₙ₋₁₎/₂')
+        return "garbled subscript"
+    signed = len(c) > 1 and c[0] in "+-−" and not c[1].isspace()  # '−dR/dt = ...': a sign on its operand, not a dangling operator
+    if c and ((c[0] in DANGLE and not signed) or c[-1] in DANGLE):
+        return "dangling operator"
+    if re.fullmatch(UNIT, c):
+        return "bare unit"
+    return ""
+
+
+def caret_to_sup(c: str) -> str | None:
+    """'S = CA^Z' -> 'S = CAᶻ', 'e^(-kt)' -> 'e⁻ᵏᵗ'; None if a character has no superscript form."""
+    bad = False
+
+    def rep(m):
+        nonlocal bad
+        body = m.group(3) if m.group(3) is not None else m.group(2)
+        out = []
+        for ch in body.replace(" ", ""):
+            s = SUP.get(ch) or SUP_FALLBACK.get(ch)
+            if not s:
+                bad = True
+                return m.group(0)
+            out.append(s)
+        return "".join(out)
+
+    r = CARET.sub(rep, c)
+    return None if bad or "^" in r or "**" in r else r
+
+
+_kind_base = kind
+
+
+def kind(c: str) -> str | None:  # noqa: F811  -- the iteration-101 kinds, now also refusing the 20 Dec defects
+    return None if chip_defect(c) else _kind_base(c)

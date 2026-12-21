@@ -1,0 +1,499 @@
+{
+ "plan": {
+  "s05": [
+   "Premultiplying AX = B by A⁻¹ and applying the associative property results in the solution X = A⁻¹B.",
+   "In Example 18, applying the matrix method to numerical constraints yields x = 1, y = 2, and z = 3.",
+   "Ancient Chinese mathematicians used calculating rods on boards to represent coefficients of unknown variables.",
+   "Carl Friedrich Gauss (1801) famously applied the theory of determinants in his work on numbers."
+  ],
+  "s04": [],
+  "s03": [
+   "In Example 8, the minor M23 for element 6 is found by calculating the remaining 2x2 determinant."
+  ],
+  "s02": [
+   "In Example 7, a triangle ABD with area 3 and vertex D(k, 0) results in k = ±2."
+  ],
+  "s01": [
+   "For square matrices of order n, if A = kB, the determinant |A| equals kⁿ |B|.",
+   "The trigonometric 3x3 determinant in Example 4 involving alpha and beta sums to exactly zero.",
+   "Exercise 4.1 Question 5 provides four distinct 3x3 matrices to evaluate their determinants by expansion.",
+   "Matrix A in Exercise 6 contains rows [1, 1, -2], [2, 1, -3], and [5, 4, -9].",
+   "Exercise 7 finds x by equating two 2x2 determinants in sub-problems (i) and (ii).",
+   "In Exercise 8, equating the determinants of [[x, 2], [18, x]] and [[6, 2], [18, 6]] gives x = ±6.",
+   "NCERT Mathematics Class XII textbook page 82 contains the problem sets for Exercise 4.1.",
+   "The Mathematics textbook page 82 displays the official reprint year as 2026-27."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s05",
+   "ideas": 4,
+   "cards": 2
+  },
+  {
+   "sub": "s03",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Solving Three-Variable Systems via Matrix Method",
+   "why": [
+    "copied 12+ words from NCERT: 1 9 42 33 0 18 0 0 6 33 0 1"
+   ]
+  },
+  {
+   "title": "Historical Roots: Chinese Calculating Rods",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Trigonometric 3x3 Determinant and Cyclic Zeros",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "copied 12+ words from NCERT: 0 sin 0 sin cos cos sin sin 0 sin sin cos"
+   ]
+  },
+  {
+   "title": "Minors and Cofactors in Determinants",
+   "why": [
+    "gist: modifier glyph 'ʲ' outside the whitelist",
+    "core: modifier glyph 'ʰ' outside the whitelist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "copied 12+ words from NCERT: 1 9 42 33 0 18 0 0 6 33 0 1",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "figure shows 1841 ('1841') - not in the card's text",
+  "formula contains words",
+  "missing figure",
+  "unknown family None",
+  "copied 12+ words from NCERT: 0 sin 0 sin cos cos sin sin 0 sin sin cos",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 11,
+  "agreed": 10,
+  "disputed": 1,
+  "card_wrong": 1,
+  "verifier_wrong": 0,
+  "changed": 1,
+  "dropped": 0,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Textbook Version and Rationalised Curriculum",
+    "issues": [
+     "fact: reprint date 2026-27 is impossible as it is in the future",
+     "other: copyright page information does not belong in NCERT section 4.2 Determinant"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Asserts a future reprint date as verified fact and cites a copyright-page example with an unverifiable reprint year.",
+    "changed": [
+     "core",
+     "example",
+     "gist"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 2,
+  "sample_flagged_cards": 2,
+  "full_check": true,
+  "flags": 12
+ },
+ "dupes": [
+  "Determinant of a Scaled Matrix: |kA| = kⁿ|A|",
+  "Expanding 3x3 Determinants: The 4.1 Exercise Case",
+  "The Determinant of Specific 3x3 Matrix A (Ex 6)"
+ ],
+ "retagged": [],
+ "latex_dropped": 1,
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Matrix Method: Solving AX = B using A⁻¹",
+   "key": "kit/e5d41bc0a06ddce0.webp",
+   "pass": false,
+   "why": "The diagram shows a different matrix example than the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Evolution of Theory: From Gauss to Jacobi",
+   "key": "kit/e50fff34ff5f6ed0.webp",
+   "pass": true,
+   "why": "The text-box flow cleanly and accurately summarizes the theory's evolution from Gauss to Jacobi.",
+   "round": 1
+  },
+  {
+   "title": "Solving for unknowns using triangle area determinants",
+   "key": "kit/7e3ed29fcf27ad9b.webp",
+   "pass": false,
+   "why": "Diagram uses wrong coordinates and values, mismatching the card's specific example.",
+   "round": 1
+  },
+  {
+   "title": "Equating 2×2 Determinants for Unknowns",
+   "key": "kit/33c96b8e206cf562.webp",
+   "pass": false,
+   "why": "Diagram shows matrix scaling/determinant area, not equating two determinants for unknowns as required.",
+   "round": 1
+  },
+  {
+   "title": "Determinant Equality in Multiple Choice: x = ±6",
+   "key": "kit/3ac3df7962998128.webp",
+   "pass": false,
+   "why": "The diagram incorrectly plots vectors instead of showing the matrix determinant equation x^2 = 36.",
+   "round": 1
+  },
+  {
+   "title": "Overview of Exercise 4.1: Determinant Fundamentals",
+   "key": "kit/ed08e2027779c239.webp",
+   "pass": false,
+   "why": "The diagram lacks the specific worked example and scaling property details from the card.",
+   "round": 1
+  },
+  {
+   "title": "Textbook Version and Rationalised Curriculum",
+   "key": "kit/39bc618f59d3c577.webp",
+   "pass": true,
+   "why": "Valid text flow diagram matching syllabus verification steps.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 7,
+  "template_planned": 1,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 2,
+  "concept_planned": 4
+ },
+ "photos": [
+  [
+   "Evolution of Theory: From Gauss to Jacobi",
+   "Carl_Friedrich_Gauss_1840_by_Jensen.jpg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 6,
+ "import": {
+  "checked": 7,
+  "imported": 7,
+  "added": 7,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-d-v3-118",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Matrix Method: Solving AX = B using A⁻¹",
+   "gist": "A system of linear equations AX = B has a unique solution X = A⁻¹B if the coefficient matrix A is non-singular (|A| ≠ 0).",
+   "core": "To solve a system of linear equations, we represent it as a matrix equation AX = B, where A is the coefficient matrix, X is the column matrix of variables, and B is the constant matrix. If A is non-singular, its inverse A⁻¹ exists. By pre-multiplying both sides of AX = B by A⁻¹, we get A⁻¹(AX) = A⁻¹B. Using the associative property, (A⁻¹A)X = A⁻¹B, which simplifies to IX = A⁻¹B, or X = A⁻¹B. Since the inverse of a matrix is unique, this method provides a unique solution for the variables. This approach is valid only when the determinant of A is non-zero.",
+   "formula": "X = A^{-1}B",
+   "example": "Solve 2x + 5y = 1 and 3x + 2y = 7. Here A = [[2, 5], [3, 2]], |A| = 4 - 15 = -11. A⁻¹ = (-1/11)[[2, -5], [-3, 2]]. X = A⁻¹B = (-1/11)[[2, -5], [-3, 2]][[1], [7]] = (-1/11)[[2-35], [-3+14]] = [[3], [-1]]. So x = 3, y = -1. Check: 2(3) + 5(-1) = 6 - 5 = 1.",
+   "shortcut": "Always check |A| first. If |A| ≠ 0, the system is consistent and has a unique solution found by X = A⁻¹B.",
+   "insight": "The matrix method is like dividing by a number in scalar algebra, but since matrix division isn't defined, we multiply by the multiplicative inverse instead.",
+   "trap": "Writing X = BA⁻¹ instead of A⁻¹B, since AX = B means A⁻¹ must multiply B from the left, and matrix multiplication is not commutative.",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "kit/dd6705d4fdaa6910.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Matrix Method: Solving AX = B using A⁻¹",
+      "X = A⁻¹B"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-119",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s05",
+   "title": "Evolution of Theory: From Gauss to Jacobi",
+   "gist": "Determinant theory evolved from a tool for solving equations into an independent branch of algebra through contributors like Gauss, Cauchy, and Jacobi.",
+   "core": "While early mathematicians used determinants only for solving equations, the 18th and 19th centuries saw them become independent mathematical functions. In 1801, Carl Friedrich Gauss applied determinants in his Disquisitiones Arithmeticae to number theory, specifically for quadratic forms. Later, Cauchy (1812) gave the word 'determinant' its modern meaning and proved the multiplication theorem independently of Binet. However, it was Carl Gustav Jacob Jacobi who brought the theory to its highest development, leading to its universal acceptance in mathematics. Today, determinants are essential not just for linear systems, but for calculus (Jacobians), geometry (volumes), and physics. The term 'determinant' finally stuck after Jacobi's extensive work on the subject.",
+   "example": "If matrix A has |A|=5 and B has |B|=3, then the determinant of their product AB is |A||B| = 5 × 3 = 15. This multiplication theorem was a major milestone proved by Cauchy and Binet in 1812. Check: 15 is a scalar value.",
+   "shortcut": "Determinants are scalar values derived from square matrices that provide info about the matrix's invertibility.",
+   "insight": "A determinant can be viewed as a scaling factor: it tells you how much the 'volume' of a shape changes under the linear transformation A.",
+   "trap": "Confusing the matrix itself (a grid) with the determinant (a single number calculated from the grid).",
+   "ncert": "NCERT Mathematics XII, 4.6 Applications of Determinants and Matrices",
+   "figure": {
+    "key": "determinants/9bf424794c62a83b.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor · Public domain",
+    "licence": "Public domain",
+    "author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-120",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s02",
+   "title": "Solving for unknowns using triangle area determinants",
+   "gist": "When the area is known, set the determinant to ±Area to solve for missing vertex coordinates, as area is an absolute value.",
+   "core": "The area of a triangle with vertices (x₁, y₁), (x₂, y₂), and (x₃, y₃) is the absolute value of half the determinant of the matrix with columns [xᵢ, yᵢ, 1]. Because the determinant itself can be positive or negative, when the numerical area is provided in a problem, we must equate the determinant expression to both the positive and negative values of the area. This typically leads to two distinct values for an unknown coordinate, reflecting two possible positions of a vertex on either side of a line. If three points are collinear, the determinant is zero, as they form a triangle with no interior space. This method is valid for any triangle in the Cartesian plane.",
+   "example": "Given A(1, 3), B(0, 0), and D(k, 0) with Area = 3 sq units. The determinant is 1/2 |k(3-0) - 0 + 1(0-0)| = 1/2 |3k|. Setting 3k/2 = ±3 gives 3k = 6 or 3k = -6. Thus, k = 2 or k = -2. Check: k=2 gives 1/2|3(2)|=3; k=-2 gives 1/2|3(-2)|=3 units.",
+   "shortcut": "Always use the ± sign when the area is given. For collinearity, simply set the determinant to 0.",
+   "insight": "A fixed area and two fixed points define two parallel lines where the third vertex can lie, explaining why we often get two solutions for 'k'.",
+   "trap": "Using only the positive value of the area, which results in missing one of the two possible valid coordinates.",
+   "ncert": "NCERT Mathematics XII, 4.3 Area of a Triangle",
+   "figure": {
+    "key": "kit/ed877188b987eb20.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving for unknowns using triangle area determinants",
+      "as area is an absolute value"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-121",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Equating 2×2 Determinants for Unknowns",
+   "gist": "Find unknown x by setting the determinants of two matrices equal and solving the resulting equation.",
+   "core": "When two 2×2 determinants are equated, we expand both sides using the cross-multiplication rule: ad - bc. This process generates a polynomial equation, usually quadratic, for the unknown variable x. It is a fundamental application of determinant evaluation in algebra. Unlike matrix equality where every corresponding element must be identical (a₁₁ = b₁₁), determinant equality only requires the final scalar values to match. This allows for multiple values of x that satisfy the condition, even if the individual entries of the matrices differ significantly. The method applies whenever a scalar relation is defined between two square arrays.",
+   "formula": "ad - bc = eh - fg",
+   "example": "Solve |2, 4; 5, 1| = |2x, 4; 6, x|. LHS: (2)(1) - (4)(5) = 2 - 20 = -18. RHS: (2x)(x) - (4)(6) = 2x² - 24. So, 2x² - 24 = -18 => 2x² = 6 => x² = 3. Thus, x = ±√3.\nCheck: |2√3, 4; 6, √3| = (2√3)(√3) - 24 = 6 - 24 = -18. Correct.",
+   "shortcut": "Do not equate individual elements like a matrix; always expand both determinants into scalars first.",
+   "insight": "A determinant is a single number representing a matrix; different matrices can produce the same number, just as different rectangles can have the same area.",
+   "trap": "Mistakenly equating elements (e.g., setting 2x = 2) instead of evaluating the full determinant values.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/8fc7384f16a7de9e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Equating 2×2 Determinants for Unknowns",
+      "ad - bc = eh - fg"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-122",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Determinant Equality in Multiple Choice: x = ±6",
+   "gist": "In Exercise 8, equating |x, 2; 18, x| and |6, 2; 18, 6| leads to x² = 36, giving x = ±6.",
+   "core": "Exercise 8 tests the ability to solve for x when a variable determinant equals a constant determinant. The constant side |6, 2; 18, 6| evaluates to (6)(6) - (2)(18) = 36 - 36 = 0. The variable side |x, 2; 18, x| expands to x² - 36. Setting x² - 36 = 0 leads to the solution x² = 36. This results in two possible real roots, x = 6 and x = -6. This problem highlights that the determinant of a non-zero matrix can be zero (singular matrix), and that x values are not restricted to the positive root. The symmetry in the matrix entries often leads to these clean integer solutions in entrance exams.",
+   "formula": "x^2 - 36 = 6(6) - 18(2) = 0",
+   "example": "Evaluate |x, 2; 18, x| = |6, 2; 18, 6|. \nLHS = x² - 36. \nRHS = 36 - 36 = 0. \nEquation: x² - 36 = 0. \nx² = 36 => x = ±6.\nCheck: If x = -6, |-6, 2; 18, -6| = (-6)(-6) - 36 = 36 - 36 = 0. Correct.",
+   "shortcut": "If the second columns and the bottom-left elements match, then x² must equal the product of the top-left and bottom-right elements of the constant matrix.",
+   "insight": "The solution x = ±6 represents two different configurations of a linear transformation that both result in a total collapse of area to zero.",
+   "trap": "Choosing only the positive root x = 6 and forgetting the negative root x = -6.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/cf31b8b929e0f17b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determinant Equality in Multiple Choice: x = ±6",
+      "x² - 36 = 6(6) - 18(2) = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-123",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Overview of Exercise 4.1: Determinant Fundamentals",
+   "gist": "NCERT page 82 presents Exercise 4.1, covering 2x2 and 3x3 determinant evaluation and variable solving.",
+   "core": "Exercise 4.1 is the foundational problem set for Chapter 4. It begins with simple 2x2 evaluations, such as trigonometric entries (cosθ, sinθ) and algebraic expressions. It then introduces the scale property for 2x2 and 3x3 matrices: |kA| = kⁿ|A|, where n is the order. For instance, in a 3x3 matrix, doubling every element increases the determinant by a factor of 2³ = 8. The exercise concludes with 3x3 expansions, encouraging students to choose rows or columns with zeros to simplify calculations. Mastery of these basic computations is essential before proceeding to complex properties, adjoints, or system solutions.",
+   "example": "Given A = [[1, 2], [4, 2]], find |2A|. \n|A| = (1)(2) - (2)(4) = 2 - 8 = -6. \nSince n=2, |2A| = 2²|A| = 4 × (-6) = -24.\nDirect check: 2A = [[2, 4], [8, 4]], so |2A| = (2)(4) - (4)(8) = 8 - 32 = -24.\nCheck: -24 = -24. Correct.",
+   "shortcut": "When evaluating 3x3 determinants, always expand along the row or column containing the most zeros to minimize terms.",
+   "insight": "Determinants act as scaling factors for n-dimensional volumes; a factor k applied to each dimension scales the total volume by kⁿ.",
+   "trap": "Applying the scaling rule |kA| = k|A| instead of kⁿ|A|; the factor k must be applied to every row.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/ed08e2027779c239.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Overview of Exercise 4.1: Determinant Fundamentals",
+      "NCERT page 82 presents Exercise 4.1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-d-v3-124",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-determinants",
+   "subtopic_id": "jee-math-12-determinants-s01",
+   "title": "Textbook Version and Rationalised Curriculum",
+   "gist": "The Class XII NCERT Mathematics Part I textbook follows the rationalised syllabus; check the current edition on the publisher or NCERT website.",
+   "core": "The Class XII Mathematics Part I textbook covers Determinants under the rationalised curriculum introduced from the 2023-24 academic session. Rationalisation removed some sections to focus on core concepts that remain relevant to competitive exams such as JEE and NEET. Because reprint dates and edition details change, do not rely on a specific printed year to confirm currency. Instead, compare your book's chapter list and exercises against the current syllabus published by NCERT or your board. Students who use older editions may study material that is no longer examined, so verifying the syllabus match is essential before relying on any edition for preparation.",
+   "example": "A student compares the chapter list of their NCERT Class 12 Mathematics Part I book with the current NCERT syllabus. The Determinants chapter appears in both, confirming the edition matches the rationalised syllabus for exam preparation.\nCheck: the chapter list should match the current official syllabus, not a reprint year printed on the book.",
+   "shortcut": "Compare your book's chapter list and exercises against the current NCERT syllabus rather than relying on a printed reprint year.",
+   "insight": "Rationalisation streamlines the syllabus, focusing on higher-order thinking and reducing the rote memorization of less essential properties.",
+   "trap": "Using an old pre-2023 edition that contains properties or sections that have been officially removed from the syllabus.",
+   "ncert": "NCERT Mathematics XII, 4.2 Determinant",
+   "figure": {
+    "key": "kit/39bc618f59d3c577.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Textbook Version and Rationalised Curriculum",
+      "check the current edition on the publisher or NCERT website"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-d-v3-118": {
+   "family": "flow",
+   "steps": [
+    "Matrix Method: Solving AX = B using A⁻¹",
+    "X = A⁻¹B"
+   ]
+  },
+  "wc-math12-d-v3-119": {
+   "family": "photo"
+  },
+  "wc-math12-d-v3-120": {
+   "family": "flow",
+   "steps": [
+    "Solving for unknowns using triangle area determinants",
+    "as area is an absolute value"
+   ]
+  },
+  "wc-math12-d-v3-121": {
+   "family": "flow",
+   "steps": [
+    "Equating 2×2 Determinants for Unknowns",
+    "ad - bc = eh - fg"
+   ]
+  },
+  "wc-math12-d-v3-122": {
+   "family": "flow",
+   "steps": [
+    "Determinant Equality in Multiple Choice: x = ±6",
+    "x² - 36 = 6(6) - 18(2) = 0"
+   ]
+  },
+  "wc-math12-d-v3-123": {
+   "family": "flow",
+   "steps": [
+    "Overview of Exercise 4.1: Determinant Fundamentals",
+    "NCERT page 82 presents Exercise 4.1"
+   ]
+  },
+  "wc-math12-d-v3-124": {
+   "family": "flow",
+   "steps": [
+    "Textbook Version and Rationalised Curriculum",
+    "check the current edition on the publisher or NCERT website"
+   ]
+  }
+ }
+}

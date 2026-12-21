@@ -3916,54 +3916,87 @@
    "family": "ferment",
    "note": "Facultative vs. Obligate Anaerobes",
    "seed": 37
+  },
+  "wc-bio11-rip-v3-085": {
+   "family": "ferment",
+   "note": "Slow Oxidation of NADH in Fermentation",
+   "seed": 3
+  },
+  "wc-bio11-rip-v3-105": {
+   "family": "ctable",
+   "title": "Aerobic Respiration Balance",
+   "columns": [
+    "Substance",
+    "Mass (g)",
+    "Moles"
+   ],
+   "rows": [
+    [
+     "Glucose",
+     "180",
+     "1"
+    ],
+    [
+     "Oxygen",
+     "192",
+     "6"
+    ],
+    [
+     "CO₂",
+     "264",
+     "6"
+    ],
+    [
+     "Water",
+     "108",
+     "6"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-rip-v3-103": {
+   "family": "krebs",
+   "turns": 2,
+   "note": "Glucose Oxidation: Total NADH and FADH₂ Yield",
+   "seed": 93
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-rip-v3-009",
-   "wc-bio11-rip-v3-011",
-   "wc-bio11-rip-v3-023",
-   "wc-bio11-rip-v3-032",
-   "wc-bio11-rip-v3-034",
-   "wc-bio11-rip-v3-094",
-   "wc-bio11-rip-v3-104",
-   "wc-bio11-rip-v3-106",
-   "wc-bio11-rip-v3-053",
-   "wc-bio11-rip-v3-055",
-   "wc-bio11-rip-v3-081",
-   "wc-bio11-rip-v3-097"
+   "wc-bio11-rip-v3-085",
+   "wc-bio11-rip-v3-105",
+   "wc-bio11-rip-v3-103"
   ],
   "unresolved": {
    "wc-bio11-rip-v3-003": [
     "text family again"
    ],
    "wc-bio11-rip-v3-004": [
-    "judge: Diagram shows chloroplast structure instead of endogenous oxygen recycling and respiratory needs in the cell."
+    "text family again"
    ],
    "wc-bio11-rip-v3-005": [
-    "text family again"
+    "curve 'exp(-0.5*x)' uses 0.5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-rip-v3-006": [
-    "text family again"
+    "curve '10/x' uses 10 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-rip-v3-008": [
-    "figure shows 3 ('Step 3 (ATP)') - not in the card's text",
-    "curve '-1.5*x + 9' uses 1.5 - not in the card's text (plot the card's own equation)"
+    "curve '10-x' uses 10 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-rip-v3-012": [
     "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (130.384765625, 11.18, 349.615234375, 24.82)"
    ],
    "wc-bio11-rip-v3-013": [
-    "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (132.359375, 11.18, 347.640625, 24.82)"
+    "text family again"
    ],
    "wc-bio11-rip-v3-015": [
-    "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (136.123046875, 11.18, 343.876953125, 24.82)"
+    "text family again"
    ],
    "wc-bio11-rip-v3-016": [
     "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (129.880859375, 11.18, 350.119140625, 24.82)"
    ],
    "wc-bio11-rip-v3-018": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-rip-v3-019": [
     "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (135.4765625, 11.18, 344.5234375, 24.82)"
@@ -3972,103 +4005,92 @@
     "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (130.00390625, 11.18, 349.99609375, 24.82)"
    ],
    "wc-bio11-rip-v3-024": [
-    "judge: Diagram shows broad respiration pathways instead of specific alcoholic fermentation steps and enzymes."
+    "judge: Diagram shows general respiration pathways instead of the specific two-step alcoholic fermentation enzymes."
    ],
    "wc-bio11-rip-v3-026": [
-    "judge: Diagram shows broad respiration pathways, missing the specific lactate dehydrogenase reaction and NADH reduction details"
+    "duplicate figure"
    ],
    "wc-bio11-rip-v3-028": [
-    "figure shows 100 ('Glucose: 100% vs Fermentation:') - not in the card's text"
+    "figure shows 13 ('Death at 13%') - not in the card's text",
+    "curve '100/(1+exp(2*(x-13)))' uses 100 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-rip-v3-031": [
-    "curve '100 * (1 - (x/13)**4)' uses 100 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-rip-v3-038": [
     "text family again"
    ],
+   "wc-bio11-rip-v3-038": [
+    "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (125.251953125, 11.18, 354.748046875, 24.82)"
+   ],
    "wc-bio11-rip-v3-039": [
-    "judge: Diagram includes unrelated respiration stages and ATP totals instead of focusing solely on link reaction NADH."
+    "judge: Diagram shows Krebs cycle, not the link reaction per glucose."
    ],
    "wc-bio11-rip-v3-041": [
-    "judge: Diagram shows the entire Krebs cycle, but the card only covers citrate formation."
+    "text family again"
    ],
    "wc-bio11-rip-v3-042": [
-    "judge: Shows the entire Krebs cycle instead of focusing specifically on the citrate to isocitrate isomerisation."
+    "no spec"
    ],
    "wc-bio11-rip-v3-043": [
-    "judge: Top title text overlaps with the citrate box border."
+    "text family again"
    ],
    "wc-bio11-rip-v3-045": [
     "text family again"
    ],
    "wc-bio11-rip-v3-052": [
-    "judge: Diagram includes irrelevant ATP calculation and extra steps not specific to Complex III and Cytochrome c."
+    "judge: Irrelevant details, incorrect equations and extraneous components not matching the card concept."
    ],
    "wc-bio11-rip-v3-058": [
-    "judge: Diagram illustrates chloroplast photophosphorylation (stroma/lumen/CF0/CF1) instead of mitochondrial inner membrane ETS."
+    "duplicate figure"
    ],
    "wc-bio11-rip-v3-059": [
-    "judge: The diagram incorrectly lists 38 ATP instead of 38 ATP total and has wrong stage yields."
+    "judge: Incorrect ATP values and totals shown, contradicts card stating 38 ATP total."
    ],
    "wc-bio11-rip-v3-061": [
-    "judge: Labels overlap and collide in the middle row (Glycerol, Fatty acids, Amino acids)."
+    "judge: Labels overlap significantly (Fatty acids and Amino acids boxes collide)."
    ],
    "wc-bio11-rip-v3-064": [
-    "judge: Boxes overlap severely, obscuring text like Glycerol and Fatty acids."
+    "label (428.55859375, 277.94, 471.44140625, 294.06) overlaps label (395.98046875, 282.7, 460.0, 301.3)"
    ],
    "wc-bio11-rip-v3-077": [
-    "text family again"
+    "judge: Diagram shows general respiratory substrates pathway, not glucose oxidation equation."
    ],
    "wc-bio11-rip-v3-079": [
-    "judge: Labels overlap and boxes collide illegibly in the metabolic pathway diagram."
+    "text family again"
    ],
    "wc-bio11-rip-v3-082": [
-    "text family again"
-   ],
-   "wc-bio11-rip-v3-083": [
-    "judge: Boxes overlap and text collides, making the flowchart messy and unreadable."
-   ],
-   "wc-bio11-rip-v3-084": [
-    "text family again"
-   ],
-   "wc-bio11-rip-v3-085": [
-    "judge: Diagram shows electron transport chain instead of fermentation oxidation of NADH."
-   ],
-   "wc-bio11-rip-v3-088": [
-    "figure shows 4 ('4H+ / ATP (Mitochondrial)') - not in the card's text"
-   ],
-   "wc-bio11-rip-v3-089": [
-    "text family again"
-   ],
-   "wc-bio11-rip-v3-090": [
-    "text family again"
-   ],
-   "wc-bio11-rip-v3-091": [
     "no spec"
    ],
+   "wc-bio11-rip-v3-083": [
+    "judge: Overlapping boxes and text for Fatty acids and Amino acids."
+   ],
+   "wc-bio11-rip-v3-084": [
+    "judge: Diagram shows enzyme kinetics (competitive inhibition), which does not match the card's respiratory regulation topic."
+   ],
+   "wc-bio11-rip-v3-088": [
+    "judge: Diagram labels chloroplast/thylakoid (stroma, lumen, CF1) instead of mitochondrial membrane and matrix."
+   ],
+   "wc-bio11-rip-v3-089": [
+    "judge: Diagram labels stroma/lumen (chloroplast) instead of intermembrane space/matrix (mitochondria) as stated on the card."
+   ],
+   "wc-bio11-rip-v3-090": [
+    "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (162.025390625, 11.18, 317.974609375, 24.82)"
+   ],
+   "wc-bio11-rip-v3-091": [
+    "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (150.212890625, 11.18, 329.787109375, 24.82)"
+   ],
    "wc-bio11-rip-v3-092": [
-    "text family again"
+    "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (133.857421875, 11.18, 346.142578125, 24.82)"
    ],
    "wc-bio11-rip-v3-093": [
-    "text family again"
+    "label (136.568359375, 21.18, 183.431640625, 34.82) overlaps label (168.05859375, 11.18, 311.94140625, 24.82)"
    ],
    "wc-bio11-rip-v3-096": [
     "text family again"
    ],
    "wc-bio11-rip-v3-102": [
-    "text family again"
-   ],
-   "wc-bio11-rip-v3-103": [
-    "judge: Diagram shows ATP yields which do not match the card's NADH/FADH2 focus."
-   ],
-   "wc-bio11-rip-v3-105": [
-    "judge: Title is cut off, and diagram introduces RQ which is not on the card."
+    "judge: Diagram shows incorrect ATP yield numbers (e.g. 22, 20, 66) contradicting actual biology."
    ],
    "wc-bio11-rip-pyq-001": [
-    "judge: Diagram shows protein structure instead of the respirometer apparatus required by the card."
-   ],
-   "wc-bio11-rip-pyq-002": [
-    "no spec"
+    "unknown family 'respirometer'"
    ]
   },
   "stopped": null

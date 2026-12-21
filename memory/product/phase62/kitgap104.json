@@ -88,5 +88,488 @@
    }
   ],
   "spent": 0.0199
+ },
+ "jee-phy-12-experimental-skills": {
+  "chapter": "jee-phy-12-experimental-skills",
+  "text_cards": 29,
+  "clusters": [
+   {
+    "idea": "Resonance tube experiment showing standing wave patterns, water level, and tuning fork setup.",
+    "cards": [
+     "031",
+     "032",
+     "035",
+     "036"
+    ],
+    "existing": null,
+    "new": {
+     "name": "resonance_tube",
+     "draws": "A vertical tube partially filled with water, with a tuning fork above it and standing wave displacement nodes/antinodes drawn inside the air column.",
+     "params": {
+      "harmonic": "integer (1 for fundamental, 3 for first overtone)",
+      "end_correction": "boolean (whether to show 'e' extending above the tube)",
+      "show_fork": "boolean (whether to draw the tuning fork above)",
+      "fork_vibration": "string (direction of fork prongs vibration, e.g., 'vertical')"
+     }
+    }
+   },
+   {
+    "idea": "Capillary rise experiment showing a narrow tube in a beaker, highlighting the meniscus, height, and forces.",
+    "cards": [
+     "022",
+     "023",
+     "024"
+    ],
+    "existing": "meniscus",
+    "new": null
+   }
+  ],
+  "spent": 0.0206
+ },
+ "jee-chem-12-amines": {
+  "chapter": "jee-chem-12-amines",
+  "text_cards": 8,
+  "clusters": [
+   {
+    "idea": "Chemical reaction schemes showing the transformation of functional groups (e.g., nitriles to amines, amides to amines, diazonium salt decomposition)",
+    "cards": [
+     "013",
+     "015",
+     "042",
+     "044",
+     "061"
+    ],
+    "existing": "scheme",
+    "new": null
+   }
+  ],
+  "spent": 0.0086
+ },
+ "jee-chem-12-biomolecules": {
+  "chapter": "jee-chem-12-biomolecules",
+  "text_cards": 27,
+  "clusters": [
+   {
+    "idea": "Chemical reactions proving the open-chain structure of glucose",
+    "cards": [
+     "008",
+     "010",
+     "011",
+     "012"
+    ],
+    "existing": "scheme",
+    "new": null
+   }
+  ],
+  "spent": 0.0127
+ },
+ "jee-chem-12-chemical-kinetics": {
+  "chapter": "jee-chem-12-chemical-kinetics",
+  "text_cards": 28,
+  "clusters": [
+   {
+    "idea": "Reaction rate definitions and graphical representation, including tangent lines for instantaneous rate and average rate over an interval.",
+    "cards": [
+     "004",
+     "006",
+     "017"
+    ],
+    "existing": "ratetangent",
+    "new": null
+   },
+   {
+    "idea": "Collision theory principles, highlighting collision frequency, energetic barriers, proper orientation requirement, and hard-sphere collisions.",
+    "cards": [
+     "062",
+     "070",
+     "073",
+     "080"
+    ],
+    "existing": "collision",
+    "new": null
+   },
+   {
+    "idea": "Arrhenius equation relationships, particularly the linear plot of ln k vs 1/T for determining activation energy.",
+    "cards": [
+     "048",
+     "058",
+     "059"
+    ],
+    "existing": "arrhenius",
+    "new": null
+   },
+   {
+    "idea": "Differences between reaction order and molecularity in rate laws, identifying overall order from exponents.",
+    "cards": [
+     "014",
+     "019",
+     "030",
+     "031"
+    ],
+    "existing": "ratelaw",
+    "new": null
+   },
+   {
+    "idea": "Integrated rate laws and half-lives for zero and first order reactions, showing linear or exponential decay.",
+    "cards": [
+     "032",
+     "034",
+     "035",
+     "038"
+    ],
+    "existing": "intrate",
+    "new": null
+   }
+  ],
+  "spent": 0.0109
+ },
+ "jee-chem-12-alcohols-phenols-and-ethers": {
+  "chapter": "jee-chem-12-alcohols-phenols-and-ethers",
+  "text_cards": 13,
+  "clusters": [],
+  "spent": 0.0049
+ },
+ "jee-chem-12-aldehydes-ketones-and-carboxylic-acids": {
+  "chapter": "jee-chem-12-aldehydes-ketones-and-carboxylic-acids",
+  "text_cards": 10,
+  "clusters": [
+   {
+    "idea": "Reaction schemes showing organic conversions",
+    "cards": [
+     "044",
+     "046",
+     "061"
+    ],
+    "existing": "nreaction",
+    "new": null
+   },
+   {
+    "idea": "Trends in physical properties and reactivity",
+    "cards": [
+     "011",
+     "013",
+     "015",
+     "017"
+    ],
+    "existing": "trend",
+    "new": null
+   }
+  ],
+  "spent": 0.0113
+ },
+ "jee-chem-12-haloalkanes-and-haloarenes": {
+  "chapter": "jee-chem-12-haloalkanes-and-haloarenes",
+  "text_cards": 26,
+  "clusters": [],
+  "spent": 0.006
+ },
+ "jee-phy-12-electric-charges-and-fields": {
+  "chapter": "jee-phy-12-electric-charges-and-fields",
+  "text_cards": 18,
+  "clusters": [
+   {
+    "idea": "Electric field lines and Gaussian surfaces around charge distributions (infinite wire, infinite sheet, spherical shell).",
+    "cards": [
+     "059",
+     "062",
+     "063",
+     "064",
+     "065",
+     "066"
+    ],
+    "existing": "field",
+    "new": null
+   },
+   {
+    "idea": "Electric dipole and properties (charges +q and -q separated by 2a, polar molecules, torque).",
+    "cards": [
+     "044",
+     "049",
+     "051"
+    ],
+    "existing": "dipole",
+    "new": null
+   }
+  ],
+  "spent": 0.0064
+ },
+ "jee-chem-11-redox-reactions": {
+  "chapter": "jee-chem-11-redox-reactions",
+  "text_cards": 19,
+  "clusters": [
+   {
+    "idea": "Reaction equation showing a displacement reaction with an explicit electron transfer or oxidation number change",
+    "cards": [
+     "051",
+     "053",
+     "054",
+     "055"
+    ],
+    "existing": "halfrxn",
+    "new": null
+   },
+   {
+    "idea": "Visualizing oxidation numbers inside molecules and summing them up to the net charge",
+    "cards": [
+     "030",
+     "033",
+     "035"
+    ],
+    "existing": "oxnum",
+    "new": null
+   },
+   {
+    "idea": "Electrochemical cell showing anode, cathode, salt bridge, and electron/current flow",
+    "cards": [
+     "075",
+     "078",
+     "079"
+    ],
+    "existing": "dgcell",
+    "new": null
+   },
+   {
+    "idea": "Displacement reactions among halogens showing the trend of oxidizing power",
+    "cards": [
+     "056",
+     "057",
+     "058"
+    ],
+    "existing": null,
+    "new": {
+     "name": "halogendisplacement",
+     "draws": "A test tube or beaker sequence showing one halogen displacing another, or a vertical trend line indicating the relative oxidizing strength of F2, Cl2, Br2, and I2.",
+     "params": {
+      "reactions": "List of strings showing the reaction equations (e.g. ['F\u2082 + 2Cl\u207b \u2192 2F\u207b + Cl\u2082'])",
+      "trend": "List of halogens in decreasing order of oxidizing power",
+      "highlight": "The specific halogen or reaction to emphasize"
+     }
+    }
+   }
+  ],
+  "spent": 0.0094
+ },
+ "jee-chem-12-coordination-compounds": {
+  "chapter": "jee-chem-12-coordination-compounds",
+  "text_cards": 17,
+  "clusters": [
+   {
+    "idea": "Draw complex formation, titration or chelation reactions using a reaction scheme diagram.",
+    "cards": [
+     "001",
+     "050",
+     "051",
+     "058"
+    ],
+    "existing": "scheme",
+    "new": null
+   },
+   {
+    "idea": "Show uses of specific complexes in biology and medicine (chelating agents, enzymes).",
+    "cards": [
+     "054",
+     "056",
+     "059",
+     "061",
+     "070",
+     "071"
+    ],
+    "existing": "ptree",
+    "new": null
+   },
+   {
+    "idea": "Limitations of VBT focusing on what it fails to explain (color, magnetic, thermodynamic stability).",
+    "cards": [
+     "038",
+     "039",
+     "049"
+    ],
+    "existing": "boxes",
+    "new": null
+   }
+  ],
+  "spent": 0.0078
+ },
+ "jee-chem-12-electrochemistry": {
+  "chapter": "jee-chem-12-electrochemistry",
+  "text_cards": 24,
+  "clusters": [],
+  "spent": 0.0064
+ },
+ "jee-phy-12-electrostatic-potential-and-capacitance": {
+  "chapter": "jee-phy-12-electrostatic-potential-and-capacitance",
+  "text_cards": 25,
+  "clusters": [
+   {
+    "idea": "Electric potential energy configuration for discrete charges in 2D",
+    "cards": [
+     "021",
+     "023",
+     "024",
+     "025"
+    ],
+    "existing": null,
+    "new": {
+     "name": "charge_config",
+     "draws": "A 2D arrangement of point charges connected by dotted lines indicating pairwise potential energy interactions, with optional labels for distances and charges.",
+     "params": {
+      "charges": "Array of objects {x, y, q_label, color}",
+      "interactions": "Array of {from_idx, to_idx, r_label} to draw connecting lines",
+      "title": "Optional title or formula string"
+     }
+    }
+   },
+   {
+    "idea": "Conductor properties in electrostatic equilibrium",
+    "cards": [
+     "038",
+     "040",
+     "042",
+     "044"
+    ],
+    "existing": null,
+    "new": {
+     "name": "conductor_electrostatics",
+     "draws": "An irregularly shaped conductor with a cavity. Shows charge distributed on the outer surface, E=0 inside, E perpendicular to surface outside, and no charge on cavity wall.",
+     "params": {
+      "show_E_inside": "boolean, false to show E=0",
+      "show_surface_charge": "boolean, true for +++ on boundary",
+      "show_E_surface": "boolean, true to show perpendicular E vectors",
+      "cavity_charge": "string label for cavity, usually '0'",
+      "labels": "Array of custom text labels with coordinates"
+     }
+    }
+   }
+  ],
+  "spent": 0.0095
+ },
+ "jee-chem-11-classification-of-elements-and-periodicity-in-properties": {
+  "chapter": "jee-chem-11-classification-of-elements-and-periodicity-in-properties",
+  "text_cards": 21,
+  "clusters": [
+   {
+    "idea": "Periodic table highlighting specific blocks, periods, or groups to show element classification and filling order",
+    "cards": [
+     "022",
+     "023",
+     "024",
+     "026"
+    ],
+    "existing": "ptable",
+    "new": null
+   },
+   {
+    "idea": "Trends in periodic properties (ionization enthalpy, electron gain enthalpy, metallic character) across periods or down groups",
+    "cards": [
+     "050",
+     "051",
+     "055",
+     "056",
+     "064"
+    ],
+    "existing": "ptrend",
+    "new": null
+   }
+  ],
+  "spent": 0.007
+ },
+ "jee-chem-12-the-d-and-f-block-elements": {
+  "chapter": "jee-chem-12-the-d-and-f-block-elements",
+  "text_cards": 30,
+  "clusters": [
+   {
+    "idea": "Reaction schemes showing formation or properties of transition metal and f-block compounds",
+    "cards": [
+     "041",
+     "043",
+     "046",
+     "057",
+     "058",
+     "059",
+     "060"
+    ],
+    "existing": "scheme",
+    "new": null
+   },
+   {
+    "idea": "Trends in oxidation states showing basicity and acidity of transition metal oxides",
+    "cards": [
+     "038",
+     "039",
+     "061"
+    ],
+    "existing": "oxides",
+    "new": null
+   },
+   {
+    "idea": "Electronic configuration visualization showing d or f block electron filling",
+    "cards": [
+     "006",
+     "050",
+     "064"
+    ],
+    "existing": "dconfig",
+    "new": null
+   }
+  ],
+  "spent": 0.0088
+ },
+ "jee-chem-12-solutions": {
+  "chapter": "jee-chem-12-solutions",
+  "text_cards": 17,
+  "clusters": [
+   {
+    "idea": "Beaker showing solid solute at the bottom and dissolved particles, with arrows indicating the rates of dissolution and crystallization to explain saturation and equilibrium.",
+    "cards": [
+     "011",
+     "012",
+     "013"
+    ],
+    "existing": null,
+    "new": {
+     "name": "disseq",
+     "draws": "A beaker containing liquid and solute particles, with a solid mass at the bottom. Reversible arrows show particles leaving (dissolution) and joining (crystallization) the solid mass, with customizable arrow thicknesses to represent relative rates.",
+     "params": {
+      "solid_size": "Size of the solid mass at the bottom (e.g., small, large)",
+      "diss_rate": "Thickness/length of the dissolution arrow",
+      "cryst_rate": "Thickness/length of the crystallization arrow",
+      "particle_count": "Number of dissolved solute particles in the liquid",
+      "labels": "Text labels for the processes or state (e.g., 'Equilibrium', 'Saturated')"
+     }
+    }
+   }
+  ],
+  "spent": 0.017
+ },
+ "jee-chem-11-some-basic-concepts-of-chemistry": {
+  "chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
+  "text_cards": 28,
+  "clusters": [
+   {
+    "idea": "Scientific notation operations (multiplication, division, addition/subtraction)",
+    "cards": [
+     "021",
+     "022",
+     "023"
+    ],
+    "existing": null,
+    "new": {
+     "name": "scinotation",
+     "draws": "A visual breakdown of scientific notation operations showing the digit terms and exponent terms being processed separately (e.g., N1 * N2 and 10^n1 * 10^n2).",
+     "params": {
+      "operation": "Type of operation: 'multiply', 'divide', 'add', 'subtract'",
+      "n1": "First digit term",
+      "e1": "First exponent",
+      "n2": "Second digit term",
+      "e2": "Second exponent",
+      "result_n": "Resulting digit term before normalization",
+      "result_e": "Resulting exponent before normalization",
+      "final_n": "Final normalized digit term",
+      "final_e": "Final normalized exponent"
+     }
+    }
+   }
+  ],
+  "spent": 0.008
  }
 }

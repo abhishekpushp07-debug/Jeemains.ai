@@ -1,0 +1,1125 @@
+{
+ "at": "2026-12-21T08:30:24.981712+00:00",
+ "chapter": "jee-phy-11-gravitation",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-gravitation",
+  "cards": 39,
+  "clusters": 39,
+  "skipped_by_model": 0,
+  "traps": 2,
+  "traps_verified": 3,
+  "traps_unresolved": 1,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "g/aₘ ≈ 3600 [teaches]: Restates part of the anchor formula directly",
+   "aatnR = g/n² [this_anchor]: General shortcut for g variation better placed under general g formula",
+   "Inside: g ∝ r [this_anchor]: Describes g's radial dependence, better under g vs r graph.",
+   "Outside: g ∝ 1/r² [this_anchor]: Describes g's radial dependence, better under g vs r graph.",
+   "U ∝ 1/r [teaches]: Pure mathematical restatement of the formula's proportionality.",
+   "Total E < 0 → In orbit [this_anchor]: Fact is about Total E, not U (which is always negative).",
+   "Total E ≥ 0 → Escape [this_anchor]: Fact is about Total E, better placed under E >= 0.",
+   "Moon ve ≈ 2.3 km/s [this_anchor]: Belongs to the Moon, not Earth's 11.2 km/s constant.",
+   "v ∝ 1/√r [teaches]: Pure proportionality restatement of the anchor formula.",
+   "E = −K = U / 2 [this_anchor]: Directly matches the dedicated energy ratio anchor."
+  ],
+  "lint_examples": [
+   "Rₘ/(RE) ≈ 60: ascii_subscript",
+   "In­te­grate dm for force: label_tile",
+   "ANCHOR G = 6.67 × 10⁻¹¹ N m²/kg²: worked_calc",
+   "Linear variation inside: label_tile",
+   "At r = RE/2, g' = g/2: ascii_subscript",
+   "In­de­pen­dent of object m: label_tile",
+   "ME ≈ 6.0 × 10²⁴ kg: ascii_subscript",
+   "ME ∝ g RE²: ascii_subscript",
+   "Uses r = RE + h: ascii_subscript",
+   "Strictly de­creas­ing with h: label_tile",
+   "h = RE → g' = g/4: ascii_subscript",
+   "Only for h << RE: ascii_subscript",
+   "Δg/g % = −(2h/(RE)) × 100: ascii_subscript",
+   "Fails for satel­lites: label_tile",
+   "State of local weight­less­ness: label_tile",
+   "gmax = (G ME)/(RE²): ascii_subscript",
+   "Valid for r > RE: ascii_subscript",
+   "In­di­cates a bound system: label_tile",
+   "Uses Su­per­po­si­tion: label_tile",
+   "vₑ = √(2GME/(RE)): ascii_subscript",
+   "In­de­pen­dent of pro­jec­tile m: label_tile",
+   "At­mos­phere leaks over time: label_tile",
+   "T in­de­pen­dent of m: label_tile",
+   "Max KE at perigee: label_tile",
+   "Max PE at apogee: label_tile",
+   "Higher r → less KE: ascii_subscript",
+   "ANCHOR τ⃗ = r⃗ × F⃗ = 0: worked_calc"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 12,
+   "fact_label_tile": 13,
+   "anchor_worked_calc": 2
+  },
+  "reject": {
+   "under_2_after_lint": 7,
+   "quote_not_verbatim": 3,
+   "under_2_after_gates": 3,
+   "tile_fit": 1,
+   "verifier_teaches": 3,
+   "verifier_this_anchor": 7,
+   "under_2_after_verify": 5
+  },
+  "trap_sources": {
+   "writer": 2
+  },
+  "card_review": [],
+  "notation": {
+   "changed": 36,
+   "canon": 6
+  },
+  "cards_already_used": 17,
+  "drafted_sets": 17,
+  "traps_proposed": 6,
+  "verified_sets": 12,
+  "qa": 1,
+  "accepted_sets": 12,
+  "spent": 0.295,
+  "ai_calls": 8,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-g-v3-004",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sym­met­ric Mass Centroid",
+    "level": 25,
+    "why": "Net gravitational force vanishes at the center of regular mass distributions due to vector cancellation."
+   },
+   "level": 25,
+   "level_reason": "Teaches vector balance and symmetry in gravitational fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-004.f1",
+     "text": "Fnet = 0 at centroid",
+     "peek": "The net gravitational force at the geometric center of a regular polygon of equal masses is zero",
+     "level": 20,
+     "level_reason": "Fundamental symmetry property in vector addition of forces.",
+     "type": "consequence",
+     "source_quote": "In a perfectly symmetric arrangement of equal masses, the net gravitational force at the geometric center (centroid) is zero.",
+     "source_card_id": "wc-phy11-g-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the central principle of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-004.f2",
+     "text": "Needs equal masses",
+     "peek": "The zero net force principle requires all masses at the vertices to be identical",
+     "level": 30,
+     "level_reason": "Crucial condition to avoid traps in symmetry problems.",
+     "type": "condition",
+     "source_quote": "If the symmetry is broken by changing even one mass, the net force becomes non-zero.",
+     "source_card_id": "wc-phy11-g-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies a necessary condition for the symmetry to hold"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-004.f3",
+     "text": "Fnet = Fre­moved",
+     "peek": "If one mass m is removed from a symmetric set, the net force equals the force of that single mass",
+     "level": 55,
+     "level_reason": "Useful superposition shortcut for 'missing mass' problems.",
+     "type": "other",
+     "source_quote": "if one mass m is added/removed, the net force is just the force of that single mass.",
+     "source_card_id": "wc-phy11-g-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a useful problem-solving shortcut for an incomplete symmetric system"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-004"
+   ],
+   "source_quotes": [
+    "In a perfectly symmetric arrangement of equal masses, the net gravitational force at the geometric center (centroid) is zero.",
+    "If the symmetry is broken by changing even one mass, the net force becomes non-zero.",
+    "if one mass m is added/removed, the net force is just the force of that single mass."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Net gravitational force vanishes at the center of regular mass distributions due to vector cancellation."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-005",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "dF = G(dm)m/r²",
+    "level": 70,
+    "why": "Calculus method required to find the force between extended, non-spherical bodies."
+   },
+   "level": 70,
+   "level_reason": "Moves beyond point masses into integral calculus for gravitation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-005.f1",
+     "text": "r is to mass element",
+     "peek": "In the integral, r is the distance from the point mass to each infinitesimal element dm",
+     "level": 65,
+     "level_reason": "Addresses the integration variable r which changes across the body.",
+     "type": "condition",
+     "source_quote": "To find the force from a large body, we sum the vector forces from every infinitesimal point-mass element",
+     "source_card_id": "wc-phy11-g-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the definition of a variable in the integral"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-005.f2",
+     "text": "Rod F = GmM/[d(L+d)]",
+     "peek": "Gravitational force between a point mass m and a rod of length L at distance d is GmM/[d(L+d)]",
+     "level": 75,
+     "level_reason": "Standard JEE result for a 1D extended mass distribution.",
+     "type": "example",
+     "source_quote": "Integration gives F = GmM / [d(L+d)] Newtons.",
+     "source_card_id": "wc-phy11-g-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a standard derived result using this integral"
+     }
+    }
+   ],
+   "lookalike_key": "grav-extended",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-005"
+   ],
+   "source_quotes": [
+    "To find the force from a large body, we sum the vector forces from every infinitesimal point-mass element",
+    "Integration gives F = GmM / [d(L+d)] Newtons."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculus method required to find the force between extended, non-spherical bodies."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-006",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = G M m / r² (r ≥ R)",
+    "level": 35,
+    "why": "The Shell Theorem allows us to treat spheres as point masses for external points."
+   },
+   "level": 35,
+   "level_reason": "Essential for understanding why planets can be treated as points.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-006.f1",
+     "text": "Acts as central point",
+     "peek": "A uniform shell attracts an external mass as if all its mass were at its geometric center",
+     "level": 25,
+     "level_reason": "Foundational simplification for celestial mechanics.",
+     "type": "consequence",
+     "source_quote": "A uniform spherical shell attracts an external point mass as if the shell's entire mass were concentrated at its geometric center.",
+     "source_card_id": "wc-phy11-g-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical meaning of the theorem"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-006.f2",
+     "text": "r is center distance",
+     "peek": "The distance r must be measured from the center of the shell, not its surface",
+     "level": 30,
+     "level_reason": "Corrects a common student mistake regarding distance measurement.",
+     "type": "condition",
+     "source_quote": "r is the distance from the shell's center (r > R).",
+     "source_card_id": "wc-phy11-g-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the reference point for the distance variable"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-006.f3",
+     "text": "Perp com­po­nents cancel",
+     "peek": "Force components perpendicular to the line joining the centers cancel due to symmetry",
+     "level": 50,
+     "level_reason": "Explains the vector reasoning behind the Shell Theorem.",
+     "type": "cause",
+     "source_quote": "The components of force perpendicular to the line connecting the center and the point mass cancel out perfectly",
+     "source_card_id": "wc-phy11-g-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the mechanism of symmetry in the derivation"
+     }
+    }
+   ],
+   "lookalike_key": "shell-theorem",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-006"
+   ],
+   "source_quotes": [
+    "A uniform spherical shell attracts an external point mass as if the shell's entire mass were concentrated at its geometric center.",
+    "r is the distance from the shell's center (r > R).",
+    "The components of force perpendicular to the line connecting the center and the point mass cancel out perfectly"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Shell Theorem allows us to treat spheres as point masses for external points."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-010",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "g = G Mₑ / Rₑ²",
+    "level": 20,
+    "why": "Defines the acceleration due to gravity on a planet's surface."
+   },
+   "level": 20,
+   "level_reason": "Core definition of surface gravity used in almost all mechanics problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-010.f1",
+     "text": "Value ≈ 9.8 m/s²",
+     "peek": "The approximate value of acceleration due to gravity at Earth's surface is 9.8 m/s²",
+     "level": 10,
+     "level_reason": "Standard constant for terrestrial physics.",
+     "type": "value",
+     "source_quote": "This value is approximately 9.8 m/s² at the surface.",
+     "source_card_id": "wc-phy11-g-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the standard numerical value for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-010.f2",
+     "text": "2M & 2R → g/2",
+     "peek": "Doubling a planet's mass and radius results in half the surface gravity",
+     "level": 40,
+     "level_reason": "Testing proportionality understanding of the g formula.",
+     "type": "consequence",
+     "source_quote": "If you double the planet's mass and double its radius, g becomes half.",
+     "source_card_id": "wc-phy11-g-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows proportional scaling based on the formula"
+     }
+    }
+   ],
+   "lookalike_key": "grav-G-vs-g",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-010"
+   ],
+   "source_quotes": [
+    "This value is approximately 9.8 m/s² at the surface.",
+    "If you double the planet's mass and double its radius, g becomes half."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the acceleration due to gravity on a planet's surface."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-015",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "g at Earth's center",
+    "level": 20,
+    "why": "Explains why gravity vanishes at the geometric center of a symmetric mass."
+   },
+   "level": 20,
+   "level_reason": "Fundamental property of gravitational fields in spherical distributions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-015.f1",
+     "text": "g = 0 at center",
+     "peek": "At the center of the Earth, the net gravitational acceleration is exactly zero.",
+     "level": 15,
+     "level_reason": "Basic application of the depth formula for gravity.",
+     "type": "value",
+     "source_quote": "Substituting d = RE into the depth formula g(d) = g(1 - d/RE), we get g = 0.",
+     "source_card_id": "wc-phy11-g-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the key value at the given location"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-015.f2",
+     "text": "Net force is zero",
+     "peek": "Due to spherical symmetry, the net gravitational force on any object at the center is zero.",
+     "level": 25,
+     "level_reason": "Conceptual understanding of vector cancellation in symmetric bodies.",
+     "type": "consequence",
+     "source_quote": "Consequently, the net gravitational force on any object placed at the center is zero.",
+     "source_card_id": "wc-phy11-g-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical reason for the zero value"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-015"
+   ],
+   "source_quotes": [
+    "Substituting d = RE into the depth formula g(d) = g(1 - d/RE), we get g = 0.",
+    "Consequently, the net gravitational force on any object placed at the center is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why gravity vanishes at the geometric center of a symmetric mass."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-018",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W = GMₑ m (1/r₁ − 1/r₂)",
+    "level": 50,
+    "why": "Calculates work done moving masses between two points in a 1/r² field."
+   },
+   "level": 50,
+   "level_reason": "Advanced alternative to mgh for large scale displacements.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-018.f1",
+     "text": "Depends on r₁ and r₂ only",
+     "peek": "Work done depends only on the initial and final radial distances from the center.",
+     "level": 35,
+     "level_reason": "Focuses on the conservative nature of the gravitational field.",
+     "type": "consequence",
+     "source_quote": "The result of this integration shows that work depends only on the initial and final radial distances.",
+     "source_card_id": "wc-phy11-g-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that work is path-independent."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-018.f2",
+     "text": "Integral of 1/r² force",
+     "peek": "The work formula is derived by integrating the variable force F = GMm/r².",
+     "level": 60,
+     "level_reason": "Calculus-based origin of the work-energy relation in gravity.",
+     "type": "cause",
+     "source_quote": "we must integrate the variable force F = GMₑm/r² over the displacement from r₁ to r₂.",
+     "source_card_id": "wc-phy11-g-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the origin of the work formula via integration."
+     }
+    }
+   ],
+   "lookalike_key": "grav-work",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-018"
+   ],
+   "source_quotes": [
+    "The result of this integration shows that work depends only on the initial and final radial distances.",
+    "we must integrate the variable force F = GMₑm/r² over the displacement from r₁ to r₂."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates work done moving masses between two points in a 1/r² field."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-023",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "System Potential Energy",
+    "level": 45,
+    "why": "Principles for calculating total energy in multi-body configurations."
+   },
+   "level": 45,
+   "level_reason": "Extends two-body concepts to complex mass distributions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-023.f1",
+     "text": "N(N−1)/2 pairs in system",
+     "peek": "For a system of N masses, one must sum the interaction of all unique pairs.",
+     "level": 65,
+     "level_reason": "Combinatorial counting requirement for multi-body problems.",
+     "type": "other",
+     "source_quote": "For N masses, there are N(N-1)/2 pairs. Ensure you don't miss any or double-count.",
+     "source_card_id": "wc-phy11-g-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the correct combinatorial count of interaction pairs."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-023.f2",
+     "text": "U = U₁₂ + U₁₃ + U₂₃",
+     "peek": "For three masses, the total energy is the sum of interactions between each pair.",
+     "level": 30,
+     "level_reason": "Standard case example for 3-body systems.",
+     "type": "example",
+     "source_quote": "For a system of three masses m₁, m₂, and m₃, the total PE is U = U₁₂ + U₁₃ + U₂₃.",
+     "source_card_id": "wc-phy11-g-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a concrete teaching example of superposition for 3 masses."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-023"
+   ],
+   "source_quotes": [
+    "For N masses, there are N(N-1)/2 pairs. Ensure you don't miss any or double-count.",
+    "For a system of three masses m₁, m₂, and m₃, the total PE is U = U₁₂ + U₁₃ + U₂₃."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Principles for calculating total energy in multi-body configurations."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-027",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "11.2 km/s",
+    "level": 20,
+    "why": "The characteristic value for Earth's escape barrier."
+   },
+   "level": 20,
+   "level_reason": "Practical values used in planetary physics problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-027.f1",
+     "text": "Earth (Vi)min ≈ 11.2 km/s",
+     "peek": "Objects must reach 11.2 km/s to leave Earth without further thrust.",
+     "level": 15,
+     "level_reason": "Standard numerical constant for Earth ballistics.",
+     "type": "value",
+     "source_quote": "(Vᵢ)min ≈ 11.2 km/s",
+     "source_card_id": "wc-phy11-g-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the constant explicitly as Earth's escape velocity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-027.f2",
+     "text": "Drops as altitude h rises",
+     "peek": "The required escape speed decreases as the starting height above Earth increases.",
+     "level": 45,
+     "level_reason": "Depth of understanding regarding height dependence.",
+     "type": "consequence",
+     "source_quote": "the required speed √(2GM/(RE+h)) is smaller at greater h.",
+     "source_card_id": "wc-phy11-g-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the altitude dependence of the required escape speed."
+     }
+    }
+   ],
+   "lookalike_key": "escape-velocity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-027"
+   ],
+   "source_quotes": [
+    "(Vᵢ)min ≈ 11.2 km/s",
+    "the required speed √(2GM/(RE+h)) is smaller at greater h."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The characteristic value for Earth's escape barrier."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-028",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Moon's At­mos­phere",
+    "level": 30,
+    "why": "Explains why the Moon and small asteroids are airless despite having gravity."
+   },
+   "level": 30,
+   "level_reason": "Basics of kinetic theory applied to planetary escape speeds.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-028.f1",
+     "text": "ve, moon ≈ 2.3 km/s",
+     "peek": "The escape speed on the Moon is only 2.3 km/s.",
+     "level": 25,
+     "level_reason": "Standard physical constant for the Moon's gravity.",
+     "type": "value",
+     "source_quote": "The escape speed on the Moon is only 2.3 km/s, nearly five times smaller than Earth's.",
+     "source_card_id": "wc-phy11-g-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific value for the Moon's escape velocity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-028.f2",
+     "text": "vthermal > 2.3 km/s → escape",
+     "peek": "Gas molecules escape if their thermal speeds exceed the Moon's escape speed.",
+     "level": 35,
+     "level_reason": "Relates molecular speed to macroscopic atmospheric loss.",
+     "type": "condition",
+     "source_quote": "thermal speeds of many gas molecules (like oxygen or nitrogen) easily exceed 2.3 km/s. Consequently, these molecules fly off",
+     "source_card_id": "wc-phy11-g-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the condition for atmosphere escape."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-028"
+   ],
+   "source_quotes": [
+    "The escape speed on the Moon is only 2.3 km/s, nearly five times smaller than Earth's.",
+    "thermal speeds of many gas molecules (like oxygen or nitrogen) easily exceed 2.3 km/s. Consequently, these molecules fly off"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why the Moon and small asteroids are airless despite having gravity."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-030",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = √(G Mₑ / r)",
+    "level": 40,
+    "why": "Determines the speed required for a satellite to stay in a circular orbit."
+   },
+   "level": 40,
+   "level_reason": "Core orbital velocity formula for circular motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-030.f1",
+     "text": "v is in­de­pen­dent of m",
+     "peek": "The orbital speed is independent of the satellite's own mass.",
+     "level": 35,
+     "level_reason": "Key independence property often tested in JEE.",
+     "type": "consequence",
+     "source_quote": "expression v = √(GME / (RE + h)) shows that the speed is independent of the satellite's own mass m.",
+     "source_card_id": "wc-phy11-g-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies independence of satellite mass."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-g-v3-006",
+      "correction": "Gravitational force depends on both masses; orbital speed depends only on the central mass."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-030.f2",
+     "text": "v is ⊥ to radius vector",
+     "peek": "Velocity is always perpendicular to the radius vector at every point in a circular orbit.",
+     "level": 30,
+     "level_reason": "Directional property of circular orbital motion.",
+     "type": "condition",
+     "source_quote": "velocity is always perpendicular to the radius vector at every point in a circular orbit.",
+     "source_card_id": "wc-phy11-g-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the geometric direction of orbital velocity."
+     }
+    }
+   ],
+   "lookalike_key": "orbital-dynamics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-030"
+   ],
+   "source_quotes": [
+    "expression v = √(GME / (RE + h)) shows that the speed is independent of the satellite's own mass m.",
+    "velocity is always perpendicular to the radius vector at every point in a circular orbit."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the speed required for a satellite to stay in a circular orbit."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-038",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "E = −G Mₑ m / 2a",
+    "level": 60,
+    "why": "Generalizes total energy for elliptical orbits using the semi-major axis."
+   },
+   "level": 60,
+   "level_reason": "Extends circular mechanics to elliptical orbits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-038.f1",
+     "text": "a = (Rp + Ra) / 2",
+     "peek": "The semi-major axis 'a' is the average of the perigee and apogee distances.",
+     "level": 50,
+     "level_reason": "Definition of the geometric parameter used in energy.",
+     "type": "value",
+     "source_quote": "semi-major axis 'a', which is the average of the closest (perigee) and farthest (apogee) distances.",
+     "source_card_id": "wc-phy11-g-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to calculate the semi-major axis parameter."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-038.f2",
+     "text": "E depends only on a",
+     "peek": "Total mechanical energy in an elliptical orbit depends only on the semi-major axis 'a'.",
+     "level": 65,
+     "level_reason": "Distinguishes 'a' from instantaneous 'r' in ellipses.",
+     "type": "consequence",
+     "source_quote": "total mechanical energy in such an orbit depends only on the semi-major axis 'a'",
+     "source_card_id": "wc-phy11-g-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies that eccentricity does not affect total energy."
+     }
+    }
+   ],
+   "lookalike_key": "satellite-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-038"
+   ],
+   "source_quotes": [
+    "semi-major axis 'a', which is the average of the closest (perigee) and farthest (apogee) distances.",
+    "total mechanical energy in such an orbit depends only on the semi-major axis 'a'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Generalizes total energy for elliptical orbits using the semi-major axis."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-042",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Binding Energy",
+    "level": 55,
+    "why": "Minimum energy required to completely remove a satellite from its orbit."
+   },
+   "level": 55,
+   "level_reason": "Calculates energy needed for escape from a bound state.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-042.f1",
+     "text": "Escape energy = |Etotal|",
+     "peek": "The energy required to liberate a satellite is equal to the magnitude of its total mechanical energy.",
+     "level": 50,
+     "level_reason": "Definition of binding energy.",
+     "type": "value",
+     "source_quote": "minimum energy required to liberate the satellite is exactly the magnitude of its current total energy",
+     "source_card_id": "wc-phy11-g-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the defining relationship of binding energy."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-g-v3-027",
+      "correction": "Binding energy is the required joules; 11.2 km/s is the required speed for Earth."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-042.f2",
+     "text": "Etotal = 0 at infinity",
+     "peek": "To escape to infinity, the satellite's total energy must reach at least zero.",
+     "level": 45,
+     "level_reason": "Boundary condition for escape.",
+     "type": "condition",
+     "source_quote": "To 'escape' to infinity, its total energy must reach at least zero.",
+     "source_card_id": "wc-phy11-g-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the reference point condition for escape."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-042"
+   ],
+   "source_quotes": [
+    "minimum energy required to liberate the satellite is exactly the magnitude of its current total energy",
+    "To 'escape' to infinity, its total energy must reach at least zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Minimum energy required to completely remove a satellite from its orbit."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-6fceb0b6-c20b-",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of g at Earth's centre",
+    "level": 25,
+    "why": "At centre d = R, so gd = g(1−R/R) = 0"
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-6fceb0b6-c20b-.a",
+     "text": "Zero",
+     "peek": "Value of g at Earth's centre",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Zero",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "6fceb0b6-c20b-4c86-88ef-814cced2bbdf"
+   ],
+   "source_quotes": [
+    "Value of g at Earth's centre",
+    "Zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "At centre d = R, so gd = g(1−R/R) = 0"
+  }
+ ],
+ "import": {
+  "batch_id": "b-8f84e74ea554",
+  "at": "2026-12-21T08:30:24.966495+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 12,
+  "imported": 12,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-gravitation",
+    "set_count": 30,
+    "content_ceiling": 70,
+    "content_hash": "sha256:c26336fda586afac7e0d8845f4af0422e82cd00ac43c570c068272b903c50874"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-991e7af61333",
+   "at": "2026-12-21T08:30:24.977189+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 0,
+   "rejected": [
+    {
+     "set_id": "mq-6fceb0b6-c20b-",
+     "chapter_id": "jee-phy-11-gravitation",
+     "reasons": [
+      "lint: ['question_blank']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-11-gravitation",
+     "set_count": 30,
+     "content_ceiling": 70,
+     "content_hash": "sha256:c26336fda586afac7e0d8845f4af0422e82cd00ac43c570c068272b903c50874"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

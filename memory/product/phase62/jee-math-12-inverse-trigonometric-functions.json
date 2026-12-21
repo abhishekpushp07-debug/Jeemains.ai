@@ -3844,11 +3844,9 @@
    "caption": "Domain of f⁻¹ is the range of f"
   },
   "wc-math12-itf-v3-004": {
-   "family": "flow",
-   "steps": [
-    "Principal Value Range of Inverse Trig Functions",
-    "The range of f⁻¹ is the restricted domain of f"
-   ]
+   "family": "invtrig",
+   "fn": "acos",
+   "x": -0.5
   },
   "wc-math12-itf-v3-005": {
    "family": "flow",
@@ -3907,12 +3905,12 @@
    "family": "graph",
    "x": {
     "label": "x",
-    "min": -2,
-    "max": 2
+    "min": -1.5,
+    "max": 1.5
    },
    "y": {
     "label": "y",
-    "min": -2,
+    "min": -1,
     "max": 2
    },
    "curves": [
@@ -3923,21 +3921,24 @@
     {
      "fn": "asin(x)",
      "label": "sin⁻¹ x"
+    },
+    {
+     "fn": "x",
+     "label": "y=x"
     }
    ],
    "points": [
     {
-     "x": 1.57,
-     "y": 1,
-     "label": "(π/2, 1)"
+     "x": 1.047,
+     "y": 0.866,
+     "label": "(π/3, 0.866)"
     },
     {
-     "x": 1,
-     "y": 1.57,
-     "label": "(1, π/2)"
+     "x": 0.866,
+     "y": 1.047,
+     "label": "(0.866, π/3)"
     }
-   ],
-   "caption": "If (a,b) is on sin x, (b,a) is on sin⁻¹ x"
+   ]
   },
   "wc-math12-itf-v3-013": {
    "family": "invtrig",
@@ -3991,11 +3992,20 @@
    "caption": "Principal value of cos⁻¹(-0.5) in [0, π]"
   },
   "wc-math12-itf-v3-017": {
-   "family": "flow",
-   "steps": [
-    "Secondary Branches of cos⁻¹ x",
-    "represent secondary branches of the inverse function"
-   ]
+   "family": "numline",
+   "intervals": [
+    [
+     0,
+     3.141,
+     "[]"
+    ],
+    [
+     3.141,
+     6.283,
+     "[]"
+    ]
+   ],
+   "inequality": "Principal [0, π] vs Secondary [π, 2π]"
   },
   "wc-math12-itf-v3-018": {
    "family": "fplot",
@@ -4114,11 +4124,20 @@
    "caption": "Principal value branch of sec⁻¹ x"
   },
   "wc-math12-itf-v3-028": {
-   "family": "flow",
-   "steps": [
-    "sec⁻¹ x is undefined for values between -1 and 1",
-    "the equation has no real solutions"
-   ]
+   "family": "numline",
+   "intervals": [
+    [
+     "-inf",
+     -1,
+     "(]"
+    ],
+    [
+     1,
+     "inf",
+     "[)"
+    ]
+   ],
+   "inequality": "|x| ≥ 1"
   },
   "wc-math12-itf-v3-029": {
    "family": "flow",
@@ -4273,18 +4292,32 @@
    ]
   },
   "wc-math12-itf-v3-046": {
-   "family": "flow",
-   "steps": [
-    "Sign Preservation in sin⁻¹ x and csc⁻¹ x",
-    "sin⁻¹(-x) = -sin⁻¹ x"
+   "family": "mapping",
+   "A": [
+    -0.5,
+    0.5
+   ],
+   "B": [
+    "-π/6",
+    "π/6"
+   ],
+   "pairs": [
+    [
+     -0.5,
+     "-π/6"
+    ],
+    [
+     0.5,
+     "π/6"
+    ]
    ]
   },
   "wc-math12-itf-v3-047": {
-   "family": "flow",
-   "steps": [
-    "Non-negativity of cos⁻¹ x and sec⁻¹ x",
-    "cos⁻¹ x and sec⁻¹ x never yield negative values"
-   ]
+   "family": "invtrig",
+   "fn": "acos",
+   "x": -0.5,
+   "note": "Non-negativity of cos⁻¹ x and sec⁻¹ x",
+   "seed": 46
   },
   "wc-math12-itf-v3-048": {
    "family": "numline",
@@ -4558,16 +4591,12 @@
    ]
   },
   "wc-math12-itf-v3-073": {
-   "family": "flow",
-   "steps": [
-    "Handling sin⁻¹ in the Second Quadrant",
-    "However, we know sin x = sin(π - x)"
-   ]
+   "family": "unitcircle",
+   "deg": 120
   },
   "wc-math12-itf-v3-074": {
    "family": "unitcircle",
-   "deg": 300,
-   "caption": "cos(300°) = cos(360°-300°) in fourth quadrant"
+   "deg": 300
   },
   "wc-math12-itf-v3-075": {
    "family": "flow",
@@ -4592,11 +4621,8 @@
    ]
   },
   "wc-math12-itf-v3-078": {
-   "family": "flow",
-   "steps": [
-    "Validity of Inverse Trig Relations: Checking Domain and PVB",
-    "sin⁻¹(sin x) = x, x ∈ [-π/2, π/2]"
-   ]
+   "family": "unitcircle",
+   "deg": 108
   },
   "wc-math12-itf-v3-079": {
    "family": "flow",
@@ -4604,6 +4630,209 @@
     "Adding tan⁻¹x and tan⁻¹y: The xy > 1 Condition",
     "tan⁻¹x + tan⁻¹y = π + tan⁻¹(x+y)/(1-xy)"
    ]
+  },
+  "wc-math12-itf-v3-087": {
+   "family": "vecalg",
+   "kind": "magnitude",
+   "a": [
+    0.951,
+    0.309,
+    0
+   ]
+  },
+  "wc-math12-itf-v3-089": {
+   "family": "invtrig",
+   "fn": "asin",
+   "x": 0.5,
+   "note": "Calculus Utility of Inverse Trigonometric",
+   "seed": 77
+  },
+  "wc-math12-itf-v3-094": {
+   "family": "invtrig",
+   "fn": "asin",
+   "x": 0.8
+  },
+  "wc-math12-itf-v3-096": {
+   "family": "trigplot",
+   "fn": "tan",
+   "A": 1,
+   "B": 1,
+   "C": 0,
+   "note": "Domain of the Tangent Function: R - (2n+1)π/2",
+   "seed": 84
+  },
+  "wc-math12-itf-v3-097": {
+   "family": "trigplot",
+   "fn": "tan",
+   "A": 1,
+   "B": 1,
+   "C": 0,
+   "note": "Undefined Nature of Tangent at Odd Multiples",
+   "seed": 16
+  },
+  "wc-math12-itf-v3-098": {
+   "family": "invtrig",
+   "fn": "atan",
+   "x": -1
+  },
+  "wc-math12-itf-v3-091": {
+   "family": "mapping",
+   "A": [
+    "-π/2",
+    "π/6",
+    "π/2"
+   ],
+   "B": [
+    "-1",
+    "0.5",
+    "1"
+   ],
+   "pairs": [
+    [
+     "-π/2",
+     "-1"
+    ],
+    [
+     "π/6",
+     "0.5"
+    ],
+    [
+     "π/2",
+     "1"
+    ]
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math12-itf-v3-004",
+   "wc-math12-itf-v3-012",
+   "wc-math12-itf-v3-017",
+   "wc-math12-itf-v3-046",
+   "wc-math12-itf-v3-047",
+   "wc-math12-itf-v3-073",
+   "wc-math12-itf-v3-074",
+   "wc-math12-itf-v3-078",
+   "wc-math12-itf-v3-087",
+   "wc-math12-itf-v3-089",
+   "wc-math12-itf-v3-094",
+   "wc-math12-itf-v3-096",
+   "wc-math12-itf-v3-097",
+   "wc-math12-itf-v3-098",
+   "wc-math12-itf-v3-028",
+   "wc-math12-itf-v3-091"
+  ],
+  "unresolved": {
+   "wc-math12-itf-v3-005": [
+    "label (120, 123, 160, 141) touches a line"
+   ],
+   "wc-math12-itf-v3-010": [
+    "judge: Diagram shows y = sin(x) instead of secondary branches of arcsine function."
+   ],
+   "wc-math12-itf-v3-025": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-027": [
+    "judge: Diagram shows arccos(1/x) graph instead of sec^(-1) x principal branch and example."
+   ],
+   "wc-math12-itf-v3-029": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-031": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-032": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-033": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-034": [
+    "judge: The number line incorrectly plots range values on an input domain axis, confusing angles with x."
+   ],
+   "wc-math12-itf-v3-039": [
+    "judge: The graph shows a flat horizontal line instead of the increasing tan⁻¹ x curve."
+   ],
+   "wc-math12-itf-v3-040": [
+    "judge: Graph shape and labels show asin(x) instead of inverse trigonometric functions sin⁻¹(x) and tan⁻¹(x)."
+   ],
+   "wc-math12-itf-v3-041": [
+    "judge: Graph shows incorrect curves and labels for inverse cosine symmetry properties."
+   ],
+   "wc-math12-itf-v3-042": [
+    "judge: Diagram shows regular sin(x) and cos(x) functions, not inverse trigonometric functions."
+   ],
+   "wc-math12-itf-v3-044": [
+    "judge: Graph shows a removable discontinuity, completely unrelated to cot⁻¹ x limit."
+   ],
+   "wc-math12-itf-v3-045": [
+    "judge: The label contains typos like 'asin(x)+acos(x)' instead of inverse functions."
+   ],
+   "wc-math12-itf-v3-056": [
+    "judge: Diagram shows tan\\u207b\\u00b9x graph, but card is about cot\\u207b\\u00b9x."
+   ],
+   "wc-math12-itf-v3-064": [
+    "text family again"
+   ],
+   "wc-math12-itf-v3-065": [
+    "text family again"
+   ],
+   "wc-math12-itf-v3-066": [
+    "judge: The graph shows a straight line, but y = sin\\u207b\\u00b9(2x\\u221a(1-x\\u00b2)) is non-linear outside [-1/\\u221a2, 1/\\u221"
+   ],
+   "wc-math12-itf-v3-067": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-068": [
+    "judge: Diagram shows general tan⁻¹ graph instead of the specific trigonometric simplification identity requested."
+   ],
+   "wc-math12-itf-v3-069": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-072": [
+    "detarea cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-075": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-076": [
+    "judge: Diagram shows arcsin equation roots, not the card's tan^-1 conversion and addition formula method."
+   ],
+   "wc-math12-itf-v3-077": [
+    "judge: Diagram shows tan^-1 x graph instead of the sin^-1(1-x) equation."
+   ],
+   "wc-math12-itf-v3-079": [
+    "judge: Diagram shows unrelated trigonometric function graph instead of inverse tangent addition formula."
+   ],
+   "wc-math12-itf-v3-080": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-081": [
+    "no spec"
+   ],
+   "wc-math12-itf-v3-082": [
+    "text family again"
+   ],
+   "wc-math12-itf-v3-083": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-084": [
+    "vectors cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-085": [
+    "unitcircle cannot draw this idea"
+   ],
+   "wc-math12-itf-v3-088": [
+    "text family again"
+   ],
+   "wc-math12-itf-v3-090": [
+    "judge: The diagram shows a sine wave instead of the cosecant function."
+   ],
+   "wc-math12-itf-v3-092": [
+    "label (107, 123, 173, 141) touches a line",
+    "label (111, 167, 169, 185) touches a line"
+   ]
+  },
+  "stopped": null
  }
 }

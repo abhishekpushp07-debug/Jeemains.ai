@@ -1,0 +1,116 @@
+{
+"specs": {
+"At 298 K, oxygen has a Henry’s law constant (KH) of 3.30 × 10^7 mm.": {
+"family": "henry",
+"KH": [
+33000000.0
+],
+"caption": "Henry's Law plot for Oxygen in water at 298 K"
+},
+"At x_acetone 11.8, partial pressures are p_acetone 54.9 and p_chloroform 548.1 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_acetone",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"curves": [
+{
+"fn": "465*x",
+"label": "p_acetone (ideal)"
+},
+{
+"fn": "621*(1-x)",
+"label": "p_chloroform (ideal)"
+},
+{
+"fn": "621-156*x",
+"label": "P_total"
+}
+],
+"points": [
+{
+"x": 0.118,
+"y": 54.9,
+"label": "p_acetone"
+},
+{
+"x": 0.118,
+"y": 548.1,
+"label": "p_chloroform"
+}
+],
+"caption": "Vapour pressure of Acetone-Chloroform mixture"
+},
+"At 298 K, Henry’s law constant for CO2 in water is 1.67×10^8 Pa.": {
+"family": "henry",
+"KH": [
+167000000.0
+],
+"caption": "Henry's Law plot for CO2 in water at 298 K"
+},
+"At 303 K, Henry's Law Constant (KH) for N2 is 88.84 kbar.": {
+"family": "henry",
+"KH": [
+88.84
+],
+"caption": "Henry's Law plot for N2 in water at 303 K"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 6,
+"code_ok": 5,
+"judged_ok": 4,
+"ideas": 18,
+"template_coverage_after": 0.222
+},
+"why": {},
+"figplan": {
+"The degree of association of benzoic acid in benzene is calculated as 99.2%.": "concept",
+"At 300 K, the vapour pressure of pure benzene is 50.71 mm Hg.": "photo:benzene liquid",
+"At 300 K, the vapour pressure of pure toluene is 32.06 mm Hg.": "photo:toluene liquid",
+"At 298 K, oxygen has a Henry’s law constant (KH) of 3.30 × 10^7 mm.": "henry",
+"At 298 K, nitrogen has a Henry’s law constant (KH) of 6.51 × 10^7 mm.": "henry",
+"Under the specified 1.40 problem condition, the van't Hoff factor (i) for CaCl2 is 2.47.": "concept",
+"At x_acetone 11.8, partial pressures are p_acetone 54.9 and p_chloroform 548.1 mm Hg.": "graph",
+"At x_acetone 23.4, partial pressures are p_acetone 110.1 and p_chloroform 469.4 mm Hg.": "graph",
+"At x_acetone 36.0, partial pressures are p_acetone 202.4 and p_chloroform 359.7 mm Hg.": "graph",
+"At x_acetone 50.8, partial pressures are p_acetone 322.7 and p_chloroform 257.7 mm Hg.": "graph",
+"At x_acetone 58.2, partial pressures are p_acetone 405.9 and p_chloroform 193.6 mm Hg.": "graph",
+"At x_acetone 64.5, partial pressures are p_acetone 454.1 and p_chloroform 161.2 mm Hg.": "graph",
+"At x_acetone 72.1, partial pressures are p_acetone 521.1 and p_chloroform 120.7 mm Hg.": "graph",
+"Intext 1.5 results: molality is 1.5 mol/kg and molarity is 1.45 mol/L.": "concept",
+"The vapour pressure value calculated in NCERT Intext 1.12 result is 30.96 Pa.": "concept",
+"Solute molar mass M2 is calculated using (p1° - p1) / p1° = (w2 * M1) / (M2 * w1).": "concept",
+"At 298 K, the vapour pressure of pure water is 23.8 mm Hg.": "photo:water flask",
+"H2S is a toxic gas with a rotten egg smell used for qualitative analysis.": "photo:rotten egg",
+"At 298 K, Henry’s law constant for CO2 in water is 1.67×10^8 Pa.": "henry",
+"Soda water is packed under 2.5 atm CO2 pressure at 298 K.": "photo:soda bottle",
+"Assuming p1^0 < p2^0, the minimum ptotal is p1^0 and the maximum is p2^0.": "concept",
+"Scuba tank air contains 11.7% helium, 56.2% nitrogen, and 32.1% oxygen.": "photo:scuba tank",
+"At 293 K, Henry's Law Constant (KH) for H2 is 69.16 kbar.": "henry",
+"At 293 K, Henry's Law Constant (KH) for N2 is 76.48 kbar.": "henry",
+"At 303 K, Henry's Law Constant (KH) for N2 is 88.84 kbar.": "henry",
+"At 293 K, Henry's Law Constant (KH) for O2 is 34.86 kbar.": "henry",
+"At 303 K, Henry's Law Constant (KH) for O2 is 46.82 kbar.": "henry",
+"At 298 K, Henry's Law Constant (KH) for Argon is 40.3 kbar.": "henry",
+"At 298 K, Henry's Law Constant (KH) for CO2 is 1.67 kbar.": "henry",
+"At 298 K, Henry's Law Constant (KH) for Methane is 0.413 kbar.": "henry",
+"In 1886, Francois Marte Raoult defined the quantitative relationship between partial pressures and mole fractions.": "photo:Francois Raoult",
+"A litre of sea water contains about 6 × 10^–3 g of dissolved oxygen (O2).": "photo:sea water",
+"Dissolved oxygen in sea water is expressed as 5.8 g per 10^6 g or 5.8 ppm.": "concept",
+"Solubility depends on the nature of solute and solvent, temperature, and pressure.": "concept",
+"Oxygen dissolved in water is a liquid solution containing gas solute and liquid solvent.": "photo:bubbles in water",
+"Ethanol dissolved in water is a liquid solution containing liquid solute and liquid solvent.": "photo:ethanol flask",
+"Glucose dissolved in water is a liquid solution containing solid solute and liquid solvent.": "photo:glucose powder",
+"Copper dissolved in gold is a solid solution containing solid solute and solid solvent.": "photo:gold jewelry",
+"Solution composition can be described by expressing its concentration qualitatively or quantitatively.": "concept",
+"Commercial bleaching solution contains 3.62 mass percentage of sodium hypochlorite in water.": "photo:bleach bottle"
+}
+}

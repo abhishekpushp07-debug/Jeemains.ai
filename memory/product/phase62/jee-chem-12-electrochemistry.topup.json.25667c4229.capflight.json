@@ -1,0 +1,422 @@
+{
+"specs": {
+"The overall corrosion reaction combines iron oxidation and oxygen reduction in the presence of H⁺.": {
+"family": "halfrxn",
+"ox": [
+"Fe",
+"Fe²⁺",
+2
+],
+"red": [
+"O₂",
+"H₂O",
+4
+],
+"caption": "Combined redox reaction of iron corrosion"
+},
+"The standard cell potential (E°cell) calculated for the overall iron corrosion process is 1.67 V.": {
+"family": "cell",
+"anode": "Fe",
+"cathode": "Pt(O₂)",
+"E_anode": -0.44,
+"E_cathode": 1.23,
+"caption": "Electrochemical cell potential of corrosion"
+},
+"Charging reverses the reaction, converting PbSO₄ on the anode back into metallic lead (Pb).": {
+"family": "apparatus",
+"kind": "electrolysis",
+"caption": "Lead-acid battery charging process"
+},
+"Fuel cells are highly efficient, converting chemical energy directly to electricity with ~70% efficiency.": {
+"family": "graph",
+"x": {
+"label": "Method",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Efficiency (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 70,
+"label": "Fuel Cell"
+}
+],
+"caption": "Energy efficiency of a fuel cell"
+},
+"At 0.025 mol/L, methanoic acid (HCOOH) exhibits a molar conductivity of 46.1 S cm² mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "√c (mol/L)⁰·⁵",
+"min": 0,
+"max": 0.2
+},
+"y": {
+"label": "Λm (S cm²/mol)",
+"min": 0,
+"max": 500
+},
+"points": [
+{
+"x": 0.158,
+"y": 46.1,
+"label": "HCOOH"
+}
+],
+"caption": "Molar conductivity of 0.025 M methanoic acid"
+},
+"The limiting molar conductivity (λ⁰) for H⁺ ions at infinite dilution is 349.6 S cm² mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "√c",
+"min": 0,
+"max": 0.1
+},
+"y": {
+"label": "λ (S cm²/mol)",
+"min": 300,
+"max": 400
+},
+"points": [
+{
+"x": 0,
+"y": 349.6,
+"label": "λ⁰(H⁺)"
+}
+],
+"caption": "Limiting molar conductivity of H⁺"
+},
+"Materials such as glass and ceramics are insulators characterized by extremely low electrical conductivity.": {
+"family": "graph",
+"x": {
+"label": "Material",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "log σ (S/m)",
+"min": -20,
+"max": 0
+},
+"bars": [
+{
+"x": 1,
+"y": -16,
+"label": "Glass"
+}
+],
+"caption": "Extremely low conductivity of glass"
+},
+"At 298.15 K, pure water has a very low conductivity of 3.5 × 10⁻⁵ S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 273,
+"max": 323
+},
+"y": {
+"label": "σ (10⁻⁵ S/m)",
+"min": 0,
+"max": 10
+},
+"points": [
+{
+"x": 298.15,
+"y": 3.5,
+"label": "Pure H₂O"
+}
+],
+"caption": "Electrical conductivity of pure water"
+},
+"Metallic sodium has a measured electrical conductivity of 2.1 × 10³ S m⁻¹ at 298 K.": {
+"family": "graph",
+"x": {
+"label": "Metal",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "σ (10³ S/m)",
+"min": 0,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 2.1,
+"label": "Na"
+}
+],
+"caption": "Electrical conductivity of sodium"
+},
+"Copper is a superior conductor with a conductivity of 5.9 × 10³ S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Metal",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "σ (10³ S/m)",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 5.9,
+"label": "Cu"
+}
+],
+"caption": "Electrical conductivity of copper"
+},
+"Silver exhibits the highest conductivity among common metals at 6.2 × 10³ S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Metal",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "σ (10³ S/m)",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 6.2,
+"label": "Ag"
+}
+],
+"caption": "Electrical conductivity of silver"
+},
+"Gold's electrical conductivity is 4.5 × 10³ S m⁻¹, making it an excellent conductor.": {
+"family": "graph",
+"x": {
+"label": "Metal",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "σ (10³ S/m)",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 4.5,
+"label": "Au"
+}
+],
+"caption": "Electrical conductivity of gold"
+},
+"Iron possesses a conductivity of 1.0 × 10³ S m⁻¹, lower than copper or silver.": {
+"family": "graph",
+"x": {
+"label": "Metal",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "σ (10³ S/m)",
+"min": 0,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 1.0,
+"label": "Fe"
+}
+],
+"caption": "Electrical conductivity of iron"
+},
+"Teflon is an exceptional insulator with conductivity as low as 1.0 × 10⁻¹⁸ S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Material",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "log σ (S/m)",
+"min": -20,
+"max": -10
+},
+"bars": [
+{
+"x": 1,
+"y": -18,
+"label": "Teflon"
+}
+],
+"caption": "Conductivity of Teflon as an insulator"
+},
+"Copper(II) oxide (CuO) acts as a semiconductor with a conductivity of 1 × 10⁻⁷ S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Material",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "log σ (S/m)",
+"min": -10,
+"max": 0
+},
+"bars": [
+{
+"x": 1,
+"y": -7,
+"label": "CuO"
+}
+],
+"caption": "Semiconducting conductivity of CuO"
+},
+"Pure silicon (Si) has a semiconducting conductivity of 1.5 × 10⁻² S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Material",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "σ (10⁻² S/m)",
+"min": 0,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 1.5,
+"label": "Si"
+}
+],
+"caption": "Conductivity of pure silicon"
+},
+"Germanium (Ge) shows significantly higher semiconducting conductivity at 2.0 S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Material",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "σ (S/m)",
+"min": 0,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 2.0,
+"label": "Ge"
+}
+],
+"caption": "Conductivity of germanium"
+},
+"A 0.1 M HCl aqueous solution exhibits a conductivity of 3.91 S m⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Concentration (M)",
+"min": 0,
+"max": 0.2
+},
+"y": {
+"label": "σ (S/m)",
+"min": 0,
+"max": 5
+},
+"points": [
+{
+"x": 0.1,
+"y": 3.91,
+"label": "0.1 M HCl"
+}
+],
+"caption": "Conductivity of 0.1 M HCl solution"
+}
+},
+"report": {
+"template_planned": 33,
+"spec_written": 33,
+"code_ok": 22,
+"judged_ok": 18,
+"ideas": 55,
+"template_coverage_after": 0.327
+},
+"why": {
+"Coulometers measure electricity quantity by the amount of metal deposited or consumed in a cell.": "Template copy-pasted, does not show coulometer metal deposition setup.",
+"Reactive electrodes, unlike inert ones, actively participate in chemical reactions during electrolysis.": "Template copy-pasted, does not show reactive electrode participation.",
+"Aqueous NaCl electrolysis results in sodium hydroxide (NaOH), chlorine gas (Cl₂), and hydrogen gas (H₂).": "Template copy-pasted, does not show NaCl electrolysis products.",
+"The cell constant (G*) represents the ratio of electrode separation to cross-sectional area (l/A).": "Template copy-pasted, does not illustrate cell constant l/A."
+},
+"figplan": {
+"Thermal power plants convert chemical energy to electricity with approximately 40% efficiency.": "photo:thermal power plant",
+"Fuel cell efficiency is enhanced using advanced electrode materials, better catalysts, and specialized electrolytes.": "concept",
+"Fuel cells have been implemented in automobiles as an experimental, pollution-free alternative for propulsion.": "photo:fuel cell car",
+"Corrosion causes significant structural damage to metal objects like bridges, ships, and buildings.": "photo:corroded bridge",
+"Corrosion is essentially an electrochemical phenomenon occurring at specific spots on a metal surface.": "concept",
+"At the anodic spot in corrosion, iron is oxidized: 2Fe(s) → 2Fe²⁺ + 4e⁻.": "concept",
+"The standard electrode potential (E°) for the iron oxidation half-reaction (Fe²⁺/Fe) is –0.44 V.": "concept",
+"Oxygen is reduced at the cathodic spot: O₂(g) + 4H⁺(aq) + 4e⁻ → 2H₂O(l).": "concept",
+"The standard reduction potential (E°) for oxygen in acidic medium is 1.23 V.": "concept",
+"The overall corrosion reaction combines iron oxidation and oxygen reduction in the presence of H⁺.": "halfrxn",
+"The standard cell potential (E°cell) calculated for the overall iron corrosion process is 1.67 V.": "cell",
+"The oxidation of ferrous ions to rust produces additional hydrogen ions, aiding the cycle.": "concept",
+"Applying paint or chemicals like bisphenol prevents corrosion by blocking contact with the atmosphere.": "photo:painted surface",
+"Coating iron with metals like tin (Sn) or zinc (Zn) provides a protective barrier.": "photo:galvanized iron",
+"Ferrous ions are further oxidized by atmospheric oxygen to form hydrated ferric oxide (rust).": "halfrxn",
+"Lead storage batteries utilize a 38% sulphuric acid solution as the conducting electrolyte.": "photo:lead storage battery",
+"During discharge, PbO₂ at the cathode reacts with sulfate and hydrogen ions to form PbSO₄.": "concept",
+"The overall discharge reaction in lead storage batteries produces lead sulfate and water.": "concept",
+"Charging reverses the reaction, converting PbSO₄ on the anode back into metallic lead (Pb).": "apparatus",
+"During charging, PbSO₄ on the cathode is converted back into lead dioxide (PbO₂).": "apparatus",
+"Ni-Cd batteries discharge by reacting cadmium with nickel trihydroxide to form CdO and Ni(OH)₂.": "concept",
+"Thermal plants burn fossil fuels to create high-pressure steam, driving turbines to generate electricity.": "photo:steam turbine",
+"Apollo astronauts used condensed water vapor from H₂-O₂ fuel cells for their drinking water supply.": "photo:Apollo spacecraft",
+"Fuel cells are highly efficient, converting chemical energy directly to electricity with ~70% efficiency.": "graph",
+"At 0.025 mol/L, methanoic acid (HCOOH) exhibits a molar conductivity of 46.1 S cm² mol⁻¹.": "graph",
+"The limiting molar conductivity (λ⁰) for H⁺ ions at infinite dilution is 349.6 S cm² mol⁻¹.": "graph",
+"The limiting molar conductivity (λ⁰) for formate ions (HCOO⁻) is 54.6 S cm² mol⁻¹.": "graph",
+"Coulometers measure electricity quantity by the amount of metal deposited or consumed in a cell.": "concept",
+"Industrial metal extraction processes often employ high currents, reaching up to 50,000 amperes.": "photo:aluminum smelter",
+"A 50,000-ampere current delivers approximately 0.518 Faradays of charge every second.": "concept",
+"Reactive electrodes, unlike inert ones, actively participate in chemical reactions during electrolysis.": "concept",
+"Aqueous NaCl electrolysis results in sodium hydroxide (NaOH), chlorine gas (Cl₂), and hydrogen gas (H₂).": "concept",
+"During aqueous NaCl electrolysis, H⁺ reduction is preferred at the cathode over Na⁺ reduction.": "concept",
+"The standard reduction potential (E°) for sodium ions is very low at –2.71 V.": "concept",
+"In dilute H₂SO₄ electrolysis, water oxidation to O₂ is the dominant anodic reaction.": "concept",
+"Concentrated H₂SO₄ electrolysis favors sulfate oxidation to peroxodisulphate (S₂O₈²⁻) at the anode.": "concept",
+"In Leclanché dry cells, ammonia gas reacts with Zn²⁺ to form the [Zn(NH₃)₄]²⁺ complex.": "concept",
+"In mercury cells, the anode half-reaction involves zinc amalgam reacting with hydroxide ions.": "concept",
+"The cathode half-reaction in mercury cells involves mercury(II) oxide reduction to liquid mercury.": "halfrxn",
+"Polyaniline, polypyrrole, and polythiophene are key examples of organic polymers that conduct electricity.": "photo:conducting polymer",
+"Conducting organic polymers consist solely of carbon, hydrogen, and sometimes nitrogen, oxygen, or sulfur.": "concept",
+"Due to their low density, conducting polymers are ideal for manufacturing lightweight batteries.": "photo:flexible battery",
+"Polymers allow for flexible electronic devices, such as transistors, that bend like plastic sheets.": "photo:flexible transistor",
+"The 2000 Nobel Prize in Chemistry recognized the discovery of conducting polymers.": "photo:Nobel Medal",
+"Materials such as glass and ceramics are insulators characterized by extremely low electrical conductivity.": "graph",
+"Semiconductors, like silicon, possess conductivity levels between those of conductors and insulators.": "concept",
+"At 298.15 K, pure water has a very low conductivity of 3.5 × 10⁻⁵ S m⁻¹.": "graph",
+"The conductivity of pure water arises from H⁺ and OH⁻ ions at ~10⁻⁷ M concentration.": "concept",
+"The cell constant (G*) represents the ratio of electrode separation to cross-sectional area (l/A).": "concept",
+"Metallic sodium has a measured electrical conductivity of 2.1 × 10³ S m⁻¹ at 298 K.": "graph",
+"Copper is a superior conductor with a conductivity of 5.9 × 10³ S m⁻¹.": "graph",
+"Silver exhibits the highest conductivity among common metals at 6.2 × 10³ S m⁻¹.": "graph",
+"Gold's electrical conductivity is 4.5 × 10³ S m⁻¹, making it an excellent conductor.": "graph",
+"Iron possesses a conductivity of 1.0 × 10³ S m⁻¹, lower than copper or silver.": "graph",
+"As an insulator, glass has an extremely low conductivity of 1.0 × 10⁻¹⁶ S m⁻¹.": "graph",
+"Teflon is an exceptional insulator with conductivity as low as 1.0 × 10⁻¹⁸ S m⁻¹.": "graph",
+"Copper(II) oxide (CuO) acts as a semiconductor with a conductivity of 1 × 10⁻⁷ S m⁻¹.": "graph",
+"Pure silicon (Si) has a semiconducting conductivity of 1.5 × 10⁻² S m⁻¹.": "graph",
+"Germanium (Ge) shows significantly higher semiconducting conductivity at 2.0 S m⁻¹.": "graph",
+"A 0.1 M HCl aqueous solution exhibits a conductivity of 3.91 S m⁻¹.": "graph"
+}
+}

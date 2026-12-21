@@ -1,0 +1,80 @@
+{
+"specs": {
+"In the function f(x) = 2x + 1 for x = 1, the image y is 3.": {
+"family": "mapping",
+"A": [
+0,
+1,
+2,
+3
+],
+"B": [
+1,
+3,
+5,
+7
+],
+"pairs": [
+[
+0,
+1
+],
+[
+1,
+3
+],
+[
+2,
+5
+],
+[
+3,
+7
+]
+],
+"caption": "Function f(x) = 2x + 1 showing image of 1 is 3"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 3,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 17,
+"template_coverage_after": 0.059
+},
+"why": {},
+"figplan": {
+"In the function f(x) = 2x + 1 for x = 1, the image y is 3.": "mapping",
+"In the function f(x) = 2x + 1 for x = 2, the image y is 5.": "mapping",
+"In the function f(x) = 2x + 1 for x = 3, the image y is 7.": "mapping",
+"In the function f(x) = 2x + 1 for x = 4, the image y is 9.": "mapping",
+"In the function f(x) = 2x + 1 for x = 5, the image y is 11.": "mapping",
+"In the function f(x) = 2x + 1 for x = 6, the image y is 13.": "mapping",
+"In the function f(x) = 2x + 1 for x = 7, the image y is 15.": "mapping",
+"For f(x) = x², inputs x = -4, -3, -2, -1 map to y = 16, 9, 4, 1.": "concept",
+"For f(x) = x², inputs x = 0, 1, 2, 3, 4 map to y = 0, 1, 4, 9, 16.": "graph",
+"For f(x) = 1/x, pairs include (-2, -0.5), (-1, -1), (0.5, 2), and (2, 0.5).": "concept",
+"The graph of the reciprocal function f(x) = 1/x consists of two hyperbolic branches.": "graph",
+"Greatest integer function: [x] = 0 for 0 ≤ x < 1 and [x] = 1 for 1 ≤ x < 2.": "piecewise",
+"The sum function (f + g)(x) is defined as f(x) + g(x) for all x ∈ X.": "concept",
+"If f(x) = x² and g(x) = 2x + 1, then (f + g)(x) = x² + 2x + 1.": "concept",
+"Relation R on Q where a - b ∈ Z is reflexive because a - a = 0 ∈ Z.": "concept",
+"Ordered pairs (a, b) and (x, y) are equal if and only if a = x and b = y.": "concept",
+"The number of elements in Cartesian product A × B is n(A)n(B) = pq.": "concept",
+"Sets P = {a, b, c} and Q = {Ali, Bhanu, Binoy, Chandra, Divya} illustrate relation mapping.": "concept",
+"Relation R = {(x, y) : y = x + 1} on A = {1, 2, 3, 4, 5, 6}.": "concept",
+"In the relation y = x + 1 on A = {1..6}, the domain is {1, 2, 3, 4, 5}.": "mapping",
+"If n(A) = p and n(B) = q, the Cartesian product A × B contains pq elements.": "concept",
+"Relation R = {(x, y) : 3x – y = 0} on A = {1, 2, 3, ..., 14}.": "mapping",
+"Functions capture mathematically precise correspondences between quantities.": "concept",
+"The number of elements in A × B is n(A) × n(B) = p × q.": "concept",
+"The set A × A × A consists of ordered triplets (a, b, c) where all elements belong to A.": "concept",
+"If (x + 1, y – 2) = (3, 1), then x = 2 and y = 3 by equating components.": "concept",
+"P × Q ≠ Q × P because (a, r) is not equal to (r, a) generally.": "concept",
+"If P = {1, 2}, P × P × P results in 8 distinct ordered triplets.": "concept",
+"Distributive Law: A × (B ∩ C) = (A × B) ∩ (A × C) holds for Cartesian products.": "venn2",
+"If n(B) = 2 and contains elements from (x, 1), (y, 2), (z, 1), then B = {1, 2}.": "concept",
+"Context: Cartesian products and Relations begin on page 28 of the Class XI NCERT textbook.": "concept"
+}
+}

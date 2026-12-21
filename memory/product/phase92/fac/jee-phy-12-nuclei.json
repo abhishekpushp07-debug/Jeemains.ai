@@ -1,0 +1,2305 @@
+{
+ "at": "2026-12-21T07:58:48.139728+00:00",
+ "chapter": "jee-phy-12-nuclei",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-nuclei",
+  "cards": 64,
+  "clusters": 62,
+  "skipped_by_model": 0,
+  "traps": 3,
+  "traps_verified": 5,
+  "traps_unresolved": 3,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "1/u ≈ Avo­gadro number [this_anchor]: Fact is about the mass scale, not energy equivalent.",
+   "n → p + e⁻ + νₑ [correct/entailed]: Uses wrong symbol for antineutrino (νₑ instead of ν̅ₑ)",
+   "r₀ ∝ 1/K [teaches]: Direct algebraic restatement of anchor",
+   "ΔM = [Zmp + (A−Z)mn] − M [this_anchor]: This is the formula defining mass defect, not Q-value",
+   "n → p + e⁻ + νₑ [correct]: Beta minus decay emits an antineutrino, so symbol needs a bar.",
+   "Requires A < 30 [correct]: Exothermic fusion can occur for nuclei up to A=56.",
+   "Range: ~1 fm [this_anchor]: Describes the nuclear force range, not the Coulomb barrier itself.",
+   "1 u mass defect = 931.5 MeV [this_anchor]: General mass-energy conversion constant, better elsewhere",
+   "T½ = 0.693/λ [teaches]: Pure arithmetic evaluation of ln(2)"
+  ],
+  "lint_examples": [
+   "r = mv/(qB): ascii_subscript",
+   "Weight­ed by abun­dance: label_tile",
+   "Explains non-in­te­ger masses: label_tile",
+   "Elastic collision model: label_tile",
+   "Hor­i­zon­tal on Segre chart: label_tile",
+   "Gov­erned by weak force: label_tile",
+   "K con­vert­ed to U: label_tile",
+   "Nuclear force sat­u­rates: label_tile",
+   "Valid for ground state: label_tile",
+   "Most stable nucleus: label_tile",
+   "Short-range at­trac­tion: label_tile",
+   "Min PE at r₀ ≈ 0.8 fm: ascii_subscript",
+   "Stronger than Coulomb force: label_tile",
+   "Over­comes Coulomb barrier: label_tile",
+   "Average Eavg = (3/2)kT: ascii_subscript",
+   "Rate −dN/dt = λN: ascii_subscript",
+   "ANCHOR λ = 0.693 / Thalf: worked_calc",
+   "ANCHOR 1 Ci = 3.7 × 10¹⁰ Bq: worked_calc",
+   "In­de­pen­dent of T or P: label_tile",
+   "ANCHOR N = N₀(1/2)ⁿ: worked_calc"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 4,
+   "fact_label_tile": 13,
+   "fixed_unicode_minus": 1,
+   "anchor_worked_calc": 3
+  },
+  "reject": {
+   "tile_fit": 4,
+   "quote_not_verbatim": 5,
+   "under_2_after_gates": 4,
+   "under_2_after_lint": 2,
+   "no_source_card": 9,
+   "anchor_fit": 1,
+   "verifier_this_anchor": 4,
+   "under_2_after_verify": 4,
+   "verifier_correct": 3,
+   "verifier_entailed": 1,
+   "verifier_teaches": 2
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-n-v3-015",
+    "fact": "n → p + e⁻ + νₑ",
+    "quote": "transforms the neutral neutron into a positive proton, while emitting a high-speed electron (beta particle) and a nearly massless, neutral antineutrino",
+    "why": "Uses wrong symbol for antineutrino (νₑ instead of ν̅ₑ)"
+   },
+   {
+    "card": "wc-phy12-n-v3-051",
+    "fact": "n → p + e⁻ + νₑ",
+    "quote": "neutron converts into a proton, an electron, and an antineutrino",
+    "why": "Beta minus decay emits an antineutrino, so symbol needs a bar."
+   },
+   {
+    "card": "wc-phy12-n-v3-056",
+    "fact": "Requires A < 30",
+    "quote": "lighter nuclei have lower binding energy per nucleon than those of intermediate mass",
+    "why": "Exothermic fusion can occur for nuclei up to A=56."
+   }
+  ],
+  "notation": {
+   "changed": 50,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 29,
+  "traps_proposed": 7,
+  "verified_sets": 25,
+  "qa": 1,
+  "accepted_sets": 25,
+  "spent": 0.4189,
+  "ai_calls": 13,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-n-v3-002",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "1 u",
+    "level": 15,
+    "why": "It defines the standard scale for all atomic and nuclear mass measurements."
+   },
+   "level": 15,
+   "level_reason": "Basics of atomic mass units and the C-12 standard.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-002.f1",
+     "text": "1 u = 1/12 mass of ¹²C atom",
+     "peek": "1 u is defined as one-twelfth of the mass of a single neutral carbon-12 atom in its ground state.",
+     "level": 15,
+     "level_reason": "Fundamental definition of the unit.",
+     "type": "symbol",
+     "source_quote": "1 u is defined as one-twelfth of the mass of a single ¹²C atom.",
+     "source_card_id": "wc-phy12-n-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly defines the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-002.f2",
+     "text": "m(p) ≈ 1.00728 u",
+     "peek": "A proton is not exactly 1 u; its mass is approximately 1.00728 u.",
+     "level": 45,
+     "level_reason": "Specific value showing it is not exactly equal to proton mass.",
+     "type": "value",
+     "source_quote": "A proton is actually about 1.00728 u; the difference matters in binding energy.",
+     "source_card_id": "wc-phy12-n-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides important comparison for the unit."
+     }
+    }
+   ],
+   "lookalike_key": "atomic-mass-scale",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-002"
+   ],
+   "source_quotes": [
+    "1 u is defined as one-twelfth of the mass of a single ¹²C atom.",
+    "A proton is actually about 1.00728 u; the difference matters in binding energy."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines the standard scale for all atomic and nuclear mass measurements."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-004",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Mass spec­trom­e­try",
+    "level": 40,
+    "why": "The experimental method to determine precise isotopic masses and abundances."
+   },
+   "level": 40,
+   "level_reason": "Process-based understanding of how atomic mass is measured.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-004.f1",
+     "text": "Sep­a­rates by m/q ratio",
+     "peek": "A mass spectrometer separates ions based on their mass-to-charge ratio.",
+     "level": 35,
+     "level_reason": "Fundamental operating principle.",
+     "type": "consequence",
+     "source_quote": "A mass spectrometer separates ions based on their mass-to-charge (m/q) ratio.",
+     "source_card_id": "wc-phy12-n-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains core working principle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-004.f2",
+     "text": "Mea­sures ions, not atoms",
+     "peek": "The device measures charged ions; electron mass must be added back for neutral atoms.",
+     "level": 70,
+     "level_reason": "Subtle experimental requirement often tested in traps.",
+     "type": "condition",
+     "source_quote": "They measure ions; the electron mass must be accounted for",
+     "source_card_id": "wc-phy12-n-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial distinction and condition for the method."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-004"
+   ],
+   "source_quotes": [
+    "A mass spectrometer separates ions based on their mass-to-charge (m/q) ratio.",
+    "They measure ions; the electron mass must be accounted for"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The experimental method to determine precise isotopic masses and abundances."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-007",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Chlorine atomic mass",
+    "level": 35,
+    "why": "Standard case study for fractional atomic mass due to isotopes."
+   },
+   "level": 35,
+   "level_reason": "Specific numerical application of average atomic mass.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-007.f1",
+     "text": "³⁵Cl abun­dance is 75.4%",
+     "peek": "Natural Chlorine is roughly 3/4 isotope 35.",
+     "level": 30,
+     "level_reason": "Standard isotopic ratio for Chlorine.",
+     "type": "value",
+     "source_quote": "³⁵Cl has a relative abundance of 75.4%, while ³⁷Cl makes up the remaining 24.6%.",
+     "source_card_id": "wc-phy12-n-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States standard isotopic abundance."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-007.f2",
+     "text": "Average mass is 35.47 u",
+     "peek": "The weighted average of Chlorine isotopes results in 35.47 u.",
+     "level": 25,
+     "level_reason": "Experimentally observed value.",
+     "type": "value",
+     "source_quote": "When you perform a weighted average, the result is 35.47 u",
+     "source_card_id": "wc-phy12-n-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the resulting average mass."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-007.f3",
+     "text": "No atom weighs 35.47 u",
+     "peek": "35.47 u is a statistical average; individual atoms are either ~35 u or ~37 u.",
+     "level": 50,
+     "level_reason": "Conceptual trap regarding the meaning of 'average'.",
+     "type": "condition",
+     "source_quote": "Thinking there exists a 'Chlorine atom' with mass 35.47 u. Every single atom is either ~35 u or ~37 u.",
+     "source_card_id": "wc-phy12-n-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the physical meaning of average mass."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-007"
+   ],
+   "source_quotes": [
+    "³⁵Cl has a relative abundance of 75.4%, while ³⁷Cl makes up the remaining 24.6%.",
+    "When you perform a weighted average, the result is 35.47 u",
+    "Thinking there exists a 'Chlorine atom' with mass 35.47 u. Every single atom is either ~35 u or ~37 u."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard case study for fractional atomic mass due to isotopes."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-009",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Dis­cov­ery of the Neutron",
+    "level": 40,
+    "why": "Discovery of the neutral nucleon that explained the 'missing mass' of nuclei."
+   },
+   "level": 40,
+   "level_reason": "Historical discovery involving particle physics and conservation laws.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-009.f1",
+     "text": "Chad­wick (1932)",
+     "peek": "James Chadwick discovered the neutron in 1932 using alpha bombardment.",
+     "level": 20,
+     "level_reason": "Key historical fact.",
+     "type": "other",
+     "source_quote": "In 1932, James Chadwick solved the puzzle of 'missing mass' in nuclei.",
+     "source_card_id": "wc-phy12-n-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the discoverer and year."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-009.f2",
+     "text": "⁴He + ⁹Be → ¹²C + ¹n",
+     "peek": "The reaction used to produce neutrons involved alpha particles and Beryllium.",
+     "level": 55,
+     "level_reason": "Specific nuclear reaction for the discovery.",
+     "type": "product",
+     "source_quote": "The reaction is: ⁴He + ⁹Be → ¹²C + ¹n.",
+     "source_card_id": "wc-phy12-n-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific nuclear reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-009.f3",
+     "text": "Neutral radiation is pen­e­trat­ing",
+     "peek": "Neutrons are highly penetrating because they lack electric charge.",
+     "level": 45,
+     "level_reason": "Physical property of the discovered particle.",
+     "type": "consequence",
+     "source_quote": "observing a highly penetrating neutral radiation.",
+     "source_card_id": "wc-phy12-n-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a key property of the discovered radiation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-009"
+   ],
+   "source_quotes": [
+    "In 1932, James Chadwick solved the puzzle of 'missing mass' in nuclei.",
+    "The reaction is: ⁴He + ⁹Be → ¹²C + ¹n.",
+    "observing a highly penetrating neutral radiation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Discovery of the neutral nucleon that explained the 'missing mass' of nuclei."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-010",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "mₙ ≈ mₚ",
+    "level": 60,
+    "why": "The neutron and proton are nearly equal in mass, allowing efficient energy transfer."
+   },
+   "level": 60,
+   "level_reason": "Application of conservation laws to subatomic particles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-010.f1",
+     "text": "Max energy transfer if m = mₚ",
+     "peek": "Maximum energy transfer in collisions happens between particles of equal mass.",
+     "level": 75,
+     "level_reason": "Physics insight into how mass was determined.",
+     "type": "consequence",
+     "source_quote": "Max energy transfer in a collision occurs between particles of equal mass",
+     "source_card_id": "wc-phy12-n-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical principle used to prove mass."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-010.f2",
+     "text": "Neutron is slightly heavier",
+     "peek": "While nearly equal, the neutron's mass is slightly greater than the proton's.",
+     "level": 65,
+     "level_reason": "Important precision detail for nuclear physics.",
+     "type": "value",
+     "source_quote": "Assuming the neutron and proton have exactly the same mass; the neutron is actually slightly heavier.",
+     "source_card_id": "wc-phy12-n-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the exact relationship versus approximation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-010"
+   ],
+   "source_quotes": [
+    "Max energy transfer in a collision occurs between particles of equal mass",
+    "Assuming the neutron and proton have exactly the same mass; the neutron is actually slightly heavier."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The neutron and proton are nearly equal in mass, allowing efficient energy transfer."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-011",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Neutron (n)",
+    "level": 15,
+    "why": "The neutral nucleon that provides nuclear glue and determines isotopic mass."
+   },
+   "level": 15,
+   "level_reason": "Foundational particle properties for Class 12 Nuclei chapter",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-011.f1",
+     "text": "mₙ = 1.00866 u",
+     "peek": "The mass of a neutron is 1.00866 u, which is 1.6749 × 10⁻²⁷ kg",
+     "level": 15,
+     "level_reason": "Standard physical constant for nuclear physics",
+     "type": "value",
+     "source_quote": "mₙ = 1.00866 u = 1.6749 × 10⁻²⁷ kg",
+     "source_card_id": "wc-phy12-n-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-011.f2",
+     "text": "mₙ > mₚ",
+     "peek": "The neutron's mass is slightly greater than the proton mass (1.00727 u)",
+     "level": 25,
+     "level_reason": "Comparison of fundamental nucleon masses",
+     "type": "value",
+     "source_quote": "Its mass is slightly greater than the proton mass",
+     "source_card_id": "wc-phy12-n-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-011.f3",
+     "text": "Mean life ≈ 1000 s",
+     "peek": "A free neutron is unstable with a mean life of approximately 1000 seconds",
+     "level": 40,
+     "level_reason": "Stability and decay property of the free particle",
+     "type": "value",
+     "source_quote": "The mean life of a free neutron is approximately 1000 seconds",
+     "source_card_id": "wc-phy12-n-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-n-v3-075",
+      "correction": "1000 s is the mean life (tau) of a neutron, not its half-life (T½)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-011.f4",
+     "text": "Charge: 0",
+     "peek": "The neutron is a neutral nucleon and is not affected by electric fields",
+     "level": 10,
+     "level_reason": "Basic definition of the neutron",
+     "type": "symbol",
+     "source_quote": "Because it is neutral, it is not affected by electric fields",
+     "source_card_id": "wc-phy12-n-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "nucleon",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-011"
+   ],
+   "source_quotes": [
+    "mₙ = 1.00866 u = 1.6749 × 10⁻²⁷ kg",
+    "Its mass is slightly greater than the proton mass",
+    "The mean life of a free neutron is approximately 1000 seconds",
+    "Because it is neutral, it is not affected by electric fields"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The neutral nucleon that provides nuclear glue and determines isotopic mass."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-014",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Isotones",
+    "level": 25,
+    "why": "Different elements having the same number of neutrons."
+   },
+   "level": 25,
+   "level_reason": "Basic classification of nuclides",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-014.f1",
+     "text": "N = A − Z = constant",
+     "peek": "Isotones have the same neutron number N, calculated as Mass Number (A) minus Atomic Number (Z)",
+     "level": 20,
+     "level_reason": "Fundamental definition and formula",
+     "type": "condition",
+     "source_quote": "N = A - Z = constant",
+     "source_card_id": "wc-phy12-n-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-014.f2",
+     "text": "Z is different",
+     "peek": "Isotones have different atomic numbers (Z) and thus represent different elements",
+     "level": 25,
+     "level_reason": "Distinction from isotopes",
+     "type": "condition",
+     "source_quote": "Because Z is different, they belong to different elements",
+     "source_card_id": "wc-phy12-n-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "nuclide-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-014"
+   ],
+   "source_quotes": [
+    "N = A - Z = constant",
+    "Because Z is different, they belong to different elements"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Different elements having the same number of neutrons."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-017",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vnuc ≈ 10⁻¹² Vatom",
+    "level": 20,
+    "why": "The extreme concentration of matter in the atomic nucleus."
+   },
+   "level": 20,
+   "level_reason": "Comparison of nuclear and atomic dimensions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-017.f1",
+     "text": "Mass > 99.9% of atom",
+     "peek": "Protons and neutrons within the nucleus account for more than 99.9% of the atom's mass",
+     "level": 15,
+     "level_reason": "Basic atomic structure fact",
+     "type": "value",
+     "source_quote": "protons and neutrons within it account for more than 99.9% of the mass",
+     "source_card_id": "wc-phy12-n-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-017.f2",
+     "text": "rnuc ≈ 10⁻⁴ ratom",
+     "peek": "The radius of a nucleus is smaller than the radius of an atom by a factor of about 10,000",
+     "level": 20,
+     "level_reason": "Linear scale comparison",
+     "type": "value",
+     "source_quote": "radius of a nucleus was smaller than the radius of an atom by a factor of about 10⁴",
+     "source_card_id": "wc-phy12-n-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-017.f3",
+     "text": "Atom is mostly empty space",
+     "peek": "The high density and tiny volume of the nucleus implies that the atom is mostly empty space",
+     "level": 10,
+     "level_reason": "Qualitative understanding from Rutherford's experiment",
+     "type": "consequence",
+     "source_quote": "This high density implies that the atom is mostly empty space",
+     "source_card_id": "wc-phy12-n-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-017"
+   ],
+   "source_quotes": [
+    "protons and neutrons within it account for more than 99.9% of the mass",
+    "radius of a nucleus was smaller than the radius of an atom by a factor of about 10⁴",
+    "This high density implies that the atom is mostly empty space"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The extreme concentration of matter in the atomic nucleus."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-018",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "α = ⁴₂He²⁺",
+    "level": 20,
+    "why": "A stable Helium nucleus used as a probe in nuclear experiments."
+   },
+   "level": 20,
+   "level_reason": "Basic properties of alpha particles for scattering and decay",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-018.f1",
+     "text": "q = +2e",
+     "peek": "An alpha particle carries a charge of +2 times the elementary charge",
+     "level": 15,
+     "level_reason": "Charge definition",
+     "type": "value",
+     "source_quote": "Carrying a charge of +2e",
+     "source_card_id": "wc-phy12-n-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-018.f2",
+     "text": "m ≈ 4 u",
+     "peek": "An alpha particle has a mass of approximately 4 atomic mass units",
+     "level": 15,
+     "level_reason": "Mass definition",
+     "type": "value",
+     "source_quote": "mass of approximately 4 atomic mass units (u)",
+     "source_card_id": "wc-phy12-n-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-018.f3",
+     "text": "Has no elec­trons",
+     "peek": "An alpha particle is a bare nucleus and does not contain any electrons",
+     "level": 30,
+     "level_reason": "Common point of confusion with neutral Helium",
+     "type": "condition",
+     "source_quote": "Because it lacks electrons, it is a bare nucleus",
+     "source_card_id": "wc-phy12-n-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-018"
+   ],
+   "source_quotes": [
+    "Carrying a charge of +2e",
+    "mass of approximately 4 atomic mass units (u)",
+    "Because it lacks electrons, it is a bare nucleus"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A stable Helium nucleus used as a probe in nuclear experiments."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-022",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "R = R₀ A⅓",
+    "level": 20,
+    "why": "Describes how nuclear radius scales with mass number, implying constant nuclear density."
+   },
+   "level": 20,
+   "level_reason": "Standard Class 12 nuclear physics starting point.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-022.f1",
+     "text": "R₀ ≈ 1.2 fm",
+     "peek": "The empirical constant R₀ is approximately 1.2 femtometers.",
+     "level": 15,
+     "level_reason": "Basic empirical constant for the nuclear radius formula.",
+     "type": "value",
+     "source_quote": "R₀ is a constant approximately 1.2 fm",
+     "source_card_id": "wc-phy12-n-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard value of the constant in the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-022.f2",
+     "text": "Volume V ∝ A",
+     "peek": "The volume of a nucleus is directly proportional to its mass number A.",
+     "level": 30,
+     "level_reason": "Derived consequence of the cubic relationship between radius and mass number.",
+     "type": "consequence",
+     "source_quote": "volume of a nucleus (V = 4/3 π R³) is directly proportional to A",
+     "source_card_id": "wc-phy12-n-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct consequence of the radius formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-022.f3",
+     "text": "ρ ≈ 2.3 × 10¹⁷ kg/m³",
+     "peek": "Nuclear density is constant for all nuclei, roughly 2.3 × 10¹⁷ kg/m³.",
+     "level": 25,
+     "level_reason": "Standard value for nuclear density used in comparisons.",
+     "type": "value",
+     "source_quote": "Nuclear matter is incredibly dense, roughly 2.3 × 10¹⁷ kg/m³",
+     "source_card_id": "wc-phy12-n-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Density value derived from the volume proportionality"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-022"
+   ],
+   "source_quotes": [
+    "R₀ is a constant approximately 1.2 fm",
+    "volume of a nucleus (V = 4/3 π R³) is directly proportional to A",
+    "Nuclear matter is incredibly dense, roughly 2.3 × 10¹⁷ kg/m³"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how nuclear radius scales with mass number, implying constant nuclear density."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-026",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "E = mc²",
+    "level": 15,
+    "why": "Defines the equivalence of mass and energy, fundamental to all nuclear reactions."
+   },
+   "level": 15,
+   "level_reason": "Fundamental physics principle taught early in Modern Physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-026.f1",
+     "text": "Mass is a form of energy",
+     "peek": "Mass is a condensed form of energy, and the two are interconvertible.",
+     "level": 10,
+     "level_reason": "Foundational conceptual definition of mass-energy equivalence.",
+     "type": "other",
+     "source_quote": "treating mass as a condensed form of energy",
+     "source_card_id": "wc-phy12-n-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the core conceptual meaning of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-026.f2",
+     "text": "Total energy is con­served",
+     "peek": "Total energy is conserved only if mass-energy is explicitly included.",
+     "level": 35,
+     "level_reason": "Crucial requirement for conservation laws in nuclear physics.",
+     "type": "condition",
+     "source_quote": "total energy is conserved only if the energy associated with mass is explicitly included",
+     "source_card_id": "wc-phy12-n-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Fundamental conservation principle in relativity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-026"
+   ],
+   "source_quotes": [
+    "treating mass as a condensed form of energy",
+    "total energy is conserved only if the energy associated with mass is explicitly included"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the equivalence of mass and energy, fundamental to all nuclear reactions."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-030",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mass defect ΔM",
+    "level": 35,
+    "why": "Quantifies the missing mass converted to binding energy when a nucleus forms."
+   },
+   "level": 35,
+   "level_reason": "Intermediate concept involving careful calculation and units.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-030.f1",
+     "text": "ΔM = [Z mp + N mn] − Mnuc",
+     "peek": "Mass defect is the sum of constituent masses minus the actual nuclear mass.",
+     "level": 25,
+     "level_reason": "Standard formula for mass defect calculation.",
+     "type": "symbol",
+     "source_quote": "ΔM = [Z mₚ + (A - Z) mₙ] - M(nucleus)",
+     "source_card_id": "wc-phy12-n-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the defining formula for the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-030.f2",
+     "text": "Mnuc = Matom − Z me",
+     "peek": "Nuclear mass is atomic mass minus the mass of Z electrons.",
+     "level": 50,
+     "level_reason": "Technical correction often required in JEE problems.",
+     "type": "condition",
+     "source_quote": "subtract the mass of Z electrons (Z mₑ) from the atomic mass to get the nuclear mass",
+     "source_card_id": "wc-phy12-n-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Essential practical step for calculating nuclear mass"
+     }
+    }
+   ],
+   "lookalike_key": "nuc_energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-030"
+   ],
+   "source_quotes": [
+    "ΔM = [Z mₚ + (A - Z) mₙ] - M(nucleus)",
+    "subtract the mass of Z electrons (Z mₑ) from the atomic mass to get the nuclear mass"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the missing mass converted to binding energy when a nucleus forms."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-036",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "⁵⁶Fe stability",
+    "level": 20,
+    "why": "Iron-56 is the most stable nucleus, defining the peak of binding energy per nucleon."
+   },
+   "level": 20,
+   "level_reason": "Basic property of the binding energy curve peak.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-036.f1",
+     "text": "Ebn, max ≈ 8.75 MeV",
+     "peek": "The binding energy per nucleon reaches its global maximum of approximately 8.75 MeV at A = 56.",
+     "level": 15,
+     "level_reason": "Fundamental value for the most stable nucleus in nuclear physics.",
+     "type": "value",
+     "source_quote": "The Ebn curve reaches its global maximum at A = 56, which corresponds to Iron.",
+     "source_card_id": "wc-phy12-n-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the specific peak binding energy value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-036.f2",
+     "text": "Total Eb ≈ 490 MeV",
+     "peek": "The total binding energy of Iron-56 is approximately 490 MeV (56 nucleons × 8.75 MeV/nucleon).",
+     "level": 25,
+     "level_reason": "Requires distinguishing between total binding energy and Ebn.",
+     "type": "value",
+     "source_quote": "Total Eb of ⁵⁶Fe = 56 × 8.75 = 490 MeV, the energy needed to separate it into 26 free protons and 30 free neutrons.",
+     "source_card_id": "wc-phy12-n-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the total binding energy for the specific nucleus"
+     }
+    }
+   ],
+   "lookalike_key": "nuclear-stability",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-036"
+   ],
+   "source_quotes": [
+    "The Ebn curve reaches its global maximum at A = 56, which corresponds to Iron.",
+    "Total Eb of ⁵⁶Fe = 56 × 8.75 = 490 MeV, the energy needed to separate it into 26 free protons and 30 free neutrons."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Iron-56 is the most stable nucleus, defining the peak of binding energy per nucleon."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-037",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Nuclear Fission (A > 170)",
+    "level": 45,
+    "why": "Heavy nuclei release energy by splitting into more stable, tightly bound medium-sized fragments."
+   },
+   "level": 45,
+   "level_reason": "Covers the mechanics of energy release in heavy nuclei.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-037.f1",
+     "text": "Ebn (A=238) ≈ 7.6 MeV",
+     "peek": "For heavy nuclei like Uranium (A=238), the binding energy per nucleon drops to approximately 7.6 MeV.",
+     "level": 30,
+     "level_reason": "Specific value explaining why heavy nuclei are less stable.",
+     "type": "value",
+     "source_quote": "Ebn (A=238) ≈ 7.6 MeV",
+     "source_card_id": "wc-phy12-n-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a representative value for heavy nuclei"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-037.f2",
+     "text": "Z ↑ → Coulomb re­pul­sion ↑",
+     "peek": "As mass number increases, the growing number of protons increases long-range electrostatic repulsion.",
+     "level": 40,
+     "level_reason": "Explains the physical cause of the downward slope in the Ebn curve.",
+     "type": "cause",
+     "source_quote": "As A increases, the number of protons Z also grows, increasing the long-range electrostatic repulsion.",
+     "source_card_id": "wc-phy12-n-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical cause of instability"
+     }
+    }
+   ],
+   "lookalike_key": "nuclear-reactions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-037"
+   ],
+   "source_quotes": [
+    "Ebn (A=238) ≈ 7.6 MeV",
+    "As A increases, the number of protons Z also grows, increasing the long-range electrostatic repulsion."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Heavy nuclei release energy by splitting into more stable, tightly bound medium-sized fragments."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-042",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Q-value of reaction",
+    "level": 30,
+    "why": "Calculates the net energy released or absorbed in a nuclear transformation."
+   },
+   "level": 30,
+   "level_reason": "Key calculation method for energy in nuclear physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-042.f1",
+     "text": "Q = ΣEb,final − ΣEb,ini­tial",
+     "peek": "The energy released equals the difference between the total binding energies of the products and reactants.",
+     "level": 30,
+     "level_reason": "Standard formula for energy release in terms of binding energy.",
+     "type": "other",
+     "source_quote": "Q = (Sum of final Eb) - (Sum of initial Eb).",
+     "source_card_id": "wc-phy12-n-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Formula relates Q-value directly to binding energies"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-042.f2",
+     "text": "Exother­mic: Q > 0",
+     "peek": "A nuclear reaction is exothermic (releases energy) when the Q-value is positive.",
+     "level": 20,
+     "level_reason": "Basic thermodynamic sign convention for nuclear reactions.",
+     "type": "condition",
+     "source_quote": "The Q-value is positive for exothermic reactions.",
+     "source_card_id": "wc-phy12-n-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the sign convention for exothermic reactions"
+     }
+    }
+   ],
+   "lookalike_key": "nuclear-reactions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-042"
+   ],
+   "source_quotes": [
+    "Q = (Sum of final Eb) - (Sum of initial Eb).",
+    "The Q-value is positive for exothermic reactions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the net energy released or absorbed in a nuclear transformation."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-045",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Nuclear Potential Energy",
+    "level": 55,
+    "why": "Describes the distance-dependent behavior of the strong force between nucleons."
+   },
+   "level": 55,
+   "level_reason": "Requires understanding the derivative relationship between PE and force.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-045.f1",
+     "text": "Re­pul­sive if r < 0.8 fm",
+     "peek": "At very short distances (less than 0.8 fm), the nuclear force becomes strongly repulsive.",
+     "level": 50,
+     "level_reason": "Crucial detail preventing nuclear collapse.",
+     "type": "condition",
+     "source_quote": "if r < 0.8 fm, the PE rises steeply, representing a hard-core repulsion",
+     "source_card_id": "wc-phy12-n-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurately describes the force from PE."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-045.f2",
+     "text": "At­trac­tive if r > 0.8 fm",
+     "peek": "For separations greater than 0.8 fm, the nuclear force acts to pull nucleons together.",
+     "level": 35,
+     "level_reason": "Basic condition for the binding nature of the force.",
+     "type": "condition",
+     "source_quote": "If r > 0.8 fm, the slope of the PE curve indicates an attractive force",
+     "source_card_id": "wc-phy12-n-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurately describes the force from PE."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-045.f3",
+     "text": "Force = 0 at r ≈ 0.8 fm",
+     "peek": "At the point of minimum potential energy, the net nuclear force is zero.",
+     "level": 60,
+     "level_reason": "Common trap; students often confuse min PE with max force.",
+     "type": "consequence",
+     "source_quote": "the force is zero at the PE minimum (r ≈ 0.8 fm).",
+     "source_card_id": "wc-phy12-n-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Force is zero at PE minimum."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-045"
+   ],
+   "source_quotes": [
+    "if r < 0.8 fm, the PE rises steeply, representing a hard-core repulsion",
+    "If r > 0.8 fm, the slope of the PE curve indicates an attractive force",
+    "the force is zero at the PE minimum (r ≈ 0.8 fm)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the distance-dependent behavior of the strong force between nucleons."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-050",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Nuclear Fission",
+    "level": 35,
+    "why": "Explains how heavy nuclei release massive energy by splitting into stable fragments."
+   },
+   "level": 35,
+   "level_reason": "Foundational nuclear physics concept for class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-050.f1",
+     "text": "²³⁵U + n → ²³⁶U → Frag­ments",
+     "peek": "Slow neutron capture by Uranium-235 forms an excited Uranium-236 nucleus before it fragments.",
+     "level": 25,
+     "level_reason": "Basic mechanism of neutron-induced fission.",
+     "type": "other",
+     "source_quote": "capture of a slow neutron forms an excited ²³⁶U nucleus, which then fragments",
+     "source_card_id": "wc-phy12-n-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the correct intermediate fission step."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-050.f2",
+     "text": "ΣZ and ΣA are con­served",
+     "peek": "The process is balanced by total charge (atomic number Z) and total nucleon number (mass number A).",
+     "level": 30,
+     "level_reason": "Fundamental conservation laws in nuclear reactions.",
+     "type": "condition",
+     "source_quote": "The process is balanced by total charge (atomic number) and total nucleon number.",
+     "source_card_id": "wc-phy12-n-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Charge and nucleon number are conserved."
+     }
+    }
+   ],
+   "lookalike_key": "nuclear-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-050"
+   ],
+   "source_quotes": [
+    "capture of a slow neutron forms an excited ²³⁶U nucleus, which then fragments",
+    "The process is balanced by total charge (atomic number) and total nucleon number."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how heavy nuclei release massive energy by splitting into stable fragments."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-052",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Q-value of fission",
+    "level": 50,
+    "why": "Quantifies the energy gain from increased binding energy per nucleon."
+   },
+   "level": 50,
+   "level_reason": "Requires understanding of the Binding Energy curve and mass-energy equivalence.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-052.f1",
+     "text": "Q = ΔBE",
+     "peek": "The liberated energy is the difference between total final binding energy and initial binding energy.",
+     "level": 45,
+     "level_reason": "Standard definition of Q-value in nuclear reactions.",
+     "type": "other",
+     "source_quote": "The difference, which is the liberated energy, is the 'gain' in stability.",
+     "source_card_id": "wc-phy12-n-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Q-value equals change in total binding energy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-052.f2",
+     "text": "Total Q ≈ 216 MeV for A=240",
+     "peek": "The total energy released for a mass number 240 nucleus is roughly 216 MeV.",
+     "level": 55,
+     "level_reason": "Typical calculation involving Ebn curve values.",
+     "type": "value",
+     "source_quote": "Energy released = 2040 - 1824 = 216 MeV.",
+     "source_card_id": "wc-phy12-n-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard illustrative calculation from the Ebn curve."
+     }
+    }
+   ],
+   "lookalike_key": "nuclear-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-052"
+   ],
+   "source_quotes": [
+    "The difference, which is the liberated energy, is the 'gain' in stability.",
+    "Energy released = 2040 - 1824 = 216 MeV."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the energy gain from increased binding energy per nucleon."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-056",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Nuclear Fusion",
+    "level": 45,
+    "why": "The process powering stars, where light nuclei merge to release energy."
+   },
+   "level": 45,
+   "level_reason": "Advanced nuclear topic involving energy curve and stellar processes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-056.f1",
+     "text": "4 ¹H → ⁴He + 2e⁺ + 2νₑ",
+     "peek": "In the Sun, four hydrogen nuclei fuse into one Helium-4 nucleus plus positrons and neutrinos.",
+     "level": 50,
+     "level_reason": "Standard example of stellar fusion.",
+     "type": "example",
+     "source_quote": "Four hydrogen nuclei (protons) fuse in the Sun's core to form one Helium-4 nucleus.",
+     "source_card_id": "wc-phy12-n-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct net proton-proton chain reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-056.f2",
+     "text": "Release: 26.7 MeV per ⁴He",
+     "peek": "The fusion of four protons into a Helium-4 nucleus releases approximately 26.7 MeV.",
+     "level": 60,
+     "level_reason": "Numerical result for the solar p-p chain.",
+     "type": "value",
+     "source_quote": "Energy released = 0.0287 × 931.5 MeV/u ≈ 26.7 MeV.",
+     "source_card_id": "wc-phy12-n-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard fusion energy yield per He-4."
+     }
+    }
+   ],
+   "lookalike_key": "nuclear-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-056"
+   ],
+   "source_quotes": [
+    "Four hydrogen nuclei (protons) fuse in the Sun's core to form one Helium-4 nucleus.",
+    "Energy released = 0.0287 × 931.5 MeV/u ≈ 26.7 MeV."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The process powering stars, where light nuclei merge to release energy."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-059",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Coulomb Barrier",
+    "level": 70,
+    "why": "The electrostatic energy threshold nuclei must cross to reach nuclear force range."
+   },
+   "level": 70,
+   "level_reason": "Advanced conceptual barrier involving thermodynamics and electrostatic physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-059.f1",
+     "text": "Height ∝ Z₁Z₂",
+     "peek": "The barrier height depends on the product of the charges of the two approaching nuclei.",
+     "level": 50,
+     "level_reason": "Describes the dependency of the repulsion strength.",
+     "type": "cause",
+     "source_quote": "Coulomb barrier' height depends on the product of the charges (Z₁Z₂)",
+     "source_card_id": "wc-phy12-n-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Barrier height depends on product of charges."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-059.f2",
+     "text": "Barrier ≈ 400 keV for p−p",
+     "peek": "The electrostatic barrier for two protons to fuse is approximately 400 keV.",
+     "level": 65,
+     "level_reason": "Specific numerical barrier for the most common fusion reaction.",
+     "type": "value",
+     "source_quote": "For two protons, the barrier is approximately 400 keV.",
+     "source_card_id": "wc-phy12-n-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard approximate barrier height for two protons."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-n-v3-061",
+      "correction": "400 keV is the energy barrier height, not the temperature required for fusion."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-059"
+   ],
+   "source_quotes": [
+    "Coulomb barrier' height depends on the product of the charges (Z₁Z₂)",
+    "For two protons, the barrier is approximately 400 keV."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The electrostatic energy threshold nuclei must cross to reach nuclear force range."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-061",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ther­monu­cle­ar fusion",
+    "level": 40,
+    "why": "Requires extreme temperature to overcome electrostatic repulsion between positively charged nuclei."
+   },
+   "level": 40,
+   "level_reason": "Introduction to the Coulomb barrier and the energy requirements for stellar fusion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-061.f1",
+     "text": "H fusion needs T ≈ 3 × 10⁹ K",
+     "peek": "Proton fusion via thermal motion demands temperatures of approximately 3 billion Kelvin.",
+     "level": 45,
+     "level_reason": "Theoretical temperature limit based on average kinetic energy.",
+     "type": "condition",
+     "source_quote": "demands temperatures of approximately 3 billion Kelvin.",
+     "source_card_id": "wc-phy12-n-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States required condition for fusion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-061.f2",
+     "text": "Sun's core T ≈ 1.5 × 10⁷ K",
+     "peek": "The Sun's core temperature is 1.5 × 10⁷ K, which is lower than the average requirement for fusion.",
+     "level": 35,
+     "level_reason": "Physical constant for the Sun; frequently used in JEE problems.",
+     "type": "value",
+     "source_quote": "In the Sun's core, the temperature is only 1.5 × 10⁷ K",
+     "source_card_id": "wc-phy12-n-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides important contextual fact about solar fusion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-061.f3",
+     "text": "Needs E ≈ 400 keV",
+     "peek": "Protons require 400 keV energy to overcome the Coulomb barrier for fusion.",
+     "level": 50,
+     "level_reason": "Specific energy threshold for overcoming nuclear repulsion.",
+     "type": "value",
+     "source_quote": "Achieving the 400 keV energy required for proton fusion via thermal motion",
+     "source_card_id": "wc-phy12-n-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the energy barrier condition"
+     }
+    }
+   ],
+   "lookalike_key": "nuclear-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-061"
+   ],
+   "source_quotes": [
+    "demands temperatures of approximately 3 billion Kelvin.",
+    "In the Sun's core, the temperature is only 1.5 × 10⁷ K",
+    "Achieving the 400 keV energy required for proton fusion via thermal motion"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Requires extreme temperature to overcome electrostatic repulsion between positively charged nuclei."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-063",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "e⁺ + e⁻ → 2γ",
+    "level": 50,
+    "why": "Demonstrates total conversion of rest mass into energy via matter-antimatter annihilation."
+   },
+   "level": 50,
+   "level_reason": "Covers mass-energy equivalence and momentum conservation in particle physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-063.f1",
+     "text": "Energy released ≈ 1.02 MeV",
+     "peek": "For the annihilation of a positron and electron, the energy released is 1.02 MeV.",
+     "level": 45,
+     "level_reason": "Standard energy value for rest-mass annihilation.",
+     "type": "value",
+     "source_quote": "For the annihilation of a positron and electron, the energy released is 1.02 MeV.",
+     "source_card_id": "wc-phy12-n-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the characteristic energy of the reaction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-063.f2",
+     "text": "Pro­duces at least 2 photons",
+     "peek": "The process must produce at least two photons to conserve both energy and linear momentum.",
+     "level": 65,
+     "level_reason": "Conceptual depth regarding conservation laws in annihilation.",
+     "type": "consequence",
+     "source_quote": "process must produce at least two photons to conserve both energy and linear momentum",
+     "source_card_id": "wc-phy12-n-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a crucial kinematic constraint"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-n-v3-077",
+      "correction": "2-photon emission is unique to annihilation, unlike standard gamma decay from a single nucleus."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-063"
+   ],
+   "source_quotes": [
+    "For the annihilation of a positron and electron, the energy released is 1.02 MeV.",
+    "process must produce at least two photons to conserve both energy and linear momentum"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Demonstrates total conversion of rest mass into energy via matter-antimatter annihilation."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-071",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "N(t) = N₀ exp(−λt)",
+    "level": 30,
+    "why": "Determines the number of undecayed radioactive nuclei remaining after a given time."
+   },
+   "level": 30,
+   "level_reason": "Fundamental law of radioactive decay in the JEE syllabus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-071.f1",
+     "text": "N = N₀ / 2ⁿ after n periods",
+     "peek": "After n half-lives, the number of remaining nuclei is N = N₀ / 2ⁿ.",
+     "level": 35,
+     "level_reason": "Practical discrete version for quick calculations.",
+     "type": "other",
+     "source_quote": "After n half-lives, the number of remaining nuclei is N = N₀ / 2ⁿ.",
+     "source_card_id": "wc-phy12-n-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the discrete version of exponential decay"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-071.f2",
+     "text": "λ is in­de­pen­dent of P or T",
+     "peek": "The decay is a statistical process independent of external factors like pressure or temperature.",
+     "level": 40,
+     "level_reason": "Essential property of nuclear processes.",
+     "type": "condition",
+     "source_quote": "decay is independent of external factors like pressure or temperature.",
+     "source_card_id": "wc-phy12-n-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States independence of the decay constant"
+     }
+    }
+   ],
+   "lookalike_key": "radioactivity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-071"
+   ],
+   "source_quotes": [
+    "After n half-lives, the number of remaining nuclei is N = N₀ / 2ⁿ.",
+    "decay is independent of external factors like pressure or temperature."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the number of undecayed radioactive nuclei remaining after a given time."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-075",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T½ = ln(2)/λ",
+    "level": 30,
+    "why": "Relates the life span of a radioactive sample to its decay constant."
+   },
+   "level": 30,
+   "level_reason": "Fundamental radioactive decay kinetics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-075.f1",
+     "text": "N reduces to N₀/2",
+     "peek": "After one half-life, the population of unstable nuclei reduces to exactly half its initial value.",
+     "level": 15,
+     "level_reason": "Physical definition of half-life.",
+     "type": "consequence",
+     "source_quote": "time interval during which the population of unstable nuclei N₀ reduces to N₀/2.",
+     "source_card_id": "wc-phy12-n-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the physical meaning of half-life"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-075.f2",
+     "text": "λ small → T½ long",
+     "peek": "A smaller decay constant implies a more stable nucleus and thus a longer half-life.",
+     "level": 40,
+     "level_reason": "Inverse relationship between decay rate and life span.",
+     "type": "consequence",
+     "source_quote": "A smaller λ implies a longer half-life, indicating a more stable nucleus.",
+     "source_card_id": "wc-phy12-n-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the inverse relationship conceptually"
+     }
+    }
+   ],
+   "lookalike_key": "half-life-kinetics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-075"
+   ],
+   "source_quotes": [
+    "time interval during which the population of unstable nuclei N₀ reduces to N₀/2.",
+    "A smaller λ implies a longer half-life, indicating a more stable nucleus."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the life span of a radioactive sample to its decay constant."
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-077",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ra­dioac­tive Decay Modes",
+    "level": 35,
+    "why": "Classifies how nuclei emit radiation to achieve a lower energy state."
+   },
+   "level": 35,
+   "level_reason": "Overview of nuclear transformation processes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-n-v3-077.f1",
+     "text": "Alpha: Z−2, A−4",
+     "peek": "In alpha decay, the atomic number Z decreases by 2 and the mass number A decreases by 4.",
+     "level": 30,
+     "level_reason": "Standard nuclear transformation rules for alpha emission.",
+     "type": "consequence",
+     "source_quote": "Alpha decay involves the ejection of a helium nucleus (two protons, two neutrons), reducing the mass number by 4.",
+     "source_card_id": "wc-phy12-n-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the nuclear changes for alpha decay"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-077.f2",
+     "text": "Beta: A remains constant",
+     "peek": "During beta decay (electron or positron), the mass number A does not change.",
+     "level": 45,
+     "level_reason": "Conceptual understanding of beta decay mass conservation.",
+     "type": "consequence",
+     "source_quote": "Thinking mass number A changes during beta decay. Mass remains nearly constant; only Z changes.",
+     "source_card_id": "wc-phy12-n-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies common misconception about beta decay"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-077.f3",
+     "text": "Gamma: Z and A un­changed",
+     "peek": "Gamma decay involves no change in atomic number Z or mass number A, only energy state.",
+     "level": 35,
+     "level_reason": "Characteristics of high-energy photon emission.",
+     "type": "consequence",
+     "source_quote": "with no change in mass or atomic number.",
+     "source_card_id": "wc-phy12-n-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the nuclear changes for gamma decay"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-n-v3-077.f4",
+     "text": "β⁻: electron emission",
+     "peek": "Beta-minus decay involves the emission of an electron from the nucleus.",
+     "level": 40,
+     "level_reason": "Specific types of beta transformations.",
+     "type": "other",
+     "source_quote": "Beta decay occurs in two forms: β⁻ (electron emission) and β⁺ (positron emission)",
+     "source_card_id": "wc-phy12-n-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the specific nature of beta minus decay"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-n-v3-077"
+   ],
+   "source_quotes": [
+    "Alpha decay involves the ejection of a helium nucleus (two protons, two neutrons), reducing the mass number by 4.",
+    "Thinking mass number A changes during beta decay. Mass remains nearly constant; only Z changes.",
+    "with no change in mass or atomic number.",
+    "Beta decay occurs in two forms: β⁻ (electron emission) and β⁺ (positron emission)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Classifies how nuclei emit radiation to achieve a lower energy state."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-5c362906-931a-",
+   "chapter_id": "jee-phy-12-nuclei",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Decay constant λ has SI unit:",
+    "level": 25,
+    "why": "λ = (ln2)/T½; since T½ is in seconds, λ has unit s⁻¹."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-5c362906-931a-.a",
+     "text": "s⁻¹",
+     "peek": "The decay constant λ has SI unit:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "s⁻¹",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "5c362906-931a-4d44-8739-99b4f37ac401"
+   ],
+   "source_quotes": [
+    "Decay constant λ has SI unit:",
+    "s⁻¹"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "λ = (ln2)/T½; since T½ is in seconds, λ has unit s⁻¹."
+  }
+ ],
+ "import": {
+  "batch_id": "b-7e51e435d964",
+  "at": "2026-12-21T07:58:48.121508+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 25,
+  "imported": 25,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-nuclei",
+    "set_count": 25,
+    "content_ceiling": 70,
+    "content_hash": "sha256:2a1370eab1c042dc63fb7b27f780eea330e3ea278f79e2d662b81dfea7a24359"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-6fe62b736e63",
+   "at": "2026-12-21T07:58:48.135200+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 0,
+   "rejected": [
+    {
+     "set_id": "mq-5c362906-931a-",
+     "chapter_id": "jee-phy-12-nuclei",
+     "reasons": [
+      "lint: ['question_blank']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-nuclei",
+     "set_count": 25,
+     "content_ceiling": 70,
+     "content_hash": "sha256:2a1370eab1c042dc63fb7b27f780eea330e3ea278f79e2d662b81dfea7a24359"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

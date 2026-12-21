@@ -3822,21 +3822,30 @@
    "caption": "Formation of 2° Amine in Ammonolysis"
   },
   "wc-chem12-a-v3-013": {
-   "family": "flow",
-   "steps": [
-    "Reduction of Nitriles",
-    "Nitriles reduce to primary amines with"
-   ]
+   "family": "scheme",
+   "reactants": [
+    "CC#N"
+   ],
+   "products": [
+    "CCN"
+   ],
+   "conditions": "LiAlH4 / H2, Ni",
+   "notes": "Nitrile to Amine (+1 Carbon)"
   },
   "wc-chem12-a-v3-014": {
    "family": "photo"
   },
   "wc-chem12-a-v3-015": {
-   "family": "flow",
-   "steps": [
-    "Hoffmann Bromamide Degradation",
-    "Amides react with Br₂ and NaOH to"
-   ]
+   "family": "scheme",
+   "reactants": [
+    "CC(N)=O"
+   ],
+   "products": [
+    "CN",
+    "[Na+].[Na+].[O-]C(=O)[O-]"
+   ],
+   "conditions": "Br2, NaOH",
+   "notes": "59 g Acetamide -> 31 g Methanamine + Na2CO3"
   },
   "wc-chem12-a-v3-016": {
    "family": "graph",
@@ -4091,13 +4100,10 @@
    "caption": "Resonance stabilization of aniline vs anilinium ion"
   },
   "wc-chem12-a-v3-031": {
-   "family": "flow",
-   "steps": [
-    "Electron Withdrawing Groups reduce",
-    "Basicity ∝ 1/(-I, -R effect)",
-    "The effect is strongest",
-    "Check: Higher pKb = weaker base"
-   ]
+   "family": "inductive",
+   "group": "NO2",
+   "effect": "-I",
+   "notes": "EWG on Aniline reduces lone pair availability"
   },
   "wc-chem12-a-v3-032": {
    "family": "scheme",
@@ -4203,11 +4209,16 @@
    ]
   },
   "wc-chem12-a-v3-044": {
-   "family": "flow",
-   "steps": [
-    "Thermal stability and reaction",
-    "Check: the solid dissolves completely"
-   ]
+   "family": "scheme",
+   "reactants": [
+    "c1ccccc1[N+]#N"
+   ],
+   "products": [
+    "c1ccccc1O",
+    "N#N"
+   ],
+   "conditions": "H2O, warm",
+   "notes": "Benzenediazonium Cl -> Phenol + N2 gas"
   },
   "wc-chem12-a-v3-045": {
    "family": "skeletal",
@@ -4416,6 +4427,426 @@
    "family": "diazo",
    "reagent": "CuCN",
    "caption": "Diazonium salt reactions summary"
+  },
+  "wc-chem12-a-v3-078": {
+   "family": "scheme",
+   "reactants": [
+    "c1ccccc1C(N)=O"
+   ],
+   "products": [
+    "c1ccccc1N"
+   ],
+   "conditions": "Br2 / KOH",
+   "arrows": []
+  },
+  "wc-chem12-a-v3-082": {
+   "family": "scheme",
+   "reactants": [
+    "[Na+].[C-]#N",
+    "CCI"
+   ],
+   "products": [
+    "CCC#N",
+    "[Na+].[I-]"
+   ],
+   "conditions": "Ethanolic",
+   "arrows": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ]
+  },
+  "wc-chem12-a-v3-085": {
+   "family": "scheme",
+   "reactants": [
+    "CC(N)=O"
+   ],
+   "products": [
+    "CN"
+   ],
+   "conditions": "NaOBr",
+   "arrows": []
+  },
+  "wc-chem12-a-v3-086": {
+   "family": "scheme",
+   "reactants": [
+    "CN"
+   ],
+   "products": [
+    "CO"
+   ],
+   "conditions": "NaNO2 / HCl",
+   "arrows": []
+  },
+  "wc-chem12-a-v3-093": {
+   "family": "scheme",
+   "reactants": [
+    "c1ccccc1C#N"
+   ],
+   "products": [
+    "c1ccccc1C(=O)O"
+   ],
+   "conditions": "H3O+, heat",
+   "arrows": []
+  },
+  "wc-chem12-a-v3-096": {
+   "family": "basicity",
+   "amines": [
+    "C₆H₅NH₂",
+    "NH₃",
+    "C₂H₅NH₂"
+   ]
+  },
+  "wc-chem12-a-v3-098": {
+   "family": "basicity",
+   "amines": [
+    "(CH₃)₃N",
+    "CH₃NH₂",
+    "(CH₃)₂NH"
+   ]
+  },
+  "wc-chem12-a-v3-099": {
+   "family": "basicity",
+   "amines": [
+    "C₂H₅NH₂",
+    "CH₃NH₂"
+   ]
+  },
+  "wc-chem12-a-v3-105": {
+   "family": "scheme",
+   "reactants": [
+    "Nc1ccccc1",
+    "CC(=O)OC(C)=O"
+   ],
+   "products": [
+    "CC(=O)Nc1ccccc1"
+   ],
+   "conditions": "Pyridine",
+   "arrows": [
+    [
+     [
+      0,
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ]
+  },
+  "wc-chem12-a-v3-106": {
+   "family": "skeletal",
+   "resonance": [
+    "Nc1ccc(S(=O)(=O)O)cc1",
+    "[NH3+]c1ccc(S(=O)(=O)[O-])cc1"
+   ],
+   "name": "Sulphanilic Acid Zwitterion"
+  },
+  "wc-chem12-a-v3-119": {
+   "family": "graph",
+   "x": {
+    "label": "N-H bonds",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "T_b (K)",
+    "min": 300,
+    "max": 360
+   },
+   "points": [
+    {
+     "x": 1,
+     "y": 329.3,
+     "label": "(C2H5)2NH"
+    },
+    {
+     "x": 2,
+     "y": 350.8,
+     "label": "n-C4H9NH2"
+    }
+   ]
+  },
+  "wc-chem12-a-v3-121": {
+   "family": "graph",
+   "x": {
+    "label": "Bond Strength",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Rate",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10/x",
+     "label": "Reactivity vs Bond Strength"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 5,
+     "label": "R-I"
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "label": "R-Cl"
+    }
+   ]
+  },
+  "wc-chem12-a-v3-135": {
+   "family": "graph",
+   "x": {
+    "label": "Compound",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Boiling Point (K)",
+    "min": 280,
+    "max": 380
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 300.8,
+     "label": "Isopentane"
+    },
+    {
+     "x": 2,
+     "y": 350.8,
+     "label": "n-Butylamine"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.5,
+     "y": 325,
+     "label": "ΔT = 50K"
+    }
+   ]
+  },
+  "wc-chem12-a-v3-139": {
+   "family": "graph",
+   "x": {
+    "label": "Time (months)",
+    "min": 0,
+    "max": 6
+   },
+   "y": {
+    "label": "Absorbance (Color)",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "x/6",
+     "label": "Oxidation"
+    }
+   ]
+  },
+  "wc-chem12-a-v3-140": {
+   "family": "skeletal",
+   "resonance": [
+    "Nc1ccccc1",
+    "[NH2+]=C1C=CC(=O)C=C1"
+   ]
+  },
+  "wc-chem12-a-v3-145": {
+   "family": "skeletal",
+   "smiles": "CN(C)C",
+   "name": "N,N-dimethylmethanamine"
+  },
+  "wc-chem12-a-v3-101": {
+   "family": "scheme",
+   "reactants": [
+    "CCCCN",
+    "O=N-O"
+   ],
+   "products": [
+    "CCCCO",
+    "N#N"
+   ],
+   "conditions": "NaNO2/HCl",
+   "arrows": []
+  },
+  "wc-chem12-a-v3-108": {
+   "family": "skeletal",
+   "name": "Benzenediazonium hydrogensulphate",
+   "smiles": "c1ccccc1[N+]#N.OS(=O)(=O)[O-]"
+  },
+  "wc-chem12-a-v3-150": {
+   "family": "graph",
+   "x": {
+    "label": "Chain Length (C)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Solubility",
+    "min": 0,
+    "max": 120
+   },
+   "curves": [
+    {
+     "fn": "100/x",
+     "label": "In Water (Insoluble at C6)"
+    },
+    {
+     "fn": "100",
+     "label": "In Benzene (Soluble)"
+    }
+   ],
+   "points": [
+    {
+     "x": 6,
+     "y": 16.6,
+     "label": "Hexan-1-amine"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-chem12-a-v3-013",
+   "wc-chem12-a-v3-031",
+   "wc-chem12-a-v3-078",
+   "wc-chem12-a-v3-082",
+   "wc-chem12-a-v3-085",
+   "wc-chem12-a-v3-086",
+   "wc-chem12-a-v3-093",
+   "wc-chem12-a-v3-096",
+   "wc-chem12-a-v3-098",
+   "wc-chem12-a-v3-099",
+   "wc-chem12-a-v3-105",
+   "wc-chem12-a-v3-106",
+   "wc-chem12-a-v3-119",
+   "wc-chem12-a-v3-121",
+   "wc-chem12-a-v3-135",
+   "wc-chem12-a-v3-139",
+   "wc-chem12-a-v3-140",
+   "wc-chem12-a-v3-145",
+   "wc-chem12-a-v3-015",
+   "wc-chem12-a-v3-044",
+   "wc-chem12-a-v3-101",
+   "wc-chem12-a-v3-108",
+   "wc-chem12-a-v3-150"
+  ],
+  "unresolved": {
+   "wc-chem12-a-v3-022": [
+    "judge: The x-axis has Kb increasing to the right, but Kb=10^-3 is larger than Kb=10^-4."
+   ],
+   "wc-chem12-a-v3-042": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-043": [
+    "curve '0.0141*x' uses 0.0141 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-a-v3-061": [
+    "figure shows 5.5 ('5.5 g Propionitrile -> 7.3 g P') - not in the card's text",
+    "figure shows 7.3 ('5.5 g Propionitrile -> 7.3 g P') - not in the card's text"
+   ],
+   "wc-chem12-a-v3-074": [
+    "judge: Diagram shows a completely different reaction (benzoic acid and ammonia) instead of propionitrile partial hydrolysis."
+   ],
+   "wc-chem12-a-v3-075": [
+    "figure shows 3 ('Propionitrile (3C) -> Propan-1') - not in the card's text",
+    "figure shows 3 ('Propionitrile (3C) -> Propan-1') - not in the card's text"
+   ],
+   "wc-chem12-a-v3-076": [
+    "text family again"
+   ],
+   "wc-chem12-a-v3-081": [
+    "no spec"
+   ],
+   "wc-chem12-a-v3-090": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-091": [
+    "judge: Incorrect mechanism and confusing chemical structure representation."
+   ],
+   "wc-chem12-a-v3-095": [
+    "judge: Diagram shows general diazonium reactions, not specifically reduction using ethanol as stated in the card."
+   ],
+   "wc-chem12-a-v3-100": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-102": [
+    "judge: Diagram includes secondary and tertiary amines, which goes beyond this primary amine card."
+   ],
+   "wc-chem12-a-v3-107": [
+    "judge: Incorrectly uses resonance arrows between entirely different chemical species with different anions."
+   ],
+   "wc-chem12-a-v3-109": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-110": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-111": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-112": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-113": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-114": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-115": [
+    "judge: The text label overlaps the reaction arrow awkwardly."
+   ],
+   "wc-chem12-a-v3-120": [
+    "judge: The chemical structure representation is garbled and overlapping poorly."
+   ],
+   "wc-chem12-a-v3-124": [
+    "judge: The chemical structures and reaction formula are completely corrupted and nonsensical."
+   ],
+   "wc-chem12-a-v3-126": [
+    "label (392.4130208333333, 277.94, 429.0536458333333, 294.06) overlaps label (313.546875, 282.7, 460.0, 301.3)"
+   ],
+   "wc-chem12-a-v3-127": [
+    "curve '250 + 5*x' uses 250 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-a-v3-128": [
+    "judge: The chemical structures and reaction components are rendered incorrectly and overlap with text."
+   ],
+   "wc-chem12-a-v3-131": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-133": [
+    "duplicate figure"
+   ],
+   "wc-chem12-a-v3-136": [
+    "duplicate figure"
+   ]
+  },
+  "stopped": null
  }
 }

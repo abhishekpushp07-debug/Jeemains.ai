@@ -84,6 +84,24 @@ BUCKETS.update({"chem-fill": BUCKETS["chem-fill"] + 12.0, "phy-fill": BUCKETS["p
 # root (iteration 106): the AI micro-pilot accepted 0/10 -> AI rung PARKED; $40 of ai-illus -> chem-fill +15, phy-fill +10, math-fill2 +15;
 # ai-illus keeps the rest (~$14.7) unspent pending root's approval (no approval entry can spend it)
 BUCKETS.update({"ai-illus": 20.0, "chem-fill": BUCKETS["chem-fill"] + 15.0, "phy-fill": BUCKETS["phy-fill"] + 10.0, "math-fill2": BUCKETS["math-fill2"] + 15.0})
+# root (Phase 90, 20 Dec): "a new approval bucket `match-pilot`, cap $1.50" inside the $500 global cap (Match W1 content pilot)
+BUCKETS.update({"match-pilot": 1.50})
+# root (20 Dec): the WHOLE Match programme (30 phases) - parent cap $100 inside the $500 global; every match-* bucket counts toward it
+BUCKETS.update({"match": 190.0})  # owner 21 Dec (overview.md): per-subject caps replace the $100 total - parent = their sum
+# Physics 25, Chemistry 40, Maths 25, Biology 50 (Botany 25 + Zoology 25), English 25, LR 25 = 190; unspent carries to the next subject
+MATCH_SUBJECT_CAPS = {"physics": 25.0, "chemistry": 40.0, "maths": 25.0, "biology": 50.0, "english": 25.0, "lr": 25.0}
+BUCKETS.update({"match-pilot2": 1.50})
+BUCKETS.update({"match-pilot3": 1.50})
+BUCKETS.update({"match-q0-pilot": 0.60})  # root 21 Dec: q0 + q3 over the W1 pilot facts (never had q0)
+BUCKETS.update({"match-jee-chem": 44.03})  # owner 21 Dec: Chemistry $40 + $4.03 carried from Physics ($25 - $20.97); no paid run until the W4 brief
+BUCKETS.update({"match-jee-math": 25.0})  # owner 21 Dec: Maths $25
+BUCKETS.update({"match-jee-phy": 21.0})  # root 21 Dec: option C, $21 total incl. the $2.23 canary  # root (21 Dec, Match W3 / phase 92): content factory v1, all JEE Physics  # owner decision C (20 Dec)  # root (20 Dec): pilot v2, under the parent match cap
+MATCH_PARENT_CAP = BUCKETS["match"]  # owner 21 Dec: the parent guard is the sum of the per-subject caps ($190)
+
+
+def match_spent() -> float:
+    """All Match spend (every bucket named match or match-*), measured from the ledger."""
+    return sum(x.get("usd") or 0 for x in db()["wc_spend"].find({"bucket": {"$regex": "^match(-|$)"}, "kind": {"$nin": ["reservation", "owner-reservation"]}}, {"usd": 1}))
 NO_BORROW_FROM = ("biology", "biology-depth", "neet-plus")  # owner: nothing borrows from Biology or from biology-depth
 # root (18 Dec): the last $38.37 split by exam weight from the ledger at that moment: chemistry 16.34 + 6.50, biology 0.90 + 20.00, maths 3.39 + 10.87
 
@@ -227,6 +245,39 @@ def _get_resumable(url: str, tries: int = 8):
     return r
 
 
+MISS = object()
+
+
+def cached_page(rec: dict):
+    """A saved page from Supabase research-cache, SHA-256 checked; MISS on any problem (never raises, never a paid call)."""
+    try:
+        import gzip as _gz
+        from features.storage import supa
+        raw = supa.get("research-cache", rec["path"], timeout=10.0)
+        if raw is None:
+            return MISS
+        body = _gz.decompress(raw)
+        if hashlib.sha256(body).hexdigest() != rec.get("sha256"):
+            print("SUPA research-cache page failed its SHA-256 check - using the local copy", rec.get("path", "")[-24:], flush=True)
+            return MISS
+        return json.loads(body).get("value")
+    except Exception as e:  # noqa: BLE001 - REQ-7418: a storage problem must never stop a lane
+        print("SUPA research-cache read warning:", type(e).__name__, flush=True)
+        return MISS
+
+
+_LIC = re.compile(r'<span[^>]*class="licensetpl(?:_|&#95;)short"[^>]*>.*?</span>', re.S)
+_AUT = re.compile(r'<[^>]*id="fileinfotpl(?:_|&#95;)aut"[^>]*>.*?</td>\s*<td[^>]*>.*?</td>', re.S)
+
+
+def slim_commons(url: str, html: str) -> str:
+    """Disk (root): a Commons file page is ~100 KB of HTML, but figures.commons_one reads only the licence spans and the
+    author cell. Cache just those (the same regexes find the same values), not the page - 3.9 GB of the 4.6 GB fetch cache."""
+    if not url.startswith("https://commons.wikimedia.org/wiki/File:") or not html:
+        return html
+    return "<!-- slim: licence + author only -->\n" + "\n".join(_LIC.findall(html) + _AUT.findall(html)[:1])
+
+
 class Run:
     """One chapter run: counters for the report; the pilot cap for this run's chapter."""
 
@@ -270,6 +321,9 @@ class Run:
             if b > BUCKETS[self.bucket]:
                 self._release()
                 raise CapReached(f"Spend cap reached: ${b - est:.4f} spent of the ${BUCKETS[self.bucket]:.2f} {self.bucket} bucket")
+            if (self.bucket == "match" or self.bucket.startswith("match-")) and match_spent() + est > MATCH_PARENT_CAP:  # the whole-programme parent cap
+                self._release()
+                raise CapReached(f"Spend cap reached: ${match_spent():.4f} spent of the ${MATCH_PARENT_CAP:.0f} Match programme cap")
             if self.spent_total() > GLOBAL_CAP:  # (includes this call's reservation)
                 self._release()
                 raise CapReached(f"Spend cap reached: the global ${GLOBAL_CAP:.0f} Wit Cards cap")
@@ -340,7 +394,12 @@ class Run:
             self.cached_fetches += 1
             if hit.get("blob"):
                 return get_blob(hit["blob"])
-            return hit["value"]
+            if hit.get("supa"):  # Phase 74d (REQ-7415..7418): research-cache first, then the local copy, then a fresh fetch
+                got = cached_page(hit["supa"])
+                if got is not MISS:
+                    return got
+            if "value" in hit:
+                return hit["value"]
         host = urlparse(url).netloc
         if host in self.refused or not self._allowed(url):
             return None
@@ -371,8 +430,27 @@ class Run:
             except requests.RequestException:
                 pass
             return r.content
-        self.store("fetch", key, r.text, {"url": url})
+        self.save_page(key, url, slim_commons(url, r.text))
         return r.text
+
+    def save_page(self, key: str, url: str, text: str) -> None:
+        """Phase 74 (REQ-7438..7440): a NEW saved page goes to Supabase research-cache; Mongo keeps the index row (url, object
+        path, SHA-256 - and for a Commons file page its few-hundred-byte licence / author spans). An upload that fails keeps the
+        text locally (supa_pending) and `migrate74 fetch` retries it. Never raises into a lane."""
+        at = datetime.now(timezone.utc).isoformat()
+        rec = None
+        try:
+            from features.storage import migrate74
+            rec = migrate74.copy_page({"_id": key, "url": url, "value": text, "at": at, "chapter": self.chapter})
+        except Exception as e:  # noqa: BLE001
+            print("SUPA research-cache upload warning:", type(e).__name__, flush=True)
+        if not rec:
+            self.store("fetch", key, text, {"url": url, "supa_pending": True})
+            return
+        keep = url.startswith("https://commons.wikimedia.org/wiki/File:")  # the licence / author spans stay in the index row
+        db()["wc_harvest"].update_one({"_id": key}, {"$set": {"kind": "fetch", "chapter": self.chapter, "url": url, "at": at, "supa": rec,
+                                                              "remote_only": not keep, **({"value": text} if keep else {})},
+                                                     "$unset": {"supa_pending": "", **({} if keep else {"value": ""})}}, upsert=True)
 
     # ---------- AI calls through the cache + ledger ----------
     # (root, concurrency) proxy 502 / 503 / 429 back off 5, 15, 45 s before failing; see _chat_backoff

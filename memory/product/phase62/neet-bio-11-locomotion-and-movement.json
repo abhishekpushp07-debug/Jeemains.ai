@@ -3708,21 +3708,17 @@
    ]
   },
   "wc-bio11-lam-v3-009": {
-   "family": "flow",
-   "steps": [
-    "Special Properties of Muscle Tissue",
-    "Muscles possess four unique properties"
-   ]
+   "family": "sarcomere",
+   "L": 2.5,
+   "A": 1.6,
+   "H": 0.5,
+   "Lc": 2.0
   },
   "wc-bio11-lam-v3-010": {
-   "family": "tree",
-   "root": "Classification Criteria",
-   "children": [
-    "Location",
-    "Appearance",
-    "Nature of Regulation"
-   ],
-   "caption": "Criteria for muscle classification"
+   "family": "muscletypes",
+   "highlight": "Skeletal",
+   "note": "Criteria for Muscle Classification",
+   "seed": 13
   },
   "wc-bio11-lam-v3-011": {
    "family": "muscletypes",
@@ -3810,11 +3806,13 @@
    "family": "photo"
   },
   "wc-bio11-lam-v3-029": {
-   "family": "flow",
-   "steps": [
-    "A-band : The Dark Striations",
-    "does not shorten"
-   ]
+   "family": "sarcomere",
+   "L": 2.5,
+   "A": 1.6,
+   "H": 0.5,
+   "Lc": 2.0,
+   "note": "A-band (Anisotropic): The Dark Striations",
+   "seed": 6
   },
   "wc-bio11-lam-v3-030": {
    "family": "flow",
@@ -3828,11 +3826,13 @@
    "caption": "Thin actin vs. thick myosin filaments"
   },
   "wc-bio11-lam-v3-032": {
-   "family": "flow",
-   "steps": [
-    "The Elastic Anchor of the I-band",
-    "An elastic fiber called the Z-line"
-   ]
+   "family": "sarcomere",
+   "L": 2.5,
+   "A": 1.6,
+   "H": 0.5,
+   "Lc": 2.0,
+   "note": "Z-line: The Elastic Anchor of the I-band",
+   "seed": 72
   },
   "wc-bio11-lam-v3-033": {
    "family": "flow",
@@ -3854,7 +3854,8 @@
    "A": 1.6,
    "H": 0.5,
    "Lc": 2.0,
-   "caption": "Sarcomere: Functional unit between two Z-lines"
+   "note": "Sarcomere: The Functional Unit of Contraction",
+   "seed": 93
   },
   "wc-bio11-lam-v3-036": {
    "family": "sarcomere",
@@ -3978,11 +3979,31 @@
    "family": "photo"
   },
   "wc-bio11-lam-v3-056": {
-   "family": "flow",
-   "steps": [
-    "Facial Bones: The Frontal Framework",
-    "Check: 14 bones form the anterior skull"
-   ]
+   "family": "ctable",
+   "title": "Facial Bones (14)",
+   "columns": [
+    "Bone Type",
+    "Count"
+   ],
+   "rows": [
+    [
+     "Mandible/Vomer",
+     "1 each"
+    ],
+    [
+     "Maxilla/Zygomatic",
+     "2 each"
+    ],
+    [
+     "Nasal/Lacrimal",
+     "2 each"
+    ],
+    [
+     "Palatine/Inf. Conchae",
+     "2 each"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-lam-v3-057": {
    "family": "photo"
@@ -4020,11 +4041,7 @@
    ]
   },
   "wc-bio11-lam-v3-064": {
-   "family": "flow",
-   "steps": [
-    "Midline Support of the Thorax",
-    "Check: 24 + 1 = 25"
-   ]
+   "family": "ribcage"
   },
   "wc-bio11-lam-v3-065": {
    "family": "flow",
@@ -4054,11 +4071,35 @@
    "family": "photo"
   },
   "wc-bio11-lam-v3-071": {
-   "family": "flow",
-   "steps": [
-    "Hindlimb Skeleton: 30 Bones per Leg",
-    "Like the thumb"
-   ]
+   "family": "ctable",
+   "title": "Hindlimb Bones (30)",
+   "columns": [
+    "Bone",
+    "Number"
+   ],
+   "rows": [
+    [
+     "Femur/Tibia/Fibula",
+     "1 each"
+    ],
+    [
+     "Patella",
+     "1"
+    ],
+    [
+     "Tarsals",
+     "7"
+    ],
+    [
+     "Metatarsals",
+     "5"
+    ],
+    [
+     "Phalanges",
+     "14"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-lam-v3-072": {
    "family": "photo"
@@ -4130,137 +4171,176 @@
    "highlight": "Cardiac",
    "note": "Cardiac Muscle: Involuntary Striated Tissue",
    "seed": 72
+  },
+  "wc-bio11-lam-v3-088": {
+   "family": "ctable",
+   "title": "Bone Matrix",
+   "columns": [
+    "Component",
+    "Property",
+    "Function"
+   ],
+   "rows": [
+    [
+     "Calcium Salts",
+     "Hard / Solid",
+     "Support / Strength"
+    ],
+    [
+     "Collagen",
+     "Fibrous",
+     "Tensile strength"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-lam-v3-098": {
+   "family": "axoneme"
+  },
+  "wc-bio11-lam-v3-104": {
+   "family": "sarcomere",
+   "L": 2.5,
+   "A": 1.6,
+   "H": 0.5,
+   "Lc": 2.0,
+   "note": "Muscle Relaxation: Restoration of Z Line",
+   "seed": 81
+  },
+  "wc-bio11-lam-v3-110": {
+   "family": "resp",
+   "nadh": 10,
+   "fadh": 2
+  },
+  "wc-bio11-lam-v3-106": {
+   "family": "ferment",
+   "note": "Anaerobic Glycogen Breakdown"
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-lam-v3-024",
-   "wc-bio11-lam-v3-100"
+   "wc-bio11-lam-v3-009",
+   "wc-bio11-lam-v3-010",
+   "wc-bio11-lam-v3-029",
+   "wc-bio11-lam-v3-032",
+   "wc-bio11-lam-v3-035",
+   "wc-bio11-lam-v3-064",
+   "wc-bio11-lam-v3-088",
+   "wc-bio11-lam-v3-098",
+   "wc-bio11-lam-v3-104",
+   "wc-bio11-lam-v3-110",
+   "wc-bio11-lam-v3-056",
+   "wc-bio11-lam-v3-071",
+   "wc-bio11-lam-v3-106"
   ],
   "unresolved": {
    "wc-bio11-lam-v3-001": [
     "text family again"
    ],
    "wc-bio11-lam-v3-002": [
-    "judge: Diagram shows a generic animal cell instead of pseudopodia and protoplasmic streaming for amoeboid movement."
+    "text family again"
    ],
    "wc-bio11-lam-v3-003": [
-    "duplicate figure"
+    "judge: Diagram shows a generic animal cell, failing to illustrate cytoskeletal microfilaments and amoeboid movement."
    ],
    "wc-bio11-lam-v3-004": [
-    "judge: Diagram shows respiratory tract anatomy instead of ciliary movement mechanisms and fluid transport."
+    "judge: Diagram shows respiratory tract anatomy instead of ciliary movement in tubular organs."
    ],
    "wc-bio11-lam-v3-007": [
     "text family again"
    ],
    "wc-bio11-lam-v3-008": [
-    "judge: Graph lacks numerical scale showing 40-50% body weight as stated on card."
-   ],
-   "wc-bio11-lam-v3-009": [
-    "judge: Muscle elasticity concept mapped incorrectly to a generic mechanical spring-block system."
-   ],
-   "wc-bio11-lam-v3-010": [
     "text family again"
    ],
    "wc-bio11-lam-v3-013": [
     "text family again"
    ],
    "wc-bio11-lam-v3-014": [
-    "judge: Diagram shows digestive enzymes and pH instead of visceral muscle location and structure."
+    "judge: Diagram shows digestive enzyme flowchart instead of visceral muscle location and structure."
    ],
    "wc-bio11-lam-v3-016": [
-    "judge: Diagram includes skeletal and cardiac muscle details not specific to the visceral muscle card."
+    "judge: Diagram shows endocrine hormone feedback (GH axis) instead of visceral muscle autonomic control."
    ],
    "wc-bio11-lam-v3-030": [
-    "judge: Diagram shows general muscle hierarchy instead of specific parallel filament orientation in myofibrils."
+    "judge: Diagram shows sliding filament theory and sarcomere band lengths, not just parallel filament orientation."
    ],
    "wc-bio11-lam-v3-033": [
-    "judge: Diagram shows sliding filament mechanism instead of specifically highlighting the M-line in the sarcomere."
+    "duplicate figure"
    ],
    "wc-bio11-lam-v3-034": [
-    "judge: Shows hierarchical muscle structure instead of the alternate A and I bands sequence."
+    "judge: Diagram shows a generic muscle hierarchy flow chart instead of the alternate A and I bands arrangement."
    ],
    "wc-bio11-lam-v3-054": [
-    "text family again"
-   ],
-   "wc-bio11-lam-v3-056": [
-    "text family again"
+    "judge: Diagram shows full human skeletal system breakdown instead of just skull composition."
    ],
    "wc-bio11-lam-v3-059": [
-    "judge: Diagram shows general human skeletal bone counts instead of the specific dicondylic skull articulation."
+    "judge: Diagram shows general joints classification instead of specific dicondylic skull and occipital condyle articulation."
    ],
    "wc-bio11-lam-v3-061": [
-    "judge: Diagram shows a reflex arc instead of the neural canal and vertebra structure."
+    "judge: Diagram shows reflex arc instead of vertebra and neural canal structure as specified in card."
    ],
    "wc-bio11-lam-v3-063": [
     "text family again"
    ],
-   "wc-bio11-lam-v3-071": [
-    "judge: Diagram shows general skeleton bone counts, not the specific hindlimb breakdown."
-   ],
    "wc-bio11-lam-v3-073": [
-    "duplicate figure"
+    "judge: The diagram incorrectly displays generic human skeletal bone counts instead of focusing on the pectoral girdle."
    ],
    "wc-bio11-lam-v3-074": [
-    "text family again"
+    "judge: Diagram covers joint classifications, not the specific mechanical fulcrum lever action of muscle force."
+   ],
+   "wc-bio11-lam-v3-076": [
+    "judge: Diagram includes unrelated joint types like synovial sub-types, violating exact match criteria."
    ],
    "wc-bio11-lam-v3-083": [
-    "text family again"
+    "judge: The diagram incorrectly shows nitrogenous wastes instead of tetany versus arthritis."
    ],
    "wc-bio11-lam-v3-084": [
-    "text family again"
+    "judge: Diagram shows nitrogenous wastes instead of osteoporosis and gout comparison."
    ],
    "wc-bio11-lam-v3-086": [
-    "judge: Shows general joints classification instead of specifically the humerus and pectoral girdle ball-and-socket joint."
-   ],
-   "wc-bio11-lam-v3-088": [
-    "text family again"
+    "judge: Diagram shows broad joint classification instead of focusing specifically on the ball and socket joint."
    ],
    "wc-bio11-lam-v3-089": [
-    "text family again"
+    "judge: Irrelevant stress-strain graph used instead of anatomy or cartilage tissue representation."
    ],
    "wc-bio11-lam-v3-090": [
-    "judge: Diagram shows full human skeletal bone count instead of just the sacral vertebra fusion."
+    "judge: Diagram shows general skeletal system breakdown instead of focusing specifically on the single fused sacrum vertebra."
    ],
    "wc-bio11-lam-v3-091": [
-    "figure shows 4 ('Coccyx: 4 Fused Embryonic Segm') - not in the card's text"
+    "figure shows 4 ('Coccyx: 4 embryonic fused to 1') - not in the card's text"
    ],
    "wc-bio11-lam-v3-094": [
-    "judge: Diagram shows a generic joint classification flowchart instead of the specific glenoid cavity and shoulder joint."
+    "judge: Diagram shows general joint classifications, not the specific glenoid cavity and humerus head details."
    ],
    "wc-bio11-lam-v3-096": [
-    "text family again"
+    "judge: Diagram shows general skeletal system breakdown instead of coxal bone fusion from ilium, ischium, pubis."
    ],
-   "wc-bio11-lam-v3-098": [
-    "text family again"
+   "wc-bio11-lam-v3-103": [
+    "judge: The text at the bottom is cut off and overlapping lines."
    ],
    "wc-bio11-lam-v3-105": [
-    "curve '8*sin(pi*x/2)*exp(-x)' uses 8 - not in the card's text (plot the card's own equation)",
-    "curve '4*sin(pi*x/4)*exp(-0.5*x)' uses 0.5 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-lam-v3-106": [
-    "duplicate figure"
+    "curve '100*exp(-(x-20)**2/200)' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100*exp(-(x-20)**2/200)' uses 200 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-lam-v3-109": [
-    "judge: Diagram covers general muscle types instead of focusing specifically on red fibres and mitochondria."
-   ],
-   "wc-bio11-lam-v3-110": [
-    "judge: Incorrect ATP yields and non-standard biochemical calculations for aerobic respiration steps."
+    "judge: Diagram shows general muscle types instead of red fibres specific myoglobin and endurance focus."
    ],
    "wc-bio11-lam-v3-112": [
     "duplicate figure"
    ],
    "wc-bio11-lam-v3-113": [
-    "text family again"
+    "judge: Diagram shows general muscle hierarchy instead of specific mitochondrial density in white muscle fibres."
    ],
    "wc-bio11-lam-v3-115": [
-    "duplicate figure"
+    "judge: Includes irrelevant pathways like aerobic and alcoholic fermentation instead of focusing solely on white muscle fibers."
    ],
    "wc-bio11-lam-v3-117": [
     "text family again"
    ],
    "wc-bio11-lam-v3-119": [
-    "judge: Diagram introduces muscle types (visceral, cardiac) not covered by this specific white muscle fibres card."
+    "figure shows 5 ('5%') - not in the card's text"
+   ],
+   "wc-bio11-lam-v3-120": [
+    "judge: The text at the bottom 'actin slides, ADP + Pi off' overlaps the box border and is clipped."
    ]
   },
   "stopped": null

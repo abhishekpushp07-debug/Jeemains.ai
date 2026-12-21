@@ -1,0 +1,103 @@
+{
+"specs": {
+"In the unit circle derivation (Figure 3.14), the angle P4OP3 is defined as (– y).": {
+"family": "unitcircle",
+"deg": 330,
+"caption": "Unit circle showing angle -30 degrees (P4OP3)"
+},
+"Reduction formula for Quadrant II: sin (π/2 + x) = cos x.": {
+"family": "unitcircle",
+"deg": 120,
+"caption": "Reduction formula sin(90 + 30) in Quadrant II"
+},
+"Periodicity of cosine: cos (2nπ + x) equals cos x for any integer n.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Plot of cos(x) showing 2π periodicity"
+},
+"The sine of the complement of x is cos x: sin (π/2 – x) = cos x.": {
+"family": "unitcircle",
+"deg": 60,
+"caption": "Angle 60 degrees as complement of 30 degrees"
+},
+"The value of cos 90° (π/2 radians) is 0.": {
+"family": "unitcircle",
+"deg": 90,
+"caption": "Cosine of 90 degrees (π/2) on the unit circle"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 5,
+"ideas": 25,
+"template_coverage_after": 0.2
+},
+"why": {},
+"figplan": {
+"Cosine is an even function: cos (– x) = cos x.": "unitcircle",
+"In the unit circle derivation (Figure 3.14), the angle P4OP3 is defined as (– y).": "unitcircle",
+"The co-function identity for cosine: cos (π/2 – x) = sin x.": "unitcircle",
+"The co-function identity for sine: sin (π/2 – x) = cos x.": "unitcircle",
+"The sum formula for sine: sin (x + y) = sin x cos y + cos x sin y.": "concept",
+"The difference formula for sine: sin (x – y) = sin x cos y – cos x sin y.": "concept",
+"Reduction formula for Quadrant II: sin (π/2 + x) = cos x.": "unitcircle",
+"Reduction formula for Quadrant III: cos (π + x) = – cos x.": "unitcircle",
+"Reduction formula for Quadrant III: sin (π + x) = – sin x.": "unitcircle",
+"Symmetry about the x-axis: cos (2π – x) = cos x.": "unitcircle",
+"Reduction formula for Quadrant IV: sin (2π – x) = – sin x.": "unitcircle",
+"Double angle cosine in terms of tangent: cos 2x = (1 – tan² x) / (1 + tan² x).": "concept",
+"Triple angle identity for sine: sin 3x = 3 sin x – 4 sin³ x.": "concept",
+"The exact value of sin 15° is (√3 - 1) / (2√2).": "concept",
+"The exact value of sin 75° is (√3 + 1) / (2√2).": "concept",
+"Multiple angle expansion: cos 4x = 1 – 8 sin² x cos² x.": "concept",
+"Expansion of cos 6x: 32 cos⁶ x – 48 cos⁴ x + 18 cos² x – 1.": "concept",
+"Given tan x = 3/4 and x in Quadrant III, sin(x/2) = 3/√10.": "concept",
+"Fundamental Pythagorean identity: the sum of cos² x and sin² x is 1.": "unitcircle",
+"Periodicity of cosine: cos (2nπ + x) equals cos x for any integer n.": "trigplot",
+"Periodicity of sine: sin (2nπ + x) equals sin x for any integer n.": "trigplot",
+"Cosine remains unchanged for negative angles: cos (– x) equals cos x.": "concept",
+"The sine of the complement of x is cos x: sin (π/2 – x) = cos x.": "unitcircle",
+"The sine of (π/2 + x) reduces to cos x.": "concept",
+"Adding π to an angle reflects cosine to its negative: cos (π + x) = – cos x.": "unitcircle",
+"Adding π to an angle reflects sine to its negative: sin (π + x) = – sin x.": "unitcircle",
+"A full rotation minus x leaves cosine unchanged: cos (2π – x) = cos x.": "concept",
+"A full rotation minus x negates the sine: sin (2π – x) = – sin x.": "unitcircle",
+"The formula for sin 3x is 3 sin x – 4 sin³ x.": "concept",
+"The formula for cos 3x is 4 cos³ x – 3 cos x.": "concept",
+"Triple angle tangent: tan 3x = (3 tan x – tan³ x) / (1 – 3 tan² x).": "concept",
+"Sum-to-product identity: cos x + cos y = 2 cos ((x+y)/2) cos ((x-y)/2).": "concept",
+"Difference-to-product identity: cos x – cos y = – 2 sin ((x+y)/2) sin ((x-y)/2).": "concept",
+"Product-to-sum identity: 2 cos x cos y = cos (x + y) + cos (x – y).": "concept",
+"Product-to-sum identity: – 2 sin x sin y = cos (x + y) – cos (x – y).": "concept",
+"A gnomon is an auxiliary staff of known height used to measure shadows.": "photo:gnomon",
+"Thales used the ratio H/S = h/s = tan (sun’s altitude) for pyramid measurements.": "photo:pyramid",
+"Thales calculated sea distances using the proportionality of sides in similar triangles.": "photo:ship at sea",
+"At π/6 (30°): sin x is 1/2, cos x is √3/2, and tan x is 1/√3.": "concept",
+"At π/4 (45°): sin x is 1/√2, cos x is 1/√2, and tan x is 1.": "unitcircle",
+"At π/3 (60°): sin x is √3/2, cos x is 1/2, and tan x is √3.": "unitcircle",
+"At π (180°): sin x is 0, cos x is -1, and tan x is 0.": "unitcircle",
+"Symmetry: cos (-x) equals cos x and sin (-x) equals -sin x.": "unitcircle",
+"For all real x, sine and cosine stay within [-1, 1].": "concept",
+"In Example 6, if cos x = -3/5 (Quadrant III), sin x is -4/5.": "concept",
+"In Example 6, if sin x = -4/5 and cos x = -3/5, tan x = 4/3.": "concept",
+"In Example 6, if tan x = 4/3, then cot x is 3/4.": "concept",
+"In Example 7, if cot x = -5/12 (Quadrant II), tan x is -12/5.": "concept",
+"In Example 7, if cot x = -5/12 in Quadrant II, cos x is -5/13.": "concept",
+"In Example 7, if cot x = -5/12 in Quadrant II, sin x is 12/13.": "concept",
+"In Example 8, sin (31π/3) is simplified as sin (10π + π/3).": "concept",
+"The value of cos 90° (π/2 radians) is 0.": "unitcircle",
+"A measure of 6 radians is approximately equal to 343° 38′ 11″.": "concept",
+"A 1.5 cm minute hand moves 6.28 cm in 40 minutes (using π = 3.14).": "photo:analog clock",
+"The radian measure of 240° is 4π/3 radians.": "concept",
+"The radian measure of 520° is 26π/9 radians.": "concept",
+"For degree measure calculations in NCERT, π is typically taken as 22/7.": "concept",
+"A wheel making 360 revolutions per minute turns through 12π radians per second.": "photo:spinning wheel",
+"A circle with radius 100 cm and arc 22 cm subtends 12.6° (12° 36′).": "concept",
+"In a 40 cm diameter circle, a 20 cm chord forms an arc of 20π/3 cm.": "concept"
+}
+}

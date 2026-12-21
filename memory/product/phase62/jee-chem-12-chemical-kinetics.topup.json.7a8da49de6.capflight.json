@@ -1,0 +1,478 @@
+{
+"specs": {
+"Increasing [B] three times in rate = k[A][B]² increases the reaction rate nine times.": {
+"family": "graph",
+"x": {
+"label": "[B] (M)",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Rate (M/s)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "r = k'[B]²"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 1,
+"label": "r₁"
+},
+{
+"x": 3,
+"y": 9,
+"label": "r₂ = 9r₁"
+}
+],
+"caption": "Rate dependence on [B] for rate = k[A][B]²"
+},
+"In exercise 3.10, at [A]=0.20 and [B]=0.30, the initial rate r₀ is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "[A] (M)",
+"min": 0,
+"max": 0.4
+},
+"y": {
+"label": "r₀ (10⁻⁵ M/s)",
+"min": 0,
+"max": 10
+},
+"points": [
+{
+"x": 0.2,
+"y": 5.07,
+"label": "r₀"
+}
+],
+"caption": "Initial rate at [A]=0.20 M, [B]=0.30 M"
+},
+"At 318K, the initial concentration of N₂O₅ at t = 0 s is 1.63 × 10² mol L⁻¹.": {
+"family": "ratecurve",
+"order": 1,
+"R0": 163,
+"k": 0.0005,
+"caption": "Initial concentration of N₂O₅ at 318 K"
+},
+"For a first order reaction, time for 99% completion is twice the time for 90% completion.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "[A]/[A]₀",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "exp(-x)",
+"label": "1st Order"
+}
+],
+"points": [
+{
+"x": 2.3,
+"y": 0.1,
+"label": "t_90%"
+},
+{
+"x": 4.6,
+"y": 0.01,
+"label": "t_99%"
+}
+],
+"caption": "Completion time comparison for 1st order reaction"
+},
+"A reaction's rate quadruples when the temperature increases from 293 K to 313 K.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 280,
+"max": 320
+},
+"y": {
+"label": "k (relative)",
+"min": 0,
+"max": 5
+},
+"points": [
+{
+"x": 293,
+"y": 1,
+"label": "k₁"
+},
+{
+"x": 313,
+"y": 4,
+"label": "k₂ = 4k₁"
+}
+],
+"caption": "Rate quadrupling with 20 K temperature increase"
+},
+"The average rate rav for Intext question 3.1 is 6.66 × 10⁻⁶ M s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 1500
+},
+"y": {
+"label": "[R] (M)",
+"min": 0.015,
+"max": 0.035
+},
+"curves": [
+{
+"fn": "0.03 - 6.66e-6*x",
+"label": "[R]"
+}
+],
+"shade": {
+"fn": "0.03 - 6.66e-6*x",
+"from": 0,
+"to": 1500,
+"label": "Δ[R]"
+},
+"caption": "Average rate calculation for R → P"
+},
+"In energy distributions, NE is molecules with energy E; NT is the total molecules.": {
+"family": "graph",
+"x": {
+"label": "Energy (E)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "N_E / N_T",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "x * exp(-0.5*x)",
+"label": "Distribution"
+}
+],
+"caption": "Maxwell-Boltzmann energy distribution curve"
+},
+"MnO₂ acts as a catalyst for the decomposition of 2KClO₃ into 2KCl and 3O₂.": {
+"family": "catalyst",
+"Ea": 150,
+"Ea_cat": 100,
+"dH": -20,
+"caption": "Catalytic decomposition of KClO₃ by MnO₂"
+},
+"In N₂O₅ decomposition, the half-life is 12 minutes when the temperature is 50°C.": {
+"family": "graph",
+"x": {
+"label": "t (min)",
+"min": 0,
+"max": 30
+},
+"y": {
+"label": "[N₂O₅]",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "exp(-0.0577*x)",
+"label": "50°C"
+}
+],
+"points": [
+{
+"x": 12,
+"y": 0.5,
+"label": "t₁/₂"
+}
+],
+"caption": "N₂O₅ decomposition half-life at 50°C"
+},
+"In N₂O₅ decomposition at 0°C, the half-life is significantly longer at 10 days.": {
+"family": "graph",
+"x": {
+"label": "t (days)",
+"min": 0,
+"max": 30
+},
+"y": {
+"label": "[N₂O₅]",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "exp(-0.0693*x)",
+"label": "0°C"
+}
+],
+"points": [
+{
+"x": 10,
+"y": 0.5,
+"label": "t₁/₂"
+}
+],
+"caption": "N₂O₅ decomposition half-life at 0°C"
+},
+"Table 3.1: From 0 to 50s, [C₄H₉Cl] drops to 0.0905; rav is 1.90 × 10⁻⁴ mol L⁻¹s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "[C₄H₉Cl]",
+"min": 0.08,
+"max": 0.11
+},
+"points": [
+{
+"x": 0,
+"y": 0.1,
+"label": "0.1000"
+},
+{
+"x": 50,
+"y": 0.0905,
+"label": "0.0905"
+}
+],
+"caption": "Concentration drop of C₄H₉Cl: 0 to 50s"
+},
+"Table 3.1: From 50 to 100s, [C₄H₉Cl] drops to 0.0820; rav is 1.70 × 10⁻⁴ mol L⁻¹s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 150
+},
+"y": {
+"label": "[C₄H₉Cl]",
+"min": 0.08,
+"max": 0.1
+},
+"points": [
+{
+"x": 50,
+"y": 0.0905,
+"label": "0.0905"
+},
+{
+"x": 100,
+"y": 0.082,
+"label": "0.0820"
+}
+],
+"caption": "Concentration drop of C₄H₉Cl: 50 to 100s"
+},
+"Table 3.1: From 100 to 150s, [C₄H₉Cl] drops to 0.0741; rav is 1.58 × 10⁻⁴ mol L⁻¹s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 50,
+"max": 200
+},
+"y": {
+"label": "[C₄H₉Cl]",
+"min": 0.07,
+"max": 0.09
+},
+"points": [
+{
+"x": 100,
+"y": 0.082,
+"label": "0.0820"
+},
+{
+"x": 150,
+"y": 0.0741,
+"label": "0.0741"
+}
+],
+"caption": "Concentration drop of C₄H₉Cl: 100 to 150s"
+},
+"Table 3.1: From 150 to 200s, [C₄H₉Cl] drops to 0.0671; rav is 1.40 × 10⁻⁴ mol L⁻¹s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 100,
+"max": 250
+},
+"y": {
+"label": "[C₄H₉Cl]",
+"min": 0.06,
+"max": 0.08
+},
+"points": [
+{
+"x": 150,
+"y": 0.0741,
+"label": "0.0741"
+},
+{
+"x": 200,
+"y": 0.0671,
+"label": "0.0671"
+}
+],
+"caption": "Concentration drop of C₄H₉Cl: 150 to 200s"
+},
+"Table 3.1: From 200 to 300s, [C₄H₉Cl] drops to 0.0549; rav is 1.22 × 10⁻⁴ mol L⁻¹s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 150,
+"max": 350
+},
+"y": {
+"label": "[C₄H₉Cl]",
+"min": 0.05,
+"max": 0.08
+},
+"points": [
+{
+"x": 200,
+"y": 0.0671,
+"label": "0.0671"
+},
+{
+"x": 300,
+"y": 0.0549,
+"label": "0.0549"
+}
+],
+"caption": "Concentration drop of C₄H₉Cl: 200 to 300s"
+},
+"Table 3.1: From 300 to 400s, [C₄H₉Cl] drops to 0.0439; rav is 1.10 × 10⁻⁴ mol L⁻¹s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 250,
+"max": 450
+},
+"y": {
+"label": "[C₄H₉Cl]",
+"min": 0.04,
+"max": 0.07
+},
+"points": [
+{
+"x": 300,
+"y": 0.0549,
+"label": "0.0549"
+},
+{
+"x": 400,
+"y": 0.0439,
+"label": "0.0439"
+}
+],
+"caption": "Concentration drop of C₄H₉Cl: 300 to 400s"
+},
+"Table 3.1: From 400 to 500s, [C₄H₉Cl] drops to 0.0335; rav is 1.04 × 10⁻⁴ mol L⁻¹s⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 350,
+"max": 550
+},
+"y": {
+"label": "[C₄H₉Cl]",
+"min": 0.03,
+"max": 0.06
+},
+"points": [
+{
+"x": 400,
+"y": 0.0439,
+"label": "0.0439"
+},
+{
+"x": 500,
+"y": 0.0335,
+"label": "0.0335"
+}
+],
+"caption": "Concentration drop of C₄H₉Cl: 400 to 500s"
+}
+},
+"report": {
+"template_planned": 22,
+"spec_written": 22,
+"code_ok": 22,
+"judged_ok": 17,
+"ideas": 39,
+"template_coverage_after": 0.436
+},
+"why": {
+"Fig 3.2 illustrates the instantaneous rate of hydrolysis for butyl chloride (C₄H₉Cl).": "All four cards use identical recycled graphs and text.",
+"At t = 600 s, the rinst of butyl chloride hydrolysis is 5.12 × 10⁻⁵ mol L⁻¹s⁻¹.": "All four cards use identical recycled graphs and text.",
+"In Example 3.2, N₂O₅ concentration decreases from 2.33 to 2.08 mol L⁻¹ over 184 minutes.": "All four cards use identical recycled graphs and text.",
+"The average rate for N₂O₅ decomposition is 6.79 × 10⁻⁴ mol L⁻¹min⁻¹.": "All four cards use identical recycled graphs and text."
+},
+"figplan": {
+"Increasing [B] three times in rate = k[A][B]² increases the reaction rate nine times.": "graph",
+"In exercise 3.10, at [A]=0.20 and [B]=0.30, the initial rate r₀ is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹.": "graph",
+"In exercise 3.10, at [A]=0.20 and [B]=0.10, the initial rate r₀ remains 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹.": "graph",
+"In exercise 3.10, at [A]=0.40 and [B]=0.05, the initial rate r₀ is 1.43 × 10⁻⁴ mol L⁻¹ s⁻¹.": "graph",
+"The gas phase decomposition of N₂O₅ follows the stoichiometry: 2N₂O₅ → 4NO₂ + O₂.": "concept",
+"At 318K, the initial concentration of N₂O₅ at t = 0 s is 1.63 × 10² mol L⁻¹.": "ratecurve",
+"At 318K, the concentration of N₂O₅ at t = 3200 s is 0.35 × 10² mol L⁻¹.": "ratecurve",
+"Radioactive 90Sr is absorbed in the bones of newly born babies instead of calcium.": "photo:human bone",
+"For a first order reaction, time for 99% completion is twice the time for 90% completion.": "graph",
+"Thermal decomposition of azoisopropane yields hexane and nitrogen gas at 543 K.": "photo:reaction flask",
+"Thermal decomposition of SO₂Cl₂ at constant volume is a first order reaction producing SO₂ and Cl₂.": "concept",
+"A reaction's rate quadruples when the temperature increases from 293 K to 313 K.": "graph",
+"The pre-exponential factor A for a specific reaction is given as 4 × 10¹⁰ s⁻¹.": "concept",
+"The average rate rav for Intext question 3.1 is 6.66 × 10⁻⁶ M s⁻¹.": "graph",
+"The order of a reaction is sometimes altered by experimental conditions like reactant excess.": "concept",
+"Activation energy (Ea) is measured in the SI unit of joules per mole (J mol⁻¹).": "concept",
+"In energy distributions, NE is molecules with energy E; NT is the total molecules.": "graph",
+"MnO₂ acts as a catalyst for the decomposition of 2KClO₃ into 2KCl and 3O₂.": "catalyst",
+"In a first order reaction, the time for 99.9% completion is 10 times the half-life.": "graph",
+"In N₂O₅ decomposition, the half-life is 12 minutes when the temperature is 50°C.": "graph",
+"In N₂O₅ decomposition, the half-life increases to 5 hours at a temperature of 25°C.": "graph",
+"In N₂O₅ decomposition at 0°C, the half-life is significantly longer at 10 days.": "graph",
+"Potassium permanganate (KMnO₄) decolourises faster with oxalic acid (H₂C₂O₄) at higher temperatures.": "photo:permanganate titration",
+"The experimental rate expression for CHCl₃ + Cl₂ → CCl₄ + HCl is Rate = k[CHCl₃][Cl₂]¹/².": "concept",
+"Ethyl acetate hydrolysis in excess water follows Rate = k[CH₃COOC₂H₅]¹[H₂O]⁰.": "concept",
+"KClO₃ + 6FeSO₄ + 3H₂SO₄ → KCl + 3Fe₂(SO₄)₃ + 3H₂O is second order despite appearing tenth order.": "concept",
+"Example 3.1 analyzes the hydrolysis of butyl chloride: C₄H₉Cl + H₂O → C₄H₉OH + HCl.": "concept",
+"Table 3.1: From 0 to 50s, [C₄H₉Cl] drops to 0.0905; rav is 1.90 × 10⁻⁴ mol L⁻¹s⁻¹.": "graph",
+"Table 3.1: From 50 to 100s, [C₄H₉Cl] drops to 0.0820; rav is 1.70 × 10⁻⁴ mol L⁻¹s⁻¹.": "graph",
+"Table 3.1: From 100 to 150s, [C₄H₉Cl] drops to 0.0741; rav is 1.58 × 10⁻⁴ mol L⁻¹s⁻¹.": "graph",
+"Table 3.1: From 150 to 200s, [C₄H₉Cl] drops to 0.0671; rav is 1.40 × 10⁻⁴ mol L⁻¹s⁻¹.": "graph",
+"Table 3.1: From 200 to 300s, [C₄H₉Cl] drops to 0.0549; rav is 1.22 × 10⁻⁴ mol L⁻¹s⁻¹.": "graph",
+"Table 3.1: From 300 to 400s, [C₄H₉Cl] drops to 0.0439; rav is 1.10 × 10⁻⁴ mol L⁻¹s⁻¹.": "graph",
+"Table 3.1: From 400 to 500s, [C₄H₉Cl] drops to 0.0335; rav is 1.04 × 10⁻⁴ mol L⁻¹s⁻¹.": "graph",
+"Table 3.1: From 700 to 800s, [C₄H₉Cl] drops to 0.017; rav is 0.4 × 10⁻⁴ mol L⁻¹s⁻¹.": "concept",
+"Fig 3.2 illustrates the instantaneous rate of hydrolysis for butyl chloride (C₄H₉Cl).": "concept",
+"At t = 600 s, the rinst of butyl chloride hydrolysis is 5.12 × 10⁻⁵ mol L⁻¹s⁻¹.": "concept",
+"At t = 250 s, the rinst of butyl chloride hydrolysis is 1.22 × 10⁻⁴ mol L⁻¹s⁻¹.": "ratecurve",
+"At t = 350 s, the rinst of butyl chloride hydrolysis is 1.0 × 10⁻⁴ mol L⁻¹s⁻¹.": "ratecurve",
+"At t = 450 s, the rinst of butyl chloride hydrolysis is 6.4 × 10⁻⁵ mol L⁻¹s⁻¹.": "ratecurve",
+"For Hg(l) + Cl₂(g) → HgCl₂(s), rate = -Δ[Hg]/Δt = -Δ[Cl₂]/Δt = Δ[HgCl₂]/Δt.": "concept",
+"In 2HI(g) → H₂(g) + I₂(g), HI consumption rate is twice the formation rate of H₂.": "concept",
+"For 5 Br⁻ + BrO₃⁻ + 6 H⁺ → products, rate = -1/5 Δ[Br⁻]/Δt = -Δ[BrO₃⁻]/Δt = -1/6 Δ[H⁺]/Δt.": "concept",
+"The decomposition of N₂O₅ in CCl₄ solvent was experimentally studied at 318K.": "photo:CCl4 liquid",
+"In Example 3.2, N₂O₅ concentration decreases from 2.33 to 2.08 mol L⁻¹ over 184 minutes.": "concept",
+"The balanced equation for N₂O₅ decomposition is 2 N₂O₅ (g) → 4 NO₂ (g) + O₂ (g).": "concept",
+"The average rate for N₂O₅ decomposition is 6.79 × 10⁻⁴ mol L⁻¹min⁻¹.": "concept",
+"The average rate for N₂O₅ decomposition is 4.07 × 10⁻² mol L⁻¹h⁻¹.": "graph",
+"The average rate for N₂O₅ decomposition is 1.13 × 10⁻⁵ mol L⁻¹s⁻¹.": "graph",
+"In N₂O₅ decomposition, the reaction rate is defined as 1/4 Δ[NO₂]/Δt.": "concept",
+"The rate of production of NO₂ in Example 3.2 is 2.72 × 10⁻³ mol L⁻¹min⁻¹.": "graph"
+}
+}

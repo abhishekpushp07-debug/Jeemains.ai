@@ -4397,6 +4397,393 @@
   "wc-bio12-e-v3-074": {
    "family": "tree",
    "caption": "Complex food web interactions ignored by pyramids"
+  },
+  "wc-bio12-eco-v3-010": {
+   "family": "foodchain",
+   "chain": [
+    "Autotrophs",
+    "Zooplankton",
+    "Small Fish",
+    "Large Fish"
+   ],
+   "E0": 10000
+  },
+  "wc-bio12-eco-v3-035": {
+   "family": "enzyme",
+   "kind": "temp",
+   "km": 25,
+   "vmax": 100,
+   "note": "Temperature: The Metabolic Engine",
+   "seed": 15
+  },
+  "wc-bio12-eco-v3-057": {
+   "family": "pyramid",
+   "E0": 10000,
+   "note": "Energy Constraints on Trophic Level Numbers",
+   "seed": 66
+  },
+  "wc-bio12-eco-v3-063": {
+   "family": "pyramid",
+   "E0": 10000,
+   "note": "Ecological Pyramid: Trophic Level",
+   "seed": 87
+  },
+  "wc-bio12-eco-v3-069": {
+   "family": "foodchain",
+   "kind": "number",
+   "counts": [
+    5842000,
+    708000,
+    354900,
+    3
+   ]
+  },
+  "wc-bio12-eco-v3-076": {
+   "family": "pyramid",
+   "E0": 10000,
+   "note": "The Inviolate Upright Nature of Energy",
+   "seed": 89
+  },
+  "wc-bio12-eco-v3-078": {
+   "family": "graph",
+   "x": {
+    "label": "Species Type",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "NPP contribution (%)",
+    "min": 0,
+    "max": 100
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 80,
+     "label": "Woody Trees"
+    },
+    {
+     "x": 2,
+     "y": 20,
+     "label": "Herbs"
+    }
+   ]
+  },
+  "wc-bio12-eco-v3-087": {
+   "family": "pyramid",
+   "E0": 1000
+  },
+  "wc-bio12-eco-v3-077": {
+   "family": "pyramid",
+   "E0": 20000,
+   "note": "Energy Pyramid Units: Power per Unit Area",
+   "seed": 84
+  },
+  "wc-bio12-eco-v3-081": {
+   "family": "graph",
+   "x": {
+    "label": "t (years)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "Mass Remaining",
+    "min": 0,
+    "max": 1.2
+   },
+   "curves": [
+    {
+     "fn": "exp(-1.0*x)",
+     "label": "25°C Moist (k=1.0)"
+    },
+    {
+     "fn": "exp(-0.01*x)",
+     "label": "5°C Bog (k=0.01)"
+    }
+   ]
+  },
+  "wc-bio12-eco-v3-015": {
+   "family": "ctable",
+   "title": "Units of Production",
+   "columns": [
+    "Type",
+    "Weight",
+    "Energy"
+   ],
+   "rows": [
+    [
+     "Primary Production",
+     "g m⁻²",
+     "kcal m⁻²"
+    ],
+    [
+     "Productivity",
+     "g m⁻² yr⁻¹",
+     "kcal m⁻² yr⁻¹"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-eco-v3-072": {
+   "family": "epyramid",
+   "kind": "biomass",
+   "levels": [
+    "Phytoplankton",
+    "Fishes"
+   ],
+   "values": [
+    4,
+    21
+   ],
+   "unit": "kg/m²"
+  },
+  "wc-bio12-eco-v3-040": {
+   "family": "epyramid",
+   "kind": "energy",
+   "levels": [
+    "Incident PAR",
+    "Captured Energy"
+   ],
+   "values": [
+    100,
+    5
+   ],
+   "unit": "%"
+  },
+  "wc-bio12-eco-v3-060": {
+   "family": "foodchain",
+   "kind": "number",
+   "counts": [
+    10000,
+    500,
+    50,
+    5
+   ],
+   "chain": [
+    "Phytoplankton (T1)",
+    "Zooplankton (T2)",
+    "Small Fish (T3)",
+    "Large Fish (T4)"
+   ]
+  },
+  "wc-bio12-eco-v3-065": {
+   "family": "epyramid",
+   "kind": "number",
+   "levels": [
+    "Algae (Base)",
+    "Small Fish",
+    "Crane (Apex)"
+   ],
+   "values": [
+    5000,
+    200,
+    1
+   ],
+   "unit": "individuals"
+  },
+  "wc-bio12-eco-v3-079": {
+   "family": "epyramid",
+   "kind": "energy",
+   "levels": [
+    "DFC (Forest)",
+    "GFC (Forest)"
+   ],
+   "values": [
+    90,
+    10
+   ],
+   "unit": "%"
+  },
+  "wc-bio12-eco-v3-085": {
+   "family": "graph",
+   "x": {
+    "label": "Growth Time (years)",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "Height (m)",
+    "min": 0,
+    "max": 50
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "Tree Growth"
+    }
+   ],
+   "points": [
+    {
+     "x": 15,
+     "y": 30,
+     "label": "Canopy reached"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio12-eco-v3-015",
+   "wc-bio12-eco-v3-072",
+   "wc-bio12-eco-v3-040",
+   "wc-bio12-eco-v3-060",
+   "wc-bio12-eco-v3-065",
+   "wc-bio12-eco-v3-079",
+   "wc-bio12-eco-v3-085"
+  ],
+  "unresolved": {
+   "wc-bio12-e-v3-062": [
+    "judge: Diagram shows a linear energy chain instead of a food web with alternative pathways."
+   ],
+   "wc-bio12-e-pyq-001": [
+    "text family again"
+   ],
+   "wc-bio12-e-pyq-002": [
+    "label (5, 55, 139, 67) is wider than its box (10, 39, 134, 73)",
+    "label (97, 123, 177, 135) touches a line"
+   ],
+   "wc-bio12-e-pyq-003": [
+    "judge: Diagram shows a pyramid of numbers, but card is about least genetic diversity in croplands."
+   ],
+   "wc-bio12-eco-v3-001": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-002": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-004": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-005": [
+    "judge: Diagram shows a pyramid of energy, but card is about abiotic components of a pond ecosystem."
+   ],
+   "wc-bio12-eco-v3-006": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-008": [
+    "no spec"
+   ],
+   "wc-bio12-eco-v3-009": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-011": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-013": [
+    "label (121.486328125, 16.08, 358.513671875, 35.92) overlaps label (132.89453125, 11.18, 347.10546875, 24.82)"
+   ],
+   "wc-bio12-eco-v3-014": [
+    "curve '10*x' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-016": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-017": [
+    "curve '10*x' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-018": [
+    "curve '0.7*x' uses 0.7 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-019": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-020": [
+    "label (121.486328125, 16.08, 358.513671875, 35.92) overlaps label (109.455078125, 11.18, 370.544921875, 24.82)"
+   ],
+   "wc-bio12-eco-v3-021": [
+    "no spec"
+   ],
+   "wc-bio12-eco-v3-022": [
+    "label (161.240234375, 16.08, 318.759765625, 35.92) overlaps label (116.794921875, 11.18, 363.205078125, 24.82)"
+   ],
+   "wc-bio12-eco-v3-024": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-025": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-026": [
+    "curve '8*exp(-0.5*x)' uses 8 - not in the card's text (plot the card's own equation)",
+    "curve '8*exp(-0.5*x)' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-027": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-028": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-029": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-030": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-031": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-032": [
+    "curve '90*(1-exp(-0.4*x))' uses 90 - not in the card's text (plot the card's own equation)",
+    "curve '90*(1-exp(-0.4*x))' uses 0.4 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-033": [
+    "curve '100*exp(-0.15*x)' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100*exp(-0.15*x)' uses 0.15 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-034": [
+    "curve '100*(x/(2+x))' uses 100 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-036": [
+    "curve '-0.04*(x-50)**2 + 100' uses 0.04 - not in the card's text (plot the card's own equation)",
+    "curve '-0.04*(x-50)**2 + 100' uses 50 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-037": [
+    "curve '100*exp(0.2*(x-30))/(1+exp(0.2*(x-30)))' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100*exp(0.2*(x-30))/(1+exp(0.2*(x-30)))' uses 0.2 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-038": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-041": [
+    "judge: The labels under the boxes are mismatched; sun is labeled producer incorrectly."
+   ],
+   "wc-bio12-eco-v3-042": [
+    "curve '10*exp(-0.2*x)' uses 0.2 - not in the card's text (plot the card's own equation)",
+    "curve '2+0.5*x' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-eco-v3-050": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-051": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-056": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-059": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-066": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-067": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-068": [
+    "judge: Card covers upright pyramids, but diagram shows an inverted pyramid of biomass."
+   ],
+   "wc-bio12-eco-v3-073": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-074": [
+    "text family again"
+   ],
+   "wc-bio12-eco-v3-075": [
+    "no spec"
+   ],
+   "wc-bio12-eco-v3-083": [
+    "label (309.728515625, 277.94, 362.271484375, 294.06) overlaps label (334.76953125, 282.7, 460.0, 301.3)"
+   ]
+  },
+  "stopped": null
  }
 }

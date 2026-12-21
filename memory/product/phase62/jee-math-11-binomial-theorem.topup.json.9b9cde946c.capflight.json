@@ -1,0 +1,30 @@
+{
+"specs": {
+"The Binomial Theorem: (a + b)ⁿ = nC₀aⁿ + nC₁aⁿ⁻¹b + nC₂aⁿ⁻²b² + ... + nCₙbⁿ for positive integer n.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "Coefficients of (a + b)⁴ in Pascal's Triangle"
+}
+},
+"report": {
+"template_planned": 1,
+"spec_written": 1,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 6,
+"template_coverage_after": 0.167
+},
+"why": {},
+"figplan": {
+"For any non-zero sum a + b, the binomial expansion for index n = 0 is (a + b)⁰ = 1.": "concept",
+"The binomial expansion of (a + b)ⁿ for the unit index n = 1 is simply a + b.": "concept",
+"The Binomial Theorem: (a + b)ⁿ = nC₀aⁿ + nC₁aⁿ⁻¹b + nC₂aⁿ⁻²b² + ... + nCₙbⁿ for positive integer n.": "pascal",
+"Replacing b with -y in the expansion of (a + b)ⁿ results in alternating signs for (x - y)ⁿ.": "concept",
+"The expansion (x - y)ⁿ = nC₀xⁿ - nC₁xⁿ⁻¹y + nC₂xⁿ⁻²y² - ... + (-1)ⁿnCₙyⁿ is a fundamental binomial identity.": "concept",
+"Special expansion: (1 - x)ⁿ = nC₀ - nC₁x + nC₂x² - nC₃x³ + ... + (-1)ⁿnCₙxⁿ for positive index n.": "concept",
+"Substituting x = 1 into (1 - x)ⁿ proves that the alternating sum nC₀ - nC₁ + nC₂ - ... equals 0.": "concept",
+"Expansion of (x² + 3/x)⁴ yields five terms; (98)⁵ is calculated as (100 - 2)⁵ = 9,039,207,968.": "concept",
+"Expanding (1 + 5)ⁿ shows that 6ⁿ - 5n always leaves a remainder of 1 when divided by 25.": "concept"
+}
+}

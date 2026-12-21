@@ -1,0 +1,584 @@
+{
+ "declared_budget": 0.85,
+ "bucket_left_before": 1.3146,
+ "estimate": 0.813,
+ "jee-phy-11-laws-of-motion": {
+  "chapter": "jee-phy-11-laws-of-motion",
+  "cards": 49,
+  "skipped_by_model": 4,
+  "traps": 0,
+  "traps_unresolved": 1,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Internal forces: net sum zero [this_anchor]: Matches perfectly with the specific anchor for internal forces sum",
+   "Magnitude: −ma_frame [entailed/teaches]: Magnitude must be positive; saying magnitude is -ma is incorrect",
+   "Vector sign trap: Δv⃗ = v⃗f − v⃗ᵢ [teaches]: It is a method tip and label rather than a principle.",
+   "Same units as momentum [this_anchor]: Teaches a dimensional equality, but fits better under the momentum theorem.",
+   "No horizontal 'a' for stone [teaches]: Lacks the essential condition of being dropped from an accelerating frame.",
+   "Acceleration vanishes instantly [teaches]: Lacks the explicit condition that this occurs when force is removed.",
+   "Internal work changes total KE [this_anchor]: Teaches a valid caveat, but fits better directly under Internal Forces.",
+   "Internal energy can change [this_anchor]: Teaches a property of internal forces, better placed under that anchor."
+  ],
+  "lint_examples": [
+   "Align axes with unknown forces: label_tile",
+   "Eliminates rotational tendency: label_tile",
+   "ANCHOR F⃗=0 ⇔ a⃗=0: worked_calc",
+   "Σ mᵢΔxᵢ = 0 if v_cm = 0: mixed_subscript",
+   "Blind to perpendicular forces: label_tile",
+   "ANCHOR R − f_cart = (mₕ + m_c)a: mixed_subscript",
+   "ANCHOR a⃗ = 0 ⇔ Σ F⃗_ext = 0: worked_calc",
+   "Valid for systems' COM: label_tile",
+   "ANCHOR Fₓ = maₓ, Fy = may, Fz = maz: mixed_subscript",
+   "Limited to coplanar forces: label_tile",
+   "Equivalent to Sine Rule: label_tile"
+  ],
+  "verdicts": {
+   "wc-phy11-lom-v3-033": {
+    "anchor": "F⃗ext = M a⃗cm",
+    "anchor_recognisable": true,
+    "facts": {
+     "Internal forces: net sum zero": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Σ F⃗internal = 0",
+      "why": "Matches perfectly with the specific anchor for internal forces sum"
+     },
+     "Local relation: no memory": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a key condition and characteristic of the anchor"
+     },
+     "Valid only in inertial frames": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the reference frame condition"
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-phy11-lom-v3-019": {
+    "anchor": "Internal Forces",
+    "level_ok": false
+   },
+   "wc-phy11-lom-v3-038": {
+    "anchor": "F⃗AB = −F⃗BA",
+    "level_ok": false
+   },
+   "wc-phy11-lom-v3-022": {
+    "anchor": "Pseudo Force",
+    "anchor_recognisable": true,
+    "facts": {
+     "Magnitude: −ma_frame": {
+      "entailed": false,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Magnitude must be positive; saying magnitude is -ma is incorrect"
+     },
+     "Only for internal observers": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches frame dependence condition for pseudo forces"
+     },
+     "Lift ↑: Feel heavier": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the physical standard result for an accelerating lift"
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-phy11-lom-v3-021": {
+    "anchor": "Inertia of Direction",
+    "level_ok": false
+   },
+   "wc-phy11-lom-v3-018": {
+    "anchor": "Normal force",
+    "level_ok": false
+   },
+   "wc-phy11-lom-v3-017": {
+    "anchor": "Steady Speed Equilibrium",
+    "level_ok": false
+   },
+   "wc-phy11-lom-v3-035": {
+    "anchor": "I⃗ = Δ p⃗",
+    "anchor_recognisable": true,
+    "facts": {
+     "Elastic bounce: Δp = 2mv": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a specific physical outcome with its required condition."
+     },
+     "Vector sign trap: Δv⃗ = v⃗f − v⃗ᵢ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "It is a method tip and label rather than a principle."
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-phy11-lom-v3-010": {
+    "anchor": "d = h / sinθ",
+    "level_ok": false
+   },
+   "wc-phy11-lom-v3-034": {
+    "anchor": "I⃗ = ∫ F⃗ dt",
+    "anchor_recognisable": true,
+    "facts": {
+     "Same direction as F⃗ vector": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a key directional property of the impulse vector."
+     },
+     "Same units as momentum": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "I⃗ = Δ p⃗",
+      "why": "Teaches a dimensional equality, but fits better under the momentum theorem."
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-phy11-lom-v3-031": {
+    "anchor": "F⃗(t) = ma⃗(t)",
+    "anchor_recognisable": true,
+    "facts": {
+     "No horizontal 'a' for stone": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Lacks the essential condition of being dropped from an accelerating frame."
+     },
+     "Acceleration vanishes instantly": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Lacks the explicit condition that this occurs when force is removed."
+     },
+     "Acceleration is local in space": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clearly states a fundamental conceptual rule of Newtonian mechanics."
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-phy11-lom-v3-042": {
+    "anchor": "Σ F⃗internal = 0",
+    "anchor_recognisable": true,
+    "facts": {
+     "Internal work changes total KE": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Internal Forces",
+      "why": "Teaches a valid caveat, but fits better directly under Internal Forces."
+     },
+     "Internal energy can change": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Internal Forces",
+      "why": "Teaches a property of internal forces, better placed under that anchor."
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-phy11-lom-v3-066": {
+    "anchor": "tanθ = P/mg",
+    "level_ok": false
+   },
+   "wc-phy11-lom-08": {
+    "anchor": "N = m(g ± a)",
+    "anchor_recognisable": true,
+    "facts": {
+     "Free fall: N = 0 (cable snaps)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the apparent weight outcome for the free fall condition."
+     },
+     "Decel. UP: a is downward": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clarifies acceleration direction for a slowing ascending lift."
+     }
+    },
+    "lookalike_ok": false
+   }
+  },
+  "lookalikes": [],
+  "lint": {
+   "fact_label_tile": 6,
+   "anchor_worked_calc": 2,
+   "fact_mixed_subscript": 1,
+   "anchor_mixed_subscript": 2,
+   "fact_level_below_55": 0
+  },
+  "reject": {
+   "tile_fit": 16,
+   "number_not_in_source": 3,
+   "under_2_after_gates": 11,
+   "quote_not_verbatim": 3,
+   "under_2_after_lint": 2,
+   "text_gate": 1,
+   "anchor_fit": 3,
+   "verifier_this_anchor": 4,
+   "verifier_level_ok": 7,
+   "verifier_entailed": 1,
+   "verifier_teaches": 4,
+   "under_2_after_verify": 4,
+   "dup_vs_stored_anchor": 2
+  },
+  "drafted_sets": 14,
+  "verified_sets": 3,
+  "accepted_sets": 3,
+  "spent": 0.4095,
+  "stored": 1
+ },
+ "jee-chem-11-chemical-bonding-and-molecular-structure": {
+  "chapter": "jee-chem-11-chemical-bonding-and-molecular-structure",
+  "cards": 40,
+  "skipped_by_model": 3,
+  "traps": 0,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Solid: [PCl₄]⁺ [PCl₆]⁻ [entailed]: Specific ions are not mentioned in the source card.",
+   "O₃: Bond Order = 1.5 [this_anchor]: Fact is an example of bond order, not stability.",
+   "F₂ & O₂²⁻ are isoelectronic [this_anchor]: Relates isoelectronic species to having the same bond order."
+  ],
+  "lint_examples": [
+   "ψ(MO) = ψ(A) − ψ(B): Antibonding: ascii_subscript",
+   "IE + Δ_eg H > 0 (Gas phase): ascii_subscript",
+   "|Δ_lattice H| > |IE + Δ_eg H|: ascii_subscript",
+   "NaCl: Net energy −641 kJ/mol: ascii_subscript",
+   "lp-bp > bp-bp repulsion: ascii_minus",
+   "Defined for MX(s) → M⁺(g) + X⁻(g): ascii_subscript",
+   "Strictly for gaseous species: label_tile",
+   "Average of vibrating atoms: label_tile",
+   "Sensitive to hybridization state: label_tile",
+   "VBT fails to predict it: label_tile",
+   "Pi bond locks planarity: label_tile",
+   "Pi bond strength: ~264 kJ/mol: ascii_subscript",
+   "Max orbital interpenetration: label_tile",
+   "N₂: Enthalpy 946 kJ/mol: ascii_subscript",
+   "Structure: Bent / V-shaped: ascii_minus",
+   "CH₄ steps: 427 vs 439 kJ/mol: ascii_subscript"
+  ],
+  "verdicts": {
+   "wc-chem11-cbams-v3-170": {
+    "anchor": "Chemistry Dipole Notation",
+    "anchor_recognisable": true,
+    "facts": {
+     "Crossed tail (↣) at δ+ center": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the specific notation placement"
+     },
+     "Arrowhead: To high e⁻ density": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clearly states the direction convention"
+     },
+     "Vector math: Unchanged": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clarifies that underlying physics math applies"
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-chem11-cbams-v3-095": {
+    "anchor": "C₂ Bonding Anomalies",
+    "anchor_recognisable": true,
+    "facts": {
+     "Double bond: 2 π bonds": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines the specific bonding anomaly"
+     },
+     "Diamagnetic: All e⁻ paired": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains magnetic property from paired electrons"
+     },
+     "σ1s and σ*1s cancel": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains inner shell cancellation"
+     },
+     "HOMO: π2p_x and π2p_y": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Identifies the highest occupied orbitals"
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-chem11-cbams-v3-096": {
+    "anchor": "O₂ MO Configuration",
+    "anchor_recognisable": true,
+    "facts": {
+     "σ2pz < π2px and π2py": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Highlights the specific energy order change"
+     },
+     "N_b = 10 and N_a = 6": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides exact electron counts for bonding"
+     }
+    },
+    "lookalike_ok": true
+   },
+   "wc-chem11-cbams-v3-097": {
+    "anchor": "Paramagnetism of O₂",
+    "anchor_recognisable": true,
+    "facts": {
+     "μ ≈ 2.83 Bohr Magnetons": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the calculated magnetic moment"
+     },
+     "e⁻ in π*2px¹ and π*2py¹": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Identifies the specific orbitals causing paramagnetism"
+     }
+    },
+    "lookalike_ok": true
+   },
+   "wc-chem11-cbams-v3-091": {
+    "anchor": "Bond Order = 0",
+    "anchor_recognisable": true,
+    "facts": {
+     "N_b = N_a ⇒ Instability": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the condition for instability"
+     },
+     "No net stability gain": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the energetic consequence"
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-chem11-cbams-v3-128": {
+    "anchor": "∠ H−C−C = 121° in Ethene",
+    "anchor_recognisable": true,
+    "facts": {
+     "H−C−H angle = 117.6°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the complementary bond angle"
+     },
+     "C=C distance = 134 pm": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the specific bond distance"
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-chem11-cbams-v3-025": {
+    "anchor": "rvdw > rcov",
+    "level_ok": false
+   },
+   "wc-chem11-cbams-v3-061": {
+    "anchor": "sp³d Hybridisation (PCl₅)",
+    "anchor_recognisable": true,
+    "facts": {
+     "Solid: [PCl₄]⁺ [PCl₆]⁻": {
+      "entailed": false,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Specific ions are not mentioned in the source card."
+     },
+     "dz² orbital participation": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Identifies the specific d-orbital involved in the hybridisation."
+     }
+    },
+    "lookalike_ok": true
+   },
+   "wc-chem11-cbams-v3-067": {
+    "anchor": "ψ_MO = ψ_A ± ψ_B",
+    "anchor_recognisable": true,
+    "facts": {
+     "Antibonding: Nodal plane": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Associates the antibonding orbital with the presence of a node."
+     },
+     "ψ is amplitude, not density": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clarifies the physical meaning of the wave function."
+     }
+    },
+    "lookalike_ok": true
+   },
+   "wc-chem11-cbams-v3-028": {
+    "anchor": "Bond Order & Stability",
+    "anchor_recognisable": true,
+    "facts": {
+     "O₃: Bond Order = 1.5": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond order",
+      "why": "Fact is an example of bond order, not stability."
+     },
+     "F₂ & O₂²⁻ are isoelectronic": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond order",
+      "why": "Relates isoelectronic species to having the same bond order."
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-chem11-cbams-v3-023": {
+    "anchor": "Covalent Radius (r_cov)",
+    "level_ok": false
+   },
+   "wc-chem11-cbams-v3-029": {
+    "anchor": "Average Bond Enthalpy",
+    "anchor_recognisable": true,
+    "facts": {
+     "Breaking identical bonds: variable": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains why an average value is necessary for polyatomic molecules."
+     },
+     "ΔH_avg = Total / Bond count": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the explicit formula for calculating average bond enthalpy."
+     }
+    },
+    "lookalike_ok": false
+   },
+   "wc-chem11-cbams-v3-166": {
+    "anchor": "CO₂ Resonance Hybrid",
+    "level_ok": false
+   }
+  },
+  "lookalikes": [
+   {
+    "new": "O₂ MO Configuration",
+    "partner": "MO Order: Z ≤ 7",
+    "key": "mo-sequence",
+    "partner_level": 55
+   },
+   {
+    "new": "Paramagnetism of O₂",
+    "partner": "n > 0 ⇒ Paramagnetic",
+    "key": "lk-wc-chem11-cbams-v3-075",
+    "partner_level": 40
+   },
+   {
+    "new": "ψ_MO = ψ_A ± ψ_B",
+    "partner": "LCAO Method",
+    "key": "lk-wc-chem11-cbams-v3-067",
+    "partner_level": 40
+   }
+  ],
+  "lint": {
+   "fact_ascii_subscript": 8,
+   "fact_ascii_minus": 2,
+   "fact_label_tile": 6,
+   "fact_level_below_55": 0
+  },
+  "reject": {
+   "anchor_fit": 6,
+   "under_2_after_lint": 3,
+   "tile_fit": 15,
+   "under_2_after_gates": 6,
+   "quote_not_verbatim": 2,
+   "verifier_level_ok": 3,
+   "verifier_entailed": 1,
+   "under_2_after_verify": 2,
+   "verifier_this_anchor": 2
+  },
+  "drafted_sets": 13,
+  "verified_sets": 8,
+  "accepted_sets": 8,
+  "spent": 0.2499,
+  "stored": 8
+ },
+ "bucket_spent": 0.8447,
+ "parent_spent": 3.8503
+}

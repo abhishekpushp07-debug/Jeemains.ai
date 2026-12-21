@@ -1,0 +1,124 @@
+{
+"specs": {
+"For $f(x) = 2x^2 + 3x - 5$, calculating derivatives confirms that $f'(0) + 3f'(-1) = 0$.": {
+"family": "fplot",
+"f": "2*x**2 + 3*x - 5",
+"x": [
+-3,
+2
+],
+"caption": "Graph of f(x) = 2x^2 + 3x - 5"
+},
+"Theorem 5(ii) establishes the fundamental trigonometric limit: $\\lim_{x \\to 0} ((1 - \\cos x) / x) = 0$.": {
+"family": "limit",
+"f": "(1 - cos(x)) / x",
+"a": 0,
+"caption": "Limit of (1 - cos x) / x as x approaches 0"
+},
+"A piecewise function $f(x)$ with different left and right values at $x=0$ has no limit there.": {
+"family": "piecewise",
+"left": "x - 1",
+"right": "x + 1",
+"a": 0,
+"at": null,
+"caption": "Piecewise function with jump discontinuity at x = 0"
+},
+"The graph of $f(x) = 3x$ visually demonstrates that its limit as $x \\to 2$ is 6.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "f(x)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "3*x",
+"label": "f(x)=3x"
+}
+],
+"points": [
+{
+"x": 2,
+"y": 6,
+"label": "L"
+}
+],
+"caption": "Graph of f(x) = 3x showing limit at x = 2 is 6"
+},
+"The limit as $x \\to 2$ of $(x^3 - 4x^2 + 4x) / (x^2 - 4)$ is 0 after simplification.": {
+"family": "limit",
+"f": "(x**3 - 4*x**2 + 4*x) / (x**2 - 4)",
+"a": 2,
+"caption": "Limit of (x^3 - 4x^2 + 4x) / (x^2 - 4) as x -> 2"
+},
+"The limit as $x \\to 2$ of $(x^3 - 2x^2) / (x^2 - 5x + 6)$ is $-4$ via factorization.": {
+"family": "limit",
+"f": "(x**3 - 2*x**2) / (x**2 - 5*x + 6)",
+"a": 2,
+"caption": "Limit of (x^3 - 2x^2) / (x^2 - 5x + 6) as x -> 2"
+}
+},
+"report": {
+"template_planned": 11,
+"spec_written": 10,
+"code_ok": 9,
+"judged_ok": 6,
+"ideas": 24,
+"template_coverage_after": 0.25
+},
+"why": {
+"The limit as $x \\to 2$ of $(x^2 - 4) / (x^3 - 4x^2 + 4x)$ is not defined.": "Incorrect limit value -444 instead of undefined limit.",
+"Average velocity approaching $t=2$ from the left is estimated to be slightly above $19.551$ m/s.": "Incorrect limit value 19.6 instead of 19.551."
+},
+"figplan": {
+"For $f(x) = 2x^2 + 3x - 5$, calculating derivatives confirms that $f'(0) + 3f'(-1) = 0$.": "fplot",
+"Using the first principle of derivatives, the derivative of $f(x) = 1/x$ is $-1/x^2$.": "graph",
+"The derivative of $f(x) = (x+1)/x$, or $1 + 1/x$, is $-1/x^2$.": "concept",
+"Applying the quotient rule to $f(x) = (x+3)/(x-2)$ yields the derivative $-5/(x-2)^2$.": "graph",
+"Calculus proves that the derivative of $f(x) = 1/x$ is the function $-1/x^2$.": "concept",
+"The limit of the sum or difference of functions equals the sum or difference of their limits.": "limit",
+"The derivative of a sum or difference, $(u \\pm v)'$, equals the sum or difference $u' \\pm v'$.": "concept",
+"Theorem 5(ii) establishes the fundamental trigonometric limit: $\\lim_{x \\to 0} ((1 - \\cos x) / x) = 0$.": "limit",
+"The function $(\\sin x) / x$ is bounded (sandwiched) between $\\cos x$ and the constant function 1.": "concept",
+"For the absolute value function $g(x) = |x|$ where $x \\neq 0$, $\\lim_{x \\to 0} g(x) = 0$.": "concept",
+"A piecewise function $f(x)$ with different left and right values at $x=0$ has no limit there.": "piecewise",
+"For the linear function $f(x) = x + 10$, the limit as $x \\to 5$ is exactly 15.": "concept",
+"The graph of $f(x) = 3x$ visually demonstrates that its limit as $x \\to 2$ is 6.": "graph",
+"Numerical tabulation shows that as $x$ approaches 1 from the left (0.99), $x^2+x$ becomes 1.9701.": "concept",
+"Numerical tabulation shows that as $x$ approaches 1 from the right (1.01), $x^2+x$ becomes 2.0301.": "graph",
+"The limit of the identity function $f(x) = x$ as $x$ approaches 1 is simply 1.": "concept",
+"Near $\\pi/2$, numerical values of $\\sin x$ at $x = \\pi/2 - 0.1$ equal approximately 0.9950.": "concept",
+"Near $\\pi/2$, numerical values of $\\sin x$ at $x = \\pi/2 + 0.1$ equal approximately 0.9950.": "trigplot",
+"For $f(x) = 1/x^2$, substituting $x = 10^{-n}$ yields $10^{2n}$, showing the function grows indefinitely.": "concept",
+"For $f(x) = (x^2+x)/x$ ($x \\neq 1$) and $f(1)=0$, the limit as $x \\to 1$ is 3.": "limit",
+"Theorem 1: The limit of the difference of two functions equals the difference of their limits.": "limit",
+"Indeterminate $0/0$ forms are resolved by factoring $(x-a)$ from both numerator $g(x)$ and denominator $h(x)$.": "concept",
+"In $0/0$ forms $(x-a)^k/(x-a)^l$: if $k > l$ limit is 0; if $k < l$ it's undefined.": "concept",
+"The limit as $x \\to 2$ of $(x^3 - 4x^2 + 4x) / (x^2 - 4)$ is 0 after simplification.": "limit",
+"The limit as $x \\to 2$ of $(x^2 - 4) / (x^3 - 4x^2 + 4x)$ is not defined.": "concept",
+"The limit as $x \\to 2$ of $(x^3 - 2x^2) / (x^2 - 5x + 6)$ is $-4$ via factorization.": "limit",
+"At $t_1 = 0$, the average velocity of a falling body over $[0, 2]$ is $9.8$ m/s.": "concept",
+"At $t_1 = 1$, the average velocity of a falling body over $[1, 2]$ is $14.7$ m/s.": "graph",
+"At $t_1 = 1.5$, the average velocity over $[1.5, 2]$ is calculated to be $17.15$ m/s.": "graph",
+"At $t_1 = 1.8$, the average velocity over $[1.8, 2]$ is calculated to be $18.62$ m/s.": "graph",
+"At $t_1 = 1.9$, the average velocity over $[1.9, 2]$ is calculated to be $19.11$ m/s.": "graph",
+"At $t_1 = 1.95$, the average velocity over $[1.95, 2]$ is calculated to be $19.355$ m/s.": "concept",
+"At $t_1 = 1.99$, the average velocity over $[1.99, 2]$ is calculated to be $19.551$ m/s.": "graph",
+"Average velocity approaching $t=2$ from the left is estimated to be slightly above $19.551$ m/s.": "concept",
+"Between $t=2$ and $t_2=4$, the average velocity of the falling body is $29.4$ m/s.": "graph",
+"Between $t=2$ and $t_2=3$, the average velocity of the falling body is $24.5$ m/s.": "graph",
+"Between $t=2$ and $t_2=2.5$, the average velocity of the falling body is $22.05$ m/s.": "graph",
+"Between $t=2$ and $t_2=2.2$, the average velocity of the falling body is $20.58$ m/s.": "graph",
+"Between $t=2$ and $t_2=2.1$, the average velocity of the falling body is $20.09$ m/s.": "graph",
+"Between $t=2$ and $t_2=2.05$, the average velocity of the falling body is $19.845$ m/s.": "graph",
+"Between $t=2$ and $t_2=2.01$, the average velocity of the falling body is $19.649$ m/s.": "graph",
+"Instantaneous velocity at $t=2$ is bounded between the left-side $19.551$ and right-side $19.649$ m/s.": "concept",
+"The derivative of the displacement $s = 4.9t^2$ at $t=2$ lies between $19.551$ and $19.649$.": "concept",
+"Graphically, distance $C_1B_1 = s_1 - s_0$ is traveled over the time interval $h_1 = AC_1$.": "concept"
+}
+}

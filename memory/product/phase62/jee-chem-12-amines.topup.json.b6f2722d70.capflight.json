@@ -1,0 +1,208 @@
+{
+"specs": {
+"Benzonitrile (C6H5CN) undergoes acid hydrolysis (H2O/H+) to form benzoic acid (C6H5COOH).": {
+"family": "scheme",
+"reactants": [
+"c1ccc(C#N)cc1"
+],
+"products": [
+"c1ccc(C(=O)O)cc1"
+],
+"conditions": "H₂O/H⁺",
+"arrows": [],
+"caption": "Acid hydrolysis of Benzonitrile to Benzoic acid"
+},
+"CH3CH2CH2NH2 reacts with HNO2 at 0°C to form propan-1-ol (CH3CH2CH2OH).": {
+"family": "scheme",
+"reactants": [
+"CCCN"
+],
+"products": [
+"CCCO"
+],
+"conditions": "HNO₂, 0°C",
+"arrows": [],
+"caption": "Reaction of n-Propylamine with Nitrous acid"
+},
+"Benzenediazonium chloride (C6H5N2Cl) reacts with H2O and heat to form phenol (C6H5OH).": {
+"family": "scheme",
+"reactants": [
+"c1ccc([N+]#N)cc1.[Cl-]"
+],
+"products": [
+"c1ccc(O)cc1"
+],
+"conditions": "H₂O, Δ",
+"arrows": [],
+"caption": "Hydrolysis of Benzenediazonium chloride to Phenol"
+},
+"Ethanoic acid (CH3COOH) reacts with NH3 and heat to form ethanamide (CH3CONH2).": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"N"
+],
+"products": [
+"CC(N)=O"
+],
+"conditions": "Δ",
+"arrows": [],
+"caption": "Formation of Ethanamide from Ethanoic acid"
+},
+"Methanamine (CH3NH2) reacts with NaNO2/HCl to form methanol (CH3OH).": {
+"family": "scheme",
+"reactants": [
+"CN"
+],
+"products": [
+"CO"
+],
+"conditions": "NaNO₂, HCl",
+"arrows": [],
+"caption": "Reaction of Methanamine with NaNO₂/HCl"
+},
+"C6H5N2Cl reacts with H3PO2 and H2O to produce benzene (C6H6).": {
+"family": "scheme",
+"reactants": [
+"c1ccc([N+]#N)cc1.[Cl-]"
+],
+"products": [
+"c1ccccc1"
+],
+"conditions": "H₃PO₂, H₂O",
+"arrows": [],
+"caption": "Reduction of Benzenediazonium chloride using H₃PO₂"
+},
+"CH3CH2CN is reduced by LiAlH4 to form propan-1-amine (CH3CH2CH2NH2).": {
+"family": "scheme",
+"reactants": [
+"CCC#N"
+],
+"products": [
+"CCCN"
+],
+"conditions": "LiAlH₄",
+"arrows": [],
+"caption": "Reduction of Propanenitrile by LiAlH₄"
+},
+"Table 9.3: The pKb value of Benzenamine (aniline) in aqueous phase is 9.38.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 9.38,
+"label": "Aniline"
+}
+],
+"caption": "pKb value of Aniline (Benzenamine)"
+},
+"The pKb value of ammonia (NH3) is 4.75.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 6
+},
+"bars": [
+{
+"x": 1,
+"y": 4.75,
+"label": "NH₃"
+}
+],
+"caption": "pKb value of Ammonia"
+},
+"The IUPAC name of N,N-Diethylbutylamine is N,N-Diethylbutan-1-amine.": {
+"family": "skeletal",
+"smiles": "CCCCN(CC)CC",
+"name": "N,N-Diethylbutan-1-amine",
+"caption": "Skeletal structure of N,N-Diethylbutan-1-amine"
+},
+"In ammonolysis, a halogen atom is replaced by an amino (-NH2) group via nucleophilic substitution.": {
+"family": "scheme",
+"reactants": [
+"CCl",
+"N"
+],
+"products": [
+"CN"
+],
+"conditions": "Ammonolysis",
+"arrows": [],
+"caption": "Nucleophilic substitution: Ammonolysis of Alkyl Halide"
+},
+"CH3CH2CH2NH2: Common name is n-Propylamine; IUPAC name is Propan-1-amine.": {
+"family": "skeletal",
+"smiles": "CCCN",
+"name": "propan-1-amine",
+"caption": "Skeletal structure of Propan-1-amine"
+},
+"H2N–CH2–CH2–NH2 is named ethane-1, 2-diamine in the IUPAC system.": {
+"family": "skeletal",
+"smiles": "NCCN",
+"name": "ethane-1,2-diamine",
+"caption": "Skeletal structure of Ethane-1,2-diamine"
+}
+},
+"report": {
+"template_planned": 30,
+"spec_written": 29,
+"code_ok": 29,
+"judged_ok": 13,
+"ideas": 36,
+"template_coverage_after": 0.361
+},
+"why": {
+"CH3CH2CONH2 reacts with NaOH and Br2 to form propanamine (CH3CH2NH2).": "Title says Ethanamine, but prompt and structure show Propanamine.",
+"CH3CH2CN is reduced by LiAlH4 to form propan-1-amine (CH3CH2CH2NH2).": "Product name and formula show propan-1-amine instead of ethanamine."
+},
+"figplan": {
+"CH3CH2CONH2 reacts with NaOH and Br2 to form propanamine (CH3CH2NH2).": "concept",
+"Benzonitrile (C6H5CN) undergoes acid hydrolysis (H2O/H+) to form benzoic acid (C6H5COOH).": "scheme",
+"Benzoic acid (C6H5COOH) reacts with NH3 and heat to produce benzamide (C6H5CONH2).": "scheme",
+"CH3CH2CN is reduced by LiAlH4 to form propan-1-amine (CH3CH2CH2NH2).": "scheme",
+"CH3CH2CH2NH2 reacts with HNO2 at 0°C to form propan-1-ol (CH3CH2CH2OH).": "scheme",
+"Benzenediazonium chloride (C6H5N2Cl) reacts with H2O and heat to form phenol (C6H5OH).": "scheme",
+"Ethanoic acid (CH3COOH) reacts with NH3 and heat to form ethanamide (CH3CONH2).": "scheme",
+"Methanamine (CH3NH2) reacts with NaNO2/HCl to form methanol (CH3OH).": "scheme",
+"C6H5N2Cl reacts with H3PO2 and H2O to produce benzene (C6H6).": "scheme",
+"C6H5N2Cl reacts with C2H5OH to yield benzene, acetaldehyde, HCl, and N2.": "concept",
+"Basicity: C6H5NH2 < NH3 < C6H5CH2NH2 < C2H5NH2 < (C2H5)2NH and C6H5NH2 < C2H5NH2 < (C2H5)3N < (C2H5)2NH.": "concept",
+"Basicity order: C6H5NH2 < C6H5CH2NH2 < (CH3)3N < CH3NH2 < (CH3)2NH.": "basicity",
+"Table 9.3: The pKb value of Benzenamine (aniline) in aqueous phase is 9.38.": "graph",
+"The pKb value of ammonia (NH3) is 4.75.": "graph",
+"In diazonium salts (RN2+X-), X- can be Cl-, Br-, HSO4-, or BF4-.": "concept",
+"n-Butylamine (n-C4H9NH2) has a molar mass of 73 and a boiling point of 350.8 K.": "concept",
+"Example 9.2 (i): Convert CH3CH2Cl to CH3CH2CH2NH2 via nitrile formation (NaCN) and reduction.": "concept",
+"Example 9.2 (ii): Convert C6H5CH2Cl to C6H5CH2CH2NH2 via nitrile formation and reduction.": "scheme",
+"Amines are soluble in organic solvents such as alcohol, ether, and benzene.": "concept",
+"The IUPAC name of Isopropylamine is Propan-2-amine.": "skeletal",
+"The IUPAC name of N,N-Diethylbutylamine is N,N-Diethylbutan-1-amine.": "skeletal",
+"In ammonolysis, a halogen atom is replaced by an amino (-NH2) group via nucleophilic substitution.": "scheme",
+"Ammonolysis of alkyl halides is carried out in a sealed tube.": "photo:sealed reaction tube",
+"The ammonolysis reaction is carried out at a temperature of 373 K.": "concept",
+"CH3CH2CH2NH2: Common name is n-Propylamine; IUPAC name is Propan-1-amine.": "skeletal",
+"Ammonolysis reaction of alkyl halides is carried out in a sealed tube.": "photo:sealed reaction tube",
+"Ammonolysis is performed at a specific temperature of 373 K.": "concept",
+"The bond angle (C–N–C or C–N–H) in amines is less than 109.5°.": "concept",
+"The C–N–C bond angle in trimethylamine is measured to be 108°.": "concept",
+"Primary amines are represented by the general structures RNH2 or ArNH2.": "concept",
+"In the IUPAC system, CH3NH2 is named as methanamine.": "skeletal",
+"H2N–CH2–CH2–NH2 is named ethane-1, 2-diamine in the IUPAC system.": "skeletal"
+}
+}

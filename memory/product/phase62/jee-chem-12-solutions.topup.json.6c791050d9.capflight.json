@@ -1,0 +1,138 @@
+{
+"specs": {
+"At 300 K, 36 g/L glucose solution exerts 4.98 bar osmotic pressure.": {
+"family": "osmosis",
+"C": 0.2,
+"T": 300,
+"caption": "Osmotic pressure of 36 g/L glucose solution at 300 K"
+},
+"At x_acetone 0: p_acetone is 0 and p_chloroform is 632.8 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_acetone",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"curves": [
+{
+"fn": "632.8*(1-x)",
+"label": "p_chloroform"
+},
+{
+"fn": "344.5*x",
+"label": "p_acetone"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 632.8,
+"label": "p°_chloroform"
+}
+],
+"caption": "Vapour pressure of acetone-chloroform mixture"
+},
+"The vapour pressure of a liquid always increases with a temperature increase.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 273,
+"max": 400
+},
+"y": {
+"label": "p (atm)",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "exp(0.04*(x-373))",
+"label": "p(T)"
+}
+],
+"caption": "Vapour pressure increase with temperature"
+},
+"Sucrose (1 mol in 1000g water) boils at 373.52 K at 1 atm.": {
+"family": "colligative",
+"Kb": 0.52,
+"m": 1.0,
+"caption": "Boiling point elevation of 1 molal sucrose solution"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 6,
+"code_ok": 5,
+"judged_ok": 4,
+"ideas": 35,
+"template_coverage_after": 0.114
+},
+"why": {},
+"figplan": {
+"In cases of solute association, the van’t Hoff factor i is less than unity.": "concept",
+"Relative lowering of vapour pressure with van’t Hoff factor: (p1° - p1) / p1° = i(n2/n1).": "raoult",
+"Benzoic acid in benzene exhibits a 99.2% degree of association.": "photo:benzoic acid crystals",
+"The van’t Hoff factor i for 0.6 mL acetic acid in 1 litre water is 1.041.": "concept",
+"The degree of dissociation x of acetic acid in the specified solution is 0.041.": "concept",
+"The calculated dissociation constant Ka of acetic acid is 1.86 × 10–5.": "concept",
+"A mixture of heptane and octane forms an ideal solution.": "photo:heptane octane mixture",
+"Water at 300 K has a vapour pressure of 12.3 kPa.": "photo:water in flask",
+"A 5% cane sugar (sucrose) solution has a freezing point of 271 K.": "photo:sucrose solution freezing",
+"At 300 K, 36 g/L glucose solution exerts 4.98 bar osmotic pressure.": "osmosis",
+"The acid dissociation constant Ka for CH3CH2CHClCOOH is 1.4 × 10–3.": "concept",
+"Henry’s law constant for methane in benzene at 298 K is 4.27 × 10^5 mm Hg.": "henry",
+"The vapour pressure of pure benzene at 300 K is 50.71 mm Hg.": "photo:benzene in container",
+"The vapour pressure of pure toluene at 300 K is 32.06 mm Hg.": "photo:toluene in container",
+"Air at 298 K consists of approximately 20% oxygen and 79% nitrogen by volume.": "photo:atmospheric air",
+"At 298 K, the Henry’s law constant for oxygen is 3.30 × 10^7 mm.": "henry",
+"At 298 K, the Henry’s law constant for nitrogen is 6.51 × 10^7 mm.": "henry",
+"For CaCl2, the van’t Hoff factor i is 2.47 under specified 1.40 conditions.": "concept",
+"At x_acetone 0: p_acetone is 0 and p_chloroform is 632.8 mm Hg.": "graph",
+"At x_acetone 11.8: p_acetone is 54.9 and p_chloroform is 548.1 mm Hg.": "graph",
+"At x_acetone 23.4: p_acetone is 110.1 and p_chloroform is 469.4 mm Hg.": "graph",
+"At x_acetone 36.0: p_acetone is 202.4 and p_chloroform is 359.7 mm Hg.": "graph",
+"At x_acetone 50.8: p_acetone is 322.7 and p_chloroform is 257.7 mm Hg.": "graph",
+"At x_acetone 58.2: p_acetone is 405.9 and p_chloroform is 193.6 mm Hg.": "graph",
+"At x_acetone 64.5: p_acetone is 454.1 and p_chloroform is 161.2 mm Hg.": "graph",
+"At x_acetone 72.1: p_acetone is 521.1 and p_chloroform is 120.7 mm Hg.": "graph",
+"Intext 1.1 result: C6H6 mass is 15.28% and CCl4 mass is 84.72%.": "concept",
+"Intext 1.5 result: The solution molality is 1.5 and molarity is 1.45.": "concept",
+"Intext 1.9 result: The calculated vapour pressure of the solution is 23.4 mm Hg.": "raoult",
+"Intext 1.12 result: The resulting vapour pressure value is 30.96 Pa.": "raoult",
+"Vapour pressure of solvent in solution: p1 = x1 * p1° (Equation 1.22).": "concept",
+"Solute molar mass M2 = (w2 * M1) / (((p1° - p1) / p1°) * w1).": "concept",
+"At a specific temperature, pure benzene has a vapour pressure of 0.850 bar.": "photo:benzene in flask",
+"The vapour pressure of a liquid always increases with a temperature increase.": "graph",
+"Sucrose (1 mol in 1000g water) boils at 373.52 K at 1 atm.": "colligative",
+"For dilute solutions, elevation of boiling point ΔTb is proportional to molality m.": "concept",
+"Molar mass M2 = (Kb * 1000 * w2) / (ΔTb * w1).": "concept",
+"Example 1.7: 18 g of glucose dissolved in 1 kg of water.": "photo:glucose in beaker",
+"The boiling point elevation constant Kb for water is 0.52 K kg mol-1.": "concept",
+"Lowering of solvent vapour pressure causes a corresponding lowering of the freezing point.": "concept",
+"Freezing point depression ΔTf = Tf0 - Tf (solvent freezing point - solution freezing point).": "graph",
+"In dilute solutions, depression of freezing point ΔTf is directly proportional to molality m.": "colligative",
+"The fundamental equation for freezing point depression is ΔTf = Kf m.": "concept",
+"The SI unit for the cryoscopic constant Kf is K kg mol-1.": "concept",
+"Water boils at 373.15 K under 1.013 bar (1 atmosphere) pressure.": "photo:boiling water",
+"The molal elevation constant Kb for benzene is 2.53 K kg mol–1.": "concept",
+"Kf = (R × M1 × Tf^2) / (1000 × ΔfusH).": "concept",
+"Kb = (R × M1 × Tb^2) / (1000 × ΔvapH).": "concept",
+"In Kf and Kb relations, R is the gas constant and M1 is solvent molar mass.": "concept",
+"Tf and Tb represent the freezing and boiling points of the pure solvent in Kelvin.": "concept",
+"ΔfusH and ΔvapH are the enthalpies of fusion and vaporisation for the solvent.": "concept",
+"Water: bp 373.15 K, Kb 0.52, fp 273.0 K, Kf 1.86.": "concept",
+"Ethanol: bp 351.5 K, Kb 1.20, fp 155.7 K, Kf 1.99.": "concept",
+"Cyclohexane: bp 353.74 K, Kb 2.79, fp 279.55 K, Kf 20.00.": "concept",
+"Benzene: bp 353.3 K, Kb 2.53, fp 278.6 K, Kf 5.12.": "concept",
+"Chloroform: bp 334.4 K, Kb 3.63, fp 209.6 K, Kf 4.79.": "concept",
+"Carbon tetrachloride: bp 350.0 K, Kb 5.03, fp 250.5 K, Kf 31.8.": "concept",
+"Carbon disulphide: bp 319.4 K, Kb 2.34, fp 164.2 K, Kf 3.83.": "concept",
+"Diethyl ether: bp 307.8 K, Kb 2.02, fp 156.9 K, Kf 1.79.": "concept",
+"Acetic acid: bp 391.1 K, Kb 2.93, fp 290.0 K, Kf 3.90.": "concept"
+}
+}

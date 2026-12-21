@@ -1,0 +1,1364 @@
+{
+ "at": "2026-12-21T07:23:47.893854+00:00",
+ "chapter": "jee-phy-12-electromagnetic-waves",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-electromagnetic-waves",
+  "cards": 71,
+  "clusters": 68,
+  "skipped_by_model": 5,
+  "traps": 1,
+  "traps_verified": 2,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "∮ B⃗ · dl⃗ = μ₀ i(t) [teaches]: Pure formula restatement with time dependence.",
+   "id = ε₀(dΦe/dt) [teaches]: Exact restatement of the anchor formula.",
+   "i = ε₀(dΦe/dt) [teaches]: Lacks the needed condition of a charging capacitor.",
+   "E = σ/ε₀ [teaches]: Pure algebraic precursor/substitution.",
+   "∮ B⃗ · dl⃗ = μ₀ ienclosed [this_anchor/teaches]: Standard Ampere's Law, better under its own anchor.",
+   "itotal = ic + id [this_anchor/teaches]: Definition of total current, better under its formula anchor.",
+   "id = ε₀ dΦe/dt [this_anchor/teaches]: Definition of id, better under its own anchor.",
+   "id = ε₀ dΦe/dt [this_anchor]: Specific anchor exists for this",
+   "E⃗ ⊥ B⃗ always [teaches]: Pure translation of anchor equation",
+   "v⃗ is along E⃗ × B⃗ [this_anchor]: Belongs under E × B direction",
+   "Nature: Transverse [this_anchor]: Transverse implies relation to v",
+   "B depends on r²/R² [correct/entailed/teaches]: B is linear with r inside",
+   "E, B, v are orthogonal [this_anchor]: Includes v, better under E×B",
+   "E⃗ × B⃗ gives v⃗ direction [this_anchor]: Belongs under E × B direction",
+   "E and B are in phase [this_anchor]: Phase is unrelated to dot product",
+   "Ratio E₀ / B₀ = c [teaches]: A pure algebraic rearrangement of the anchor formula does not teach.",
+   "E and B have same phase [this_anchor]: Phase properties belong with the time-dependent wave equation anchor.",
+   "k = 2π/λ [teaches]: Identically repeats the anchor equation, offering no new knowledge.",
+   "kz − ωt is the phase [this_anchor]: The phase expression describes the full wave equation, not just k.",
+   "ν and λ are inverse [teaches]: Mere verbal restatement of the anchor's algebraic inverse proportionality.",
+   "Pin = Pout [teaches]: Lacks condition: thermal equilibrium of Earth"
+  ],
+  "lint_examples": [
+   "Fails for charging capacitor: label_tile",
+   "Fails at plate edges: label_tile",
+   "Independent of Area A: label_tile",
+   "Deflects magnetic needle: label_tile",
+   "∮ E⃗ · dA⃗ = Q/ε₀: ascii_subscript",
+   "∮ B⃗ · dA⃗ = 0: ascii_subscript",
+   "Unifies EM and Mechanics: label_tile",
+   "Predicts light speed c: label_tile",
+   "Oscillate in phase: label_tile",
+   "ANCHOR c = 1/√(μ₀ε₀): worked_calc",
+   "Accelerating charges radiate: label_tile",
+   "ANCHOR f = 1/(2π√(LC)): worked_calc",
+   "ANCHOR E⃗ = 1/(4πε₀) q/r² r̂: worked_calc",
+   "Produced by uniform motion: label_tile",
+   "Circular motion radiates: label_tile",
+   "Field disturbance propagates: label_tile",
+   "Fields 'leapfrog' in space: label_tile",
+   "Radiation reaction force: label_tile",
+   "Classical orbit spirals in: label_tile",
+   "LC circuits max ≈ 10¹¹ Hz: ascii_subscript",
+   "Microwave spectrum: label_tile",
+   "Propagates in +z direction: label_tile",
+   "Speed independent of Amp: label_tile",
+   "ANCHOR v = 1/√(με): worked_calc",
+   "Exerts radiation pressure: label_tile",
+   "uE = 1/2 ε₀E²: ascii_subscript",
+   "uB = B²/(2μ₀): ascii_subscript",
+   "Use Right-Hand Rule: label_tile",
+   "All travel at speed c: label_tile",
+   "Defined by production method: label_tile",
+   "Atoms give Visible/(UV): ascii_subscript",
+   "Diffract around obstacles: label_tile",
+   "f = 1/(2π√(LC)): ascii_subscript",
+   "Reflects off ionosphere: label_tile",
+   "Line-of-sight travel: label_tile",
+   "Carrier frequency shifts: label_tile",
+   "Directed into narrow beams: label_tile",
+   "f matches water rotation: label_tile",
+   "Selective heating process: label_tile",
+   "Visible in, Infrared out: label_tile",
+   "Ordinary glass absorbs UV: label_tile",
+   "Used in cancer teletherapy: label_tile",
+   "Produced by very hot bodies: label_tile",
+   "Ordinary glass absorbs UV: label_tile",
+   "Ozone layer absorbs solar UV: label_tile",
+   "High E breaks chemical bonds: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 35,
+   "fact_ascii_subscript": 7,
+   "anchor_worked_calc": 4
+  },
+  "reject": {
+   "no_source_card": 4,
+   "under_2_after_gates": 11,
+   "quote_not_verbatim": 6,
+   "under_2_after_lint": 11,
+   "tile_fit": 7,
+   "anchor_fit": 2,
+   "number_not_in_source": 1,
+   "verifier_teaches": 13,
+   "under_2_after_verify": 10,
+   "verifier_this_anchor": 11,
+   "verifier_correct": 1,
+   "verifier_entailed": 1
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-ew-v3-029",
+    "fact": "B depends on r²/R²",
+    "quote": "For a point inside the plate radius R, only a fraction of the total displacement current (proportional to r²/R²) contributes.",
+    "why": "B is linear with r inside"
+   }
+  ],
+  "notation": {
+   "changed": 6,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 24,
+  "traps_proposed": 5,
+  "verified_sets": 14,
+  "qa": 2,
+  "accepted_sets": 14,
+  "spent": 0.4324,
+  "ai_calls": 13,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-ew-v3-005",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "id = ε₀ dΦe/dt",
+    "level": 45,
+    "why": "Defines displacement current, maintaining current continuity in gaps where no charges flow."
+   },
+   "level": 45,
+   "level_reason": "Advanced concept bridging Gauss's Law and Ampere's Law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-005.f1",
+     "text": "Unit: Ampere",
+     "peek": "The term ε₀(dΦe/dt) always has the dimensions of current (Ampere).",
+     "level": 15,
+     "level_reason": "Basic dimensional identification of the displacement current term.",
+     "type": "unit",
+     "source_quote": "The term ε₀(dΦE/dt) always has the dimensions of current (Ampere).",
+     "source_card_id": "wc-phy12-ew-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the unit clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-005.f2",
+     "text": "Steady state: id = 0",
+     "peek": "In a steady state where the electric field is constant, the displacement current vanishes.",
+     "level": 40,
+     "level_reason": "Critical understanding of when the displacement term is active.",
+     "type": "condition",
+     "source_quote": "In a steady state (fully charged), dΦE/dt = 0, and the displacement current vanishes.",
+     "source_card_id": "wc-phy12-ew-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a clear condition and physical result."
+     }
+    }
+   ],
+   "lookalike_key": "current-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-005",
+    "wc-phy12-ew-v3-008"
+   ],
+   "source_quotes": [
+    "The term ε₀(dΦE/dt) always has the dimensions of current (Ampere).",
+    "In a steady state (fully charged), dΦE/dt = 0, and the displacement current vanishes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines displacement current, maintaining current continuity in gaps where no charges flow."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-013",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ampere-Maxwell Law",
+    "level": 40,
+    "why": "Ensures magnetic field calculations are physically consistent regardless of the surface chosen."
+   },
+   "level": 40,
+   "level_reason": "Covers the transition from basic Ampere's law to Maxwell's correction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-013.f1",
+     "text": "B is independent of surface",
+     "peek": "The magnetic field at a point is a physical reality independent of the mathematical surface used.",
+     "level": 45,
+     "level_reason": "Conceptual insight into the necessity of displacement current for consistency.",
+     "type": "consequence",
+     "source_quote": "magnetic field at a point P is a physical reality independent of the mathematical surface used",
+     "source_card_id": "wc-phy12-ew-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Conceptual takeaway of the law."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-013.f2",
+     "text": "id = ic (during charging)",
+     "peek": "In a capacitor circuit, the displacement current between plates equals the conduction current in the wire.",
+     "level": 35,
+     "level_reason": "Key equality used in capacitor magnetic field problems.",
+     "type": "value",
+     "source_quote": "Since id = ic, the right-hand side of the Ampere-Maxwell law remains μ₀i",
+     "source_card_id": "wc-phy12-ew-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the equality condition inside the gap."
+     }
+    }
+   ],
+   "lookalike_key": "ampere-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-013"
+   ],
+   "source_quotes": [
+    "magnetic field at a point P is a physical reality independent of the mathematical surface used",
+    "Since id = ic, the right-hand side of the Ampere-Maxwell law remains μ₀i"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures magnetic field calculations are physically consistent regardless of the surface chosen."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-016",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Displacement Current",
+    "level": 45,
+    "why": "A time-varying electric field acts as a source for magnetic fields."
+   },
+   "level": 45,
+   "level_reason": "Focuses on the physical nature and measurable effects of the field.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-016.f1",
+     "text": "Produces B-field",
+     "peek": "Despite no moving charges, displacement current produces a real, measurable magnetic field.",
+     "level": 30,
+     "level_reason": "Core physical effect of displacement current.",
+     "type": "consequence",
+     "source_quote": "it produces a magnetic field identical in behavior to the field produced by a wire",
+     "source_card_id": "wc-phy12-ew-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clear and accurate property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-016.f2",
+     "text": "No I²R heating",
+     "peek": "Unlike conduction current, displacement current does not produce Joule heating in a resistor.",
+     "level": 60,
+     "level_reason": "Distinguishes between conduction and displacement current effects.",
+     "type": "other",
+     "source_quote": "It produces B-fields but does not heat a resistor via I²R like conduction current",
+     "source_card_id": "wc-phy12-ew-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clear distinction from conduction"
+     }
+    }
+   ],
+   "lookalike_key": "displacement-current",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-016"
+   ],
+   "source_quotes": [
+    "it produces a magnetic field identical in behavior to the field produced by a wire",
+    "It produces B-fields but does not heat a resistor via I²R like conduction current"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A time-varying electric field acts as a source for magnetic fields."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-029",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B(2π r) = μ₀ id(enclosed)",
+    "level": 65,
+    "why": "The magnetic field generated between charging capacitor plates is circular and follows the right-hand rule relative to the field change."
+   },
+   "level": 65,
+   "level_reason": "Advanced application of Ampere-Maxwell law for time-varying electric flux.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-029.f1",
+     "text": "B-lines: Concentric circles",
+     "peek": "Magnetic field lines between plates are concentric circles centered on the plate axis.",
+     "level": 55,
+     "level_reason": "Geometric description of the induced magnetic field.",
+     "type": "site",
+     "source_quote": "B-field lines are concentric circles centered on the axis of the plates.",
+     "source_card_id": "wc-phy12-ew-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid geometric property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-029.f2",
+     "text": "B = 0 if E is steady",
+     "peek": "Magnetic field is only non-zero if the electric field is changing.",
+     "level": 45,
+     "level_reason": "Fundamental condition for Maxwell's displacement current.",
+     "type": "condition",
+     "source_quote": "It is only zero if the electric field is steady (not changing).",
+     "source_card_id": "wc-phy12-ew-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid condition"
+     }
+    }
+   ],
+   "lookalike_key": "ampere-maxwell",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-029"
+   ],
+   "source_quotes": [
+    "B-field lines are concentric circles centered on the axis of the plates.",
+    "It is only zero if the electric field is steady (not changing)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The magnetic field generated between charging capacitor plates is circular and follows the right-hand rule relative to the field change."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-051",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ex = E₀ sin(kz − ωt)",
+    "level": 40,
+    "why": "Mathematical expression for the electric field of a z-propagating wave."
+   },
+   "level": 40,
+   "level_reason": "Standard wave equation for electromagnetic analysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-051.f1",
+     "text": "E₀ is peak amplitude",
+     "peek": "E₀ represents the maximum value (peak amplitude) of the oscillating electric field.",
+     "level": 15,
+     "level_reason": "Basic symbol definition.",
+     "type": "symbol",
+     "source_quote": "Here, E₀ is the peak amplitude of the electric field.",
+     "source_card_id": "wc-phy12-ew-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines a variable"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-051.f2",
+     "text": "E has no z-component",
+     "peek": "If the wave moves in z, the electric field vector cannot have a component along the z-axis.",
+     "level": 60,
+     "level_reason": "Applying the transverse condition to equations.",
+     "type": "consequence",
+     "source_quote": "Using the wrong axis: if the wave moves in z, the field E cannot have a z-component.",
+     "source_card_id": "wc-phy12-ew-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid consequence of propagation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-051"
+   ],
+   "source_quotes": [
+    "Here, E₀ is the peak amplitude of the electric field.",
+    "Using the wrong axis: if the wave moves in z, the field E cannot have a z-component."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mathematical expression for the electric field of a z-propagating wave."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-054",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = ω/k",
+    "level": 20,
+    "why": "The speed at which the wave phase moves through space is the ratio of its angular frequency ω to its wave vector magnitude k."
+   },
+   "level": 20,
+   "level_reason": "Core wave property relating time and space variations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-054.f1",
+     "text": "Phase speed dz/dt = ω/k",
+     "peek": "The phase velocity is the ratio of angular frequency ω to wave vector magnitude k.",
+     "level": 25,
+     "level_reason": "Basic derivation result for wave speed.",
+     "type": "consequence",
+     "source_quote": "Differentiating this with respect to time gives dz/dt = ω/k. This ratio represents the phase velocity",
+     "source_card_id": "wc-phy12-ew-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical derivation/meaning of the phase speed."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-054.f2",
+     "text": "In vacuum: ω/k = c",
+     "peek": "In a vacuum, the ratio of angular frequency to wave vector always equals the speed of light c.",
+     "level": 35,
+     "level_reason": "Applies general wave formula to EM waves in vacuum.",
+     "type": "value",
+     "source_quote": "In vacuum, this value is always equal to c, the universal speed of light.",
+     "source_card_id": "wc-phy12-ew-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific vacuum condition for this ratio."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-054"
+   ],
+   "source_quotes": [
+    "Differentiating this with respect to time gives dz/dt = ω/k. This ratio represents the phase velocity",
+    "In vacuum, this value is always equal to c, the universal speed of light."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The speed at which the wave phase moves through space is the ratio of its angular frequency ω to its wave vector magnitude k."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-055",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "c = νλ",
+    "level": 10,
+    "why": "In a vacuum, the product of the frequency and the wavelength of any electromagnetic wave is always equal to the constant speed c."
+   },
+   "level": 10,
+   "level_reason": "Fundamental introductory wave equation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-055.f1",
+     "text": "c ≈ 3 × 10⁸ m/s",
+     "peek": "The speed of all electromagnetic waves in vacuum is approximately 300 million meters per second.",
+     "level": 5,
+     "level_reason": "Common constant in physics.",
+     "type": "value",
+     "source_quote": "This speed is approximately 3 × 10⁸ m/s.",
+     "source_card_id": "wc-phy12-ew-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the standard numerical value for the constant c."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-055.f2",
+     "text": "Medium: v < c, ν is same",
+     "peek": "When light enters a medium, its speed and wavelength change, but its frequency remains constant.",
+     "level": 55,
+     "level_reason": "Crucial distinction for refraction problems.",
+     "type": "condition",
+     "source_quote": "The formula changes when light enters a medium, as the speed reduces but the frequency remains constant.",
+     "source_card_id": "wc-phy12-ew-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Adds the crucial condition of a wave crossing into a medium."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-055"
+   ],
+   "source_quotes": [
+    "This speed is approximately 3 × 10⁸ m/s.",
+    "The formula changes when light enters a medium, as the speed reduces but the frequency remains constant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In a vacuum, the product of the frequency and the wavelength of any electromagnetic wave is always equal to the constant speed c."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-062",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "E × B direction",
+    "level": 40,
+    "why": "The direction of energy flow and wave travel is given by the vector cross product of the electric and magnetic field vectors."
+   },
+   "level": 40,
+   "level_reason": "Core vector property of EM waves.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-062.f1",
+     "text": "Travels along E × B",
+     "peek": "The wave propagates in the direction of the cross product of the E and B vectors.",
+     "level": 30,
+     "level_reason": "Fundamental vector relation.",
+     "type": "consequence",
+     "source_quote": "The direction in which an electromagnetic wave propagates is determined by the cross product of the electric field E and magnetic field B.",
+     "source_card_id": "wc-phy12-ew-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how the anchor defines the actual wave propagation direction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-062.f2",
+     "text": "E, B, and k are ⊥",
+     "peek": "In a plane EM wave, the E field, B field, and propagation vector k are mutually perpendicular.",
+     "level": 45,
+     "level_reason": "Describes the transverse nature of EM waves.",
+     "type": "condition",
+     "source_quote": "This vector relation is fundamental because it dictates the spatial orientation of the fields.",
+     "source_card_id": "wc-phy12-ew-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Establishes the mutually perpendicular nature of the three vectors."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-062"
+   ],
+   "source_quotes": [
+    "The direction in which an electromagnetic wave propagates is determined by the cross product of the electric field E and magnetic field B.",
+    "This vector relation is fundamental because it dictates the spatial orientation of the fields."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The direction of energy flow and wave travel is given by the vector cross product of the electric and magnetic field vectors."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-067",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "AM Radio Band",
+    "level": 30,
+    "why": "Enables regional broadcasting using the ionosphere for long-range propagation."
+   },
+   "level": 30,
+   "level_reason": "Factual knowledge required for EM waves chapter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-067.f1",
+     "text": "530 kHz ≤ f ≤ 1710 kHz",
+     "peek": "The AM band occupies the frequency range from 530 kHz to 1710 kHz.",
+     "level": 20,
+     "level_reason": "Standard frequency range to memorize.",
+     "type": "value",
+     "source_quote": "The AM band occupies the frequency range from 530 kHz to 1710 kHz.",
+     "source_card_id": "wc-phy12-ew-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the explicit frequency range for the AM band."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-067.f2",
+     "text": "Carrier amplitude varies",
+     "peek": "In AM, the amplitude of the carrier wave varies with the audio signal.",
+     "level": 35,
+     "level_reason": "Core principle of amplitude modulation.",
+     "type": "other",
+     "source_quote": "In this band, the amplitude of the carrier wave is varied in step with the audio signal.",
+     "source_card_id": "wc-phy12-ew-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical mechanism behind Amplitude Modulation."
+     }
+    }
+   ],
+   "lookalike_key": "radio_bands",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-067"
+   ],
+   "source_quotes": [
+    "The AM band occupies the frequency range from 530 kHz to 1710 kHz.",
+    "In this band, the amplitude of the carrier wave is varied in step with the audio signal."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enables regional broadcasting using the ionosphere for long-range propagation."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-069",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Microwaves",
+    "level": 30,
+    "why": "Short-wavelength waves used for radar, satellite links, and heating food."
+   },
+   "level": 30,
+   "level_reason": "Essential EM spectrum properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-069.f1",
+     "text": "f is in GHz range",
+     "peek": "Microwaves typically operate in the gigahertz (10⁹ Hz) frequency range.",
+     "level": 20,
+     "level_reason": "Defining frequency magnitude.",
+     "type": "value",
+     "source_quote": "Microwaves sit between radio waves and infrared, typically in the gigahertz (GHz) frequency range.",
+     "source_card_id": "wc-phy12-ew-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches frequency range"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-069.f2",
+     "text": "Source: Magnetrons",
+     "peek": "Microwaves are generated using special vacuum tubes like magnetrons.",
+     "level": 35,
+     "level_reason": "Specialized production hardware.",
+     "type": "other",
+     "source_quote": "microwaves are generated using special vacuum tubes such as klystrons, magnetrons",
+     "source_card_id": "wc-phy12-ew-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches generation source"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-069.f3",
+     "text": "λ: 1 mm to 0.1 m",
+     "peek": "Wavelengths range from 1 millimeter to 0.1 meters.",
+     "level": 25,
+     "level_reason": "Typical physical scale of the waves.",
+     "type": "value",
+     "source_quote": "Because their wavelengths are very short (1 mm to 0.1 m), they can be directed",
+     "source_card_id": "wc-phy12-ew-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches wavelength range"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-069"
+   ],
+   "source_quotes": [
+    "Microwaves sit between radio waves and infrared, typically in the gigahertz (GHz) frequency range.",
+    "microwaves are generated using special vacuum tubes such as klystrons, magnetrons",
+    "Because their wavelengths are very short (1 mm to 0.1 m), they can be directed"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Short-wavelength waves used for radar, satellite links, and heating food."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-072",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Infrared Waves",
+    "level": 25,
+    "why": "Known as heat waves, they are emitted by all objects above absolute zero."
+   },
+   "level": 25,
+   "level_reason": "Foundational thermal physics and EM wave concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-072.f1",
+     "text": "Source: Hot bodies",
+     "peek": "Every object above 0 K emits IR due to atomic and molecular vibrations.",
+     "level": 20,
+     "level_reason": "Universal emission property.",
+     "type": "other",
+     "source_quote": "Every object above absolute zero emits IR radiation due to the vibration and rotation of its atoms",
+     "source_card_id": "wc-phy12-ew-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches typical source"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-072.f2",
+     "text": "Increase internal energy",
+     "peek": "Absorption of IR increases the internal energy and temperature of a substance.",
+     "level": 30,
+     "level_reason": "Mechanism of heating.",
+     "type": "consequence",
+     "source_quote": "it is often absorbed by the molecules, which increases their internal energy and temperature.",
+     "source_card_id": "wc-phy12-ew-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches effect upon absorption"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-072"
+   ],
+   "source_quotes": [
+    "Every object above absolute zero emits IR radiation due to the vibration and rotation of its atoms",
+    "it is often absorbed by the molecules, which increases their internal energy and temperature."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Known as heat waves, they are emitted by all objects above absolute zero."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-076",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Biological EM Sensitivity",
+    "level": 30,
+    "why": "Evolutionary adaptations allow different species to exploit distinct electromagnetic niches."
+   },
+   "level": 30,
+   "level_reason": "Conceptual extension of the visible spectrum concept",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-076.f1",
+     "text": "Snakes: detect IR radiation",
+     "peek": "Pit vipers possess specialized organs to detect infrared radiation (heat signatures)",
+     "level": 30,
+     "level_reason": "Application of EM theory to biological systems",
+     "type": "example",
+     "source_quote": "possess specialized organs to detect infrared radiation, allowing them to 'see' the heat signatures",
+     "source_card_id": "wc-phy12-ew-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches specific biological sensitivity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-076.f2",
+     "text": "Bees: sensitive to UV part",
+     "peek": "Many insects, like bees, have eyes sensitive to the ultraviolet (UV) part of the spectrum",
+     "level": 30,
+     "level_reason": "Application of EM theory to biological systems",
+     "type": "example",
+     "source_quote": "many insects, like bees, have eyes sensitive to the ultraviolet (UV) part of the spectrum",
+     "source_card_id": "wc-phy12-ew-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches specific biological sensitivity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-076"
+   ],
+   "source_quotes": [
+    "possess specialized organs to detect infrared radiation, allowing them to 'see' the heat signatures",
+    "many insects, like bees, have eyes sensitive to the ultraviolet (UV) part of the spectrum"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Evolutionary adaptations allow different species to exploit distinct electromagnetic niches."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-077",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ultraviolet Radiation",
+    "level": 40,
+    "why": "High-energy photons that initiate chemical reactions and have key medical/industrial uses."
+   },
+   "level": 40,
+   "level_reason": "Detailed properties and applications of the UV band",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-077.f1",
+     "text": "λ: 400 nm to 0.6 nm",
+     "peek": "Ultraviolet wavelengths range from 400 nm down to about 0.6 nm",
+     "level": 15,
+     "level_reason": "Basic wavelength definition of UV",
+     "type": "value",
+     "source_quote": "wavelengths range from 400 nm down to about 0.6 nm.",
+     "source_card_id": "wc-phy12-ew-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches wavelength range"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-077.f2",
+     "text": "Germicidal: damages DNA",
+     "peek": "UV light is used in germicidal lamps to kill bacteria by damaging their DNA",
+     "level": 35,
+     "level_reason": "Mechanism of UV's biological effect",
+     "type": "consequence",
+     "source_quote": "used in germicidal lamps to kill bacteria by damaging their DNA.",
+     "source_card_id": "wc-phy12-ew-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches application and mechanism"
+     }
+    }
+   ],
+   "lookalike_key": "em-bands",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-077"
+   ],
+   "source_quotes": [
+    "wavelengths range from 400 nm down to about 0.6 nm.",
+    "used in germicidal lamps to kill bacteria by damaging their DNA."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "High-energy photons that initiate chemical reactions and have key medical/industrial uses."
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-083",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Gamma Rays",
+    "level": 50,
+    "why": "The highest energy EM waves, originating from nuclear rather than atomic transitions."
+   },
+   "level": 50,
+   "level_reason": "Advanced spectrum knowledge involving nuclear physics origins",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-083.f1",
+     "text": "λ: 10⁻¹⁰ m to < 10⁻¹⁴ m",
+     "peek": "Gamma rays have wavelengths ranging from 10⁻¹⁰ m to less than 10⁻¹⁴ m",
+     "level": 20,
+     "level_reason": "Extremely short wavelength values",
+     "type": "value",
+     "source_quote": "wavelengths ranging from about 10⁻¹⁰ m to less than 10⁻¹⁴ m.",
+     "source_card_id": "wc-phy12-ew-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches wavelength range"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-083.f2",
+     "text": "Origin: atomic nucleus",
+     "peek": "Gamma rays are produced within the nucleus of an atom, unlike X-rays",
+     "level": 55,
+     "level_reason": "Distinguishes Gamma from X-rays based on origin",
+     "type": "site",
+     "source_quote": "gamma rays are produced within the nucleus of an atom.",
+     "source_card_id": "wc-phy12-ew-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches production origin"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ew-v3-077",
+      "correction": "Gamma rays originate from the nucleus; UV rays come from electron transitions in atoms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ew-v3-083.f3",
+     "text": "Speed in vacuum equals c",
+     "peek": "Like all EM waves, Gamma rays travel at exactly 'c' in a vacuum",
+     "level": 40,
+     "level_reason": "Clarifies common misconception about high-energy wave speeds",
+     "type": "condition",
+     "source_quote": "Gamma rays travel at exactly 'c' in a vacuum, not faster than light.",
+     "source_card_id": "wc-phy12-ew-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies common misconception about gamma speed"
+     }
+    }
+   ],
+   "lookalike_key": "em-bands",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ew-v3-083"
+   ],
+   "source_quotes": [
+    "wavelengths ranging from about 10⁻¹⁰ m to less than 10⁻¹⁴ m.",
+    "gamma rays are produced within the nucleus of an atom.",
+    "Gamma rays travel at exactly 'c' in a vacuum, not faster than light."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The highest energy EM waves, originating from nuclear rather than atomic transitions."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-7c93ab98-e794-",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Gamma rays originate from",
+    "level": 25,
+    "why": "Gamma rays are emitted during nuclear transitions (radioactive decay)."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-7c93ab98-e794-.a",
+     "text": "Nuclear transitions",
+     "peek": "Gamma rays originate from",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Nuclear transitions",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "7c93ab98-e794-42d1-a5a2-7e3250c1997d"
+   ],
+   "source_quotes": [
+    "Gamma rays originate from",
+    "Nuclear transitions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Gamma rays are emitted during nuclear transitions (radioactive decay)."
+  },
+  {
+   "set_id": "mq-ce0da8ca-5f49-",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "The source of EM waves is",
+    "level": 25,
+    "why": "Only an accelerating (or oscillating) charge radiates electromagnetic waves."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-ce0da8ca-5f49-.a",
+     "text": "Accelerating charge",
+     "peek": "The source of EM waves is",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Accelerating charge",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "ce0da8ca-5f49-49d4-9f3b-8e732c3cff76"
+   ],
+   "source_quotes": [
+    "The source of EM waves is",
+    "Accelerating charge"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Only an accelerating (or oscillating) charge radiates electromagnetic waves."
+  }
+ ],
+ "import": {
+  "batch_id": "b-1b624da304be",
+  "at": "2026-12-21T07:23:47.872365+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 14,
+  "imported": 14,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-electromagnetic-waves",
+    "set_count": 14,
+    "content_ceiling": 55,
+    "content_hash": "sha256:6490f25b1a1ed01b4dfd02d61a14cf380d31c177d6dd7e47b7c4ad9b8b10ab9d"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-37ebd841be19",
+   "at": "2026-12-21T07:23:47.888607+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 2,
+   "imported": 0,
+   "rejected": [
+    {
+     "set_id": "mq-7c93ab98-e794-",
+     "chapter_id": "jee-phy-12-electromagnetic-waves",
+     "reasons": [
+      "lint: ['question_blank']"
+     ]
+    },
+    {
+     "set_id": "mq-ce0da8ca-5f49-",
+     "chapter_id": "jee-phy-12-electromagnetic-waves",
+     "reasons": [
+      "lint: ['question_blank']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-electromagnetic-waves",
+     "set_count": 14,
+     "content_ceiling": 55,
+     "content_hash": "sha256:6490f25b1a1ed01b4dfd02d61a14cf380d31c177d6dd7e47b7c4ad9b8b10ab9d"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

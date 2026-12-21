@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv('/app/frontend/.env')
 BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/') + "/api/rf"
 LOM = {"subject": "Physics", "chapter": "jee-phy-11-laws-of-motion"}
+from features.rapid.router import MIN_MS  # noqa: E402
 
 
 def guest():
@@ -66,9 +67,10 @@ def test_forfeit_keeps_bar_value():
 def test_full_match_not_lower_than_bar():
     h = guest()
     s = new(h)
-    time.sleep(6)
-    seen = hits(s["bot"], 30, 5)
-    d = complete(h, s, results=right(s["cards"]), rival_seen=seen, elapsed_ms=5000)
+    wait = 30 * MIN_MS / 1000 + 1  # Phase 71 (REQ-7104) wall rule: 30 answers need >= 30 x MIN_MS of server wall time
+    time.sleep(wait)
+    seen = hits(s["bot"], 30, wait - 1)
+    d = complete(h, s, results=right(s["cards"]), rival_seen=seen, elapsed_ms=int((wait - 1) * 1000))
     me, bot = d["summary"]["correct"], d["rival"]["score"]
     assert me == 30 and bot >= seen
     assert d["rival"]["verdict"] == ("win" if me > bot else "tie" if me == bot else "loss")
@@ -105,9 +107,11 @@ def test_rival_seen_validation():
 def test_history_revision_mode():
     h = guest()
     f = new(h, mode="fresh")
+    time.sleep(len(f["cards"]) * MIN_MS / 1000 + 1)  # Phase 71 (REQ-7104) wall rule: otherwise every answer is voided -> no revision
     complete(h, f, results=[{"card_id": c["id"], "outcome": "incorrect", "choice": (c["answer"] + 1) % 4, "ms": 900} for c in f["cards"]])
     ids = requests.get(f"{BASE}/revision?exam=JEE", headers=h, timeout=20).json()["chapters"][0]["card_ids"]
     rs = new(h, mode="revision", picks=None, card_ids=ids)
+    time.sleep(MIN_MS / 1000 + 1)
     complete(h, rs, results=right(rs["cards"][:1]))
     items = requests.get(f"{BASE}/history?exam=JEE", headers=h, timeout=20).json()["items"]
     assert items[0]["mode"] == "revision" and items[0]["label"] == "Weak chapter revision"

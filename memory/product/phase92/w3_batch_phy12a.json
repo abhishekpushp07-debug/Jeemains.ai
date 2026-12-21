@@ -1,0 +1,563 @@
+{
+ "since": "2026-12-21T04:31:34",
+ "at": "2026-12-21T07:17:26.164538+00:00",
+ "batch": "phy12a",
+ "run": {
+  "estimate": {
+   "per_card": 0.0068,
+   "chapters": {
+    "jee-phy-12-electric-charges-and-fields": {
+     "cards": 207,
+     "usd": 1.4076
+    },
+    "jee-phy-12-electrostatic-potential-and-capacitance": {
+     "cards": 137,
+     "usd": 0.9316
+    },
+    "jee-phy-12-current-electricity": {
+     "cards": 80,
+     "usd": 0.544
+    },
+    "jee-phy-12-moving-charges-and-magnetism": {
+     "cards": 63,
+     "usd": 0.4284
+    },
+    "jee-phy-12-magnetism-and-matter": {
+     "cards": 62,
+     "usd": 0.4216
+    },
+    "jee-phy-12-electromagnetic-induction": {
+     "cards": 64,
+     "usd": 0.4352
+    },
+    "jee-phy-12-alternating-current": {
+     "cards": 78,
+     "usd": 0.5304
+    }
+   },
+   "usd": 4.6988
+  },
+  "chapters": {
+   "jee-phy-12-alternating-current": {
+    "cards": 78,
+    "clusters": 73,
+    "drafted_sets": 32,
+    "verified_sets": 27,
+    "accepted_sets": 26,
+    "traps": 4,
+    "qa": 1,
+    "spent": 0.47,
+    "ai_calls": 15,
+    "cached_ai": 0,
+    "reject_top": {
+     "under_2_after_lint": 13,
+     "under_2_after_gates": 7,
+     "tile_fit": 5,
+     "under_2_after_verify": 5,
+     "verifier_teaches": 4,
+     "quote_not_verbatim": 2
+    },
+    "imported": [
+     25,
+     [
+      {
+       "set_id": "mf-wc-phy12-ac-v3-042",
+       "chapter_id": "jee-phy-12-alternating-current",
+       "reasons": [
+        "lint: ['mixed_subscript']"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "bucket_spent": 14.1914
+ },
+ "report": [
+  {
+   "chapter": "jee-phy-12-electric-charges-and-fields",
+   "live_cards": 207,
+   "cited_cards": 72,
+   "coverage": 0.348,
+   "sets": 70,
+   "card_sets": 69,
+   "qa": 1,
+   "bands": {
+    "L1-30": 37,
+    "L31-70": 32,
+    "L71-100": 1
+   },
+   "content_ceiling": 75,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 37,
+    "50": 37,
+    "85": 1
+   },
+   "traps": 7,
+   "rejects": {
+    "tile_fit": 23,
+    "under_2_after_lint": 19,
+    "under_2_after_gates": 19,
+    "anchor_fit": 6,
+    "quote_not_verbatim": 10,
+    "number_not_in_source": 2,
+    "no_source_card": 7,
+    "verifier_this_anchor": 40,
+    "under_2_after_verify": 29,
+    "verifier_correct": 15,
+    "verifier_teaches": 24,
+    "no_verdict": 1,
+    "verifier_entailed": 2,
+    "verifier_anchor": 2,
+    "ambiguous_across_anchors": 4,
+    "under_2_after_ambiguity": 2
+   },
+   "spent": 1.4814
+  },
+  {
+   "chapter": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "live_cards": 137,
+   "cited_cards": 28,
+   "coverage": 0.204,
+   "sets": 30,
+   "card_sets": 27,
+   "qa": 3,
+   "bands": {
+    "L1-30": 16,
+    "L31-70": 14
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 16,
+    "50": 13,
+    "85": 0
+   },
+   "traps": 1,
+   "rejects": {
+    "under_2_after_lint": 4,
+    "no_source_card": 3,
+    "under_2_after_gates": 9,
+    "tile_fit": 12,
+    "anchor_fit": 4,
+    "quote_not_verbatim": 10,
+    "verifier_this_anchor": 5,
+    "verifier_correct": 7,
+    "verifier_teaches": 13,
+    "under_2_after_verify": 9,
+    "verifier_entailed": 5,
+    "ambiguous_across_anchors": 1,
+    "under_2_after_ambiguity": 1
+   },
+   "spent": 0.5644
+  },
+  {
+   "chapter": "jee-phy-12-current-electricity",
+   "live_cards": 80,
+   "cited_cards": 37,
+   "coverage": 0.463,
+   "sets": 37,
+   "card_sets": 36,
+   "qa": 1,
+   "bands": {
+    "L1-30": 20,
+    "L31-70": 16,
+    "L71-100": 1
+   },
+   "content_ceiling": 75,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 20,
+    "50": 14,
+    "85": 2
+   },
+   "traps": 7,
+   "rejects": {
+    "quote_not_verbatim": 8,
+    "tile_fit": 13,
+    "under_2_after_gates": 9,
+    "no_source_card": 7,
+    "under_2_after_lint": 8,
+    "number_not_in_source": 1,
+    "anchor_fit": 1,
+    "verifier_teaches": 12,
+    "under_2_after_verify": 11,
+    "verifier_this_anchor": 11,
+    "verifier_entailed": 4,
+    "verifier_correct": 4
+   },
+   "spent": 0.6721
+  },
+  {
+   "chapter": "jee-phy-12-moving-charges-and-magnetism",
+   "live_cards": 63,
+   "cited_cards": 23,
+   "coverage": 0.365,
+   "sets": 23,
+   "card_sets": 22,
+   "qa": 1,
+   "bands": {
+    "L1-30": 13,
+    "L31-70": 10
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 13,
+    "50": 13,
+    "85": 1
+   },
+   "traps": 1,
+   "rejects": {
+    "tile_fit": 9,
+    "under_2_after_lint": 7,
+    "number_not_in_source": 1,
+    "under_2_after_gates": 6,
+    "anchor_fit": 1,
+    "quote_not_verbatim": 2,
+    "verifier_correct": 3,
+    "verifier_entailed": 3,
+    "under_2_after_verify": 10,
+    "verifier_this_anchor": 9,
+    "verifier_teaches": 8,
+    "ambiguous_across_anchors": 1,
+    "under_2_after_ambiguity": 1
+   },
+   "spent": 0.5321
+  },
+  {
+   "chapter": "jee-phy-12-magnetism-and-matter",
+   "live_cards": 62,
+   "cited_cards": 32,
+   "coverage": 0.516,
+   "sets": 35,
+   "card_sets": 31,
+   "qa": 4,
+   "bands": {
+    "L1-30": 12,
+    "L31-70": 21,
+    "L71-100": 2
+   },
+   "content_ceiling": 75,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 12,
+    "50": 22,
+    "85": 3
+   },
+   "traps": 2,
+   "rejects": {
+    "tile_fit": 12,
+    "under_2_after_gates": 7,
+    "quote_not_verbatim": 10,
+    "number_not_in_source": 2,
+    "anchor_fit": 2,
+    "under_2_after_lint": 6,
+    "verifier_correct": 2,
+    "verifier_entailed": 1,
+    "verifier_teaches": 2,
+    "verifier_this_anchor": 11,
+    "under_2_after_verify": 7,
+    "ambiguous_across_anchors": 1
+   },
+   "spent": 0.5146
+  },
+  {
+   "chapter": "jee-phy-12-electromagnetic-induction",
+   "live_cards": 64,
+   "cited_cards": 30,
+   "coverage": 0.469,
+   "sets": 31,
+   "card_sets": 30,
+   "qa": 1,
+   "bands": {
+    "L1-30": 14,
+    "L31-70": 16,
+    "L71-100": 1
+   },
+   "content_ceiling": 70,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 14,
+    "50": 19,
+    "85": 2
+   },
+   "traps": 5,
+   "rejects": {
+    "anchor_fit": 1,
+    "tile_fit": 9,
+    "under_2_after_gates": 7,
+    "quote_not_verbatim": 8,
+    "under_2_after_lint": 5,
+    "no_source_card": 2,
+    "verifier_correct": 5,
+    "verifier_entailed": 2,
+    "under_2_after_verify": 7,
+    "verifier_this_anchor": 3,
+    "verifier_teaches": 6
+   },
+   "spent": 0.5103
+  },
+  {
+   "chapter": "jee-phy-12-alternating-current",
+   "live_cards": 78,
+   "cited_cards": 28,
+   "coverage": 0.359,
+   "sets": 25,
+   "card_sets": 25,
+   "qa": 0,
+   "bands": {
+    "L1-30": 9,
+    "L31-70": 15,
+    "L71-100": 1
+   },
+   "content_ceiling": 70,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 9,
+    "50": 14,
+    "85": 3
+   },
+   "traps": 4,
+   "rejects": {
+    "quote_not_verbatim": 2,
+    "under_2_after_gates": 7,
+    "under_2_after_lint": 13,
+    "tile_fit": 5,
+    "verifier_this_anchor": 2,
+    "under_2_after_verify": 5,
+    "verifier_teaches": 4,
+    "ambiguous_across_anchors": 2,
+    "under_2_after_ambiguity": 1
+   },
+   "spent": 0.47
+  }
+ ],
+ "booked_since_plan": 11.5842,
+ "card_review": [
+  {
+   "card": "wc-phy12-ecaf-v3-007",
+   "fact": "Net field inside is zero",
+   "quote": "Inside the conductor, the net field becomes zero",
+   "why": "Lacks required condition: conductor"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-053",
+   "fact": "σ is on outer surface",
+   "quote": "any excess charge on a conductor resides entirely on its outer surface",
+   "why": "Missing condition: only for conductors"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-085",
+   "fact": "Eout > Ein → q > 0",
+   "quote": "If Eout > Ein, the enclosed charge is positive",
+   "why": "False generally; for point charge radial field, Ein > Eout"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-099",
+   "fact": "Direction is opposite to p̂",
+   "quote": "field due to a negative charge points toward it, its direction is opposite to the dipole moment vector p̂",
+   "why": "Net axial field is parallel to dipole moment, not opposite"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-115",
+   "fact": "n̂ points outward",
+   "quote": "By convention, for any closed surface, the area vector points along the outward normal.",
+   "why": "Needs 'for closed surfaces' condition"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-118",
+   "fact": "E decreases with r²",
+   "quote": "field strength decreases with the square of the distance from the source",
+   "why": "Needs 'for a point charge' condition"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-133",
+   "fact": "Force is constant in path",
+   "quote": "In a uniform electric field, the force on a charged particle is constant throughout its path",
+   "why": "Lacks required condition of uniform field"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-139",
+   "fact": "Fe/F_g ≈ 10¹¹ for a proton",
+   "quote": "For a proton, the ratio Fe/Fg is roughly 10¹¹",
+   "why": "Ratio depends on unspecified E field"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-152",
+   "fact": "|qᵢ qⱼ| = q²",
+   "quote": "For any pair here, |qᵢ qⱼ| = q² and r = l.",
+   "why": "Lacks specific condition for the problem"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-154",
+   "fact": "Center of mass won't move",
+   "quote": "isolated system of charges cannot exert a net force on itself to accelerate its own center of mass.",
+   "why": "Center of mass can move at constant velocity; it won't accelerate"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-158",
+   "fact": "F₂₁ points opposite to r̂₂₁",
+   "quote": "force vector F₂₁ points opposite to the unit vector r̂₂₁.",
+   "why": "Lacks the required condition that charges must be opposite"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-163",
+   "fact": "aₑ ≈ 2.5 × 10²² m/s²",
+   "quote": "electron is attracted by a proton. At a distance of 1 Å, the Coulomb force gives the electron an acceleration of about 2.5 × 10²² m/s².",
+   "why": "Lacks the specific distance condition like at 1 Angstrom"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-163",
+   "fact": "Ratio a/g ≈ 10²¹",
+   "quote": "Comparing this to the acceleration due to gravity g ≈ 9.8 m/s², the ratio is roughly 10²¹.",
+   "why": "Lacks the condition of being at 1 Angstrom distance"
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-218",
+   "fact": "Glass rubbed: positive",
+   "quote": "It was decided that the charge on a glass rod rubbed with silk is positive.",
+   "why": "Lacks the required condition 'rubbed with silk' to be strictly correct."
+  },
+  {
+   "card": "wc-phy12-ecaf-v3-218",
+   "fact": "Plastic rubbed: negative",
+   "quote": "when a plastic rod is rubbed with cat's fur, the plastic rod is found to acquire a negative charge",
+   "why": "Lacks the required condition 'rubbed with fur' to be strictly correct."
+  },
+  {
+   "card": "wc-phy12-epac-v3-016",
+   "fact": "W(field) = −W(external)",
+   "quote": "work by the field and work by the external agent are opposite in sign for slow (quasi-static) motion",
+   "why": "Lacks the required condition of quasi-static motion."
+  },
+  {
+   "card": "wc-phy12-epac-v3-033",
+   "fact": "Net force is zero",
+   "quote": "In a uniform field E, the net force is zero.",
+   "why": "Lacks the required condition 'in a uniform field'"
+  },
+  {
+   "card": "wc-phy12-epac-v3-034",
+   "fact": "Work = −ΔU",
+   "quote": "Work = -ΔU. If you go from stable (0°) to any other angle, work is always positive.",
+   "why": "External work equals +ΔU, making the text formula incorrect"
+  },
+  {
+   "card": "wc-phy12-epac-v3-038",
+   "fact": "Net force is zero",
+   "quote": "At this point, the net force is zero and the internal field is zero everywhere.",
+   "why": "Bare statement lacking context 'on free electrons'"
+  },
+  {
+   "card": "wc-phy12-epac-v3-051",
+   "fact": "P = σₚ",
+   "quote": "Thus, the magnitude of polarisation is numerically equal to the induced surface charge density for a uniform field.",
+   "why": "Lacks the required condition of a uniform field"
+  },
+  {
+   "card": "wc-phy12-epac-v3-074",
+   "fact": "ΔU > 0 always",
+   "quote": "the final energy of the system is always less than or equal to the initial total energy.",
+   "why": "Fails if V1=V2; quote says or equal"
+  },
+  {
+   "card": "wc-phy12-epac-v3-074",
+   "fact": "50% loss if identical",
+   "quote": "exactly 50% of the energy is always lost.",
+   "why": "Missing condition: one must be uncharged"
+  },
+  {
+   "card": "wc-phy12-ce-v3-029",
+   "fact": "Needs constant temperature",
+   "quote": "Ohm's law is therefore restricted to conditions where the physical state, like temperature, remains constant.",
+   "why": "Ohmic deviation implies temperature is changing"
+  },
+  {
+   "card": "wc-phy12-ce-v3-033",
+   "fact": "n-type: needs Phosphorus",
+   "quote": "adding phosphorus to silicon adds free electrons (n-type)",
+   "why": "Can use other pentavalent dopants too"
+  },
+  {
+   "card": "wc-phy12-ce-v3-033",
+   "fact": "p-type: needs Boron",
+   "quote": "while adding boron adds holes (p-type)",
+   "why": "Can use other trivalent dopants too"
+  },
+  {
+   "card": "wc-phy12-ce-v3-047",
+   "fact": "V remains the same",
+   "quote": "The potential difference across the parallel bank is simply the emf of a single cell, so εeq = ε.",
+   "why": "Terminal V changes with load; only EMF remains constant"
+  },
+  {
+   "card": "wc-phy12-mcam-v3-001",
+   "fact": "Deflection ∝ Current",
+   "quote": "This deflection depends on the current's magnitude and the needle's proximity to the wire.",
+   "why": "Quote says depends on; angle is not proportional to current"
+  },
+  {
+   "card": "wc-phy12-mcam-v3-059",
+   "fact": "m⃗ ∥ p⃗ and B⃗ ∥ E⃗",
+   "quote": "perfectly analogous to an electric dipole p in an electric field E",
+   "why": "∥ means parallel, not analogous"
+  },
+  {
+   "card": "wc-phy12-mcam-v3-063",
+   "fact": "Net F is always zero",
+   "quote": "forces are equal and opposite (net F = 0)",
+   "why": "False in non-uniform magnetic fields"
+  },
+  {
+   "card": "wc-phy12-mam-v3-002",
+   "fact": "Direction: S to N pole",
+   "quote": "magnetic field points approximately from the geographic South to the geographic North.",
+   "why": "Omits 'geographic', making 'S to N' ambiguous."
+  },
+  {
+   "card": "wc-phy12-mam-v3-006",
+   "fact": "Net magnetic flux is zero",
+   "quote": "net magnetic flux through any closed surface is zero.",
+   "why": "Lacks required condition 'through a closed surface'."
+  },
+  {
+   "card": "wc-phy12-ei-v3-017",
+   "fact": "ε exists only while entering",
+   "quote": "emf is induced only when the flux through it changes. This occurs when the loop is entering or exiting",
+   "why": "It exists while exiting as well; quote explicitly says 'entering or exiting'."
+  },
+  {
+   "card": "wc-phy12-ei-v3-017",
+   "fact": "Fully inside: ε = 0",
+   "quote": "If the loop is entirely inside a uniform field, the flux is constant (dΦ/dt = 0) and no current is induced.",
+   "why": "Missing condition: strictly requires a 'uniform' magnetic field to be true."
+  },
+  {
+   "card": "wc-phy12-ei-v3-024",
+   "fact": "v must be constant",
+   "quote": "This holds as long as the rod moves at a constant speed.",
+   "why": "Instantaneous motional emf is Blv even if the velocity is accelerating."
+  },
+  {
+   "card": "wc-phy12-ei-v3-060",
+   "fact": "Steady B → dΦ/dt = 0",
+   "quote": "Since dΦ/dt = 0, the induced emf is exactly zero.",
+   "why": "Lacks the necessary condition of constant area and angle."
+  },
+  {
+   "card": "wc-phy12-ei-v3-064",
+   "fact": "ε = 0 if Area is constant",
+   "quote": "The effect vanishes if the area becomes constant, regardless of its size",
+   "why": "False; B or angle could still change to induce emf."
+  }
+ ]
+}

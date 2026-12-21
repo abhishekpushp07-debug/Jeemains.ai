@@ -27,10 +27,10 @@ def req(method, path, body=None, ip="10.0.0.1", guest=None):
 def guests():
     ip = f"10.71.{TAG[:2]}.{int(TAG[2:4]) % 250}"
     out = [req("POST", "/guest", {"guest_id": f"p71-g-{TAG}-{i:02d}-xxxx"}, ip=ip) for i in range(8)]
-    created = sum(1 for st, _ in out if st == 200)
-    refused = sum(1 for st, o in out if st == 429 and "guest_id" not in o)  # never another person's guest
+    created = sum(1 for st, o in out if st == 200 and not o.get("limited"))  # paid-eligible guests
+    refused = sum(1 for st, o in out if st == 200 and o.get("limited") and not o.get("guest_id"))  # root (20 Dec): kept, never paid, no 429
     again = req("POST", "/guest", {"guest_id": f"p71-g-{TAG}-00-xxxx"}, ip=ip)[0]  # an already-registered guest is never counted
-    return {"tried": 8, "created": created, "refused_429": refused, "known_guest_again": again, "pass": created <= 5 and refused == 8 - created and again == 200}
+    return {"tried": 8, "created": created, "over_cap_unpaid": refused, "known_guest_again": again, "pass": created <= 5 and refused == 8 - created and again == 200}
 
 
 def pins():

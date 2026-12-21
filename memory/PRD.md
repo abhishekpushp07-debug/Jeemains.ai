@@ -128,3 +128,12 @@ Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gan
 - Measures in product/phase24/report.md (start 1273 ms, tap 93 ms, art 989 KB; smoothness not met in dev preview).
 
 - 2026-12-20 Phase 71 (speed/security/launch hygiene): PIN lock doubling, guest cap/IP, RF integrity (online+offline), 1 MB body cap, Terms/Privacy/Delete public pages (DRAFT legal), Night reminder (local), /design-lab dev-flag gate, client_ip fix. Report: memory/product/phase71/report.md
+
+## 21 Dec 2026 - Match W3 / Phase 92 (content factory v1 + 29 JEE Physics chapters) - DONE (dev-preview only)
+- 996 verified Match sets across all 29 JEE Physics chapters; bucket match-jee-phy $20.97 / $21 (cap). Avg coverage 44.2% (declared deviation -> W8-W10).
+- Quality layers: q0 correctness in the Pro verifier, writer-named traps, verified trimmed Q↔A stems, glyph whitelist, notation canon
+  (dots, denominators, chapter symbols, °), no "_", question blanks, soft hyphens (pyphen) - 0 tiles below 12px at 340/430.
+- Pilot q0 pass (match-q0-pilot $0.40/$0.60); pilot 71/76.
+- Multi-chapter sessions (chapter_ids 1-5, merged pool, cross-chapter ambiguity exclusions, ceiling = min) with goldens + 4,000/4,000 parity; /catalog features.multi_chapter.
+- Ops fixes: bundle checksum writer (files_ok true), fixed per-phase countgate baseline with explained/unexplained drops, gold.py hidden_reason, 139 reasonless hidden cards backfilled, stale tests -> baseline invariants.
+- Next: W4 Chemistry factory run (root decision), coverage repair for the remaining chapters, fit-queue rewrites (11 queued).

@@ -1,0 +1,110 @@
+{
+"specs": {
+"For f(x) = |x|³, the second derivative f″(x) exists for all real x.": {
+"family": "fplot",
+"f": "abs(x)**3",
+"x": [
+-2,
+2
+],
+"caption": "f(x) = |x|³: the second derivative exists for all real x"
+},
+"The derivative of sin⁻¹ x is defined only when sin⁻¹ x ≠ –π/2 or π/2.": {
+"family": "invtrig",
+"fn": "asin",
+"x": 1,
+"caption": "y = sin⁻¹ x: derivative undefined at x = 1 (y = π/2)"
+},
+"Fig 5.2 illustrates a function that is not continuous at x = 0.": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 0,
+"at": 1,
+"caption": "A function that is not continuous at x = 0"
+},
+"As x approaches 0 from the right, the value of f(x) = 1/x shoots up.": {
+"family": "limit",
+"f": "1/x",
+"a": 0,
+"caption": "f(x) = 1/x shoots up as x approaches 0 from the right"
+},
+"The right hand limit of f(x) = 1/x at 0 is plus infinity (+∞).": {
+"family": "limit",
+"f": "1/x",
+"a": 0,
+"caption": "The right hand limit of f(x) = 1/x at 0 is plus infinity"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 5,
+"ideas": 36,
+"template_coverage_after": 0.139
+},
+"why": {},
+"figplan": {
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is 6e²ˣ + 6e³ˣ.": "fplot",
+"The derivative of f(x) = cos⁻¹(sin x) is -1.": "invtrig",
+"The function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined at every real number.": "invtrig",
+"The derivative of f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is (2ˣ⁺¹ log 2) / (1 + 4ˣ).": "graph",
+"The function f(x) = (sin x)^(sin x) is defined for all 0 < x < π.": "concept",
+"The derivative of (sin x)^(sin x) is (sin x)^(sin x) cos x (1 + log(sin x)).": "graph",
+"For x = a^(t + 1/t) and y = (t + 1/t)ᵃ, derivatives are defined for all real t ≠ 0.": "concept",
+"For the parametric functions in Example 42, dx/dt ≠ 0 only if t ≠ ±1.": "concept",
+"The derivative of sin² x with respect to e^(cos x) is -2 cos x / e^(cos x).": "concept",
+"If y = 500e⁷ˣ + 600e⁻⁷ˣ, then d²y/dx² = 49y.": "concept",
+"If eʸ(x + 1) = 1, then d²y/dx² = (dy/dx)².": "concept",
+"The function sin⁻¹(x√x) is defined for 0 ≤ x ≤ 1.": "invtrig",
+"dy/dx for y = 12(1 - cos t), x = 10(t - sin t) is defined for -π/2 < t < π/2.": "graph",
+"For f(x) = |x|³, the second derivative f″(x) exists for all real x.": "fplot",
+"Differentiating a determinant with one functional row involves differentiating only that specific row.": "concept",
+"A function can be continuous everywhere but not differentiable at exactly two points.": "concept",
+"If x = a (θ + sin θ) and y = a (1 – cos θ), then dx/dθ = a(1 + cos θ).": "graph",
+"Functions x and y are defined by sin³ t, cos³ t, and √(cos 2t) terms.": "concept",
+"If x = √(a^sin⁻¹ t) and y = √(a^cos⁻¹ t), then dy/dx = –y/x.": "graph",
+"Derivative of x^(sin x) for x > 0 is x^(sin x) * [(sin x / x) + cos x * log x].": "graph",
+"Find the derivative of f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸).": "concept",
+"For all x > 10³, the function 10ˣ is greater than x¹⁰⁰.": "concept",
+"Fig 5.9 displays sketches of y = x, x², x³, x⁴, and 10ˣ.": "concept",
+"Fig 5.10 displays plots of the logarithm function for base 2, e, and 10.": "fplot",
+"Theorem 5 (1) states the derivative of eˣ w.r.t. x is eˣ.": "concept",
+"The derivative of e⁻ˣ is calculated using the chain rule as -e⁻ˣ.": "concept",
+"The derivative of cos⁻¹ (eˣ) is -eˣ / √(1 - e²ˣ).": "concept",
+"The derivative of e^cos x is -sin x * e^cos x.": "fplot",
+"Supplementary material for Theorem 5 (derivatives of eˣ, log x) is provided on Page 222.": "concept",
+"Exercise 5.4 Question 6 involves differentiating the sum eˣ + e^x² + ... + e^x⁵.": "concept",
+"The function √(e^√x) in Exercise 5.4 Question 7 requires x > 0.": "graph",
+"The function log (log x) in Exercise 5.4 Question 8 requires x > 1.": "graph",
+"Table 5.3: The derivative of f(x) = xⁿ is f′(x) = nxⁿ⁻¹.": "concept",
+"For f(x) = |x| at x = 0, the LHD is -1 and RHD is 1.": "concept",
+"Example 21: The derivative of f(x) = sin (x²) is 2x cos(x²).": "concept",
+"The derivative of sin⁻¹ x is defined only when sin⁻¹ x ≠ –π/2 or π/2.": "invtrig",
+"Equation 8 in Exercise 5.3 is sin² x + cos² y = 1.": "concept",
+"Equation 11: y = cos⁻¹((1 – x²)/(1 + x²)) for 0 < x < 1.": "invtrig",
+"Equation 14: y = sin⁻¹(2x√(1 – x²)) for –1/√2 < x < 1/√2.": "invtrig",
+"Equation 15: y = sec⁻¹(1 / (2x² – 1)) for 0 < x < 1/√2.": "concept",
+"Sir Isaac Newton lived from 1642 to 1727.": "photo:Isaac Newton",
+"f(x) = 1 (x ≤ 0), 2 (x > 0) is defined at every real line point.": "concept",
+"f(x) = 1 (x ≠ 0), 2 (x = 0) has LHL = RHL = 1 at x = 0.": "limit",
+"f(x) = 1 (x ≠ 0), 2 (x = 0) is discontinuous as f(0) equals 2.": "concept",
+"Fig 5.2 illustrates a function that is not continuous at x = 0.": "piecewise",
+"If the domain of f is a singleton, f is a continuous function.": "concept",
+"The value of f(x) = x³ + x² - 1 at point c is c³ + c² - 1.": "concept",
+"The function f(x) = 1/x is defined for all x ≠ 0.": "concept",
+"For f(x) = 1/x, if c ≠ 0, then f(c) = 1/c.": "concept",
+"Table 5.1: If x = 1, then f(x) = 1.": "concept",
+"Table 5.1: If x = 0.3, then f(x) = 3.333...": "graph",
+"Table 5.1: If x = 0.2, then f(x) = 5.": "graph",
+"Table 5.1: If x = 0.1 (10⁻¹), then f(x) = 10.": "graph",
+"Table 5.1: If x = 0.01 (10⁻²), then f(x) = 100 (10²).": "graph",
+"Table 5.1: If x = 0.001 (10⁻³), then f(x) = 1000 (10³).": "concept",
+"Table 5.1: If x = 10⁻ⁿ, then f(x) = 10ⁿ.": "graph",
+"As x approaches 0 from the right, the value of f(x) = 1/x shoots up.": "limit",
+"The right hand limit of f(x) = 1/x at 0 is plus infinity (+∞).": "limit",
+"Table 5.2: If x = -1, then f(x) = -1.": "graph",
+"Table 5.2: If x = -0.3, then f(x) = -3.333...": "graph"
+}
+}

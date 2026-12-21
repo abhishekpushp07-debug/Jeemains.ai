@@ -3334,10 +3334,11 @@
    ]
   },
   "wc-math11-sas-v3-009": {
-   "family": "tree",
-   "levels": 3,
-   "branching": 2,
-   "caption": "Recurrence a_n = 2a_{n-1} branching structure"
+   "family": "seq",
+   "kind": "AP",
+   "a": 3,
+   "d": 5,
+   "n": 4
   },
   "wc-math11-sas-v3-010": {
    "family": "flow",
@@ -3437,8 +3438,7 @@
    "kind": "GP",
    "a": 1,
    "r": 3,
-   "n": 4,
-   "caption": "Geometric Progression: Constant ratio between terms"
+   "n": 4
   },
   "wc-math11-sas-v3-021": {
    "family": "seq",
@@ -3689,9 +3689,8 @@
    "f": "2**x",
    "x": [
     0,
-    4
-   ],
-   "caption": "Functional equation f(x+y)=f(x)f(y) implies a GP"
+    5
+   ]
   },
   "wc-math11-sas-v3-053": {
    "family": "flow",
@@ -3760,12 +3759,15 @@
    "caption": "Sum of even terms vs odd terms in a GP"
   },
   "wc-math11-sas-v3-059": {
-   "family": "seq",
-   "kind": "GP",
-   "a": 1,
-   "r": 0.5,
-   "n": 4,
-   "caption": "Reciprocals of GP terms form a new GP with ratio 1/r"
+   "family": "fplot",
+   "f": [
+    "0.5**x",
+    "2**x"
+   ],
+   "x": [
+    -3,
+    3
+   ]
   },
   "wc-math11-sas-v3-060": {
    "family": "seq",
@@ -3806,10 +3808,11 @@
    "family": "photo"
   },
   "wc-math11-sas-v3-065": {
-   "family": "flow",
-   "steps": [
-    "Condition for Roots in G.P",
-    "applies to any polynomial with non-zero roots"
+   "family": "fplot",
+   "f": "x**2 - 10*x + 16",
+   "x": [
+    0,
+    10
    ]
   },
   "wc-math11-sas-v3-066": {
@@ -3819,6 +3822,319 @@
     "R = Sₙ/(a · l)",
     "applies specifically to non-zero finite geometric sequences"
    ]
+  },
+  "wc-math11-sas-v3-072": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "B": [
+    1,
+    4,
+    9,
+    16
+   ],
+   "pairs": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     16
+    ]
+   ]
+  },
+  "wc-math11-sas-v3-073": {
+   "family": "seq",
+   "kind": "GP",
+   "a": 2,
+   "d": 3,
+   "n": 5
+  },
+  "wc-math11-sas-v3-079": {
+   "family": "seq",
+   "kind": "AP",
+   "a": 11,
+   "d": 3,
+   "n": 3
+  },
+  "wc-math11-sas-v3-095": {
+   "family": "fplot",
+   "f": "x**2 / 2**x",
+   "x": [
+    0,
+    10
+   ]
+  },
+  "wc-math11-sas-v3-096": {
+   "family": "fplot",
+   "f": "x*(x-2)/(x+3)",
+   "x": [
+    0,
+    25
+   ]
+  },
+  "wc-math11-sas-v3-099": {
+   "family": "seq",
+   "kind": "GP",
+   "a": 1000000,
+   "d": 0.9,
+   "n": 3
+  },
+  "wc-math11-sas-v3-101": {
+   "family": "seq",
+   "kind": "GP",
+   "a": 729,
+   "d": 0.6666666666666666,
+   "n": 7
+  },
+  "wc-math11-sas-v3-114": {
+   "family": "seq",
+   "kind": "GP",
+   "a": 2,
+   "d": 2,
+   "n": 10
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math11-sas-v3-009",
+   "wc-math11-sas-v3-020",
+   "wc-math11-sas-v3-052",
+   "wc-math11-sas-v3-059",
+   "wc-math11-sas-v3-065",
+   "wc-math11-sas-v3-072",
+   "wc-math11-sas-v3-073",
+   "wc-math11-sas-v3-079",
+   "wc-math11-sas-v3-095",
+   "wc-math11-sas-v3-096",
+   "wc-math11-sas-v3-099",
+   "wc-math11-sas-v3-101",
+   "wc-math11-sas-v3-114"
+  ],
+  "unresolved": {
+   "wc-math11-sas-v3-002": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-003": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-007": [
+    "label (186.935546875, 241.8, 202.064453125, 254.2) overlaps label (199.74609375, 241.8, 219.25390625, 254.2)",
+    "label (200.76953125, 144.9666666666667, 218.23046875, 157.36666666666667) overlaps label (215.96875, 137.88333333333333, 233.03125, 150.2833333333333)"
+   ],
+   "wc-math11-sas-v3-008": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-010": [
+    "label (134.857421875, 35.32, 145.142578125, 52.68) overlaps label (132.890625, 31.32, 147.109375, 48.68)"
+   ],
+   "wc-math11-sas-v3-011": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-012": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-018": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (114.857421875, 11.18, 365.142578125, 24.82)"
+   ],
+   "wc-math11-sas-v3-022": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (155.59765625, 11.18, 324.40234375, 24.82)"
+   ],
+   "wc-math11-sas-v3-023": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (136.47265625, 11.18, 343.52734375, 24.82)"
+   ],
+   "wc-math11-sas-v3-024": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-026": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (119.8984375, 11.18, 360.1015625, 24.82)"
+   ],
+   "wc-math11-sas-v3-027": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (137.548828125, 11.18, 342.451171875, 24.82)"
+   ],
+   "wc-math11-sas-v3-028": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-029": [
+    "judge: Diagram shows a different GP example with terms 5, 15, 45 instead of 5, 10, 20."
+   ],
+   "wc-math11-sas-v3-030": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-032": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (157.525390625, 11.18, 322.474609375, 24.82)"
+   ],
+   "wc-math11-sas-v3-033": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (114.7890625, 11.18, 365.2109375, 24.82)"
+   ],
+   "wc-math11-sas-v3-034": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-035": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-036": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (118.31640625, 11.18, 361.68359375, 24.82)"
+   ],
+   "wc-math11-sas-v3-037": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-039": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (97.06640625, 11.18, 382.93359375, 24.82)"
+   ],
+   "wc-math11-sas-v3-041": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-042": [
+    "judge: Irrelevant interval notation and placeholder text used instead of the AM-GM proof."
+   ],
+   "wc-math11-sas-v3-043": [
+    "judge: Diagram shows unrelated number line interval instead of the A-G difference formula expression."
+   ],
+   "wc-math11-sas-v3-044": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-045": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-046": [
+    "judge: The interval notation x in [1, 1] U [9, 9] is mathematically incorrect for discrete points."
+   ],
+   "wc-math11-sas-v3-047": [
+    "judge: The set notation interval x in [8,8] union [18,18] is mathematically incorrect for two discrete points."
+   ],
+   "wc-math11-sas-v3-049": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-050": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-053": [
+    "judge: Example uses sum of first 3 and next 3 terms, diagram shows generic GP."
+   ],
+   "wc-math11-sas-v3-054": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-055": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-056": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-058": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (134.98046875, 11.18, 345.01953125, 24.82)"
+   ],
+   "wc-math11-sas-v3-060": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (108.484375, 11.18, 371.515625, 24.82)"
+   ],
+   "wc-math11-sas-v3-062": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-066": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-067": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (138.1953125, 11.18, 341.8046875, 24.82)"
+   ],
+   "wc-math11-sas-v3-068": [
+    "label (57.224218750000006, 128.62051282051283, 93.57578125, 141.0205128205128) overlaps label (75.534765625, 124.26153846153845, 111.265234375, 136.66153846153844)",
+    "label (75.534765625, 124.26153846153845, 111.265234375, 136.66153846153844) overlaps label (94.694921875, 119.9025641025641, 128.105078125, 132.3025641025641)"
+   ],
+   "wc-math11-sas-v3-069": [
+    "label (161.39453125, 21.32, 318.60546875, 38.68) overlaps label (110.63671875, 11.18, 369.36328125, 24.82)"
+   ],
+   "wc-math11-sas-v3-070": [
+    "label (63.35515624999999, 45.8, 85.28484375, 58.2) overlaps label (78.2121875, 50.33333333333333, 99.2278125, 62.733333333333334)",
+    "label (78.2121875, 50.33333333333333, 99.2278125, 62.733333333333334) overlaps label (92.430546875, 54.86666666666666, 113.809453125, 67.26666666666667)"
+   ],
+   "wc-math11-sas-v3-071": [
+    "judge: Diagram labels it a general bijection instead of specific sequence function mapping N to odd numbers."
+   ],
+   "wc-math11-sas-v3-074": [
+    "judge: Diagram shows a different GP sequence (4, 12, 36) instead of card's 4, 8, 16."
+   ],
+   "wc-math11-sas-v3-078": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-080": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-081": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (130.03125, 11.18, 349.96875, 24.82)"
+   ],
+   "wc-math11-sas-v3-082": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (133.138671875, 11.18, 346.861328125, 24.82)"
+   ],
+   "wc-math11-sas-v3-083": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (135.287109375, 11.18, 344.712890625, 24.82)"
+   ],
+   "wc-math11-sas-v3-084": [
+    "judge: Diagram shows r=3 instead of card's specified r=2 and wrong numbers."
+   ],
+   "wc-math11-sas-v3-088": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-090": [
+    "judge: Diagram shows an AP instead of the card's quadratic sequence a_n = n(n + 2)."
+   ],
+   "wc-math11-sas-v3-091": [
+    "label (155.87890625, 170.10107526881723, 173.12109375, 182.5010752688172) overlaps label (171.080078125, 162.78924731182798, 187.919921875, 175.18924731182796)",
+    "label (186.935546875, 241.8, 202.064453125, 254.2) overlaps label (199.74609375, 241.8, 219.25390625, 254.2)"
+   ],
+   "wc-math11-sas-v3-092": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-093": [
+    "label (180.87890625, 21.32, 299.12109375, 38.68) overlaps label (99.921875, 11.18, 380.078125, 24.82)"
+   ],
+   "wc-math11-sas-v3-094": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-097": [
+    "judge: Diagram shows a geometric progression instead of the recursive sequence $a_n = 3a_{n-1} + 2$."
+   ],
+   "wc-math11-sas-v3-100": [
+    "judge: The graph curve is completely missing from the axes."
+   ],
+   "wc-math11-sas-v3-106": [
+    "judge: Diagram shows AP formula instead of card's formula a_n = 2n + 5."
+   ],
+   "wc-math11-sas-v3-107": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-108": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math11-sas-v3-109": [
+    "judge: The equation uses x instead of n, and the curve y-intercept is non-zero."
+   ],
+   "wc-math11-sas-v3-111": [
+    "figure shows 360 ('360/23') - not in the card's text",
+    "figure shows 23 ('360/23') - not in the card's text"
+   ],
+   "wc-math11-sas-v3-112": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-113": [
+    "text family again"
+   ],
+   "wc-math11-sas-v3-115": [
+    "no spec"
+   ]
+  },
+  "stopped": null
  }
 }

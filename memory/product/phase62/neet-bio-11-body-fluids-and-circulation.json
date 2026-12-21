@@ -3719,13 +3719,31 @@
    "caption": "Basic Components of Blood"
   },
   "wc-bio11-bfac-v3-002": {
-   "family": "tree",
-   "root": "Plasma (55%)",
-   "children": [
-    "Water (90-92%)",
-    "Proteins and Solutes (8-10%)"
+   "family": "ctable",
+   "title": "Blood Plasma Composition",
+   "columns": [
+    "Component",
+    "Percentage",
+    "Nature"
    ],
-   "caption": "Composition of Blood Plasma"
+   "rows": [
+    [
+     "Plasma",
+     "55% of blood",
+     "Viscous fluid"
+    ],
+    [
+     "Water",
+     "90-92% of plasma",
+     "Solvent"
+    ],
+    [
+     "Proteins",
+     "6-8% of plasma",
+     "Solutes"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-bfac-v3-003": {
    "family": "tree",
@@ -3809,28 +3827,28 @@
   "wc-bio11-bfac-v3-008": {
    "family": "graph",
    "x": {
-    "label": "Leukocytes",
+    "label": "WBC Type",
     "min": 0,
     "max": 3
    },
    "y": {
-    "label": "Count (cells/mm³)",
+    "label": "Percentage (%)",
     "min": 0,
-    "max": 7000
+    "max": 100
    },
    "bars": [
     {
      "x": 1,
-     "y": 6000,
-     "label": "Total WBC"
+     "y": 75,
+     "label": "Other WBCs"
     },
     {
      "x": 2,
-     "y": 1320,
+     "y": 22.5,
      "label": "Lymphocytes"
     }
    ],
-   "caption": "Lymphocyte Proportion of Total WBC Count"
+   "caption": "Lymphocyte Proportion of Leukocytes (20-25%)"
   },
   "wc-bio11-bfac-v3-009": {
    "family": "photo"
@@ -3838,28 +3856,28 @@
   "wc-bio11-bfac-v3-010": {
    "family": "graph",
    "x": {
-    "label": "Platelet count (k/mm³)",
+    "label": "Condition",
     "min": 0,
-    "max": 400
+    "max": 3
    },
    "y": {
-    "label": "Clinical Risk",
+    "label": "Platelets (lakh/mm³)",
     "min": 0,
-    "max": 1
+    "max": 4
    },
    "bars": [
     {
-     "x": 150,
-     "y": 0.1,
-     "label": "Normal Min"
+     "x": 1,
+     "y": 2.5,
+     "label": "Normal Range"
     },
     {
-     "x": 40,
-     "y": 0.8,
-     "label": "Dengue Patient"
+     "x": 2,
+     "y": 0.5,
+     "label": "Dengue (Low)"
     }
    ],
-   "caption": "Platelet Deficiency and Bleeding Risk"
+   "caption": "Normal vs. Pathological Platelet Counts"
   },
   "wc-bio11-bfac-v3-011": {
    "family": "photo"
@@ -4094,14 +4112,30 @@
    "caption": "Phases of the Cardiac Cycle"
   },
   "wc-bio11-bfac-v3-039": {
-   "family": "flow",
-   "steps": [
-    "Veins",
-    "Atria",
-    "Open AV Valves",
-    "Ventricles (Passive)"
+   "family": "graph",
+   "x": {
+    "label": "Phase",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Ventricular Vol (%)",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "70*x",
+     "label": "Passive Filling (70%)"
+    }
    ],
-   "caption": "Passive Filling During Joint Diastole"
+   "points": [
+    {
+     "x": 1,
+     "y": 70,
+     "label": "70%"
+    }
+   ]
   },
   "wc-bio11-bfac-v3-040": {
    "family": "flow",
@@ -4150,11 +4184,10 @@
    ]
   },
   "wc-bio11-bfac-v3-043": {
-   "family": "flow",
-   "steps": [
-    "The First Heart Sound: Lubb",
-    "Check: 0.3 + 0.5 = 0.8 s"
-   ]
+   "family": "heart",
+   "highlight": "TV",
+   "note": "Lubb: Tricuspid/Bicuspid Closure",
+   "seed": 77
   },
   "wc-bio11-bfac-v3-044": {
    "family": "graph",
@@ -4341,13 +4374,10 @@
    "note": "Myogenic: SA node pacemaker (72 bpm)"
   },
   "wc-bio11-bfac-v3-061": {
-   "family": "flow",
-   "steps": [
-    "Medulla Oblongata",
-    "Autonomic Nervous System",
-    "Cardiac Moderation"
-   ],
-   "caption": "Neural Regulation of Heart Function"
+   "family": "brain",
+   "highlight": "medulla",
+   "note": "Neural Moderation of Heart via Medulla",
+   "seed": 47
   },
   "wc-bio11-bfac-v3-062": {
    "family": "photo"
@@ -4522,37 +4552,121 @@
      "label": "Rh -ve"
     }
    ]
+  },
+  "wc-bio11-bfac-v3-074": {
+   "family": "ctable",
+   "title": "Einthoven's Triangle Leads",
+   "columns": [
+    "Lead",
+    "Connection Point A",
+    "Connection Point B"
+   ],
+   "rows": [
+    [
+     "Lead I",
+     "Right Wrist",
+     "Left Wrist"
+    ],
+    [
+     "Lead II",
+     "Right Wrist",
+     "Left Ankle"
+    ],
+    [
+     "Lead III",
+     "Left Wrist",
+     "Left Ankle"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-bfac-v3-100": {
+   "family": "placenta",
+   "highlight": "villi",
+   "note": "Placental Separation and First Pregnancy",
+   "seed": 42
+  },
+  "wc-bio11-bfac-v3-106": {
+   "family": "graph",
+   "x": {
+    "label": "State",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "BP (mmHg)",
+    "min": 60,
+    "max": 160
+   },
+   "bars": [
+    {
+     "x": 0.5,
+     "y": 150,
+     "label": "Systolic"
+    },
+    {
+     "x": 1.5,
+     "y": 95,
+     "label": "Diastolic"
+    }
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-bfac-v3-070",
-   "wc-bio11-bfac-v3-072",
-   "wc-bio11-bfac-v3-107",
-   "wc-bio11-bfac-v3-108",
-   "wc-bio11-bfac-v3-052",
-   "wc-bio11-bfac-v3-069",
-   "wc-bio11-bfac-v3-097"
+   "wc-bio11-bfac-v3-002",
+   "wc-bio11-bfac-v3-008",
+   "wc-bio11-bfac-v3-010",
+   "wc-bio11-bfac-v3-039",
+   "wc-bio11-bfac-v3-043",
+   "wc-bio11-bfac-v3-061",
+   "wc-bio11-bfac-v3-074",
+   "wc-bio11-bfac-v3-100",
+   "wc-bio11-bfac-v3-106"
   ],
   "unresolved": {
-   "wc-bio11-bfac-v3-010": [
-    "label (282.55859375, 277.94, 332.44140625, 294.06) overlaps label (267.6484375, 282.7, 460.0, 301.3)"
+   "wc-bio11-bfac-v3-004": [
+    "label (266.0305989583333, 277.94, 380.6360677083333, 294.06) overlaps label (371.01953125, 282.7, 460.0, 301.3)"
    ],
-   "wc-bio11-bfac-v3-042": [
-    "judge: Diagram shows a generic heart double circulation instead of ventricular systole and AV valve closure."
-   ],
-   "wc-bio11-bfac-v3-044": [
-    "judge: Diagram shows general heart chambers instead of focusing specifically on ventricular ejection and semilunar valves."
-   ],
-   "wc-bio11-bfac-v3-063": [
-    "point (1, 145) is not on its curve",
-    "point (2, 142) is not on its curve"
-   ],
-   "wc-bio11-bfac-v3-065": [
+   "wc-bio11-bfac-v3-006": [
     "text family again"
    ],
+   "wc-bio11-bfac-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-bfac-v3-013": [
+    "text family again"
+   ],
+   "wc-bio11-bfac-v3-014": [
+    "judge: Diagram shows alveolar gas exchange layers instead of tissue fluid and capillary exchange."
+   ],
+   "wc-bio11-bfac-v3-020": [
+    "judge: 3-chambered heart has only one ventricle, but this diagram shows two separate ventricles (RV and LV)."
+   ],
+   "wc-bio11-bfac-v3-024": [
+    "judge: Diagram includes ventricles and valves not part of the inter-atrial septum card focus."
+   ],
+   "wc-bio11-bfac-v3-033": [
+    "judge: Diagram shows a general heart anatomy instead of highlighting the specific AVN location."
+   ],
+   "wc-bio11-bfac-v3-037": [
+    "judge: Diagram shows a heart anatomy schematic instead of focusing specifically on the SAN pacemaker concept."
+   ],
+   "wc-bio11-bfac-v3-040": [
+    "figure shows 100 ('100% Full') - not in the card's text",
+    "curve '70 + 30*x' uses 70 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-bfac-v3-044": [
+    "judge: Diagram shows general heart structure, not specific ventricular ejection and semilunar valves mechanism."
+   ],
+   "wc-bio11-bfac-v3-063": [
+    "judge: The diagram incorrectly treats systolic and diastolic values as separate independent readings."
+   ],
+   "wc-bio11-bfac-v3-064": [
+    "label (278.6223958333333, 277.94, 368.0442708333333, 294.06) overlaps label (351.73046875, 282.7, 460.0, 301.3)"
+   ],
    "wc-bio11-bfac-v3-067": [
-    "judge: Diagram shows a general 4-chamber heart layout instead of specifically illustrating lung congestion mechanics."
+    "text family again"
    ],
    "wc-bio11-bfac-v3-068": [
     "text family again"
@@ -4560,20 +4674,17 @@
    "wc-bio11-bfac-v3-071": [
     "text family again"
    ],
-   "wc-bio11-bfac-v3-074": [
-    "text family again"
-   ],
    "wc-bio11-bfac-v3-076": [
-    "judge: Diagram shows ECG trace, but misses the three-lead placement description on wrists/ankle."
+    "text family again"
    ],
    "wc-bio11-bfac-v3-077": [
     "text family again"
    ],
    "wc-bio11-bfac-v3-078": [
-    "judge: Diagram shows a generic ECG waveform, not multi-lead chest placement as required by the card."
+    "judge: Diagram shows ECG trace and formula unrelated to the card's multi-lead chest placement focus."
    ],
    "wc-bio11-bfac-v3-080": [
-    "text family again"
+    "judge: Diagram shows heart rate calculation and abnormal deviations, not consistency across healthy individuals."
    ],
    "wc-bio11-bfac-v3-081": [
     "text family again"
@@ -4582,13 +4693,13 @@
     "text family again"
    ],
    "wc-bio11-bfac-v3-084": [
-    "text family again"
+    "judge: Diagram shows protein structure levels instead of serum and plasma definition."
    ],
    "wc-bio11-bfac-v3-085": [
-    "judge: Diagram shows protein structure levels instead of focusing directly on haemoglobin respiratory function."
+    "no spec"
    ],
    "wc-bio11-bfac-v3-086": [
-    "text family again"
+    "judge: Diagram shows unrelated cell cycle terms instead of erythrocyte 120-day lifecycle."
    ],
    "wc-bio11-bfac-v3-087": [
     "text family again"
@@ -4597,19 +4708,20 @@
     "text family again"
    ],
    "wc-bio11-bfac-v3-090": [
-    "text family again"
+    "figure shows 150000 ('150,000 - 450,000') - not in the card's text",
+    "figure shows 450000 ('150,000 - 450,000') - not in the card's text"
    ],
    "wc-bio11-bfac-v3-091": [
     "text family again"
    ],
    "wc-bio11-bfac-v3-092": [
-    "text family again"
+    "judge: Biology diagram showing antibody structure instead of physics concepts or blood grouping interaction."
    ],
    "wc-bio11-bfac-v3-093": [
     "text family again"
    ],
    "wc-bio11-bfac-v3-094": [
-    "text family again"
+    "judge: Diagram shows genetic crosses instead of antigen-antibody distribution for Blood Group A."
    ],
    "wc-bio11-bfac-v3-095": [
     "text family again"
@@ -4619,9 +4731,6 @@
    ],
    "wc-bio11-bfac-v3-099": [
     "text family again"
-   ],
-   "wc-bio11-bfac-v3-100": [
-    "judge: Biology diagram, not physics; includes extraneous hormone info not on card."
    ],
    "wc-bio11-bfac-v3-101": [
     "text family again"
@@ -4635,14 +4744,11 @@
    "wc-bio11-bfac-v3-105": [
     "text family again"
    ],
-   "wc-bio11-bfac-v3-106": [
-    "judge: The diagram incorrectly shows diastolic blood pressure below the hypertension threshold while example uses 95."
-   ],
    "wc-bio11-bfac-v3-109": [
     "text family again"
    ],
    "wc-bio11-bfac-v3-110": [
-    "text family again"
+    "judge: Diagram shows an ecological pyramid instead of blood clotting and fibrin network."
    ],
    "wc-bio11-bfac-v3-111": [
     "text family again"

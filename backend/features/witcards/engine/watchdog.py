@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 LOG = "/app/backend/data/witcards_watchdog.log"
 SCRATCH = "/tmp/witcards"  # rebuildable lane scratch (root overlay), never /app
+DOTSLASH = "/tmp/dotslash-cache"  # root 21 Dec: /root/.cache/dotslash -> here (Expo export cache off /app); recreated after a /tmp wipe
 DISK_LOW_MB, DISK_OK_MB = 400, 800  # root (iteration 106): pause paid lanes below 400 MB free on /app, resume above 800 MB
 
 
@@ -41,10 +42,21 @@ def beat(name: str, state: str, pid: int | None = None, reason: str = "", cmd=No
     os.replace(tmp, f"{BEAT}/{name}.json")
 
 
+HOLD_DIR = "/app/backend/data/lane_hold"
+
+
+def held_exit():
+    """Called by a lane at a checkpoint (state saved): if this lane's hold file exists, exit 76 so the watchdog stays down."""
+    name = os.environ.get("WC_LANE")
+    if name and os.path.exists(f"{HOLD_DIR}/{name}"):
+        print("LANE-HELD", name, open(f"{HOLD_DIR}/{name}").read().strip()[:160], flush=True)
+        sys.exit(76)
+
+
 def main(argv):
     name, cmd = argv[0], argv[argv.index("--") + 1:]
     last, same = None, 0
-    hold = f"/app/backend/data/lane_hold/{name}"  # a held lane stays down across container restarts until the file is removed
+    hold = f"{HOLD_DIR}/{name}"  # a held lane stays down across container restarts until the file is removed
     if os.path.exists(hold):
         with open(LOG, "a") as f:
             f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} HELD ({open(hold).read().strip()[:200]})\n")
@@ -54,8 +66,9 @@ def main(argv):
         t0 = time.time()
         errf = f"/tmp/watchdog-{name}.err"
         with open(errf, "w") as ef:  # stdout streams straight to our log (live); stderr kept for the crash reason
+            os.makedirs(DOTSLASH, exist_ok=True)
             os.makedirs(SCRATCH, exist_ok=True)  # root (iteration 106): /app is nearly full - every lane's scratch goes to /tmp/witcards
-            env = dict(os.environ, TMPDIR=SCRATCH, TEMP=SCRATCH, TMP=SCRATCH, WC_SCRATCH=SCRATCH)
+            env = dict(os.environ, TMPDIR=SCRATCH, TEMP=SCRATCH, TMP=SCRATCH, WC_SCRATCH=SCRATCH, WC_LANE=name)  # WC_LANE: the lane checks its own hold file at checkpoints
             p = subprocess.Popen(cmd, cwd="/app/backend", stdout=sys.stdout, stderr=ef, text=True, env=env)
             low = False
             while p.poll() is None:  # heartbeat every 30 s while the lane runs
@@ -70,13 +83,17 @@ def main(argv):
                         f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} DISK-OK /app {free} MB free - resumed\n")
                 beat(name, "paused-disk" if low else "running", p.pid, reason=f"DISK-LOW /app {free} MB free" if low else "", cmd=cmd)
                 time.sleep(30)
-        beat(name, {0: "done", 75: "restarting", 3: "refused", 42: "stopped"}.get(p.returncode, "crashed"), reason=f"exit {p.returncode}", cmd=cmd)
+        beat(name, {0: "done", 75: "restarting", 76: "held", 3: "refused", 42: "stopped"}.get(p.returncode, "crashed"), reason=f"exit {p.returncode}", cmd=cmd)
         if p.returncode == 0:
             break
         if p.returncode == 75:  # iteration 98: the lane asked for a fresh process at a batch boundary (kit code changed) - not a crash
             with open(LOG, "a") as f:
                 f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} restart requested (code changed)\n")
             continue
+        if p.returncode == 76:  # root (20 Dec): a hold file was set; the lane stopped at a checkpoint and stays down (also after a restart)
+            with open(LOG, "a") as f:
+                f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} HELD at checkpoint (exit 76)\n")
+            break
         if p.returncode == 3:  # iteration 96: the lane refused to start (supervision check) - nothing to retry
             with open(LOG, "a") as f:
                 f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} REFUSED by the lane's supervision check (exit 3)\n")

@@ -1,0 +1,84 @@
+{
+"specs": {
+"The graph of f(x) = 3x illustrates that the limit as x approaches 2 is 6.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "f(x)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "3*x",
+"label": "f(x)=3x"
+}
+],
+"points": [
+{
+"x": 2,
+"y": 6,
+"label": "P"
+}
+],
+"caption": "Limit of f(x) = 3x as x approaches 2"
+},
+"The limit as x approaches 2 of [x^3 - 4x^2 + 4x] / [x^2 - 4] equals 0.": {
+"family": "limit",
+"f": "(x**3 - 4*x**2 + 4*x) / (x**2 - 4)",
+"a": 2,
+"caption": "Limit of (x^3 - 4x^2 + 4x) / (x^2 - 4) as x approaches 2"
+},
+"Evaluating the limit as x approaches 2 of [x^3 - 2x^2] / [x^2 - 5x + 6] gives -4.": {
+"family": "limit",
+"f": "(x**3 - 2*x**2) / (x**2 - 5*x + 6)",
+"a": 2,
+"caption": "Limit of (x^3 - 2x^2) / (x^2 - 5x + 6) as x approaches 2"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 4,
+"code_ok": 3,
+"judged_ok": 3,
+"ideas": 17,
+"template_coverage_after": 0.176
+},
+"why": {},
+"figplan": {
+"For f(x) = 2x^2 + 3x - 5, the derivatives satisfy f'(0) + 3f'(-1) = 3 + 3(-1) = 0.": "concept",
+"The derivative of the reciprocal function f(x) = 1/x is f'(x) = -1/x^2.": "graph",
+"Using the quotient rule or simplification, the derivative of f(x) = (x+1)/x is -1/x^2.": "concept",
+"The quotient rule shows the derivative of f(x) = (x+3)/(x-2) is -5/(x-2)^2.": "concept",
+"Applying the first principle to f(x) = 1/x yields the derivative -1/x^2.": "concept",
+"The limit of a sum or difference of functions equals the sum or difference of limits.": "limit",
+"The derivative of the sum or difference of two functions is the sum or difference of derivatives.": "concept",
+"Theorem 5(ii) states that the limit as x approaches 0 of (1 - cos x)/x is 0.": "concept",
+"For 0 < |x| < π/2, the function sin x / x is bounded: cos x < (sin x/x) < 1.": "concept",
+"For g(x) = |x| defined for x ≠ 0, the limit as x approaches 0 is 0.": "concept",
+"If f(x)=1 for x ≤ 0 and 2 for x > 0, the limit at x=0 doesn't exist.": "concept",
+"For f(x) = x + 10, as x approaches 5, f(x) approaches 15; thus the limit is 15.": "concept",
+"The graph of f(x) = 3x illustrates that the limit as x approaches 2 is 6.": "graph",
+"If f(x) = 1/x^2, then as x = 10^-n approaches 0, f(x) = 10^2n increases boundlessly.": "concept",
+"For f(x) = (x^2+x)/x where f(1)=0, the limit as x approaches 1 is 3.": "limit",
+"To evaluate 0/0 rational limits, factor out (x-a) terms until the denominator is non-zero.": "concept",
+"In 0/0 rational limits, the limit is 0 if k > l, and undefined if k < l.": "concept",
+"The limit as x approaches 2 of [x^3 - 4x^2 + 4x] / [x^2 - 4] equals 0.": "limit",
+"The limit as x approaches 2 of [x^2 - 4] / [x^3 - 4x^2 + 4x] is not defined.": "limit",
+"Evaluating the limit as x approaches 2 of [x^3 - 2x^2] / [x^2 - 5x + 6] gives -4.": "limit",
+"For falling distance s = 4.9t^2, the average velocity between t=0 and t=2 is 9.8 m/s.": "photo:falling object",
+"The average velocity between t=1 and t=2 for s=4.9t^2 is calculated as 14.7 m/s.": "photo:falling object",
+"Shrinking the interval [1.5, 2] gives an average velocity of 17.15 m/s for s=4.9t^2.": "photo:falling object",
+"At t1 = 1.8, the average velocity over the interval [1.8, 2] increases to 18.62 m/s.": "photo:falling object",
+"As t1 approaches 2 from the left, average velocity approaches the instantaneous value of 19.6 m/s.": "photo:falling object",
+"The average velocity between t=2 and t=4 for s=4.9t^2 is 29.4 m/s.": "photo:falling object",
+"For the interval [2, 2.5], the average velocity of a falling body is 22.05 m/s.": "photo:falling object",
+"Reducing the interval to [2, 2.2] yields an average velocity of 20.58 m/s.": "photo:falling object",
+"As t2 approaches 2 from the right, average velocity approaches the limit 19.6 m/s.": "photo:falling object",
+"In Fig 12.1, C1B1 is distance s1 - s0 traveled during time interval h1 = AC1.": "concept"
+}
+}

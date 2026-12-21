@@ -1,0 +1,149 @@
+{
+"specs": {
+"Henry’s law constant for oxygen at 298 K is 3.30 × 10^7 mm.": {
+"family": "henry",
+"KH": [
+33000000
+],
+"caption": "Henry's law plot for oxygen at 298 K"
+},
+"At x_acetone 0, p_acetone is 0 and p_chloroform is 632.8 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_acetone",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"curves": [
+{
+"fn": "632.8*(1-x)",
+"label": "p_chloroform"
+}
+],
+"caption": "Vapour pressure of chloroform vs x_acetone"
+},
+"Molar mass M2 using osmotic pressure is calculated as M2 = (w2 R T) / (Π V).": {
+"family": "osmosis",
+"C": 0.1,
+"T": 298,
+"caption": "Osmosis setup for molar mass determination"
+},
+"One mole of KCl in 1kg water increases the boiling point by 1.04 K.": {
+"family": "colligative",
+"Kb": 0.52,
+"m": 2,
+"caption": "Boiling point elevation for 1m KCl solution"
+},
+"Nitric acid and water mixtures form a maximum boiling azeotrope.": {
+"family": "graph",
+"x": {
+"label": "x_HNO3",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "T (K)",
+"min": 350,
+"max": 400
+},
+"curves": [
+{
+"fn": "-150*(x-0.38)**2 + 393.5",
+"label": "Boiling point curve"
+}
+],
+"caption": "Maximum boiling azeotrope of Nitric acid and Water"
+},
+"A mixture of n-hexane and n-heptane behaves as a nearly ideal solution.": {
+"family": "raoult",
+"pA0": 120,
+"pB0": 35,
+"deviation": "ideal",
+"caption": "Vapour pressure of n-hexane and n-heptane mixture"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 14,
+"code_ok": 13,
+"judged_ok": 6,
+"ideas": 37,
+"template_coverage_after": 0.162
+},
+"why": {
+"Sodium chloride solutions containing less than 0.9% (mass/volume) are termed hypotonic.": "Incorrect diagram used; shows osmosis setup instead of NaCl solution.",
+"Example 1.11 protein: V=0.2L, w2=1.26g, T=300K, P=2.57 x 10^-3 bar.": "Incorrect diagram used; shows osmosis setup instead of protein data.",
+"The solubility of H2S in water at STP is 0.195 m.": "Incorrect Henry's law constant value for H2S.",
+"Henry’s law constant for CO2 in water at 298 K is 1.67×10^8 Pa.": "1.67e8 Pa is 1670 kbar, but diagram shows 16700000.",
+"In Fig. 1.3, dashed lines I and II represent partial pressures of components.": "Partial pressures represented by solid lines instead of dashed lines.",
+"In Fig. 1.3, line III represents the total vapour pressure of the solution.": "Diagram shows full ideal solution plot instead of highlighting line III.",
+"Assuming p1^0 < p2^0, ptotal ranges from a minimum p1^0 to maximum p2^0.": "Diagram shows full solution plot instead of range emphasis."
+},
+"figplan": {
+"The relative lowering of vapour pressure is modified as (p1° - p1) / p1° = i (n2 / n1).": "colligative",
+"Benzoic acid in benzene exists as dimers with a degree of association of 99.2%.": "concept",
+"Methane's Henry’s law constant in benzene at 298 K is 4.27 × 10^5 mm Hg.": "henry",
+"The vapour pressure of pure benzene at 300 K is 50.71 mm Hg.": "photo:benzene liquid",
+"The vapour pressure of pure toluene at 300 K is 32.06 mm Hg.": "photo:toluene liquid",
+"Henry’s law constant for oxygen at 298 K is 3.30 × 10^7 mm.": "henry",
+"Henry’s law constant for nitrogen at 298 K is 6.51 × 10^7 mm.": "henry",
+"The van't Hoff factor (i) for CaCl2 is 2.47 under specified 1.40 problem conditions.": "concept",
+"At x_acetone 0, p_acetone is 0 and p_chloroform is 632.8 mm Hg.": "graph",
+"At x_acetone 11.8, p_acetone is 54.9 and p_chloroform is 548.1 mm Hg.": "graph",
+"At x_acetone 23.4, p_acetone is 110.1 and p_chloroform is 469.4 mm Hg.": "graph",
+"At x_acetone 36.0, p_acetone is 202.4 and p_chloroform is 359.7 mm Hg.": "graph",
+"At x_acetone 50.8, p_acetone is 322.7 and p_chloroform is 257.7 mm Hg.": "graph",
+"At x_acetone 58.2, p_acetone is 405.9 and p_chloroform is 193.6 mm Hg.": "graph",
+"At x_acetone 64.5, p_acetone is 454.1 and p_chloroform is 161.2 mm Hg.": "graph",
+"At x_acetone 72.1, p_acetone is 521.1 and p_chloroform is 120.7 mm Hg.": "graph",
+"Intext 1.5 results: the molality is 1.5 mol kg–1 and molarity is 1.45 mol L–1.": "concept",
+"The result for Intext Question 1.9 is a vapour pressure of 23.4 mm Hg.": "concept",
+"The result for Intext Question 1.12 is a vapour pressure value of 30.96 Pa.": "concept",
+"Solute molar mass M2 = (w2 * M1) / (((p1° - p1) / p1°) * w1).": "colligative",
+"Raw mangoes shrivel when placed in brine (concentrated salt water) due to osmosis.": "photo:shriveled mangoes",
+"Wilted flowers revive when placed in fresh water through the process of osmosis.": "photo:reviving flowers",
+"Molar mass M2 using osmotic pressure is calculated as M2 = (w2 R T) / (Π V).": "osmosis",
+"Sodium chloride solutions containing less than 0.9% (mass/volume) are termed hypotonic.": "concept",
+"Raw mango shrivels into a pickle when placed in a concentrated salt solution.": "photo:mango pickle",
+"Wilted flowers revive when placed in fresh water as water enters their cells.": "photo:revived flowers",
+"Limp carrots become firm again when placed in water via osmotic movement.": "photo:firm carrots",
+"Water moves from soil into plant roots and upper parts partly due to osmosis.": "photo:plant roots",
+"Example 1.11 protein: V=0.2L, w2=1.26g, T=300K, P=2.57 x 10^-3 bar.": "concept",
+"The molar mass of the protein in Example 1.11 is 61,022 g mol-1.": "concept",
+"In osmotic pressure calculations, the gas constant R used is 0.083 L bar mol-1 K-1.": "concept",
+"At 298 K, the vapour pressure of pure water is 23.8 mm Hg.": "photo:water vapor",
+"One mole of KCl in 1kg water increases the boiling point by 1.04 K.": "colligative",
+"Fractional distillation of ethanol-water mixtures yields approximately 95% ethanol by volume.": "photo:distillation apparatus",
+"Nitric acid and water mixtures form a maximum boiling azeotrope.": "graph",
+"The nitric acid-water azeotrope contains approximately 68% nitric acid by mass.": "concept",
+"The nitric acid-water azeotrope contains 32% water by mass.": "concept",
+"The boiling point of the nitric acid and water azeotrope is 393.5 K.": "concept",
+"H2S is a toxic gas with a rotten egg smell used in qualitative analysis.": "photo:gas jar",
+"The solubility of H2S in water at STP is 0.195 m.": "concept",
+"Henry’s law constant for CO2 in water at 298 K is 1.67×10^8 Pa.": "concept",
+"Soda water is packed under 2.5 atm CO2 pressure at 298 K.": "photo:soda bottle",
+"In Fig. 1.3, dashed lines I and II represent partial pressures of components.": "concept",
+"In Fig. 1.3, line III represents the total vapour pressure of the solution.": "concept",
+"Assuming p1^0 < p2^0, ptotal ranges from a minimum p1^0 to maximum p2^0.": "concept",
+"Mole fractions in the vapour phase (y1, y2) satisfy the equation pi = yi * ptotal.": "concept",
+"At 298 K, the vapour pressure of chloroform (CHCl3) is 200 mm Hg.": "photo:chloroform liquid",
+"At 298 K, the vapour pressure of dichloromethane (CH2Cl2) is 415 mm Hg.": "photo:dichloromethane liquid",
+"Molar masses: CH2Cl2 is 85 g mol–1 and CHCl3 is 119.5 g mol–1.": "concept",
+"Iodine and sulphur are examples of solids that dissolve in carbon disulphide.": "photo:dissolving sulfur",
+"The vapour pressure of the solvent in a solution is denoted as p1.": "concept",
+"The vapour pressure of the solvent in its pure state is denoted as p1 0.": "concept",
+"A plot between vapour pressure and mole fraction of the solvent is linear (Fig. 1.5).": "concept",
+"Liquid-liquid solutions are classified as ideal or non-ideal based on Raoult’s law.": "concept",
+"Pure component interactions are categorized as A-A and B-B types.": "concept",
+"Binary solutions contain A-B type interactions alongside A-A and B-B interactions.": "concept",
+"A perfectly ideal solution is rare in practice.": "concept",
+"A mixture of n-hexane and n-heptane behaves as a nearly ideal solution.": "raoult",
+"A mixture of bromoethane and chloroethane behaves as a nearly ideal solution.": "raoult",
+"A mixture of benzene and toluene behaves as a nearly ideal solution.": "raoult"
+}
+}

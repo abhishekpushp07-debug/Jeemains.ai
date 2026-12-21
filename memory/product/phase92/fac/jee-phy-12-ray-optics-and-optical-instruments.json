@@ -1,0 +1,2053 @@
+{
+ "at": "2026-12-21T07:31:07.050020+00:00",
+ "chapter": "jee-phy-12-ray-optics-and-optical-instruments",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-ray-optics-and-optical-instruments",
+  "cards": 63,
+  "clusters": 60,
+  "skipped_by_model": 0,
+  "traps": 2,
+  "traps_verified": 3,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Opposite light path is -ve [this_anchor]: This is a general rule, not specific to u < 0.",
+   "Concave: f and R are -ve [this_anchor]: This describes f and R, not the object distance u.",
+   "m = f / (f − u) [teaches]: Pure algebraic substitution of the mirror formula.",
+   "n₁ sin i = n₂ sin r [teaches]: Pure algebraic substitution and rearrangement of the anchor.",
+   "i = 0 → r = 0 [this_anchor]: Direct consequence of Snell's Law, not the density ratio.",
+   "sin ic = nrarer / ndenser [teaches]: Pure substitution of n21 with rarer/denser indices.",
+   "u₂ < 0 for converging rays [correct]: Virtual objects have u > 0 in Cartesian convention.",
+   "v = (uf) / (u + f) [teaches]: Pure algebraic rearrangement of the formula.",
+   "u < 0 for real objects [this_anchor]: General sign convention rule.",
+   "v > 0 for real images [correct/this_anchor]: False for mirrors, where v < 0 for real images.",
+   "Convex lens: u > f needed [correct]: Algebraically wrong; requires |u| > f.",
+   "Concave: no real images [correct]: Concave lenses can form real images of virtual objects.",
+   "v is negative [correct]: False for mirrors, where v > 0 for virtual images.",
+   "u < f [correct]: Algebraically wrong; requires |u| < f.",
+   "Image forms at infinity [correct/teaches]: Lacks the needed condition 'if object is at focus'.",
+   "u = 2f → v = 2f [correct]: By sign convention, object distance u should be -2f.",
+   "u = 2f → m = −1 [correct]: By sign convention, object distance u should be -2f.",
+   "Total distance is 4f [correct/teaches]: Lacks the needed condition 'when u = -2f'.",
+   "Always VED image [correct]: False for virtual objects.",
+   "0 < m < 1 [correct]: False for virtual objects."
+  ],
+  "lint_examples": [
+   "Angles measured from normal: label_tile",
+   "Independent of wavelength: label_tile",
+   "Geometric center of mirror: label_tile",
+   "Origin for measurements: label_tile",
+   "Valid for paraxial rays: label_tile",
+   "Assumes small angles: label_tile",
+   "ANCHOR 1/v + 1/u = 1/f: worked_calc",
+   "Reflects parallel to axis: label_tile",
+   "Valid for paraxial rays: label_tile",
+   "Retraces its path: label_tile",
+   "Small ic traps light: label_tile",
+   "Fails if submerged: label_tile",
+   "TIR occurs at core-cladding: label_tile",
+   "Valid for paraxial rays: label_tile",
+   "Passes through C: label_tile",
+   "ANCHOR Lens Power (P = 1/f): worked_calc",
+   "Ray passes undeviated: label_tile",
+   "Negligible lateral shift: label_tile",
+   "Rays appear to diverge: label_tile",
+   "ANCHOR P = 1/f: worked_calc",
+   "Use signs in sum: label_tile",
+   "Product of magnifications: label_tile",
+   "Virtual, erect, magnified: label_tile",
+   "Fails for large apertures: label_tile",
+   "Ray parallel to base: label_tile",
+   "Maximum angular size: label_tile",
+   "Ciliary muscles strain: label_tile",
+   "ANCHOR m = 1 + D/f: worked_calc",
+   "mₒ linear, mₑ angular: label_tile",
+   "For distant objects: label_tile",
+   "Normal adjustment: label_tile",
+   "Large fₒ, small fₑ: label_tile",
+   "Supported across entire back: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 29,
+   "anchor_worked_calc": 4
+  },
+  "reject": {
+   "under_2_after_lint": 10,
+   "quote_not_verbatim": 3,
+   "tile_fit": 9,
+   "under_2_after_gates": 3,
+   "anchor_fit": 3,
+   "no_source_card": 2,
+   "verifier_this_anchor": 5,
+   "under_2_after_verify": 9,
+   "verifier_teaches": 6,
+   "verifier_correct": 12
+  },
+  "trap_sources": {
+   "card": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-roaoi-v3-034",
+    "fact": "u₂ < 0 for converging rays",
+    "quote": "when I₁ lies beyond surface 2, u₂ is negative (a virtual object).",
+    "why": "Virtual objects have u > 0 in Cartesian convention."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-041",
+    "fact": "v > 0 for real images",
+    "quote": "Since real images form on the side where light emerges, the image distance v is positive.",
+    "why": "False for mirrors, where v < 0 for real images."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-041",
+    "fact": "Convex lens: u > f needed",
+    "quote": "This occurs for a convex lens when the object distance u is greater than the focal length f.",
+    "why": "Algebraically wrong; requires |u| > f."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-041",
+    "fact": "Concave: no real images",
+    "quote": "Concave lenses cannot form real images of real objects because they are diverging systems.",
+    "why": "Concave lenses can form real images of virtual objects."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-042",
+    "fact": "v is negative",
+    "quote": "In the Cartesian sign convention, distances measured against the incident light are negative; thus, v is negative for virtual images.",
+    "why": "False for mirrors, where v > 0 for virtual images."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-046",
+    "fact": "u < f",
+    "quote": "object is placed between the first principal focus (F) and the optical centre of a convex lens",
+    "why": "Algebraically wrong; requires |u| < f."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-046",
+    "fact": "Image forms at infinity",
+    "quote": "If the object is exactly at the focus, the image forms at infinity.",
+    "why": "Lacks the needed condition 'if object is at focus'."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-048",
+    "fact": "u = 2f → v = 2f",
+    "quote": "Placing an object at a distance of exactly 2f from a convex lens results in an image formed at 2f",
+    "why": "By sign convention, object distance u should be -2f."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-048",
+    "fact": "u = 2f → m = −1",
+    "quote": "magnification m = v/u = 2f/(-2f) = -1, indicating that the image is exactly the same size",
+    "why": "By sign convention, object distance u should be -2f."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-048",
+    "fact": "Total distance is 4f",
+    "quote": "Total distance between object and real image is 4f.",
+    "why": "Lacks the needed condition 'when u = -2f'."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-049",
+    "fact": "Always VED image",
+    "quote": "concave lens always forms a virtual, erect, and diminished image of a real object",
+    "why": "False for virtual objects."
+   },
+   {
+    "card": "wc-phy12-roaoi-v3-049",
+    "fact": "0 < m < 1",
+    "quote": "magnification m = v/u is always a positive fraction less than 1.",
+    "why": "False for virtual objects."
+   }
+  ],
+  "notation": {
+   "changed": 0,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 31,
+  "traps_proposed": 4,
+  "verified_sets": 22,
+  "qa": 1,
+  "accepted_sets": 22,
+  "spent": 0.5022,
+  "ai_calls": 14,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-001",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "θᵢ = θᵣ",
+    "level": 15,
+    "why": "Fundamental law governing all reflection, determining how images form in mirrors and polished surfaces."
+   },
+   "level": 15,
+   "level_reason": "Introductory optics law applicable to all mirrors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-001.f1",
+     "text": "Rays and normal are coplanar",
+     "peek": "The incident ray, the reflected ray, and the normal all lie in the same geometric plane.",
+     "level": 20,
+     "level_reason": "Standard geometric requirement for reflection.",
+     "type": "condition",
+     "source_quote": "incident ray, the reflected ray, and the normal are coplanar",
+     "source_card_id": "wc-phy12-roaoi-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Coplanarity is a fundamental part of the law of reflection."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-001.f2",
+     "text": "Normal is radius for curves",
+     "peek": "For curved mirrors, the normal at any point is the radius of the sphere passing through that point.",
+     "level": 40,
+     "level_reason": "Application of the law to spherical geometry.",
+     "type": "condition",
+     "source_quote": "the normal is simply the radius of the sphere passing through the point of incidence",
+     "source_card_id": "wc-phy12-roaoi-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to find the normal for curved surfaces."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-001"
+   ],
+   "source_quotes": [
+    "incident ray, the reflected ray, and the normal are coplanar",
+    "the normal is simply the radius of the sphere passing through the point of incidence"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental law governing all reflection, determining how images form in mirrors and polished surfaces."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-003",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Cartesian sign convention",
+    "level": 20,
+    "why": "Standardizes signs of u, v, and f so that mirror and lens formulas work universally."
+   },
+   "level": 20,
+   "level_reason": "Standard protocol for JEE ray optics calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-003.f1",
+     "text": "Pole is the origin",
+     "peek": "All distances are measured from the pole of the mirror or the optical center of the lens.",
+     "level": 20,
+     "level_reason": "Establishing the starting point for signs.",
+     "type": "condition",
+     "source_quote": "pole of a mirror or optical centre of a lens is treated as the origin",
+     "source_card_id": "wc-phy12-roaoi-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the origin in the sign convention."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-003.f2",
+     "text": "Direction of light is +ve",
+     "peek": "Distances measured in the direction of the incident light are taken as positive.",
+     "level": 25,
+     "level_reason": "Definition of positive horizontal direction.",
+     "type": "condition",
+     "source_quote": "Any distance measured along the direction of incident light is positive.",
+     "source_card_id": "wc-phy12-roaoi-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the positive direction for coordinates."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-003.f3",
+     "text": "Principal axis is x-axis",
+     "peek": "The principal axis of the mirror or lens is treated as the x-axis of the coordinate system.",
+     "level": 15,
+     "level_reason": "Geometric mapping to Cartesian plane.",
+     "type": "other",
+     "source_quote": "The principal axis serves as the x-axis.",
+     "source_card_id": "wc-phy12-roaoi-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the primary axis for the sign convention."
+     }
+    }
+   ],
+   "lookalike_key": "sign-convention",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-003"
+   ],
+   "source_quotes": [
+    "pole of a mirror or optical centre of a lens is treated as the origin",
+    "Any distance measured along the direction of incident light is positive.",
+    "The principal axis serves as the x-axis."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standardizes signs of u, v, and f so that mirror and lens formulas work universally."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-005",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Principal Focus F",
+    "level": 30,
+    "why": "Point where parallel rays meet or appear to meet, defining the mirror's image-forming power."
+   },
+   "level": 30,
+   "level_reason": "Distinguishes between real and virtual focus for different mirror types.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-005.f1",
+     "text": "Concave focus is real",
+     "peek": "Parallel rays physically intersect at the focus of a concave mirror, making it a real point.",
+     "level": 30,
+     "level_reason": "Key property of converging mirrors.",
+     "type": "condition",
+     "source_quote": "Because the rays physically meet there, the focus of a concave mirror is real",
+     "source_card_id": "wc-phy12-roaoi-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies that the focus is real for concave mirrors."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-005.f2",
+     "text": "Convex focus is virtual",
+     "peek": "Reflected rays from a convex mirror only appear to diverge from F; they do not physically pass through it.",
+     "level": 35,
+     "level_reason": "Key property of diverging mirrors.",
+     "type": "condition",
+     "source_quote": "Since the light rays do not actually pass through this point, the focus cannot be projected",
+     "source_card_id": "wc-phy12-roaoi-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies that the focus is virtual for convex mirrors."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-005",
+    "wc-phy12-roaoi-v3-006"
+   ],
+   "source_quotes": [
+    "Because the rays physically meet there, the focus of a concave mirror is real",
+    "Since the light rays do not actually pass through this point, the focus cannot be projected"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Point where parallel rays meet or appear to meet, defining the mirror's image-forming power."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-011",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ray through C",
+    "level": 15,
+    "why": "Used to find image locations as it reflects directly back along its path."
+   },
+   "level": 15,
+   "level_reason": "Basic ray tracing rule for spherical mirrors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-011.f1",
+     "text": "i = r = 0°",
+     "peek": "A ray passing through the center of curvature strikes the mirror normally.",
+     "level": 15,
+     "level_reason": "Explains why the ray retraces its path.",
+     "type": "value",
+     "source_quote": "a ray incident along the direction of C strikes the mirror at an angle of incidence i = 0°.",
+     "source_card_id": "wc-phy12-roaoi-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the angles of incidence and reflection for this ray."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-011.f2",
+     "text": "C is virtual in convex",
+     "peek": "In convex mirrors, the ray is directed toward the virtual center behind the mirror.",
+     "level": 25,
+     "level_reason": "Distinguishes between real and virtual centers of curvature.",
+     "type": "condition",
+     "source_quote": "applies to both concave mirrors (where the ray physically passes through C) and convex mirrors",
+     "source_card_id": "wc-phy12-roaoi-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Notes a structural difference for convex mirrors."
+     }
+    }
+   ],
+   "lookalike_key": "standard-rays",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-011"
+   ],
+   "source_quotes": [
+    "a ray incident along the direction of C strikes the mirror at an angle of incidence i = 0°.",
+    "applies to both concave mirrors (where the ray physically passes through C) and convex mirrors"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Used to find image locations as it reflects directly back along its path."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-012",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "m = −v/u",
+    "level": 20,
+    "why": "Relates object/image distances to the size of the image relative to the object."
+   },
+   "level": 20,
+   "level_reason": "Standard formula for image size in spherical mirrors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-012.f1",
+     "text": "m = h' / h",
+     "peek": "Magnification is defined as the ratio of image height to object height.",
+     "level": 10,
+     "level_reason": "Definition of linear magnification.",
+     "type": "symbol",
+     "source_quote": "linear magnification m. It represents the ratio of the image height h' to the object height h.",
+     "source_card_id": "wc-phy12-roaoi-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates the formula to heights."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-012.f2",
+     "text": "|m| > 1: enlarged",
+     "peek": "If the absolute value of magnification is greater than 1, the image is larger than the object.",
+     "level": 20,
+     "level_reason": "Interpreting the magnitude of magnification.",
+     "type": "consequence",
+     "source_quote": "Magnification is a scaling factor. If |m| > 1, the image is enlarged",
+     "source_card_id": "wc-phy12-roaoi-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Interprets the magnitude of magnification."
+     }
+    }
+   ],
+   "lookalike_key": "magnification",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-012"
+   ],
+   "source_quotes": [
+    "linear magnification m. It represents the ratio of the image height h' to the object height h.",
+    "Magnification is a scaling factor. If |m| > 1, the image is enlarged"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates object/image distances to the size of the image relative to the object."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-013",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sign of m",
+    "level": 25,
+    "why": "The sign of magnification determines the nature (real/virtual) of the image."
+   },
+   "level": 25,
+   "level_reason": "Diagnostic rules for image nature in mirrors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-013.f1",
+     "text": "m > 0: Virtual image",
+     "peek": "A positive magnification implies a virtual, erect image.",
+     "level": 25,
+     "level_reason": "Key diagnostic for virtual images.",
+     "type": "condition",
+     "source_quote": "virtual images are always erect, meaning h' and h have the same sign, resulting in a positive m.",
+     "source_card_id": "wc-phy12-roaoi-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clear condition and consequence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-013.f2",
+     "text": "Convex: 0 < m < 1",
+     "peek": "For a convex mirror, the image is always virtual, erect, and diminished.",
+     "level": 35,
+     "level_reason": "Specific property of convex mirrors often tested.",
+     "type": "example",
+     "source_quote": "For a convex mirror, the image is always virtual and diminished, so m is always positive and less than one.",
+     "source_card_id": "wc-phy12-roaoi-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific sign and bounds for convex mirrors."
+     }
+    }
+   ],
+   "lookalike_key": "magnification",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-013"
+   ],
+   "source_quotes": [
+    "virtual images are always erect, meaning h' and h have the same sign, resulting in a positive m.",
+    "For a convex mirror, the image is always virtual and diminished, so m is always positive and less than one."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The sign of magnification determines the nature (real/virtual) of the image."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-015",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "n₂₁ = n₂ / n₁",
+    "level": 20,
+    "why": "Relative refractive index determines bending direction and speed change."
+   },
+   "level": 20,
+   "level_reason": "Qualitative rules for refraction direction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-015.f1",
+     "text": "n₂ > n₁: Bends toward normal",
+     "peek": "Light traveling from a rarer to a denser medium bends toward the normal line.",
+     "level": 20,
+     "level_reason": "Basic rule for ray bending in denser media.",
+     "type": "consequence",
+     "source_quote": "When n₂₁ > 1, the second medium is optically denser than the first, and r < i, causing the ray to bend toward the normal.",
+     "source_card_id": "wc-phy12-roaoi-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid conditional statement."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-015.f2",
+     "text": "n₂ < n₁: Bends away",
+     "peek": "Light traveling from a denser to a rarer medium bends away from the normal line.",
+     "level": 20,
+     "level_reason": "Basic rule for ray bending in rarer media.",
+     "type": "consequence",
+     "source_quote": "if light travels from a denser to a rarer medium (n₂₁ < 1), then r > i, and the ray bends away from the normal.",
+     "source_card_id": "wc-phy12-roaoi-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid conditional statement."
+     }
+    }
+   ],
+   "lookalike_key": "refraction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-015"
+   ],
+   "source_quotes": [
+    "When n₂₁ > 1, the second medium is optically denser than the first, and r < i, causing the ray to bend toward the normal.",
+    "if light travels from a denser to a rarer medium (n₂₁ < 1), then r > i, and the ray bends away from the normal."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relative refractive index determines bending direction and speed change."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-020",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sin ic = n₂₁",
+    "level": 25,
+    "why": "Defines the specific incident angle where light grazes the interface during denser-to-rarer transition."
+   },
+   "level": 25,
+   "level_reason": "Foundational Ray Optics concept required for all TIR problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-020.f1",
+     "text": "r = 90° for i = ic",
+     "peek": "At the critical angle i = ic, the refracted ray emerges at r = 90°, grazing the boundary between the two media.",
+     "level": 15,
+     "level_reason": "Basic definition of critical angle and grazing refraction.",
+     "type": "consequence",
+     "source_quote": "At a specific value i = ic, the refracted ray emerges at r = 90°, grazing the boundary",
+     "source_card_id": "wc-phy12-roaoi-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the physical meaning of critical angle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-020.f2",
+     "text": "Needs denser to rarer",
+     "peek": "The critical angle and TIR only exist for light traveling from a denser medium to a rarer medium.",
+     "level": 40,
+     "level_reason": "Crucial requirement often missed by students.",
+     "type": "condition",
+     "source_quote": "In a denser-to-rarer transition, the refracted ray bends away from the normal",
+     "source_card_id": "wc-phy12-roaoi-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition."
+     }
+    }
+   ],
+   "lookalike_key": "tir-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-020"
+   ],
+   "source_quotes": [
+    "At a specific value i = ic, the refracted ray emerges at r = 90°, grazing the boundary",
+    "In a denser-to-rarer transition, the refracted ray bends away from the normal"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the specific incident angle where light grazes the interface during denser-to-rarer transition."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-021",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Total Internal Reflection",
+    "level": 35,
+    "why": "A reflection process where 100% of light energy stays within the denser medium."
+   },
+   "level": 35,
+   "level_reason": "Standard board and JEE Main topic concerning reflection and refraction limits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-021.f1",
+     "text": "Condition: i > ic",
+     "peek": "For TIR to occur, the angle of incidence at the interface must be strictly greater than the critical angle.",
+     "level": 30,
+     "level_reason": "Basic quantitative condition for TIR.",
+     "type": "condition",
+     "source_quote": "the angle of incidence at the interface must be strictly greater than the critical angle (i > ic)",
+     "source_card_id": "wc-phy12-roaoi-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-021.f2",
+     "text": "Condition: n₁ > n₂",
+     "peek": "TIR requires light to be traveling within an optically denser medium toward an optically rarer medium.",
+     "level": 35,
+     "level_reason": "Optical density requirement for TIR.",
+     "type": "condition",
+     "source_quote": "light must be traveling within an optically denser medium and be incident upon the interface of an optically rarer medium",
+     "source_card_id": "wc-phy12-roaoi-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition."
+     }
+    }
+   ],
+   "lookalike_key": "tir-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-021"
+   ],
+   "source_quotes": [
+    "the angle of incidence at the interface must be strictly greater than the critical angle (i > ic)",
+    "light must be traveling within an optically denser medium and be incident upon the interface of an optically rarer medium"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A reflection process where 100% of light energy stays within the denser medium."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-024",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Mirage",
+    "level": 50,
+    "why": "A natural optical illusion caused by atmospheric refraction and TIR over hot surfaces."
+   },
+   "level": 50,
+   "level_reason": "Qualitative application of TIR in natural phenomena.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-024.f1",
+     "text": "Ground air is less dense",
+     "peek": "On hot days, air near the ground is hotter and less dense, creating a lower refractive index.",
+     "level": 40,
+     "level_reason": "Understanding the refractive index gradient required for mirage formation.",
+     "type": "cause",
+     "source_quote": "Hot air is less dense and has a lower refractive index than cooler air",
+     "source_card_id": "wc-phy12-roaoi-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a key physical requirement."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-024.f2",
+     "text": "Image: virtual and inverted",
+     "peek": "The light undergoes TIR and bends upward, creating an inverted image that looks like a reflection.",
+     "level": 50,
+     "level_reason": "Describing the optical characteristics of the resulting illusion.",
+     "type": "consequence",
+     "source_quote": "creating an inverted image that looks like a reflection in water",
+     "source_card_id": "wc-phy12-roaoi-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the resulting image."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-024"
+   ],
+   "source_quotes": [
+    "Hot air is less dense and has a lower refractive index than cooler air",
+    "creating an inverted image that looks like a reflection in water"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A natural optical illusion caused by atmospheric refraction and TIR over hot surfaces."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-026",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "TIR Prisms",
+    "level": 60,
+    "why": "Utilized in binoculars and cameras to redirect light with 100% efficiency."
+   },
+   "level": 60,
+   "level_reason": "Requires geometric ray tracing and application of TIR conditions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-026.f1",
+     "text": "n > √2 for 90° turn",
+     "peek": "For a 45° angle of incidence to result in TIR, the refractive index n must exceed square root of 2.",
+     "level": 60,
+     "level_reason": "Numerical condition for crown glass prisms acting as reflectors.",
+     "type": "condition",
+     "source_quote": "TIR always occurs if n > √2 ≈ 1.414",
+     "source_card_id": "wc-phy12-roaoi-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct condition for 45-90-45 prism."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-026.f2",
+     "text": "Turns light by 180°",
+     "peek": "Prisms can be designed so light reflects off both legs and exits in the opposite direction.",
+     "level": 50,
+     "level_reason": "Key geometry for binoculars and periscopes.",
+     "type": "example",
+     "source_quote": "To turn by 180°, light enters the hypotenuse, reflects off both legs, and exits",
+     "source_card_id": "wc-phy12-roaoi-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid capability of TIR prisms."
+     }
+    }
+   ],
+   "lookalike_key": "prism-optics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-026"
+   ],
+   "source_quotes": [
+    "TIR always occurs if n > √2 ≈ 1.414",
+    "To turn by 180°, light enters the hypotenuse, reflects off both legs, and exits"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Utilized in binoculars and cameras to redirect light with 100% efficiency."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-028",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Optical Fiber",
+    "level": 40,
+    "why": "Flexible glass strands that transmit data using repeated TIR."
+   },
+   "level": 40,
+   "level_reason": "Primary application of TIR in modern technology and communication.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-028.f1",
+     "text": "ncore > ncladding",
+     "peek": "For light to remain inside the fiber via TIR, the core must be denser than the outer cladding.",
+     "level": 30,
+     "level_reason": "Fundamental architectural requirement for optical fibers.",
+     "type": "condition",
+     "source_quote": "the refractive index of the core (n₁) must be strictly greater than that of the cladding (n₂)",
+     "source_card_id": "wc-phy12-roaoi-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Fundamental condition for TIR."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-028.f2",
+     "text": "95% power per 1 km",
+     "peek": "High-quality silica fibers transmit nearly the entire signal over long distances with minimal loss.",
+     "level": 45,
+     "level_reason": "Real-world engineering efficiency fact.",
+     "type": "value",
+     "source_quote": "Special purification of silica allows 95% light transmission over 1 km",
+     "source_card_id": "wc-phy12-roaoi-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches typical transmission efficiency."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-028"
+   ],
+   "source_quotes": [
+    "the refractive index of the core (n₁) must be strictly greater than that of the cladding (n₂)",
+    "Special purification of silica allows 95% light transmission over 1 km"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Flexible glass strands that transmit data using repeated TIR."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-030",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Optical Fiber",
+    "level": 30,
+    "why": "Enables signal transmission over long, curved paths via total internal reflection with minimal loss."
+   },
+   "level": 30,
+   "level_reason": "Foundation of fiber optics and application of TIR.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-030.f1",
+     "text": "i > ic always maintained",
+     "peek": "Light stays trapped because the angle of incidence remains greater than the critical angle.",
+     "level": 25,
+     "level_reason": "Basic condition for light confinement in a fiber.",
+     "type": "condition",
+     "source_quote": "Because TIR occurs at the internal core-cladding boundary, the light is trapped regardless of the fiber's external shape.",
+     "source_card_id": "wc-phy12-roaoi-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why bending works."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-030.f2",
+     "text": "Kinks can cause leakage",
+     "peek": "Sharp bends may drop the internal angle below the critical angle, leading to light loss.",
+     "level": 55,
+     "level_reason": "Explains a practical limitation of fiber flexibility.",
+     "type": "consequence",
+     "source_quote": "Only an extremely sharp 'kink' could potentially cause the angle to drop below ic.",
+     "source_card_id": "wc-phy12-roaoi-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a failure condition."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-030"
+   ],
+   "source_quotes": [
+    "Because TIR occurs at the internal core-cladding boundary, the light is trapped regardless of the fiber's external shape.",
+    "Only an extremely sharp 'kink' could potentially cause the angle to drop below ic."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enables signal transmission over long, curved paths via total internal reflection with minimal loss."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-032",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "n₂/v − n₁/u = (n₂ − n₁)/R",
+    "level": 45,
+    "why": "Fundamental equation for refraction at a single spherical interface between two media."
+   },
+   "level": 45,
+   "level_reason": "Core formula for single-surface refraction in geometric optics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-032.f1",
+     "text": "Convex to object: R > 0",
+     "peek": "If the center of curvature lies in the direction of incident light, the radius is positive.",
+     "level": 50,
+     "level_reason": "Critical sign convention for spherical surfaces.",
+     "type": "condition",
+     "source_quote": "a surface whose centre lies on the far side (convex toward the object) has R positive",
+     "source_card_id": "wc-phy12-roaoi-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard sign convention rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-032.f2",
+     "text": "n₂ is the image medium",
+     "peek": "The second refractive index refers to the medium light enters.",
+     "level": 20,
+     "level_reason": "Basic identification of variables in the formula.",
+     "type": "symbol",
+     "source_quote": "n₂ (image medium) over v minus n₁ (object medium) over u.",
+     "source_card_id": "wc-phy12-roaoi-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies formula terms."
+     }
+    }
+   ],
+   "lookalike_key": "refraction-formula",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-032"
+   ],
+   "source_quotes": [
+    "a surface whose centre lies on the far side (convex toward the object) has R positive",
+    "n₂ (image medium) over v minus n₁ (object medium) over u."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental equation for refraction at a single spherical interface between two media."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-038",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Equidistant Foci",
+    "level": 45,
+    "why": "Geometric symmetry of thin lenses regardless of surface curvature."
+   },
+   "level": 45,
+   "level_reason": "Key property for ray tracing and conceptual understanding of reversibility.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-038.f1",
+     "text": "f remains same if flipped",
+     "peek": "Focal length is identical for light entering from either side of a thin lens.",
+     "level": 40,
+     "level_reason": "Understanding lens symmetry despite physical asymmetry.",
+     "type": "other",
+     "source_quote": "Regardless of which way you turn the lens, its focal length f remains exactly the same.",
+     "source_card_id": "wc-phy12-roaoi-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Reversing the lens keeps f same."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-038.f2",
+     "text": "Holds if medium is same",
+     "peek": "Symmetry only exists if the refractive index on both sides of the lens is equal.",
+     "level": 65,
+     "level_reason": "Important constraint for the symmetry property.",
+     "type": "condition",
+     "source_quote": "This equidistant nature holds true as long as the medium on both sides of the lens is the same.",
+     "source_card_id": "wc-phy12-roaoi-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Requires same medium on both sides."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-roaoi-v3-063",
+      "correction": "f is same on both sides even if R₁ ≠ R₂ if media are identical."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-038"
+   ],
+   "source_quotes": [
+    "Regardless of which way you turn the lens, its focal length f remains exactly the same.",
+    "This equidistant nature holds true as long as the medium on both sides of the lens is the same."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Geometric symmetry of thin lenses regardless of surface curvature."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-050",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "m vs M",
+    "level": 55,
+    "why": "Distinguishes between physical size ratios and perceived angular sizes."
+   },
+   "level": 55,
+   "level_reason": "Higher-level distinction required for optical instrument chapters.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-050.f1",
+     "text": "m = h'/h = v/u",
+     "peek": "Lateral magnification is the ratio of image height to object height",
+     "level": 15,
+     "level_reason": "Basic linear magnification formula.",
+     "type": "other",
+     "source_quote": "Lateral (or linear) magnification, m, is the ratio of the image height to the object height (h'/h).",
+     "source_card_id": "wc-phy12-roaoi-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines linear magnification formula for lenses"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-050.f2",
+     "text": "M = β/α",
+     "peek": "Angular magnification is the ratio of angles subtended by image and object",
+     "level": 60,
+     "level_reason": "Crucial for telescope and microscope problems.",
+     "type": "other",
+     "source_quote": "Angular magnification (or magnifying power), M, is the ratio of the angle subtended by the image to the angle subtended by the object",
+     "source_card_id": "wc-phy12-roaoi-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines angular magnification formula"
+     }
+    }
+   ],
+   "lookalike_key": "magnification_types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-050"
+   ],
+   "source_quotes": [
+    "Lateral (or linear) magnification, m, is the ratio of the image height to the object height (h'/h).",
+    "Angular magnification (or magnifying power), M, is the ratio of the angle subtended by the image to the angle subtended by the object"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes between physical size ratios and perceived angular sizes."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-051",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Paraxial rays",
+    "level": 65,
+    "why": "The assumption that makes the standard lens and mirror formulas valid."
+   },
+   "level": 65,
+   "level_reason": "Focuses on the theoretical limits of ray optics approximations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-051.f1",
+     "text": "sinθ ≈ tanθ ≈ θ",
+     "peek": "For small angles in radians, sine and tangent are nearly equal to the angle",
+     "level": 40,
+     "level_reason": "Mathematical basis of the approximation.",
+     "type": "condition",
+     "source_quote": "For an angle θ in radians, when θ is small, the arc length, the sine, and the tangent are nearly equal.",
+     "source_card_id": "wc-phy12-roaoi-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the mathematical approximation for paraxial rays"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-051.f2",
+     "text": "Angles must be small",
+     "peek": "Rays that make very small angles with the principal axis",
+     "level": 30,
+     "level_reason": "Definition of paraxial rays.",
+     "type": "condition",
+     "source_quote": "rays that make very small angles with the principal axis and strike close to the pole",
+     "source_card_id": "wc-phy12-roaoi-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the required condition for paraxial assumption"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-051"
+   ],
+   "source_quotes": [
+    "For an angle θ in radians, when θ is small, the arc length, the sine, and the tangent are nearly equal.",
+    "rays that make very small angles with the principal axis and strike close to the pole"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The assumption that makes the standard lens and mirror formulas valid."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-056",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "m = D/f",
+    "level": 40,
+    "why": "Calculates magnifying power for a relaxed eye, where light enters the eye as parallel rays."
+   },
+   "level": 40,
+   "level_reason": "Key formula for unaccommodated vision in optical instruments.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-056.f1",
+     "text": "Relaxed eye: u = f",
+     "peek": "The eye is relaxed when the object is at the focal point and the image is at infinity.",
+     "level": 35,
+     "level_reason": "Condition for strain-free viewing in simple microscopes.",
+     "type": "condition",
+     "source_quote": "When the object is placed exactly at the focal point (u = f), the rays emerge parallel, and the virtual image is formed at infinity.",
+     "source_card_id": "wc-phy12-roaoi-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the physical condition for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-056.f2",
+     "text": "Ratio: θᵢ / θₒ",
+     "peek": "Magnification is the ratio of angle subtended by the image to angle of object at D.",
+     "level": 50,
+     "level_reason": "Definition of angular magnification for distant images.",
+     "type": "other",
+     "source_quote": "ratio of the angle subtended by the image (θᵢ = h/f) to the angle subtended by the object if it were at D (θₒ = h/D)",
+     "source_card_id": "wc-phy12-roaoi-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains what the magnification ratio represents"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-056.f3",
+     "text": "Prevents eye fatigue",
+     "peek": "This configuration is preferred for long observation because it uses the eye's resting state.",
+     "level": 30,
+     "level_reason": "Practical reason for using the infinity image setting.",
+     "type": "consequence",
+     "source_quote": "it is preferred for prolonged observation to avoid eye fatigue",
+     "source_card_id": "wc-phy12-roaoi-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the practical reason for choosing this setup"
+     }
+    }
+   ],
+   "lookalike_key": "simple-microscope",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-056"
+   ],
+   "source_quotes": [
+    "When the object is placed exactly at the focal point (u = f), the rays emerge parallel, and the virtual image is formed at infinity.",
+    "ratio of the angle subtended by the image (θᵢ = h/f) to the angle subtended by the object if it were at D (θₒ = h/D)",
+    "it is preferred for prolonged observation to avoid eye fatigue"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates magnifying power for a relaxed eye, where light enters the eye as parallel rays."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-057",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "m = mₒ × mₑ",
+    "level": 50,
+    "why": "Calculates total magnification by multiplying objective and eyepiece powers."
+   },
+   "level": 50,
+   "level_reason": "Intermediate concept combining two lens stages.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-057.f1",
+     "text": "Objective: short fₒ",
+     "peek": "The objective lens must have a short focal length to maximize magnification.",
+     "level": 35,
+     "level_reason": "Design requirement for high-power microscopes.",
+     "type": "condition",
+     "source_quote": "The 'objective' lens (short fₒ) is placed near the object and forms a real, inverted, magnified image.",
+     "source_card_id": "wc-phy12-roaoi-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a design property of the objective lens"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-057.f2",
+     "text": "Final image is inverted",
+     "peek": "A compound microscope always produces an image that is upside down relative to the object.",
+     "level": 25,
+     "level_reason": "Important characteristic for identifying microscope ray diagrams.",
+     "type": "consequence",
+     "source_quote": "The final image is always inverted relative to the original object.",
+     "source_card_id": "wc-phy12-roaoi-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the orientation of the resulting image"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-057"
+   ],
+   "source_quotes": [
+    "The 'objective' lens (short fₒ) is placed near the object and forms a real, inverted, magnified image.",
+    "The final image is always inverted relative to the original object."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates total magnification by multiplying objective and eyepiece powers."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-058",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "mₒ ≈ L/fₒ",
+    "level": 65,
+    "why": "Approximates objective magnification using tube length and focal length."
+   },
+   "level": 65,
+   "level_reason": "Specific approximation used in standard microscope problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-058.f1",
+     "text": "u ≈ fₒ",
+     "peek": "This approximation assumes the object is placed just outside the objective's focal point.",
+     "level": 60,
+     "level_reason": "Clarifies the assumption behind the tube-length approximation.",
+     "type": "condition",
+     "source_quote": "This approximation holds when the object is placed just outside the focal point of the objective (u ≈ fₒ)",
+     "source_card_id": "wc-phy12-roaoi-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the condition required for the approximation to hold"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-058.f2",
+     "text": "tan β = h/fₒ = h'/L",
+     "peek": "Geometric derivation relating object height, focal length, image height, and tube length.",
+     "level": 70,
+     "level_reason": "Mathematical basis for the L/f ratio.",
+     "type": "other",
+     "source_quote": "From the geometry of the ray diagram, tan β = h/fₒ = h'/L.",
+     "source_card_id": "wc-phy12-roaoi-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the geometric derivation from the ray diagram"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-058.f3",
+     "text": "L is tube length",
+     "peek": "L represents the distance between the internal focal points of the two lenses.",
+     "level": 40,
+     "level_reason": "Defining the symbol used in the approximation.",
+     "type": "symbol",
+     "source_quote": "L is the distance between the two lenses minus their focal lengths (approx).",
+     "source_card_id": "wc-phy12-roaoi-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the variable L in the context of the formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-058"
+   ],
+   "source_quotes": [
+    "This approximation holds when the object is placed just outside the focal point of the objective (u ≈ fₒ)",
+    "From the geometry of the ray diagram, tan β = h/fₒ = h'/L.",
+    "L is the distance between the two lenses minus their focal lengths (approx)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Approximates objective magnification using tube length and focal length."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-063",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "L = fₒ + fₑ",
+    "level": 35,
+    "why": "Determines the physical length of a telescope when focused for a relaxed eye (normal adjustment)."
+   },
+   "level": 35,
+   "level_reason": "Standard Class 12 geometric optics formula for astronomical telescopes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-063.f1",
+     "text": "Final image is at infinity",
+     "peek": "When a telescope is focused for a relaxed eye (normal adjustment), the final image is formed at infinity.",
+     "level": 25,
+     "level_reason": "Fundamental definition of normal adjustment in telescopes.",
+     "type": "condition",
+     "source_quote": "When a telescope is focused for a relaxed eye (normal adjustment), the final image is formed at infinity.",
+     "source_card_id": "wc-phy12-roaoi-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the outcome of normal adjustment"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-063.f2",
+     "text": "Eye is relaxed",
+     "peek": "When a telescope is focused for a relaxed eye (normal adjustment), the final image is formed at infinity.",
+     "level": 30,
+     "level_reason": "Relates the physical state of the observer's eye to the optical configuration.",
+     "type": "condition",
+     "source_quote": "When a telescope is focused for a relaxed eye (normal adjustment), the final image is formed at infinity.",
+     "source_card_id": "wc-phy12-roaoi-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the viewing condition associated with the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-063.f3",
+     "text": "L = vₒ + uₑ if object isn't ∞",
+     "peek": "Using the tube length L = vₒ + uₑ for cases where the object is not at infinity.",
+     "level": 60,
+     "level_reason": "Distinguishes the general formula from the specific 'normal adjustment' case.",
+     "type": "other",
+     "source_quote": "using the tube length L = vₒ + uₑ for cases where the object is not at infinity.",
+     "source_card_id": "wc-phy12-roaoi-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the general physical formula for tube length"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-roaoi-v3-058",
+      "correction": "Use L = vₒ + uₑ when the object is at a finite distance from the objective."
+     }
+    }
+   ],
+   "lookalike_key": "telescope-length",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-063"
+   ],
+   "source_quotes": [
+    "When a telescope is focused for a relaxed eye (normal adjustment), the final image is formed at infinity.",
+    "When a telescope is focused for a relaxed eye (normal adjustment), the final image is formed at infinity.",
+    "using the tube length L = vₒ + uₑ for cases where the object is not at infinity."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the physical length of a telescope when focused for a relaxed eye (normal adjustment)."
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-064",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Cassegrain Telescope",
+    "level": 45,
+    "why": "A compact reflecting telescope design using mirrors to fold the light path, used in modern research."
+   },
+   "level": 45,
+   "level_reason": "Class 12 descriptive physics of optical instruments.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-064.f1",
+     "text": "Primary mirror is concave",
+     "peek": "In the Cassegrain design, light from a distant source hits a large primary concave mirror.",
+     "level": 20,
+     "level_reason": "Basic structural component of the Cassegrain reflector.",
+     "type": "other",
+     "source_quote": "In the Cassegrain design, light from a distant source hits a large primary concave mirror.",
+     "source_card_id": "wc-phy12-roaoi-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states primary mirror type"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-064.f2",
+     "text": "Secondary mirror is convex",
+     "peek": "Before the light reaches the focus, it is intercepted by a smaller secondary convex mirror.",
+     "level": 25,
+     "level_reason": "Key identifying feature of the Cassegrain versus other reflector types.",
+     "type": "other",
+     "source_quote": "Before the light reaches the focus, it is intercepted by a smaller secondary convex mirror.",
+     "source_card_id": "wc-phy12-roaoi-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states secondary mirror type"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-064.f3",
+     "text": "Light path is folded",
+     "peek": "This 'folding' of light makes the telescope much shorter and more compact than a refractor.",
+     "level": 35,
+     "level_reason": "Explains the physical advantage and engineering purpose of the design.",
+     "type": "consequence",
+     "source_quote": "This 'folding' of light makes the telescope much shorter and more compact than a refractor",
+     "source_card_id": "wc-phy12-roaoi-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the compactness design"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-roaoi-v3-064.f4",
+     "text": "Eyepiece is at the hole",
+     "peek": "This secondary mirror reflects the light back through a hole in the center of the primary mirror, where the eyepiece is ",
+     "level": 40,
+     "level_reason": "Specific location of the eyepiece in this particular optical layout.",
+     "type": "site",
+     "source_quote": "reflects the light back through a hole in the center of the primary mirror, where the eyepiece is located.",
+     "source_card_id": "wc-phy12-roaoi-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies eyepiece location"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-roaoi-v3-064"
+   ],
+   "source_quotes": [
+    "In the Cassegrain design, light from a distant source hits a large primary concave mirror.",
+    "Before the light reaches the focus, it is intercepted by a smaller secondary convex mirror.",
+    "This 'folding' of light makes the telescope much shorter and more compact than a refractor",
+    "reflects the light back through a hole in the center of the primary mirror, where the eyepiece is located."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A compact reflecting telescope design using mirrors to fold the light path, used in modern research."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-d97f968b-8fb5-",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Focal length of a plane mirror is:",
+    "level": 25,
+    "why": "A plane mirror has R = ∞, so f = R/2 = ∞."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-d97f968b-8fb5-.a",
+     "text": "Infinity",
+     "peek": "The focal length of a plane mirror is:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Infinity",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "d97f968b-8fb5-4206-b7fd-ea892f17700f"
+   ],
+   "source_quotes": [
+    "Focal length of a plane mirror is:",
+    "Infinity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "A plane mirror has R = ∞, so f = R/2 = ∞."
+  }
+ ],
+ "import": {
+  "batch_id": "b-2f1f58108157",
+  "at": "2026-12-21T07:31:07.031733+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 22,
+  "imported": 21,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy12-roaoi-v3-030",
+    "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-roaoi-v3-028"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+    "set_count": 21,
+    "content_ceiling": 65,
+    "content_hash": "sha256:d0239da77da19baad91dc177f68d62a37d5566176b1dda020e0b77c398d37eac"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-8a4c735eea2d",
+   "at": "2026-12-21T07:31:07.045532+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 0,
+   "rejected": [
+    {
+     "set_id": "mq-d97f968b-8fb5-",
+     "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+     "reasons": [
+      "lint: ['question_blank']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+     "set_count": 21,
+     "content_ceiling": 65,
+     "content_hash": "sha256:d0239da77da19baad91dc177f68d62a37d5566176b1dda020e0b77c398d37eac"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "chips_scanned": 904,
+ "formulas_scanned": 4374,
+ "leak_chip": 1,
+ "leak_formula": 7,
+ "garble_chip": 1,
+ "garble_formula": 0,
+ "leak_words": {
+  "mu": 1,
+  "int": 1,
+  "gamma": 1,
+  "right": 1,
+  "left": 1,
+  "parallel": 2,
+  "oplus": 1,
+  "mp": 1
+ },
+ "garble_kinds": {
+  "subscript parentheses ₍ ₎": 1
+ },
+ "leak_examples": [
+  {
+   "id": "wc-phy11-weap-v3-009",
+   "where": "formula",
+   "words": [
+    "mu"
+   ],
+   "text": "\\frac{1}{2}mv^2 - \\frac{1}{2}mu^2 = Fs"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-063",
+   "where": "formula",
+   "words": [
+    "int"
+   ],
+   "text": "\\sum \\vec{F}_{int} = 0"
+  },
+  {
+   "id": "wc-phy12-ew-v3-083",
+   "where": "formula",
+   "words": [
+    "gamma"
+   ],
+   "text": "f_{gamma} > f_{X-ray}"
+  },
+  {
+   "id": "wc-chem11-rr-v3-080",
+   "where": "formula",
+   "words": [
+    "right",
+    "left"
+   ],
+   "text": "E_{cell} = E_{right} - E_{left}"
+  },
+  {
+   "id": "wc-math11-sl-v3-079",
+   "where": "formula",
+   "words": [
+    "parallel"
+   ],
+   "text": "d_{parallel} = \\frac{|C_1 - C_2|}{\\sqrt{A^2 + B^2}}"
+  },
+  {
+   "id": "wc-bio11-mofp-v3-061",
+   "where": "chip",
+   "words": [
+    "oplus"
+   ],
+   "text": "oplus =Q K₍₅₎ C₍₅₎"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-181",
+   "where": "formula",
+   "words": [
+    "mp"
+   ],
+   "text": "T_{mp} = 2453\\text{ K}"
+  },
+  {
+   "id": "wc-phy12-es-v3-181",
+   "where": "formula",
+   "words": [
+    "parallel"
+   ],
+   "text": "V_{total} = \\sum V_i, \\quad I_{total} = \\sum I_{parallel}"
+  }
+ ],
+ "garble_examples": [
+  {
+   "id": "wc-bio11-mofp-v3-061",
+   "where": "chip",
+   "kinds": [
+    "subscript parentheses ₍ ₎"
+   ],
+   "text": "oplus =Q K₍₅₎ C₍₅₎"
+  }
+ ],
+ "unit_formulas_multi": 6,
+ "unit_formulas_single_only": 27,
+ "unit_tokens": {
+  "mg": 1,
+  "^{\\circ}C": 3,
+  "\\mu m": 3
+ },
+ "unit_examples": [
+  {
+   "id": "wc-phy11-lom-v3-094",
+   "title": "Tension difference in a vertical circular path",
+   "hits": [
+    "6mg"
+   ],
+   "formula": "T_{bottom} - T_{top} = 6mg"
+  },
+  {
+   "id": "wc-phy12-ce-v3-039",
+   "title": "Platinum Resistance Thermometry",
+   "hits": [
+    "100^{\\circ}C"
+   ],
+   "formula": "t = \\frac{R_t - R_0}{R_{100} - R_0} \\times 100^{\\circ}C"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-086",
+   "title": "Temperature Optimum for C3 Photosynthesis",
+   "hits": [
+    "25^{\\circ}C"
+   ],
+   "formula": "T_{opt}(C3) \\approx 20-25^{\\circ}C"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-087",
+   "title": "High Temperature Tolerance in C4 Plants",
+   "hits": [
+    "30^{\\circ}C"
+   ],
+   "formula": "T_{opt}(C4) > 30^{\\circ}C"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-080",
+   "title": "Pollen Grains: The Male Gametophytes",
+   "hits": [
+    "50 \\mu m"
+   ],
+   "formula": "D \\approx 25-50 \\mu m"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-084",
+   "title": "Pollen Grain Size and Spherical Geometry",
+   "hits": [
+    "25 \\mu m",
+    "50 \\mu m"
+   ],
+   "formula": "25 \\mu m \\le d \\le 50 \\mu m"
+  }
+ ],
+ "unit_single_examples": [
+  {
+   "id": "wc-phy11-g-v3-037",
+   "title": "Magnitude Relationships in Circular Orbits",
+   "hits": [
+    "2K"
+   ],
+   "formula": "|U| = 2K = 2|E|"
+  },
+  {
+   "id": "wc-phy11-o-v3-064",
+   "title": "The Seconds Pendulum",
+   "hits": [
+    "1                 T"
+   ],
+   "formula": "L = \\frac{g T^2}{4\\pi^2} \\approx 1 \\text{ m (for } T=2\\text{s)}"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-004",
+   "title": "Energy Band Formation in Solids",
+   "hits": [
+    "8N"
+   ],
+   "formula": "N_{states} = 8N"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-057",
+   "title": "Rectification Efficiency: Full-wave vs Half-wave",
+   "hits": [
+    "2 V"
+   ],
+   "formula": "V_{avg(full)} = 2 V_{avg(half)}"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-018",
+   "title": "Stopping Potential (V₀)",
+   "hits": [
+    "0             V"
+   ],
+   "formula": "I = 0 \\text{ at } V = -V_0"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-018",
+   "title": "Electronic Configuration and Orbital Filling",
+   "hits": [
+    "1s",
+    "2s",
+    "3s",
+    "4s"
+   ],
+   "formula": "1s < 2s < 2p < 3s < 3p < 4s < 3d"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-021",
+   "title": "Second and Third Periods: Filling s and p Orbitals",
+   "hits": [
+    "2s",
+    "3s"
+   ],
+   "formula": "n=2,3 \\implies 2s, 2p \\text{ or } 3s, 3p"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-022",
+   "title": "Fourth Period and the 3d Transition Series",
+   "hits": [
+    "4s"
+   ],
+   "formula": "4s < 3d < 4p"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-023",
+   "title": "Sixth Period and the 4f Lanthanoid Series",
+   "hits": [
+    "6s"
+   ],
+   "formula": "6s < 4f < 5d < 6p"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-024",
+   "title": "Seventh Period and the 5f Actinoid Series",
+   "hits": [
+    "7s"
+   ],
+   "formula": "7s < 5f < 6d < 7p"
+  },
+  {
+   "id": "wc-chem11-soa-v3-074",
+   "title": "Chromium Exception: 3d⁵ 4s¹ Configuration",
+   "hits": [
+    "4s",
+    "4s"
+   ],
+   "formula": "E_{3d^5 4s^1} < E_{3d^4 4s^2}"
+  },
+  {
+   "id": "wc-chem11-soa-v3-075",
+   "title": "Copper Exception: 3d¹⁰ 4s¹ Configuration",
+   "hits": [
+    "4s"
+   ],
+   "formula": "Z_{Cu} = 29 \\rightarrow [Ar] 3d^{10} 4s^1"
+  },
+  {
+   "id": "wc-chem12-apae-v3-055",
+   "title": "Temperature Control in Alcohol Dehydration",
+   "hits": [
+    "443K"
+   ],
+   "formula": "C_2H_5OH \\xrightarrow[443K]{H^2SO_4} CH_2=CH_2"
+  },
+  {
+   "id": "wc-chem12-e-v3-065",
+   "title": "Mercury cell: Constant voltage for low-power devic",
+   "hits": [
+    "1.35\\,V"
+   ],
+   "formula": "E_{cell} \\approx 1.35\\,V"
+  },
+  {
+   "id": "wc-bio12-poiav-v3-018",
+   "title": "Punnett Square: Predicting Genetic Probability",
+   "hits": [
+    "2 T"
+   ],
+   "formula": "(1/2 T + 1/2 t)^2 = 1/4 TT + 1/2 Tt + 1/4 tt"
+  },
+  {
+   "id": "wc-bio12-poiav-v3-019",
+   "title": "F₂ Genotypic Ratio in Monohybrid Crosses",
+   "hits": [
+    "2T"
+   ],
+   "formula": "(1/2T + 1/2t)^2 = 1/4TT + 1/2Tt + 1/4tt"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-028",
+   "title": "Copper: The Unique Positive E° Value",
+   "hits": [
+    "0.34\\,V"
+   ],
+   "formula": "E^\\circ_{Cu^{2+}/Cu} = +0.34\\,V"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-030",
+   "title": "The Mn³⁺/Mn²⁺ Couple: High Positive E°",
+   "hits": [
+    "1.57\\,V"
+   ],
+   "formula": "E^\\circ_{Mn^{3+}/Mn^{2+}} = +1.57\\,V"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-031",
+   "title": "The M³⁺/M²⁺ Reduction Potential Trend: Fe Stabilit",
+   "hits": [
+    "0.77V"
+   ],
+   "formula": "E^{\\circ}_{Fe^{3+}/Fe^{2+}} = +0.77V"
+  },
+  {
+   "id": "wc-math12-m-v3-020",
+   "title": "Solving Matrix Equations: Finding X in AX + B = C",
+   "hits": [
+    "2A",
+    "2A"
+   ],
+   "formula": "3X = 5B - 2A \\Rightarrow X = \\frac{1}{3}(5B - 2A)"
+  },
+  {
+   "id": "wc-math11-tf-v3-071",
+   "title": "Sum of Sines of Double Angles in a Triangle",
+   "hits": [
+    "2A"
+   ],
+   "formula": "\\sum \\sin 2A = 4 \\sin A \\sin B \\sin C"
+  },
+  {
+   "id": "wc-bio12-poiav-v3-109",
+   "title": "Genes: The Stably Inherited Units of Inheritance",
+   "hits": [
+    "2T"
+   ],
+   "formula": "(1/2T + 1/2t)^2 = 1/4TT + 1/2Tt + 1/4tt"
+  },
+  {
+   "id": "wc-bio12-poiav-v3-148",
+   "title": "F₂ Genotypic Frequencies: 1/4 TT, 1/2 Tt, 1/4 tt",
+   "hits": [
+    "2 T"
+   ],
+   "formula": "(1/2 T + 1/2 t)^2 = 1/4 TT + 1/2 Tt + 1/4 tt"
+  },
+  {
+   "id": "wc-bio11-soia-v3-138",
+   "title": "Neuroglia: Dominance in Tissue Volume",
+   "hits": [
+    "0.5 \\, V"
+   ],
+   "formula": "V_{\\text{neuroglia}} > 0.5 \\, V_{\\text{total}}"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-149",
+   "title": "Physical Properties of Diborane (B₂H₆)",
+   "hits": [
+    "180\\,K"
+   ],
+   "formula": "T_{bp} = 180\\,K"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-131",
+   "title": "sp³d² Hybridisation in Square Pyramidal Molecules",
+   "hits": [
+    "1s"
+   ],
+   "formula": "\\text{Total Orbitals} = 1s + 3p + 2d = 6"
+  },
+  {
+   "id": "wc-phy12-es-v3-102",
+   "title": "Leakage Current in Low Reverse Bias",
+   "hits": [
+    "0              V"
+   ],
+   "formula": "I_r \\approx 0 \\text{ for } V_r < V_Z"
+  }
+ ]
+}

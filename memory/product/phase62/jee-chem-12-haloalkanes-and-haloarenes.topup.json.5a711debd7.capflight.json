@@ -1,0 +1,146 @@
+{
+"specs": {
+"Aniline is converted to chlorobenzene via diazotization followed by reaction with cuprous chloride (Sandmeyer reaction).": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"Clc1ccccc1"
+],
+"conditions": "1. NaNO2, HCl, 273-278K; 2. Cu2Cl2",
+"caption": "Sandmeyer reaction: Aniline to Chlorobenzene"
+},
+"The density of n-propyl iodide (n-C3H7I) is 1.747 g/mL at room temperature.": {
+"family": "graph",
+"x": {
+"label": "Compound",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Density (g/mL)",
+"min": 0,
+"max": 2
+},
+"bars": [
+{
+"x": 1,
+"y": 1.747,
+"label": "n-C3H7I"
+}
+],
+"caption": "Density of n-propyl iodide: 1.747 g/mL"
+},
+"(CH3)3CCH2Br is named 1-Bromo-2,2-dimethylpropane and is classified as a primary (1°) alkyl halide.": {
+"family": "skeletal",
+"smiles": "CC(C)(C)CBr",
+"name": "1-Bromo-2,2-dimethylpropane"
+},
+"The dipole moment of methyl bromide (CH3–Br) is 1.830 Debye.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 1.83,
+"label": "μ",
+"components": false
+}
+],
+"caption": "Dipole moment of methyl bromide (CH3-Br): 1.830 D"
+},
+"CH3CH2CH(Cl)CH3 common name: sec-butyl chloride; IUPAC name: 2-chlorobutane.": {
+"family": "skeletal",
+"smiles": "CCC(Cl)C",
+"name": "2-chlorobutane (sec-butyl chloride)"
+},
+"3-Bromopentane (CH3CH2CH(Br)CH2CH3) is classified as a secondary (2°) alkyl bromide.": {
+"family": "skeletal",
+"smiles": "CCC(Br)CC",
+"name": "3-bromopentane"
+},
+"Table 6.2 data shows C–X bond length increases while bond enthalpy decreases from fluoride to iodide.": {
+"family": "graph",
+"x": {
+"label": "C-X Bond",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Bond Enthalpy (kJ/mol)",
+"min": 0,
+"max": 500
+},
+"bars": [
+{
+"x": 1,
+"y": 452,
+"label": "C-F"
+},
+{
+"x": 2,
+"y": 351,
+"label": "C-Cl"
+},
+{
+"x": 3,
+"y": 293,
+"label": "C-Br"
+},
+{
+"x": 4,
+"y": 234,
+"label": "C-I"
+}
+],
+"caption": "C-X bond enthalpy decrease from fluoride to iodide"
+},
+"Dihalogen benzene derivatives use the prefixes ortho (o-), meta (m-), and para (p-) in common nomenclature.": {
+"family": "skeletal",
+"smiles": "Clc1ccccc1Cl",
+"name": "o-dichlorobenzene"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 11,
+"code_ok": 8,
+"judged_ok": 8,
+"ideas": 17,
+"template_coverage_after": 0.471
+},
+"why": {},
+"figplan": {
+"Aniline is converted to chlorobenzene via diazotization followed by reaction with cuprous chloride (Sandmeyer reaction).": "scheme",
+"Benzene is converted to diphenyl by initial halogenation followed by the Fittig reaction with sodium.": "scheme",
+"The density of n-propyl iodide (n-C3H7I) is 1.747 g/mL at room temperature.": "graph",
+"SN2 reactivity: Ethyl bromide > Isobutyl bromide > sec-Butyl bromide > tert-Butyl bromide.": "concept",
+"SN1 reactivity: Triphenylmethyl bromide > Diphenylmethyl bromide > 1-Phenylethyl bromide > Benzyl bromide.": "concept",
+"Boiling points: Isopropyl chloride < 1-Chloropropane < 1-Chlorobutane, reflecting effects of branching and chain length.": "concept",
+"Free radical monochlorination of isopentane yields four structural isomers because it contains four unique hydrogen types.": "skeletal",
+"(CH3)2CBrCH2CH3 is named 2-Bromo-2-methylbutane and is classified as a tertiary (3°) alkyl halide.": "skeletal",
+"CH3CH2CH(CH3)CH2Br is named 1-Bromo-2-methylbutane and is classified as a primary (1°) alkyl halide.": "skeletal",
+"(CH3)3CCH2Br is named 1-Bromo-2,2-dimethylpropane and is classified as a primary (1°) alkyl halide.": "skeletal",
+"Methyl chloride (CH3–Cl) has a carbon-chlorine bond length of 178 pm.": "photo:methyl chloride model",
+"The carbon-chlorine bond enthalpy in methyl chloride (CH3–Cl) is 351 kJ/mol.": "energy",
+"Methyl bromide (CH3–Br) has a carbon-bromine bond length of 193 pm.": "photo:methyl bromide model",
+"The carbon-bromine bond enthalpy in methyl bromide (CH3–Br) is 293 kJ/mol.": "energy",
+"The dipole moment of methyl bromide (CH3–Br) is 1.830 Debye.": "vectors",
+"Methyl iodide (CH3–I) has a carbon-iodine bond length of 214 pm.": "photo:methyl iodide model",
+"The carbon-iodine bond enthalpy in methyl iodide (CH3–I) is 234 kJ/mol.": "energy",
+"The dipole moment of methyl iodide (CH3–I) is 1.636 Debye.": "vectors",
+"Alkyl iodides are obtained by heating alcohols with sodium or potassium iodide in 95% orthophosphoric acid.": "concept",
+"Phosphorus tribromide and triiodide are generated in situ using red phosphorus with bromine or iodine.": "concept",
+"CH3CH2CH(Cl)CH3 common name: sec-butyl chloride; IUPAC name: 2-chlorobutane.": "skeletal",
+"(CH3)3CCH2Br common name: neo-pentyl bromide; IUPAC name: 1-bromo-2,2-dimethylpropane.": "skeletal",
+"CH2=CHCl common name: vinyl chloride; IUPAC name: chloroethene.": "skeletal",
+"CHBr3 common name: bromoform; IUPAC name: tribromomethane.": "skeletal",
+"3-Bromopentane (CH3CH2CH(Br)CH2CH3) is classified as a secondary (2°) alkyl bromide.": "skeletal",
+"Table 6.1 lists common 'alkyl halide' and IUPAC 'haloalkane' names for various halogenated compounds.": "concept",
+"Table 6.2 data shows C–X bond length increases while bond enthalpy decreases from fluoride to iodide.": "graph",
+"Halogenated compounds are classified as mono, di, or polyhaloalkanes based on the number of halogens.": "concept",
+"Common and IUPAC names are identical for mono-halogen substituted benzene derivatives like chlorobenzene.": "skeletal",
+"Dihalogen benzene derivatives use the prefixes ortho (o-), meta (m-), and para (p-) in common nomenclature.": "skeletal",
+"IUPAC nomenclature for dihalogen benzene derivatives uses the numerals 1,2; 1,3; or 1,4.": "skeletal"
+}
+}

@@ -1,0 +1,582 @@
+{
+ "plan": {
+  "s06": [
+   "For x = a^(t + 1/t) and y = (t + 1/t)ᵃ, derivatives are defined for all t ≠ 0",
+   "If eʸ(x + 1) = 1, the second derivative d²y/dx² equals (dy/dx)²",
+   "The function sin⁻¹(x√x) is defined for the interval 0 ≤ x ≤ 1",
+   "For y = 12(1-cos t) and x = 10(t-sin t), dy/dx exists for -π/2 < t < π/2"
+  ],
+  "s05": [
+   "Parametric functions x and y involve sin³t, cos³t, and √cos 2t in Exercise 7"
+  ],
+  "s04": [
+   "Logarithmic differentiation is used to differentiate f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸)"
+  ],
+  "s03": [
+   "Fig 5.9 sketches y = x, y = x², y = x³, y = x⁴, and y = 10ˣ"
+  ],
+  "s02": [
+   "Table 5.3: The derivative of the power function f(x) = xⁿ is f′(x) = nxⁿ⁻¹",
+   "The function y = cos⁻¹((1 – x²)/(1 + x²)) is defined for 0 < x < 1"
+  ],
+  "s01": [
+   "For f(x) = 1/x, the function value f(c) equals 1/c for any c ≠ 0",
+   "Table 5.1: In the reciprocal function f(x) = 1/x, if x = 1, f(x) = 1",
+   "Table 5.1: If x = 0.01 (10⁻²), the value of f(x) = 1/x is 100",
+   "Fig 5.4 represents the graph of the piecewise function defined in Example 10",
+   "The piecewise function f(x) = x² (x≥0) and x (x<0) is continuous everywhere",
+   "If λ = -1, the continuity of f implies the continuity of -f",
+   "Function f(x) = kx + 1 (x ≤ π) and cos x (x > π) tests continuity at π",
+   "The function f(x) = |x| – |x + 1| is evaluated for points of discontinuity",
+   "Source: Reprint 2026-27 MATHEMATICS text, Chapter 5 Continuity and Differentiability, page 118"
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s06",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s05",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s04",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s03",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 1,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Jump Discontinuity in Piecewise Functions",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Derivatives of Parametric Forms x = f(t), y = g(t)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "fact: NCERT section for parametric forms is 5.6, not 5.7."
+    }
+   ]
+  },
+  {
+   "title": "Domain and Derivative of sin⁻¹(x√x)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "fact: NCERT section for inverse trigonometric functions is 5.3, not 5.7."
+    }
+   ]
+  },
+  {
+   "title": "Slope of Cycloid: y = 12(1-cos t), x = 10(t-sin t)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "fact: NCERT section for parametric forms is 5.6, not 5.7."
+    }
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "core 126 words",
+  "core 126 words (90-120)",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 15,
+  "agreed": 12,
+  "disputed": 3,
+  "card_wrong": 0,
+  "verifier_wrong": 3,
+  "changed": 0,
+  "dropped": 3,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Derivatives of Parametric Forms x = f(t), y = g(t)",
+    "issues": [
+     {
+      "field": "other",
+      "reason": "fact: section 5.7 (Second Order Derivative) should be 5.6 (Parametric Forms)"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section cited is wrong; parametric forms are in 5.6, not 5.7.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "fact: NCERT section for parametric forms is 5.6, not 5.7."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Domain and Derivative of sin⁻¹(x√x)",
+    "issues": [
+     {
+      "field": "other",
+      "reason": "fact: section 5.7 (Second Order Derivative) should be 5.3 (Inverse Trig)"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section is wrong; inverse trigonometric functions are section 5.3.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "fact: NCERT section for inverse trigonometric functions is 5.3, not 5.7."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Slope of Cycloid: y = 12(1-cos t), x = 10(t-sin t)",
+    "issues": [
+     {
+      "field": "other",
+      "reason": "fact: section 5.7 (Second Order Derivative) should be 5.6 (Parametric Forms)"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section is wrong; parametric forms are in 5.6, not 5.7.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "fact: NCERT section for parametric forms is 5.6, not 5.7."
+      }
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 2,
+  "sample_flagged_cards": 2,
+  "full_check": true,
+  "flags": 11
+ },
+ "dupes": [
+  "Derivatives of Parametric Functions: dy/dx = (dy/dt)/(dx/dt)",
+  "The Exponential Growth: y = bˣ vs Polynomial y = xⁿ",
+  "The Derivative of a Power Function: f(x) = xⁿ",
+  "Continuity of the Reciprocal Function f(x) = 1/x",
+  "Algebra of Continuity: Constant Multiples"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Relating First and Second Derivatives in e^y(x + 1) = 1",
+   "key": "kit/e94e069f94b9f5af.webp",
+   "pass": false,
+   "why": "Graph shows a cubic function instead of the function y = -ln(x+1).",
+   "round": 1
+  },
+  {
+   "title": "Logarithmic Differentiation: [u(x)]^v(x)",
+   "key": "kit/b2e3aa70226055b1.webp",
+   "pass": true,
+   "why": "Graph accurately depicts y = x^x showing the function and its derivative.",
+   "round": 1
+  },
+  {
+   "title": "Limit Behavior of 1/x as x Approaches 1",
+   "key": "kit/165c593ea4458ecc.webp",
+   "pass": false,
+   "why": "The diagram shows a removable discontinuity (hole at 1), but f(1)=1 is continuous.",
+   "round": 1
+  },
+  {
+   "title": "The Concept of Infinite Limits for f(x) = 1/x",
+   "key": "kit/7ffdca8ab3c2138b.webp",
+   "pass": false,
+   "why": "The diagram text and curve mismatch the card's limit concept (x->0 vs x->0.1 confusion).",
+   "round": 1
+  },
+  {
+   "title": "Continuous Joining of Piecewise Functions",
+   "key": "kit/8cedddbd874c458c.webp",
+   "pass": true,
+   "why": "Accurately shows the continuous piecewise function f(x) = x and x^2 meeting at x=0.",
+   "round": 1
+  },
+  {
+   "title": "Solving for Continuity: The kx + 1 and cos x Case",
+   "key": "kit/abd374e357acdf79.webp",
+   "pass": false,
+   "why": "The right side shows a parabola/curve instead of the cosine function specified in the card.",
+   "round": 1
+  },
+  {
+   "title": "Continuity of the Difference of Modulus Functions",
+   "key": "kit/9b082e2f843887f3.webp",
+   "pass": false,
+   "why": "Graph shows a discontinuity (hole at x=0), but the card states the function is continuous.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 7,
+  "template_planned": 2,
+  "first_pass_ok": 1,
+  "rate": 0.5,
+  "photo_planned": 0,
+  "concept_planned": 5
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 6,
+ "import": {
+  "checked": 7,
+  "imported": 7,
+  "added": 7,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-cad-v3-190",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-continuity-and-differentiability",
+   "subtopic_id": "jee-math-12-continuity-and-differentiability-s06",
+   "title": "Relating First and Second Derivatives in e^y(x + 1) = 1",
+   "gist": "For the implicit function e^y(x + 1) = 1, the second order derivative d²y/dx² is exactly the square of the first derivative dy/dx.",
+   "core": "Starting with e^y(x + 1) = 1, we differentiate implicitly with respect to x. Differentiating gives e^y(dy/dx)(x + 1) + e^y(1) = 0. Since e^y(x + 1) = 1, the equation simplifies to (dy/dx) + e^y = 0, or dy/dx = -e^y. Differentiating a second time gives d²y/dx² = -e^y(dy/dx). Substituting the first result (-e^y = dy/dx) into this second equation yields d²y/dx² = (dy/dx) × (dy/dx) = (dy/dx)². This identity is unique to this specific functional form. The function is valid for all x > -1 as e^y must be positive.",
+   "formula": "\\frac{d^2y}{dx^2} = \\left(\\frac{dy}{dx}\\right)^2",
+   "example": "At x = 0, e^y(1) = 1 implies y = 0. dy/dx = -e⁰ = -1. Second derivative d²y/dx² = -e⁰(dy/dx) = -1(-1) = 1. Observe that (-1)² = 1. Check: Both sides of the identity equal 1.",
+   "shortcut": "In proofs involving exponentials and logs, try to substitute the original function or the first derivative back into the second derivative expression early.",
+   "insight": "This relation happens because the rate at which the slope changes is tied to the slope itself, a common characteristic of exponential decay curves.",
+   "trap": "Forgetting to use the product rule on e^y(x + 1) or missing the dy/dx term when differentiating e^y.",
+   "ncert": "NCERT Mathematics XII, 5.7 Second Order Derivative",
+   "figure": {
+    "key": "kit/5ac4ce5cb08980cf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Relating First and Second Derivatives in eʸ(x + 1) = 1",
+      "d²y/dx² = (dy/dx)²",
+      "The function is valid for all x > -1 as e^y must be positive"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-cad-v3-191",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-continuity-and-differentiability",
+   "subtopic_id": "jee-math-12-continuity-and-differentiability-s04",
+   "title": "Logarithmic Differentiation: [u(x)]^v(x)",
+   "gist": "Take natural logs to convert powers into products, then use the chain and product rules to differentiate complex functions.",
+   "core": "Logarithmic differentiation is the preferred method for functions where the base and exponent both vary with x, such as u(x) to the power v(x), or for complex products and quotients. Taking the natural logarithm of both sides makes the exponent a multiplier: log y = v(x) log u(x). Differentiating implicitly gives (1/y)(dy/dx) on the left, and the right side is handled by the product rule. The method requires u(x) > 0, since the logarithm of a non-positive number is undefined in real calculus. Multiply by y at the end to isolate dy/dx.",
+   "formula": "\\frac{dy}{dx} = y \\left[ v'(x)\\log u(x) + \\frac{v(x)u'(x)}{u(x)} \\right]",
+   "example": "Differentiate y = x^x for x > 0. Taking logs: log y = x log x. Differentiating: (1/y)(dy/dx) = x(1/x) + (log x)(1). So (1/y)(dy/dx) = 1 + log x. Multiplying by y: dy/dx = x^x(1 + log x). At x = 1, dy/dx = 1^1(1 + 0) = 1. Check: For y = x^x, y'(1) = 1 is consistent with the slope at that point.",
+   "shortcut": "For y = u^v, the derivative is (u^v) × [ (v/u)u' + v' log u ]. It is like treating it as a power and then as an exponential.",
+   "insight": "Logarithms 'linearize' operations: they reduce multiplication to addition and exponentiation to multiplication, making the derivative easier to track.",
+   "trap": "Forgetting to multiply the final result by the original function y to get dy/dx in terms of x only.",
+   "ncert": "NCERT Mathematics XII, 5.5 Logarithmic Differentiation",
+   "figure": {
+    "key": "kit/56886c4095231e99.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Logarithmic Differentiation: [u(x)]ᵛ(x)",
+      "dy/dx = y [ v'(x)log u(x) + (v(x)u'(x))/u(x) ]",
+      "Multiply by y at the end to isolate dy/dx"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-cad-v3-192",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-continuity-and-differentiability",
+   "subtopic_id": "jee-math-12-continuity-and-differentiability-s01",
+   "title": "Limit Behavior of 1/x as x Approaches 1",
+   "gist": "For the function f(x) = 1/x, as x approaches 1, the value of the function approaches 1, satisfying the basic condition for continuity.",
+   "core": "In analyzing the continuity of f(x) = 1/x, we examine points near a specific value. At x = 1, the function value is exactly 1/1 = 1. As x takes values closer to 1 from the left (like 0.9, 0.99) or the right (like 1.1, 1.01), the output f(x) values approach 1. This numerical convergence demonstrates that the left-hand limit and right-hand limit coincide with the value of the function at that point. Because these three values are equal, f(x) is continuous at x = 1. This point-wise check is the fundamental building block for proving continuity over an entire interval or domain.",
+   "formula": "\\lim_{x \\to 1} f(x) = f(1) = 1",
+   "example": "Evaluate f(x) = 1/x at x = 1.001. f(1.001) = 1/1.001 ≈ 0.999. Evaluate at x = 0.999. f(0.999) = 1/0.999 ≈ 1.001. Both are very close to 1. Check: f(1) = 1.",
+   "shortcut": "If a function is defined by a simple algebraic expression, just substitute the point to find the limit, provided it doesn't result in 0/0.",
+   "insight": "Continuity at a point means small changes in the input x result in only small changes in the output f(x).",
+   "trap": "Confusing the function value f(c) with the limit; they must be calculated independently to prove continuity.",
+   "ncert": "NCERT Mathematics XII, 5.2 Continuity",
+   "figure": {
+    "key": "kit/fff326cd0b59e398.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Limit Behavior of 1/x as x Approaches 1",
+      "limx → 1 f(x) = f(1) = 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-cad-v3-193",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-continuity-and-differentiability",
+   "subtopic_id": "jee-math-12-continuity-and-differentiability-s01",
+   "title": "The Concept of Infinite Limits for f(x) = 1/x",
+   "gist": "As x approaches 0 from the right, 1/x increases without bound. This is expressed as the limit being plus infinity (+ ∞).",
+   "core": "When x becomes very small and positive, its reciprocal 1/x becomes very large. Specifically, as x approaches 0 from the right (0.1, 0.01, 0.001), f(x) shoots up to 10, 100, and 1000. We denote this behavior as the limit being + ∞. It is crucial to remember that + ∞ is not a real number; therefore, the limit does not exist in the traditional sense of a real-valued limit. Similarly, as x approaches 0 from the left, the values become increasingly large negative numbers, written as - ∞. Since the left and right limits do not approach the same real number, the function is discontinuous at x = 0.",
+   "formula": "\\lim_{x \\to 0^+} \\frac{1}{x} = +\\infty",
+   "example": "If x = 10⁻², then f(x) = 1 / 0.01 = 100. If x = 10⁻⁶, then f(x) = 1,000,000. As x gets closer to 0, f(x) exceeds any given large number. Check: 1/0.01 = 100.",
+   "shortcut": "For a limit 1/x, as x → 0⁺, the result is +∞. As x → 0⁻, the result is -∞.",
+   "insight": "Infinity is not a destination or a number; it is a description of growth without any upper bound.",
+   "trap": "Treating infinity as a real number in algebraic calculations or saying the limit 'exists' when it is infinite.",
+   "ncert": "NCERT Mathematics XII, 5.2 Continuity",
+   "figure": {
+    "key": "kit/af6fde7d6c8b6b0c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Concept of Infinite Limits for f(x) = 1/x",
+      "limx → 0⁺ 1/x = +∞",
+      "the function is discontinuous at x = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-cad-v3-194",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-continuity-and-differentiability",
+   "subtopic_id": "jee-math-12-continuity-and-differentiability-s01",
+   "title": "Continuous Joining of Piecewise Functions",
+   "gist": "A piecewise function is continuous at a junction if the two branches meet at the same y-value, such that LHL = RHL = f(c).",
+   "core": "When a function switches rules at a point, it can still be continuous if the branches 'plug' into each other. Consider f(x) = x for x < 0 and x² for x ≥ 0. At x = 0, we check three things: the function value f(0) = 0² = 0; the left-hand limit as x approaches 0 from the negative side (using x), which is 0; and the right-hand limit as x approaches 0 from the positive side (using x²), which is 0² = 0. Since the LHL, RHL, and f(0) are all equal to 0, the function is continuous at the junction. Because both x and x² are continuous everywhere else, the entire function is continuous.",
+   "formula": "\\lim_{x \\to 0^-} x = \\lim_{x \\to 0^+} x^2 = f(0) = 0",
+   "example": "For f(x) = x (x<0) and x² (x≥0), at x=0: LHL = 0. RHL = 0² = 0. f(0) = 0. All equal zero. The function is continuous at x = 0. Check: 0 = 0.",
+   "shortcut": "For continuity at x=a, simply ensure that the values of both pieces are equal when you plug in x=a.",
+   "insight": "Continuity allows you to draw the graph without lifting your pen, even if the 'shape' of the graph changes at that point.",
+   "trap": "Assuming a piecewise function is discontinuous at a junction without checking whether LHL, RHL and f(c) actually agree.",
+   "ncert": "NCERT Mathematics XII, 5.2 Continuity",
+   "figure": {
+    "key": "kit/8cedddbd874c458c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "piecewise",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "piecewise",
+     "left": "x",
+     "right": "x**2",
+     "a": 0,
+     "at": null,
+     "caption": "Continuity of f(x) = x (x < 0) and x^2 (x >= 0) at x = 0"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-cad-v3-195",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-continuity-and-differentiability",
+   "subtopic_id": "jee-math-12-continuity-and-differentiability-s01",
+   "title": "Solving for Continuity: The kx + 1 and cos x Case",
+   "gist": "To make a piecewise function continuous, we solve for the unknown constant k such that the LHL, RHL, and function value are equal.",
+   "core": "To find k such that f(x) = kx + 1 (for x ≤ π) and cos x (for x > π) is continuous at π, we equate the limits. The LHL and f(π) are both kπ + 1. The RHL is the limit of cos x as x approaches π from the right, which is cos(π) = -1. For continuity, we must have LHL = RHL, which means kπ + 1 = -1. Solving this linear equation gives kπ = -2, or k = -2/π. This value 'welds' the line and the cosine curve together at the point (π, -1). If k takes any other value, a jump discontinuity will exist at x = π.",
+   "formula": "k\\pi + 1 = \\cos(\\pi) = -1",
+   "example": "Set LHL = RHL at x = π. kπ + 1 = -1. kπ = -2. k = -2/π ≈ -0.6366. For this value, both sides of the function meet at the y-value of -1. Check: (-2/π)π + 1 = -2 + 1 = -1.",
+   "shortcut": "Equate the expressions from both sides of the boundary point to find the parameter k.",
+   "insight": "Parameters in functions act like 'tuning knobs' that move parts of the graph until they click into place.",
+   "trap": "Evaluating the limit at x=0 instead of the junction point x=π.",
+   "ncert": "NCERT Mathematics XII, 5.2 Continuity",
+   "figure": {
+    "key": "kit/7cbccf4a293f7940.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Solving for Continuity: The kx + 1 and cos x Case",
+      "kπ + 1 = cos(π) = -1",
+      "a jump discontinuity will exist at x = π"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-cad-v3-196",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-continuity-and-differentiability",
+   "subtopic_id": "jee-math-12-continuity-and-differentiability-s01",
+   "title": "Continuity of the Difference of Modulus Functions",
+   "gist": "The function f(x) = |x| - |x + 1| is continuous at all real numbers because it is the difference of two continuous functions.",
+   "core": "The modulus function f(x) = |x| is a well-known continuous function. Its graph is a V-shape that never breaks. Similarly, |x + 1| is simply a horizontal shift of |x|, so it is also continuous everywhere. According to the algebra of continuous functions, the difference of two continuous functions (f - g) is always continuous at all points in their common domain. Thus, f(x) = |x| - |x + 1| has no points of discontinuity. Even though the 'sharp corners' of the individual absolute value functions exist at x = 0 and x = -1, the function values and limits always coincide at those points.",
+   "formula": "f(x) = |x| - |x + 1|",
+   "example": "Check x = 0 for f(x) = |x| - |x + 1|. f(0) = |0| - |1| = -1. LHL = lim(x→0⁻) [-x - (x+1)] = -1. RHL = lim(x→0⁺) [x - (x+1)] = -1. Since LHL=RHL=f(0), it is continuous at x=0. Check: -1 = -1.",
+   "shortcut": "Sum or difference of any number of absolute value functions |x-a| is always continuous on R.",
+   "insight": "While the slopes (derivatives) might jump at x=0 or x=-1, the graph itself stays connected.",
+   "trap": "Confusing continuity with differentiability; a function can be continuous even if it has sharp 'kinks'.",
+   "ncert": "NCERT Mathematics XII, 5.2 Continuity",
+   "figure": {
+    "key": "kit/413f3cce596e0f78.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Continuity of the Difference of Modulus Functions",
+      "f(x) = |x| - |x + 1|"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-cad-v3-190": {
+   "family": "flow",
+   "steps": [
+    "Relating First and Second Derivatives in eʸ(x + 1) = 1",
+    "d²y/dx² = (dy/dx)²",
+    "The function is valid for all x > -1 as e^y must be positive"
+   ]
+  },
+  "wc-math12-cad-v3-191": {
+   "family": "flow",
+   "steps": [
+    "Logarithmic Differentiation: [u(x)]ᵛ(x)",
+    "dy/dx = y [ v'(x)log u(x) + (v(x)u'(x))/u(x) ]",
+    "Multiply by y at the end to isolate dy/dx"
+   ]
+  },
+  "wc-math12-cad-v3-192": {
+   "family": "flow",
+   "steps": [
+    "Limit Behavior of 1/x as x Approaches 1",
+    "limx → 1 f(x) = f(1) = 1"
+   ]
+  },
+  "wc-math12-cad-v3-193": {
+   "family": "flow",
+   "steps": [
+    "The Concept of Infinite Limits for f(x) = 1/x",
+    "limx → 0⁺ 1/x = +∞",
+    "the function is discontinuous at x = 0"
+   ]
+  },
+  "wc-math12-cad-v3-194": {
+   "family": "piecewise",
+   "left": "x",
+   "right": "x**2",
+   "a": 0,
+   "at": null,
+   "caption": "Continuity of f(x) = x (x < 0) and x^2 (x >= 0) at x = 0"
+  },
+  "wc-math12-cad-v3-195": {
+   "family": "flow",
+   "steps": [
+    "Solving for Continuity: The kx + 1 and cos x Case",
+    "kπ + 1 = cos(π) = -1",
+    "a jump discontinuity will exist at x = π"
+   ]
+  },
+  "wc-math12-cad-v3-196": {
+   "family": "flow",
+   "steps": [
+    "Continuity of the Difference of Modulus Functions",
+    "f(x) = |x| - |x + 1|"
+   ]
+  }
+ }
+}

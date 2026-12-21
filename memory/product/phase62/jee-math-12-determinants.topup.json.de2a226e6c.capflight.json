@@ -1,0 +1,88 @@
+{
+"specs": {
+"In Example 8, the minor M23 for element 6 is found by calculating the remaining 2x2 determinant.": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+7,
+8
+]
+],
+"caption": "Minor M23 resulting in 2x2 matrix from Example 8"
+},
+"For square matrices of order n, if A = kB, the determinant |A| equals kⁿ |B|.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+2
+]
+],
+"caption": "Scaling matrix A=2B for n=2, where det(A)=2^2 det(B)"
+},
+"Exercise 7 finds x by equating two 2x2 determinants in sub-problems (i) and (ii).": {
+"family": "matrix",
+"M": [
+[
+2,
+4
+],
+[
+5,
+1
+]
+],
+"caption": "Matrix for determinant calculation in Exercise 7(i)"
+},
+"In Exercise 8, equating the determinants of [[x, 2], [18, x]] and [[6, 2], [18, 6]] gives x = ±6.": {
+"family": "matrix",
+"M": [
+[
+6,
+2
+],
+[
+18,
+6
+]
+],
+"caption": "Matrix from Exercise 8 with determinant 0"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 14,
+"template_coverage_after": 0.286
+},
+"why": {},
+"figplan": {
+"Premultiplying AX = B by A⁻¹ and applying the associative property results in the solution X = A⁻¹B.": "concept",
+"Example 16 solves the system 2x + 5y = 1, 3x + 2y = 7, yielding x = 3 and y = -1.": "line2d",
+"In Example 18, applying the matrix method to numerical constraints yields x = 1, y = 2, and z = 3.": "concept",
+"Ancient Chinese mathematicians used calculating rods on boards to represent coefficients of unknown variables.": "photo:counting rods",
+"Carl Friedrich Gauss (1801) famously applied the theory of determinants in his work on numbers.": "photo:Carl Gauss",
+"The adjoint of a 2x2 matrix interchanges a11 with a22 and negates a12 and a21.": "matrix",
+"In Example 8, the minor M23 for element 6 is found by calculating the remaining 2x2 determinant.": "matrix",
+"In Example 7, a triangle ABD with area 3 and vertex D(k, 0) results in k = ±2.": "concept",
+"If vertices (2, -6), (5, 4), and (k, 4) form an area of 35, k is 12 or -2.": "detarea",
+"For square matrices of order n, if A = kB, the determinant |A| equals kⁿ |B|.": "matrix",
+"The trigonometric 3x3 determinant in Example 4 involving alpha and beta sums to exactly zero.": "concept",
+"Exercise 4.1 Question 5 provides four distinct 3x3 matrices to evaluate their determinants by expansion.": "photo:Exercise 4.1",
+"Matrix A in Exercise 6 contains rows [1, 1, -2], [2, 1, -3], and [5, 4, -9].": "concept",
+"Exercise 7 finds x by equating two 2x2 determinants in sub-problems (i) and (ii).": "matrix",
+"In Exercise 8, equating the determinants of [[x, 2], [18, x]] and [[6, 2], [18, 6]] gives x = ±6.": "matrix",
+"NCERT Mathematics Class XII textbook page 82 contains the problem sets for Exercise 4.1.": "photo:textbook page",
+"The Mathematics textbook page 82 displays the official reprint year as 2026-27.": "photo:reprint stamp"
+}
+}

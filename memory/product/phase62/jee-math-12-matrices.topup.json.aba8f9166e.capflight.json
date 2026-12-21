@@ -1,0 +1,73 @@
+{
+"specs": {
+"In Example 25, the calculated values for matrix D are a=-191, b=-110, c=77, d=44.": {
+"family": "matrix",
+"M": [
+[
+-191,
+-110
+],
+[
+77,
+44
+]
+],
+"caption": "Matrix D [[-191, -110], [77, 44]] mapping the unit square"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 1,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 29,
+"template_coverage_after": 0.034
+},
+"why": {},
+"figplan": {
+"Matrices A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]] are inverses.": "matrix",
+"Theorem 3 proof uses B = BI = B(AC) = (BA)C = IC = C for inverse uniqueness.": "concept",
+"In Example 25, the calculated values for matrix D are a=-191, b=-110, c=77, d=44.": "matrix",
+"If A and B are symmetric matrices, then AB - BA is a skew symmetric matrix.": "concept",
+"The matrix B'AB is symmetric if A is symmetric.": "concept",
+"If a matrix A is both symmetric and skew symmetric, then A is a zero matrix.": "matrix",
+"If A is a square matrix such that A² = A, then (I + A)³ - 7A = I.": "concept",
+"Proof of Theorem 1 for symmetric matrices utilizes the sum property (A + B)′ = A′ + B′.": "concept",
+"Proof of Theorem 1 for symmetric matrices utilizes the double transpose property (A′)′ = A.": "concept",
+"Property (kA)′ = kA′ is used to prove that 1/2(A + A′) remains a symmetric matrix.": "concept",
+"Example 22 involves matrix B with rows [2, -2, -4], [-1, 3, 4], and [1, -2, -3].": "concept",
+"If A and B are symmetric matrices of same order, then AB - BA is skew symmetric.": "concept",
+"Definition: If A = [aij]m × n, then the transpose A′ = [aji]n × m.": "concept",
+"For any matrix A of suitable order, the double transpose property (A′)′ = A holds true.": "concept",
+"For any matrices A and B of suitable orders, the transpose property (A + B)′ = A′ + B′.": "concept",
+"Reversal law for transpose: For suitable matrices A and B, (AB)′ = B′ A′.": "concept",
+"Example 20: Matrix A has elements 3, 3, 2 in row one and 4, 2, 0.": "concept",
+"Example 20: Matrix B has elements 2, -1, 2 in row one and 1, 2, 4.": "matrix",
+"Example 21 uses matrix B as a row matrix with elements 1, 3, -6.": "matrix",
+"Matrix addition A + B is not defined if orders differ, e.g., 2×2 and 2×3.": "concept",
+"In the matrix equality equations 2x + 3 = 7 and 2y - 4 = 14, x=2, y=9.": "concept",
+"The (i, k)th element cik is calculated as the sum Σ a(ij)b(jk) for j=1 to n.": "concept",
+"Matrix A in Example 18 is [[1, 2, 3], [3, -2, 1], [4, 2, 1]].": "concept",
+"Example 16 uses matrices A, B, and C to demonstrate associativity: (AB)C = A(BC).": "concept",
+"Example 17 verifies the distributive property of matrix multiplication: (A + B)C = AC + BC.": "concept",
+"In Exercise 19(b), the trust fund's annual total interest must equal ₹ 2000.": "photo:bank interest",
+"For the matrix operation PY + WY to be defined, restrictions are k=3 and p=n.": "concept",
+"Symbolically, if two matrices A and B are equal in order and entries, write A = B.": "concept",
+"A matrix A = [aij]m × n is categorized as a square matrix if m = n.": "concept",
+"Matrices simplify complex mathematical work compared to other straightforward data arrangement methods.": "concept",
+"Matrices apply to cryptography, genetics, economics, sociology, modern psychology, and industrial management.": "photo:data encryption",
+"In the textbook example, matrix A is a 3 × 2 matrix.": "concept",
+"In the textbook example, matrix C is a 2 × 3 matrix.": "matrix",
+"Quadrilateral ABCD vertices: A (1, 0), B (3, 2), C (1, 3), and D (–1, 2).": "concept",
+"Matrix Y representing the geometry of quadrilateral ABCD has the order 4 × 2.": "matrix",
+"Factory I statistics: 30 men workers and 25 women workers.": "concept",
+"Factory II statistics: 25 men workers and 31 women workers.": "stats",
+"Factory III statistics: 27 men workers and 26 women workers.": "stats",
+"For 3 × 2 matrix with aij = 1/2 |i – 3j|, element a11 is 1.": "concept",
+"For 3 × 2 matrix with aij = 1/2 |i – 3j|, element a12 is 5/2.": "concept",
+"For 3 × 2 matrix with aij = 1/2 |i – 3j|, element a21 is 1/2.": "concept",
+"For 3 × 2 matrix with aij = 1/2 |i – 3j|, element a22 is 2.": "concept",
+"For 3 × 2 matrix with aij = 1/2 |i – 3j|, element a31 is 0.": "concept",
+"For 3 × 2 matrix with aij = 1/2 |i – 3j|, element a32 is 3/2.": "concept"
+}
+}

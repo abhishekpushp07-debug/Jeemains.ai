@@ -3545,24 +3545,10 @@
    ]
   },
   "wc-bio12-srifp-v3-056": {
-   "family": "tree",
-   "nodes": [
-    {
-     "id": "1",
-     "label": "Hybrid (Aa)"
-    },
-    {
-     "id": "2",
-     "parent": "1",
-     "label": "Sexual: A, a segregate"
-    },
-    {
-     "id": "3",
-     "parent": "1",
-     "label": "Apomictic: All Aa"
-    }
-   ],
-   "caption": "Comparison of Segregation vs Clonal inheritance"
+   "family": "punnett",
+   "p1": "Aa",
+   "p2": "Aa",
+   "note": "Sexual: 3:1 vs Apomictic: All Aa"
   },
   "wc-bio12-srifp-v3-057": {
    "family": "flow",
@@ -3800,28 +3786,865 @@
      "label": "(1, 50)"
     }
    ]
+  },
+  "wc-bio12-srifp-v3-093": {
+   "family": "ctable",
+   "title": "Pollen Products",
+   "columns": [
+    "Product",
+    "Form",
+    "Purpose"
+   ],
+   "rows": [
+    [
+     "Tablets",
+     "Solid",
+     "Performance"
+    ],
+    [
+     "Syrups",
+     "Liquid",
+     "Stamina"
+    ],
+    [
+     "Pollen Baskets",
+     "Natural",
+     "Nutrient Store"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-106": {
+   "family": "placent",
+   "type": "marginal",
+   "example": "Pea"
+  },
+  "wc-bio12-srifp-v3-117": {
+   "family": "embryosac",
+   "highlight": "micropyle",
+   "note": "The Micropyle: Gateway for the Pollen Tube",
+   "seed": 92
+  },
+  "wc-bio12-srifp-v3-131": {
+   "family": "ctable",
+   "title": "Proximity comparison",
+   "columns": [
+    "Type",
+    "Distance"
+   ],
+   "rows": [
+    [
+     "Cleistogamous",
+     "0.2 mm"
+    ],
+    [
+     "Chasmogamous",
+     "10.0 mm"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-bio12-srifp-v3-133": {
+   "family": "pollitree",
+   "highlight": "geitonogamy"
+  },
+  "wc-bio12-srifp-v3-140": {
+   "family": "ctable",
+   "title": "Abiotic Pollination",
+   "columns": [
+    "Type",
+    "Frequency"
+   ],
+   "rows": [
+    [
+     "Wind",
+     "98%"
+    ],
+    [
+     "Water",
+     "2%"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-155": {
+   "family": "graph",
+   "x": {
+    "label": "Pollinator Type",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "% Events",
+    "min": 0,
+    "max": 100
+   },
+   "bars": [
+    {
+     "x": 2,
+     "y": 70,
+     "label": "Bees"
+    },
+    {
+     "x": 5,
+     "y": 30,
+     "label": "Others"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-158": {
+   "family": "graph",
+   "x": {
+    "label": "Flowers visited",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "Pollen moved",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "50*x",
+     "label": "Pollen = 50 * visits"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-166": {
+   "family": "ctable",
+   "title": "Heterostyly heights",
+   "columns": [
+    "Flower Type",
+    "Style Height",
+    "Stamen Height"
+   ],
+   "rows": [
+    [
+     "Type A",
+     "10 mm",
+     "3 mm"
+    ],
+    [
+     "Type B",
+     "3 mm",
+     "10 mm"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-211": {
+   "family": "ctable",
+   "title": "Groundnut Mass Balance",
+   "columns": [
+    "Part",
+    "Mass (g)",
+    "Type"
+   ],
+   "rows": [
+    [
+     "Whole Pod",
+     "2.0",
+     "Fruit"
+    ],
+    [
+     "Seeds",
+     "1.4",
+     "Embryo"
+    ],
+    [
+     "Pericarp",
+     "0.6",
+     "Dry Shell"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-bio12-srifp-v3-217": {
+   "family": "ctable",
+   "title": "Stamen Dimensions",
+   "columns": [
+    "Part",
+    "Length (mm)",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Filament",
+     "5 - 12",
+     "Slender stalk"
+    ],
+    [
+     "Anther",
+     "2",
+     "Bilobed"
+    ],
+    [
+     "Total",
+     "14",
+     "Filament + Anther"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-123": {
+   "family": "embryosac",
+   "highlight": "central_cell",
+   "note": "Free Nuclear Mitosis in Megagametogenesis",
+   "seed": 72
+  },
+  "wc-bio12-srifp-v3-160": {
+   "family": "graph",
+   "x": {
+    "label": "Seeds",
+    "min": 0,
+    "max": 200
+   },
+   "y": {
+    "label": "Count",
+    "min": 0,
+    "max": 200
+   },
+   "bars": [
+    {
+     "x": 50,
+     "y": 150,
+     "label": "Total Seeds"
+    },
+    {
+     "x": 100,
+     "y": 50,
+     "label": "Larval Food"
+    },
+    {
+     "x": 150,
+     "y": 100,
+     "label": "Released"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-163": {
+   "family": "ctable",
+   "title": "Self-Incompatibility Test",
+   "columns": [
+    "Pollen",
+    "Stigma",
+    "Germination %"
+   ],
+   "rows": [
+    [
+     "S1S2",
+     "S1S2",
+     "0%"
+    ],
+    [
+     "S3S4",
+     "S1S2",
+     "100%"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-178": {
+   "family": "graph",
+   "x": {
+    "label": "Flower Type",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Height (ft)",
+    "min": 0,
+    "max": 8
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 6,
+     "label": "Amorphophallus"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-190": {
+   "family": "divstrip",
+   "division": "mitosis",
+   "n2": 24
+  },
+  "wc-bio12-srifp-v3-223": {
+   "family": "graph",
+   "x": {
+    "label": "Time (hr)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Flies attracted",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "50*x",
+     "label": "50 flies/hr"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-246": {
+   "family": "ctable",
+   "title": "Citrus Seed Dissection",
+   "columns": [
+    "Embryo Type",
+    "Count",
+    "Size (mm)",
+    "Origin"
+   ],
+   "rows": [
+    [
+     "Zygotic",
+     "1",
+     "3.0",
+     "2n (fertilised)"
+    ],
+    [
+     "Apomictic",
+     "3",
+     "0.8-1.5",
+     "2n (maternal)"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-063": {
+   "family": "ctable",
+   "title": "Stamen Attachment",
+   "columns": [
+    "End",
+    "Attachment Point"
+   ],
+   "rows": [
+    [
+     "Proximal",
+     "Thalamus / Petal"
+    ],
+    [
+     "Distal",
+     "Anther"
+    ]
+   ]
+  },
+  "wc-bio12-srifp-v3-080": {
+   "family": "ctable",
+   "title": "Pollen Grain Geometry",
+   "columns": [
+    "Property",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Diameter",
+     "25-50 µm"
+    ],
+    [
+     "Shape",
+     "Spherical"
+    ],
+    [
+     "Outer Wall",
+     "Sporopollenin"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-103": {
+   "family": "placent",
+   "type": "axile",
+   "note": "Syncarpous (Tomato)"
+  },
+  "wc-bio12-srifp-v3-139": {
+   "family": "graph",
+   "x": {
+    "label": "Ovules",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Pollen",
+    "min": 0,
+    "max": 6000000
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 5000000,
+     "label": "5,000,000:1"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-149": {
+   "family": "graph",
+   "x": {
+    "label": "Water Dependence (%)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "Pollination Success",
+    "min": 0,
+    "max": 100
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 100,
+     "label": "Water Lily"
+    },
+    {
+     "x": 100,
+     "y": 100,
+     "label": "Vallisneria"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-172": {
+   "family": "graph",
+   "x": {
+    "label": "Day",
+    "min": 0,
+    "max": 30
+   },
+   "y": {
+    "label": "Protein (g)",
+    "min": 0,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Total intake"
+    }
+   ]
+  },
+  "wc-bio12-srifp-v3-196": {
+   "family": "ctable",
+   "title": "Pea Seed Mass",
+   "columns": [
+    "Part",
+    "Mass (g)"
+   ],
+   "rows": [
+    [
+     "Cotyledons",
+     "0.49"
+    ],
+    [
+     "Embryonal Axis",
+     "0.01"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-srifp-v3-209": {
+   "family": "ctable",
+   "title": "Mustard Fruit Formation",
+   "columns": [
+    "Structure",
+    "Development"
+   ],
+   "rows": [
+    [
+     "Ovary Wall",
+     "Pericarp (Dry)"
+    ],
+    [
+     "10 Ovules",
+     "10 Seeds"
+    ]
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio12-srifp-v3-076",
-   "wc-bio12-srifp-v3-121",
-   "wc-bio12-srifp-v3-124",
-   "wc-bio12-srifp-v3-126",
-   "wc-bio12-srifp-v3-157",
-   "wc-bio12-srifp-v3-173",
-   "wc-bio12-srifp-v3-210",
-   "wc-bio12-srifp-v3-230",
-   "wc-bio12-srifp-v3-185",
-   "wc-bio12-srifp-v3-222",
-   "wc-bio12-srifp-v3-229"
+   "wc-bio12-srifp-v3-123",
+   "wc-bio12-srifp-v3-160",
+   "wc-bio12-srifp-v3-163",
+   "wc-bio12-srifp-v3-178",
+   "wc-bio12-srifp-v3-190",
+   "wc-bio12-srifp-v3-223",
+   "wc-bio12-srifp-v3-246",
+   "wc-bio12-srifp-v3-056",
+   "wc-bio12-srifp-v3-063",
+   "wc-bio12-srifp-v3-080",
+   "wc-bio12-srifp-v3-103",
+   "wc-bio12-srifp-v3-139",
+   "wc-bio12-srifp-v3-149",
+   "wc-bio12-srifp-v3-172",
+   "wc-bio12-srifp-v3-196",
+   "wc-bio12-srifp-v3-209"
   ],
   "unresolved": {
-   "wc-bio12-srifp-v3-161": [
+   "wc-bio12-srifp-v3-001": [
     "text family again"
    ],
+   "wc-bio12-srifp-v3-002": [
+    "judge: Diagram shows embryo sac structure, not the flower morphology and reproductive site card content."
+   ],
+   "wc-bio12-srifp-v3-009": [
+    "judge: Labels overlap with box borders and text is cut off at the bottom."
+   ],
+   "wc-bio12-srifp-v3-013": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-014": [
+    "judge: The diagram shows general mitosis instead of diplospory bypass of meiosis with chromosome numbers."
+   ],
+   "wc-bio12-srifp-v3-015": [
+    "judge: Diagram shows a standard embryo sac, missing nucellar cells invading to form multiple embryos."
+   ],
+   "wc-bio12-srifp-v3-017": [
+    "judge: Diagram shows a genetic Punnett square instead of nucellar embryos and apomixis concept."
+   ],
+   "wc-bio12-srifp-v3-019": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-022": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-023": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-024": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-025": [
+    "label (54.171875, 20.560000000000002, 205.828125, 35.44) overlaps label (133.06640625, 11.18, 346.93359375, 24.82)",
+    "label (295.01953125, 20.560000000000002, 404.98046875, 35.44) overlaps label (133.06640625, 11.18, 346.93359375, 24.82)"
+   ],
+   "wc-bio12-srifp-v3-026": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-027": [
+    "duplicate figure"
+   ],
+   "wc-bio12-srifp-v3-028": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-031": [
+    "label (117, 11, 363, 25) is wider than its box (165, 13, 315, 47)"
+   ],
+   "wc-bio12-srifp-v3-037": [
+    "duplicate figure"
+   ],
+   "wc-bio12-srifp-v3-044": [
+    "label (165.712890625, 20.08, 314.287109375, 39.92) overlaps label (113.697265625, 11.18, 366.302734375, 24.82)"
+   ],
+   "wc-bio12-srifp-v3-045": [
+    "figure shows 4.5 ('4.5') - not in the card's text",
+    "figure shows 6.5 ('6.5') - not in the card's text"
+   ],
+   "wc-bio12-srifp-v3-046": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-052": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-054": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-058": [
+    "judge: Top label overlaps the oval boundary line."
+   ],
+   "wc-bio12-srifp-v3-060": [
+    "ctable needs 2-5 columns and 2-6 rows",
+    "figure label has raw LaTeX: '$2'"
+   ],
+   "wc-bio12-srifp-v3-061": [
+    "floral: 'K5' is not the card's formula",
+    "floral: 'C5' is not the card's formula"
+   ],
+   "wc-bio12-srifp-v3-064": [
+    "figure shows 6 ('6') - not in the card's text",
+    "ctable value 2 (2) is not on the card and not recomputable from its numbers"
+   ],
+   "wc-bio12-srifp-v3-065": [
+    "floral: give K and C, or P",
+    "floral: 'A2+2' is not the card's formula"
+   ],
+   "wc-bio12-srifp-v3-067": [
+    "floral: give K and C, or P",
+    "floral: 'A4' is not the card's formula"
+   ],
+   "wc-bio12-srifp-v3-069": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-070": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-072": [
+    "judge: Diagram shows female gametophyte (embryo sac) instead of microsporangium wall layers."
+   ],
+   "wc-bio12-srifp-v3-074": [
+    "judge: The diagram shows only one nucleus, failing the card's multinucleate tapetal cell concept."
+   ],
+   "wc-bio12-srifp-v3-075": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-077": [
+    "judge: Diagram shows meiosis stages and chromosome counts instead of the microspore tetrad cluster."
+   ],
+   "wc-bio12-srifp-v3-078": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-079": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-081": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-082": [
+    "judge: Diagram shows a generic plant cell, not vegetative and generative cells of a pollen grain."
+   ],
+   "wc-bio12-srifp-v3-084": [
+    "figure shows 3 ('V (μm³)') - not in the card's text",
+    "figure shows 4 ('V = (4/3)πr³') - not in the card's text"
+   ],
+   "wc-bio12-srifp-v3-085": [
+    "judge: Diagram shows a plant cell instead of pollen grain exine and germ pores."
+   ],
+   "wc-bio12-srifp-v3-086": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-087": [
+    "judge: Diagram incorrectly shows a generic plant cell instead of pollen grain cytoplasm and plasma membrane."
+   ],
+   "wc-bio12-srifp-v3-088": [
+    "judge: Diagram shows cell cycle phases and mitosis instead of vegetative cell nutrient store in pollen grain."
+   ],
+   "wc-bio12-srifp-v3-090": [
+    "judge: Diagram shows cell cycle phases instead of the 2-celled pollen shedding stage."
+   ],
+   "wc-bio12-srifp-v3-091": [
+    "curve '100*exp(-(x-25)**2/200)' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100*exp(-(x-25)**2/200)' uses 25 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-srifp-v3-097": [
+    "figure shows 30 ('30 minutes') - not in the card's text",
+    "ctable value 30 (30 minutes) is not on the card and not recomputable from its numbers"
+   ],
+   "wc-bio12-srifp-v3-098": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-101": [
+    "floral: give K and C, or P",
+    "floral: 'G1' is not the card's formula"
+   ],
+   "wc-bio12-srifp-v3-102": [
+    "floral: give K and C, or P",
+    "figure shows 5 ('G(5)') - not in the card's text"
+   ],
+   "wc-bio12-srifp-v3-104": [
+    "label (208.431640625, 16.7, 271.568359375, 35.3) overlaps label (177.892578125, 11.18, 302.107421875, 24.82)"
+   ],
+   "wc-bio12-srifp-v3-105": [
+    "judge: Diagram shows an embryo sac instead of the stigma pollen landing platform."
+   ],
+   "wc-bio12-srifp-v3-107": [
+    "judge: Diagram illustrates parietal placentation, which is not mentioned in the card text."
+   ],
+   "wc-bio12-srifp-v3-108": [
+    "floral: give K and C, or P",
+    "floral: 'G1' is not the card's formula"
+   ],
+   "wc-bio12-srifp-v3-113": [
+    "judge: Diagram shows embryo sac details instead of overall anatropous ovule structure with funicle and integuments."
+   ],
+   "wc-bio12-srifp-v3-114": [
+    "judge: Diagram shows embryo sac anatomy instead of the funicle stalk."
+   ],
+   "wc-bio12-srifp-v3-115": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-119": [
+    "judge: Diagram labels standard meiosis instead of megasporogenesis specifics, and bottom text is cut off."
+   ],
+   "wc-bio12-srifp-v3-120": [
+    "duplicate figure"
+   ],
+   "wc-bio12-srifp-v3-128": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-129": [
+    "judge: Diagram shows a cell cycle instead of autogamy synchrony and proximity."
+   ],
+   "wc-bio12-srifp-v3-130": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-132": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-134": [
+    "judge: Diagram shows a genetics Punnett square instead of cleistogamous flower positions."
+   ],
+   "wc-bio12-srifp-v3-136": [
+    "judge: Diagram shows an ecological pyramid instead of xenogamy pollination and genetic variation."
+   ],
+   "wc-bio12-srifp-v3-137": [
+    "figure shows 299970 ('~299,970 species') - not in the card's text",
+    "ctable value 299970 (~299,970 species) is not on the card and not recomputable from its numbers"
+   ],
+   "wc-bio12-srifp-v3-138": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-141": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-146": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-150": [
+    "judge: The diagram uses an abstract graph instead of illustrating the actual Vallisneria aquatic setup."
+   ],
+   "wc-bio12-srifp-v3-152": [
+    "judge: The diagram only shows a flat line and lacks the ribbon-like pollen comparison."
+   ],
+   "wc-bio12-srifp-v3-154": [
+    "judge: Diagram shows a pyramid of numbers instead of animal pollinators and percentages from the card."
+   ],
+   "wc-bio12-srifp-v3-156": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-161": [
+    "label (285.873046875, 277.94, 386.126953125, 294.06) overlaps label (379.34765625, 282.7, 460.0, 301.3)"
+   ],
    "wc-bio12-srifp-v3-162": [
-    "judge: Diagram shows female gametophyte structure, but card is about hermaphroditism and selfing risk."
+    "judge: The diagram lacks numerical values for the 2 mm distance and nearly 100% selfing probability."
+   ],
+   "wc-bio12-srifp-v3-164": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-167": [
+    "judge: Example uses S1S2 and S3S4 genotypes, but diagram shows generic SS x SS."
+   ],
+   "wc-bio12-srifp-v3-169": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-170": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-177": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-179": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-181": [
+    "label (368.375, 277.94, 455.625, 294.06) overlaps label (371.140625, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio12-srifp-v3-182": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-183": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-186": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-187": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-188": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-191": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-192": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-193": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-194": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-195": [
+    "judge: Diagram shows embryo sac structure, not persistent endosperm in mature albuminous seeds."
+   ],
+   "wc-bio12-srifp-v3-197": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-198": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-199": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-200": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-201": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-202": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-203": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-204": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-205": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-206": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-207": [
+    "no spec"
+   ],
+   "wc-bio12-srifp-v3-208": [
+    "label (353.7819010416667, 277.94, 419.5514322916667, 294.06) overlaps label (394.0859375, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio12-srifp-v3-212": [
+    "label (322.306640625, 277.94, 387.693359375, 294.06) overlaps label (371.01953125, 282.7, 460.0, 301.3)"
+   ],
+   "wc-bio12-srifp-v3-213": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-214": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-226": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-227": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-234": [
+    "curve '100/(1+exp(5*(x-4.5)))' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100/(1+exp(5*(x-4.5)))' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-srifp-v3-235": [
+    "curve '95-2*x' uses 95 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-srifp-v3-236": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-239": [
+    "text family again"
+   ],
+   "wc-bio12-srifp-v3-243": [
+    "judge: Diagram shows food chain numbers instead of Ficus tree reproductive capacity and seed yield."
+   ],
+   "wc-bio12-srifp-v3-244": [
+    "figure shows 0.5 ('C = 0.5 * Mass') - not in the card's text",
+    "curve '0.5*x' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio12-srifp-v3-245": [
+    "judge: Top label overlaps the diagram border and text formatting is messy."
+   ],
+   "wc-bio12-srifp-pyq-002": [
+    "duplicate figure"
    ]
   },
   "stopped": null

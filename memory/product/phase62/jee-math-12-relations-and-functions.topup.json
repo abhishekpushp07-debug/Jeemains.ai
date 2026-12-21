@@ -1,0 +1,481 @@
+{
+ "plan": {
+  "s03": [
+   "Example 15: gof(2)=7, gof(3)=7, gof(4)=11, and gof(5)=11 given defined mappings for f and g.",
+   "Equivalence relations R1 (divisibility by 3) and R2 (partition-based) on set X={1...9} are equal.",
+   "Three relations on {1,2,3} containing (1,2),(2,3) are reflexive and transitive but not symmetric.",
+   "Leibnitz (1673) defined 'function' as quantities varying from point to point along a curve."
+  ],
+  "s02": [
+   "In NCERT Figure 1.2, mapping diagrams f1 and f4 represent one-one (injective) functions.",
+   "Function f(x)=2x from R to R is bijective, being both one-one and onto.",
+   "The mapping f(1)=f(2)=1 and f(x)=x-1 for x>2 is surjective but not injective.",
+   "For rational function f(x)=(x-2)/(x-3), the resulting codomain or range set B is R – {1}.",
+   "The power function f(x)=x^4 is defined with the set of real numbers R as domain/codomain."
+  ],
+  "s01": [
+   "Relations are represented using the roster method (listing pairs) or the set builder method (rules).",
+   "Relation R={(x,y): y=x+5, x<4} on N contains only the pairs (1,6), (2,7), and (3,8).",
+   "Points related to P≠(0,0) by equal origin distance form a circle passing through P."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s03",
+   "ideas": 4,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 3
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Reflexive and Transitive Relations on {1, 2, 3}",
+   "why": [
+    "figure shows 5 ('Composite mapping gof from {2,') - not in the card's text",
+    "figure shows 7 ('Composite mapping gof from {2,') - not in the card's text",
+    "figure shows 11 ('Composite mapping gof from {2,') - not in the card's text",
+    "formula is not an equation",
+    "copied 12+ words from NCERT: 1 1 2 2 3 3 1 2 2 3 1 3"
+   ]
+  },
+  {
+   "title": "Equality of Relations via Partitions",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: relations belong to NCERT Section 1.2; Section 1.4 covers composition of functions and invertible functions."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure shows 5 ('Composite mapping gof from {2,') - not in the card's text",
+  "figure shows 7 ('Composite mapping gof from {2,') - not in the card's text",
+  "figure shows 11 ('Composite mapping gof from {2,') - not in the card's text",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: 1 1 2 2 3 3 1 2 2 3 1 3",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 10,
+  "agreed": 9,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Equality of Relations via Partitions",
+    "issues": [
+     "fact: Topic 'Equality of Relations' belongs to NCERT Section 1.2, not Section 1.4."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card cites Section 1.4 instead of NCERT Section 1.2 for relations.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: relations belong to NCERT Section 1.2; Section 1.4 covers composition of functions and invertible functions."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 0
+ },
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Composition of Functions: g(f(x)) or gof",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  },
+  {
+   "title": "One-One Function: Distinct Inputs, Distinct Images",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Bijective Functions: f(x) = 2x from R to R",
+   "key": "kit/0d1a6b51ce2982b4.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists key concepts for the bijective function card.",
+   "round": 1
+  },
+  {
+   "title": "Surjective but not Injective: Many-to-One onto Mappings",
+   "key": "kit/47441145cadee338.webp",
+   "pass": false,
+   "why": "The text-box flow diagram is incomplete and cuts off at 'A function f'.",
+   "round": 1
+  },
+  {
+   "title": "Finding Range of Rational Functions: f(x) = (x-2)/(x-3)",
+   "key": "kit/b0ae502ca5fae0ed.webp",
+   "pass": false,
+   "why": "The diagram labels the excluded variable as x instead of y (range variable).",
+   "round": 1
+  },
+  {
+   "title": "Power Functions and Parity: f(x) = x⁴",
+   "key": "kit/d53fe79bba401fb2.webp",
+   "pass": true,
+   "why": "Clean text boxes show card title and key property of f(x)=x^4.",
+   "round": 1
+  },
+  {
+   "title": "Representing Relations: Roster vs Set Builder",
+   "key": "kit/042f9449e5bf9238.webp",
+   "pass": false,
+   "why": "Diagram shows function mapping instead of relations roster and set builder forms.",
+   "round": 1
+  },
+  {
+   "title": "Restricted Relations on Natural Numbers",
+   "key": "kit/eccdd695d235be57.webp",
+   "pass": false,
+   "why": "The diagram lacks plotted points representing the relation pairs {(1,6), (2,7), (3,8)}.",
+   "round": 1
+  },
+  {
+   "title": "Equivalence Classes: The Locus of Constant Distance",
+   "key": "kit/546d97ac58ac5c48.webp",
+   "pass": true,
+   "why": "Accurately represents the equivalence class of constant distance as a circle centered at origin.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 7,
+  "template_planned": 2,
+  "first_pass_ok": 1,
+  "rate": 0.5,
+  "photo_planned": 0,
+  "concept_planned": 5
+ },
+ "photos": [
+  [
+   "Surjective but not Injective: Many-to-One onto Mappings",
+   "Surjective_function_example_el.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 5,
+ "import": {
+  "checked": 7,
+  "imported": 7,
+  "added": 7,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-raf-v3-125",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-relations-and-functions",
+   "subtopic_id": "jee-math-12-relations-and-functions-s02",
+   "title": "Bijective Functions: f(x) = 2x from R to R",
+   "gist": "A function is bijective if it is both one-one (injective) and onto (surjective), ensuring a perfect pairing.",
+   "core": "A function f: X → Y is bijective if it satisfies two conditions. First, it must be injective: distinct inputs yield distinct outputs. For f(x) = 2x, 2x₁ = 2x₂ leads directly to x₁ = x₂. Second, it must be surjective: every element y in the codomain R must be an image of some x in the domain R. Here, for any y, we can pick x = y/2, which is always a real number. Because f(y/2) = 2(y/2) = y, the range equals the codomain. This perfect one-to-one correspondence is the requirement for a function to have an inverse.",
+   "example": "Consider f: R → R defined by f(x) = 2x. To check onto: let y = 2x, then x = y/2. For y = 5, x = 2.5. Since 2.5 is in the domain R, every y has a pre-image. To check one-one: 2(1) = 2 and 2(2) = 4, distinct. Thus f is bijective.\nCheck: Range is (-inf, inf) = Codomain R.",
+   "shortcut": "A linear function f(x) = ax + b (with a ≠ 0) defined from R to R is always a bijection.",
+   "insight": "A bijection is like a perfect dance partnership where every person in group A is paired with exactly one person in group B, and no one is left standing alone.",
+   "trap": "Assuming f(x)=2x is bijective on all sets. From N to N, it is not onto because odd numbers like 1 have no integer pre-image.",
+   "ncert": "NCERT Mathematics XII, 1.3 Types of Functions",
+   "figure": {
+    "key": "kit/0d1a6b51ce2982b4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Bijective Functions: f(x) = 2x from R to R",
+      "ensuring a perfect pairing"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-raf-v3-126",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-relations-and-functions",
+   "subtopic_id": "jee-math-12-relations-and-functions-s02",
+   "title": "Surjective but not Injective: Many-to-One onto Mappings",
+   "gist": "A function is onto (surjective) if the range equals the codomain, even if multiple inputs map to the same output.",
+   "core": "A function f: X → Y is onto if for every y in Y, there exists at least one x in X such that f(x) = y. In the case of the piecewise function f(1)=f(2)=1 and f(x)=x-1 for x > 2 from N to N, we see that every natural number is covered. The number 1 is covered by both 1 and 2, making it many-one (not injective). Any other natural number y > 1 is covered by x = y + 1. Since the entire codomain N is reached by the function's outputs, it is surjective. Finite sets demonstrate that if a function is onto, it must be one-one only if the sets have the same size.",
+   "example": "Let f: N → N where f(1)=1, f(2)=1, and f(x)=x-1 for x > 2. For y=1, f(1)=1 and f(2)=1 (Surjective, but not Injective). For y=3, choose x=4, f(4)=4-1=3. Every natural number y is reached.\nCheck: f(1)=f(2) proves it is many-one.",
+   "shortcut": "For a function to be onto, the Range must equal the Codomain. If Range is a subset of Codomain, it is 'into'.",
+   "insight": "Imagine a hotel where every room is occupied, but some rooms might have more than one guest. It's full (onto), but crowded (many-one).",
+   "trap": "Thinking 'onto' means every x must have a unique y. That is the definition of a function; onto requires every y to have an x.",
+   "ncert": "NCERT Mathematics XII, 1.3 Types of Functions",
+   "figure": {
+    "key": "relations-an/55abc0b1417d091b.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Dimitris131 · CC0",
+    "licence": "CC0",
+    "author": "Dimitris131",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Surjective_function_example_el.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-raf-v3-127",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-relations-and-functions",
+   "subtopic_id": "jee-math-12-relations-and-functions-s02",
+   "title": "Finding Range of Rational Functions: f(x) = (x-2)/(x-3)",
+   "gist": "The range of f(x)=(x-2)/(x-3) is R - {1}, found by expressing x in terms of y and identifying undefined points.",
+   "core": "To find the range of a rational function like f(x) = (x-2)/(x-3), we set y = (x-2)/(x-3) and solve for x. Cross-multiplying gives y(x-3) = x-2, which leads to xy - 3y = x - 2. Rearranging terms to isolate x gives x(y-1) = 3y - 2, or x = (3y - 2)/(y - 1). For x to be a real number in the domain, the denominator (y-1) cannot be zero. Thus, y cannot be 1. This means the range of the function is all real numbers except 1. In mapping terms, there is no value of x that can ever produce a result of 1.",
+   "formula": "y = \\frac{x-2}{x-3} \\implies x = \\frac{3y-2}{y-1}",
+   "example": "Function f: R-{3} → B. Let y = (x-2)/(x-3). If y = 1, then 1 = (x-2)/(x-3) implies x-3 = x-2, which gives -3 = -2 (impossible). Thus y=1 is never reached. For any other y, say y=2, x=(3(2)-2)/(2-1) = 4. f(4)=(4-2)/(4-3)=2.\nCheck: Range = R - {1}.",
+   "shortcut": "For f(x) = (ax+b)/(cx+d), the horizontal asymptote (and excluded range value) is y = a/c. Here 1/1 = 1.",
+   "insight": "The excluded value in the domain creates a vertical asymptote, while the excluded value in the range creates a horizontal asymptote.",
+   "trap": "Forgetting to check if the calculated x value actually belongs to the domain of the original function.",
+   "ncert": "NCERT Mathematics XII, 1.3 Types of Functions",
+   "figure": {
+    "key": "kit/384bf02d5904fc70.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finding Range of Rational Functions: f(x) = (x-2)/(x-3)",
+      "y = (x-2)/(x-3) ⇒ x = (3y-2)/(y-1)",
+      "there is no value of x that can ever produce a result of 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-raf-v3-128",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-relations-and-functions",
+   "subtopic_id": "jee-math-12-relations-and-functions-s02",
+   "title": "Power Functions and Parity: f(x) = x⁴",
+   "gist": "The function f(x) = x⁴ from R to R is neither one-one nor onto due to its even power and non-negative outputs.",
+   "core": "The function f(x) = x⁴ takes any real number and raises it to the fourth power. Because the exponent is even, both positive and negative inputs yield the same output, e.g., f(-1) = f(1) = 1. This makes the function many-one, not injective. Furthermore, any real number raised to the fourth power is non-negative. Therefore, the range of f is [0, ∞). Since the codomain is given as all real numbers R, and negative numbers like -5 are not in the range, the function is not onto. It is a many-one into function when defined on R.",
+   "example": "Let f(x) = x⁴. \n1. Injectivity: f(-2) = (-2)⁴ = 16 and f(2) = 2⁴ = 16. Since f(-2)=f(2) but -2≠2, it is many-one. \n2. Surjectivity: For y = -16, there is no real x such that x⁴ = -16. Thus, it is not onto.\nCheck: Range [0, ∞) ⊂ Codomain R.",
+   "shortcut": "Any even power function f(x) = xⁿ (where n is even) defined on R is always many-one and not onto.",
+   "insight": "The graph of x⁴ is U-shaped, similar to a parabola but flatter at the base. Its symmetry across the y-axis is what defeats injectivity.",
+   "trap": "Assuming x⁴ is one-one because x³ is. Odd powers preserve signs (one-one), but even powers lose the sign information.",
+   "ncert": "NCERT Mathematics XII, 1.3 Types of Functions",
+   "figure": {
+    "key": "kit/d53fe79bba401fb2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Power Functions and Parity: f(x) = x⁴",
+      "both positive and negative inputs yield the same output"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-raf-v3-129",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-relations-and-functions",
+   "subtopic_id": "jee-math-12-relations-and-functions-s01",
+   "title": "Representing Relations: Roster vs Set Builder",
+   "gist": "A relation R in set A is a subset of the Cartesian product A × A, expressed by listing elements or defining a rule.",
+   "core": "In discrete mathematics, a relation connects elements of two sets or a single set to itself. The Roster method lists every ordered pair (a, b) that satisfies the relationship. This is practical only for small, finite sets. For larger or infinite sets, the Set Builder method is used, where we state a property P(x, y) that the pair must satisfy, written as R = {(x, y) : P(x, y)}. We can also denote the relationship as x R y, meaning x is related to y. These representations are vital for identifying types like reflexive or symmetric relations. If no pair satisfies the rule, it is an empty relation; if all do, it is universal.",
+   "example": "Let A = 1, 2. Roster: R = (1, 2). Set Builder: R = (x, y) : y = x + 1, x, y ∈ A. For A = 1, 2, 3, 4, a relation R = (a, b) : a - b = 10 results in R = ∅ (empty) because no such integers exist in A. Check: 1 - 4 = -3 ≠ 10.",
+   "shortcut": "Roster is for listing 'who is related to whom'; Set Builder is 'the rule' for the relationship.",
+   "insight": "Think of Roster as a specific phone directory of contacts, while Set Builder is the criteria for belonging in that directory (e.g., 'all people living in Delhi').",
+   "trap": "Forgetting that a relation must be a subset of A × A; if the rule generates a pair (x, y) where y is not in A, that pair is excluded.",
+   "ncert": "NCERT Mathematics XII, 1.2 Types of Relations",
+   "figure": {
+    "key": "kit/4fa5457f8dee89f5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Representing Relations: Roster vs Set Builder",
+      "expressed by listing elements or defining a rule"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-raf-v3-130",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-relations-and-functions",
+   "subtopic_id": "jee-math-12-relations-and-functions-s01",
+   "title": "Restricted Relations on Natural Numbers",
+   "gist": "A relation R = {(x, y) : y = x + 5, x < 4} on set N contains finite pairs despite N being infinite.",
+   "core": "When a relation is defined on an infinite set like the set of Natural numbers (N), constraints on the domain (x) or range (y) often limit it to a finite set of ordered pairs. In R = {(x, y) : y = x + 5, x < 4}, the variable x can only take values from {1, 2, 3} because natural numbers start at 1. Substituting these into the rule y = x + 5 gives corresponding y values. The resulting set of pairs is {(1, 6), (2, 7), (3, 8)}. This specific relation is not reflexive because (1, 1) is absent, nor is it symmetric or transitive. These constraints are essential in JEE to test if a student correctly identifies the subset's boundaries.",
+   "formula": "R = \\{(x, y) : y = x + 5, x < 4, x, y \\in N\\}",
+   "example": "Input x = 1 → y = 1+5 = 6. Input x = 2 → y = 2+5 = 7. Input x = 3 → y = 3+5 = 8. Since x must be less than 4, we stop. Pairs = {(1, 6), (2, 7), (3, 8)}. Check: y - x = 5 for all pairs.",
+   "shortcut": "Always check the 'domain constraint' (like x < 4) first to immediately narrow down the possible ordered pairs.",
+   "insight": "Even on an infinite highway (N), a specific 'exit rule' (x < 4) limits where you can actually turn off.",
+   "trap": "Including x = 0 or negative values when the set is N (Natural numbers start from 1).",
+   "ncert": "NCERT Mathematics XII, 1.2 Types of Relations",
+   "figure": {
+    "key": "kit/0cda10783e0b437a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Restricted Relations on Natural Numbers",
+      "y = x + 5"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-raf-v3-131",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-relations-and-functions",
+   "subtopic_id": "jee-math-12-relations-and-functions-s01",
+   "title": "Equivalence Classes: The Locus of Constant Distance",
+   "gist": "For a relation of equal distance from the origin, the equivalence class of a point P is a circle.",
+   "core": "An equivalence relation R on a set A partitions the set into disjoint equivalence classes. If R relates points in a plane based on their distance from the origin O(0,0), then R = {(P, Q) : |OP| = |OQ|}. For any fixed point P other than the origin, the set of all points Q such that (P, Q) ∈ R consists of all points at the same distance 'r' from the origin. Geometrically, the locus of points at a constant distance from a fixed point is a circle. Thus, the equivalence class [P] is a circle centered at (0,0) passing through P. The origin itself forms its own singleton equivalence class [O] = {(0,0)}.",
+   "formula": "\\sqrt{x^2 + y^2} = k",
+   "example": "Let P = (3, 4). The distance from origin is √(3² + 4²) = 5 units. Any point Q(x, y) related to P must satisfy √(x² + y²) = 5. Squaring both sides gives x² + y² = 25. Check: All points on this circle are 5 units from (0,0).",
+   "shortcut": "Equivalence classes of 'equal distance from origin' are concentric circles.",
+   "insight": "Equivalence classes are like the layers of an onion; each layer is a set of points that are 'the same' under the given rule.",
+   "trap": "Assuming the equivalence class of the origin is a circle; it is just a single point because its radius is zero.",
+   "ncert": "NCERT Mathematics XII, 1.2 Types of Relations",
+   "figure": {
+    "key": "kit/546d97ac58ac5c48.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "conic",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "conic",
+     "kind": "circle",
+     "a": 3,
+     "b": 3,
+     "caption": "Circle of points equidistant from the origin"
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-raf-v3-125": {
+   "family": "flow",
+   "steps": [
+    "Bijective Functions: f(x) = 2x from R to R",
+    "ensuring a perfect pairing"
+   ]
+  },
+  "wc-math12-raf-v3-126": {
+   "family": "photo"
+  },
+  "wc-math12-raf-v3-127": {
+   "family": "flow",
+   "steps": [
+    "Finding Range of Rational Functions: f(x) = (x-2)/(x-3)",
+    "y = (x-2)/(x-3) ⇒ x = (3y-2)/(y-1)",
+    "there is no value of x that can ever produce a result of 1"
+   ]
+  },
+  "wc-math12-raf-v3-128": {
+   "family": "flow",
+   "steps": [
+    "Power Functions and Parity: f(x) = x⁴",
+    "both positive and negative inputs yield the same output"
+   ]
+  },
+  "wc-math12-raf-v3-129": {
+   "family": "flow",
+   "steps": [
+    "Representing Relations: Roster vs Set Builder",
+    "expressed by listing elements or defining a rule"
+   ]
+  },
+  "wc-math12-raf-v3-130": {
+   "family": "flow",
+   "steps": [
+    "Restricted Relations on Natural Numbers",
+    "y = x + 5"
+   ]
+  },
+  "wc-math12-raf-v3-131": {
+   "family": "conic",
+   "kind": "circle",
+   "a": 3,
+   "b": 3,
+   "caption": "Circle of points equidistant from the origin"
+  }
+ }
+}

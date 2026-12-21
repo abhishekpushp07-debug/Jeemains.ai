@@ -17,9 +17,15 @@ TARGET = {"chem-fill": 0.95, "phy-fill": 0.90, "math-fill2": 0.90}  # owner-topu
 
 def plan(which: str) -> list:
     o = json.load(open(ORDER))
+    hold = set(o.get("hold", []))  # root (20 Dec): chapters under an independent check are never touched
     if which == "maths":
-        return [(c, "math-fill2") for c in o.get("maths", [])]
-    chem, phy, seq = list(o["chem"]), list(o["phy"]), []
+        return [(c, "math-fill2") for c in o.get("maths", []) if c not in hold]
+    if o.get("chem_hold"):  # root (20 Dec): no more Chemistry text until the $0 Chemistry kits exist - Physics runs now
+        return [(c, "phy-fill") for c in o["phy"] if c not in hold]
+    chem, phy, seq = [c for c in o["chem"] if c not in hold], [c for c in o["phy"] if c not in hold], []
+    est = o.get("est", {})
+    if o.get("chem_order") == "gain_per_dollar":  # root (20 Dec): expected coverage points per dollar, best first
+        chem.sort(key=lambda c: -((0.95 - est[c][0]) * 100 / max(1, est[c][2])) if c in est else 0)
     while chem or phy:
         seq += [(c, "chem-fill") for c in chem[:3]]
         chem = chem[3:]

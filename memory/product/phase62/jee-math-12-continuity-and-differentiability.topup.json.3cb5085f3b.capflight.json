@@ -1,0 +1,85 @@
+{
+"specs": {
+"Simplification for y = cos⁻¹((1 – x²)/(1 + x²)) is valid for 0 < x < 1.": {
+"family": "invtrig",
+"fn": "acos",
+"x": 0.6,
+"caption": "acos((1-x²)/(1+x²)) for 0 < x < 1"
+},
+"The function y = sin⁻¹(2x√(1 – x²)) is considered for –1/√2 < x < 1/√2.": {
+"family": "invtrig",
+"fn": "asin",
+"x": 0.866,
+"caption": "asin(2x√(1-x²)) for -1/√2 < x < 1/√2"
+},
+"Fig 5.4 displays the graph of the piecewise function defined in Example 10.": {
+"family": "piecewise",
+"left": "x + 2",
+"right": "x - 2",
+"a": 1,
+"at": 3,
+"caption": "Piecewise function: x+2 (x<=1) and x-2 (x>1)"
+},
+"The piecewise function f(x) = x² (x≥0) and x (x<0) is continuous.": {
+"family": "piecewise",
+"left": "x",
+"right": "x**2",
+"a": 0,
+"at": 0,
+"caption": "Continuous function: x (x<0) and x² (x>=0)"
+}
+},
+"report": {
+"template_planned": 4,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 18,
+"template_coverage_after": 0.222
+},
+"why": {},
+"figplan": {
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is 6e²ˣ + 6e³ˣ.": "graph",
+"The function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined for every real number.": "invtrig",
+"Derivative of f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is (2ˣ⁺¹ log 2) / (1 + 4ˣ).": "graph",
+"For x = a^(t + 1/t) and y = (t + 1/t)ᵃ, derivatives require real t ≠ 0.": "concept",
+"The derivative of sin² x with respect to e^(cos x) is -2 cos x / e^(cos x).": "graph",
+"If eʸ(x + 1) = 1, the second derivative d²y/dx² equals (dy/dx)².": "concept",
+"The function sin⁻¹(x√x) has a defined domain of 0 ≤ x ≤ 1.": "invtrig",
+"For y = 12(1-cos t), x = 10(t-sin t), dy/dx exists for -π/2 < t < π/2.": "concept",
+"If x = a(θ + sin θ) and y = a(1 – cos θ), dx/dθ = a(1 + cos θ).": "graph",
+"Exercise 7 parametric forms involve sin³t, cos³t, and the square root of cos 2t.": "concept",
+"Logarithmic differentiation simplifies finding the derivative of f(x) = (1+x)(1+x²)(1+x⁴)(1+x⁸).": "concept",
+"Fig 5.9 compares growth rates of y = x, x², x³, x⁴, and 10ˣ.": "concept",
+"Table 5.3: The derivative of the power function f(x) = xⁿ is nxⁿ⁻¹.": "concept",
+"Simplification for y = cos⁻¹((1 – x²)/(1 + x²)) is valid for 0 < x < 1.": "invtrig",
+"The function y = sin⁻¹(2x√(1 – x²)) is considered for –1/√2 < x < 1/√2.": "invtrig",
+"For the reciprocal function f(x) = 1/x, if c ≠ 0, f(c) = 1/c.": "graph",
+"Table 5.1: For the function f(x) = 1/x, x = 1 implies f(x) = 1.": "concept",
+"Table 5.1: At x = 0.2, the function f(x) = 1/x equals 5.": "concept",
+"Table 5.1: If x = 0.1 (10⁻¹), the reciprocal f(x) equals 10.": "graph",
+"Table 5.1: If x = 0.01 (10⁻²), then f(x) = 100 (10²).": "concept",
+"Table 5.1: For any x = 10⁻ⁿ, the reciprocal f(x) is 10ⁿ.": "graph",
+"Table 5.2: For the reciprocal function, x = -1 implies f(x) = -1.": "graph",
+"Table 5.2: At x = -0.3, the function value f(x) is -3.333...": "concept",
+"Table 5.2: At x = -0.2, the function f(x) = 1/x equals -5.": "graph",
+"Table 5.2: If x = -10⁻¹, then the reciprocal f(x) equals -10.": "graph",
+"Table 5.2: If x = -10⁻², the function value f(x) equals -10².": "graph",
+"Table 5.2: If x = -10⁻³, the function value f(x) equals -10³.": "graph",
+"Table 5.2: For any x = -10⁻ⁿ, the reciprocal f(x) is -10ⁿ.": "graph",
+"Fig 5.4 displays the graph of the piecewise function defined in Example 10.": "piecewise",
+"Fig 5.5 displays the graph of the piecewise function defined in Example 11.": "piecewise",
+"Fig 5.6 displays the graph of the piecewise function defined in Example 12.": "piecewise",
+"Fig 5.7 displays the graph of the piecewise function defined in Example 13.": "piecewise",
+"The piecewise function f(x) = x² (x≥0) and x (x<0) is continuous.": "piecewise",
+"If scalar λ = -1, the continuity of f ensures continuity of -f.": "concept",
+"The composite function f(x) = sin(x²) is continuous for all real x.": "graph",
+"The composite function f(x) = cos(x²) is a continuous real function.": "graph",
+"The function f(x) = |cos x| is continuous as a composition of continuous functions.": "graph",
+"The function f(x) = sin|x| is continuous at every point in its domain.": "graph",
+"Function f(x) = (k cos x)/(π – 2x) for x ≠ π/2 is continuous at π/2 if f(π/2)=3.": "concept",
+"Function f(x) defined as kx + 1 (x ≤ π) and cos x (x > π) is piecewise.": "piecewise",
+"The function f(x) = |x| – |x + 1| is analyzed for potential points of discontinuity.": "concept",
+"NCERT Mathematics Class XII text reference: Reprint 2026-27, Page 118.": "photo:textbook page"
+}
+}

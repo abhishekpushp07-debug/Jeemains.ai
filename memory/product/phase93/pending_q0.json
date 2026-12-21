@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-21T11:01:14.032349+00:00",
+ "bucket": "match-jee-chem (the $4.03 carried from Physics)",
+ "items": [
+  {
+   "set_id": "mf-wc-phy11-lom-v3-111",
+   "target": "anchor",
+   "from": "taction = treac",
+   "to": "Action-reaction timing",
+   "why": "garbled anchor (t_action = t_reaction plainified + truncated); 't(action) = t(reaction)' misses the circle at 340 (fits the square) - concept form from the card gist 'Action and reaction occur at the exact same instant'",
+   "republish": true,
+   "check_facts": [
+    "No time lag exists",
+    "Labels are arbitrary"
+   ],
+   "fits": true,
+   "circle": true
+  },
+  {
+   "set_id": "md-wc-phy11-lom-08",
+   "target": "md-wc-phy11-lom-08.f1",
+   "from": "Upward accel ↑: N = m(g + a)",
+   "to": "a upward: N = m(g + a)",
+   "why": "truncated word 'accel'",
+   "fits": true,
+   "circle": null
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-055",
+   "target": "mf-wc-phy11-miasl-v3-055.f2",
+   "from": "Accel: non−inertial frame",
+   "to": "B accelerates: non-inertial",
+   "why": "truncated word 'Accel'",
+   "fits": true,
+   "circle": null
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-181",
+   "target": "mf-wc-chem12-hah-v3-181.f2",
+   "from": "Cause: Fragmented C-chains",
+   "to": "Result: C-chain fragments",
+   "why": "root 21 Dec: fragmentation is the result, not the cause (quote: 'often leads to the fragmentation of the carbon chain')"
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-072",
+   "target": "mf-wc-chem12-hah-v3-072.f3",
+   "from": "m-NO₂C₆H₄Cl T: 623 K",
+   "to": "m-Nitro: needs 623 K",
+   "why": "root 21 Dec: readable form from the same quote"
+  }
+ ],
+ "note": "mf-wc-phy12-es-v3-018 'Στanticlock = Στclock' handled by the $0 glued-subscript canon -> 'Στ(anticlock) = Στ(clock)' (root example), dropped from the Pro queue"
+}

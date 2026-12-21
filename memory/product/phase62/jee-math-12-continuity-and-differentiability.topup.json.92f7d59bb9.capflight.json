@@ -1,0 +1,111 @@
+{
+"specs": {
+"Graph 5.9 compares growth rates of $y = x, x^2, x^3, x^4$, and $y = 10^x$.": {
+"family": "fplot",
+"f": [
+"x",
+"x**4",
+"10**x"
+],
+"x": [
+0,
+2
+],
+"caption": "Comparison of growth rates: x, x^4, and 10^x"
+},
+"$f(x) = 1 (x \\neq 0), f(0) = 2$ is discontinuous at $x=0$ because $f(0)=2$.": {
+"family": "piecewise",
+"left": "1",
+"right": "1",
+"a": 0,
+"at": 2,
+"caption": "Discontinuity at x=0 where f(0)=2 and limit is 1"
+},
+"Fig 5.4 displays the graph of the piecewise function discussed in Example 10.": {
+"family": "piecewise",
+"left": "x + 2",
+"right": "x - 2",
+"a": 1,
+"at": 3,
+"caption": "Graph of piecewise function from Example 10"
+},
+"The function $f(x) = x^2$ for $x \\geq 0$ and $x$ for $x < 0$ is continuous.": {
+"family": "piecewise",
+"left": "x",
+"right": "x**2",
+"a": 0,
+"at": 0,
+"caption": "Continuous piecewise function joining x and x^2 at x=0"
+},
+"The function $f(x) = |x| - |x + 1|$ is analyzed for potential points of discontinuity.": {
+"family": "fplot",
+"f": "abs(x) - abs(x + 1)",
+"x": [
+-3,
+2
+],
+"caption": "Graph of f(x) = |x| - |x + 1|"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 5,
+"ideas": 25,
+"template_coverage_after": 0.2
+},
+"why": {},
+"figplan": {
+"For $y = 3e^{2x} + 2e^{3x}$, the first derivative $dy/dx$ is $6e^{2x} + 6e^{3x}$.": "fplot",
+"The derivative of $f(x) = \\cos^{-1}(\\sin x)$ is identically $-1$.": "concept",
+"The function $f(x) = \\sin^{-1}[2^{x+1} / (1 + 4^x)]$ is defined for all real numbers $x$.": "invtrig",
+"The derivative of $f(x) = \\sin^{-1}[2^{x+1} / (1 + 4^x)]$ is $(2^{x+1} \\log 2) / (1 + 4^x)$.": "invtrig",
+"For $x = a^{t + 1/t}$ and $y = (t + 1/t)^a$, derivatives are defined for $t \\neq 0$.": "concept",
+"The derivative of $\\sin^2 x$ with respect to $e^{\\cos x}$ is $-2 \\cos x / e^{\\cos x}$.": "fplot",
+"If $e^y(x + 1) = 1$, then the second derivative $d^2y/dx^2$ equals $(dy/dx)^2$.": "concept",
+"The function $f(x) = \\sin^{-1}(x\\sqrt{x})$ is defined on the interval $0 \\leq x \\leq 1$.": "concept",
+"For $y = 12(1 - \\cos t)$ and $x = 10(t - \\sin t)$, $dy/dx$ exists for $|t| < \\pi/2$.": "concept",
+"If $x = a(\\theta + \\sin \\theta)$ and $y = a(1 - \\cos \\theta)$, then $dx/d\\theta = a(1 + \\cos \\theta)$.": "concept",
+"Parametric functions $x$ and $y$ involve $\\sin^3 t$, $\\cos^3 t$, and $\\sqrt{\\cos 2t}$ in Exercise 7.": "concept",
+"Logarithmic differentiation is required for the product $f(x) = (1+x)(1+x^2)(1+x^4)(1+x^8)$ in Exercise 5.5.": "concept",
+"Graph 5.9 compares growth rates of $y = x, x^2, x^3, x^4$, and $y = 10^x$.": "fplot",
+"Theorem 5 (1) states the derivative of $e^x$ with respect to $x$ is $e^x$.": "concept",
+"Using the chain rule, the derivative of $e^{-x}$ is calculated as $-e^{-x}$.": "concept",
+"The derivative of $e^{\\cos x}$ is $-\\sin x \\cdot e^{\\cos x}$ via chain rule.": "concept",
+"Table 5.3: The derivative of the power function $f(x) = x^n$ is $f'(x) = nx^{n-1}$.": "concept",
+"For $f(x) = |x|$ at $x=0$, the left-derivative is $-1$ and right-derivative is $1$.": "concept",
+"In Exercise 5.3, $y = \\cos^{-1}((1 - x^2)/(1 + x^2))$ is studied for $0 < x < 1$.": "concept",
+"In Exercise 5.3, $y = \\sin^{-1}(2x\\sqrt{1 - x^2})$ is studied for $-1/\\sqrt{2} < x < 1/\\sqrt{2}$.": "invtrig",
+"$f(x) = 1 (x \\neq 0), f(0) = 2$ is discontinuous at $x=0$ because $f(0)=2$.": "piecewise",
+"For the reciprocal function $f(x) = 1/x$, if $c \\neq 0$, then $f(c) = 1/c$.": "graph",
+"Table 5.1: For $f(x)=1/x$, if $x = 1$, then $f(x) = 1$.": "concept",
+"Table 5.1: For $f(x)=1/x$, if $x = 0.3$, then $f(x) \\approx 3.333$.": "concept",
+"Table 5.1: For $f(x)=1/x$, if $x = 0.2$, then $f(x) = 5$.": "graph",
+"Table 5.1: For $f(x)=1/x$, if $x = 0.1$ ($10^{-1}$), then $f(x) = 10$.": "graph",
+"Table 5.1: For $f(x)=1/x$, if $x = 0.01$ ($10^{-2}$), then $f(x) = 100$.": "graph",
+"Table 5.1: For $f(x)=1/x$, if $x = 10^{-n}$, then $f(x) = 10^n$.": "graph",
+"Table 5.2: For $f(x)=1/x$, if $x = -1$, then $f(x) = -1$.": "graph",
+"Table 5.2: For $f(x)=1/x$, if $x = -0.3$, then $f(x) \\approx -3.333$.": "graph",
+"Table 5.2: For $f(x)=1/x$, if $x = -0.2$, then $f(x) = -5$.": "graph",
+"Table 5.2: For $f(x)=1/x$, if $x = -10^{-1}$, then $f(x) = -10$.": "graph",
+"Table 5.2: For $f(x)=1/x$, if $x = -10^{-2}$, then $f(x) = -10^2$.": "graph",
+"Table 5.2: For $f(x)=1/x$, if $x = -10^{-3}$, then $f(x) = -10^3$.": "graph",
+"Table 5.2: For $f(x)=1/x$, if $x = -10^{-n}$, then $f(x) = -10^n$.": "graph",
+"Fig 5.4 displays the graph of the piecewise function discussed in Example 10.": "piecewise",
+"Fig 5.5 displays the graph of the piecewise function discussed in Example 11.": "piecewise",
+"Fig 5.6 displays the graph of the piecewise function discussed in Example 12.": "piecewise",
+"Fig 5.7 displays the graph of the piecewise function discussed in Example 13.": "piecewise",
+"The function $f(x) = x^2$ for $x \\geq 0$ and $x$ for $x < 0$ is continuous.": "piecewise",
+"Theorem 1: If $f$ and $g$ are continuous at $c$, their product $f \\cdot g$ is continuous.": "concept",
+"If $\\lambda = -1$, the continuity of $f$ implies that $-f$ is also continuous.": "concept",
+"The composite function $f(x) = \\sin(x^2)$ is continuous everywhere on its domain.": "fplot",
+"The composite function $f(x) = \\cos(x^2)$ is continuous everywhere on its domain.": "fplot",
+"The composite function $f(x) = |\\cos x|$ is continuous everywhere on its domain.": "fplot",
+"The composite function $f(x) = \\sin|x|$ is continuous everywhere on its domain.": "fplot",
+"The function $f(x) = (k \\cos x)/(\\pi - 2x)$ for $x \\neq \\pi/2$ and $3$ at $\\pi/2$.": "limit",
+"The function $f(x) = kx + 1$ for $x \\leq \\pi$ and $\\cos x$ for $x > \\pi$.": "concept",
+"The function $f(x) = |x| - |x + 1|$ is analyzed for potential points of discontinuity.": "fplot",
+"Content source: Reprint 2026-27 MATHEMATICS textbook, page 118.": "photo:textbook page"
+}
+}

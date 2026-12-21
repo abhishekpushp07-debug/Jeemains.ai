@@ -1,0 +1,6098 @@
+{
+ "at": "2026-12-21T13:12:42.685293+00:00",
+ "chapter": "jee-chem-11-structure-of-atom",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-11-structure-of-atom",
+  "skipped_by_model": 1,
+  "traps": 3,
+  "traps_verified": 3,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH nlˣ notation",
+   "about 5 km [teaches] (pro): Missing context of the cricket ball analogy",
+   "Total Nodes = n − 1 [teaches] (pro): Pure algebraic restatement of the anchor",
+   "Nodes are of two types [teaches] (pro): Missing what the two types are",
+   "Z increases faster than σ [teaches] (pro): Missing condition (across a period)",
+   "Zeff increases [teaches] (pro): Missing condition (across a period)",
+   "Zeff increases very slowly [teaches] (pro): Missing condition (down a group)",
+   "Path: straight line [this_anchor] (pro): Property of the rays, not specifically the isolated electron",
+   "Mass: 9.109 × 10⁻³¹ kg [this_anchor] (pro): Mass is an intrinsic property better under Electron",
+   "E ≈ 1240 / λ (nm) [correct/entailed/teaches] (pro): Missing condition (E must be in eV)",
+   "W₀: Work Function [teaches] (pro): It is merely a label for a variable",
+   "Intensity ∝ electron count [correct/teaches] (pro): Missing the critical condition that ν > ν₀.",
+   "Total nodes = n − 1 [this_anchor] (pro): Belongs strictly under the total nodes formula.",
+   "n(outer­most) > n(inner) [teaches] (pro): Too compact to teach the removal rule independently"
+  ],
+  "lint_examples": [
+   "Charge carried by ions: label_tile",
+   "Detected by ZnS screen: label_tile",
+   "Possess kinetic energy: label_tile",
+   "Static model: label_tile",
+   "Mass in Nucleus: label_tile",
+   "Circular orbits: label_tile",
+   "E and B perpen­dicular: label_tile",
+   "Travels through vacuum: label_tile",
+   "ANCHOR ν = 1/λ: worked_calc",
+   "UV: ν ≈ 10¹⁶ Hz: ascii_subscript",
+   "ν: Radio < IR < UV: ascii_subscript",
+   "Absorbs all frequencies: label_tile",
+   "Violet bends most: label_tile",
+   "Unique for every element: label_tile",
+   "Proves energy quantization: label_tile",
+   "Dark lines, bright background: label_tile",
+   "RH = 109677 cm⁻¹: ascii_subscript",
+   "Occurs in discrete jumps: label_tile",
+   "RH = 2.18 × 10⁻¹⁸ J: ascii_subscript",
+   "Eₙ = −13.6 Z²/n² eV: ascii_subscript",
+   "I.E. = |E(ground)|: abbrev",
+   "Fastest in ground state: label_tile",
+   "Dual nature of matter: label_tile",
+   "Universal to moving matter: label_tile",
+   "ANCHOR mₛ = ± 1/2: worked_calc",
+   "Based on Pauli Principle: label_tile",
+   "Spherically symmetrical: label_tile",
+   "Dumbbell shaped: label_tile",
+   "Nodal plane at nucleus: label_tile",
+   "Lower (n + l) fills first: label_tile",
+   "Fill lowest energy first: label_tile",
+   "Unique quantum numbers: label_tile",
+   "Fill singly first: label_tile",
+   "Use parallel spins: label_tile",
+   "Lowers atom energy: label_tile",
+   "Overrides Aufbau rule: label_tile",
+   "Symmetrical charge cloud: label_tile",
+   "Use PRECEDING noble gas: label_tile",
+   "μ = √(n(n + 2)) BM: ascii_subscript",
+   "Attracted to field: label_tile",
+   "All electrons paired: label_tile",
+   "Feebly repelled: label_tile",
+   "B field lifts it: label_tile",
+   "Basis of Hund's rule: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 35,
+   "anchor_worked_calc": 2,
+   "fact_ascii_subscript": 6,
+   "fact_abbrev": 1
+  },
+  "reject": {
+   "quote_not_verbatim": 14,
+   "under_2_after_lint": 17,
+   "under_2_after_gates": 6,
+   "no_source_card": 3,
+   "anchor_glyph": 1,
+   "verifier_teaches": 10,
+   "under_2_after_verify": 5,
+   "verifier_this_anchor": 3,
+   "verifier_correct": 2,
+   "verifier_entailed": 1
+  },
+  "trap_sources": {
+   "writer": 1,
+   "rf": 1,
+   "card": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-chem11-soa-v3-019",
+    "fact": "E ≈ 1240 / λ (nm)",
+    "quote": "For λ in nm, E (in eV) ≈ 1240 / λ. This is extremely useful",
+    "why": "Missing condition (E must be in eV)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-soa-v3-023",
+    "fact": "Intensity ∝ electron count",
+    "quote": "the number of photoelectrons ejected per second is directly proportional to the intensity",
+    "why": "Missing the critical condition that ν > ν₀.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 20,
+   "canon": 1
+  },
+  "facts_checked": 128,
+  "escalated": 128,
+  "escalate_why": {
+   "all_pro": 128
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 115,
+  "struct_sets": 3,
+  "writer_cards": 76,
+  "writer_skips": [
+   {
+    "card": "wc-chem11-soa-v3-074",
+    "why": "Redundant: Cr covered in c6."
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem11-soa-v3-009",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-009",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-009",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-058",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-058",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-064",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-064",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-064",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-003",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-004",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-005",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-007",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-010",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-010",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-011",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-011",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-013",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-014",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-018",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-018",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-019",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-019",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-020",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-020",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-021",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-021",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-022",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-023",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-023",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-023",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-024",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-024",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-024",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-025",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-025",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-026",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-028",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-028",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-028",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-029",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-035",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-036",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-036",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-056",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-056",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-057",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-059",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-061",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-061",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-062",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-063",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-065",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-066",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-072",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-075",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-077",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-078",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-078",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-078",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-078",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-079",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-080",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-081",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-soa-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 1,
+  "circle_misfit": 4,
+  "live_cards": 80,
+  "pilot_cards": 0,
+  "eligible": 79,
+  "skipped": 1,
+  "skip_reasons": {
+   "worked_example": 1
+  },
+  "drafted_sets": 52,
+  "traps_proposed": 5,
+  "qa": 2,
+  "accepted_sets": 47,
+  "spent": 0.4728,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem11-soa-v3-009",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Scale of the Atom vs. Nucleus",
+    "level": 20,
+    "why": "The nucleus is much smaller than the atom, occupying a negligible fraction of the total volume."
+   },
+   "level": 20,
+   "level_reason": "from the card's own fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-009.f1",
+     "text": "Atom ≈ 10⁻¹⁰ m",
+     "peek": "Atom ≈ 10⁻¹⁰ m; Nucleus ≈ 10⁻¹⁵ m",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Atom ≈ 10⁻¹⁰ m; Nucleus ≈ 10⁻¹⁵ m",
+     "source_card_id": "wc-chem11-soa-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-009.f2",
+     "text": "Nucleus ≈ 10⁻¹⁵ m",
+     "peek": "Atom ≈ 10⁻¹⁰ m; Nucleus ≈ 10⁻¹⁵ m",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Atom ≈ 10⁻¹⁰ m; Nucleus ≈ 10⁻¹⁵ m",
+     "source_card_id": "wc-chem11-soa-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-009"
+   ],
+   "source_quotes": [
+    "Atom ≈ 10⁻¹⁰ m; Nucleus ≈ 10⁻¹⁵ m",
+    "Atom ≈ 10⁻¹⁰ m; Nucleus ≈ 10⁻¹⁵ m"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The nucleus is much smaller than the atom, occupying a negligible fraction of the total volume."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-001",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Faraday’s Laws",
+    "level": 20,
+    "why": "Establishes a quantitative link between charge passed and mass of substance deposited."
+   },
+   "level": 20,
+   "level_reason": "Introductory concepts connecting electrochemistry and atomic nature.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-001.f1",
+     "text": "Electricity: particulate",
+     "peek": "Electricity is not a continuous fluid but possessed a particulate nature.",
+     "level": 15,
+     "level_reason": "Fundamental historical conclusion of Faraday's experiments.",
+     "type": "consequence",
+     "source_quote": "electricity was not a continuous fluid but possessed a particulate nature.",
+     "source_card_id": "wc-chem11-soa-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-001.f2",
+     "text": "Link: charge and mass",
+     "peek": "Link between the amount of electricity passed and the mass of substance deposited.",
+     "level": 10,
+     "level_reason": "Core definition of the quantitative relationship.",
+     "type": "consequence",
+     "source_quote": "link between the amount of electricity passed and the mass of substance deposited",
+     "source_card_id": "wc-chem11-soa-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-001"
+   ],
+   "source_quotes": [
+    "electricity was not a continuous fluid but possessed a particulate nature.",
+    "link between the amount of electricity passed and the mass of substance deposited"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Establishes a quantitative link between charge passed and mass of substance deposited."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-002",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Cathode rays",
+    "level": 25,
+    "why": "The experimental origin of the discovery of electrons."
+   },
+   "level": 25,
+   "level_reason": "Basics of subatomic particle experimentation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-002.f1",
+     "text": "Source: Cathode (−)",
+     "peek": "These particles originate at the negative electrode (cathode).",
+     "level": 10,
+     "level_reason": "Basic definition of the ray direction.",
+     "type": "site",
+     "source_quote": "particles originate at the negative electrode (cathode) and travel toward the positive",
+     "source_card_id": "wc-chem11-soa-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-002.f2",
+     "text": "Needs low P, high V",
+     "peek": "Current flows at very low pressures and very high voltages (approx 10 kV).",
+     "level": 30,
+     "level_reason": "Standard experimental conditions for discharge.",
+     "type": "condition",
+     "source_quote": "at very low pressures (high vacuum) and very high voltages (approx 10 kV)",
+     "source_card_id": "wc-chem11-soa-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "ray_types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-002"
+   ],
+   "source_quotes": [
+    "particles originate at the negative electrode (cathode) and travel toward the positive",
+    "at very low pressures (high vacuum) and very high voltages (approx 10 kV)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The experimental origin of the discovery of electrons."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-005",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Neutron",
+    "level": 30,
+    "why": "Neutral nucleon that provides nuclear stability."
+   },
+   "level": 30,
+   "level_reason": "Discovery and properties of the third fundamental particle.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-005.f1",
+     "text": "Mass ≈ Proton mass",
+     "peek": "These particles had a mass nearly identical to that of a proton.",
+     "level": 15,
+     "level_reason": "Comparison of fundamental particle masses.",
+     "type": "value",
+     "source_quote": "particles had a mass nearly identical to that of a proton.",
+     "source_card_id": "wc-chem11-soa-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-005.f2",
+     "text": "Absent in Protium (¹H)",
+     "peek": "Neutrons are found in all nuclei except ordinary hydrogen (Protium).",
+     "level": 40,
+     "level_reason": "Important exception to general atomic structure.",
+     "type": "condition",
+     "source_quote": "found in all nuclei except ordinary hydrogen (Protium).",
+     "source_card_id": "wc-chem11-soa-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-005.f3",
+     "text": "Neutral: no deflection",
+     "peek": "Radiation was not deflected by electric or magnetic fields, proving it neutral.",
+     "level": 20,
+     "level_reason": "Defining characteristic of the neutron.",
+     "type": "consequence",
+     "source_quote": "not deflected by electric or magnetic fields, proving it was neutral.",
+     "source_card_id": "wc-chem11-soa-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-005"
+   ],
+   "source_quotes": [
+    "particles had a mass nearly identical to that of a proton.",
+    "found in all nuclei except ordinary hydrogen (Protium).",
+    "not deflected by electric or magnetic fields, proving it was neutral."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Neutral nucleon that provides nuclear stability."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-006",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Thomson Model",
+    "level": 40,
+    "why": "The first atomic model describing neutrality and electron embedding."
+   },
+   "level": 40,
+   "level_reason": "Early theoretical framework for atomic structure.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-006.f1",
+     "text": "Radius ≈ 10⁻¹⁰ m",
+     "peek": "Visualizes the atom as a sphere of radius approximately 10⁻¹⁰ m.",
+     "level": 15,
+     "level_reason": "Geometric scale of the model.",
+     "type": "value",
+     "source_quote": "visualizes the atom as a sphere of radius approximately 10⁻¹⁰ m.",
+     "source_card_id": "wc-chem11-soa-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-006.f2",
+     "text": "Mass: uniform spread",
+     "peek": "Assumed that the mass of the atom was uniformly distributed across the sphere.",
+     "level": 45,
+     "level_reason": "Critical assumption that led to its eventual failure.",
+     "type": "condition",
+     "source_quote": "assumed that the mass of the atom was uniformly distributed across the sphere.",
+     "source_card_id": "wc-chem11-soa-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "atomic_models",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-006"
+   ],
+   "source_quotes": [
+    "visualizes the atom as a sphere of radius approximately 10⁻¹⁰ m.",
+    "assumed that the mass of the atom was uniformly distributed across the sphere."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The first atomic model describing neutrality and electron embedding."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-007",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Gold Foil Experiment",
+    "level": 35,
+    "why": "The experiment that discovered the atomic nucleus."
+   },
+   "level": 35,
+   "level_reason": "Experimental setup for nuclear discovery.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-007.f1",
+     "text": "Target: 100 nm Gold",
+     "peek": "Alpha particles bombarded a thin gold foil of thickness ~100 nm.",
+     "level": 25,
+     "level_reason": "Specific parameters of the target material.",
+     "type": "site",
+     "source_quote": "thin gold foil of thickness ~100 nm.",
+     "source_card_id": "wc-chem11-soa-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-007.f2",
+     "text": "Bullets: α-particles",
+     "peek": "Directed a stream of high-energy α-particles (He²⁺ ions) at a foil.",
+     "level": 15,
+     "level_reason": "Identity of the probe particles used.",
+     "type": "other",
+     "source_quote": "directed a stream of high-energy α-particles (He²⁺ ions) from a radioactive source",
+     "source_card_id": "wc-chem11-soa-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-007.f3",
+     "text": "Scintil­lations: ZnS",
+     "peek": "ZnS screen placed to detect scattered particles via tiny flashes of light.",
+     "level": 30,
+     "level_reason": "The mechanism of observation/detection.",
+     "type": "other",
+     "source_quote": "detect scattered particles via tiny flashes of light (scintillations).",
+     "source_card_id": "wc-chem11-soa-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-007"
+   ],
+   "source_quotes": [
+    "thin gold foil of thickness ~100 nm.",
+    "directed a stream of high-energy α-particles (He²⁺ ions) from a radioactive source",
+    "detect scattered particles via tiny flashes of light (scintillations)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The experiment that discovered the atomic nucleus."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-010",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = Z + n",
+    "level": 20,
+    "why": "Relates mass number, atomic number, and neutron count."
+   },
+   "level": 20,
+   "level_reason": "Basic definitions of atomic species.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-010.f1",
+     "text": "Isotopes: same Z",
+     "peek": "Isotopes are atoms of the same element that contain different numbers of neutrons.",
+     "level": 15,
+     "level_reason": "Standard definition of isotopes.",
+     "type": "condition",
+     "source_quote": "Isotopes are atoms of the same element that contain different numbers of neutrons",
+     "source_card_id": "wc-chem11-soa-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-010.f2",
+     "text": "Isobars: same A",
+     "peek": "Isobars are atoms of different elements that have the same total mass numbers.",
+     "level": 25,
+     "level_reason": "Comparison between isobar and isotope criteria.",
+     "type": "condition",
+     "source_quote": "isobars are atoms of different elements that happen to have the same total number of nucleons",
+     "source_card_id": "wc-chem11-soa-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-010.f3",
+     "text": "Same Z: same chemistry",
+     "peek": "Because they have the same electron count, isotopes exhibit nearly identical chemical behavior.",
+     "level": 40,
+     "level_reason": "Practical consequence for isotope chemistry.",
+     "type": "consequence",
+     "source_quote": "Because they have the same electron count, isotopes exhibit nearly identical chemical behavior.",
+     "source_card_id": "wc-chem11-soa-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-010"
+   ],
+   "source_quotes": [
+    "Isotopes are atoms of the same element that contain different numbers of neutrons",
+    "isobars are atoms of different elements that happen to have the same total number of nucleons",
+    "Because they have the same electron count, isotopes exhibit nearly identical chemical behavior."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates mass number, atomic number, and neutron count."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-011",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "a = v²/r",
+    "level": 55,
+    "why": "Explains why classical orbits imply continuous acceleration."
+   },
+   "level": 55,
+   "level_reason": "Critique of classical physics in atomic domains.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-011.f1",
+     "text": "Charge a → Radiation",
+     "peek": "Any accelerated charged particle must emit electromagnetic radiation.",
+     "level": 50,
+     "level_reason": "Application of Maxwell's theory to orbits.",
+     "type": "cause",
+     "source_quote": "any accelerated charged particle must emit electromagnetic radiation.",
+     "source_card_id": "wc-chem11-soa-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-011.f2",
+     "text": "Collapse in ~10⁻⁸ s",
+     "peek": "Electron should spiral into the nucleus within approximately 10⁻⁸ seconds.",
+     "level": 60,
+     "level_reason": "Theoretical prediction of Rutherford model instability.",
+     "type": "consequence",
+     "source_quote": "spiral into the nucleus within approximately 10⁻⁸ seconds, leading to total atomic collapse.",
+     "source_card_id": "wc-chem11-soa-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-011"
+   ],
+   "source_quotes": [
+    "any accelerated charged particle must emit electromagnetic radiation.",
+    "spiral into the nucleus within approximately 10⁻⁸ seconds, leading to total atomic collapse."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why classical orbits imply continuous acceleration."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-013",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "c = λν",
+    "level": 25,
+    "why": "Constant speed of light in a vacuum across all wavelengths."
+   },
+   "level": 25,
+   "level_reason": "Basic wave properties and constants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-013.f1",
+     "text": "c = 3.0 × 10⁸ m s⁻¹",
+     "peek": "In a vacuum, all electromagnetic waves travel at the same speed, 3.0 × 10⁸ m s⁻¹.",
+     "level": 10,
+     "level_reason": "Fundamental constant of nature.",
+     "type": "value",
+     "source_quote": "all electromagnetic waves travel at the same speed, 3.0 × 10⁸ m s–1",
+     "source_card_id": "wc-chem11-soa-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-013.f2",
+     "text": "Changes in medium",
+     "peek": "Speed is invariant in a vacuum, but it changes when entering a medium like glass.",
+     "level": 35,
+     "level_reason": "Condition for refractive index effects.",
+     "type": "condition",
+     "source_quote": "invariant in a vacuum, it changes when the radiation enters a medium like glass",
+     "source_card_id": "wc-chem11-soa-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-013"
+   ],
+   "source_quotes": [
+    "all electromagnetic waves travel at the same speed, 3.0 × 10⁸ m s–1",
+    "invariant in a vacuum, it changes when the radiation enters a medium like glass"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Constant speed of light in a vacuum across all wavelengths."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-014",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "c = ν λ",
+    "level": 15,
+    "why": "Fundamental link between a wave's speed, frequency, and wavelength."
+   },
+   "level": 15,
+   "level_reason": "Initial concept in Atomic Structure; relates light properties",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-014.f1",
+     "text": "c = 3 × 10⁸ m/s",
+     "peek": "The speed of light c in a vacuum is approximately 3 × 10⁸ m/s",
+     "level": 10,
+     "level_reason": "Basic constant for electromagnetic radiation",
+     "type": "value",
+     "source_quote": "As λ decreases, ν must increase to keep the product constant at 3 × 10⁸ m/s.",
+     "source_card_id": "wc-chem11-soa-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-014.f2",
+     "text": "Unit of ν: s⁻¹ or Hz",
+     "peek": "Frequency (ν) is measured in units of Hertz (Hz) or inverse seconds (s⁻¹)",
+     "level": 15,
+     "level_reason": "Standard SI unit for frequency",
+     "type": "unit",
+     "source_quote": "Frequency (ν) is the count of wave crests passing a fixed point per second, measured in Hertz (Hz or s⁻¹).",
+     "source_card_id": "wc-chem11-soa-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-014.f3",
+     "text": "λ: dist. between crests",
+     "peek": "Wavelength (λ) is defined as the distance between two consecutive wave crests",
+     "level": 5,
+     "level_reason": "Fundamental definition of wavelength",
+     "type": "other",
+     "source_quote": "Wavelength (λ) is the distance between consecutive crests.",
+     "source_card_id": "wc-chem11-soa-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-014"
+   ],
+   "source_quotes": [
+    "As λ decreases, ν must increase to keep the product constant at 3 × 10⁸ m/s.",
+    "Frequency (ν) is the count of wave crests passing a fixed point per second, measured in Hertz (Hz or s⁻¹).",
+    "Wavelength (λ) is the distance between consecutive crests."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental link between a wave's speed, frequency, and wavelength."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-017",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Visible light",
+    "level": 15,
+    "why": "The small slice of the EM spectrum detectable by the human eye."
+   },
+   "level": 15,
+   "level_reason": "Core knowledge for atomic spectra",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-017.f1",
+     "text": "ν ≈ 10¹⁵ Hz",
+     "peek": "The frequency of visible light is approximately 10¹⁵ Hz",
+     "level": 20,
+     "level_reason": "Scale of visible radiation frequency",
+     "type": "value",
+     "source_quote": "Visible light is a narrow band of the EM spectrum around 10¹⁵ Hz.",
+     "source_card_id": "wc-chem11-soa-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-017.f2",
+     "text": "Violet: λ ≈ 400 nm",
+     "peek": "Violet light is at the short wavelength end of the visible spectrum",
+     "level": 10,
+     "level_reason": "Characteristic wavelength of violet",
+     "type": "value",
+     "source_quote": "extends from violet light (λ ≈ 400 nm) to red light (λ ≈ 750 nm).",
+     "source_card_id": "wc-chem11-soa-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-017"
+   ],
+   "source_quotes": [
+    "Visible light is a narrow band of the EM spectrum around 10¹⁵ Hz.",
+    "extends from violet light (λ ≈ 400 nm) to red light (λ ≈ 750 nm)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The small slice of the EM spectrum detectable by the human eye."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-018",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Black body",
+    "level": 40,
+    "why": "An ideal absorber and emitter of all frequencies of radiation."
+   },
+   "level": 40,
+   "level_reason": "Introduction to the failure of classical physics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-018.f1",
+     "text": "λmax ∝ 1/T",
+     "peek": "The peak emission wavelength shifts to shorter values as temperature increases",
+     "level": 60,
+     "level_reason": "Requires understanding of Wien's displacement (qualitative)",
+     "type": "consequence",
+     "source_quote": "The peak wavelength λmax is inversely proportional to Temperature.",
+     "source_card_id": "wc-chem11-soa-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-018.f2",
+     "text": "Ex: Carbon black",
+     "peek": "Carbon black is a real-world approximation of a black body",
+     "level": 20,
+     "level_reason": "Real-world example of the concept",
+     "type": "example",
+     "source_quote": "Carbon black is a close real-world approximation.",
+     "source_card_id": "wc-chem11-soa-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-018"
+   ],
+   "source_quotes": [
+    "The peak wavelength λmax is inversely proportional to Temperature.",
+    "Carbon black is a close real-world approximation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An ideal absorber and emitter of all frequencies of radiation."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-019",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "E = n h ν",
+    "level": 30,
+    "why": "Planck's relation stating that energy is exchanged in discrete packets."
+   },
+   "level": 30,
+   "level_reason": "Foundation of Quantum Theory and light-matter interaction",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-019.f1",
+     "text": "h = 6.626 × 10⁻³⁴ J s",
+     "peek": "Planck's constant h is 6.626 × 10⁻³⁴ Joule-seconds",
+     "level": 25,
+     "level_reason": "Fundamental constant of quantum mechanics",
+     "type": "value",
+     "source_quote": "E = hν, where h is Planck’s constant (6.626 × 10⁻³⁴ J s).",
+     "source_card_id": "wc-chem11-soa-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-019.f2",
+     "text": "n: must be integer",
+     "peek": "Energy is only exchanged in integral multiples of hν",
+     "level": 45,
+     "level_reason": "Crucial concept of energy quantization",
+     "type": "condition",
+     "source_quote": "A body can emit or absorb energy only in integral multiples of this unit (1hν, 2hν, 3hν...).",
+     "source_card_id": "wc-chem11-soa-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-019"
+   ],
+   "source_quotes": [
+    "E = hν, where h is Planck’s constant (6.626 × 10⁻³⁴ J s).",
+    "A body can emit or absorb energy only in integral multiples of this unit (1hν, 2hν, 3hν...)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Planck's relation stating that energy is exchanged in discrete packets."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-020",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Photo­electric effect",
+    "level": 40,
+    "why": "Evidence for the particle-like behavior of electromagnetic radiation."
+   },
+   "level": 40,
+   "level_reason": "Core experimental evidence for photons",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-020.f1",
+     "text": "No time lag in emission",
+     "peek": "Electrons are ejected from the metal surface immediately upon irradiation",
+     "level": 40,
+     "level_reason": "Evidence against wave-based energy buildup",
+     "type": "condition",
+     "source_quote": "Key observations include the lack of any time lag between irradiation and emission",
+     "source_card_id": "wc-chem11-soa-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-020.f2",
+     "text": "Needs ν > ν₀",
+     "peek": "Electron ejection only occurs if the light frequency is above a threshold",
+     "level": 35,
+     "level_reason": "Basic requirement for the effect to occur",
+     "type": "condition",
+     "source_quote": "electron ejection only occurs above a specific threshold frequency.",
+     "source_card_id": "wc-chem11-soa-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-020.f3",
+     "text": "Kmax depends on ν",
+     "peek": "The maximum kinetic energy of photoelectrons depends only on light frequency",
+     "level": 50,
+     "level_reason": "Key experimental observation of the effect",
+     "type": "consequence",
+     "source_quote": "experiments showed it depends only on frequency.",
+     "source_card_id": "wc-chem11-soa-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "photo-effect",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-020"
+   ],
+   "source_quotes": [
+    "Key observations include the lack of any time lag between irradiation and emission",
+    "electron ejection only occurs above a specific threshold frequency.",
+    "experiments showed it depends only on frequency."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Evidence for the particle-like behavior of electromagnetic radiation."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-021",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W₀ = h ν₀",
+    "level": 40,
+    "why": "Minimum energy required to liberate an electron from a metal."
+   },
+   "level": 40,
+   "level_reason": "Specific parameters of the photoelectric effect",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-021.f1",
+     "text": "λ > λ₀: no emission",
+     "peek": "No electrons are ejected if the incident wavelength is greater than the threshold",
+     "level": 65,
+     "level_reason": "Trap: higher λ means lower energy",
+     "type": "condition",
+     "source_quote": "Threshold wavelength λ₀ = hc / W₀. If λ > λ₀, no emission occurs",
+     "source_card_id": "wc-chem11-soa-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-021.f2",
+     "text": "Cs: low work function",
+     "peek": "Cesium has a low work function, making it ideal for photoelectric use",
+     "level": 35,
+     "level_reason": "Specific chemical example of the property",
+     "type": "example",
+     "source_quote": "Metals like Cesium have low work functions, making them ideal for photoelectric cells.",
+     "source_card_id": "wc-chem11-soa-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "photo-effect",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-021"
+   ],
+   "source_quotes": [
+    "Threshold wavelength λ₀ = hc / W₀. If λ > λ₀, no emission occurs",
+    "Metals like Cesium have low work functions, making them ideal for photoelectric cells."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Minimum energy required to liberate an electron from a metal."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-022",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Kmax = hν − hν₀",
+    "level": 50,
+    "why": "Einstein's equation for conservation of energy in photoemission."
+   },
+   "level": 50,
+   "level_reason": "Standard calculation for entrance exam physics/chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-022.f1",
+     "text": "Slope of plot is h",
+     "peek": "A plot of Kmax vs frequency has a slope equal to Planck's constant",
+     "level": 75,
+     "level_reason": "Graphical interpretation of Einstein's equation",
+     "type": "consequence",
+     "source_quote": "The slope of a plot of Kmax versus frequency is always Planck's constant h, regardless of the metal",
+     "source_card_id": "wc-chem11-soa-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-022.f2",
+     "text": "1-to-1 interaction",
+     "peek": "One photon interacts with exactly one electron during the effect",
+     "level": 45,
+     "level_reason": "Fundamental physical mechanism",
+     "type": "condition",
+     "source_quote": "It is a 1-to-1 interaction with no energy sharing.",
+     "source_card_id": "wc-chem11-soa-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-022.f3",
+     "text": "Kmax: excess energy",
+     "peek": "Kmax is the kinetic energy left over after the electron escapes the metal",
+     "level": 40,
+     "level_reason": "Definition of Kmax in this context",
+     "type": "other",
+     "source_quote": "Kmax is only the excess energy after escaping the metal.",
+     "source_card_id": "wc-chem11-soa-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "photo-effect",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-022"
+   ],
+   "source_quotes": [
+    "The slope of a plot of Kmax versus frequency is always Planck's constant h, regardless of the metal",
+    "It is a 1-to-1 interaction with no energy sharing.",
+    "Kmax is only the excess energy after escaping the metal."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Einstein's equation for conservation of energy in photoemission."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-023",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Intensity vs ν",
+    "level": 50,
+    "why": "Distinguishes how photon count vs photon energy affect photoelectrons."
+   },
+   "level": 50,
+   "level_reason": "Key conceptual distinction for JEE questions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-023.f1",
+     "text": "Kmax: independent of I",
+     "peek": "Maximum kinetic energy does not depend on the intensity of light",
+     "level": 55,
+     "level_reason": "Counter-intuitive classical physics trap",
+     "type": "consequence",
+     "source_quote": "intensity has absolutely no effect on the kinetic energy of the electrons.",
+     "source_card_id": "wc-chem11-soa-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-023.f2",
+     "text": "ν determines Kmax",
+     "peek": "The speed (kinetic energy) of electrons is determined by the light frequency",
+     "level": 50,
+     "level_reason": "Key qualitative rule for the effect",
+     "type": "cause",
+     "source_quote": "maximum kinetic energy increases linearly with the frequency of the light.",
+     "source_card_id": "wc-chem11-soa-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "photo-effect",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-023"
+   ],
+   "source_quotes": [
+    "intensity has absolutely no effect on the kinetic energy of the electrons.",
+    "maximum kinetic energy increases linearly with the frequency of the light."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes how photon count vs photon energy affect photoelectrons."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-024",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dual nature of light",
+    "level": 35,
+    "why": "acceptance that light behaves as both waves and particles."
+   },
+   "level": 35,
+   "level_reason": "Conceptual synthesis of earlier topics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-024.f1",
+     "text": "Wave: interference",
+     "peek": "Interference and diffraction demonstrate the wave-like nature of radiation",
+     "level": 40,
+     "level_reason": "Experimental evidence for wave nature",
+     "type": "example",
+     "source_quote": "Phenomena like interference and diffraction can only be explained if light is treated as a wave",
+     "source_card_id": "wc-chem11-soa-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-024.f2",
+     "text": "Particle: photons",
+     "peek": "Black-body radiation and the photoelectric effect require particle-like photons",
+     "level": 40,
+     "level_reason": "Experimental evidence for particle nature",
+     "type": "example",
+     "source_quote": "photoelectric effect require light to be treated as a stream of discrete particles called photons.",
+     "source_card_id": "wc-chem11-soa-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-024.f3",
+     "text": "Linked by p = h / λ",
+     "peek": "Momentum (particle property) and wavelength (wave property) are related by h",
+     "level": 60,
+     "level_reason": "Mathematical bridge between dual properties",
+     "type": "consequence",
+     "source_quote": "Linked by E = hν and p = h/λ.",
+     "source_card_id": "wc-chem11-soa-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-024"
+   ],
+   "source_quotes": [
+    "Phenomena like interference and diffraction can only be explained if light is treated as a wave",
+    "photoelectric effect require light to be treated as a stream of discrete particles called photons.",
+    "Linked by E = hν and p = h/λ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "acceptance that light behaves as both waves and particles."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-025",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Continuous Spectrum",
+    "level": 20,
+    "why": "A gap-free distribution of wavelengths, like VIBGYOR in white light."
+   },
+   "level": 20,
+   "level_reason": "Basic spectroscopic classification",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-025.f1",
+     "text": "No gaps between colors",
+     "peek": "A continuous spectrum has no dark lines or breaks between colors",
+     "level": 20,
+     "level_reason": "Primary identifier of a continuous spectrum",
+     "type": "condition",
+     "source_quote": "Continuous = No gaps. Common for hot solids or high-pressure gases",
+     "source_card_id": "wc-chem11-soa-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-025.f2",
+     "text": "Source: hot solids",
+     "peek": "Hot solids generally produce a continuous spectrum due to overlapping energy levels",
+     "level": 45,
+     "level_reason": "Understanding why certain sources are continuous",
+     "type": "cause",
+     "source_quote": "Common for hot solids or high-pressure gases where many energy levels overlap.",
+     "source_card_id": "wc-chem11-soa-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "spectra-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-025"
+   ],
+   "source_quotes": [
+    "Continuous = No gaps. Common for hot solids or high-pressure gases",
+    "Common for hot solids or high-pressure gases where many energy levels overlap."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A gap-free distribution of wavelengths, like VIBGYOR in white light."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-026",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Line emission spectrum",
+    "level": 20,
+    "why": "Acts as a unique fingerprint to identify elements based on quantized electron energy levels."
+   },
+   "level": 20,
+   "level_reason": "Introduces basic atomic spectroscopy and the concept of quantization.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-026.f1",
+     "text": "Source: Dilute gas phase",
+     "peek": "Atoms of an element in the gas phase emit light only at specific, discrete wavelengths.",
+     "level": 30,
+     "level_reason": "Specific physical state required for line spectra vs continuous.",
+     "type": "condition",
+     "source_quote": "atoms of an element in the gas phase do not produce a continuous spectrum when excited.",
+     "source_card_id": "wc-chem11-soa-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-026.f2",
+     "text": "H: 4 visible Balmer lines",
+     "peek": "Excited Hydrogen gas emits a specific set of four visible lines: red, blue-green, blue-violet, and violet.",
+     "level": 50,
+     "level_reason": "Standard experimental example for Hydrogen.",
+     "type": "example",
+     "source_quote": "Excited Hydrogen gas emits a specific set of four visible lines: red (656 nm), blue-green (486 nm), blue-violet (434 nm), and violet (410 nm).",
+     "source_card_id": "wc-chem11-soa-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "spectra-type",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-026"
+   ],
+   "source_quotes": [
+    "atoms of an element in the gas phase do not produce a continuous spectrum when excited.",
+    "Excited Hydrogen gas emits a specific set of four visible lines: red (656 nm), blue-green (486 nm), blue-violet (434 nm), and violet (410 nm)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Acts as a unique fingerprint to identify elements based on quantized electron energy levels."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-027",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Absorption spectrum",
+    "level": 25,
+    "why": "Shows energy gaps in white light after passing through a substance, revealing its identity."
+   },
+   "level": 25,
+   "level_reason": "Complementary to emission spectra; involves energy level transitions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-027.f1",
+     "text": "hν matches ΔE exactly",
+     "peek": "Energy of the incident photon exactly matches the difference between two electronic energy levels.",
+     "level": 45,
+     "level_reason": "Physical condition for photon absorption.",
+     "type": "condition",
+     "source_quote": "the energy of the incident photon exactly matches the difference between two electronic energy levels.",
+     "source_card_id": "wc-chem11-soa-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-027.f2",
+     "text": "H n=2 to n=4: 486 nm",
+     "peek": "Absorption at 486 nm (blue-green) corresponds to a hydrogen electron jumping from n=2 to n=4.",
+     "level": 55,
+     "level_reason": "Numerical application involving the Balmer series.",
+     "type": "example",
+     "source_quote": "Since the final state is n₁=2, this belongs to the Balmer series. λ = 1 / [109677 (1/2² − 1/4²)]",
+     "source_card_id": "wc-chem11-soa-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "spectra-type",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-027"
+   ],
+   "source_quotes": [
+    "the energy of the incident photon exactly matches the difference between two electronic energy levels.",
+    "Since the final state is n₁=2, this belongs to the Balmer series. λ = 1 / [109677 (1/2² − 1/4²)]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Shows energy gaps in white light after passing through a substance, revealing its identity."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-028",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ν = RH(1/n₁²−1/n₂²)",
+    "level": 35,
+    "why": "Calculates the wavenumber of light for any electronic transition in a hydrogen atom."
+   },
+   "level": 35,
+   "level_reason": "Standard formula for spectroscopy calculations in class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-028.f1",
+     "text": "Valid for 1-electron systems",
+     "peek": "The formula is valid only for one-electron systems like H, He⁺, and Li²⁺.",
+     "level": 40,
+     "level_reason": "Essential limitation to avoid misapplication in multi-electron atoms.",
+     "type": "condition",
+     "source_quote": "It is valid only for one-electron systems like H, He⁺, and Li²⁺.",
+     "source_card_id": "wc-chem11-soa-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-028.f2",
+     "text": "Requires n₂ > n₁",
+     "peek": "Always ensure the higher level n₂ is greater than the lower level n₁ to get a positive wavenumber.",
+     "level": 30,
+     "level_reason": "Mathematical necessity for physical consistency.",
+     "type": "condition",
+     "source_quote": "Always ensure n₂ > n₁ to get a positive wavenumber value.",
+     "source_card_id": "wc-chem11-soa-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-028.f3",
+     "text": "Lyman series: n₁ = 1",
+     "peek": "For the Lyman series, the electron transitions to or from the lowest energy level n₁=1.",
+     "level": 35,
+     "level_reason": "Common naming convention for series.",
+     "type": "example",
+     "source_quote": "Calculate the wavenumber for the first line in the Lyman series (n₁=1, n₂=2).",
+     "source_card_id": "wc-chem11-soa-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-028"
+   ],
+   "source_quotes": [
+    "It is valid only for one-electron systems like H, He⁺, and Li²⁺.",
+    "Always ensure n₂ > n₁ to get a positive wavenumber value.",
+    "Calculate the wavenumber for the first line in the Lyman series (n₁=1, n₂=2)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the wavenumber of light for any electronic transition in a hydrogen atom."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-029",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Stationary states",
+    "level": 25,
+    "why": "Postulate ensuring atoms don't collapse by keeping electron energy fixed in specific orbits."
+   },
+   "level": 25,
+   "level_reason": "Fundamental postulate of Bohr's atomic model.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-029.f1",
+     "text": "Energy remains constant",
+     "peek": "Electrons revolve in discrete circular orbits where their energy remains constant over time.",
+     "level": 25,
+     "level_reason": "Core definition of stationary states.",
+     "type": "consequence",
+     "source_quote": "In this model, the electron cannot exist at a distance of 1.5 Bohr radii from the nucleus",
+     "source_card_id": "wc-chem11-soa-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-029.f2",
+     "text": "No radiation in these paths",
+     "peek": "An electron residing in such a state does not lose energy through radiation, ensuring stability.",
+     "level": 35,
+     "level_reason": "Contrast with classical Maxwell theory.",
+     "type": "consequence",
+     "source_quote": "An electron residing in such a state does not lose energy through radiation, ensuring atomic stability.",
+     "source_card_id": "wc-chem11-soa-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-029.f3",
+     "text": "Orbit radii scale as n²a₀",
+     "peek": "Allowed paths are quantized; orbit radii follow the n²a₀ relationship.",
+     "level": 50,
+     "level_reason": "Mathematical spacing of Bohr orbits.",
+     "type": "other",
+     "source_quote": "In this model, the electron cannot exist at a distance of 1.5 Bohr radii from the nucleus, since orbit radii scale as n²a₀.",
+     "source_card_id": "wc-chem11-soa-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "bohr-postulates",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-029"
+   ],
+   "source_quotes": [
+    "In this model, the electron cannot exist at a distance of 1.5 Bohr radii from the nucleus",
+    "An electron residing in such a state does not lose energy through radiation, ensuring atomic stability.",
+    "In this model, the electron cannot exist at a distance of 1.5 Bohr radii from the nucleus, since orbit radii scale as n²a₀."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Postulate ensuring atoms don't collapse by keeping electron energy fixed in specific orbits."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-030",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ν = ΔE/h",
+    "level": 30,
+    "why": "The Bohr Frequency Rule relating energy jumps to the frequency of emitted or absorbed light."
+   },
+   "level": 30,
+   "level_reason": "Relates energy levels to observed light frequencies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-030.f1",
+     "text": "ΔE > 0: Absorption",
+     "peek": "Energy change is positive when an electron jumps from a lower orbit to a higher energy state.",
+     "level": 30,
+     "level_reason": "Sign convention for energy exchange.",
+     "type": "condition",
+     "source_quote": "ΔE is positive for absorption (low to high) and negative for emission (high to low).",
+     "source_card_id": "wc-chem11-soa-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-030.f2",
+     "text": "hν must match ΔE exactly",
+     "peek": "Only light where photon energy hν matches the orbit gap ΔE exactly will cause an excitation.",
+     "level": 45,
+     "level_reason": "Strict matching condition for quantization.",
+     "type": "condition",
+     "source_quote": "only light where hν matches ΔE exactly will work.",
+     "source_card_id": "wc-chem11-soa-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "bohr-postulates",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-030"
+   ],
+   "source_quotes": [
+    "ΔE is positive for absorption (low to high) and negative for emission (high to low).",
+    "only light where hν matches ΔE exactly will work."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Bohr Frequency Rule relating energy jumps to the frequency of emitted or absorbed light."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-031",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "mevr = nh/(2π)",
+    "level": 40,
+    "why": "Defines the allowed stable orbits based on quantized angular momentum."
+   },
+   "level": 40,
+   "level_reason": "The most technical of Bohr's postulates, requiring momentum knowledge.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-031.f1",
+     "text": "n is a positive integer",
+     "peek": "The principal quantum number n must be a positive integer (1, 2, 3...).",
+     "level": 20,
+     "level_reason": "Basic definition of the quantum number.",
+     "type": "condition",
+     "source_quote": "where n is a positive integer (1, 2, 3...).",
+     "source_card_id": "wc-chem11-soa-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-031.f2",
+     "text": "L is a multiple of h/(2π)",
+     "peek": "Angular momentum L is always an integral multiple of the constant h/2π.",
+     "level": 30,
+     "level_reason": "Generalization of the quantization rule.",
+     "type": "consequence",
+     "source_quote": "Angular momentum L is always a multiple of h/2π.",
+     "source_card_id": "wc-chem11-soa-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-031.f3",
+     "text": "n=2: L = h/π",
+     "peek": "For the second orbit (n=2), angular momentum equals 2h/2π, which simplifies to h/π.",
+     "level": 45,
+     "level_reason": "Calculated value for a specific orbit.",
+     "type": "value",
+     "source_quote": "for n=2, L=h/π.",
+     "source_card_id": "wc-chem11-soa-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "bohr-postulates",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-031"
+   ],
+   "source_quotes": [
+    "where n is a positive integer (1, 2, 3...).",
+    "Angular momentum L is always a multiple of h/2π.",
+    "for n=2, L=h/π."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the allowed stable orbits based on quantized angular momentum."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-033",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Eₙ = −RH(Z²/n²)",
+    "level": 40,
+    "why": "Determines the total energy of an electron in a specific Bohr orbit."
+   },
+   "level": 40,
+   "level_reason": "Core energy equation for the Bohr model.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-033.f1",
+     "text": "Negative: electron is bound",
+     "peek": "The negative sign indicates that the electron is attracted and bound by the nucleus.",
+     "level": 35,
+     "level_reason": "Interpretation of potential energy signs.",
+     "type": "other",
+     "source_quote": "The negative sign is a critical convention: it indicates that the electron is 'bound' by the nucleus.",
+     "source_card_id": "wc-chem11-soa-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-033.f2",
+     "text": "E = 0 at n = ∞",
+     "peek": "When the electron is infinitely far from the nucleus, its energy is defined as zero.",
+     "level": 30,
+     "level_reason": "Reference state for atomic energy.",
+     "type": "value",
+     "source_quote": "When the electron is infinitely far (n=∞), its energy is zero.",
+     "source_card_id": "wc-chem11-soa-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-033"
+   ],
+   "source_quotes": [
+    "The negative sign is a critical convention: it indicates that the electron is 'bound' by the nucleus.",
+    "When the electron is infinitely far (n=∞), its energy is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the total energy of an electron in a specific Bohr orbit."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-034",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Ionization energy",
+    "level": 45,
+    "why": "Minimum energy needed to completely remove an electron from an atom."
+   },
+   "level": 45,
+   "level_reason": "Combines energy level theory with practical thermodynamic concepts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-034.f1",
+     "text": "Transition: n=1 to n=∞",
+     "peek": "Ionization corresponds to moving an electron from the ground state to an infinite distance.",
+     "level": 30,
+     "level_reason": "Definition of ionization in terms of quantum numbers.",
+     "type": "other",
+     "source_quote": "this corresponds to a transition from a bound state (usually n=1) to n=∞.",
+     "source_card_id": "wc-chem11-soa-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-034.f2",
+     "text": "Must be a positive value",
+     "peek": "Ionization energy represents energy absorbed, so it must always be positive.",
+     "level": 25,
+     "level_reason": "Standard thermodynamic convention.",
+     "type": "condition",
+     "source_quote": "Using a negative sign for Ionization Energy. It is the energy *absorbed*, so it must be positive.",
+     "source_card_id": "wc-chem11-soa-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-034"
+   ],
+   "source_quotes": [
+    "this corresponds to a transition from a bound state (usually n=1) to n=∞.",
+    "Using a negative sign for Ionization Energy. It is the energy *absorbed*, so it must be positive."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Minimum energy needed to completely remove an electron from an atom."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-035",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Hydro­gen-like ions",
+    "level": 50,
+    "why": "Single-electron species where Bohr's theory accurately predicts spectra."
+   },
+   "level": 50,
+   "level_reason": "Extends Bohr theory to a wider range of chemical species.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-035.f1",
+     "text": "Examples: He⁺, Li²⁺, Be³⁺",
+     "peek": "Bohr's theory applies to any ion containing exactly one electron, such as He⁺ or Li²⁺.",
+     "level": 25,
+     "level_reason": "Identifying applicable species.",
+     "type": "example",
+     "source_quote": "any 'hydrogenic' species—ions containing exactly one electron.",
+     "source_card_id": "wc-chem11-soa-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-035.f2",
+     "text": "Energy scales with Z²",
+     "peek": "Energy levels become lower (more negative) as the square of the nuclear charge Z increases.",
+     "level": 55,
+     "level_reason": "Mathematical scaling laws for non-hydrogen atoms.",
+     "type": "consequence",
+     "source_quote": "Specifically, energy scales with Z² and radius scales with 1/Z.",
+     "source_card_id": "wc-chem11-soa-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-035.f3",
+     "text": "Fails for ≥ 2 electrons",
+     "peek": "Bohr's model fails for atoms with more than one electron due to electron-electron repulsions.",
+     "level": 45,
+     "level_reason": "Boundary condition for model validity.",
+     "type": "condition",
+     "source_quote": "the model fails completely for atoms with two or more electrons because it cannot account for electron-electron repulsions.",
+     "source_card_id": "wc-chem11-soa-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-035"
+   ],
+   "source_quotes": [
+    "any 'hydrogenic' species—ions containing exactly one electron.",
+    "Specifically, energy scales with Z² and radius scales with 1/Z.",
+    "the model fails completely for atoms with two or more electrons because it cannot account for electron-electron repulsions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Single-electron species where Bohr's theory accurately predicts spectra."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-036",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v ∝ Z/n",
+    "level": 55,
+    "why": "Describes how electron speed changes with nuclear charge and orbit distance."
+   },
+   "level": 55,
+   "level_reason": "Requires synthesis of Bohr's mechanical and quantization rules.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-036.f1",
+     "text": "Velocity decreases as n ↑",
+     "peek": "As the principal quantum number n increases, the electron moves to larger orbits and travels more slowly.",
+     "level": 35,
+     "level_reason": "Qualitative understanding of n dependency.",
+     "type": "consequence",
+     "source_quote": "As n increases, the electron moves to orbits with larger radii where it travels more slowly.",
+     "source_card_id": "wc-chem11-soa-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-036.f2",
+     "text": "Higher Z increases velocity",
+     "peek": "A higher nuclear charge Z requires higher velocity to balance the stronger pull.",
+     "level": 50,
+     "level_reason": "Effect of nuclear charge on dynamics.",
+     "type": "cause",
+     "source_quote": "for hydrogen-like ions, a higher Z increases the velocity to counter the stronger nuclear pull.",
+     "source_card_id": "wc-chem11-soa-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-036"
+   ],
+   "source_quotes": [
+    "As n increases, the electron moves to orbits with larger radii where it travels more slowly.",
+    "for hydrogen-like ions, a higher Z increases the velocity to counter the stronger nuclear pull."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how electron speed changes with nuclear charge and orbit distance."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-037",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "λ = h/(mv)",
+    "level": 50,
+    "why": "The de Broglie relation establishing that all matter has wave properties."
+   },
+   "level": 50,
+   "level_reason": "Foundation of quantum mechanics; introduces wave-particle duality.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-037.f1",
+     "text": "λ ∝ 1/p",
+     "peek": "The wavelength λ of a particle is inversely proportional to its momentum p (mass × velocity).",
+     "level": 25,
+     "level_reason": "Basic inverse relationship of the formula.",
+     "type": "consequence",
+     "source_quote": "wavelength λ inversely proportional to its momentum p.",
+     "source_card_id": "wc-chem11-soa-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-037.f2",
+     "text": "λ negligible for large mass",
+     "peek": "The de Broglie wavelength is only significant for particles with extremely small mass.",
+     "level": 40,
+     "level_reason": "Practical limitation of wave-particle duality.",
+     "type": "condition",
+     "source_quote": "The wavelength is only significant for particles with extremely small mass.",
+     "source_card_id": "wc-chem11-soa-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "matter-waves",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-037"
+   ],
+   "source_quotes": [
+    "wavelength λ inversely proportional to its momentum p.",
+    "The wavelength is only significant for particles with extremely small mass."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The de Broglie relation establishing that all matter has wave properties."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-052",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "N(orbitals) = n²",
+    "level": 20,
+    "why": "Calculates the total number of wave functions allowed in a principal shell."
+   },
+   "level": 20,
+   "level_reason": "Standard geometric scaling rule in atomic structure.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-052.f1",
+     "text": "Shell n contains n subshells",
+     "peek": "Each shell defined by the principal quantum number n contains n subshells",
+     "level": 15,
+     "level_reason": "Relates principal shell to subshell count.",
+     "type": "condition",
+     "source_quote": "Each shell defined by the principal quantum number n contains n subshells.",
+     "source_card_id": "wc-chem11-soa-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-052.f2",
+     "text": "n=3 shell has 9 orbitals",
+     "peek": "The n=3 shell has l=0 (1 orbital), l=1 (3 orbitals), and l=2 (5 orbitals), totaling 1+3+5=9",
+     "level": 25,
+     "level_reason": "Numerical application of the square rule.",
+     "type": "example",
+     "source_quote": "For example, the n=3 shell has l=0 (1 orbital), l=1 (3 orbitals), and l=2 (5 orbitals), totaling 1+3+5=9.",
+     "source_card_id": "wc-chem11-soa-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-052.f3",
+     "text": "Subshell: 2l + 1 orbitals",
+     "peek": "Each subshell consists of 2l + 1 orbitals based on the magnetic quantum number mₗ",
+     "level": 20,
+     "level_reason": "Distinguishes shell capacity from subshell capacity.",
+     "type": "value",
+     "source_quote": "Each subshell, in turn, consists of 2l+1 orbitals based on the magnetic quantum number mₗ.",
+     "source_card_id": "wc-chem11-soa-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "shell-capacity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-052"
+   ],
+   "source_quotes": [
+    "Each shell defined by the principal quantum number n contains n subshells.",
+    "For example, the n=3 shell has l=0 (1 orbital), l=1 (3 orbitals), and l=2 (5 orbitals), totaling 1+3+5=9.",
+    "Each subshell, in turn, consists of 2l+1 orbitals based on the magnetic quantum number mₗ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total number of wave functions allowed in a principal shell."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-056",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "N(radial) = n − l − 1",
+    "level": 30,
+    "why": "Counts spherical surfaces where electron probability is zero."
+   },
+   "level": 30,
+   "level_reason": "Introduces internal orbital structure.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-056.f1",
+     "text": "3p orbital: 1 radial node",
+     "peek": "For a 3p orbital, n=3 and l=1, so radial nodes = 3 - 1 - 1 = 1",
+     "level": 35,
+     "level_reason": "Simple calculation task for students.",
+     "type": "example",
+     "source_quote": "Calculate radial nodes for a 3p orbital. Here n=3 and l=1. Radial nodes = 3 - 1 - 1 = 1.",
+     "source_card_id": "wc-chem11-soa-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-056.f2",
+     "text": "1s orbital: 0 radial nodes",
+     "peek": "A 1s orbital (1-0-1) has zero radial nodes",
+     "level": 25,
+     "level_reason": "Baseline case for the formula.",
+     "type": "example",
+     "source_quote": "For example, a 1s orbital (1-0-1) has zero radial nodes, while a 3s orbital (3-0-1) has two.",
+     "source_card_id": "wc-chem11-soa-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-056.f3",
+     "text": "|ψ|² is zero at node",
+     "peek": "Radial nodes are spherical regions where the electron probability density vanishes",
+     "level": 45,
+     "level_reason": "Physical meaning of the mathematical node.",
+     "type": "condition",
+     "source_quote": "Radial nodes are specifically the spherical regions within an orbital where the electron probability density vanishes.",
+     "source_card_id": "wc-chem11-soa-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "orbital-nodes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-056"
+   ],
+   "source_quotes": [
+    "Calculate radial nodes for a 3p orbital. Here n=3 and l=1. Radial nodes = 3 - 1 - 1 = 1.",
+    "For example, a 1s orbital (1-0-1) has zero radial nodes, while a 3s orbital (3-0-1) has two.",
+    "Radial nodes are specifically the spherical regions within an orbital where the electron probability density vanishes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Counts spherical surfaces where electron probability is zero."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-059",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "4πr²ψ²",
+    "level": 65,
+    "why": "Calculates the total probability of finding an electron at distance r."
+   },
+   "level": 65,
+   "level_reason": "Requires distinguishing probability density from radial probability distribution.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-059.f1",
+     "text": "Zero at the nucleus",
+     "peek": "Radial probability is zero at r=0 because the volume of the point is zero",
+     "level": 60,
+     "level_reason": "Counter-intuitive concept regarding probability vs density.",
+     "type": "condition",
+     "source_quote": "For a 1s orbital, although |ψ|² is maximum at the nucleus (r=0), the radial probability is zero there because the volume of the point is zero.",
+     "source_card_id": "wc-chem11-soa-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-059.f2",
+     "text": "ψ²: density at a point",
+     "peek": "The wave function squared, |ψ|², represents the probability density at a specific point",
+     "level": 45,
+     "level_reason": "Distinguishes density from total shell probability.",
+     "type": "other",
+     "source_quote": "The wave function squared, |ψ|², represents the probability density at a specific point.",
+     "source_card_id": "wc-chem11-soa-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-059"
+   ],
+   "source_quotes": [
+    "For a 1s orbital, although |ψ|² is maximum at the nucleus (r=0), the radial probability is zero there because the volume of the point is zero.",
+    "The wave function squared, |ψ|², represents the probability density at a specific point."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total probability of finding an electron at distance r."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-060",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Boundary Surfaces",
+    "level": 40,
+    "why": "Visualization of the 90% probability region of an orbital."
+   },
+   "level": 40,
+   "level_reason": "Connects abstract wave functions to visual 'shapes' students memorize.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-060.f1",
+     "text": "Enclose 90% probability",
+     "peek": "Surfaces enclose a volume with a 90% probability of finding the electron",
+     "level": 30,
+     "level_reason": "Defines the standard statistical threshold used.",
+     "type": "value",
+     "source_quote": "These surfaces are drawn as contours of constant |ψ| and typically enclose a volume with a 90% probability of finding the electron.",
+     "source_card_id": "wc-chem11-soa-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the probabilistic meaning of the surface"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-060.f2",
+     "text": "Size increases with n",
+     "peek": "The size of boundary surface diagrams increases as the principal quantum number 'n' increases",
+     "level": 20,
+     "level_reason": "Physical trend of orbital dimensions.",
+     "type": "consequence",
+     "source_quote": "The size of these diagrams increases as the principal quantum number 'n' increases, indicating the electron is further from the nucleus.",
+     "source_card_id": "wc-chem11-soa-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates orbital size to principal quantum number"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-060"
+   ],
+   "source_quotes": [
+    "These surfaces are drawn as contours of constant |ψ| and typically enclose a volume with a 90% probability of finding the electron.",
+    "The size of these diagrams increases as the principal quantum number 'n' increases, indicating the electron is further from the nucleus."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visualization of the 90% probability region of an orbital."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-061",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Hydrogen Energy",
+    "level": 50,
+    "why": "Unique case where energy depends only on the distance from the nucleus."
+   },
+   "level": 50,
+   "level_reason": "High-level concept requiring careful application of rules.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-061.f1",
+     "text": "Energy depends only on n",
+     "peek": "For hydrogen and one-electron ions, orbital energy is determined solely by 'n'",
+     "level": 40,
+     "level_reason": "Critical distinction from multi-electron atoms.",
+     "type": "condition",
+     "source_quote": "For hydrogen and one-electron ions, orbital energy is determined solely by 'n'.",
+     "source_card_id": "wc-chem11-soa-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the core condition for hydrogen energy levels"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-soa-v3-062",
+      "correction": "For multi-electron atoms, energy depends on both n and l, not just n."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-061.f2",
+     "text": "2s and 2p are degenerate",
+     "peek": "Orbitals with same 'n' but different 'l' have exactly the same energy in Hydrogen",
+     "level": 55,
+     "level_reason": "Frequent trap in JEE: applying n+l rule where it doesn't apply.",
+     "type": "consequence",
+     "source_quote": "In Hydrogen (Z=1), E(2s) = -13.6/2² = -3.4 eV and E(2p) = -3.4 eV, so 2s and 2p are degenerate.",
+     "source_card_id": "wc-chem11-soa-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a specific example of degeneracy in hydrogen"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-061.f3",
+     "text": "Applies to H, He⁺, Li²⁺",
+     "peek": "This formula applies to single-electron systems like Hydrogen and one-electron ions",
+     "level": 45,
+     "level_reason": "Scope of the hydrogenic model.",
+     "type": "example",
+     "source_quote": "In a single-electron system like H, He⁺, or Li²⁺, the only electrical interaction is the attraction between the nucleus and the electron.",
+     "source_card_id": "wc-chem11-soa-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lists the systems to which this concept applies"
+     }
+    }
+   ],
+   "lookalike_key": "energy-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-061"
+   ],
+   "source_quotes": [
+    "For hydrogen and one-electron ions, orbital energy is determined solely by 'n'.",
+    "In Hydrogen (Z=1), E(2s) = -13.6/2² = -3.4 eV and E(2p) = -3.4 eV, so 2s and 2p are degenerate.",
+    "In a single-electron system like H, He⁺, or Li²⁺, the only electrical interaction is the attraction between the nucleus and the electron."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Unique case where energy depends only on the distance from the nucleus."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-062",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(n + l) Rule",
+    "level": 30,
+    "why": "Determines the order of orbital filling in complex atoms."
+   },
+   "level": 30,
+   "level_reason": "Essential for mastering the Periodic Table.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-062.f1",
+     "text": "Tie: lower n fills first",
+     "peek": "If two orbitals share the same (n + l), the one with lower 'n' has lower energy",
+     "level": 45,
+     "level_reason": "Tie-breaker rule for energy levels.",
+     "type": "condition",
+     "source_quote": "If two orbitals share the same (n + l) value, the one with the lower 'n' has lower energy.",
+     "source_card_id": "wc-chem11-soa-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the tie-breaker rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-062.f2",
+     "text": "3p < 4s (both sum to 4)",
+     "peek": "For 3p (3+1) and 4s (4+0), 3p has lower n so it is lower in energy",
+     "level": 35,
+     "level_reason": "Standard calculation example.",
+     "type": "example",
+     "source_quote": "For 4s: n=4, l=0, n+l=4. For 3p: n=3, l=1, n+l=4. Since (n+l) is equal, the orbital with lower n (3p) has lower energy.",
+     "source_card_id": "wc-chem11-soa-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a clear application of the tie-breaker"
+     }
+    }
+   ],
+   "lookalike_key": "energy-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-062"
+   ],
+   "source_quotes": [
+    "If two orbitals share the same (n + l) value, the one with the lower 'n' has lower energy.",
+    "For 4s: n=4, l=0, n+l=4. For 3p: n=3, l=1, n+l=4. Since (n+l) is equal, the orbital with lower n (3p) has lower energy."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the order of orbital filling in complex atoms."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-063",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Shielding Effect",
+    "level": 55,
+    "why": "Explains why multi-electron subshells have different energy levels."
+   },
+   "level": 55,
+   "level_reason": "Explains the 'why' behind the (n+l) rule.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-063.f1",
+     "text": "Reduces felt nuclear charge",
+     "peek": "Inner electrons act as a screen, reducing the full nuclear charge (Z) felt by outer electrons",
+     "level": 40,
+     "level_reason": "Qualitative understanding of screening.",
+     "type": "cause",
+     "source_quote": "Inner-shell electrons are particularly effective at 'shielding' or 'screening' the outer electrons from the nucleus.",
+     "source_card_id": "wc-chem11-soa-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the fundamental result of shielding"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-063.f2",
+     "text": "Causes subshell splitting",
+     "peek": "Differential shielding causes the energy levels of subshells (s, p, d, f) to split",
+     "level": 75,
+     "level_reason": "Advanced link to energy level diagrams.",
+     "type": "consequence",
+     "source_quote": "This differential shielding causes the energy levels of subshells (s, p, d, f) to split.",
+     "source_card_id": "wc-chem11-soa-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the consequence of shielding on energy levels"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-063"
+   ],
+   "source_quotes": [
+    "Inner-shell electrons are particularly effective at 'shielding' or 'screening' the outer electrons from the nucleus.",
+    "This differential shielding causes the energy levels of subshells (s, p, d, f) to split."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why multi-electron subshells have different energy levels."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-065",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Penetration power",
+    "level": 30,
+    "why": "Orbitals that spend more time near the nucleus are said to 'penetrate' better, leading to lower energy and higher Zeff."
+   },
+   "level": 30,
+   "level_reason": "Fundamental concept explaining orbital energy sequences in multi-electron atoms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-065.f1",
+     "text": "Order: s > p > d > f",
+     "peek": "Penetration order for a given shell: s > p > d > f",
+     "level": 25,
+     "level_reason": "Standard energy order based on penetration.",
+     "type": "consequence",
+     "source_quote": "For a given 'n', the energy order is s < p < d < f.",
+     "source_card_id": "wc-chem11-soa-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the explicit order of penetration power"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-065.f2",
+     "text": "Zeff(ns) > Zeff(np)",
+     "peek": "An s-electron feels a higher Effective Nuclear Charge (Zeff) than a p-electron.",
+     "level": 40,
+     "level_reason": "Relates penetration to Zeff.",
+     "type": "value",
+     "source_quote": "s-electron 'penetrates' the inner electron clouds more effectively, it feels a higher Effective Nuclear Charge (Zeff)",
+     "source_card_id": "wc-chem11-soa-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates penetration power to effective nuclear charge"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-065.f3",
+     "text": "E(4s) < E(3d) often",
+     "peek": "The 4s orbital can be lower in energy than 3d due to better penetration.",
+     "level": 45,
+     "level_reason": "Explains a common orbital filling exception.",
+     "type": "example",
+     "source_quote": "4s orbital, despite having a higher 'n', can be lower in energy than the 3d orbital",
+     "source_card_id": "wc-chem11-soa-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a specific example of penetration's energetic effect"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-065"
+   ],
+   "source_quotes": [
+    "For a given 'n', the energy order is s < p < d < f.",
+    "s-electron 'penetrates' the inner electron clouds more effectively, it feels a higher Effective Nuclear Charge (Zeff)",
+    "4s orbital, despite having a higher 'n', can be lower in energy than the 3d orbital"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Orbitals that spend more time near the nucleus are said to 'penetrate' better, leading to lower energy and higher Zeff."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-066",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Aufbau Principle",
+    "level": 20,
+    "why": "Electrons occupy orbitals starting from the lowest energy level available before moving to higher ones."
+   },
+   "level": 20,
+   "level_reason": "Basic building block for writing electronic configurations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-066.f1",
+     "text": "1s → 2s → 2p → 3s",
+     "peek": "Sequence determined by relative energies: 1s, 2s, 2p, 3s, 3p, 4s, 3d...",
+     "level": 20,
+     "level_reason": "Standard filling sequence.",
+     "type": "example",
+     "source_quote": "1s orbital is filled before 2s, and 2s before 2p",
+     "source_card_id": "wc-chem11-soa-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the standard filling order"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-066.f2",
+     "text": "4s fills before 3d",
+     "peek": "For Z = 20 (Calcium), 4s is filled before any electrons enter 3d.",
+     "level": 35,
+     "level_reason": "Specific transition metal energy order.",
+     "type": "consequence",
+     "source_quote": "4s fills before 3d because 4s has lower energy than 3d",
+     "source_card_id": "wc-chem11-soa-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights a key transition metal filling step"
+     }
+    }
+   ],
+   "lookalike_key": "filling-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-066"
+   ],
+   "source_quotes": [
+    "1s orbital is filled before 2s, and 2s before 2p",
+    "4s fills before 3d because 4s has lower energy than 3d"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Electrons occupy orbitals starting from the lowest energy level available before moving to higher ones."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-068",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Nmax = 2n²",
+    "level": 15,
+    "why": "A single orbital can hold at most two electrons with opposite (anti-parallel) spins to exist in the same space."
+   },
+   "level": 15,
+   "level_reason": "Simple formula for shell capacity taught early in chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-068.f1",
+     "text": "Shell 1: max 2 e⁻",
+     "peek": "The first shell (n=1) can hold a maximum of 2 electrons.",
+     "level": 10,
+     "level_reason": "Basic application for n=1.",
+     "type": "value",
+     "source_quote": "first shell holds 2 electrons",
+     "source_card_id": "wc-chem11-soa-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Applies the formula to n=1"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-068.f2",
+     "text": "Shell 2: max 8 e⁻",
+     "peek": "The second shell (n=2) can hold a maximum of 8 electrons.",
+     "level": 15,
+     "level_reason": "Basic application for n=2.",
+     "type": "value",
+     "source_quote": "second 8, and the third 18.",
+     "source_card_id": "wc-chem11-soa-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Applies the formula to n=2"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-068"
+   ],
+   "source_quotes": [
+    "first shell holds 2 electrons",
+    "second 8, and the third 18."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A single orbital can hold at most two electrons with opposite (anti-parallel) spins to exist in the same space."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-072",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Half-filled stability",
+    "level": 45,
+    "why": "Half-filled (d⁵, f⁷) and fully-filled (d¹⁰, f¹⁴) subshells are exceptionally stable due to symmetry and shielding."
+   },
+   "level": 45,
+   "level_reason": "Important for explaining trends in Ionization Energy and chemical properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-072.f1",
+     "text": "d⁵, d¹⁰, f⁷, f¹⁴ stable",
+     "peek": "Subshells that are exactly half or fully filled are exceptionally stable.",
+     "level": 40,
+     "level_reason": "Identifies stable configurations.",
+     "type": "example",
+     "source_quote": "Half-filled (d⁵, f⁷) and fully-filled (d¹⁰, f¹⁴) subshells are exceptionally stable",
+     "source_card_id": "wc-chem11-soa-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lists the inherently stable configurations"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-072.f2",
+     "text": "Mn: [Ar] 3d⁵ 4s²",
+     "peek": "Manganese is a stable element due to its half-filled 3d subshell.",
+     "level": 45,
+     "level_reason": "Standard example of d5 stability.",
+     "type": "example",
+     "source_quote": "Manganese (Z=25) has the configuration [Ar] 3d⁵ 4s². The 3d⁵ subshell is half-filled",
+     "source_card_id": "wc-chem11-soa-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows a real example of half-filled stability"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-soa-v3-075",
+      "correction": "Mn (Z=25): [Ar] 3d⁵ 4s²; half-filled 3d⁵ gives extra stability, no exception needed."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-072"
+   ],
+   "source_quotes": [
+    "Half-filled (d⁵, f⁷) and fully-filled (d¹⁰, f¹⁴) subshells are exceptionally stable",
+    "Manganese (Z=25) has the configuration [Ar] 3d⁵ 4s². The 3d⁵ subshell is half-filled"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Half-filled (d⁵, f⁷) and fully-filled (d¹⁰, f¹⁴) subshells are exceptionally stable due to symmetry and shielding."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-075",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Cu: 3d¹⁰ 4s¹",
+    "level": 50,
+    "why": "Copper attains a [Ar] 3d¹⁰ 4s¹ configuration to reach the highly stable fully-filled d-subshell state."
+   },
+   "level": 50,
+   "level_reason": "Essential ground-state exception for competitive exams.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-075.f1",
+     "text": "Full d¹⁰ is stable",
+     "peek": "A fully-filled d-subshell is very stable due to high symmetry and exchange energy.",
+     "level": 55,
+     "level_reason": "Reasoning for the full shell jump.",
+     "type": "cause",
+     "source_quote": "full d¹⁰ subshell is exceptionally stable due to its perfect spherical symmetry",
+     "source_card_id": "wc-chem11-soa-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the driving force for the exception"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-075.f2",
+     "text": "Not [Ar] 3d⁹ 4s²",
+     "peek": "Copper does not follow the standard Aufbau prediction of 3d⁹ 4s².",
+     "level": 45,
+     "level_reason": "Explicit correction of common mistake.",
+     "type": "consequence",
+     "source_quote": "exhibits an anomalous electronic configuration compared to the standard Aufbau prediction of [Ar] 3d⁹ 4s²",
+     "source_card_id": "wc-chem11-soa-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies what the configuration is NOT"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-075.f3",
+     "text": "Gain exceeds excitation",
+     "peek": "The stability gain from completing d¹⁰ justifies moving a 4s electron.",
+     "level": 60,
+     "level_reason": "Energetic balance for the anomaly.",
+     "type": "condition",
+     "source_quote": "gain in stability from completing the subshell justifies the excitation of the 4s electron",
+     "source_card_id": "wc-chem11-soa-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the thermodynamic reason for the anomaly"
+     }
+    }
+   ],
+   "lookalike_key": "d-exceptions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-075"
+   ],
+   "source_quotes": [
+    "full d¹⁰ subshell is exceptionally stable due to its perfect spherical symmetry",
+    "exhibits an anomalous electronic configuration compared to the standard Aufbau prediction of [Ar] 3d⁹ 4s²",
+    "gain in stability from completing the subshell justifies the excitation of the 4s electron"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Copper attains a [Ar] 3d¹⁰ 4s¹ configuration to reach the highly stable fully-filled d-subshell state."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-077",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "[Noble Gas] core",
+    "level": 20,
+    "why": "Use the previous noble gas in brackets to represent completely filled inner shells."
+   },
+   "level": 20,
+   "level_reason": "Practical notation used for all elements beyond Period 1.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-077.f1",
+     "text": "Sodium: [Ne] 3s¹",
+     "peek": "Condensed configuration for Sodium using the Neon core.",
+     "level": 20,
+     "level_reason": "Standard example of core notation.",
+     "type": "example",
+     "source_quote": "Sodium (Z=11) follows Neon (Z=10). Instead of 1s² 2s² 2p⁶ 3s¹, we write [Ne] 3s¹.",
+     "source_card_id": "wc-chem11-soa-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a clear example of the notation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-077.f2",
+     "text": "Valence: outside core",
+     "peek": "Valence electrons are those outside the noble gas core.",
+     "level": 30,
+     "level_reason": "Connects core notation to chemical reactivity.",
+     "type": "consequence",
+     "source_quote": "remaining electrons outside this core are 'valence electrons,'",
+     "source_card_id": "wc-chem11-soa-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines what is left outside the core"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-077"
+   ],
+   "source_quotes": [
+    "Sodium (Z=11) follows Neon (Z=10). Instead of 1s² 2s² 2p⁶ 3s¹, we write [Ne] 3s¹.",
+    "remaining electrons outside this core are 'valence electrons,'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Use the previous noble gas in brackets to represent completely filled inner shells."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-078",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ion Formation",
+    "level": 30,
+    "why": "Explains how transition metals form cations and predicts their electronic configurations and magnetic properties."
+   },
+   "level": 30,
+   "level_reason": "Covers the 'first in, first out' rule for s-orbitals in transition metals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-078.f1",
+     "text": "Fe: 4s empty before 3d",
+     "peek": "For 3d transition metals, electrons leave the 4s orbital before the 3d orbital during ion formation.",
+     "level": 35,
+     "level_reason": "Specific application to transition metals, a common exam focus.",
+     "type": "example",
+     "source_quote": "For 3d transition metals, this means electrons leave 4s before 3d.",
+     "source_card_id": "wc-chem11-soa-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Applies the rule to a common transition metal case"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-soa-v3-066",
+      "correction": "Filling follows (n+l), but removal always prioritizes the highest principal quantum number n."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-078.f2",
+     "text": "Fe²⁺: [Ar] 3d⁶",
+     "peek": "Iron (Z=26) is [Ar] 4s² 3d⁶; removing 2 electrons from the 4s shell gives the Fe²⁺ configuration [Ar] 3d⁶.",
+     "level": 40,
+     "level_reason": "Standard example showing 4s is emptied before 3d.",
+     "type": "value",
+     "source_quote": "Iron (Z=26) is [Ar] 4s² 3d⁶. To form Fe²⁺, remove 2 electrons from the highest n (4s). Fe²⁺ = [Ar] 3d⁶.",
+     "source_card_id": "wc-chem11-soa-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates the exact resulting configuration for Fe2+"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-078.f3",
+     "text": "Anions: add by Aufbau",
+     "peek": "To form anions, simply add electrons to the next available orbital following the standard Aufbau filling order.",
+     "level": 20,
+     "level_reason": "Basic rule for negative ion formation.",
+     "type": "condition",
+     "source_quote": "For anions, simply add electrons to the next available orbital by Aufbau order.",
+     "source_card_id": "wc-chem11-soa-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contrasts cation formation with anion formation"
+     }
+    }
+   ],
+   "lookalike_key": "electron-config",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-078"
+   ],
+   "source_quotes": [
+    "For 3d transition metals, this means electrons leave 4s before 3d.",
+    "Iron (Z=26) is [Ar] 4s² 3d⁶. To form Fe²⁺, remove 2 electrons from the highest n (4s). Fe²⁺ = [Ar] 3d⁶.",
+    "For anions, simply add electrons to the next available orbital by Aufbau order."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how transition metals form cations and predicts their electronic configurations and magnetic properties."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-079",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Paramag­netism",
+    "level": 25,
+    "why": "Determines the magnetic behavior and attraction of substances based on unpaired electron spins."
+   },
+   "level": 25,
+   "level_reason": "Introduction to magnetic properties of atoms and transition ions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-079.f1",
+     "text": "Needs ≥ 1 unpaired e⁻",
+     "peek": "A substance is paramagnetic if its atoms, ions, or molecules contain at least one unpaired electron.",
+     "level": 15,
+     "level_reason": "Core definition of paramagnetism.",
+     "type": "condition",
+     "source_quote": "A substance is paramagnetic if its atoms, ions, or molecules contain at least one unpaired electron.",
+     "source_card_id": "wc-chem11-soa-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the requirement for paramagnetism"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-079.f2",
+     "text": "Oxygen: param­agnetic",
+     "peek": "Oxygen has 2 unpaired electrons in its 2p subshell, making it paramagnetic despite having 8 total electrons.",
+     "level": 50,
+     "level_reason": "Classic conceptual trap where even electron count ≠ diamagnetic.",
+     "type": "example",
+     "source_quote": "Oxygen (Z=8): 1s² 2s² 2p⁴. The 2p subshell has 3 orbitals. Filling 4e⁻: ↑↓ in one, ↑ in the second, ↑ in the third. It has 2 unpaired electrons.",
+     "source_card_id": "wc-chem11-soa-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives a classic example of a paramagnetic substance"
+     }
+    }
+   ],
+   "lookalike_key": "magnetism-type",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-079"
+   ],
+   "source_quotes": [
+    "A substance is paramagnetic if its atoms, ions, or molecules contain at least one unpaired electron.",
+    "Oxygen (Z=8): 1s² 2s² 2p⁴. The 2p subshell has 3 orbitals. Filling 4e⁻: ↑↓ in one, ↑ in the second, ↑ in the third. It has 2 unpaired electrons."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the magnetic behavior and attraction of substances based on unpaired electron spins."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-080",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Diamag­netism",
+    "level": 25,
+    "why": "Identifies substances with zero net magnetic moment due to completely paired electrons."
+   },
+   "level": 25,
+   "level_reason": "Standard classification of magnetic materials in basic chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-080.f1",
+     "text": "Net μ = 0",
+     "peek": "Opposite spins cancel each other out, resulting in a zero net magnetic moment for the atom or molecule.",
+     "level": 20,
+     "level_reason": "Explains why no permanent magnetic moment exists.",
+     "type": "value",
+     "source_quote": "resulting in a zero net magnetic moment for the atom or molecule.",
+     "source_card_id": "wc-chem11-soa-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the net magnetic moment of diamagnetic substances"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-080.f2",
+     "text": "Neon: diamagnetic",
+     "peek": "Neon (Z=10) has all subshells full; every electron has a partner with opposite spin.",
+     "level": 25,
+     "level_reason": "Noble gases are typical closed-shell examples.",
+     "type": "example",
+     "source_quote": "Neon (Z=10): 1s² 2s² 2p⁶. All subshells are full. In 1s, 2s, and the three 2p orbitals, every electron has a partner with opposite spin.",
+     "source_card_id": "wc-chem11-soa-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a standard example of diamagnetism"
+     }
+    }
+   ],
+   "lookalike_key": "magnetism-type",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-080"
+   ],
+   "source_quotes": [
+    "resulting in a zero net magnetic moment for the atom or molecule.",
+    "Neon (Z=10): 1s² 2s² 2p⁶. All subshells are full. In 1s, 2s, and the three 2p orbitals, every electron has a partner with opposite spin."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies substances with zero net magnetic moment due to completely paired electrons."
+  },
+  {
+   "set_id": "mf-wc-chem11-soa-v3-081",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Degeneracy",
+    "level": 40,
+    "why": "Explains why multiple orbitals share the same energy, influencing how electrons fill subshells."
+   },
+   "level": 40,
+   "level_reason": "Requires understanding of quantum numbers and the difference between H and multi-electron atoms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-081.f1",
+     "text": "Same n and l",
+     "peek": "In multi-electron atoms, orbitals are degenerate if they belong to the same subshell.",
+     "level": 20,
+     "level_reason": "Basic definition for multi-electron systems.",
+     "type": "condition",
+     "source_quote": "degeneracy is restricted to orbitals within the same subshell (same n and l).",
+     "source_card_id": "wc-chem11-soa-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines degeneracy condition in multi-electron atoms"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-soa-v3-081.f2",
+     "text": "H-atom: same n",
+     "peek": "In the hydrogen atom, all orbitals in a principal shell (same n) are degenerate.",
+     "level": 45,
+     "level_reason": "Crucial distinction between 1-electron and multi-electron systems.",
+     "type": "condition",
+     "source_quote": "In the hydrogen atom, all orbitals in a principal shell (same n) are degenerate.",
+     "source_card_id": "wc-chem11-soa-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contrasts with the single-electron (H-atom) degeneracy case"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-soa-v3-081"
+   ],
+   "source_quotes": [
+    "degeneracy is restricted to orbitals within the same subshell (same n and l).",
+    "In the hydrogen atom, all orbitals in a principal shell (same n) are degenerate."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why multiple orbitals share the same energy, influencing how electrons fill subshells."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-3d1aa56a-2a48-",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Shape of s orbital?",
+    "level": 25,
+    "why": "s orbital (l=0) has spherical shape with no directional preference."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-3d1aa56a-2a48-.a",
+     "text": "Spherical",
+     "peek": "What is the shape of s orbital?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Spherical",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "3d1aa56a-2a48-4015-93cb-3a3151d960d5"
+   ],
+   "source_quotes": [
+    "Shape of s orbital?",
+    "Spherical"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "s orbital (l=0) has spherical shape with no directional preference."
+  },
+  {
+   "set_id": "mq-94bc5529-e7b0-",
+   "chapter_id": "jee-chem-11-structure-of-atom",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of Planck's constant h?",
+    "level": 25,
+    "why": "h = 6.626 × 10⁻³⁴ J s (= 6.626 × 10⁻²⁷ erg s)."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-94bc5529-e7b0-.a",
+     "text": "6.626 × 10⁻³⁴ J s",
+     "peek": "Value of Planck's constant h?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "6.626 × 10⁻³⁴ J s",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "94bc5529-e7b0-4180-b3ec-59a2b01d0507"
+   ],
+   "source_quotes": [
+    "Value of Planck's constant h?",
+    "6.626 × 10⁻³⁴ J s"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "h = 6.626 × 10⁻³⁴ J s (= 6.626 × 10⁻²⁷ erg s)."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-chem11-soa-v3-032",
+   "title": "Bohr Radii: Calculation of Orbital Size",
+   "reason": "worked_example"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem11-soa-v3-001",
+  "wc-chem11-soa-v3-002",
+  "wc-chem11-soa-v3-003",
+  "wc-chem11-soa-v3-004",
+  "wc-chem11-soa-v3-005",
+  "wc-chem11-soa-v3-006",
+  "wc-chem11-soa-v3-007",
+  "wc-chem11-soa-v3-008",
+  "wc-chem11-soa-v3-009",
+  "wc-chem11-soa-v3-010",
+  "wc-chem11-soa-v3-011",
+  "wc-chem11-soa-v3-012",
+  "wc-chem11-soa-v3-013",
+  "wc-chem11-soa-v3-014",
+  "wc-chem11-soa-v3-015",
+  "wc-chem11-soa-v3-016",
+  "wc-chem11-soa-v3-017",
+  "wc-chem11-soa-v3-018",
+  "wc-chem11-soa-v3-019",
+  "wc-chem11-soa-v3-020",
+  "wc-chem11-soa-v3-021",
+  "wc-chem11-soa-v3-022",
+  "wc-chem11-soa-v3-023",
+  "wc-chem11-soa-v3-024",
+  "wc-chem11-soa-v3-025",
+  "wc-chem11-soa-v3-026",
+  "wc-chem11-soa-v3-027",
+  "wc-chem11-soa-v3-028",
+  "wc-chem11-soa-v3-029",
+  "wc-chem11-soa-v3-030",
+  "wc-chem11-soa-v3-031",
+  "wc-chem11-soa-v3-033",
+  "wc-chem11-soa-v3-034",
+  "wc-chem11-soa-v3-035",
+  "wc-chem11-soa-v3-036",
+  "wc-chem11-soa-v3-037",
+  "wc-chem11-soa-v3-038",
+  "wc-chem11-soa-v3-039",
+  "wc-chem11-soa-v3-040",
+  "wc-chem11-soa-v3-041",
+  "wc-chem11-soa-v3-042",
+  "wc-chem11-soa-v3-043",
+  "wc-chem11-soa-v3-044",
+  "wc-chem11-soa-v3-045",
+  "wc-chem11-soa-v3-046",
+  "wc-chem11-soa-v3-047",
+  "wc-chem11-soa-v3-048",
+  "wc-chem11-soa-v3-049",
+  "wc-chem11-soa-v3-050",
+  "wc-chem11-soa-v3-051",
+  "wc-chem11-soa-v3-052",
+  "wc-chem11-soa-v3-053",
+  "wc-chem11-soa-v3-054",
+  "wc-chem11-soa-v3-055",
+  "wc-chem11-soa-v3-056",
+  "wc-chem11-soa-v3-057",
+  "wc-chem11-soa-v3-058",
+  "wc-chem11-soa-v3-059",
+  "wc-chem11-soa-v3-060",
+  "wc-chem11-soa-v3-061",
+  "wc-chem11-soa-v3-062",
+  "wc-chem11-soa-v3-063",
+  "wc-chem11-soa-v3-064",
+  "wc-chem11-soa-v3-065",
+  "wc-chem11-soa-v3-066",
+  "wc-chem11-soa-v3-067",
+  "wc-chem11-soa-v3-068",
+  "wc-chem11-soa-v3-069",
+  "wc-chem11-soa-v3-070",
+  "wc-chem11-soa-v3-071",
+  "wc-chem11-soa-v3-072",
+  "wc-chem11-soa-v3-074",
+  "wc-chem11-soa-v3-075",
+  "wc-chem11-soa-v3-076",
+  "wc-chem11-soa-v3-077",
+  "wc-chem11-soa-v3-078",
+  "wc-chem11-soa-v3-079",
+  "wc-chem11-soa-v3-080",
+  "wc-chem11-soa-v3-081"
+ ],
+ "import": {
+  "batch_id": "b-fc80d9be8150",
+  "at": "2026-12-21T13:12:42.655852+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 47,
+  "imported": 47,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-11-structure-of-atom",
+    "set_count": 47,
+    "content_ceiling": 70,
+    "content_hash": "sha256:bdef2b7486d7774332d7b9d614bbdf1b2c9b9db97e9408004d4170b31e7b6bfd"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-cfbf85ed95fe",
+   "at": "2026-12-21T13:12:42.677888+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 2,
+   "imported": 2,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-chem-11-structure-of-atom",
+     "set_count": 49,
+     "content_ceiling": 70,
+     "content_hash": "sha256:46fc50ac963b161156e70c60c7e2cc236d5ff14edb48526d2fa16de1daca07e5"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

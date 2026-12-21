@@ -1,0 +1,227 @@
+{
+"specs": {
+"In exercise 3.10, with [A]=0.20 and [B]=0.30, the initial rate r₀ is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹": {
+"family": "graph",
+"x": {
+"label": "[A] (M)",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "r₀ (mol L⁻¹ s⁻¹)",
+"min": 0,
+"max": 0.0001
+},
+"curves": [
+{
+"fn": "0.002816*0.09*x",
+"label": "Rate Law"
+}
+],
+"points": [
+{
+"x": 0.2,
+"y": 5.07e-05,
+"label": "r₀"
+}
+],
+"caption": "Initial rate r₀ vs [A] at [B] = 0.30 M"
+},
+"Thermal decomposition of SO₂Cl₂ at constant volume is a first-order reaction producing SO₂ and Cl₂ gases": {
+"family": "ratecurve",
+"order": 1,
+"R0": 0.5,
+"k": 2.2e-05,
+"caption": "First-order decomposition of SO₂Cl₂ (gas)"
+},
+"The rate of a reaction quadruples when the temperature is increased from 293 K to 313 K": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 280,
+"max": 330
+},
+"y": {
+"label": "k (s⁻¹)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "2.6e9*exp(-6350/x)",
+"label": "k(T)"
+}
+],
+"points": [
+{
+"x": 293,
+"y": 1.0,
+"label": "k"
+},
+{
+"x": 313,
+"y": 4.0,
+"label": "4k"
+}
+],
+"caption": "Rate quadrupling from 293 K to 313 K"
+},
+"For Intext question 3.1, the calculated average rate rav is 6.66 × 10⁻⁶ M s⁻¹": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 2000
+},
+"y": {
+"label": "[R] (M)",
+"min": 0,
+"max": 0.04
+},
+"curves": [
+{
+"fn": "0.03-0.00000666*x",
+"label": "rav slope"
+},
+{
+"fn": "0.03*exp(-0.00027*x)",
+"label": "Conc"
+}
+],
+"caption": "Average rate rav for reactant R"
+},
+"In energy distribution, NE is the molecule count with energy E; NT is the total molecule count": {
+"family": "graph",
+"x": {
+"label": "E",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "NE/NT",
+"min": 0,
+"max": 0.2
+},
+"curves": [
+{
+"fn": "0.4*x*exp(-x)",
+"label": "T"
+},
+{
+"fn": "0.1*x*exp(-0.5*x)",
+"label": "T+10"
+}
+],
+"caption": "Maxwell-Boltzmann energy distribution at T and T+10"
+},
+"MnO₂ acts as a catalyst in the decomposition of 2KClO₃ into 2KCl and 3O₂": {
+"family": "catalyst",
+"Ea": 200,
+"Ea_cat": 130,
+"dH": -40.6,
+"caption": "MnO₂ catalyst in KClO₃ decomposition profile"
+},
+"In different units, the average rate for N₂O₅ decomposition is 4.07 × 10⁻² mol L⁻¹h⁻¹": {
+"family": "graph",
+"x": {
+"label": "t (h)",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "[N₂O₅] (M)",
+"min": 1.5,
+"max": 2.5
+},
+"curves": [
+{
+"fn": "2.33*exp(-0.037*x)",
+"label": "Conc"
+},
+{
+"fn": "2.33-0.0814*x",
+"label": "rav slope"
+}
+],
+"caption": "Average rate of N₂O₅ decomposition (h⁻¹)"
+},
+"The rate of production of NO₂ in Example 3.2 is 2.72 × 10⁻³ mol L⁻¹min⁻¹": {
+"family": "graph",
+"x": {
+"label": "t (min)",
+"min": 0,
+"max": 200
+},
+"y": {
+"label": "[NO₂] (M)",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "4.66*(1-exp(-0.000616*x))",
+"label": "Product"
+}
+],
+"points": [
+{
+"x": 184,
+"y": 0.5,
+"label": "0.50 M NO₂"
+}
+],
+"caption": "Rate of production of NO₂ vs time"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 14,
+"code_ok": 14,
+"judged_ok": 8,
+"ideas": 26,
+"template_coverage_after": 0.308
+},
+"why": {
+"At 318K, the concentration of N₂O₅ at t=3200s is measured to be 0.35 × 10² mol L⁻¹": "Concentration value 0.35 x 10^2 is incorrectly labeled as 35 M.",
+"Table 3.1: From 0 to 50s, [C₄H₉Cl] drops 0.100 to 0.0905; rav is 1.90 × 10⁻⁴ mol L⁻¹s⁻¹": "Irrelevant kinetic graphs and text mismatching C4H9Cl table data.",
+"Table 3.1: From 700 to 800s, [C₄H₉Cl] drops 0.0210 to 0.017; rav is 0.4 × 10⁻⁴ mol L⁻¹s⁻¹": "Irrelevant kinetic graphs and text mismatching C4H9Cl table data.",
+"At t = 350 s, the instantaneous rate rinst of butyl chloride hydrolysis is 1.0 × 10⁻⁴ mol L⁻¹s⁻¹": "Irrelevant kinetic graphs and text mismatching C4H9Cl instantaneous rate.",
+"In Example 3.2, initial [N₂O₅] is 2.33 mol L⁻¹ and decreases to 2.08 mol L⁻¹ after 184 minutes": "Graph shows generic line instead of N2O5 decomposition curve with data.",
+"The average rate for N₂O₅ decomposition is calculated as 6.79 × 10⁻⁴ mol L⁻¹min⁻¹": "Graph shows curve instead of average rate secant calculation for N2O5."
+},
+"figplan": {
+"In exercise 3.10, with [A]=0.20 and [B]=0.30, the initial rate r₀ is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹": "graph",
+"In exercise 3.10, with [A]=0.20 and [B]=0.10, the initial rate r₀ is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹": "graph",
+"The gas phase decomposition of dinitrogen pentoxide follows the stoichiometric equation: 2N₂O₅ → 4NO₂ + O₂": "concept",
+"At 318K, the concentration of N₂O₅ at t=3200s is measured to be 0.35 × 10² mol L⁻¹": "concept",
+"Thermal decomposition of azoisopropane at 543 K yields hexane and nitrogen gas": "concept",
+"Thermal decomposition of SO₂Cl₂ at constant volume is a first-order reaction producing SO₂ and Cl₂ gases": "ratecurve",
+"The rate of a reaction quadruples when the temperature is increased from 293 K to 313 K": "graph",
+"For a specific reaction, the Arrhenius pre-exponential factor A is given as 4 × 10¹⁰ s⁻¹": "concept",
+"For Intext question 3.1, the calculated average rate rav is 6.66 × 10⁻⁶ M s⁻¹": "graph",
+"The order of a chemical reaction is not absolute and is sometimes altered by experimental conditions": "concept",
+"In energy distribution, NE is the molecule count with energy E; NT is the total molecule count": "graph",
+"MnO₂ acts as a catalyst in the decomposition of 2KClO₃ into 2KCl and 3O₂": "catalyst",
+"In a first-order reaction, the time required for 99.9% completion is exactly 10 times the half-life": "graph",
+"The half-life for N₂O₅ decomposition is approximately 5 hours at a temperature of 25°C": "concept",
+"Experimental rate for CHCl₃ + Cl₂ → CCl₄ + HCl is Rate = k [CHCl₃] [Cl₂]¹/²": "concept",
+"The rate for CH₃COOC₂H₅ + H₂O → CH₃COOH + C₂H₅OH is Rate = k [CH₃COOC₂H₅]¹ [H₂O]⁰": "concept",
+"Reaction KClO₃ + 6FeSO₄ + 3H₂SO₄ → KCl + 3Fe₂(SO₄)₃ + 3H₂O appears tenth order but is second order": "concept",
+"Example 3.1 examines the hydrolysis reaction: C₄H₉Cl + H₂O → C₄H₉OH + HCl": "photo:beaker of solution",
+"Table 3.1: From 0 to 50s, [C₄H₉Cl] drops 0.100 to 0.0905; rav is 1.90 × 10⁻⁴ mol L⁻¹s⁻¹": "concept",
+"Table 3.1: From 50 to 100s, [C₄H₉Cl] drops 0.0905 to 0.0820; rav is 1.70 × 10⁻⁴ mol L⁻¹s⁻¹": "ratecurve",
+"Table 3.1: From 100 to 150s, [C₄H₉Cl] drops 0.0820 to 0.0741; rav is 1.58 × 10⁻⁴ mol L⁻¹s⁻¹": "ratecurve",
+"Table 3.1: From 700 to 800s, [C₄H₉Cl] drops 0.0210 to 0.017; rav is 0.4 × 10⁻⁴ mol L⁻¹s⁻¹": "concept",
+"At t = 350 s, the instantaneous rate rinst of butyl chloride hydrolysis is 1.0 × 10⁻⁴ mol L⁻¹s⁻¹": "concept",
+"At t = 450 s, the instantaneous rate rinst of butyl chloride hydrolysis is 6.4 × 10⁻⁵ mol L⁻¹s⁻¹": "ratecurve",
+"For Hg(l) + Cl₂(g) → HgCl₂(s), Rate = -Δ[Hg]/Δt = -Δ[Cl₂]/Δt = Δ[HgCl₂]/Δt": "concept",
+"For 5 Br⁻ + BrO₃⁻ + 6 H⁺ → 3 Br₂, Rate = -1/5 Δ[Br⁻]/Δt = -Δ[BrO₃⁻]/Δt = -1/6 Δ[H⁺]/Δt": "concept",
+"In Example 3.2, initial [N₂O₅] is 2.33 mol L⁻¹ and decreases to 2.08 mol L⁻¹ after 184 minutes": "concept",
+"The decomposition equation for dinitrogen pentoxide is: 2 N₂O₅ (g) → 4 NO₂ (g) + O₂ (g)": "concept",
+"The average rate for N₂O₅ decomposition is calculated as 6.79 × 10⁻⁴ mol L⁻¹min⁻¹": "concept",
+"In different units, the average rate for N₂O₅ decomposition is 4.07 × 10⁻² mol L⁻¹h⁻¹": "graph",
+"In SI-derived units, the average rate for N₂O₅ decomposition is 1.13 × 10⁻⁵ mol L⁻¹s⁻¹": "graph",
+"In N₂O₅ decomposition kinetics, the reaction rate is expressed as 1/4 Δ[NO₂]/Δt": "concept",
+"The rate of production of NO₂ in Example 3.2 is 2.72 × 10⁻³ mol L⁻¹min⁻¹": "graph"
+}
+}

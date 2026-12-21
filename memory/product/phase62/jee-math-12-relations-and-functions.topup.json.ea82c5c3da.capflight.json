@@ -1,0 +1,52 @@
+{
+"specs": {
+"Relations R1 (difference divisible by 3) and R2 (specific subset partitions) on set X are identical.": {
+"family": "venn",
+"a_title": "R1",
+"b_title": "R2",
+"a": "∅",
+"both": "R1 = R2",
+"b": "∅",
+"caption": "Identical relations R1 and R2 represented as sets"
+}
+},
+"report": {
+"template_planned": 4,
+"spec_written": 3,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 17,
+"template_coverage_after": 0.059
+},
+"why": {},
+"figplan": {
+"Calculate g ∘ f values: g(f(2))=7, g(f(3))=7, g(f(4))=11, g(f(5))=11 for specific discrete functions.": "concept",
+"Relation R on positive integer pairs defined by (x, y) R (u, v) if xv=yu is an equivalence relation.": "concept",
+"Relations R1 (difference divisible by 3) and R2 (specific subset partitions) on set X are identical.": "venn",
+"Exactly three relations on {1, 2, 3} are reflexive and transitive, containing (1, 2), (2, 3), but non-symmetric.": "concept",
+"Only one reflexive, symmetric, non-transitive relation on {1, 2, 3} contains (1, 2) and (1, 3).": "matrix",
+"G. W. Leibnitz used 'function' in 1673 to describe quantities varying point to point on curves.": "photo:Leibniz portrait",
+"In NCERT Figure 1.2, functions f1 and f4 map distinct domain elements to distinct codomain images.": "concept",
+"In NCERT Figure 1.2, f3 and f4 are onto as every codomain element has a pre-image.": "mapping",
+"Function f: N → N where f(x) = 2x is one-one but not onto (odd numbers lack pre-images).": "graph",
+"Function f: R → R where f(x) = 2x is both one-one and onto (bijective).": "graph",
+"Function f: N → N where f(1)=f(2)=1 and f(x)=x-1 for x > 2 is onto but many-one.": "mapping",
+"Any onto (surjective) function from a finite set {1, 2, 3} to itself is always one-one.": "mapping",
+"The domain A for f(x) = (x - 2) / (x - 3) is R – {3} to avoid zero division.": "graph",
+"The codomain B for the onto function f(x) = (x - 2) / (x - 3) is R – {1}.": "graph",
+"The function f(x) = x⁴ maps from domain R to codomain R (standard power function setup).": "concept",
+"The linear function f(x) = 3x is defined with both domain and codomain as real numbers R.": "concept",
+"Function f: A → B defined by f(x) = (x - 2) / (x - 3) maps domain A to codomain B.": "graph",
+"Two objects are related if there is a recognizable connection or link between them.": "concept",
+"In a boys school, the relation R = {(a, b) : a is sister of b} is empty.": "concept",
+"Relations are represented using two primary methods: the roster method and the set builder method.": "concept",
+"If L1 ⊥ L2 and L2 ⊥ L3, L1 is parallel to L3, proving perpendicularity isn't transitive.": "line2d",
+"Distinct equivalence classes Ai and Aj of a partition are disjoint, meaning Ai ∩ Aj = φ.": "concept",
+"Subsets {1, 3, 5, 7} and {2, 4, 6} partition integers by parity under 'difference is even'.": "concept",
+"Relation R = {(x, y) : 3x – y = 0} on A = {1...14} tests basic relation properties.": "concept",
+"Relation R on N where y = x + 5 and x < 4 consists only of {(1,6), (2,7), (3,8)}.": "concept",
+"The relation R = {(x, y) : x – y ∈ Z} defined on set Z is an equivalence relation.": "concept",
+"On {1, 2, 3, 4, 5}, the relation where |a – b| is even is an equivalence relation.": "matrix",
+"All points related to P ≠ (0, 0) via equal distance from origin form a circle.": "concept"
+}
+}

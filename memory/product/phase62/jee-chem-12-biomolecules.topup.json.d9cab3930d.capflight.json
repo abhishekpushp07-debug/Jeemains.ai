@@ -1,0 +1,220 @@
+{
+"specs": {
+"Arginine is an essential amino acid; side chain: HN=C(NH2)-NH-(CH2)3-, symbol: Arg, code: R.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CCCN=C(N)N)C(=O)O",
+"name": "Arginine (Arg)",
+"caption": "Structure of Arginine (Arg)"
+},
+"Lysine is an essential amino acid; side chain: H2N-(CH2)4-, symbol: Lys, code: K.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CCCCN)C(=O)O",
+"name": "Lysine (Lys)",
+"caption": "Structure of Lysine (Lys)"
+},
+"Glutamic acid has the side chain HOOC-CH2-CH2-, symbol: Glu, and code: E.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+"name": "Glutamic acid (Glu)",
+"caption": "Structure of Glutamic acid (Glu)"
+},
+"Threonine is an essential amino acid; side chain: H3C-CHOH-, symbol: Thr, code: T.": {
+"family": "skeletal",
+"smiles": "C[C@H](O)[C@@H](N)C(=O)O",
+"name": "Threonine (Thr)",
+"caption": "Structure of Threonine (Thr)"
+},
+"Serine has the side chain HO-CH2-, symbol: Ser, and code: S.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CO)C(=O)O",
+"name": "Serine (Ser)",
+"caption": "Structure of Serine (Ser)"
+},
+"Cysteine has the side chain HS-CH2-, symbol: Cys, and code: C.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CS)C(=O)O",
+"name": "Cysteine (Cys)",
+"caption": "Structure of Cysteine (Cys)"
+},
+"Phenylalanine is an essential amino acid; side chain: C6H5-CH2-, symbol: Phe, code: F.": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1ccccc1)C(=O)O",
+"name": "Phenylalanine (Phe)",
+"caption": "Structure of Phenylalanine (Phe)"
+},
+"Tyrosine has the side chain (p)HO-C6H4-CH2-, symbol: Tyr, and code: Y.": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1ccc(O)cc1)C(=O)O",
+"name": "Tyrosine (Tyr)",
+"caption": "Structure of Tyrosine (Tyr)"
+},
+"Tryptophan is an essential amino acid with the symbol Trp and code W.": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",
+"name": "Tryptophan (Trp)",
+"caption": "Structure of Tryptophan (Trp)"
+},
+"Histidine is an essential amino acid with the symbol His and code H.": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1c[nH]cn1)C(=O)O",
+"name": "Histidine (His)",
+"caption": "Structure of Histidine (His)"
+},
+"Proline has the symbol Pro and code P.": {
+"family": "skeletal",
+"smiles": "C1C[C@H](NC1)C(=O)O",
+"name": "Proline (Pro)",
+"caption": "Structure of Proline (Pro)"
+},
+"Glycylalanine is a dipeptide formed from glycine's carboxyl and alanine's amino group.": {
+"family": "skeletal",
+"smiles": "NCC(=O)N[C@@H](C)C(=O)O",
+"name": "Glycylalanine",
+"caption": "Structure of the dipeptide Glycylalanine (Gly-Ala)"
+},
+"A tripeptide consists of three amino acids joined by two peptide linkages.": {
+"family": "scheme",
+"reactants": [
+"NCC(=O)O",
+"N[C@@H](C)C(=O)O",
+"N[C@@H](CO)C(=O)O"
+],
+"products": [
+"NCC(=O)N[C@@H](C)C(=O)N[C@@H](CO)C(=O)O",
+"O",
+"O"
+],
+"conditions": "2 Peptide Linkages",
+"arrows": [],
+"caption": "Formation of a tripeptide from three amino acids"
+},
+"Insulin and albumins are common examples of globular proteins.": {
+"family": "protein4",
+"highlight": "Tertiary",
+"caption": "Globular structure of Insulin"
+},
+"The activation energy for the acid hydrolysis of sucrose is 6.22 kJ mol–1.": {
+"family": "graph",
+"x": {
+"label": "Reaction coordinate",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Energy (kJ/mol)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "6.22 * exp(-(x-2)**2 / 0.5)",
+"label": "Sucrose Hydrolysis"
+}
+],
+"points": [
+{
+"x": 2,
+"y": 6.22,
+"label": "Ea = 6.22"
+}
+],
+"caption": "Activation energy for acid hydrolysis of sucrose"
+},
+"Commercial glucose is produced by starch hydrolysis using dilute H2SO4 at 393 K.": {
+"family": "scheme",
+"reactants": [
+"OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+"O"
+],
+"products": [
+"C([C@@H]([C@@H]([C@H]([C@@H](C=O)O)O)O)O)O"
+],
+"conditions": "dil. H2SO4, 393 K, 2-3 atm",
+"arrows": [],
+"caption": "Commercial glucose production via starch hydrolysis"
+},
+"Furan is a five-membered cyclic compound containing one oxygen and four carbons.": {
+"family": "skeletal",
+"smiles": "c1ccoc1",
+"name": "Furan",
+"caption": "Structure of Furan (cyclic five-membered ether)"
+},
+"Lactose consists of beta-D-galactose (C1) linked to beta-D-glucose (C4).": {
+"family": "skeletal",
+"smiles": "OC[C@H]1O[C@@H](O[C@@H]2[C@@H](CO)O[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@H]1O",
+"name": "Lactose",
+"caption": "Structure of Lactose (beta-1,4-glycosidic linkage)"
+}
+},
+"report": {
+"template_planned": 22,
+"spec_written": 22,
+"code_ok": 18,
+"judged_ok": 18,
+"ideas": 54,
+"template_coverage_after": 0.333
+},
+"why": {},
+"figplan": {
+"Hypothyroidism is biologically characterized by lethargyness and obesity.": "concept",
+"Addison’s disease is fatal unless treated by glucocorticoids and mineralocorticoids.": "concept",
+"DNA fingerprinting is utilized in forensic laboratories for identification of criminals.": "photo:forensic fingerprint",
+"Har Gobind Khorana collaborated with Professors Vladimir Prelog, G.W. Kenner, and A.R. Todd.": "photo:Har Gobind Khorana",
+"The 1968 Nobel Prize was awarded for cracking the genetic code.": "photo:Nobel Prize medal",
+"Vitamin B1 (Thiamine) sources include yeast, milk, green vegetables, and cereals.": "photo:yeast and milk",
+"Vitamin B1 deficiency causes Beri beri, involving loss of appetite and retarded growth.": "photo:Beri beri patient",
+"Vitamin B2 deficiency causes Cheilosis (fissuring at mouth corners), digestive disorders, and burning skin.": "photo:cheilosis symptoms",
+"Vitamin B6 deficiency leads to the occurrence of convulsions.": "concept",
+"Vitamin B12 dietary sources include meat, fish, egg, and curd.": "photo:meat and eggs",
+"Vitamin B12 deficiency causes Pernicious anaemia, where RBCs are deficient in haemoglobin.": "photo:red blood cells",
+"Vitamin E is sourced from vegetable oils like wheat germ and sunflower oil.": "photo:sunflower oil",
+"Vitamin pills should not be consumed without the advice of a doctor.": "photo:vitamin pills",
+"Arginine is an essential amino acid; side chain: HN=C(NH2)-NH-(CH2)3-, symbol: Arg, code: R.": "skeletal",
+"Lysine is an essential amino acid; side chain: H2N-(CH2)4-, symbol: Lys, code: K.": "skeletal",
+"Glutamic acid has the side chain HOOC-CH2-CH2-, symbol: Glu, and code: E.": "skeletal",
+"Aspartic acid has the side chain HOOC-CH2-, symbol: Asp, and code: D.": "skeletal",
+"Glutamine has the side chain H2N-C(=O)-CH2-CH2-, symbol: Gln, and code: Q.": "skeletal",
+"Asparagine has the side chain H2N-C(=O)-CH2-, symbol: Asn, and code: N.": "skeletal",
+"Threonine is an essential amino acid; side chain: H3C-CHOH-, symbol: Thr, code: T.": "skeletal",
+"Serine has the side chain HO-CH2-, symbol: Ser, and code: S.": "skeletal",
+"Cysteine has the side chain HS-CH2-, symbol: Cys, and code: C.": "skeletal",
+"Methionine is an essential amino acid; side chain: H3C-S-CH2-CH2-, symbol: Met, code: M.": "skeletal",
+"Phenylalanine is an essential amino acid; side chain: C6H5-CH2-, symbol: Phe, code: F.": "skeletal",
+"Tyrosine has the side chain (p)HO-C6H4-CH2-, symbol: Tyr, and code: Y.": "skeletal",
+"Tryptophan is an essential amino acid with the symbol Trp and code W.": "skeletal",
+"Histidine is an essential amino acid with the symbol His and code H.": "skeletal",
+"Proline has the symbol Pro and code P.": "skeletal",
+"Amino acids are generally colourless, crystalline, water-soluble, high melting solids.": "concept",
+"Glycylalanine is a dipeptide formed from glycine's carboxyl and alanine's amino group.": "skeletal",
+"A tripeptide consists of three amino acids joined by two peptide linkages.": "scheme",
+"Fibrous proteins examples include keratin (hair, wool, silk) and myosin (muscles).": "photo:hair and muscle",
+"Insulin and albumins are common examples of globular proteins.": "protein4",
+"The coagulation of egg white on boiling is a standard example of protein denaturation.": "photo:boiled egg",
+"Curdling of milk results from lactic acid formation by bacteria present in milk.": "photo:curdled milk",
+"Amino acids have higher melting points and water solubility than corresponding halo acids.": "concept",
+"Oxidoreductase enzymes catalyse one substrate's oxidation with simultaneous reduction of another.": "concept",
+"Enzymes are required only in small quantities for a reaction to proceed.": "concept",
+"The activation energy for the acid hydrolysis of sucrose is 6.22 kJ mol–1.": "graph",
+"The activation energy for sucrose hydrolysis by sucrase enzyme is 2.15 kJ mol–1.": "graph",
+"Plants possess the ability to synthesise almost all vitamins.": "photo:green plant",
+"Gut bacteria can produce certain vitamins required by the human body.": "photo:bacteria in gut",
+"The specific carbohydrate found in milk is known as lactose.": "photo:milk",
+"Polysaccharides are termed non-sugars as they lack a sweet taste.": "photo:starch powder",
+"Monosaccharides with 4 carbon atoms are termed Tetrose (Aldotetrose or Ketotetrose).": "concept",
+"Monosaccharides with 7 carbon atoms are termed Heptose (Aldoheptose or Ketoheptose).": "concept",
+"Glucose is found in large amounts in ripe grapes.": "photo:ripe grapes",
+"Commercial glucose is produced by starch hydrolysis using dilute H2SO4 at 393 K.": "scheme",
+"Commercial glucose production requires 393 K temperature and 2-3 atm pressure.": "concept",
+"Glucose is likely the most abundant organic compound found on earth.": "photo:natural vegetation",
+"Fischer assigned the exact spatial arrangement of –OH groups in the glucose molecule.": "photo:Emil Fischer",
+"Glucose is correctly named D(+)-glucose.": "concept",
+"D and L notations are independent of the optical rotation letters 'd' and 'l'.": "concept",
+"Carbohydrate structures are written with the most oxidized carbon (–CHO) at the top.": "concept",
+"Alpha-glucose is obtained by crystallisation from a concentrated solution at 303 K.": "photo:glucose crystals",
+"Beta-glucose is obtained by crystallisation from a hot, saturated aqueous solution at 371 K.": "photo:glucose crystals",
+"Fructose has the molecular formula C6H12O6.": "concept",
+"Furan is a five-membered cyclic compound containing one oxygen and four carbons.": "skeletal",
+"Maltose consists of two alpha-D-glucose units linked between C1 and C4.": "concept",
+"Lactose consists of beta-D-galactose (C1) linked to beta-D-glucose (C4).": "skeletal"
+}
+}

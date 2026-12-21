@@ -1,0 +1,2817 @@
+{
+ "at": "2026-12-21T07:02:39.208304+00:00",
+ "chapter": "jee-phy-12-electromagnetic-induction",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-electromagnetic-induction",
+  "cards": 64,
+  "clusters": 63,
+  "skipped_by_model": 1,
+  "traps": 5,
+  "traps_verified": 5,
+  "traps_unresolved": 5,
+  "traps_dropped_by_verifier": 5,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ε exists only while entering [correct/entailed]: It exists while exiting as well; quote explicitly says 'entering or exiting'.",
+   "Fully inside: ε = 0 [correct/entailed]: Missing condition: strictly requires a 'uniform' magnetic field to be true.",
+   "ε ∝ rate of change, not Φ [this_anchor]: This is a general statement of Faraday's Law, not specific to stationary loops.",
+   "v must be constant [correct]: Instantaneous motional emf is Blv even if the velocity is accelerating.",
+   "N₁Φ₁ = M₁₂I₂ [this_anchor]: Fact is about mutual inductance M, but anchor is self-inductance L.",
+   "M is a scalar [this_anchor]: Fact is about mutual inductance M, but anchor is self-inductance L.",
+   "M ∝ product n₁ n₂ [teaches]: Pure algebra restatement of the anchor formula",
+   "Steady B → dΦ/dt = 0 [correct/teaches]: Lacks the necessary condition of constant area and angle.",
+   "Earth flux is often constant [teaches]: Just states a general fact without a clear conditional rule.",
+   "I = (N/R) |dΦ/dt| [teaches]: Pure algebraic substitution of emf in the anchor.",
+   "ε = 0 if Area is constant [correct/teaches]: False; B or angle could still change to induce emf.",
+   "Stator is stationary [teaches]: tautological name translation lacking physical role (coils)"
+  ],
+  "lint_examples": [
+   "Reverse motion flips sign: label_tile",
+   "Switching induces current: label_tile",
+   "Concentrates field lines: label_tile",
+   "Sign valid for any orientation: label_tile",
+   "Current flows counter-clockwise: label_tile",
+   "Potential difference develops: label_tile",
+   "Induced by changing area: label_tile",
+   "Constant B, varying geometry: label_tile",
+   "Lines form closed loops: label_tile",
+   "Turns act in series: label_tile",
+   "Analogue of mass: label_tile",
+   "L stores B-field energy: label_tile",
+   "1 Wb-turn / 1 A = 1 H: ascii_minus",
+   "Smaller area wins: label_tile",
+   "Calculated with inner area: label_tile",
+   "Assumes linear medium: label_tile",
+   "Steady DC: ε = 0: ascii_subscript",
+   "Turns act in series: label_tile",
+   "R includes coil wire: label_tile",
+   "Depends on d(BA)/dt: ascii_subscript",
+   "Easier to insulate stator: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 18,
+   "fact_ascii_minus": 1,
+   "fact_ascii_subscript": 2
+  },
+  "reject": {
+   "anchor_fit": 1,
+   "tile_fit": 9,
+   "under_2_after_gates": 7,
+   "quote_not_verbatim": 8,
+   "under_2_after_lint": 5,
+   "no_source_card": 2,
+   "verifier_correct": 5,
+   "verifier_entailed": 2,
+   "under_2_after_verify": 7,
+   "verifier_this_anchor": 3,
+   "verifier_teaches": 6
+  },
+  "trap_sources": {
+   "writer": 3,
+   "card": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-ei-v3-017",
+    "fact": "ε exists only while entering",
+    "quote": "emf is induced only when the flux through it changes. This occurs when the loop is entering or exiting",
+    "why": "It exists while exiting as well; quote explicitly says 'entering or exiting'."
+   },
+   {
+    "card": "wc-phy12-ei-v3-017",
+    "fact": "Fully inside: ε = 0",
+    "quote": "If the loop is entirely inside a uniform field, the flux is constant (dΦ/dt = 0) and no current is induced.",
+    "why": "Missing condition: strictly requires a 'uniform' magnetic field to be true."
+   },
+   {
+    "card": "wc-phy12-ei-v3-024",
+    "fact": "v must be constant",
+    "quote": "This holds as long as the rod moves at a constant speed.",
+    "why": "Instantaneous motional emf is Blv even if the velocity is accelerating."
+   },
+   {
+    "card": "wc-phy12-ei-v3-060",
+    "fact": "Steady B → dΦ/dt = 0",
+    "quote": "Since dΦ/dt = 0, the induced emf is exactly zero.",
+    "why": "Lacks the necessary condition of constant area and angle."
+   },
+   {
+    "card": "wc-phy12-ei-v3-064",
+    "fact": "ε = 0 if Area is constant",
+    "quote": "The effect vanishes if the area becomes constant, regardless of its size",
+    "why": "False; B or angle could still change to induce emf."
+   }
+  ],
+  "notation": {
+   "changed": 0,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 38,
+  "traps_proposed": 8,
+  "verified_sets": 31,
+  "qa": 1,
+  "accepted_sets": 31,
+  "spent": 0.5103,
+  "ai_calls": 15,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-ei-v3-002",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Induced Current Direction",
+    "level": 22,
+    "why": "Determines the polarity of induced EMF based on the direction of magnetic flux change."
+   },
+   "level": 22,
+   "level_reason": "Refinement of basic EMI principles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-002.f1",
+     "text": "N-in and S-out are same",
+     "peek": "Pushing a North pole in and pulling a South pole out create opposite flux changes, hence different signs.",
+     "level": 30,
+     "level_reason": "Requires understanding flux change polarity.",
+     "type": "consequence",
+     "source_quote": "pushing a South pole toward the coil causes a leftward deflection, which is opposite to the North pole's approach.",
+     "source_card_id": "wc-phy12-ei-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid shortcut entailed by core rules"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-002.f2",
+     "text": "Speed does not flip sign",
+     "peek": "Changing the speed of the magnet only changes the current magnitude, not its direction.",
+     "level": 40,
+     "level_reason": "Common conceptual trap regarding vector signs.",
+     "type": "condition",
+     "source_quote": "Thinking that moving the magnet faster changes the direction. Speed changes magnitude; only direction of motion changes sign.",
+     "source_card_id": "wc-phy12-ei-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies speed only affects magnitude"
+     }
+    }
+   ],
+   "lookalike_key": "lenz-direction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-002"
+   ],
+   "source_quotes": [
+    "pushing a South pole toward the coil causes a leftward deflection, which is opposite to the North pole's approach.",
+    "Thinking that moving the magnet faster changes the direction. Speed changes magnitude; only direction of motion changes sign."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the polarity of induced EMF based on the direction of magnetic flux change."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-011",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Lenz's Law",
+    "level": 35,
+    "why": "States that induced current creates a magnetic field that opposes the change in original flux."
+   },
+   "level": 35,
+   "level_reason": "Crucial directional law in EMI.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-011.f1",
+     "text": "Opposes flux change",
+     "peek": "Induced effects act to counteract the cause, which is the change in magnetic flux.",
+     "level": 30,
+     "level_reason": "Basic definition of Lenz's Law.",
+     "type": "consequence",
+     "source_quote": "It states that the effect (induced current) acts to counteract the cause (change in magnetic flux).",
+     "source_card_id": "wc-phy12-ei-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the core principle of Lenz"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-011.f2",
+     "text": "Conserves energy",
+     "peek": "The opposition of induced current is a direct requirement of the principle of energy conservation.",
+     "level": 60,
+     "level_reason": "Relates induction to fundamental thermodynamics.",
+     "type": "cause",
+     "source_quote": "This opposition is a direct consequence of the energy conservation principle.",
+     "source_card_id": "wc-phy12-ei-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the underlying conservation law"
+     }
+    }
+   ],
+   "lookalike_key": "lenz-direction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-011"
+   ],
+   "source_quotes": [
+    "It states that the effect (induced current) acts to counteract the cause (change in magnetic flux).",
+    "This opposition is a direct consequence of the energy conservation principle."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "States that induced current creates a magnetic field that opposes the change in original flux."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-012",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ε = −dΦ/dt",
+    "level": 20,
+    "why": "It is the quantitative statement of Faraday's Law including Lenz's Law of opposition."
+   },
+   "level": 20,
+   "level_reason": "Core formula for electromagnetic induction in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-012.f1",
+     "text": "− sign is Lenz's law",
+     "peek": "The negative sign is not just a convention but a statement of Lenz’s law",
+     "level": 15,
+     "level_reason": "Basic definition of the negative sign in the induction formula.",
+     "type": "other",
+     "source_quote": "the negative sign is not just a convention but a statement of Lenz’s law.",
+     "source_card_id": "wc-phy12-ei-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains physical meaning of minus sign"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-012.f2",
+     "text": "Coil with N turns: ε = −N dΦ/dt",
+     "peek": "For a coil with N turns, the total emf is ε = −N dΦ/dt",
+     "level": 20,
+     "level_reason": "Standard extension of the formula for multiple turns.",
+     "type": "other",
+     "source_quote": "For a coil with N turns, the total emf is ε = −N dΦ/dt.",
+     "source_card_id": "wc-phy12-ei-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the multi-turn formula variant"
+     }
+    }
+   ],
+   "lookalike_key": "faraday-lenz",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-012"
+   ],
+   "source_quotes": [
+    "the negative sign is not just a convention but a statement of Lenz’s law.",
+    "For a coil with N turns, the total emf is ε = −N dΦ/dt."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It is the quantitative statement of Faraday's Law including Lenz's Law of opposition."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-014",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Lenz’s law (open circuit)",
+    "level": 50,
+    "why": "Clarifies that emf induction is independent of current flow."
+   },
+   "level": 50,
+   "level_reason": "Conceptual hurdle involving open circuits and terminal potential.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-014.f1",
+     "text": "Emf induced despite zero I",
+     "peek": "In an open circuit, no current flows, but an emf is still induced across the ends",
+     "level": 50,
+     "level_reason": "Corrects a common misconception about the necessity of a circuit.",
+     "type": "condition",
+     "source_quote": "In an open circuit, no current flows, but an emf is still induced across the ends",
+     "source_card_id": "wc-phy12-ei-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies emf exists without current"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-014.f2",
+     "text": "Determines polarity of emf",
+     "peek": "Lenz's law fundamentally determines the polarity of the induced electromotive force",
+     "level": 40,
+     "level_reason": "Deeper understanding of the law's physical meaning.",
+     "type": "other",
+     "source_quote": "it fundamentally determines the polarity of the induced electromotive force (emf).",
+     "source_card_id": "wc-phy12-ei-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies Lenz applies to polarity"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ei-v3-055",
+      "correction": "Faraday's Law gives magntitude; Lenz's law determines the direction/polarity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-014"
+   ],
+   "source_quotes": [
+    "In an open circuit, no current flows, but an emf is still induced across the ends",
+    "it fundamentally determines the polarity of the induced electromotive force (emf)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Clarifies that emf induction is independent of current flow."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-015",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Lenz’s law & Energy",
+    "level": 40,
+    "why": "Explains the thermodynamic necessity of the law's directional opposition."
+   },
+   "level": 40,
+   "level_reason": "Key conceptual justification for the negative sign in Faraday's law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-015.f1",
+     "text": "Induced current must oppose",
+     "peek": "The induced current must oppose the motion to conserve energy",
+     "level": 30,
+     "level_reason": "Basic logical requirement for energy balance.",
+     "type": "cause",
+     "source_quote": "Thus, the induced current *must* oppose the motion.",
+     "source_card_id": "wc-phy12-ei-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the necessity of opposition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-015.f2",
+     "text": "Source: external agent work",
+     "peek": "The work done by an external agent is the true source of induced electrical energy",
+     "level": 45,
+     "level_reason": "Identifies the origin of electrical energy in generators.",
+     "type": "cause",
+     "source_quote": "The work done by an external agent to overcome this opposition is the true source of the induced electrical energy.",
+     "source_card_id": "wc-phy12-ei-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the source of energy"
+     }
+    }
+   ],
+   "lookalike_key": "energy-cons",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-015"
+   ],
+   "source_quotes": [
+    "Thus, the induced current *must* oppose the motion.",
+    "The work done by an external agent to overcome this opposition is the true source of the induced electrical energy."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains the thermodynamic necessity of the law's directional opposition."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-016",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = I²R = Fext v",
+    "level": 60,
+    "why": "Equates mechanical power input to electrical power dissipation in induction."
+   },
+   "level": 60,
+   "level_reason": "Quantitative energy balance problems in EMI.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-016.f1",
+     "text": "Work becomes Joule heat",
+     "peek": "Mechanical energy spent is dissipated as Joule heat (I²Rt) in the circuit",
+     "level": 55,
+     "level_reason": "Calculates energy transformation path.",
+     "type": "consequence",
+     "source_quote": "This electrical energy is then dissipated as heat, known as Joule heating.",
+     "source_card_id": "wc-phy12-ei-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies energy dissipation form"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-016.f2",
+     "text": "Rate of work done = P_heat",
+     "peek": "In typical conductors, the rate of work done (Power = Fv) equals the rate of heat production",
+     "level": 60,
+     "level_reason": "Mathematical equality for power balance in a resistor.",
+     "type": "value",
+     "source_quote": "the rate of work done (Power = Fv) equals the rate of heat production (P = I²R).",
+     "source_card_id": "wc-phy12-ei-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates mechanical and electrical power"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-016.f3",
+     "text": "Superconductor: heat is zero",
+     "peek": "In a superconductor, the energy remains as persistent current/magnetic energy",
+     "level": 75,
+     "level_reason": "Special case involving zero resistance and persistent current.",
+     "type": "condition",
+     "source_quote": "If the loop is a superconductor with zero resistance, the energy remains as persistent current",
+     "source_card_id": "wc-phy12-ei-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides limiting zero-resistance case"
+     }
+    }
+   ],
+   "lookalike_key": "energy-cons",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-016"
+   ],
+   "source_quotes": [
+    "This electrical energy is then dissipated as heat, known as Joule heating.",
+    "the rate of work done (Power = Fv) equals the rate of heat production (P = I²R).",
+    "If the loop is a superconductor with zero resistance, the energy remains as persistent current"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Equates mechanical power input to electrical power dissipation in induction."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-021",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ε = Blv",
+    "level": 30,
+    "why": "The fundamental formula for emf in a straight conductor moving in a field."
+   },
+   "level": 30,
+   "level_reason": "Foundational formula for Class 12 EMI and JEE Mains.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-021.f1",
+     "text": "B, l, v must be perpendicular",
+     "peek": "Assumes the velocity, the length of the rod, and the magnetic field lines are all mutually perpendicular",
+     "level": 40,
+     "level_reason": "Essential geometric requirement for the basic formula.",
+     "type": "condition",
+     "source_quote": "velocity, the length of the rod, and the magnetic field lines are all mutually perpendicular.",
+     "source_card_id": "wc-phy12-ei-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Perpendicularity maximizes or defines the simplified Blv product."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ei-v3-051",
+      "correction": "Perpendicularity is for motional emf (Blv); flux (051) uses the cosine of the angle with normal."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-021.f2",
+     "text": "v parallel to B: ε = 0",
+     "peek": "If the rod moves parallel to the field or its own length, the emf is zero",
+     "level": 50,
+     "level_reason": "Crucial trap for non-perpendicular motion.",
+     "type": "condition",
+     "source_quote": "If the rod moves parallel to the field or its own length, the emf is zero.",
+     "source_card_id": "wc-phy12-ei-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Cross product of parallel vectors is zero, yielding no magnetic force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-021.f3",
+     "text": "Rod acts like a battery",
+     "peek": "In a circuit, this rod acts like a battery with a potential difference Blv",
+     "level": 30,
+     "level_reason": "Conceptual model for circuit analysis.",
+     "type": "example",
+     "source_quote": "In a circuit, this rod acts like a battery with a potential difference Blv.",
+     "source_card_id": "wc-phy12-ei-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurate conceptual analogy for motional emf in a circuit."
+     }
+    }
+   ],
+   "lookalike_key": "motional-emf",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-021"
+   ],
+   "source_quotes": [
+    "velocity, the length of the rod, and the magnetic field lines are all mutually perpendicular.",
+    "If the rod moves parallel to the field or its own length, the emf is zero.",
+    "In a circuit, this rod acts like a battery with a potential difference Blv."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The fundamental formula for emf in a straight conductor moving in a field."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-023",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F⃗ = q(v⃗ × B⃗)",
+    "level": 40,
+    "why": "Explains how moving charges in a conductor generate motional emf through magnetic force."
+   },
+   "level": 40,
+   "level_reason": "Foundational concept for Class 12 Electrodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-023.f1",
+     "text": "F_mag = qvB if v ⊥ B",
+     "peek": "For a rod moving perpendicular to the magnetic field, the Lorentz force magnitude is qvB.",
+     "level": 25,
+     "level_reason": "Basic magnitude calculation for perpendicular motion.",
+     "type": "condition",
+     "source_quote": "For a rod moving perpendicular to B, this force magnitude is qvB, directed along the length",
+     "source_card_id": "wc-phy12-ei-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Cross product simplifies to qvB when the angle is 90 degrees."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-023.f2",
+     "text": "e⁻ move opposite to v⃗ × B⃗",
+     "peek": "Electrons are pushed opposite to the cross product because of their negative charge.",
+     "level": 45,
+     "level_reason": "Requires applying vector cross product with a negative charge sign.",
+     "type": "consequence",
+     "source_quote": "Electrons are pushed toward one end, leaving the other end positive. This separation creates an internal electric field",
+     "source_card_id": "wc-phy12-ei-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Electrons have negative charge, so magnetic force is opposite to v x B."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-023.f3",
+     "text": "qE balances qvB at steady V",
+     "peek": "At equilibrium, the electric force qE balances the magnetic force qvB for a steady potential difference.",
+     "level": 55,
+     "level_reason": "Involves the concept of dynamic equilibrium in conductors.",
+     "type": "condition",
+     "source_quote": "At equilibrium, the electric force qE balances the magnetic force qvB, maintaining a steady potential difference",
+     "source_card_id": "wc-phy12-ei-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Equilibrium condition for steady potential difference is correctly stated."
+     }
+    }
+   ],
+   "lookalike_key": "motional-emf",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-023"
+   ],
+   "source_quotes": [
+    "For a rod moving perpendicular to B, this force magnitude is qvB, directed along the length",
+    "Electrons are pushed toward one end, leaving the other end positive. This separation creates an internal electric field",
+    "At equilibrium, the electric force qE balances the magnetic force qvB, maintaining a steady potential difference"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how moving charges in a conductor generate motional emf through magnetic force."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-024",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ε = Blv",
+    "level": 35,
+    "why": "Calculates the induced emf in a straight conductor moving through a uniform magnetic field."
+   },
+   "level": 35,
+   "level_reason": "Standard board and early JEE topic for motional induction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-024.f1",
+     "text": "ε is Work / Charge",
+     "peek": "By definition, electromotive force (emf) is the work done per unit charge.",
+     "level": 20,
+     "level_reason": "Fundamental definition of emf.",
+     "type": "other",
+     "source_quote": "By definition, emf is the work done per unit charge, ε = W/q.",
+     "source_card_id": "wc-phy12-ei-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard definition of electromotive force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-024.f2",
+     "text": "B-field does no work",
+     "peek": "The magnetic field acts as a mediator; it does no actual work on single charges as force is perpendicular to v.",
+     "level": 70,
+     "level_reason": "Subtle conceptual point often tested in JEE theory questions.",
+     "type": "consequence",
+     "source_quote": "While the magnetic field itself does no work on a single charge (since F is perpendicular to v)",
+     "source_card_id": "wc-phy12-ei-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Magnetic force is always perpendicular to velocity, hence does zero work."
+     }
+    }
+   ],
+   "lookalike_key": "motional-emf",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-024"
+   ],
+   "source_quotes": [
+    "By definition, emf is the work done per unit charge, ε = W/q.",
+    "While the magnetic field itself does no work on a single charge (since F is perpendicular to v)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the induced emf in a straight conductor moving through a uniform magnetic field."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-026",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "∮ E⃗ · dl⃗ = −dΦB/dt",
+    "level": 80,
+    "why": "Maxwell's equation showing that changing magnetic fields generate non-conservative electric fields."
+   },
+   "level": 80,
+   "level_reason": "High-level concept bridging EMI and Maxwell's Equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-026.f1",
+     "text": "Induced E-field is non-static",
+     "peek": "The electric field generated by a time-varying magnetic field is non-conservative.",
+     "level": 75,
+     "level_reason": "Distinguishes between electrostatic and electrodynamic fields.",
+     "type": "consequence",
+     "source_quote": "the electric field generated by a time-varying magnetic field is non-conservative.",
+     "source_card_id": "wc-phy12-ei-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Induced E-fields form closed loops and are non-conservative."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-026.f2",
+     "text": "Exists in a vacuum",
+     "peek": "Induced electric fields exist even in a vacuum where no conductors are present.",
+     "level": 85,
+     "level_reason": "Essential for understanding Electromagnetic Wave propagation.",
+     "type": "condition",
+     "source_quote": "These fields exist even in a vacuum where no conductors are present.",
+     "source_card_id": "wc-phy12-ei-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Changing magnetic fields induce E-fields independent of any medium/conductors."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-026.f3",
+     "text": "Work in closed path ≠ 0",
+     "peek": "For non-conservative fields, the line integral around a closed path is non-zero and equals induced emf.",
+     "level": 90,
+     "level_reason": "Mathematical contrast with conservative electrostatic fields.",
+     "type": "consequence",
+     "source_quote": "For these fields, the line integral of E around a closed path is not zero; it equals the induced emf.",
+     "source_card_id": "wc-phy12-ei-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines non-conservative nature: loop integral yields the induced emf."
+     }
+    }
+   ],
+   "lookalike_key": "electric-fields",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-026"
+   ],
+   "source_quotes": [
+    "the electric field generated by a time-varying magnetic field is non-conservative.",
+    "These fields exist even in a vacuum where no conductors are present.",
+    "For these fields, the line integral of E around a closed path is not zero; it equals the induced emf."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Maxwell's equation showing that changing magnetic fields generate non-conservative electric fields."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-028",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ε = ½BωR²",
+    "level": 45,
+    "why": "Defines the potential difference induced between the center and tip of a rotating metallic rod."
+   },
+   "level": 45,
+   "level_reason": "Common application of motional emf involving basic calculus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-028.f1",
+     "text": "dε = Bωr dr",
+     "peek": "The emf induced in a tiny element dr at distance r is the product of field, angular velocity, and radius.",
+     "level": 40,
+     "level_reason": "Integration element setup for rotating systems.",
+     "type": "other",
+     "source_quote": "The motional emf induced in this tiny element is dε = Bv dr = Bωr dr.",
+     "source_card_id": "wc-phy12-ei-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the differential element used to derive the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-028.f2",
+     "text": "ε relates to axle and tip",
+     "peek": "The induced potential difference exists specifically between the pivot center and the outer end.",
+     "level": 30,
+     "level_reason": "Identifying where the voltage is measured.",
+     "type": "site",
+     "source_quote": "The induced emf exists between the center and the outer end.",
+     "source_card_id": "wc-phy12-ei-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical locations between which the EMF exists."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-028.f3",
+     "text": "Uses average v = ωR/2",
+     "peek": "A shortcut is to treat the rod as moving with its average velocity at the midpoint.",
+     "level": 50,
+     "level_reason": "Logical shortcut for linear gradients.",
+     "type": "other",
+     "source_quote": "Treat the rod as moving with its average velocity vavg = ωR/2. Then ε = B × L × vavg",
+     "source_card_id": "wc-phy12-ei-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a valid shortcut method using average velocity."
+     }
+    }
+   ],
+   "lookalike_key": "rotational-emf",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-028"
+   ],
+   "source_quotes": [
+    "The motional emf induced in this tiny element is dε = Bv dr = Bωr dr.",
+    "The induced emf exists between the center and the outer end.",
+    "Treat the rod as moving with its average velocity vavg = ωR/2. Then ε = B × L × vavg"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the potential difference induced between the center and tip of a rotating metallic rod."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-029",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Multi-spoke wheel emf",
+    "level": 50,
+    "why": "Analyzes how multiple spokes in the same magnetic field affect total voltage."
+   },
+   "level": 50,
+   "level_reason": "Conceptual extension of rotating rod emf frequently asked in PYQs.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-029.f1",
+     "text": "Total ε = single spoke ε",
+     "peek": "The total emf is independent of the number of spokes because they are in parallel.",
+     "level": 55,
+     "level_reason": "Counter-intuitive result for many students.",
+     "type": "consequence",
+     "source_quote": "the total potential difference remains equal to the emf of a single branch, regardless of the number of branches.",
+     "source_card_id": "wc-phy12-ei-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the core principle of parallel spokes."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ei-v3-066",
+      "correction": "This would happen in series; spokes share the same endpoints, so it's parallel."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-029.f2",
+     "text": "N reduces internal r",
+     "peek": "Increasing the number of spokes doesn't change emf, but reduces the internal resistance of the system.",
+     "level": 70,
+     "level_reason": "Advanced practical implication of parallel sources.",
+     "type": "consequence",
+     "source_quote": "They only reduce the internal resistance of the system.",
+     "source_card_id": "wc-phy12-ei-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical effect of adding more spokes."
+     }
+    }
+   ],
+   "lookalike_key": "rotational-emf",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-029"
+   ],
+   "source_quotes": [
+    "the total potential difference remains equal to the emf of a single branch, regardless of the number of branches.",
+    "They only reduce the internal resistance of the system."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Analyzes how multiple spokes in the same magnetic field affect total voltage."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-032",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Flux Linkage = NΦB",
+    "level": 20,
+    "why": "Combines flux through individual turns into a total value for multi-turn coils."
+   },
+   "level": 20,
+   "level_reason": "Introductory terminology for inductance and Faraday's law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-032.f1",
+     "text": "Unit: Wb-turn",
+     "peek": "Total flux linkage is measured in Weber-turns.",
+     "level": 15,
+     "level_reason": "Standard unit for linkage.",
+     "type": "unit",
+     "source_quote": "The total flux linkage is NΦ = 500 × 2 × 10⁻³ = 1.0 Wb-turn.",
+     "source_card_id": "wc-phy12-ei-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the standard unit for flux linkage."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-032.f2",
+     "text": "Needs tight winding",
+     "peek": "Assumes the coil is closely wound so the same magnetic field lines pass through every turn.",
+     "level": 45,
+     "level_reason": "Identifies the physical limit of the approximation.",
+     "type": "condition",
+     "source_quote": "This approximation assumes the coil is 'closely wound' so that flux leakage between turns is negligible.",
+     "source_card_id": "wc-phy12-ei-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical condition required for the formula."
+     }
+    }
+   ],
+   "lookalike_key": "magnetic-flux",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-032"
+   ],
+   "source_quotes": [
+    "The total flux linkage is NΦ = 500 × 2 × 10⁻³ = 1.0 Wb-turn.",
+    "This approximation assumes the coil is 'closely wound' so that flux leakage between turns is negligible."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Combines flux through individual turns into a total value for multi-turn coils."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-034",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Inductance Factors",
+    "level": 35,
+    "why": "Determines how physical construction and core material change the inductance value."
+   },
+   "level": 35,
+   "level_reason": "Covers intrinsic properties and physical dependencies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-034.f1",
+     "text": "L ∝ N² for a solenoid",
+     "peek": "Doubling the number of turns in the same length quadruples the inductance.",
+     "level": 45,
+     "level_reason": "Specific geometric dependency often tested in JEE.",
+     "type": "consequence",
+     "source_quote": "L ∝ N² for a solenoid. Doubling the number of turns in the same length quadruples the inductance.",
+     "source_card_id": "wc-phy12-ei-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the specific dependency on the number of turns."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ei-v3-042",
+      "correction": "Self-inductance L scales with N²; Mutual inductance M scales with the product n1*n2."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-034.f2",
+     "text": "L is constant for a setup",
+     "peek": "L and M do not depend on the current I or the flux Φ themselves.",
+     "level": 35,
+     "level_reason": "Corrects common misconception about L varying with I.",
+     "type": "condition",
+     "source_quote": "L and M do not depend on the current I or the flux Φ themselves, but rather on how the device is built.",
+     "source_card_id": "wc-phy12-ei-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that inductance is a geometric/material constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-034.f3",
+     "text": "Iron core increases L",
+     "peek": "A core with high relative permeability, such as soft iron, significantly increases inductance.",
+     "level": 30,
+     "level_reason": "Material property effect on inductance.",
+     "type": "example",
+     "source_quote": "A core with high relative permeability, such as soft iron, significantly increases the magnetic field for the same current, thereby increasing the inductance.",
+     "source_card_id": "wc-phy12-ei-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the effect of a high permeability core."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-034"
+   ],
+   "source_quotes": [
+    "L ∝ N² for a solenoid. Doubling the number of turns in the same length quadruples the inductance.",
+    "L and M do not depend on the current I or the flux Φ themselves, but rather on how the device is built.",
+    "A core with high relative permeability, such as soft iron, significantly increases the magnetic field for the same current, thereby increasing the inductance."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines how physical construction and core material change the inductance value."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-036",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "[M L² T⁻² A⁻²]",
+    "level": 40,
+    "why": "The dimensional formula for inductance, critical for dimensional analysis in JEE."
+   },
+   "level": 40,
+   "level_reason": "Dimensional analysis is a common JEE topic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-036.f1",
+     "text": "Derived from L = 2U/I²",
+     "peek": "Dimensions derived from energy U divided by current squared I²: [M L² T⁻²] / [A²].",
+     "level": 50,
+     "level_reason": "Advanced dimensional derivation using energy relations.",
+     "type": "other",
+     "source_quote": "It can also be derived from the energy formula U = ½LI², where L = 2U/I², giving [M L² T⁻²] / [A²].",
+     "source_card_id": "wc-phy12-ei-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to derive the dimensions using magnetic energy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-036.f2",
+     "text": "[L] = [ε] [T] [A⁻¹]",
+     "peek": "Dimensions of L can be calculated from the EMF formula: ε = L(dI/dt).",
+     "level": 45,
+     "level_reason": "Standard derivation from Faraday's law form.",
+     "type": "other",
+     "source_quote": "Calculate L dimensions from EMF ε = L(dI/dt). [L] = [ε] [T] [A⁻¹].",
+     "source_card_id": "wc-phy12-ei-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to derive the dimensions using Faraday's law."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-036"
+   ],
+   "source_quotes": [
+    "It can also be derived from the energy formula U = ½LI², where L = 2U/I², giving [M L² T⁻²] / [A²].",
+    "Calculate L dimensions from EMF ε = L(dI/dt). [L] = [ε] [T] [A⁻¹]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The dimensional formula for inductance, critical for dimensional analysis in JEE."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-037",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "1 Henry (H)",
+    "level": 30,
+    "why": "Defines the standard SI unit of inductance in terms of EMF and current rate."
+   },
+   "level": 30,
+   "level_reason": "Covers unit definitions and useful circuit shortcuts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-037.f1",
+     "text": "1 H = 1 V·s / 1 A",
+     "peek": "One henry is the inductance where a current change of 1 A/s induces an EMF of 1 V.",
+     "level": 20,
+     "level_reason": "Standard unit definition.",
+     "type": "unit",
+     "source_quote": "One henry is defined as the inductance of a system where a current change of one ampere per second induces an EMF of one volt.",
+     "source_card_id": "wc-phy12-ei-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines equivalent units correctly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-037.f2",
+     "text": "1 Henry = 1 Ohm × 1 Second",
+     "peek": "A useful shortcut for RL circuit time constant problems where τ = L/R.",
+     "level": 55,
+     "level_reason": "Advanced unit conversion for circuit analysis.",
+     "type": "unit",
+     "source_quote": "1 Henry = 1 Ohm × 1 Second. This is useful for RL circuit time constant (τ = L/R) problems.",
+     "source_card_id": "wc-phy12-ei-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches equivalent SI unit breakdown"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-037"
+   ],
+   "source_quotes": [
+    "One henry is defined as the inductance of a system where a current change of one ampere per second induces an EMF of one volt.",
+    "1 Henry = 1 Ohm × 1 Second. This is useful for RL circuit time constant (τ = L/R) problems."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the standard SI unit of inductance in terms of EMF and current rate."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-039",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B = μ₀nI",
+    "level": 35,
+    "why": "The magnetic field inside a long solenoid is uniform and follows this simple law."
+   },
+   "level": 35,
+   "level_reason": "Fundamental solenoid field behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-039.f1",
+     "text": "B is uniform inside",
+     "peek": "In a long solenoid, the magnetic field inside is approximately uniform.",
+     "level": 30,
+     "level_reason": "Crucial assumption for solenoid calculations.",
+     "type": "condition",
+     "source_quote": "For a long solenoid, the magnetic field inside is approximately uniform and given by μ₀nI.",
+     "source_card_id": "wc-phy12-ei-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a key property of the B field"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-039.f2",
+     "text": "B is nearly zero outside",
+     "peek": "For a long solenoid model, the field outside is negligible.",
+     "level": 35,
+     "level_reason": "Standard approximation for electromagnetism problems.",
+     "type": "condition",
+     "source_quote": "Inside a long solenoid, B is constant. Outside, B is nearly zero.",
+     "source_card_id": "wc-phy12-ei-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches field behavior outside"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-039.f3",
+     "text": "Valid for l >> radius",
+     "peek": "This approximation is valid as long as the solenoids are much longer than their radii.",
+     "level": 45,
+     "level_reason": "Defines the validity limits of the uniform field model.",
+     "type": "condition",
+     "source_quote": "This approximation is valid as long as the solenoids are much longer than their radii",
+     "source_card_id": "wc-phy12-ei-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the required condition for formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-039"
+   ],
+   "source_quotes": [
+    "For a long solenoid, the magnetic field inside is approximately uniform and given by μ₀nI.",
+    "Inside a long solenoid, B is constant. Outside, B is nearly zero.",
+    "This approximation is valid as long as the solenoids are much longer than their radii"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The magnetic field inside a long solenoid is uniform and follows this simple law."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-040",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "N = nl",
+    "level": 20,
+    "why": "Relates the total number of turns to the turn density and length of a solenoid."
+   },
+   "level": 20,
+   "level_reason": "Simple but vital geometric relation for inductors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-040.f1",
+     "text": "n: turns per unit meter",
+     "peek": "Turn density 'n' represents the number of loops wound per unit meter.",
+     "level": 15,
+     "level_reason": "Basic definition of turn density.",
+     "type": "symbol",
+     "source_quote": "Turn density 'n' represents the number of loops wound per unit meter along the solenoid's axis.",
+     "source_card_id": "wc-phy12-ei-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the variable n"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-040.f2",
+     "text": "Used in NΦ calculations",
+     "peek": "Total turns N must be used for flux linkage, found by multiplying density by length.",
+     "level": 30,
+     "level_reason": "Application of N in Faraday's law context.",
+     "type": "consequence",
+     "source_quote": "To find the total number of turns N involved in a flux linkage calculation, one must multiply this density by the relevant length l",
+     "source_card_id": "wc-phy12-ei-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains application context"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-040"
+   ],
+   "source_quotes": [
+    "Turn density 'n' represents the number of loops wound per unit meter along the solenoid's axis.",
+    "To find the total number of turns N involved in a flux linkage calculation, one must multiply this density by the relevant length l"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the total number of turns to the turn density and length of a solenoid."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-042",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "M = μ₀ n₁ n₂ π r₁² l",
+    "level": 55,
+    "why": "Formula for mutual inductance between two long co-axial solenoids."
+   },
+   "level": 55,
+   "level_reason": "Standard JEE formula for solenoid systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-042.f1",
+     "text": "M ∝ volume of inner coil",
+     "peek": "M is proportional to turn densities and the volume of the inner solenoid (πr₁²l).",
+     "level": 60,
+     "level_reason": "Insightful geometric interpretation for quick solving.",
+     "type": "consequence",
+     "source_quote": "M is proportional to n₁, n₂, and the volume of the inner solenoid (V = πr₁²l).",
+     "source_card_id": "wc-phy12-ei-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies pi r^2 l as volume"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-042.f2",
+     "text": "μᵣ core increases M",
+     "peek": "Inserting a core with relative permeability μᵣ increases M by that factor.",
+     "level": 45,
+     "level_reason": "Effect of medium on mutual inductance.",
+     "type": "condition",
+     "source_quote": "If a core with relative permeability μᵣ is inserted, M increases by that factor.",
+     "source_card_id": "wc-phy12-ei-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches effect of a magnetic core"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-042"
+   ],
+   "source_quotes": [
+    "M is proportional to n₁, n₂, and the volume of the inner solenoid (V = πr₁²l).",
+    "If a core with relative permeability μᵣ is inserted, M increases by that factor."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formula for mutual inductance between two long co-axial solenoids."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-043",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ideal solenoid model",
+    "level": 30,
+    "why": "Standard assumptions for calculating inductance by neglecting field fringing at ends."
+   },
+   "level": 30,
+   "level_reason": "Standard field approximation taught in early electromagnetism.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-043.f1",
+     "text": "l >> r: B is axial inside",
+     "peek": "In the ideal solenoid model, the magnetic field is perfectly axial and constant inside.",
+     "level": 15,
+     "level_reason": "Basic definition of the ideal solenoid field geometry.",
+     "type": "condition",
+     "source_quote": "In the ideal solenoid model, the magnetic field is perfectly axial and constant inside",
+     "source_card_id": "wc-phy12-ei-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches interior field nature and condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-043.f2",
+     "text": "B = 0 outside ideal coil",
+     "peek": "In the ideal solenoid model, the magnetic field vanishes outside the coil.",
+     "level": 20,
+     "level_reason": "Fundamental approximation for long solenoids.",
+     "type": "consequence",
+     "source_quote": "In the ideal solenoid model, the magnetic field is perfectly axial and constant inside, while vanishing outside.",
+     "source_card_id": "wc-phy12-ei-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches exterior field nature"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-043.f3",
+     "text": "l > 10r: neglect edge effects",
+     "peek": "To neglect edge effects, the solenoid length l is typically significantly larger than its radius r (l > 10r).",
+     "level": 40,
+     "level_reason": "Numerical threshold for applying the approximation.",
+     "type": "condition",
+     "source_quote": "assume the solenoid length l is significantly larger than its radius r (typically l > 10r)",
+     "source_card_id": "wc-phy12-ei-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the valid range for the approximation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-043.f4",
+     "text": "Real M < calculated M",
+     "peek": "Calculated inductance is lower when accounting for edge effects because field strength decreases at open ends.",
+     "level": 65,
+     "level_reason": "Understands the direction of error in the ideal model.",
+     "type": "consequence",
+     "source_quote": "account for edge effects, the calculated inductance would be slightly lower because the field strength decreases",
+     "source_card_id": "wc-phy12-ei-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches direction of error if applied to short coils"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-043"
+   ],
+   "source_quotes": [
+    "In the ideal solenoid model, the magnetic field is perfectly axial and constant inside",
+    "In the ideal solenoid model, the magnetic field is perfectly axial and constant inside, while vanishing outside.",
+    "assume the solenoid length l is significantly larger than its radius r (typically l > 10r)",
+    "account for edge effects, the calculated inductance would be slightly lower because the field strength decreases"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard assumptions for calculating inductance by neglecting field fringing at ends."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-046",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "M = μᵣ μ₀ n₁ n₂ π r₁² l",
+    "level": 45,
+    "why": "Calculates mutual inductance when a permeable core enhances the magnetic coupling."
+   },
+   "level": 45,
+   "level_reason": "Standard calculation for solenoid induction with cores.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-046.f1",
+     "text": "M scales by μᵣ",
+     "peek": "Mutual inductance scales from its vacuum value M₀ to μᵣM₀ when a core is inserted.",
+     "level": 30,
+     "level_reason": "Basic effect of a medium on inductance.",
+     "type": "consequence",
+     "source_quote": "the mutual inductance M scales from its vacuum value M₀ to μᵣM₀.",
+     "source_card_id": "wc-phy12-ei-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches scaling behavior"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-046.f2",
+     "text": "μ = μᵣμ₀ multiplier",
+     "peek": "Use the absolute permeability μ (product of relative permeability and μ₀) in the multiplier.",
+     "level": 40,
+     "level_reason": "Common trap involving relative vs absolute permeability.",
+     "type": "symbol",
+     "source_quote": "Using absolute permeability μ instead of μᵣ in the multiplier; remember μ = μᵣμ₀.",
+     "source_card_id": "wc-phy12-ei-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches absolute vs relative permeability"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-046"
+   ],
+   "source_quotes": [
+    "the mutual inductance M scales from its vacuum value M₀ to μᵣM₀.",
+    "Using absolute permeability μ instead of μᵣ in the multiplier; remember μ = μᵣμ₀."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates mutual inductance when a permeable core enhances the magnetic coupling."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-047",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mutual coupling factors",
+    "level": 40,
+    "why": "Determines the efficiency of energy transfer between two distinct circuits."
+   },
+   "level": 40,
+   "level_reason": "Covers both qualitative factors and the mathematical coupling limit.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-047.f1",
+     "text": "M ≤ √(L₁L₂)",
+     "peek": "The value of mutual inductance M is always less than or equal to the square root of the product of the self-inductances.",
+     "level": 55,
+     "level_reason": "Fundamental inequality for coupled inductors.",
+     "type": "consequence",
+     "source_quote": "value of M is always less than or equal to the square root of the product of their self-inductances.",
+     "source_card_id": "wc-phy12-ei-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the theoretical upper bound for mutual inductance."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-047.f2",
+     "text": "Max M: axes coincide",
+     "peek": "Maximum M is achieved when the coils are perfectly aligned (axes coincide) and close together.",
+     "level": 30,
+     "level_reason": "Qualitative understanding of geometric coupling.",
+     "type": "condition",
+     "source_quote": "M is max when axes coincide and distance is min",
+     "source_card_id": "wc-phy12-ei-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the condition for maximum coupling."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-047.f3",
+     "text": "M = 0: axes perpendicular",
+     "peek": "Mutual inductance is zero when the axes of the two coils are perpendicular to each other.",
+     "level": 35,
+     "level_reason": "Important geometric limit for induction.",
+     "type": "condition",
+     "source_quote": "M is zero when axes are perpendicular.",
+     "source_card_id": "wc-phy12-ei-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the condition for zero coupling."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-047"
+   ],
+   "source_quotes": [
+    "value of M is always less than or equal to the square root of the product of their self-inductances.",
+    "M is max when axes coincide and distance is min",
+    "M is zero when axes are perpendicular."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the efficiency of energy transfer between two distinct circuits."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-048",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "M = (μ₀ π r₁²)/(2 r₂)",
+    "level": 55,
+    "why": "Mutual inductance for concentric loops, where the small loop is at the center."
+   },
+   "level": 55,
+   "level_reason": "Specific geometry derivation often asked in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-048.f1",
+     "text": "Valid only for r₁ << r₂",
+     "peek": "This specific mutual inductance formula is valid only in the limit where the inner radius is much smaller than the outer",
+     "level": 50,
+     "level_reason": "Crucial assumption for uniform field approximation.",
+     "type": "condition",
+     "source_quote": "This specific formula is valid only for the r₁ << r₂ limit.",
+     "source_card_id": "wc-phy12-ei-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the crucial geometric approximation condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-048.f2",
+     "text": "M ∝ (Small Radius)²",
+     "peek": "Mutual inductance is proportional to the square of the smaller radius (r₁).",
+     "level": 40,
+     "level_reason": "Identifies scaling relationship to avoid numerator/denominator swaps.",
+     "type": "consequence",
+     "source_quote": "M is proportional to (Small Radius)² / (Large Radius).",
+     "source_card_id": "wc-phy12-ei-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies which radius is squared in the proportionality."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-048.f3",
+     "text": "M ∝ 1 / (Large Radius)",
+     "peek": "Mutual inductance is inversely proportional to the radius of the larger outer loop (r₂).",
+     "level": 40,
+     "level_reason": "Identifies scaling relationship for the outer loop.",
+     "type": "consequence",
+     "source_quote": "M is proportional to (Small Radius)² / (Large Radius).",
+     "source_card_id": "wc-phy12-ei-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the inverse proportionality to the large radius."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-048"
+   ],
+   "source_quotes": [
+    "This specific formula is valid only for the r₁ << r₂ limit.",
+    "M is proportional to (Small Radius)² / (Large Radius).",
+    "M is proportional to (Small Radius)² / (Large Radius)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mutual inductance for concentric loops, where the small loop is at the center."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-051",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Φ = BA cosθ",
+    "level": 20,
+    "why": "Calculates the total magnetic field lines passing through a loop's area."
+   },
+   "level": 20,
+   "level_reason": "Foundational concept for all electromagnetic induction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-051.f1",
+     "text": "θ: angle with normal",
+     "peek": "The angle θ in the flux formula is measured between the magnetic field and the area vector (normal).",
+     "level": 40,
+     "level_reason": "Standard trap: using the surface angle instead of the normal.",
+     "type": "condition",
+     "source_quote": "The angle θ is measured between the magnetic field vector and the area vector (normal to the plane).",
+     "source_card_id": "wc-phy12-ei-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the angle used in the dot product."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-051.f2",
+     "text": "θ = 90° → Φ = 0",
+     "peek": "When the magnetic field is parallel to the surface, the angle θ with the normal is 90° and flux is zero.",
+     "level": 25,
+     "level_reason": "Basic geometric property of flux.",
+     "type": "value",
+     "source_quote": "If the field is parallel to the surface, θ is 90° and the flux is zero",
+     "source_card_id": "wc-phy12-ei-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the condition for zero flux."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-051"
+   ],
+   "source_quotes": [
+    "The angle θ is measured between the magnetic field vector and the area vector (normal to the plane).",
+    "If the field is parallel to the surface, θ is 90° and the flux is zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total magnetic field lines passing through a loop's area."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-053",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Φ = ∫ B⃗ · dA⃗",
+    "level": 45,
+    "why": "Total flux through a surface in a non-uniform field is the sum (integral) of B·dA over all infinitesimal area elements."
+   },
+   "level": 45,
+   "level_reason": "Standard integral calculus application in electromagnetism for non-uniform fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-053.f1",
+     "text": "Requires surface integral",
+     "peek": "Total flux is the limit of the sum of dot products Bi·dAi, which becomes a surface integral.",
+     "level": 40,
+     "level_reason": "Relates the physical concept to the mathematical operation required.",
+     "type": "condition",
+     "source_quote": "The total flux is the limit of the sum of the dot products Bi·dAi over all elements, which becomes a surface integral.",
+     "source_card_id": "wc-phy12-ei-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the mathematical operation required for non-uniform fields."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-053.f2",
+     "text": "B(r) is integrated over A",
+     "peek": "In most JEE problems, we integrate the field B(r) over the specific area A.",
+     "level": 50,
+     "level_reason": "Describes the specific variable-based integration used in competitive exams.",
+     "type": "other",
+     "source_quote": "In most JEE problems, we integrate B(r) over the area.",
+     "source_card_id": "wc-phy12-ei-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the variable and domain of integration."
+     }
+    }
+   ],
+   "lookalike_key": "mag-flux",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-053"
+   ],
+   "source_quotes": [
+    "The total flux is the limit of the sum of the dot products Bi·dAi over all elements, which becomes a surface integral.",
+    "In most JEE problems, we integrate B(r) over the area."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Total flux through a surface in a non-uniform field is the sum (integral) of B·dA over all infinitesimal area elements."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-054",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Magnetic Flux",
+    "level": 15,
+    "why": "Magnetic flux is a scalar quantity with the SI unit Weber (Wb), equivalent to one Tesla-meter squared (T·m²)."
+   },
+   "level": 15,
+   "level_reason": "Foundational scalar quantity and unit definition in magnetism.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-054.f1",
+     "text": "1 Wb = 1 T · m²",
+     "peek": "One weber is defined as the flux produced by a 1 Tesla field passing perpendicularly through 1 square meter.",
+     "level": 15,
+     "level_reason": "Standard SI unit definition for magnetic flux.",
+     "type": "value",
+     "source_quote": "One weber is defined as the flux produced by a magnetic field of 1 Tesla passing perpendicularly through an area of 1 square meter.",
+     "source_card_id": "wc-phy12-ei-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the SI unit equivalence for Weber."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-054.f2",
+     "text": "1 Wb = 1 kg·m²/(s²·A)",
+     "peek": "In base units, one Weber equals one kilogram-meter squared per second squared-ampere.",
+     "level": 30,
+     "level_reason": "Advanced dimensional analysis required for unit conversion problems.",
+     "type": "dimension",
+     "source_quote": "In base units, 1 Wb = 1 kg·m²/(s²·A).",
+     "source_card_id": "wc-phy12-ei-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the fundamental SI base units for flux."
+     }
+    }
+   ],
+   "lookalike_key": "mag-flux",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-054"
+   ],
+   "source_quotes": [
+    "One weber is defined as the flux produced by a magnetic field of 1 Tesla passing perpendicularly through an area of 1 square meter.",
+    "In base units, 1 Wb = 1 kg·m²/(s²·A)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Magnetic flux is a scalar quantity with the SI unit Weber (Wb), equivalent to one Tesla-meter squared (T·m²)."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-055",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Faraday's Law",
+    "level": 25,
+    "why": "The magnitude of induced emf in a circuit is exactly equal to the time rate at which magnetic flux through the circuit changes."
+   },
+   "level": 25,
+   "level_reason": "Fundamental law of induction taught at the start of the chapter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-055.f1",
+     "text": "|ε| = dΦB/dt",
+     "peek": "The magnitude of induced emf in a circuit is exactly equal to the time rate of change of magnetic flux.",
+     "level": 25,
+     "level_reason": "Primary mathematical statement of Faraday's law.",
+     "type": "symbol",
+     "source_quote": "The magnitude of induced emf in a circuit is exactly equal to the time rate at which magnetic flux through the circuit changes.",
+     "source_card_id": "wc-phy12-ei-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the mathematical formula for the named law."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-055.f2",
+     "text": "Constant Φ gives zero ε",
+     "peek": "If flux remains constant, even if it is very large, the induced emf is zero.",
+     "level": 35,
+     "level_reason": "Addresses the common misconception that large flux implies large emf.",
+     "type": "condition",
+     "source_quote": "If flux stays constant, even if it is very large, the induced emf is zero.",
+     "source_card_id": "wc-phy12-ei-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights that static flux produces no emf."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-055.f3",
+     "text": "Emf is slope of Φ vs t",
+     "peek": "The induced electromotive force is the slope of the flux-versus-time graph.",
+     "level": 40,
+     "level_reason": "Graphical interpretation of the derivative in the law.",
+     "type": "consequence",
+     "source_quote": "Emf is the slope of the flux-versus-time graph. A steeper slope means a higher induced voltage.",
+     "source_card_id": "wc-phy12-ei-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the graphical interpretation of Faraday's Law."
+     }
+    }
+   ],
+   "lookalike_key": "emi-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-055"
+   ],
+   "source_quotes": [
+    "The magnitude of induced emf in a circuit is exactly equal to the time rate at which magnetic flux through the circuit changes.",
+    "If flux stays constant, even if it is very large, the induced emf is zero.",
+    "Emf is the slope of the flux-versus-time graph. A steeper slope means a higher induced voltage."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The magnitude of induced emf in a circuit is exactly equal to the time rate at which magnetic flux through the circuit changes."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-056",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ε = −N dΦB/dt",
+    "level": 30,
+    "why": "For a coil with N closely wound turns, the total induced emf is N times the emf of a single turn, because the turns are in series."
+   },
+   "level": 30,
+   "level_reason": "Practical application of Faraday's Law to multi-turn coils.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-056.f1",
+     "text": "Negative sign: Lenz's Law",
+     "peek": "The negative sign indicates that the induced emf creates a current whose field opposes the flux change.",
+     "level": 35,
+     "level_reason": "Connects the mathematical sign to the physical directionality principle.",
+     "type": "symbol",
+     "source_quote": "The negative sign in the formula is a requirement of Lenz's law, indicating that the induced emf creates a current whose magnetic field opposes the original flux change.",
+     "source_card_id": "wc-phy12-ei-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the significance of the negative sign."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-056.f2",
+     "text": "Needs closely wound turns",
+     "peek": "The approximation fails if the coil is not closely wound or the field is highly non-uniform.",
+     "level": 60,
+     "level_reason": "Identifies the specific physical constraint for the validity of the formula.",
+     "type": "condition",
+     "source_quote": "The approximation fails if the coil is not closely wound or if the magnetic field is highly non-uniform across the coil's volume.",
+     "source_card_id": "wc-phy12-ei-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a necessary physical condition for the formula."
+     }
+    }
+   ],
+   "lookalike_key": "emi-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-056"
+   ],
+   "source_quotes": [
+    "The negative sign in the formula is a requirement of Lenz's law, indicating that the induced emf creates a current whose magnetic field opposes the original flux change.",
+    "The approximation fails if the coil is not closely wound or if the magnetic field is highly non-uniform across the coil's volume."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For a coil with N closely wound turns, the total induced emf is N times the emf of a single turn, because the turns are in series."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-058",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΦB = B A cosθ",
+    "level": 20,
+    "why": "Magnetic flux Φ = B A cosθ can be changed by varying the field strength B, the loop area A, or the orientation angle θ."
+   },
+   "level": 20,
+   "level_reason": "Introduces the geometric components that determine flux.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-058.f1",
+     "text": "θ = 90° gives zero flux",
+     "peek": "If the magnetic field is parallel to the plane of the loop (θ = 90°), the flux is zero.",
+     "level": 25,
+     "level_reason": "Crucial orientation trap for flux calculations.",
+     "type": "condition",
+     "source_quote": "If the field is parallel to the plane of the loop (θ = 90°), the flux is zero.",
+     "source_card_id": "wc-phy12-ei-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the specific condition resulting in zero flux."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-058.f2",
+     "text": "Rotate coil to change θ",
+     "peek": "Emf can be induced by rotating the coil, which changes the angle between the field and the area normal.",
+     "level": 30,
+     "level_reason": "Explains the principle behind AC generators.",
+     "type": "other",
+     "source_quote": "rotating the coil, which changes the angle θ between the field lines and the normal to the loop's plane.",
+     "source_card_id": "wc-phy12-ei-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links a physical action to a variable change."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-058.f3",
+     "text": "Squeezing changes A",
+     "peek": "Changing the area A of the loop, such as by stretching or shrinking a flexible coil, induces emf.",
+     "level": 40,
+     "level_reason": "Identifies mechanical deformation as a method of induction.",
+     "type": "other",
+     "source_quote": "changing the area A of the loop, for instance, by stretching or shrinking a flexible coil within a steady field.",
+     "source_card_id": "wc-phy12-ei-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links a physical action to a variable change."
+     }
+    }
+   ],
+   "lookalike_key": "mag-flux",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-058"
+   ],
+   "source_quotes": [
+    "If the field is parallel to the plane of the loop (θ = 90°), the flux is zero.",
+    "rotating the coil, which changes the angle θ between the field lines and the normal to the loop's plane.",
+    "changing the area A of the loop, for instance, by stretching or shrinking a flexible coil within a steady field."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Magnetic flux Φ = B A cosθ can be changed by varying the field strength B, the loop area A, or the orientation angle θ."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-062",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "εavg = −ΔΦ / Δt",
+    "level": 25,
+    "why": "The average induced emf is the negative ratio of the change in magnetic flux to the elapsed time interval."
+   },
+   "level": 25,
+   "level_reason": "Basic finite-difference calculation for EMF.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-062.f1",
+     "text": "ΔΦ = Φfinal − Φinitial",
+     "peek": "Always subtract the initial flux from the final flux to get the correct sign of change.",
+     "level": 20,
+     "level_reason": "Essential procedural detail for correct signs in Lenz's law.",
+     "type": "other",
+     "source_quote": "Always subtract the initial flux from the final flux to get the correct sign of ΔΦ.",
+     "source_card_id": "wc-phy12-ei-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the exact definition of the delta term."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-062.f2",
+     "text": "Is not instantaneous emf",
+     "peek": "For non-linear changes, this formula provides only the mean value, not the instantaneous emf.",
+     "level": 45,
+     "level_reason": "Distinguishes between average and derivative-based emf.",
+     "type": "condition",
+     "source_quote": "this calculation provides only the mean value over the interval, not the instantaneous emf.",
+     "source_card_id": "wc-phy12-ei-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important conceptual distinction about average versus instantaneous."
+     }
+    }
+   ],
+   "lookalike_key": "emi-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-062"
+   ],
+   "source_quotes": [
+    "Always subtract the initial flux from the final flux to get the correct sign of ΔΦ.",
+    "this calculation provides only the mean value over the interval, not the instantaneous emf."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The average induced emf is the negative ratio of the change in magnetic flux to the elapsed time interval."
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-066",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ε₀ = NBAω",
+    "level": 50,
+    "why": "Determines the peak voltage output of an alternating current generator."
+   },
+   "level": 50,
+   "level_reason": "Combines Faraday's Law with rotational kinematics and trigonometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-066.f1",
+     "text": "Peak ε: coil parallel to B",
+     "peek": "The maximum emf occurs when the plane of the coil is parallel to the magnetic field lines.",
+     "level": 50,
+     "level_reason": "Requires understanding phase difference between flux and its derivative.",
+     "type": "condition",
+     "source_quote": "maximum value, ε₀ = NBAω, occurs when sin(ωt) = 1, which corresponds to θ = 90°",
+     "source_card_id": "wc-phy12-ei-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "valid peak emf condition"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ei-v3-054",
+      "correction": "Peak emf occurs when flux is zero; flux is max when coil is perpendicular to B."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ei-v3-066.f2",
+     "text": "θ = 90°: max flux change",
+     "peek": "At θ = 90°, wires cut field lines perpendicularly, leading to the highest rate of flux change.",
+     "level": 55,
+     "level_reason": "Physical explanation of why the peak occurs at θ = 90°.",
+     "type": "cause",
+     "source_quote": "wires are cutting the field lines perpendicularly, leading to the highest rate of flux change",
+     "source_card_id": "wc-phy12-ei-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "identifies angle for maximum rate of flux change"
+     }
+    }
+   ],
+   "lookalike_key": "ac-generator",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ei-v3-066"
+   ],
+   "source_quotes": [
+    "maximum value, ε₀ = NBAω, occurs when sin(ωt) = 1, which corresponds to θ = 90°",
+    "wires are cutting the field lines perpendicularly, leading to the highest rate of flux change"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the peak voltage output of an alternating current generator."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-8a85dee2-47d6-",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "SI unit of self-inductance is:",
+    "level": 25,
+    "why": "1 Henry = 1 Volt·second/Ampere; unit of both self and mutual inductance."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-8a85dee2-47d6-.a",
+     "text": "Henry (H)",
+     "peek": "SI unit of self-inductance is:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Henry (H)",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "8a85dee2-47d6-4439-8ce1-e97e6a23c0c6"
+   ],
+   "source_quotes": [
+    "SI unit of self-inductance is:",
+    "Henry (H)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "1 Henry = 1 Volt·second/Ampere; unit of both self and mutual inductance."
+  }
+ ],
+ "import": {
+  "batch_id": "b-cb8d96e5c353",
+  "at": "2026-12-21T07:02:39.186721+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 31,
+  "imported": 30,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy12-ei-v3-024",
+    "chapter_id": "jee-phy-12-electromagnetic-induction",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-ei-v3-021"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-electromagnetic-induction",
+    "set_count": 30,
+    "content_ceiling": 70,
+    "content_hash": "sha256:83efd37b40d1e19c3ad2e6398a4827b3378787adb72021f3db9530fce1073cb2"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-6d33230fd166",
+   "at": "2026-12-21T07:02:39.202648+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-electromagnetic-induction",
+     "set_count": 31,
+     "content_ceiling": 70,
+     "content_hash": "sha256:4e8662afa3fb94f44abbc77d6a0d7c1815cdefcb46fd8d09a6332d625d795b61"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

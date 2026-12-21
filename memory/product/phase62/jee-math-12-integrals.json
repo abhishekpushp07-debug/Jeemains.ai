@@ -3502,12 +3502,11 @@
    ]
   },
   "wc-math12-i-v3-005": {
-   "family": "flow",
-   "steps": [
-    "Scalar Multiplication in Integration",
-    "∫ k f(x) dx = k ∫ f(x) dx",
-    "fails if the factor depends on the variable of integration"
-   ]
+   "family": "area",
+   "f": "5*x**3",
+   "a": 0,
+   "b": 1,
+   "caption": "Area = 5 × ∫x³ dx"
   },
   "wc-math12-i-v3-006": {
    "family": "flow",
@@ -3520,13 +3519,11 @@
    "family": "photo"
   },
   "wc-math12-i-v3-008": {
-   "family": "fplot",
+   "family": "area",
    "f": "exp(x)",
-   "x": [
-    -2,
-    2
-   ],
-   "caption": "Exponential function y = e^x"
+   "a": 0,
+   "b": 1,
+   "caption": "Area = e - 1 ≈ 1.718"
   },
   "wc-math12-i-v3-009": {
    "family": "flow",
@@ -3552,12 +3549,11 @@
    ]
   },
   "wc-math12-i-v3-012": {
-   "family": "flow",
-   "steps": [
-    "Integral of cosec²x: ∫ cosec²x dx = -cot x + C",
-    "∫ csc² x dx = -cot x + C",
-    "result is valid for all x where sin x is non-zero"
-   ]
+   "family": "area",
+   "f": "5*(1/sin(x))**2",
+   "a": 0.7854,
+   "b": 1.5708,
+   "caption": "∫ 5 cosec² x dx = -5 cot x + C"
   },
   "wc-math12-i-v3-013": {
    "family": "flow",
@@ -3567,12 +3563,11 @@
    ]
   },
   "wc-math12-i-v3-014": {
-   "family": "flow",
-   "steps": [
-    "The Logarithmic Integral: ∫ dx = log|x| + C",
-    "∫ 1/x dx = ln |x| + C",
-    "is used in physics for work done during isothermal processes"
-   ]
+   "family": "area",
+   "f": "1/abs(x)",
+   "a": -5,
+   "b": -2,
+   "caption": "∫ (1/x) dx = log|x| + C"
   },
   "wc-math12-i-v3-015": {
    "family": "photo"
@@ -3631,11 +3626,14 @@
    ]
   },
   "wc-math12-i-v3-023": {
-   "family": "flow",
-   "steps": [
-    "Integration Using Trigonometric Identities",
-    "∫ sin² x dx = ∫ (1 - cos 2x)/2 dx",
-    "The process must maintain algebraic equivalence throughout"
+   "family": "fplot",
+   "f": [
+    "cos(3*x)**2",
+    "0.5*(1+cos(6*x))"
+   ],
+   "x": [
+    0,
+    1
    ]
   },
   "wc-math12-i-v3-024": {
@@ -3646,29 +3644,29 @@
    ]
   },
   "wc-math12-i-v3-025": {
-   "family": "flow",
-   "steps": [
-    "Integral of 1/: Constant Leading Square",
-    "∫ dx/(a² - x²) = 1/2a log|(a + x)/(a - x)| + C",
-    "is defined for all x such that x² < a² or x² > a²"
-   ]
+   "family": "numline",
+   "intervals": [
+    [
+     -3,
+     3,
+     "()"
+    ]
+   ],
+   "inequality": "-3 < x < 3"
   },
   "wc-math12-i-v3-026": {
-   "family": "flow",
-   "steps": [
-    "∫ dx/(x² + a²) = 1/a tan⁻¹(x/a) + C",
-    "applies for all real values of x"
-   ]
+   "family": "area",
+   "f": "1/(x**2 + 25)",
+   "a": 0,
+   "b": 5
   },
   "wc-math12-i-v3-027": {
    "family": "photo"
   },
   "wc-math12-i-v3-028": {
-   "family": "flow",
-   "steps": [
-    "∫ dx/(√(a²-x²)) = sin⁻¹(x/a) + C",
-    "This standard integral is derived by substituting x = a sinθ"
-   ]
+   "family": "invtrig",
+   "fn": "asin",
+   "x": 0.5
   },
   "wc-math12-i-v3-029": {
    "family": "flow",
@@ -3732,11 +3730,15 @@
    "caption": "Terms required for a factor repeated n times"
   },
   "wc-math12-i-v3-034": {
-   "family": "flow",
-   "steps": [
-    "Partial fractions: Irreducible quadratic factors",
-    "(P(x))/((x-a)(x²+bx+c)) = A/(x-a) + (Bx+C)/(x²+bx+c)",
-    "we would use the distinct linear factors method instead"
+   "family": "fplot",
+   "f": [
+    "1/((x+2)*(x**2+1))",
+    "1/(5*(x+2))",
+    "(2-x)/(5*(x**2+1))"
+   ],
+   "x": [
+    -1.5,
+    2
    ]
   },
   "wc-math12-i-v3-035": {
@@ -3805,21 +3807,24 @@
    ]
   },
   "wc-math12-i-v3-044": {
-   "family": "flow",
-   "steps": [
-    "∫ √(x²-a²) dx = x/2√(x²-a²)-a²/2log|x+√(x²-a²)|",
-    "only applies for |x| ≥ a"
-   ]
+   "family": "area",
+   "f": "sqrt(x**2 - 4)",
+   "g": "0",
+   "a": 2,
+   "b": 4
   },
   "wc-math12-i-v3-045": {
    "family": "photo"
   },
   "wc-math12-i-v3-046": {
-   "family": "flow",
-   "steps": [
-    "Repeated Integration by Parts: xⁿ f",
-    "∫ xⁿ f(x) dx = u ∫ v dx - ∫ (u' ∫ v dx) dx",
-    "process fails if the second function does not have a simple"
+   "family": "fplot",
+   "f": [
+    "x**2*exp(x)",
+    "exp(x)*(x**2 - 2*x + 2)"
+   ],
+   "x": [
+    -1,
+    2
    ]
   },
   "wc-math12-i-v3-047": {
@@ -3879,27 +3884,51 @@
    "inequality": "g(a) ≤ t ≤ g(b)"
   },
   "wc-math12-i-v3-055": {
-   "family": "extrema",
-   "coeffs": [
+   "family": "mapping",
+   "A": [
     1,
-    0,
-    -3,
-    0
+    2,
+    3,
+    4
+   ],
+   "B": [
+    1,
+    4,
+    9,
+    16
+   ],
+   "pairs": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     16
+    ]
    ]
   },
   "wc-math12-i-v3-056": {
-   "family": "flow",
-   "steps": [
-    "The Dummy Variable Property: P₀",
-    "provided the limits and the functional form remain identical"
-   ]
+   "family": "area",
+   "f": "x**2",
+   "g": "0",
+   "a": 1,
+   "b": 2
   },
   "wc-math12-i-v3-057": {
-   "family": "flow",
-   "steps": [
-    "Reversal of Limits Property: P₁",
-    "According to the Second Fundamental Theorem of Calculus"
-   ]
+   "family": "area",
+   "f": "2*x",
+   "a": 1,
+   "b": 3,
+   "label": "Area = 8"
   },
   "wc-math12-i-v3-058": {
    "family": "flow",
@@ -3926,10 +3955,14 @@
    "caption": "Additivity of integration intervals for property P2"
   },
   "wc-math12-i-v3-060": {
-   "family": "flow",
-   "steps": [
-    "The P3 Property: Shifting the Variable",
-    "(a + b − x)"
+   "family": "fplot",
+   "f": [
+    "1/(1 + sqrt(tan(x)))",
+    "1/(1 + sqrt(1/tan(x)))"
+   ],
+   "x": [
+    0.523,
+    1.047
    ]
   },
   "wc-math12-i-v3-061": {
@@ -3957,7 +3990,7 @@
    "f": "cos(x)",
    "x": [
     0,
-    3.14
+    3.14159
    ]
   },
   "wc-math12-i-v3-065": {
@@ -3969,11 +4002,11 @@
    ]
   },
   "wc-math12-i-v3-066": {
-   "family": "flow",
-   "steps": [
-    "Queen's Property: Reducing Limits via P6",
-    "then f(2a - x) = f(x)"
-   ]
+   "family": "area",
+   "f": "sin(x)",
+   "a": 0,
+   "b": 1.571,
+   "label": "2 * ∫_0^{π/2}"
   },
   "wc-math12-i-v3-067": {
    "family": "trigplot",
@@ -4028,6 +4061,611 @@
    "a": 1,
    "at": 1,
    "caption": "Piecewise function path for integration across boundaries"
+  },
+  "wc-math12-i-v3-083": {
+   "family": "fplot",
+   "f": "(sin(x))**5 * (cos(x))**4",
+   "x": [
+    -1,
+    1
+   ]
+  },
+  "wc-math12-i-v3-085": {
+   "family": "area",
+   "f": "x / (cos(x)**2 + 4*sin(x)**2)",
+   "g": "0",
+   "a": 0,
+   "b": 3.14159
+  },
+  "wc-math12-i-v3-086": {
+   "family": "area",
+   "f": "sin(x)**2",
+   "g": "0",
+   "a": 0,
+   "b": 3.14159
+  },
+  "wc-math12-i-v3-088": {
+   "family": "fplot",
+   "f": [
+    "(1 - x**(-3))**(1/4) * x**(-4)"
+   ],
+   "x": [
+    1.1,
+    5
+   ]
+  },
+  "wc-math12-i-v3-090": {
+   "family": "fplot",
+   "f": "abs(x * sin(pi * x))",
+   "x": [
+    -1,
+    1
+   ]
+  },
+  "wc-math12-i-v3-091": {
+   "family": "area",
+   "f": "x * exp(x)",
+   "g": "0",
+   "a": 0,
+   "b": 1
+  },
+  "wc-math12-i-v3-092": {
+   "family": "area",
+   "f": "x**2",
+   "g": "0",
+   "a": 1,
+   "b": 2,
+   "note": "The Power Rule for Integrals: ∫ xⁿ dx",
+   "seed": 95
+  },
+  "wc-math12-i-v3-099": {
+   "family": "fplot",
+   "f": "1/(x * sqrt(2*x - x**2))",
+   "x": [
+    0.1,
+    1.9
+   ]
+  },
+  "wc-math12-i-v3-100": {
+   "family": "invtrig",
+   "fn": "acos",
+   "x": 0.5
+  },
+  "wc-math12-i-v3-102": {
+   "family": "area",
+   "f": "x",
+   "a": 1,
+   "b": 2
+  },
+  "wc-math12-i-v3-103": {
+   "family": "area",
+   "f": "1/(1 + x**2)",
+   "a": 1,
+   "b": 1.732
+  },
+  "wc-math12-i-v3-112": {
+   "family": "area",
+   "f": "asin(2*x/(1+x**2))",
+   "a": 0,
+   "b": 1
+  },
+  "wc-math12-i-v3-113": {
+   "family": "area",
+   "f": "1/(x+4-x**2)",
+   "a": 0,
+   "b": 2
+  },
+  "wc-math12-i-v3-114": {
+   "family": "fplot",
+   "f": "(x-x**3)**(1/3)/x**4",
+   "x": [
+    0.33,
+    1
+   ]
+  },
+  "wc-math12-i-v3-115": {
+   "family": "area",
+   "f": "x*sin(x)",
+   "a": 0,
+   "b": 1.57
+  },
+  "wc-math12-i-v3-116": {
+   "family": "area",
+   "f": "x",
+   "a": 2,
+   "b": 3
+  },
+  "wc-math12-i-v3-125": {
+   "family": "fplot",
+   "f": "(x-1)/(x+1) + 2/(x+1)**2",
+   "x": [
+    0,
+    5
+   ],
+   "label": "e^x [f(x) + f'(x)]"
+  },
+  "wc-math12-i-v3-130": {
+   "family": "area",
+   "f": "abs(x*sin(pi*x))",
+   "a": -1,
+   "b": 1,
+   "label": "∫ |x sin πx| dx"
+  },
+  "wc-math12-i-v3-135": {
+   "family": "area",
+   "f": "1/(1+x**2)",
+   "a": 1,
+   "b": 1.732,
+   "note": "Integral of 1/(1+x²) from 1 to √3 equals π/12",
+   "seed": 13
+  },
+  "wc-math12-i-v3-136": {
+   "family": "fplot",
+   "f": "(1-x**(-3))**(1/4) * x**(-4)",
+   "x": [
+    1,
+    3
+   ]
+  },
+  "wc-math12-i-v3-144": {
+   "family": "area",
+   "f": "sqrt(4-x**2)",
+   "a": 0,
+   "b": 2
+  },
+  "wc-math12-i-v3-147": {
+   "family": "area",
+   "f": "sqrt(1+x**2)",
+   "a": 0,
+   "b": 1
+  },
+  "wc-math12-i-v3-153": {
+   "family": "area",
+   "f": "sqrt(4-x**2)",
+   "g": "0",
+   "a": 0,
+   "b": 2
+  },
+  "wc-math12-i-v3-160": {
+   "family": "area",
+   "f": "1/(1+x**2)",
+   "g": "0",
+   "a": 1,
+   "b": 1.732
+  },
+  "wc-math12-i-v3-162": {
+   "family": "fplot",
+   "f": "(x+2)**2 + 3**2",
+   "x": [
+    -6,
+    2
+   ]
+  },
+  "wc-math12-i-v3-163": {
+   "family": "area",
+   "f": "sqrt(4-x**2)",
+   "g": "0",
+   "a": 0,
+   "b": 1
+  },
+  "wc-math12-i-v3-166": {
+   "family": "area",
+   "f": "x*sqrt(x+2)",
+   "a": 0,
+   "b": 2
+  },
+  "wc-math12-i-v3-169": {
+   "family": "fplot",
+   "f": "x**2*exp(x**3)",
+   "x": [
+    0,
+    1.2
+   ]
+  },
+  "wc-math12-i-v3-179": {
+   "family": "area",
+   "f": "2**x",
+   "a": 0,
+   "b": 1
+  },
+  "wc-math12-i-v3-182": {
+   "family": "area",
+   "f": "x*sqrt(x+2)",
+   "a": 0,
+   "b": 2,
+   "note": "Evaluating ∫ x √(x + 2) dx via Quadratic",
+   "seed": 72
+  },
+  "wc-math12-i-v3-183": {
+   "family": "area",
+   "f": "1/(x**2+2*x+5)",
+   "a": -1,
+   "b": 1
+  },
+  "wc-math12-i-v3-076": {
+   "family": "area",
+   "f": "x**5 + sin(x)",
+   "a": -1,
+   "b": 1,
+   "label": "Odd: ∫ = 0",
+   "note": "Property P7(ii): Integration of Odd Functions",
+   "seed": 40
+  },
+  "wc-math12-i-v3-105": {
+   "family": "area",
+   "f": "abs(x)",
+   "a": -1,
+   "b": 2,
+   "label": "0.5 + 2 = 2.5"
+  },
+  "wc-math12-i-v3-119": {
+   "family": "area",
+   "f": "1/(4+9*x**2)",
+   "a": 0,
+   "b": 0.6667,
+   "label": "π/24",
+   "note": "Definite Integral of 1/(a² + b²x²) Form",
+   "seed": 16
+  },
+  "wc-math12-i-v3-133": {
+   "family": "area",
+   "f": "atan(x)/(1+x**2)",
+   "a": 0,
+   "b": 1,
+   "label": "t = tan⁻¹ x",
+   "note": "Definite Integration by Substitution: tan⁻¹ x",
+   "seed": 67
+  },
+  "wc-math12-i-v3-146": {
+   "family": "area",
+   "f": "sin(x)**3",
+   "g": "0",
+   "a": 0,
+   "b": 1.5708
+  },
+  "wc-math12-i-v3-152": {
+   "family": "area",
+   "f": "sqrt(3-2*x-x**2)",
+   "g": "0",
+   "a": -3,
+   "b": 1
+  },
+  "wc-math12-i-v3-167": {
+   "family": "area",
+   "f": "1/(x**2+2*x+5)",
+   "a": -1,
+   "b": 1,
+   "note": "x: [-1,1] → u: [0,2]"
+  },
+  "wc-math12-i-v3-174": {
+   "family": "fplot",
+   "f": [
+    "5/(3*(x+1))",
+    "5/(6*(x-2))",
+    "-5/(2*(x+2))"
+   ],
+   "x": [
+    -4,
+    4
+   ]
+  },
+  "wc-math12-i-v3-184": {
+   "family": "area",
+   "f": "1/(1+x**2)",
+   "a": 1,
+   "b": 1.732,
+   "note": "tan⁻¹(√3) - tan⁻¹(1)"
+  },
+  "wc-math12-i-v3-186": {
+   "family": "fplot",
+   "f": "1/(x**4-1)",
+   "x": [
+    -3,
+    3
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math12-i-v3-005",
+   "wc-math12-i-v3-008",
+   "wc-math12-i-v3-023",
+   "wc-math12-i-v3-025",
+   "wc-math12-i-v3-026",
+   "wc-math12-i-v3-028",
+   "wc-math12-i-v3-034",
+   "wc-math12-i-v3-044",
+   "wc-math12-i-v3-046",
+   "wc-math12-i-v3-055",
+   "wc-math12-i-v3-056",
+   "wc-math12-i-v3-057",
+   "wc-math12-i-v3-060",
+   "wc-math12-i-v3-064",
+   "wc-math12-i-v3-066",
+   "wc-math12-i-v3-083",
+   "wc-math12-i-v3-085",
+   "wc-math12-i-v3-086",
+   "wc-math12-i-v3-088",
+   "wc-math12-i-v3-090",
+   "wc-math12-i-v3-091",
+   "wc-math12-i-v3-092",
+   "wc-math12-i-v3-099",
+   "wc-math12-i-v3-100",
+   "wc-math12-i-v3-102",
+   "wc-math12-i-v3-103",
+   "wc-math12-i-v3-112",
+   "wc-math12-i-v3-113",
+   "wc-math12-i-v3-114",
+   "wc-math12-i-v3-115",
+   "wc-math12-i-v3-116",
+   "wc-math12-i-v3-125",
+   "wc-math12-i-v3-130",
+   "wc-math12-i-v3-135",
+   "wc-math12-i-v3-136",
+   "wc-math12-i-v3-144",
+   "wc-math12-i-v3-147",
+   "wc-math12-i-v3-153",
+   "wc-math12-i-v3-160",
+   "wc-math12-i-v3-162",
+   "wc-math12-i-v3-163",
+   "wc-math12-i-v3-166",
+   "wc-math12-i-v3-169",
+   "wc-math12-i-v3-179",
+   "wc-math12-i-v3-182",
+   "wc-math12-i-v3-183",
+   "wc-math12-i-v3-012",
+   "wc-math12-i-v3-014",
+   "wc-math12-i-v3-076",
+   "wc-math12-i-v3-105",
+   "wc-math12-i-v3-119",
+   "wc-math12-i-v3-133",
+   "wc-math12-i-v3-146",
+   "wc-math12-i-v3-152",
+   "wc-math12-i-v3-167",
+   "wc-math12-i-v3-174",
+   "wc-math12-i-v3-184",
+   "wc-math12-i-v3-186"
+  ],
+  "unresolved": {
+   "wc-math12-i-v3-004": [
+    "judge: The diagram incorrectly plots antiderivatives/functions instead of showing the additive property of integrals cleanly."
+   ],
+   "wc-math12-i-v3-006": [
+    "area cannot draw this idea"
+   ],
+   "wc-math12-i-v3-009": [
+    "label (336, 164, 361, 178) touches a line"
+   ],
+   "wc-math12-i-v3-010": [
+    "label (325, 167, 349, 181) touches a line"
+   ],
+   "wc-math12-i-v3-011": [
+    "judge: The graph of sec^2(x) is incorrectly plotted with an asymptote near the end."
+   ],
+   "wc-math12-i-v3-013": [
+    "judge: The diagram formula has incorrect signs and constants compared to the card."
+   ],
+   "wc-math12-i-v3-016": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-017": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-018": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-019": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-020": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-021": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-022": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-024": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-029": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-031": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-032": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-033": [
+    "no spec"
+   ],
+   "wc-math12-i-v3-035": [
+    "judge: Diagram shows vector components instead of Heaviside cover-up method for partial fractions."
+   ],
+   "wc-math12-i-v3-036": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-038": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-039": [
+    "judge: Incorrect diagram: shows a set mapping instead of ILATE priority order for integration."
+   ],
+   "wc-math12-i-v3-040": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-041": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-042": [
+    "judge: Diagram plots random unrelated functions instead of showing the integration formula and example step."
+   ],
+   "wc-math12-i-v3-043": [
+    "judge: Graph does not show integration by parts or integral looping concept."
+   ],
+   "wc-math12-i-v3-050": [
+    "label (325, 167, 349, 181) touches a line"
+   ],
+   "wc-math12-i-v3-058": [
+    "label (366.7090273008242, 205.53684611097557, 391.6426210508242, 219.17684611097556) overlaps label (383.1758241758242, 205.53684611097557, 408.1094179258242, 219.17684611097556)",
+    "label (383, 206, 408, 219) touches a line"
+   ],
+   "wc-math12-i-v3-061": [
+    "judge: The graph shows incorrect asymptotic curves instead of a smooth well-behaved function like sin x / (sin x + cos x)."
+   ],
+   "wc-math12-i-v3-062": [
+    "judge: The diagram contains incorrect mathematical labels like 'roots: x = 0' unrelated to the interval property."
+   ],
+   "wc-math12-i-v3-063": [
+    "area cannot draw this idea"
+   ],
+   "wc-math12-i-v3-068": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-070": [
+    "judge: The roots text shows incorrect values not matching the card's example."
+   ],
+   "wc-math12-i-v3-071": [
+    "label (152, 59, 186, 72) touches a line"
+   ],
+   "wc-math12-i-v3-074": [
+    "judge: The diagram does not correctly show the folding or symmetry of interval 0 to 2a."
+   ],
+   "wc-math12-i-v3-075": [
+    "label (336, 163, 361, 177) touches a line"
+   ],
+   "wc-math12-i-v3-078": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-079": [
+    "numline cannot draw this idea"
+   ],
+   "wc-math12-i-v3-080": [
+    "judge: Irrelevant graph shown instead of King's property proof or worked example."
+   ],
+   "wc-math12-i-v3-081": [
+    "judge: The plotted curve does not match the cubic function x\\u00b3 - x."
+   ],
+   "wc-math12-i-v3-082": [
+    "label (336, 115, 361, 128) touches a line"
+   ],
+   "wc-math12-i-v3-084": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-089": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-094": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-095": [
+    "numline cannot draw this idea"
+   ],
+   "wc-math12-i-v3-097": [
+    "judge: The diagram incorrectly unions intervals instead of showing the proper substitution limit mapping."
+   ],
+   "wc-math12-i-v3-098": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-101": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-i-v3-104": [
+    "judge: Title cut off, incorrect curve shape for 1/(4+9x^2), and wrong numerical area."
+   ],
+   "wc-math12-i-v3-108": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-i-v3-109": [
+    "judge: The title is cut off and curve shape does not represent the given integral."
+   ],
+   "wc-math12-i-v3-110": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-111": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-i-v3-120": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-i-v3-121": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-126": [
+    "judge: The roots label is duplicated ('-5, 1, -5, 1') and contains errors."
+   ],
+   "wc-math12-i-v3-127": [
+    "duplicate figure"
+   ],
+   "wc-math12-i-v3-128": [
+    "judge: The diagram has incorrect labels and overlapping text showing roots instead of the integral property."
+   ],
+   "wc-math12-i-v3-129": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-i-v3-131": [
+    "label (343, 163, 368, 177) touches a line"
+   ],
+   "wc-math12-i-v3-132": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-i-v3-134": [
+    "judge: The integrand curve is missing from the plot, showing only axes and limits."
+   ],
+   "wc-math12-i-v3-138": [
+    "label (336, 117, 361, 131) touches a line"
+   ],
+   "wc-math12-i-v3-143": [
+    "judge: The graph incorrectly shows a bell-shaped curve instead of 1/(4+9x^2) which peaks at 0.25 and decreases monotonically."
+   ],
+   "wc-math12-i-v3-145": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-i-v3-148": [
+    "label (336, 117, 361, 131) touches a line"
+   ],
+   "wc-math12-i-v3-151": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-i-v3-154": [
+    "judge: The equation label has formatting errors with stray dots in 'x\\u00b2\\u2074\\u00b7x+6'."
+   ],
+   "wc-math12-i-v3-157": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-159": [
+    "judge: Title is cut off at the top, and label '1' overlaps the dashed line."
+   ],
+   "wc-math12-i-v3-161": [
+    "judge: The plotted function is incorrect for \\u222b x\\u00b2 e^(x\\u00b3) dx evaluated from 0 to 1."
+   ],
+   "wc-math12-i-v3-164": [
+    "judge: Title is cut off and function label contains formatting errors."
+   ],
+   "wc-math12-i-v3-165": [
+    "label (336, 164, 361, 177) touches a line"
+   ],
+   "wc-math12-i-v3-170": [
+    "judge: The diagram plots sqrt(x^2+4) instead of illustrating the integral formula and worked example."
+   ],
+   "wc-math12-i-v3-172": [
+    "judge: Equation formatting has raw text syntax like 'sqrt' and '*' instead of proper math symbols."
+   ],
+   "wc-math12-i-v3-175": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-176": [
+    "text family again"
+   ],
+   "wc-math12-i-v3-181": [
+    "judge: The diagram plots an incorrect function (y = e^x sin x) instead of showing the integral formula."
+   ],
+   "wc-math12-i-v3-190": [
+    "judge: The diagram shows incorrect labels (4.5, 7, area) not matching the card's worked example (a=4)."
+   ]
+  },
+  "stopped": null
  }
 }

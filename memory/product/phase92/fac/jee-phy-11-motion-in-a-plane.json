@@ -1,0 +1,2704 @@
+{
+ "at": "2026-12-21T04:41:15.427100+00:00",
+ "chapter": "jee-phy-11-motion-in-a-plane",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-motion-in-a-plane",
+  "cards": 63,
+  "clusters": 58,
+  "skipped_by_model": 1,
+  "traps": 4,
+  "traps_verified": 5,
+  "traps_unresolved": 3,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH A = √(Aₓ² + Ay² + Az²)",
+   "ANCHOR-GLYPH tan θ = Ay / Aₓ",
+   "ANCHOR-GLYPH Rₓ = 0, Ry = 0, Rz = 0",
+   "ANCHOR-GLYPH Aₓ = Bₓ, Ay = By, Az = Bz",
+   "ANCHOR-GLYPH R = √((Σ Aₓ)² + (Σ Ay)²)",
+   "ANCHOR-GLYPH v = √(vₓ² + vy²)",
+   "ANCHOR-GLYPH a = √(aₓ² + ay²)",
+   "Is commutative [teaches]: Merely a label for the anchor formula.",
+   "Is associative [this_anchor]: Refers to associative law, not this commutative anchor.",
+   "A − B = A + (−B) [teaches]: Pure algebraic restatement of subtraction definition",
+   "Subtraction uses −2AB cosθ [this_anchor]: Fact describes subtraction magnitude, anchor is addition",
+   "If A=B, |A−B| = 2A sin(θ/2) [this_anchor]: Fact applies to magnitude of difference, not sum",
+   "v⃗ is tangent to the curve [this_anchor/teaches]: Describes velocity, not the anchor's subject (direction of acceleration)",
+   "v⃗ = v⃗₀ + a⃗t [this_anchor/teaches]: This is a different kinematic equation, not a teaching point here",
+   "Path is parabolic [correct/teaches]: Lacks the needed condition that v0 and a are not collinear",
+   "Same ω for all radii [correct/teaches]: Lacks condition: only true for points on a rigid body",
+   "T = 2πR/v [teaches]: Pure algebraic substitution step of omega",
+   "Unit: hertz (Hz) [correct/teaches]: Ambiguous; implies omega has units of Hz",
+   "ν = 1/T [teaches]: Bare formula lacking context or condition",
+   "vavg = Δr⃗/Δt [this_anchor]: This is a specific formula that has its own exact anchor.",
+   "H = (vy₀)² / 2g [teaches]: Pure algebraic substitution of v_y0 for v0 sin theta0.",
+   "vx remains v₀ cosθ [this_anchor]: Describes horizontal velocity, better suited for a horizontal anchor."
+  ],
+  "lint_examples": [
+   "Preserve length and direction: label_tile",
+   "Inverse of addition: label_tile",
+   "Infinite possible components: label_tile",
+   "ANCHOR |î| = |ĵ| = |k̂| = 1: worked_calc",
+   "S = (Aₓ − Bₓ)i + (Ay − By)j: mixed_subscript",
+   "Strict for vector addition: label_tile",
+   "Starts at the origin: label_tile",
+   "Ignores path variations: label_tile",
+   "Accounts for direction: label_tile",
+   "tₘ is half of flight time: mixed_subscript",
+   "Independent of vx: label_tile",
+   "Doubling v quadruples ac: label_tile",
+   "Preserves triangle shape: label_tile",
+   "ANCHOR [λA⃗] = [A⃗] if [λ] = 1: worked_calc",
+   "Aₓ = Bₓ, Ay = By, Az = Bz: mixed_subscript",
+   "Same mag. and direction: abbrev",
+   "Commutative and associative: label_tile",
+   "Leans to larger mag.: label_tile, abbrev",
+   "Magnitude constant in UCM: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 13,
+   "anchor_worked_calc": 2,
+   "fact_mixed_subscript": 3,
+   "fact_abbrev": 2
+  },
+  "reject": {
+   "tile_fit": 10,
+   "number_not_in_source": 1,
+   "under_2_after_gates": 3,
+   "under_2_after_lint": 6,
+   "quote_not_verbatim": 3,
+   "anchor_glyph": 7,
+   "anchor_fit": 2,
+   "verifier_teaches": 10,
+   "verifier_this_anchor": 7,
+   "under_2_after_verify": 5,
+   "verifier_correct": 3
+  },
+  "trap_sources": {
+   "writer": 4
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-miap-v3-033",
+    "fact": "Path is parabolic",
+    "quote": "This quadratic dependence on time results in a parabolic path unless 'v₀' and 'a' are collinear",
+    "why": "Lacks the needed condition that v0 and a are not collinear"
+   },
+   {
+    "card": "wc-phy11-miap-v3-040",
+    "fact": "Same ω for all radii",
+    "quote": "near the center and one at the edge, they both have the same ω because they complete one lap in the same time",
+    "why": "Lacks condition: only true for points on a rigid body"
+   },
+   {
+    "card": "wc-phy11-miap-v3-043",
+    "fact": "Unit: hertz (Hz)",
+    "quote": "The SI unit for frequency is the hertz (Hz)",
+    "why": "Ambiguous; implies omega has units of Hz"
+   }
+  ],
+  "cards_already_used": 0,
+  "drafted_sets": 35,
+  "traps_proposed": 6,
+  "verified_sets": 30,
+  "qa": 1,
+  "accepted_sets": 30,
+  "spent": 0.0,
+  "ai_calls": 0,
+  "cached_ai": 14
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-miap-v3-001",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Vector quantity",
+    "level": 15,
+    "why": "Defines entities requiring magnitude, direction, and specific addition laws for spatial analysis."
+   },
+   "level": 15,
+   "level_reason": "Introductory physics concept required for all mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-001.f1",
+     "text": "Must obey Triangle Law",
+     "peek": "A quantity is only a vector if it obeys the triangle or parallelogram laws of addition.",
+     "level": 25,
+     "level_reason": "Distinguishes vectors from scalars with direction (like current).",
+     "type": "condition",
+     "source_quote": "a quantity is only a vector if it obeys the triangle or parallelogram laws of addition",
+     "source_card_id": "wc-phy11-miap-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a necessary mathematical condition for vectors."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-001.f2",
+     "text": "Sum depends on the angle",
+     "peek": "The sum of two vectors depends on the angle between them.",
+     "level": 15,
+     "level_reason": "Core difference from scalar arithmetic.",
+     "type": "consequence",
+     "source_quote": "the sum of two vectors depends on the angle between them",
+     "source_card_id": "wc-phy11-miap-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how vector addition behaves differently from scalar addition."
+     }
+    }
+   ],
+   "lookalike_key": "vector-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-001"
+   ],
+   "source_quotes": [
+    "a quantity is only a vector if it obeys the triangle or parallelogram laws of addition",
+    "the sum of two vectors depends on the angle between them"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines entities requiring magnitude, direction, and specific addition laws for spatial analysis."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-003",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Scalar multiplication",
+    "level": 30,
+    "why": "Describes how scaling factors change a vector's length and orientation."
+   },
+   "level": 30,
+   "level_reason": "Elementary vector operations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-003.f1",
+     "text": "λ > 0: Direction is same",
+     "peek": "Since λ is positive, the sense of direction remains exactly as it was for A.",
+     "level": 30,
+     "level_reason": "Rule for positive scalar scaling.",
+     "type": "condition",
+     "source_quote": "the sense of direction remains exactly as it was for A",
+     "source_card_id": "wc-phy11-miap-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the effect of a positive scalar."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-003.f2",
+     "text": "−λ: Direction reverses 180°",
+     "peek": "Multiplying by −λ results in a magnitude of λ|A| and reverses the direction by 180°.",
+     "level": 35,
+     "level_reason": "Rule for negative scalar scaling.",
+     "type": "consequence",
+     "source_quote": "reverses the direction by 180°",
+     "source_card_id": "wc-phy11-miap-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the effect of a negative scalar."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-003.f3",
+     "text": "Magnitude is non-negative",
+     "peek": "The magnitude is always a non-negative value, so the absolute value of the scalar is used.",
+     "level": 40,
+     "level_reason": "Important trap: magnitudes cannot be negative.",
+     "type": "value",
+     "source_quote": "The magnitude is always a non-negative value",
+     "source_card_id": "wc-phy11-miap-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies that magnitude remains non-negative even if scalar is negative."
+     }
+    }
+   ],
+   "lookalike_key": "vector-scaling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-003",
+    "wc-phy11-miap-v3-004"
+   ],
+   "source_quotes": [
+    "the sense of direction remains exactly as it was for A",
+    "reverses the direction by 180°",
+    "The magnitude is always a non-negative value"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how scaling factors change a vector's length and orientation."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-005",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Null vector 0⃗",
+    "level": 25,
+    "why": "Acts as the additive identity in vector algebra with zero magnitude."
+   },
+   "level": 25,
+   "level_reason": "Basic vector subtraction and identity concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-005.f1",
+     "text": "Magnitude is exactly zero",
+     "peek": "A null vector, denoted by 0, is a vector with a magnitude of exactly zero.",
+     "level": 15,
+     "level_reason": "Defining property of a zero vector.",
+     "type": "value",
+     "source_quote": "a vector with a magnitude of exactly zero",
+     "source_card_id": "wc-phy11-miap-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the magnitude of a null vector."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-005.f2",
+     "text": "Direction is indeterminate",
+     "peek": "Since its magnitude is zero, its direction cannot be uniquely specified; it is indeterminate.",
+     "level": 45,
+     "level_reason": "A subtle mathematical property often tested in theory questions.",
+     "type": "other",
+     "source_quote": "its direction cannot be uniquely specified; it is considered arbitrary or indeterminate",
+     "source_card_id": "wc-phy11-miap-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the key property of its direction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-005.f3",
+     "text": "A⃗ − A⃗ gives 0⃗",
+     "peek": "The null vector arises when a vector is added to its negative (A − A = 0).",
+     "level": 25,
+     "level_reason": "Common trap: writing a scalar zero instead of a vector zero.",
+     "type": "consequence",
+     "source_quote": "when a vector is added to its negative (A - A = 0)",
+     "source_card_id": "wc-phy11-miap-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a common way a null vector is generated."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-005"
+   ],
+   "source_quotes": [
+    "a vector with a magnitude of exactly zero",
+    "its direction cannot be uniquely specified; it is considered arbitrary or indeterminate",
+    "when a vector is added to its negative (A - A = 0)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Acts as the additive identity in vector algebra with zero magnitude."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-007",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Triangle Law",
+    "level": 20,
+    "why": "Standard geometric method to determine the resultant of two vectors."
+   },
+   "level": 20,
+   "level_reason": "Standard geometric technique taught early in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-007.f1",
+     "text": "Tail 2 at Head 1",
+     "peek": "Translate vector B so its tail coincides with the head of vector A.",
+     "level": 15,
+     "level_reason": "First step of the head-to-tail method.",
+     "type": "other",
+     "source_quote": "translate vector B without changing its orientation so its tail coincides with the head of vector A",
+     "source_card_id": "wc-phy11-miap-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the geometric alignment rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-007.f2",
+     "text": "Resultant: Tail 1 to Head 2",
+     "peek": "Resultant vector R is drawn from the starting point (tail of A) to the end point (head of B).",
+     "level": 20,
+     "level_reason": "Defines the direction of the resultant vector.",
+     "type": "other",
+     "source_quote": "R is then drawn from the starting point (tail of A) to the end point (head of B)",
+     "source_card_id": "wc-phy11-miap-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to draw the resultant correctly."
+     }
+    }
+   ],
+   "lookalike_key": "vector-addition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-007"
+   ],
+   "source_quotes": [
+    "translate vector B without changing its orientation so its tail coincides with the head of vector A",
+    "R is then drawn from the starting point (tail of A) to the end point (head of B)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard geometric method to determine the resultant of two vectors."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-010",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Rectangular components",
+    "level": 30,
+    "why": "Standard resolution method using mutually perpendicular X, Y, and Z axes."
+   },
+   "level": 30,
+   "level_reason": "Foundation of 2D and 3D coordinate physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-010.f1",
+     "text": "Axes are at 90°",
+     "peek": "Rectangular resolution involves choosing axes that are at 90° to each other.",
+     "level": 15,
+     "level_reason": "Defining condition of rectangular components.",
+     "type": "condition",
+     "source_quote": "Rectangular resolution involves choosing axes that are at 90° to each other.",
+     "source_card_id": "wc-phy11-miap-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the defining condition for rectangular components."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-010.f2",
+     "text": "Components are independent",
+     "peek": "These components are independent: a change in X does not affect the Y-component.",
+     "level": 55,
+     "level_reason": "Key concept for project motion analysis.",
+     "type": "consequence",
+     "source_quote": "These components are independent of each other, meaning a change in the X-component does not affect the Y-component.",
+     "source_card_id": "wc-phy11-miap-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a critical physical consequence of perpendicularity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-010.f3",
+     "text": "A² = Ax² + Ay²",
+     "peek": "If axes are perpendicular, the magnitude squared is the sum of the squares of the component magnitudes.",
+     "level": 25,
+     "level_reason": "Pythagorean application to orthogonal vectors.",
+     "type": "value",
+     "source_quote": "magnitude squared is simply the sum of the squares of the component magnitudes",
+     "source_card_id": "wc-phy11-miap-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the magnitude relation for orthogonal components."
+     }
+    }
+   ],
+   "lookalike_key": "vector-components",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-010"
+   ],
+   "source_quotes": [
+    "Rectangular resolution involves choosing axes that are at 90° to each other.",
+    "These components are independent of each other, meaning a change in the X-component does not affect the Y-component.",
+    "magnitude squared is simply the sum of the squares of the component magnitudes"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard resolution method using mutually perpendicular X, Y, and Z axes."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-016",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "S⃗ = A⃗ − B⃗",
+    "level": 25,
+    "why": "Defines vector subtraction, crucial for calculating change in physical quantities."
+   },
+   "level": 25,
+   "level_reason": "Core vector operation taught in early Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-016.f1",
+     "text": "Not commutative",
+     "peek": "Vector subtraction is not commutative; A - B is not equal to B - A",
+     "level": 40,
+     "level_reason": "Important algebraic property regarding direction.",
+     "type": "condition",
+     "source_quote": "Vector subtraction is not commutative; A - B is not the same as B - A",
+     "source_card_id": "wc-phy11-miap-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important property of subtraction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-016.f2",
+     "text": "Used for Δv = v_f − v_i",
+     "peek": "Subtraction is used to find the change in a vector, such as change in velocity",
+     "level": 35,
+     "level_reason": "Application in kinematics (relative motion).",
+     "type": "example",
+     "source_quote": "To find the change in a vector (Δv), always do Final - Initial.",
+     "source_card_id": "wc-phy11-miap-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a common application of vector subtraction"
+     }
+    }
+   ],
+   "lookalike_key": "vector-ops",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-016"
+   ],
+   "source_quotes": [
+    "Vector subtraction is not commutative; A - B is not the same as B - A",
+    "To find the change in a vector (Δv), always do Final - Initial."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines vector subtraction, crucial for calculating change in physical quantities."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-021",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "A² + B² = C² ⇒ θ = 90°",
+    "level": 20,
+    "why": "A quick way to identify perpendicular (orthogonal) vectors using their magnitudes."
+   },
+   "level": 20,
+   "level_reason": "Standard geometric property applied to vector addition.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-021.f1",
+     "text": "2AB cos θ must be zero",
+     "peek": "If C² = A² + B², then it follows that 2AB cos θ must be zero for non-zero vectors.",
+     "level": 20,
+     "level_reason": "Mathematical derivation from the Law of Cosines.",
+     "type": "consequence",
+     "source_quote": "If the vectors are such that their sum C has a magnitude where C² = A² + B², then it follows that 2AB cos θ must be zero.",
+     "source_card_id": "wc-phy11-miap-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the mathematical requirement for the implication"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-021.f2",
+     "text": "C is the resultant sum",
+     "peek": "This applies whenever the resultant forms the hypotenuse of a right-angled triangle with the components.",
+     "level": 35,
+     "level_reason": "Clarifying that C must be the sum vector, not the difference vector.",
+     "type": "condition",
+     "source_quote": "It applies whenever the resultant forms the hypotenuse of a right-angled triangle with the two component vectors.",
+     "source_card_id": "wc-phy11-miap-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies meaning of C in the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-021.f3",
+     "text": "3, 4, 5 triplet → 90°",
+     "peek": "If magnitudes follow a Pythagorean triplet (3-4-5, 5-12-13), the vectors are perpendicular.",
+     "level": 25,
+     "level_reason": "Practical application using common JEE numerical triplets.",
+     "type": "example",
+     "source_quote": "If magnitudes follow a Pythagorean triplet (3-4-5, 5-12-13), the vectors are perpendicular.",
+     "source_card_id": "wc-phy11-miap-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives practical examples of the condition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-021"
+   ],
+   "source_quotes": [
+    "If the vectors are such that their sum C has a magnitude where C² = A² + B², then it follows that 2AB cos θ must be zero.",
+    "It applies whenever the resultant forms the hypotenuse of a right-angled triangle with the two component vectors.",
+    "If magnitudes follow a Pythagorean triplet (3-4-5, 5-12-13), the vectors are perpendicular."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A quick way to identify perpendicular (orthogonal) vectors using their magnitudes."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-024",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "r⃗(t) = x(t)î + y(t)ĵ",
+    "level": 15,
+    "why": "Locates a particle in a plane relative to a fixed origin using unit vectors."
+   },
+   "level": 15,
+   "level_reason": "Core representation for kinematics in 2D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-024.f1",
+     "text": "|r⃗| = √(x² + y²)",
+     "peek": "The magnitude of the position vector is simply the distance from the origin.",
+     "level": 15,
+     "level_reason": "Calculating distance from coordinates.",
+     "type": "value",
+     "source_quote": "The magnitude of the position vector is simply the distance from the origin, calculated using the Pythagorean theorem.",
+     "source_card_id": "wc-phy11-miap-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the magnitude formula for the position vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-024.f2",
+     "text": "Not the path taken",
+     "peek": "The position vector only tells you where the object is, not the path taken or distance traveled.",
+     "level": 30,
+     "level_reason": "Distinguishing position from distance/path length.",
+     "type": "condition",
+     "source_quote": "the position vector only tells you where the object is, not the path taken.",
+     "source_card_id": "wc-phy11-miap-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies conceptual distinction from path/distance"
+     }
+    }
+   ],
+   "lookalike_key": "displacement_vs_position",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-024"
+   ],
+   "source_quotes": [
+    "The magnitude of the position vector is simply the distance from the origin, calculated using the Pythagorean theorem.",
+    "the position vector only tells you where the object is, not the path taken."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Locates a particle in a plane relative to a fixed origin using unit vectors."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-026",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "v⃗avg = (Δr⃗)/(Δt)",
+    "level": 20,
+    "why": "Defines the overall rate of change of position over a finite time interval."
+   },
+   "level": 20,
+   "level_reason": "Standard definition in kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-026.f1",
+     "text": "Points along Δr⃗",
+     "peek": "The velocity vector vavg must point in the exact same direction as the displacement vector Δr.",
+     "level": 25,
+     "level_reason": "Relating direction of velocity to displacement.",
+     "type": "consequence",
+     "source_quote": "the velocity vector vavg must point in the exact same direction as Δr.",
+     "source_card_id": "wc-phy11-miap-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the direction of the average velocity vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-026.f2",
+     "text": "Scalar time Δt > 0",
+     "peek": "Since Δt is a positive scalar, the average velocity direction depends solely on displacement.",
+     "level": 20,
+     "level_reason": "Vector division by a scalar.",
+     "type": "condition",
+     "source_quote": "Since Δt is a positive scalar, the velocity vector vavg must point in the exact same direction as Δr.",
+     "source_card_id": "wc-phy11-miap-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the mathematical reason for its direction"
+     }
+    }
+   ],
+   "lookalike_key": "speed_vs_velocity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-026"
+   ],
+   "source_quotes": [
+    "the velocity vector vavg must point in the exact same direction as Δr.",
+    "Since Δt is a positive scalar, the velocity vector vavg must point in the exact same direction as Δr."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the overall rate of change of position over a finite time interval."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-028",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "a⃗ = dv⃗/dt = d²r⃗/dt²",
+    "level": 30,
+    "why": "Defines instantaneous acceleration as the second derivative of position."
+   },
+   "level": 30,
+   "level_reason": "Introductory calculus in physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-028.f1",
+     "text": "Exists if direction changes",
+     "peek": "Even if speed is constant, a particle can have acceleration if it is changing direction.",
+     "level": 45,
+     "level_reason": "Crucial concept for uniform circular motion.",
+     "type": "condition",
+     "source_quote": "Even if speed is constant, a particle can have acceleration if it is changing direction",
+     "source_card_id": "wc-phy11-miap-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights crucial condition for acceleration besides speed change"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-028.f2",
+     "text": "Limit as Δt → 0",
+     "peek": "Instantaneous acceleration is the limit of average acceleration as Δt goes to zero.",
+     "level": 35,
+     "level_reason": "Calculus-based definition.",
+     "type": "condition",
+     "source_quote": "Instantaneous acceleration a is the limit of average acceleration (Δv/Δt) as Δt goes to zero.",
+     "source_card_id": "wc-phy11-miap-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the mathematical limit definition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-028"
+   ],
+   "source_quotes": [
+    "Even if speed is constant, a particle can have acceleration if it is changing direction",
+    "Instantaneous acceleration a is the limit of average acceleration (Δv/Δt) as Δt goes to zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines instantaneous acceleration as the second derivative of position."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-030",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "0° ≤ θ ≤ 180°",
+    "level": 50,
+    "why": "Defines the possible range of angles between velocity and acceleration vectors in 2D."
+   },
+   "level": 50,
+   "level_reason": "Advanced conceptual understanding of how vectors interact in a plane.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-030.f1",
+     "text": "θ = 90°: speed constant",
+     "peek": "If θ = 90°, only the direction of motion changes while speed remains constant.",
+     "level": 50,
+     "level_reason": "Defining the condition for uniform circular motion.",
+     "type": "condition",
+     "source_quote": "If θ = 90°, only the direction of motion changes while speed remains constant (uniform circular motion).",
+     "source_card_id": "wc-phy11-miap-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a specific angle condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-030.f2",
+     "text": "Acute: speeds up and turns",
+     "peek": "For any other acute angle, the object both speeds up and turns.",
+     "level": 55,
+     "level_reason": "Analyzing the effect of acceleration at non-orthogonal angles.",
+     "type": "consequence",
+     "source_quote": "For any other acute angle, the object both speeds up and turns.",
+     "source_card_id": "wc-phy11-miap-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical result of an acute angle"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-030"
+   ],
+   "source_quotes": [
+    "If θ = 90°, only the direction of motion changes while speed remains constant (uniform circular motion).",
+    "For any other acute angle, the object both speeds up and turns."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the possible range of angles between velocity and acceleration vectors in 2D."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-031",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Direction of a⃗",
+    "level": 20,
+    "why": "Crucial for sketching and predicting the net force on a particle in non-linear motion."
+   },
+   "level": 20,
+   "level_reason": "Introductory concept for understanding acceleration's role in changing direction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-031.f1",
+     "text": "a⃗ points toward concave side",
+     "peek": "The net acceleration vector a⃗ must always point toward the concave side of the path.",
+     "level": 15,
+     "level_reason": "Fundamental qualitative rule for curvilinear motion.",
+     "type": "consequence",
+     "source_quote": "the net acceleration vector 'a' must always point toward the concave side of the path",
+     "source_card_id": "wc-phy11-miap-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly describes the direction of acceleration"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-031.f2",
+     "text": "a⃗ never points toward convex",
+     "peek": "The acceleration vector can never point toward the convex side of the trajectory.",
+     "level": 25,
+     "level_reason": "Eliminates common misconceptions about centrifugal effects.",
+     "type": "consequence",
+     "source_quote": "It can never point toward the convex side",
+     "source_card_id": "wc-phy11-miap-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly rules out a direction for acceleration"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-031"
+   ],
+   "source_quotes": [
+    "the net acceleration vector 'a' must always point toward the concave side of the path",
+    "It can never point toward the convex side"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Crucial for sketching and predicting the net force on a particle in non-linear motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-032",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r⃗ = r⃗₀ + v⃗₀t + ½a⃗t²",
+    "level": 25,
+    "why": "Primary kinematic equation for predicting position in 2D with constant acceleration."
+   },
+   "level": 25,
+   "level_reason": "Standard Kinematics foundation for Class 11 JEE students.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-032.f1",
+     "text": "Needs constant a⃗",
+     "peek": "The equation holds strictly for constant acceleration and assumes an inertial frame of reference.",
+     "level": 20,
+     "level_reason": "Defines the specific scope where this integration result is valid.",
+     "type": "condition",
+     "source_quote": "The equation holds strictly for constant acceleration and assumes an inertial frame of reference",
+     "source_card_id": "wc-phy11-miap-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-032.f2",
+     "text": "x and y are independent",
+     "peek": "Vector equation is equivalent to two independent scalar equations for x and y directions.",
+     "level": 30,
+     "level_reason": "Key problem-solving strategy: decoupling dimensions.",
+     "type": "other",
+     "source_quote": "vector equation is equivalent to two independent scalar equations for the x and y directions",
+     "source_card_id": "wc-phy11-miap-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a key property of 2D kinematic equations"
+     }
+    }
+   ],
+   "lookalike_key": "kinematics_2d",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-032",
+    "wc-phy11-miap-v3-033"
+   ],
+   "source_quotes": [
+    "The equation holds strictly for constant acceleration and assumes an inertial frame of reference",
+    "vector equation is equivalent to two independent scalar equations for the x and y directions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Primary kinematic equation for predicting position in 2D with constant acceleration."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-036",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "vmin = v₀ cosθ",
+    "level": 30,
+    "why": "Explains why a projectile's velocity is never zero, but reaches a minimum at the top."
+   },
+   "level": 30,
+   "level_reason": "Focuses on the specific state of a projectile at its highest point.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-036.f1",
+     "text": "vx remains unchanged",
+     "peek": "The horizontal component vx = v₀ cosθ remains unchanged because there is no horizontal acceleration.",
+     "level": 15,
+     "level_reason": "Fundamental assumption of constant horizontal velocity in projectile motion.",
+     "type": "condition",
+     "source_quote": "horizontal component vx = v₀ cosθ remains unchanged because there is no horizontal acceleration",
+     "source_card_id": "wc-phy11-miap-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why the minimum speed is exactly this value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-036.f2",
+     "text": "v⃗ ⊥ g⃗ at peak",
+     "peek": "At the highest point, the velocity vector is strictly horizontal and perpendicular to acceleration g⃗.",
+     "level": 45,
+     "level_reason": "Vector geometry at the apex, often tested in conceptual JEE questions.",
+     "type": "consequence",
+     "source_quote": "velocity vector is strictly horizontal and perpendicular to the downward acceleration vector g",
+     "source_card_id": "wc-phy11-miap-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a useful geometric fact about the peak"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-036.f3",
+     "text": "Speed is not zero at top",
+     "peek": "Speed at maximum height is not zero, but reaches its minimum value, the horizontal component.",
+     "level": 20,
+     "level_reason": "Corrects a very common student error regarding peak velocity.",
+     "type": "value",
+     "source_quote": "speed at the maximum height is not zero, but reaches its minimum value, which is simply the horizontal component",
+     "source_card_id": "wc-phy11-miap-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies a common misconception about the peak speed"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-036"
+   ],
+   "source_quotes": [
+    "horizontal component vx = v₀ cosθ remains unchanged because there is no horizontal acceleration",
+    "velocity vector is strictly horizontal and perpendicular to the downward acceleration vector g",
+    "speed at the maximum height is not zero, but reaches its minimum value, which is simply the horizontal component"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why a projectile's velocity is never zero, but reaches a minimum at the top."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-038",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "|v⃗impact| = v₀",
+    "level": 35,
+    "why": "Energy and symmetry result for projectiles landing at launch height."
+   },
+   "level": 35,
+   "level_reason": "Specific application of symmetry and energy conservation principles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-038.f1",
+     "text": "Impact angle is −θ",
+     "peek": "The angle of impact is θ below the horizontal, which is the negative of the launch angle.",
+     "level": 30,
+     "level_reason": "Symmetry of trajectory angles on level ground.",
+     "type": "consequence",
+     "source_quote": "angle of impact is θ below the horizontal, which is the negative of the launch angle",
+     "source_card_id": "wc-phy11-miap-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the angle corresponding to the impact velocity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-038.f2",
+     "text": "Needs level ground",
+     "peek": "This perfect symmetry is only valid if air resistance is ignored and the landing surface is level.",
+     "level": 20,
+     "level_reason": "Critical constraint: symmetry fails for non-level landings.",
+     "type": "condition",
+     "source_quote": "perfect symmetry is only valid if air resistance is ignored and the landing surface is level",
+     "source_card_id": "wc-phy11-miap-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the required condition for this symmetry"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-038.f3",
+     "text": "vy reverses to −v₀ sinθ",
+     "peek": "During descent, gravity increases vertical velocity from zero back to −v₀ sinθ.",
+     "level": 25,
+     "level_reason": "Magnitude of vertical component is conserved but direction flips.",
+     "type": "consequence",
+     "source_quote": "During descent, gravity increases it from zero back to -v₀ sinθ",
+     "source_card_id": "wc-phy11-miap-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains how the vertical component behaves at impact"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-038"
+   ],
+   "source_quotes": [
+    "angle of impact is θ below the horizontal, which is the negative of the launch angle",
+    "perfect symmetry is only valid if air resistance is ignored and the landing surface is level",
+    "During descent, gravity increases it from zero back to -v₀ sinθ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Energy and symmetry result for projectiles landing at launch height."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-039",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ac = v²/R",
+    "level": 30,
+    "why": "Fundamental acceleration for any object moving in a circular arc."
+   },
+   "level": 30,
+   "level_reason": "Core formula for circular motion dynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-039.f1",
+     "text": "Points toward center",
+     "peek": "Centripetal acceleration is always directed towards the center of its circular path.",
+     "level": 10,
+     "level_reason": "Definition of the centripetal direction.",
+     "type": "site",
+     "source_quote": "Any object in UCM experiences an acceleration directed towards the center of its circular path",
+     "source_card_id": "wc-phy11-miap-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the direction of the centripetal acceleration"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-039.f2",
+     "text": "ac changes direction",
+     "peek": "It is a vector of constant magnitude but variable direction, as it must always point toward the center.",
+     "level": 40,
+     "level_reason": "Nuanced fact: the vector is non-constant because direction rotates.",
+     "type": "consequence",
+     "source_quote": "It is a vector of constant magnitude but variable direction, as it must always point toward the center",
+     "source_card_id": "wc-phy11-miap-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important clarification that the acceleration vector is not constant"
+     }
+    }
+   ],
+   "lookalike_key": "circular_motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-039"
+   ],
+   "source_quotes": [
+    "Any object in UCM experiences an acceleration directed towards the center of its circular path",
+    "It is a vector of constant magnitude but variable direction, as it must always point toward the center"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental acceleration for any object moving in a circular arc."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-040",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ω = Δθ/Δt",
+    "level": 20,
+    "why": "Quantifies rotational speed in circular motion systems."
+   },
+   "level": 20,
+   "level_reason": "Basic definitions for introductory rotational kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-040.f1",
+     "text": "Unit: rad/s",
+     "peek": "The standard SI unit for angular speed ω is radians per second (rad/s).",
+     "level": 10,
+     "level_reason": "Standard SI unit for rotational rate.",
+     "type": "unit",
+     "source_quote": "The standard SI unit is radians per second (rad/s)",
+     "source_card_id": "wc-phy11-miap-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid unit for the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-040.f2",
+     "text": "360 degrees = 2π rad",
+     "peek": "Always use radians for angular displacement; 360 degrees equals 2π radians.",
+     "level": 15,
+     "level_reason": "Necessary unit conversion for applying the formula.",
+     "type": "value",
+     "source_quote": "Always use radians for Δθ. 360 degrees = 2π radians",
+     "source_card_id": "wc-phy11-miap-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches necessary unit conversion"
+     }
+    }
+   ],
+   "lookalike_key": "circular_motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-040"
+   ],
+   "source_quotes": [
+    "The standard SI unit is radians per second (rad/s)",
+    "Always use radians for Δθ. 360 degrees = 2π radians"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies rotational speed in circular motion systems."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-042",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T = 2π/ω",
+    "level": 15,
+    "why": "The duration required for a particle to complete one full revolution around the circular path."
+   },
+   "level": 15,
+   "level_reason": "Fundamental definition of time period in rotational kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-042.f1",
+     "text": "Unit: second (s)",
+     "peek": "The SI unit of time period is the second (s).",
+     "level": 5,
+     "level_reason": "Standard SI unit for time.",
+     "type": "unit",
+     "source_quote": "The unit of time period is the second (s).",
+     "source_card_id": "wc-phy11-miap-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid unit for the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-042.f2",
+     "text": "Needs constant speed v",
+     "peek": "The time period formula applies only when the speed is constant throughout the cycle.",
+     "level": 40,
+     "level_reason": "Clarifies the constraint of uniform speed for this definition.",
+     "type": "condition",
+     "source_quote": "applies only when the speed is constant throughout the cycle",
+     "source_card_id": "wc-phy11-miap-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a crucial condition for validity"
+     }
+    }
+   ],
+   "lookalike_key": "period-freq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-042"
+   ],
+   "source_quotes": [
+    "The unit of time period is the second (s).",
+    "applies only when the speed is constant throughout the cycle"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The duration required for a particle to complete one full revolution around the circular path."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-044",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "UCM Acceleration",
+    "level": 45,
+    "why": "In UCM, the acceleration vector changes direction continuously, so it is not a constant vector despite having a constant magnitude."
+   },
+   "level": 45,
+   "level_reason": "Corrects a common misconception about vector constancy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-044.f1",
+     "text": "Direction changes constantly",
+     "peek": "In UCM, the direction of the center-pointing acceleration vector changes as the particle moves.",
+     "level": 40,
+     "level_reason": "Key reason why the vector is not constant.",
+     "type": "cause",
+     "source_quote": "direction of this acceleration always points toward the center",
+     "source_card_id": "wc-phy11-miap-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the nature of the vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-044.f2",
+     "text": "v = u + at is invalid",
+     "peek": "Standard kinematic equations are invalid for UCM because they require a constant acceleration vector.",
+     "level": 60,
+     "level_reason": "Critical constraint for solving UCM problems.",
+     "type": "condition",
+     "source_quote": "kinematic equations, which are only valid for constant acceleration vectors.",
+     "source_card_id": "wc-phy11-miap-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights a common misapplication"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-miap-v3-032",
+      "correction": "UCM acceleration is not constant in direction, so linear kinematic formulas fail."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-044"
+   ],
+   "source_quotes": [
+    "direction of this acceleration always points toward the center",
+    "kinematic equations, which are only valid for constant acceleration vectors."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In UCM, the acceleration vector changes direction continuously, so it is not a constant vector despite having a constant magnitude."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-045",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v⃗ · a⃗ = 0",
+    "level": 50,
+    "why": "In uniform circular motion, the acceleration vector is always perpendicular to the velocity vector at every point."
+   },
+   "level": 50,
+   "level_reason": "Applies dot product to kinematics; conceptual depth on tangential acceleration.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-045.f1",
+     "text": "v ⊥ ac in UCM",
+     "peek": "In uniform circular motion, the acceleration vector is always perpendicular to the velocity vector.",
+     "level": 40,
+     "level_reason": "Fundamental geometric relationship.",
+     "type": "condition",
+     "source_quote": "v and a꜀ are mutually perpendicular",
+     "source_card_id": "wc-phy11-miap-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly applies the mathematical condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-045.f2",
+     "text": "Only changes direction",
+     "peek": "The entire acceleration is used solely to change the direction of motion, not the speed.",
+     "level": 45,
+     "level_reason": "Key role of centripetal acceleration.",
+     "type": "consequence",
+     "source_quote": "entire acceleration is used solely to change the direction",
+     "source_card_id": "wc-phy11-miap-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical consequence"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-045"
+   ],
+   "source_quotes": [
+    "v and a꜀ are mutually perpendicular",
+    "entire acceleration is used solely to change the direction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In uniform circular motion, the acceleration vector is always perpendicular to the velocity vector at every point."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-046",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Scalars",
+    "level": 10,
+    "why": "A scalar is a physical quantity specified by a single number with its unit; it follows the standard rules of arithmetic."
+   },
+   "level": 10,
+   "level_reason": "Foundation of physical quantities and basic vector-scalar distinction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-046.f1",
+     "text": "Follows arithmetic rules",
+     "peek": "Scalars are added, subtracted, multiplied, or divided just like ordinary numbers in algebra.",
+     "level": 10,
+     "level_reason": "Defines the mathematical handling of scalars.",
+     "type": "consequence",
+     "source_quote": "added, subtracted, multiplied, or divided just like ordinary numbers",
+     "source_card_id": "wc-phy11-miap-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines fundamental property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-046.f2",
+     "text": "Electric current is a scalar",
+     "peek": "Electric current is a scalar since it does not add by vector rules, despite having direction in a wire.",
+     "level": 75,
+     "level_reason": "Classic conceptual trap in physics exams.",
+     "type": "example",
+     "source_quote": "current is a scalar since it does not add by vector rules.",
+     "source_card_id": "wc-phy11-miap-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a classic conceptual exception"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-miap-v3-001",
+      "correction": "Current involves direction but doesn't obey vector addition laws."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-046.f3",
+     "text": "Can be negative",
+     "peek": "A scalar can be positive, negative, or zero, such as charge or temperature.",
+     "level": 30,
+     "level_reason": "Corrects the misconception that scalars are only positive.",
+     "type": "value",
+     "source_quote": "scalar can be positive, negative, or zero",
+     "source_card_id": "wc-phy11-miap-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies common misconception about magnitudes"
+     }
+    }
+   ],
+   "lookalike_key": "scalar-vector",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-046"
+   ],
+   "source_quotes": [
+    "added, subtracted, multiplied, or divided just like ordinary numbers",
+    "current is a scalar since it does not add by vector rules.",
+    "scalar can be positive, negative, or zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A scalar is a physical quantity specified by a single number with its unit; it follows the standard rules of arithmetic."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-047",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "[λ A⃗] = [λ] × [A⃗]",
+    "level": 40,
+    "why": "The dimensions of the product λA are the product of the dimensions of the scalar λ and the vector A."
+   },
+   "level": 40,
+   "level_reason": "Requires understanding of dimensional analysis and units.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-047.f1",
+     "text": "m × a⃗ = F⃗",
+     "peek": "Multiplying mass (M) and acceleration (L T⁻²) results in Force with dimensions M L T⁻².",
+     "level": 35,
+     "level_reason": "Standard example using Newton's second law.",
+     "type": "example",
+     "source_quote": "Dimensions: M × L T⁻² = M L T⁻².",
+     "source_card_id": "wc-phy11-miap-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Illustrates how scalar multiplication generates new physical quantities."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-047.f2",
+     "text": "λT × v⃗ = displacement",
+     "peek": "Multiplying a velocity vector (L T⁻¹) by a time interval (T) results in a displacement vector (L).",
+     "level": 30,
+     "level_reason": "Relates basic kinematic units.",
+     "type": "example",
+     "source_quote": "velocity vector (L T⁻¹) by a time interval (T) results in a displacement vector (L).",
+     "source_card_id": "wc-phy11-miap-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Another example of generating a new physical vector."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-047"
+   ],
+   "source_quotes": [
+    "Dimensions: M × L T⁻² = M L T⁻².",
+    "velocity vector (L T⁻¹) by a time interval (T) results in a displacement vector (L)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The dimensions of the product λA are the product of the dimensions of the scalar λ and the vector A."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-054",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "R⃗ = A⃗ + B⃗",
+    "level": 20,
+    "why": "The analytical method to find the resultant of multiple vectors."
+   },
+   "level": 20,
+   "level_reason": "Standard method for vector addition in Class 11 physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-054.f1",
+     "text": "Rₓ = Aₓ + Bₓ",
+     "peek": "The x-component of the resultant is the algebraic sum of the x-components of the individual vectors.",
+     "level": 15,
+     "level_reason": "Basic analytical addition principle.",
+     "type": "consequence",
+     "source_quote": "This means the x-component of the resultant is the algebraic sum of the x-components of the individual vectors",
+     "source_card_id": "wc-phy11-miap-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the component-wise addition method."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-054.f2",
+     "text": "Needs orthogonal system",
+     "peek": "Standard component addition fails if the coordinate system is non-orthogonal or non-inertial.",
+     "level": 60,
+     "level_reason": "Subtle limitation of the component method.",
+     "type": "condition",
+     "source_quote": "It fails only if the coordinate system is non-orthogonal or non-inertial.",
+     "source_card_id": "wc-phy11-miap-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a necessary condition for component addition."
+     }
+    }
+   ],
+   "lookalike_key": "vector-addition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-054"
+   ],
+   "source_quotes": [
+    "This means the x-component of the resultant is the algebraic sum of the x-components of the individual vectors",
+    "It fails only if the coordinate system is non-orthogonal or non-inertial."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The analytical method to find the resultant of multiple vectors."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-056",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "tanα = (B sinθ)/(A + B cosθ)",
+    "level": 30,
+    "why": "Determines the specific orientation of the resultant vector relative to a base vector."
+   },
+   "level": 30,
+   "level_reason": "Requires understanding of the parallelogram law geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-056.f1",
+     "text": "α is angle with A⃗",
+     "peek": "The angle α in the formula is measured between the resultant R and the first vector A.",
+     "level": 20,
+     "level_reason": "Essential for correctly applying the formula.",
+     "type": "symbol",
+     "source_quote": "If α is the angle between the resultant R and the vector A, we look at the right-angled triangle",
+     "source_card_id": "wc-phy11-miap-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies what the angle in the formula represents."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-056.f2",
+     "text": "A = B → α = θ/2",
+     "peek": "If the two vectors have equal magnitude, the resultant bisects the angle between them.",
+     "level": 35,
+     "level_reason": "Useful shortcut for symmetric vector sets.",
+     "type": "consequence",
+     "source_quote": "If A = B, the resultant R always bisects the angle θ, meaning α = θ/2.",
+     "source_card_id": "wc-phy11-miap-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful shortcut condition."
+     }
+    }
+   ],
+   "lookalike_key": "vector-direction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-056"
+   ],
+   "source_quotes": [
+    "If α is the angle between the resultant R and the vector A, we look at the right-angled triangle",
+    "If A = B, the resultant R always bisects the angle θ, meaning α = θ/2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the specific orientation of the resultant vector relative to a base vector."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-057",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "|A⃗ − B⃗| ≤ R ≤ A + B",
+    "level": 25,
+    "why": "Defines the physically possible range for the magnitude of a vector sum."
+   },
+   "level": 25,
+   "level_reason": "Covers the Triangle Inequality principle in vector form.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-057.f1",
+     "text": "θ = 0° → Rmax = A + B",
+     "peek": "The resultant is maximum when vectors are parallel, equaling the sum of their magnitudes.",
+     "level": 15,
+     "level_reason": "Basic limit case for vector addition.",
+     "type": "condition",
+     "source_quote": "The resultant of two vectors is maximum when they are parallel (θ = 0°), equaling the simple sum of their magnitudes.",
+     "source_card_id": "wc-phy11-miap-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition for the upper bound."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-057.f2",
+     "text": "θ = 180° → Rmin = |A − B|",
+     "peek": "The resultant is minimum when vectors are anti-parallel, equaling the absolute difference of magnitudes.",
+     "level": 15,
+     "level_reason": "Basic limit case for vector addition.",
+     "type": "condition",
+     "source_quote": "The resultant is minimum when vectors are anti-parallel (θ = 180°), equaling the absolute difference of their magnitudes.",
+     "source_card_id": "wc-phy11-miap-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition for the lower bound."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-057.f3",
+     "text": "A = B, θ = 180° → R = 0",
+     "peek": "Two equal and opposite vectors cancel each other out completely.",
+     "level": 25,
+     "level_reason": "Important special case for equilibrium.",
+     "type": "example",
+     "source_quote": "If the magnitudes are equal and θ = 180°, the resultant is zero, indicating perfect cancellation.",
+     "source_card_id": "wc-phy11-miap-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a specific common case of perfect cancellation."
+     }
+    }
+   ],
+   "lookalike_key": "vector-addition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-057",
+    "wc-phy11-miap-v3-058"
+   ],
+   "source_quotes": [
+    "The resultant of two vectors is maximum when they are parallel (θ = 0°), equaling the simple sum of their magnitudes.",
+    "The resultant is minimum when vectors are anti-parallel (θ = 180°), equaling the absolute difference of their magnitudes.",
+    "If the magnitudes are equal and θ = 180°, the resultant is zero, indicating perfect cancellation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the physically possible range for the magnitude of a vector sum."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-059",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Lami's Theorem",
+    "level": 40,
+    "why": "Efficiently solves equilibrium for a particle under three concurrent forces."
+   },
+   "level": 40,
+   "level_reason": "Standard tool for statics and equilibrium problems in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-059.f1",
+     "text": "A/sinα = B/sinβ = C/sinγ",
+     "peek": "Each force magnitude is proportional to the sine of the angle between the other two forces.",
+     "level": 30,
+     "level_reason": "Primary mathematical statement of the theorem.",
+     "type": "other",
+     "source_quote": "the magnitude of each is proportional to the sine of the angle between the other two.",
+     "source_card_id": "wc-phy11-miap-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the mathematical formula for the theorem."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-059.f2",
+     "text": "Needs coplanar forces",
+     "peek": "The theorem applies specifically to three coplanar vectors in a state of equilibrium.",
+     "level": 40,
+     "level_reason": "Constraint on the theorem's applicability.",
+     "type": "condition",
+     "source_quote": "For three coplanar vectors in equilibrium, the magnitude of each is proportional to the sine",
+     "source_card_id": "wc-phy11-miap-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a necessary condition for the theorem."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-059.f3",
+     "text": "Use for exactly 3 forces",
+     "peek": "This shortcut should only be used for 3 forces; use components for 4 or more.",
+     "level": 45,
+     "level_reason": "Problem-solving strategy tip.",
+     "type": "condition",
+     "source_quote": "Use Lami's theorem only for 3 forces; for 4 or more, always use the component method",
+     "source_card_id": "wc-phy11-miap-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the exact number of forces required."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-miap-v3-007",
+      "correction": "Lami's Theorem is a specific sine rule for 3 concurrent forces in equilibrium."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-059"
+   ],
+   "source_quotes": [
+    "the magnitude of each is proportional to the sine of the angle between the other two.",
+    "For three coplanar vectors in equilibrium, the magnitude of each is proportional to the sine",
+    "Use Lami's theorem only for 3 forces; for 4 or more, always use the component method"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Efficiently solves equilibrium for a particle under three concurrent forces."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-061",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vy = v₀ sinθ₀ − gt",
+    "level": 25,
+    "why": "Predicts the instantaneous vertical velocity of a projectile during flight."
+   },
+   "level": 25,
+   "level_reason": "Basic kinematic application in two dimensions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-061.f1",
+     "text": "ay = −g",
+     "peek": "The projectile experiences a constant downward acceleration due to gravity.",
+     "level": 15,
+     "level_reason": "Basic assumption for vertical motion.",
+     "type": "condition",
+     "source_quote": "It experiences a constant downward acceleration ay = -g (approximately 9.8 m/s²).",
+     "source_card_id": "wc-phy11-miap-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the vertical acceleration in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-061.f2",
+     "text": "Peak → vy = 0",
+     "peek": "At the highest point of the trajectory, the vertical component of velocity is zero.",
+     "level": 25,
+     "level_reason": "Key condition for maximum height problems.",
+     "type": "consequence",
+     "source_quote": "The projectile slows down as it rises, momentarily stops vertically at the peak (vy = 0)",
+     "source_card_id": "wc-phy11-miap-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the kinematic condition at the peak."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-061.f3",
+     "text": "t_rise = t_fall",
+     "peek": "The time taken to reach the peak equals the time taken to fall back to the same launch level.",
+     "level": 30,
+     "level_reason": "Exploits symmetry in projectile motion.",
+     "type": "consequence",
+     "source_quote": "the time taken to rise to the peak equals the time taken to fall back to the same level.",
+     "source_card_id": "wc-phy11-miap-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the symmetry of vertical flight."
+     }
+    }
+   ],
+   "lookalike_key": "projectile-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-061"
+   ],
+   "source_quotes": [
+    "It experiences a constant downward acceleration ay = -g (approximately 9.8 m/s²).",
+    "The projectile slows down as it rises, momentarily stops vertically at the peak (vy = 0)",
+    "the time taken to rise to the peak equals the time taken to fall back to the same level."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Predicts the instantaneous vertical velocity of a projectile during flight."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-064",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|Δv⃗| = 2v₀ sinθ",
+    "level": 45,
+    "why": "Calculates the magnitude of velocity change over a full parabolic flight."
+   },
+   "level": 45,
+   "level_reason": "Requires vector subtraction, a common source of errors in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-064.f1",
+     "text": "Change is vertical only",
+     "peek": "The velocity vector changes only in the vertical direction; horizontal velocity remains constant.",
+     "level": 40,
+     "level_reason": "Core insight into how gravity acts on projectiles.",
+     "type": "consequence",
+     "source_quote": "This change is entirely due to the constant acceleration of gravity acting over the total time of flight Tf.",
+     "source_card_id": "wc-phy11-miap-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the directional nature of the velocity change."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-064.f2",
+     "text": "Δv⃗ = a⃗ × Tf",
+     "peek": "Total velocity change is the product of acceleration and total time of flight.",
+     "level": 50,
+     "level_reason": "Connects kinematics to the definition of acceleration.",
+     "type": "other",
+     "source_quote": "Indeed, Δv = a × Tf = (-g) × (2v₀ sinθ / g) = -2v₀ sinθ.",
+     "source_card_id": "wc-phy11-miap-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the fundamental relation producing the velocity change."
+     }
+    }
+   ],
+   "lookalike_key": "projectile-params",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-064"
+   ],
+   "source_quotes": [
+    "This change is entirely due to the constant acceleration of gravity acting over the total time of flight Tf.",
+    "Indeed, Δv = a × Tf = (-g) × (2v₀ sinθ / g) = -2v₀ sinθ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the magnitude of velocity change over a full parabolic flight."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-065",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Uniform Circular Motion",
+    "level": 15,
+    "why": "It is the fundamental case of acceleration without a change in speed, essential for orbital mechanics."
+   },
+   "level": 15,
+   "level_reason": "Core introductory concept for Class 11 circular kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-065.f1",
+     "text": "Speed v = constant",
+     "peek": "In Uniform Circular Motion (UCM), the speed remains constant throughout the trajectory.",
+     "level": 10,
+     "level_reason": "Definition of the term 'uniform' in this context.",
+     "type": "condition",
+     "source_quote": "Uniform circular motion occurs when an object traverses a circular trajectory with a speed that does not vary.",
+     "source_card_id": "wc-phy11-miap-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the defining condition of uniform circular motion."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-065.f2",
+     "text": "Velocity is never constant",
+     "peek": "The velocity vector is not constant because its direction changes at every instant.",
+     "level": 25,
+     "level_reason": "Differentiates between scalar speed and vector velocity.",
+     "type": "consequence",
+     "source_quote": "While the speed remains constant, the velocity vector is never constant because its direction is always tangent",
+     "source_card_id": "wc-phy11-miap-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies vector change despite constant magnitude."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-065.f3",
+     "text": "Kinetic energy is constant",
+     "peek": "Since speed is constant in UCM, the kinetic energy of the object does not change.",
+     "level": 30,
+     "level_reason": "Connects kinematics to energy conservation in a specific motion type.",
+     "type": "consequence",
+     "source_quote": "In UCM, speed v and kinetic energy remain constant, but velocity and momentum change.",
+     "source_card_id": "wc-phy11-miap-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates constant speed to constant kinetic energy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-065.f4",
+     "text": "a⃗ ⊥ path always",
+     "peek": "In UCM, the acceleration is always directed perpendicular to the velocity vector.",
+     "level": 40,
+     "level_reason": "Explains why speed does not change despite acceleration.",
+     "type": "condition",
+     "source_quote": "This motion is a special case of two-dimensional motion where the acceleration is always perpendicular to the path.",
+     "source_card_id": "wc-phy11-miap-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the relative direction of acceleration in UCM."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-miap-v3-031",
+      "correction": "In UCM, acceleration is always centripetal (radial), making it perpendicular to velocity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-065"
+   ],
+   "source_quotes": [
+    "Uniform circular motion occurs when an object traverses a circular trajectory with a speed that does not vary.",
+    "While the speed remains constant, the velocity vector is never constant because its direction is always tangent",
+    "In UCM, speed v and kinetic energy remain constant, but velocity and momentum change.",
+    "This motion is a special case of two-dimensional motion where the acceleration is always perpendicular to the path."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It is the fundamental case of acceleration without a change in speed, essential for orbital mechanics."
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-067",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Fc = mv²/R",
+    "level": 25,
+    "why": "Defines the net radial force required for circular travel."
+   },
+   "level": 25,
+   "level_reason": "Core dynamics formula for circular motion, foundational for JEE mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-067.f1",
+     "text": "Acts toward the center",
+     "peek": "The centripetal force is always directed toward the center of the circular trajectory.",
+     "level": 10,
+     "level_reason": "Fundamental directional property of the force.",
+     "type": "condition",
+     "source_quote": "Centripetal force always acts toward the center of the circular path.",
+     "source_card_id": "wc-phy11-miap-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the direction of the centripetal force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miap-v3-067.f2",
+     "text": "Removal → tangent flight",
+     "peek": "If the centripetal force vanishes, the object moves along the tangent due to its inertia.",
+     "level": 25,
+     "level_reason": "Predicts path behavior when the required force is missing.",
+     "type": "consequence",
+     "source_quote": "If this force is suddenly removed, the object will cease to move in a circle and will instead fly off along the tangent",
+     "source_card_id": "wc-phy11-miap-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the consequence of removing the force."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miap-v3-067"
+   ],
+   "source_quotes": [
+    "Centripetal force always acts toward the center of the circular path.",
+    "If this force is suddenly removed, the object will cease to move in a circle and will instead fly off along the tangent"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the net radial force required for circular travel."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-7f55d99f-f1c7-",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "The value of A·(A × B) is:",
+    "level": 25,
+    "why": "A × B is perpendicular to A, so the dot product is zero."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-7f55d99f-f1c7-.a",
+     "text": "Zero",
+     "peek": "The value of A·(A × B) is:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Zero",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "7f55d99f-f1c7-45f1-abc3-72fc005034ae"
+   ],
+   "source_quotes": [
+    "The value of A·(A × B) is:",
+    "Zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "A × B is perpendicular to A, so the dot product is zero."
+  }
+ ],
+ "import": {
+  "batch_id": "b-9d8dab33552f",
+  "at": "2026-12-21T04:41:15.406462+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 30,
+  "imported": 30,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-motion-in-a-plane",
+    "set_count": 42,
+    "content_ceiling": 65,
+    "content_hash": "sha256:e672b5fa3677d13f40fc2d622a6da7625c9228b2e00779f109c80d64665b0158"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-01ec058b7b48",
+   "at": "2026-12-21T04:41:15.422105+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-11-motion-in-a-plane",
+     "set_count": 42,
+     "content_ceiling": 65,
+     "content_hash": "sha256:e672b5fa3677d13f40fc2d622a6da7625c9228b2e00779f109c80d64665b0158"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

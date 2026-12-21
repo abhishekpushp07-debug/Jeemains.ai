@@ -3318,35 +3318,11 @@
    "family": "photo"
   },
   "wc-math11-pac-v3-033": {
-   "family": "graph",
-   "x": {
-    "label": "Slot",
-    "min": 0,
-    "max": 4
-   },
-   "y": {
-    "label": "Choices",
-    "min": 0,
-    "max": 10
-   },
-   "bars": [
-    {
-     "x": 1,
-     "y": 4,
-     "label": "Digit>5"
-    },
-    {
-     "x": 2,
-     "y": 10,
-     "label": "Any"
-    },
-    {
-     "x": 3,
-     "y": 10,
-     "label": "Any"
-    }
-   ],
-   "caption": "Forming numbers greater than a value by fixing digits"
+   "family": "perm",
+   "n": 5,
+   "r": 3,
+   "note": "Permutation as Selection then Arrangement",
+   "seed": 44
   },
   "wc-math11-pac-v3-034": {
    "family": "flow",
@@ -3414,11 +3390,9 @@
    "caption": "Symmetry: 5C2 is equal to 5C3"
   },
   "wc-math11-pac-v3-042": {
-   "family": "flow",
-   "steps": [
-    "Boundary Identities: nCn = 1 and nC0 = 1",
-    "These identities represent the extreme cases of selection"
-   ]
+   "family": "pascal",
+   "n": 5,
+   "r": 5
   },
   "wc-math11-pac-v3-043": {
    "family": "flow",
@@ -3499,12 +3473,11 @@
    ]
   },
   "wc-math11-pac-v3-056": {
-   "family": "flow",
-   "steps": [
-    "Total Combinations of n Distinct Objects: 2ⁿ",
-    "Σᵣ₌₀ⁿ ⁿCᵣ = 2ⁿ",
-    "The result holds only for distinct objects"
-   ]
+   "family": "pascal",
+   "n": 4,
+   "r": 4,
+   "note": "Total Combinations of n Distinct Objects: 2ⁿ",
+   "seed": 38
   },
   "wc-math11-pac-v3-057": {
    "family": "flow",
@@ -3548,6 +3521,246 @@
     "Combinations in Practical Team Selection",
     "we would use permutations instead"
    ]
+  },
+  "wc-math11-pac-v3-079": {
+   "family": "perm",
+   "n": 10,
+   "r": 3
+  },
+  "wc-math11-pac-v3-081": {
+   "family": "perm",
+   "n": 3,
+   "r": 2,
+   "note": "Pingala's Early Combinatorics (3rd century",
+   "seed": 58
+  },
+  "wc-math11-pac-v3-082": {
+   "family": "pascal",
+   "n": 4,
+   "r": 2
+  },
+  "wc-math11-pac-v3-086": {
+   "family": "perm",
+   "n": 5,
+   "r": 3,
+   "note": "Levi Ben Gerson's Formulae (1321)",
+   "seed": 69
+  },
+  "wc-math11-pac-v3-089": {
+   "family": "perm",
+   "n": 12,
+   "r": 2
+  },
+  "wc-math11-pac-v3-064": {
+   "family": "perm",
+   "n": 4,
+   "r": 2,
+   "note": "Combinations: Order-Independent Selection",
+   "seed": 36
+  },
+  "wc-math11-pac-v3-091": {
+   "family": "perm",
+   "n": 12,
+   "r": 2,
+   "note": "Permutations of People: 12P2 Case",
+   "seed": 2
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math11-pac-v3-033",
+   "wc-math11-pac-v3-042",
+   "wc-math11-pac-v3-079",
+   "wc-math11-pac-v3-081",
+   "wc-math11-pac-v3-082",
+   "wc-math11-pac-v3-086",
+   "wc-math11-pac-v3-089",
+   "wc-math11-pac-v3-056",
+   "wc-math11-pac-v3-064",
+   "wc-math11-pac-v3-091"
+  ],
+  "unresolved": {
+   "wc-math11-pac-v3-001": [
+    "judge: Diagram introduces permutations and combinations (10P3, 10C3) not present in the card's worked example."
+   ],
+   "wc-math11-pac-v3-002": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-003": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-004": [
+    "label (147.810546875, 21.939999999999998, 332.189453125, 38.06) overlaps label (166.318359375, 11.18, 313.681640625, 24.82)"
+   ],
+   "wc-math11-pac-v3-006": [
+    "judge: Includes extraneous combinations formula (4C4) not in the card's worked example."
+   ],
+   "wc-math11-pac-v3-007": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-009": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-010": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-011": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-016": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-017": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-018": [
+    "judge: Diagram introduces combinations (5C2), which is outside the scope of this permutation card."
+   ],
+   "wc-math11-pac-v3-019": [
+    "judge: Diagram introduces combinations (7C3), which is not part of this permutation card."
+   ],
+   "wc-math11-pac-v3-022": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-023": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-024": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-026": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-027": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-028": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-029": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-034": [
+    "judge: Diagram shows binomial coefficients and Pascal's triangle instead of the product of consecutive integers example."
+   ],
+   "wc-math11-pac-v3-035": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-036": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-043": [
+    "pascal cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-046": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-047": [
+    "judge: Diagram shows general permutations/combinations instead of the specific polygon triangles concept."
+   ],
+   "wc-math11-pac-v3-049": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-050": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-053": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-054": [
+    "no spec"
+   ],
+   "wc-math11-pac-v3-055": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-057": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-058": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-059": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-065": [
+    "venn2 cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-066": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-067": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-068": [
+    "no spec"
+   ],
+   "wc-math11-pac-v3-069": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-070": [
+    "venn2 cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-071": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-072": [
+    "judge: The card is about inventory of repeating digits, but the diagram shows distinct objects permutation."
+   ],
+   "wc-math11-pac-v3-073": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-074": [
+    "venn2 cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-075": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-077": [
+    "ptree cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-078": [
+    "pascal cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-080": [
+    "seq cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-083": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-084": [
+    "venn2 cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-085": [
+    "judge: The title is cut off and the example numbers do not match card."
+   ],
+   "wc-math11-pac-v3-087": [
+    "ptree cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-088": [
+    "seq cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-090": [
+    "duplicate figure"
+   ],
+   "wc-math11-pac-v3-092": [
+    "judge: Diagram shows slot method 6*5*4, but card example specifies 5*5*4 avoiding leading zero."
+   ],
+   "wc-math11-pac-v3-093": [
+    "judge: Permutations should be shown with algebraic steps or text boxes, not a blank graph."
+   ],
+   "wc-math11-pac-v3-094": [
+    "judge: Diagram shows generic permutation instead of INDEPENDENCE with repeats."
+   ],
+   "wc-math11-pac-v3-095": [
+    "text family again"
+   ],
+   "wc-math11-pac-v3-096": [
+    "venn2 cannot draw this idea"
+   ],
+   "wc-math11-pac-v3-097": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

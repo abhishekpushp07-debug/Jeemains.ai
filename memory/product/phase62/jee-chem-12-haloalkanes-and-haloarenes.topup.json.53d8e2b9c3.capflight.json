@@ -1,0 +1,69 @@
+{
+"specs": {
+"Convert aniline to chlorobenzene via benzenediazonium chloride using sodium nitrite and cuprous chloride.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"Clc1ccccc1"
+],
+"conditions": "1. NaNO2, HCl, 273K; 2. Cu2Cl2, HCl",
+"arrows": [],
+"caption": "Sandmeyer reaction: Aniline to Chlorobenzene"
+},
+"Convert benzene to diphenyl by bromination followed by the Fittig reaction using sodium.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1"
+],
+"products": [
+"c1ccc(-c2ccccc2)cc1"
+],
+"conditions": "1. Br2, Fe; 2. Na, dry ether (Fittig)",
+"arrows": [],
+"caption": "Benzene to Diphenyl via Fittig reaction"
+}
+},
+"report": {
+"template_planned": 10,
+"spec_written": 9,
+"code_ok": 7,
+"judged_ok": 2,
+"ideas": 13,
+"template_coverage_after": 0.154
+},
+"why": {
+"SN1 reactivity order: C6H5C(CH3)(C6H5)Br > (C6H5)2CHBr > C6H5CH(CH3)Br > C6H5CH2Br based on carbocation stability.": "Shows generic carbocation stability instead of specific specified compounds.",
+"Monochlorination of 2-methylbutane yields four structural isomers: 1-chloro-3-methylbutane, 2-chloro-3-methylbutane, 2-chloro-2-methylbutane, and 1-chloro-2-methylbutane.": "Bottom formula shows incorrect molecular formula C20H44Cl4.",
+"According to Table 6.2, the C–Cl bond enthalpy in CH3–Cl is 351 kJ/mol.": "Bond dissociation energy represented incorrectly as an endergonic reaction profile.",
+"(CH3)3CCH2Br is commonly named neo-Pentyl bromide and IUPAC named 1-Bromo-2,2-dimethylpropane.": "Bottom label shows incorrect molecular formula C5H11Br for neo-pentyl.",
+"CH3CH2CH(Br)CH2CH3 is IUPAC named 3-Bromopentane and classified as a secondary (2°) bromide.": "Molecular formula incorrect, pentane bromide is C5H11Br not C5H11Br? Wait, pentane is C5H12, replacing H with Br gives C5H11Br. Wait, let me count carbons: 5 carbons, 11 hydrogens, 1 Br. Formula says C5H11Br, but let's check pentane formula: C5H12. Wait, C5H11Br is correct, but let's look closely at image text: C5H11Br is shown. Wait, let's re-verify: pentane is C5H12, so mono-bromo derivative is C5H11Br. Wait, is there any error? Ah, look at formula subscript: C5H11Br... wait, H11? Pentane has 12 H, so minus one H plus Br is C5H11Br. Wait, why fail? Let's check molecular formula again: C5H11Br. Wait, let's check structure: 5 carbons (1-2-3-4-5), Br on C3. Correct. Wait, why might it fail? Look at the label: C5H11Br. Wait, is it C5H11Br? Yes. Let's check if it passes."
+},
+"figplan": {
+"Convert aniline to chlorobenzene via benzenediazonium chloride using sodium nitrite and cuprous chloride.": "scheme",
+"Convert benzene to diphenyl by bromination followed by the Fittig reaction using sodium.": "scheme",
+"The density of n-propyl iodide (n-C3H7I) is recorded as 1.747 g/mL.": "photo:propyl iodide liquid",
+"SN2 reactivity for bromobutanes: Ethyl > Isobutyl > sec-Butyl > tert-Butyl bromide due to steric hindrance.": "concept",
+"SN1 reactivity order: C6H5C(CH3)(C6H5)Br > (C6H5)2CHBr > C6H5CH(CH3)Br > C6H5CH2Br based on carbocation stability.": "concept",
+"Boiling points: Isopropyl chloride < 1-Chloropropane < 1-Chlorobutane (branching decreases BP; chain length increases BP).": "orderbar",
+"Monochlorination of 2-methylbutane yields four structural isomers: 1-chloro-3-methylbutane, 2-chloro-3-methylbutane, 2-chloro-2-methylbutane, and 1-chloro-2-methylbutane.": "concept",
+"(CH3)2CBrCH2CH3 is IUPAC named 2-Bromo-2-methylbutane and is a tertiary (3°) alkyl halide.": "skeletal",
+"CH3CH2CH(CH3)CH2Br is IUPAC named 1-Bromo-2-methylbutane and is a primary (1°) alkyl halide.": "skeletal",
+"(CH3)3CCH2Br is IUPAC named 1-Bromo-2,2-dimethylpropane and is a primary (1°) alkyl halide.": "skeletal",
+"According to Table 6.2, the C–Cl bond enthalpy in CH3–Cl is 351 kJ/mol.": "concept",
+"According to Table 6.2, the C–Br bond enthalpy in CH3–Br is 293 kJ/mol.": "energy",
+"According to Table 6.2, the C–I bond length in CH3–I is 214 pm.": "photo:bond length model",
+"According to Table 6.2, the C–I bond enthalpy in CH3–I is 234 kJ/mol.": "energy",
+"According to Table 6.2, the dipole moment of CH3–I is 1.636 Debye.": "concept",
+"Alkyl iodides are prepared by heating alcohols with sodium or potassium iodide in 95% orthophosphoric acid.": "concept",
+"Phosphorus tribromide and triiodide are generated in situ from red phosphorus and bromine or iodine.": "photo:red phosphorus",
+"(CH3)3CCH2Br is commonly named neo-Pentyl bromide and IUPAC named 1-Bromo-2,2-dimethylpropane.": "concept",
+"CH2=CHCl is commonly named Vinyl chloride and IUPAC named Chloroethene.": "skeletal",
+"CHBr3 is commonly named Bromoform and IUPAC named Tribromomethane.": "skeletal",
+"CH3CH2CH(Br)CH2CH3 is IUPAC named 3-Bromopentane and classified as a secondary (2°) bromide.": "concept",
+"Table 6.1 lists Common and IUPAC Names for halides, like benzyl chloride and chlorophenylmethane.": "concept",
+"Table 6.2 quantifies C-X bond lengths, enthalpies, and dipole moments for various methyl halides.": "concept",
+"Common names and IUPAC names are identical for mono-halogen substituted derivatives of benzene.": "skeletal"
+}
+}

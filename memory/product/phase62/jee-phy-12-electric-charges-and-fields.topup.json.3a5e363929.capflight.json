@@ -1,0 +1,721 @@
+{
+"specs": {
+"Outside the neutral atom (r > R), total flux E(r) × 4πr² = 0, so E = 0.": {
+"family": "graph",
+"caption": "Zero electric field outside a neutral atom",
+"x": {
+"label": "r",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "E",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "0*x",
+"label": "E=0 for r > R"
+}
+]
+},
+"Ex 1.11: Electric field is +200 î N/C (x > 0) and -200 î N/C (x < 0).": {
+"family": "vectors",
+"caption": "Electric field vectors E = 200 î and E = -200 î",
+"vectors": [
+{
+"deg": 0,
+"mag": 200,
+"label": "E+"
+},
+{
+"deg": 180,
+"mag": 200,
+"label": "E-"
+}
+]
+},
+"At equatorial point Q, the resultant electric field is directed along BA (parallel to -p).": {
+"family": "vectors",
+"caption": "Resultant electric field at equatorial point Q",
+"vectors": [
+{
+"deg": 150,
+"mag": 10,
+"label": "E1"
+},
+{
+"deg": 210,
+"mag": 10,
+"label": "E2"
+}
+],
+"resultant": "E_Q"
+},
+"Example 1.9: The magnitude of the resultant electric field at point Q is 1.33 × 10⁵ N/C.": {
+"family": "vectors",
+"caption": "Magnitude of resultant field at Q (1.33 × 10⁵ N/C)",
+"vectors": [
+{
+"deg": 180,
+"mag": 133000.0,
+"label": "E_Q"
+}
+]
+},
+"Electric field E1 at r due to q1: E1 = (1/4πε0)(q1/r1P^2)r̂1P.": {
+"family": "vectors",
+"caption": "Electric field vector E1 with components",
+"vectors": [
+{
+"deg": 45,
+"mag": 10,
+"label": "E1",
+"components": true,
+"x_comp": "E1 cos θ",
+"y_comp": "E1 sin θ",
+"angle_label": "θ"
+}
+]
+},
+"Example 1.8: Charges q1 (+10⁻⁸ C) and q2 (-10⁻⁸ C) are 0.1 m apart.": {
+"family": "vectors",
+"caption": "Attractive force between q1 and q2 (0.1 m apart)",
+"vectors": [
+{
+"deg": 0,
+"mag": 9e-05,
+"label": "F12"
+},
+{
+"deg": 180,
+"mag": 9e-05,
+"label": "F21"
+}
+]
+},
+"For three charges, the force F1 on q1 is the vector sum F12 + F13.": {
+"family": "vectors",
+"caption": "Vector sum F1 = F12 + F13 for three charges",
+"vectors": [
+{
+"deg": 30,
+"mag": 10,
+"label": "F12"
+},
+{
+"deg": 330,
+"mag": 10,
+"label": "F13"
+}
+],
+"resultant": "F1"
+},
+"Force F1 on Q at centroid O due to q at A is (3/4πε0)(Qq/l²) along AO.": {
+"family": "vectors",
+"caption": "Force F1 on Q at centroid O along AO",
+"vectors": [
+{
+"deg": 270,
+"mag": 15,
+"label": "F1"
+}
+]
+},
+"Gravitational force (Fg) between two protons inside a nucleus is approximately 1.9 x 10^-34 N.": {
+"family": "graph",
+"caption": "Gravitational force Fg between protons",
+"x": {
+"label": "r (fm)",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "Fg (N)",
+"min": 0,
+"max": 2e-34
+},
+"curves": [
+{
+"fn": "1.9e-34/(x**2)",
+"label": "Fg ∝ 1/r²"
+}
+]
+},
+"A proton accelerates at 1.4 x 10^19 m/s^2 under an electron's Coulomb force.": {
+"family": "graph",
+"caption": "Proton acceleration v-t graph (a = 1.4 × 10¹⁹ m/s²)",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 1e-15
+},
+"y": {
+"label": "v (m/s)",
+"min": 0,
+"max": 20000.0
+},
+"curves": [
+{
+"fn": "1.4e19*x",
+"label": "v = at"
+}
+]
+},
+"Charge on a body can only be changed in integral steps of e.": {
+"family": "graph",
+"caption": "Integral steps of charge q = ne",
+"x": {
+"label": "n",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "q (e)",
+"min": 0,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 1,
+"label": "1e"
+},
+{
+"x": 2,
+"y": 2,
+"label": "2e"
+},
+{
+"x": 3,
+"y": 3,
+"label": "3e"
+},
+{
+"x": 4,
+"y": 4,
+"label": "4e"
+}
+]
+},
+"A 1 mC charge contains approximately 10^13 times the basic electronic charge e.": {
+"family": "graph",
+"caption": "Total charge Q vs number of electrons N",
+"x": {
+"label": "N",
+"min": 0,
+"max": 100000000000000.0
+},
+"y": {
+"label": "Q (C)",
+"min": 0,
+"max": 2e-05
+},
+"curves": [
+{
+"fn": "1.6e-19*x",
+"label": "Q = Ne"
+}
+]
+},
+"Semiconductors offer resistance intermediate between those of conductors and insulators.": {
+"family": "graph",
+"caption": "V-I characteristics: Conductor vs Semiconductor",
+"x": {
+"label": "V",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "I",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "2*x",
+"label": "Conductor"
+},
+{
+"fn": "0.5*x",
+"label": "Semiconductor"
+},
+{
+"fn": "0.01*x",
+"label": "Insulator"
+}
+]
+},
+"Electrostatics is the study of forces, fields, and potentials from static charges.": {
+"family": "field",
+"kind": "charges",
+"caption": "Field and equipotentials of a static charge",
+"charges": [
+{
+"q": 1,
+"x": 0.5,
+"y": 0.5
+}
+],
+"equipotentials": true
+},
+"There are only two kinds of an entity called electric charge.": {
+"family": "vectors",
+"caption": "Forces representing two kinds of charge",
+"vectors": [
+{
+"deg": 0,
+"mag": 10,
+"label": "F_attr"
+},
+{
+"deg": 180,
+"mag": 10,
+"label": "F_rep"
+}
+]
+},
+"Unlike charges neutralize or nullify each other’s effect when they are in contact.": {
+"family": "vectors",
+"caption": "Neutralization of effects by unlike charges",
+"vectors": [
+{
+"deg": 0,
+"mag": 10,
+"label": "+q"
+},
+{
+"deg": 180,
+"mag": 10,
+"label": "-q"
+}
+],
+"resultant": "0"
+},
+"To electrify neutral bodies, one kind of charge must be added or removed.": {
+"family": "vectors",
+"caption": "Vector representation of charge transfer dq",
+"vectors": [
+{
+"deg": 45,
+"mag": 5,
+"label": "dq"
+}
+]
+},
+"Transferred electrons represent a very small fraction of the material's total electrons.": {
+"family": "graph",
+"caption": "Fraction of transferred vs total electrons",
+"x": {
+"label": "Type",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "N",
+"min": 0,
+"max": 1000
+},
+"bars": [
+{
+"x": 1,
+"y": 1,
+"label": "Transf."
+},
+{
+"x": 2,
+"y": 1000,
+"label": "Total"
+}
+]
+},
+"The electric field magnitude due to a point charge q is |q|/4πε₀r².": {
+"family": "graph",
+"caption": "Electric field magnitude E vs r for point charge",
+"x": {
+"label": "r",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "E",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1/x**2",
+"label": "E ∝ 1/r²"
+}
+]
+},
+"Dipole fields depend on 1/r³, whereas point charge fields depend on 1/r².": {
+"family": "graph",
+"caption": "Comparison of point charge (1/r²) and dipole (1/r³) fields",
+"x": {
+"label": "r",
+"min": 1,
+"max": 5
+},
+"y": {
+"label": "E",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1/x**2",
+"label": "1/r²"
+},
+{
+"fn": "1/x**3",
+"label": "1/r³"
+}
+]
+},
+"Electric field lines are continuous curves that do not have any breaks.": {
+"family": "field",
+"kind": "charges",
+"caption": "Continuous electric field lines without breaks",
+"charges": [
+{
+"q": 1,
+"x": 0.5,
+"y": 0.5
+}
+]
+}
+},
+"report": {
+"template_planned": 25,
+"spec_written": 23,
+"code_ok": 22,
+"judged_ok": 21,
+"ideas": 50,
+"template_coverage_after": 0.42
+},
+"why": {
+"In regions of constant electric field, field lines are uniformly spaced parallel straight lines.": "Electric field lines are drawn inconsistently around point charges."
+},
+"figplan": {
+"Convert aniline to chlorobenzene via benzenediazonium chloride using sodium nitrite and cuprous chloride.": "scheme",
+"Convert benzene to diphenyl by bromination followed by the Fittig reaction using sodium.": "scheme",
+"The density of n-propyl iodide (n-C3H7I) is recorded as 1.747 g/mL.": "photo:propyl iodide liquid",
+"SN2 reactivity for bromobutanes: Ethyl > Isobutyl > sec-Butyl > tert-Butyl bromide due to steric hindrance.": "concept",
+"SN1 reactivity order: C6H5C(CH3)(C6H5)Br > (C6H5)2CHBr > C6H5CH(CH3)Br > C6H5CH2Br based on carbocation stability.": "concept",
+"Boiling points: Isopropyl chloride < 1-Chloropropane < 1-Chlorobutane (branching decreases BP; chain length increases BP).": "orderbar",
+"Monochlorination of 2-methylbutane yields four structural isomers: 1-chloro-3-methylbutane, 2-chloro-3-methylbutane, 2-chloro-2-methylbutane, and 1-chloro-2-methylbutane.": "concept",
+"(CH3)2CBrCH2CH3 is IUPAC named 2-Bromo-2-methylbutane and is a tertiary (3°) alkyl halide.": "skeletal",
+"CH3CH2CH(CH3)CH2Br is IUPAC named 1-Bromo-2-methylbutane and is a primary (1°) alkyl halide.": "skeletal",
+"(CH3)3CCH2Br is IUPAC named 1-Bromo-2,2-dimethylpropane and is a primary (1°) alkyl halide.": "skeletal",
+"According to Table 6.2, the C–Cl bond enthalpy in CH3–Cl is 351 kJ/mol.": "concept",
+"According to Table 6.2, the C–Br bond enthalpy in CH3–Br is 293 kJ/mol.": "energy",
+"According to Table 6.2, the C–I bond length in CH3–I is 214 pm.": "photo:bond length model",
+"According to Table 6.2, the C–I bond enthalpy in CH3–I is 234 kJ/mol.": "energy",
+"According to Table 6.2, the dipole moment of CH3–I is 1.636 Debye.": "concept",
+"Alkyl iodides are prepared by heating alcohols with sodium or potassium iodide in 95% orthophosphoric acid.": "concept",
+"Phosphorus tribromide and triiodide are generated in situ from red phosphorus and bromine or iodine.": "photo:red phosphorus",
+"(CH3)3CCH2Br is commonly named neo-Pentyl bromide and IUPAC named 1-Bromo-2,2-dimethylpropane.": "concept",
+"CH2=CHCl is commonly named Vinyl chloride and IUPAC named Chloroethene.": "skeletal",
+"CHBr3 is commonly named Bromoform and IUPAC named Tribromomethane.": "skeletal",
+"CH3CH2CH(Br)CH2CH3 is IUPAC named 3-Bromopentane and classified as a secondary (2°) bromide.": "concept",
+"Table 6.1 lists Common and IUPAC Names for halides, like benzyl chloride and chlorophenylmethane.": "concept",
+"Table 6.2 quantifies C-X bond lengths, enthalpies, and dipole moments for various methyl halides.": "concept",
+"Common names and IUPAC names are identical for mono-halogen substituted derivatives of benzene.": "skeletal",
+"For an infinitely long thin straight wire, uniform linear charge density is denoted by λ.": "photo:straight wire",
+"Resultant electric field from wire elements P1 and P2 is radial; normal components cancel.": "vectors",
+"The surface area of the curved part of the cylindrical Gaussian surface is 2πrl.": "concept",
+"Total electric flux through the cylindrical Gaussian surface is given by E × 2πrl.": "field",
+"Charge enclosed by a cylindrical Gaussian surface of length l is λl.": "photo:charged wire",
+"Flux through a Gaussian sphere of radius r outside a shell is E × 4πr².": "field",
+"Total charge q on a spherical shell is calculated as q = 4πR²σ.": "concept",
+"For a Gaussian surface enclosing no charge inside a shell, E × 4πr² = 0.": "concept",
+"Early atom model: positive point nucleus surrounded by a uniform negative charge density.": "concept",
+"In the early atom model, the uniform negative charge distribution extends up to radius R.": "concept",
+"The atom as a whole is considered electrically neutral in the early atomic model.": "concept",
+"Total negative charge in the uniform spherical distribution of radius R must be –Ze.": "concept",
+"The negative charge density ρ for this atom model is ρ = -3Ze / (4πR³).": "concept",
+"Enclosed charge q for radius r < R is given by q = Ze - Ze(r³/R³).": "graph",
+"For r < R, Gauss’s law gives E(r) = (Ze / 4πε₀) * (1/r² - r/R³).": "graph",
+"For r > R, Gauss's law gives E(r) × 4πr² = 0, meaning E(r) = 0.": "field",
+"At r = R, both internal and external calculations for the atom model yield E = 0.": "graph",
+"The uniform charged thin shell result is compared to uniform mass shells in Class XI.": "concept",
+"Figure 1.29 illustrates the charge distribution for the early model of the atom.": "concept",
+"The total surface area S of a sphere is equal to 4πr².": "concept",
+"Outward normal to surface 2 is along E, while normal to 1 is opposite E.": "vectors",
+"Gaussian surfaces should not pass through discrete charges where the electric field is ill-defined.": "concept",
+"A Gaussian surface is permitted to pass through a continuous charge distribution.": "concept",
+"In Example 1.10, α equals 800 N/C m^1/2 and cube side length a equals 0.1m.": "concept",
+"In Example 1.10, the net electric flux through the cube is 1.05 N m² C⁻¹.": "concept",
+"In Example 1.10, the total charge q inside the cube is 9.27 × 10⁻¹² C.": "concept",
+"In Example 1.11, the right circular cylinder has length 20 cm and radius 5 cm.": "concept",
+"Electric field E is +200 i-hat N/C for x > 0 and -200 i-hat N/C elsewhere.": "vectors",
+"In Example 1.11, the net outward flux through each flat face is +1.57 N m² C⁻¹.": "field",
+"In Example 1.11, the net outward flux through the cylinder is 3.14 N m² C⁻¹.": "field",
+"In Example 1.11, the net charge within the cylinder is 2.78 × 10⁻¹¹ C.": "concept",
+"Mathematical treatment of discrete charges is simpler and does not involve using calculus.": "concept",
+"Continuous distributions are used when specifying locations of microscopic charged constituents is impractical.": "concept",
+"Electric field ΔE due to charge element ρΔV is (1 / 4πε0) * (ρΔV / r'²) * r̂'.": "vectors",
+"Vector r̂' is the unit vector directed from the charge element to observation point P.": "vectors",
+"Total electric field E is approximately the sum of fields from all volume elements ΔV.": "field",
+"When net force is zero, the torque on a dipole is independent of the origin.": "vectors",
+"The torque direction in Figure 1.19 is normal to the paper, coming out.": "concept",
+"In non-uniform fields, torque is zero if p is parallel or antiparallel to E.": "vectors",
+"Parallel p moves toward increasing field; antiparallel p moves toward decreasing field.": "graph",
+"Force on a dipole in a non-uniform field depends on p's orientation relative to E.": "vectors",
+"A comb run through dry hair acquires charge via friction and attracts uncharged paper.": "photo:comb and paper",
+"A charged comb polarises paper by inducing a net dipole moment in the field direction.": "field",
+"The electric field produced by a charged comb is non-uniform.": "field",
+"Non-uniformity of the comb's field causes the paper dipole to experience force toward the comb.": "photo:comb",
+"Figure 1.20 shows electric force on a dipole for E parallel and antiparallel to p.": "vectors",
+"On the dipole axis at distance r, E-q = -q / [4πε₀(r + a)²] p̂.": "vectors",
+"On the dipole axis at distance r, E+q = q / [4πε₀(r - a)²] p̂.": "vectors",
+"The total axial field E for r >> a is approximately (4qa) / (4πε₀r³) p̂.": "graph",
+"A point dipole has size 2a → 0 and q → ∞ while p remains finite.": "concept",
+"For a point dipole, the 1/r³ field equations are exact for any distance r.": "graph",
+"CO2 and CH4 develop a dipole moment only when an electric field is applied.": "photo:molecule model",
+"The centre of positive point charges is defined as Σ qi ri / Σ qi.": "concept",
+"Example 1.9: The dipole consists of charges ±10 μC placed 5.0 mm apart.": "concept",
+"In Example 1.9, the axial field at 15 cm is 2.7 × 10⁵ N C⁻¹ along BP.": "vectors",
+"In Example 1.9, the dipole moment p is calculated as 5 × 10⁻⁸ C m.": "concept",
+"The resultant electric field at equatorial point Q is directed along BA.": "vectors",
+"The magnitude of the resultant electric field at Q is 1.33 × 10⁵ N C⁻¹.": "concept",
+"The distance r used in the Example 1.9 calculation is 15 × 10⁻² m.": "concept",
+"The dipole moment p used in the calculation for Example 1.9 is 10⁻⁸ C m.": "concept",
+"Gauss’s law gives E × 4πr² = 0 for a surface enclosing no internal shell charge.": "concept",
+"Atomic model negative charge density ρ is calculated as -3Ze / (4πR³).": "concept",
+"Enclosed charge q for r < R is given by q = Ze - Ze(r³/R³).": "concept",
+"For r < R, Gauss’s law yields E(r) = (Ze / 4πε₀) * (1/r² - r/R³).": "graph",
+"For r > R, Gauss's law gives E(r) × 4πr² = 0, so E(r) = 0.": "graph",
+"Uniform charged thin shell results compare to gravitational shells in Class XI Textbook.": "concept",
+"Field E is +200 i-hat N/C for x > 0 and -200 i-hat N/C for x < 0.": "vectors",
+"Net outward flux through each flat cylinder face is +1.57 N m² C⁻¹.": "concept",
+"Discrete charge treatment q1, q2, ..., qn is simpler and avoids calculus.": "concept",
+"Figure 1.20 shows electric force on dipoles for E parallel and antiparallel to p.": "vectors",
+"On dipole axis at distance r, E+q = q / [4πε₀(r - a)²] p-hat.": "vectors",
+"Example 1.9: Dipole consists of charges ±10 μC placed 5.0 mm apart.": "concept",
+"Resultant electric field at point Q due to charges A and B points along BA.": "vectors",
+"Magnitude of the resultant electric field at point Q is 1.33 × 10⁵ N C⁻¹.": "concept",
+"Dipole moment p used in Example 1.9 calculation is 10⁻⁸ C m.": "concept",
+"Rate of liquid flow through a small flat surface dS is v dS.": "photo:liquid flow",
+"Projected area in a plane perpendicular to velocity v is δ dS cos θ.": "concept",
+"Flux of liquid flowing across a plane is represented by v . n-hat dS.": "concept",
+"The unit of electric flux is N C⁻¹ m².": "concept",
+"Field line count is not equal to E ΔS; it depends on drawing choice.": "field",
+"Field vector length is proportional to electric field strength at each point.": "vectors",
+"Arrows in Figure 1.12 indicate force acting on a unit positive charge at tails.": "field",
+"Field lines are formed by connecting arrows pointing in one direction.": "field",
+"An infinite number of field lines can be drawn in any given region.": "field",
+"Line count crossing an area enclosing a point charge remains constant with distance.": "field",
+"Plane angle Δθ subtended by transverse element Δl at distance r is Δl/r.": "concept",
+"Solid angle ΔΩ subtended by perpendicular area ΔS at distance r is ΔS/r².": "concept",
+"Solid angle is a quantitative measure of a cone.": "concept",
+"Solid angle ΔΩ equals ΔS/R² for area ΔS cut on a sphere radius R.": "concept",
+"The number of radial field lines in a given solid angle is constant.": "field",
+"Area elements subtending ΔΩ at r1 and r2 are r1²ΔΩ and r2²ΔΩ.": "concept",
+"Field lines per unit area is n/(r1²ΔΩ) at r1 and n/(r2²ΔΩ) at r2.": "field",
+"Constant line count through area r²ΔΩ derives the 1/r² field dependence.": "field",
+"Faraday originally called electric field lines 'lines of force'.": "photo:Michael Faraday",
+"An electric field line is a three-dimensional space curve.": "concept",
+"Field lines between two positive charges (q, q) show mutual repulsion.": "field",
+"Field lines between equal and opposite charges (q, -q) show mutual attraction.": "field",
+"Planar sheet charges are held by unspecified charged constituents inside the sheet.": "concept",
+"Field E1 at r due to q1 is (1/4πε0)(q1/r1P^2)r-hat1P.": "vectors",
+"r1P is the distance between charge q1 and observation point P.": "concept",
+"Total field E(r) equals the summation of (1/4πε0)(qi/riP^2)r-hat iP.": "vectors",
+"Electron falls 1.5 cm in a uniform field of 2.0 × 10^4 N C–1.": "concept",
+"The mass of an electron (me) is 9.11 × 10^–31 kg.": "concept",
+"Time of fall (te) for an electron is 2.9 × 10^–9 s for 1.5 cm.": "concept",
+"Downward electric field exerts a downward force eE on a positive proton.": "vectors",
+"The mass of a proton (mp) is 1.67 × 10^–27 kg.": "concept",
+"Time of fall (tp) for a proton is 1.3 × 10^–7 s for 1.5 cm.": "concept",
+"Heavier particles take longer to fall in field E, unlike gravitational free fall.": "graph",
+"Acceleration of a proton in the given field is 1.9 × 10^12 m s^–2.": "concept",
+"Acceleration due to gravity (g) is 9.8 m s^–2.": "concept",
+"Gravity is ignored because electric field acceleration is enormous in comparison.": "concept",
+"Example 1.8: Charges q1 (+10^–8 C) and q2 (–10^–8 C) are 0.1 m apart.": "concept",
+"Magnitude of electric field at equilateral vertex point C is 9 × 10^3 N C–1.": "vectors",
+"Force F1 on charge q1 equals the vector sum F12 + F13.": "vectors",
+"Example 1.5: Charges q1, q2, q3 each equal q at equilateral triangle vertices.": "concept",
+"In equilateral triangle of side l, perpendicular AD to side BC equals (√3/2)l.": "concept",
+"Centroid O distance from vertex A is (2/3)AD, which equals (1/√3)l.": "concept",
+"Inside a charged atom (r < R), E(r) = (Ze/4πε₀) * (1/r² - r/R³).": "graph",
+"Outside a neutral Thomson atom (r > R), net enclosed charge is zero, so E(r) = 0.": "graph",
+"Example 1.11 uses a right circular cylinder: length 20 cm and radius 5 cm.": "photo:cylinder",
+"Electric field E is +200 î N/C for x > 0 and -200 î N/C for x < 0.": "concept",
+"The net outward flux through each flat face of the cylinder is +1.57 N m² C⁻¹.": "concept",
+"Mathematical treatment of discrete charges q1, q2, ..., qn is simpler and avoids using calculus.": "concept",
+"Example 1.9: A dipole with ±10 μC charges separated by 5.0 mm.": "vectors",
+"At equatorial point Q, the resultant electric field is directed along BA (opposite to p).": "concept",
+"The resultant electric field magnitude at equatorial point Q is 1.33 × 10⁵ N C⁻¹.": "vectors",
+"The dipole moment p used in Example 1.9 calculations is 10⁻⁸ C m.": "concept",
+"Field line density at r1 is n/(r1²ΔΩ) and at r2 is n/(r2²ΔΩ).": "field",
+"Field lines between equal and opposite charges (dipole) illustrate mutual attraction.": "concept",
+"Electric field E1 at position r due to q1: (1/4πε0)(q1/r1P^2)r̂1P.": "vectors",
+"Total electric field E(r) is the summation: Σ (1/4πε0)(qi/riP^2)r̂iP.": "vectors",
+"An electron takes 2.9 × 10^–9 s to fall 1.5 cm in the given field.": "graph",
+"A proton takes 1.3 × 10^–7 s to fall 1.5 cm in the given field.": "graph",
+"The acceleration of a proton in the specified electric field is 1.9 × 10^12 m s^–2.": "concept",
+"Example 1.8: Point charges q1 (+10^–8 C) and q2 (–10^–8 C) are 0.1 m apart.": "concept",
+"At point C (equilateral triangle), the magnitude of each electric field is 9 × 10^3 N C–1.": "vectors",
+"For three charges, the force F1 on q1 is the vector sum F12 + F13.": "vectors",
+"Force on centroid charge Q due to vertex charge q is (3/4πε0)(Qq/l^2) along AO.": "concept",
+"Resultant of forces F2 and F3 on centroid charge Q is (3/4πε0)(Qq/l^2) along OA.": "vectors",
+"Example 1.6 involves charges q, q, and –q at equilateral triangle vertices.": "vectors",
+"Pairwise force magnitude in Example 1.6 is F = q^2 / (4πε0l^2).": "vectors",
+"Total force F1 on charge q at vertex A is F r1-hat (along BC).": "vectors",
+"Total force F2 on charge q at vertex B is F r2-hat (along AC).": "vectors",
+"Total force on charge –q at vertex C is F3 = √3 F n-hat.": "vectors",
+"The vector sum of forces on the three-charge system is zero (F1 + F2 + F3 = 0).": "vectors",
+"Cavendish used a torsion balance to measure feeble gravitational forces and verify Newton’s Law.": "photo:torsion balance",
+"Coulomb’s law holds from macroscopic scales down to subatomic distances (r ~ 10^-10 m).": "concept",
+"The unit vector r_hat_21 is defined as vector r21 divided by its magnitude r21.": "vectors",
+"Charles Augustin de Coulomb was a French physicist and military engineer (1736 – 1806).": "photo:Coulomb portrait",
+"Coulomb established the inverse square law relation for electrostatic force in 1785.": "graph",
+"Priestley and Cavendish anticipated Coulomb's law, though Cavendish did not publish his results.": "concept",
+"Coulomb discovered the inverse square law applies to forces between magnetic poles too.": "concept",
+"Both electrostatic and gravitational forces exhibit an inverse-square dependence on distance.": "graph",
+"In Example 1.3, 1 Angstrom (Å) is equivalent to 10^-10 meters.": "concept",
+"The mass of a proton (mp) is 1.67 * 10^-27 kg.": "concept",
+"The mass of an electron (me) is 9.11 * 10^-31 kg.": "concept",
+"In the electric force formula, a negative sign indicates that the force is attractive.": "concept",
+"Gravitational force between a proton and electron is Fg = -G * mp * me / r^2.": "concept",
+"Gravitational force is always attractive, unlike the electric force which can repel.": "concept",
+"Ratio of electric to gravitational force for an electron and proton is 2.4 x 10^39.": "concept",
+"Ratio of electric to gravitational force for two protons is 1.3 x 10^36.": "concept",
+"The typical distance between two protons inside a nucleus is approximately 10^-15 m.": "concept",
+"Electric force (Fe) between two protons inside a nucleus is approximately 230 N.": "vectors",
+"Gravitational force (Fg) between protons inside a nucleus is approximately 1.9 x 10^-34 N.": "vectors",
+"Electrical forces are significantly stronger than gravitational forces in the subatomic realm.": "graph",
+"Magnitude of force between electron and proton at 10^-10 m is 2.3 x 10^-8 N.": "vectors",
+"Electron acceleration under Coulomb force from a proton is 2.5 x 10^22 m/s^2.": "vectors",
+"Gravitational field effects are negligible compared to Coulomb forces on electron motion.": "concept",
+"Proton acceleration under Coulomb force from an electron is 1.4 x 10^19 m/s^2.": "vectors",
+"In Figure 1.4, charged metallic sphere A is suspended by a nylon thread.": "photo:suspended sphere",
+"In Figure 1.4, charged metallic sphere B is held by an insulating handle.": "photo:insulating handle",
+"Sphere A's repulsion is measured by the deflection of its shadow using a light beam.": "photo:shadow screen",
+"The mass of an electron is 9.11 x 10^-31 kg.": "concept",
+"The mass of a proton is 1.67 x 10^-27 kg.": "concept",
+"Neutron decay into proton and electron preserves a total charge of zero.": "concept",
+"FIGURE 1.2 (b) shows the schematics of a simple electroscope for charge detection.": "photo:electroscope",
+"Inside the atomic cloud (r < R), Gauss’s law yields E(r) = (Ze / 4πε₀) * (1/r² - r/R³)": "graph",
+"Outside the atom (r > R), the net flux is zero, so the electric field E(r) is zero": "concept",
+"Example 1.11 features a right circular cylinder of length 20 cm and radius 5 cm": "photo:cylindrical Gaussian surface",
+"The electric field E is +200 î N/C for x > 0 and -200 î N/C for x < 0": "vectors",
+"The net outward flux calculated through each flat face of the cylinder is +1.57 N m² C⁻¹": "concept",
+"Mathematical treatment of discrete point charges q1, q2, ..., qn is simpler as it avoids calculus": "concept",
+"The resultant electric field at equatorial point Q due to charges at A and B is along BA": "concept",
+"The magnitude of the resultant electric field at point Q is calculated as 1.33 × 10⁵ N C⁻¹": "concept",
+"The dipole moment p used for calculation in Example 1.9 is 10⁻⁸ C m": "concept",
+"The number of field lines cutting unit area at distance r follows n/(r²ΔΩ), deriving 1/r² dependence": "field",
+"Field lines between equal and opposite charges (a dipole) pictorially demonstrate their mutual attraction": "concept",
+"The electric field E1 at position r due to point charge q1 is (1/4πε0)(q1/r1P²)r̂1P": "vectors",
+"The total field E(r) is the vector summation of (1/4πε0)(qi/riP²)r̂iP from i=1 to n": "vectors",
+"Example 1.8: Two point charges q1 (+10⁻⁸ C) and q2 (–10⁻⁸ C) are separated by 0.1 m": "concept",
+"For a three-charge system, the net force F1 on q1 is the vector sum F12 + F13": "vectors",
+"Force F1 on centroid charge Q due to q at vertex A is (3/4πε0)(Qq/l²) along AO": "vectors",
+"The resultant of forces F2 and F3 acting on centroid charge Q points along OA": "vectors",
+"Example 1.6: The total force F1 on charge q at A is F r1-hat along BC": "vectors",
+"Example 1.6: The total force F2 on charge q at B is F r2-hat along AC": "vectors",
+"Coulomb’s law is established from macroscopic distances down to the subatomic scale (r ~ 10⁻¹⁰ m)": "concept",
+"The unit vector r_hat_21 is defined as vector r21 divided by its magnitude r21": "vectors",
+"Charles Augustin de Coulomb was a French physicist and military engineer (1736–1806)": "photo:Charles Augustin Coulomb",
+"In electrostatic calculations, 1 Å (angstrom) is equal to 10⁻¹⁰ m": "concept",
+"The ratio of electrostatic force to gravitational force for two protons is 1.3 × 10³⁶": "graph",
+"Gravitational force (Fg) between two protons inside a nucleus is approximately 1.9 × 10⁻³⁴ N": "concept",
+"The magnitude of force between an electron and proton at 10⁻¹⁰ m is 2.3 × 10⁻⁸ N": "concept",
+"Under the Coulomb force of one electron, a proton's acceleration is 1.4 × 10¹⁹ m/s²": "concept",
+"In Figure 1.4, charged metallic sphere A is suspended by a thin nylon thread": "photo:torsion balance sphere",
+"In the torsion balance setup, charged metallic sphere B is held by an insulating handle": "photo:torsion balance handle",
+"Deflection of sphere A's shadow on a screen measures repulsion in Coulomb’s torsion balance experiment": "photo:torsion balance shadow",
+"In neutron decay (n → p + e), the total charge remains zero before and after": "concept",
+"FIGURE 1.2 (b) shows the schematics of a simple electroscope for charge detection": "photo:simple electroscope",
+"Charge quantisation is expressed as q = ne, where n is any positive or negative integer": "concept",
+"Faraday first suggested quantisation based on the experimental laws of electrolysis": "concept",
+"Millikan experimentally demonstrated the quantisation of electric charge in 1912": "photo:Millikan oil drop",
+"A charge of –1 C contains approximately 6 × 10¹⁸ electrons": "concept",
+"The unit 1 mC (milli coulomb) is equal to 10⁻³ C": "concept",
+"Total charge on a body with n1 electrons and n2 protons is (n2 – n1)e": "concept",
+"A body's charge can only be increased or decreased in discrete steps of e": "graph",
+"A 1 mC charge contains approximately 10¹³ times the electronic charge e": "concept",
+"Accumulating 1 C from 10⁹ electrons/second takes approximately 200 years": "concept",
+"A copper cube with 1 cm sides contains about 2.5 × 10²⁴ electrons": "concept",
+"Example 1.3 assumes the mass of one cup of water is 250 g": "photo:cup of water",
+"The molecular mass of water (H₂O) is 18 g": "concept",
+"One mole of water is numerically equal to its molecular mass, 18 g": "concept",
+"One mole of water contains 6.02 × 10²³ molecules (Avogadro's number)": "concept",
+"Molecules in one cup of water are calculated as (250/18) × 6.02 × 10²³": "concept",
+"Each water molecule is composed of two hydrogen atoms and one oxygen atom": "concept",
+"A single molecule of water contains 10 electrons": "concept",
+"A single molecule of water contains 10 protons": "concept",
+"The total positive or negative charge in 250 g of water is 1.34 × 10⁷ C": "concept",
+"Substances are categorized by whether they readily allow the passage of electricity or not": "concept",
+"Conductors are substances that allow electricity to flow through them easily": "concept",
+"Glass, porcelain, plastic, nylon, and wood are common examples of non-metal insulators": "photo:insulating materials",
+"Semiconductors offer electrical resistance intermediate between conductors and insulators": "concept",
+"Combing dry hair with a plastic or nylon comb causes it to become electrified": "photo:comb and hair",
+"Holding a metal spoon by hand prevents electrification because charges leak to the ground": "photo:metal spoon",
+"A metal rod rub-charged while held by an insulating handle will show signs of charging": "photo:insulating handle rod",
+"Synthetic clothes or sweaters produce sparks and crackles when removed, especially in dry weather": "photo:synthetic sweater",
+"Lightning is a common example of large-scale electric discharge in the sky during thunderstorms": "photo:lightning",
+"Inside an atom (r < R), E(r) = (Ze / 4πε₀) * (1/r² - r/R³).": "graph",
+"Outside the neutral atom (r > R), total flux E(r) × 4πr² = 0, so E = 0.": "graph",
+"In regions of constant electric field, field lines are uniformly spaced parallel straight lines.": "concept",
+"Inside a thin spherical shell with uniform surface charge density, the electric field is zero.": "field",
+"In Example 1.11, the right circular cylinder is 20 cm long with 5 cm radius.": "photo:right circular cylinder",
+"Ex 1.11: Electric field is +200 î N/C (x > 0) and -200 î N/C (x < 0).": "vectors",
+"Mathematical treatment of discrete charges q1, q2, ..., qn is simpler and avoids calculus.": "concept",
+"At equatorial point Q, the resultant electric field is directed along BA (parallel to -p).": "vectors",
+"Example 1.9: The magnitude of the resultant electric field at point Q is 1.33 × 10⁵ N/C.": "vectors",
+"Electric field E1 at r due to q1: E1 = (1/4πε0)(q1/r1P^2)r̂1P.": "vectors",
+"Total field E(r) is the vector summation of individual fields from q1 to qn.": "vectors",
+"Example 1.8: Charges q1 (+10⁻⁸ C) and q2 (-10⁻⁸ C) are 0.1 m apart.": "vectors",
+"Force F1 on Q at centroid O due to q at A is (3/4πε0)(Qq/l²) along AO.": "vectors",
+"Charles Augustin de Coulomb (1736–1806) was a French physicist and military engineer.": "photo:Charles Coulomb",
+"For two protons, the ratio of electric force to gravitational force is 1.3 x 10^36.": "graph",
+"Gravitational force (Fg) between two protons inside a nucleus is approximately 1.9 x 10^-34 N.": "graph",
+"A proton accelerates at 1.4 x 10^19 m/s^2 under an electron's Coulomb force.": "graph",
+"Repulsion of sphere A is measured by tracking its shadow deflection on a screen.": "photo:torsion balance setup",
+"The ratio of electric to gravitational force for a proton and electron is ~2.4 × 10^39.": "graph",
+"Figure 1.2 (b) illustrates the schematics of a simple gold-leaf electroscope.": "photo:simple electroscope",
+"1 mC (milli coulomb) is a smaller unit equal to 10⁻³ C.": "photo:milliCoulomb label",
+"Charge on a body can only be changed in integral steps of e.": "graph",
+"A 1 mC charge contains approximately 10^13 times the basic electronic charge e.": "graph",
+"One cup (250g) of water contains (250/18) × 6.02 × 10^23 molecules.": "photo:cup of water",
+"The total positive or negative charge in 250 g of water is 1.34 × 10^7 C.": "photo:water molecule",
+"Electric charge has three basic properties: quantisation, additivity, and conservation.": "concept",
+"Quantisation: Total charge (q) is always an integral multiple of the basic quantum e.": "graph",
+"The approximate value of Coulomb's constant k is 9 × 10⁹ N m² C⁻².": "photo:Coulomb constant k",
+"Substances are categorized by how readily they allow the passage of electricity.": "photo:conductors and insulators",
+"Non-metal insulators include glass, porcelain, plastic, nylon, and wood.": "photo:insulating materials",
+"Semiconductors offer resistance intermediate between those of conductors and insulators.": "graph",
+"Synthetic clothes or sweaters produce sparks or crackles, especially in dry weather.": "photo:synthetic sweater",
+"Lightning is a common example of electric discharge in the sky during storms.": "photo:lightning",
+"Sliding from a seat can cause a shock when touching a car door.": "photo:car door handle",
+"Shocks result from discharging accumulated charges caused by rubbing insulating surfaces.": "photo:static shock",
+"Static electricity involves the generation of charges that do not move with time.": "concept",
+"'Static' refers to anything that does not move or change with time.": "concept",
+"Electrostatics is the study of forces, fields, and potentials from static charges.": "field",
+"Thales of Miletus (600 BC) discovered amber rubbed with wool attracts light objects.": "photo:amber and wool",
+"The term 'electricity' originates from 'elektron', the Greek word for amber.": "photo:amber stone",
+"Rubbed amber attracts light materials like straw, pith balls, and bits of paper.": "photo:pith balls and straw",
+"Experimental observation shows that a glass rod repels cat's fur.": "photo:glass rod and fur",
+"There are only two kinds of an entity called electric charge.": "vectors",
+"Unlike charges neutralize or nullify each other’s effect when they are in contact.": "vectors",
+"By convention, the charge on a glass rod or cat’s fur is positive.": "photo:positive sign",
+"By convention, the charge on a plastic rod or silk is negative.": "photo:negative sign",
+"Adhesive forces, surface tension, and molecular bonds are fundamentally electrical in nature.": "photo:glue drops",
+"To electrify neutral bodies, one kind of charge must be added or removed.": "vectors",
+"Transferred electrons represent a very small fraction of the material's total electrons.": "graph",
+"Electric and magnetic forces determine the properties of atoms and bulk matter.": "concept",
+"The charge on a glass rod rubbed with silk is positive by convention.": "photo:glass rod and silk",
+"The charge on a plastic rod rubbed with fur is negative by convention.": "photo:plastic rod and fur",
+"In electrolytes, both positive and negative ions are mobile and carry charge.": "photo:electrolyte solution",
+"The electric field magnitude due to a point charge q is |q|/4πε₀r².": "graph",
+"Dipole fields depend on 1/r³, whereas point charge fields depend on 1/r².": "graph",
+"Electric field lines are continuous curves that do not have any breaks.": "field",
+"The vector area element ΔS has dimensions [L²] and the unit m².": "photo:area vector",
+"Electric flux Φ has dimensions [ML³ T⁻³A⁻¹] and the SI unit V m.": "concept"
+}
+}

@@ -1,0 +1,249 @@
+{
+"specs": {
+"Phenols are prepared by the substitution of halogen atoms in haloarenes with –OH groups.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1Cl",
+"[OH-]"
+],
+"products": [
+"c1ccccc1O",
+"[Cl-]"
+],
+"conditions": "623K, 300atm; H+",
+"arrows": [],
+"caption": "Preparation of phenol from chlorobenzene"
+},
+"Intext Question 7.1 identifies items (i), (ii), and (iii) as primary alcohols.": {
+"family": "skeletal",
+"smiles": "CC(C)CO",
+"name": "2-methylpropan-1-ol (primary alcohol)"
+},
+"IUPAC name for 7.3 (v): 2-Bromo-3-methylbut-2-en-1-ol.": {
+"family": "skeletal",
+"smiles": "CC(C)=C(Br)CO",
+"name": "2-bromo-3-methylbut-2-en-1-ol"
+},
+"Acid catalyzed dehydration of 1-methylcyclohexanol yields 1-methylcyclohexene as product (i).": {
+"family": "scheme",
+"reactants": [
+"CC1(O)CCCCC1"
+],
+"products": [
+"CC1=CCCCC1",
+"O"
+],
+"conditions": "H2SO4, heat",
+"arrows": [],
+"caption": "Dehydration of 1-methylcyclohexanol"
+},
+"Acid catalyzed dehydration of butan-2-ol yields a mixture of but-1-ene and but-2-ene.": {
+"family": "scheme",
+"reactants": [
+"CCC(C)O"
+],
+"products": [
+"CC=CC",
+"CCC=C",
+"O"
+],
+"conditions": "85% H3PO4, 440K",
+"arrows": [],
+"caption": "Dehydration of butan-2-ol yields alkene mixture"
+},
+"Alcohols react with phosphorus tribromide (PBr3) to convert into alkyl bromides.": {
+"family": "scheme",
+"reactants": [
+"CCO",
+"P(Br)(Br)Br"
+],
+"products": [
+"CCBr",
+"P(O)(O)O"
+],
+"conditions": "",
+"arrows": [],
+"caption": "Conversion of alcohol to alkyl bromide using PBr3"
+},
+"Dehydration requires protic acids or catalysts like anhydrous ZnCl2 or alumina.": {
+"family": "scheme",
+"reactants": [
+"CCO"
+],
+"products": [
+"C=C",
+"O"
+],
+"conditions": "Al2O3, 623K",
+"arrows": [],
+"caption": "Dehydration of ethanol over alumina catalyst"
+},
+"Dehydration Step 2: Carbocation formation; this is the slowest and rate determining step.": {
+"family": "scheme",
+"reactants": [
+"CC[OH2+]"
+],
+"products": [
+"C[CH2+]",
+"O"
+],
+"conditions": "Step 2: Slow (RDS)",
+"arrows": [
+[
+[
+0,
+1,
+2
+],
+[
+0,
+2
+]
+]
+],
+"caption": "Mechanism: Formation of carbocation (RDS)"
+},
+"Dehydration Step 3: Formation of ethene by the elimination of a proton.": {
+"family": "scheme",
+"reactants": [
+"C[CH2+]"
+],
+"products": [
+"C=C",
+"[H+]"
+],
+"conditions": "Step 3: Fast",
+"arrows": [
+[
+[
+0,
+0,
+2
+],
+[
+0,
+0,
+1
+]
+]
+],
+"caption": "Mechanism: Elimination of proton to form ethene"
+},
+"CrO3 in anhydrous medium is used to isolate aldehydes from primary alcohols.": {
+"family": "scheme",
+"reactants": [
+"CCO"
+],
+"products": [
+"CC=O"
+],
+"conditions": "CrO3, anhydrous",
+"arrows": [],
+"caption": "Selective oxidation of primary alcohol to aldehyde"
+},
+"Tertiary alcohols with KMnO4 at elevated temperatures form carboxylic acids with fewer carbons.": {
+"family": "scheme",
+"reactants": [
+"CC(C)(C)O"
+],
+"products": [
+"CC(=O)O",
+"O=C=O"
+],
+"conditions": "KMnO4, heat",
+"arrows": [],
+"caption": "Oxidation of tert-butyl alcohol to acetic acid"
+},
+"Picric acid is prepared by treating phenol with H2SO4 then concentrated HNO3.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1O"
+],
+"products": [
+"Oc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]"
+],
+"conditions": "1. H2SO4, 2. conc. HNO3",
+"arrows": [],
+"caption": "Industrial synthesis of picric acid"
+}
+},
+"report": {
+"template_planned": 28,
+"spec_written": 28,
+"code_ok": 23,
+"judged_ok": 12,
+"ideas": 50,
+"template_coverage_after": 0.24
+},
+"why": {
+"Reaction of 3-methylbutan-2-ol with HBr forms a secondary carbocation during Step II.": "Forms secondary carbocation, but structure shown is tertiary.",
+"IUPAC name for 7.3 (i): 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": "Carbon chain numbering is incorrect for given IUPAC name.",
+"IUPAC name for 7.3 (iii): 3-Bromocyclohexanol.": "Substituents positions numbering on cyclohexane ring is incorrect.",
+"But-2-ene is the major product as rearrangement produces a stable secondary carbocation.": "Secondary carbocation is incorrect, rearrangement yields tertiary carbocation.",
+"C2H5ONa reacting with CH3CH2CH(CH3)CH(Br)CH3 yields 2-ethoxy-3-methylpentane.": "Reactant is 3-bromo-2-methylpentane, not the named compound.",
+"Alcohols undergo dehydration in the presence of protic acids like H2SO4 or H3PO4.": "Card specifies ethanol dehydration, but shows generic/incorrect carbon chain.",
+"According to Table 7.3, the pKa value of m-Nitrophenol is 8.3.": "m-Nitrophenol is more acidic (lower pKa) than phenol, but bars are inverted."
+},
+"figplan": {
+"Butan-1-ol, with the formula CH3(CH2)3-OH, has a boiling point of 390 K.": "photo:butan-1-ol liquid",
+"The miscibility of ethoxyethane in water is 7.5 g per 100 mL.": "concept",
+"The miscibility of butan-1-ol in water is 9 g per 100 mL.": "concept",
+"n-Pentane is essentially immiscible with water due to its non-polar nature.": "photo:pentane in water",
+"Phenols are prepared by the substitution of halogen atoms in haloarenes with –OH groups.": "scheme",
+"Reaction of 3-methylbutan-2-ol with HBr forms a secondary carbocation during Step II.": "concept",
+"Intext Question 7.1 identifies items (i), (ii), and (iii) as primary alcohols.": "skeletal",
+"Intext Question 7.1 identifies items (iv) and (v) as secondary alcohols.": "skeletal",
+"Intext Question 7.1 identifies item (vi) as a tertiary alcohol.": "skeletal",
+"IUPAC name for 7.3 (i): 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": "concept",
+"IUPAC name for 7.3 (iii): 3-Bromocyclohexanol.": "concept",
+"IUPAC name for 7.3 (iv): Hex-1-en-3-ol.": "skeletal",
+"IUPAC name for 7.3 (v): 2-Bromo-3-methylbut-2-en-1-ol.": "skeletal",
+"Acid catalyzed dehydration of 1-methylcyclohexanol yields 1-methylcyclohexene as product (i).": "scheme",
+"Acid catalyzed dehydration of butan-2-ol yields a mixture of but-1-ene and but-2-ene.": "scheme",
+"But-2-ene is the major product as rearrangement produces a stable secondary carbocation.": "concept",
+"C2H5ONa reacting with CH3CH2CH(CH3)CH(Br)CH3 yields 2-ethoxy-3-methylpentane.": "concept",
+"Reaction of CH3CH2CH2OCH3 with HI yields CH3OH and CH3CH2CH2Br.": "concept",
+"Reaction of (CH3)3COC2H5 with HI yields (CH3)3CI and C2H5OH.": "concept",
+"In moderate amounts, ethanol affects judgment and lowers inhibitions.": "photo:ethanol bottle",
+"Alcohols undergo dehydration in the presence of protic acids like H2SO4 or H3PO4.": "concept",
+"H.C. Brown first reported the hydroboration-oxidation process in 1959.": "photo:H.C. Brown",
+"H.C. Brown and G. Wittig shared the 1979 Nobel Prize for boron organic compounds.": "photo:Nobel Prize medal",
+"Arrow numbers (1, 2) indicate the second reagent is added after the first reaction completes.": "concept",
+"According to Table 7.3, the pKa value of m-Nitrophenol is 8.3.": "concept",
+"According to Table 7.3, the pKa value of p-Nitrophenol is 7.1.": "graph",
+"According to Table 7.3, the pKa value of Phenol is 10.0.": "graph",
+"According to Table 7.3, the pKa value of o-Cresol is 10.2.": "graph",
+"According to Table 7.3, the pKa value of m-Cresol is 10.1.": "graph",
+"According to Table 7.3, the pKa value of p-Cresol is 10.2.": "graph",
+"According to Table 7.3, the pKa value of Ethanol is 15.9.": "graph",
+"Phenol is approximately one million times more acidic than ethanol.": "concept",
+"The greater the pKa value, the weaker the acid strength.": "concept",
+"Example 7.4 strength: Propan-1-ol < 4-methylphenol < phenol < 3-nitrophenol < 3,5-dinitrophenol < 2,4,6-trinitrophenol.": "concept",
+"Cleavage of C–O bonds occurs in alcohols; phenols show this only with zinc.": "concept",
+"Alcohols react with phosphorus tribromide (PBr3) to convert into alkyl bromides.": "scheme",
+"Dehydration requires protic acids or catalysts like anhydrous ZnCl2 or alumina.": "scheme",
+"Relative ease of alcohol dehydration follows the order: Tertiary > Secondary > Primary.": "concept",
+"Dehydration Step 2: Carbocation formation; this is the slowest and rate determining step.": "scheme",
+"Dehydration Step 3: Formation of ethene by the elimination of a proton.": "scheme",
+"Tertiary alcohols are the easiest to dehydrate compared to primary and secondary types.": "concept",
+"CrO3 in anhydrous medium is used to isolate aldehydes from primary alcohols.": "scheme",
+"PCC is a complex consisting of chromium trioxide, pyridine, and HCl.": "concept",
+"Tertiary alcohols do not undergo oxidation reactions under normal laboratory conditions.": "concept",
+"Tertiary alcohols with KMnO4 at elevated temperatures form carboxylic acids with fewer carbons.": "scheme",
+"Denatured alcohol is ethanol mixed with methanol to prevent consumption.": "photo:denatured alcohol bottle",
+"In the body, methanol is oxidised to methanal and subsequently to methanoic acid.": "concept",
+"Methanoic acid produced from methanol in the body causes blindness and death.": "photo:blindness symbol",
+"Methanol poisoning is treated with intravenous infusions of diluted ethanol.": "photo:IV drip infusion",
+"Direct nitration of phenol with concentrated nitric acid yields picric acid poorly.": "concept",
+"Picric acid is prepared by treating phenol with H2SO4 then concentrated HNO3.": "scheme",
+"Phenol is converted into benzene by heating it with zinc dust.": "concept",
+"Oxidation of phenol with chromic acid produces benzoquinone, a conjugated diketone.": "concept",
+"In air, phenols slowly oxidise to dark coloured mixtures containing quinones.": "photo:oxidised phenol liquid",
+"Methanol (CH3OH) is traditionally referred to as 'wood spirit'.": "photo:wood logs",
+"Methanol was traditionally produced by the destructive distillation of wood.": "concept",
+"Methanol is industrially produced by catalytic hydrogenation of CO using ZnO-Cr2O3 catalyst.": "concept",
+"Methanol is a colourless liquid with a boiling point of 337 K.": "photo:methanol in flask",
+"Small quantities of ingested methanol can cause blindness in humans.": "photo:blindness",
+"Ingestion of large quantities of methanol leads to death.": "concept"
+}
+}

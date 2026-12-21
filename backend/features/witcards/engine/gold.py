@@ -971,7 +971,15 @@ def publish(run, cards, log, dry, lean: bool = False, measure: bool = False):
     res = import_cards(db(), out, replacing=set() if APPEND else {d["id"] for d in db()["witcards"].find({"chapter_id": CH}, {"id": 1})})
     live = {c["id"] for c in out} - {f["id"] for f in res["failures"]}
     retired = [] if APPEND else [d["id"] for d in db()["witcards"].find({"chapter_id": CH, "id": {"$nin": list(live)}}, {"id": 1})]
-    db()["witcards"].update_many({"id": {"$in": retired}}, {"$set": {"hidden": True}})  # kept, never deleted
+    # root 21 Dec: a retired card always carries hidden_reason, and alias_of when the import named the live duplicate
+    why = {f["id"]: "; ".join(f["reasons"])[:200] for f in res["failures"]}
+    dup = {f["id"]: m.group(1) for f in res["failures"] for r in f["reasons"] if (m := re.search(r"duplicate of existing card (\S+)", r))}
+    for cid in retired:
+        st = {"hidden": True, "hidden_reason": f"gold publish {CH}: " + (f"import failed ({why[cid]})" if cid in why else "not in the new publish (chapter replaced)")}
+        if dup.get(cid) and dup[cid] != cid and dup[cid] in live:  # only a keeper that stays live
+            st["alias_of"] = dup[cid]
+            db()["witcards"].update_one({"id": dup[cid]}, {"$addToSet": {"aliases": cid}})
+        db()["witcards"].update_one({"id": cid}, {"$set": st})  # kept, never deleted
     db()["witcards"].update_many({"id": {"$in": list(live)}}, {"$unset": {"hidden": ""}})  # a card live again is shown again
     log.update({"import": res, "retired": len(retired)})
     json.dump({**log, "cards": out, "specs": specs}, open(OUT, "w"), indent=1, ensure_ascii=False, default=str)

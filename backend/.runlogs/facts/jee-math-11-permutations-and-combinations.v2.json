@@ -1,0 +1,1316 @@
+[
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Each selection from a group where order is not important is called a combination.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "For three lawn tennis players X, Y, and Z, exactly 3 possible teams of 2 players can be formed.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The three possible combinations of players X, Y, and Z taken 2 at a time are XY, YZ, and ZX.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Figure 6.3 illustrates the 3 possible ways a team of 2 can be constructed from players X, Y, and Z.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In a combination, the order of objects is not important.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of handshakes between 12 persons in a room equals the combinations of 12 different things taken 2 at a time.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of chords drawn by joining 7 points on a circle pairwise is the combination of 7 different things taken 2 at a time.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The formula for finding the number of combinations of n different objects taken r at a time is denoted by nCr.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "For 4 different objects A, B, C, and D taken 2 at a time, the combinations are AB, AC, AD, BC, BD, and CD.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In combinations, AB and BA are considered the same combination as order does not alter the selection.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of combinations of 4 different objects taken 2 at a time, 4C2, is equal to 6.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Each combination of r objects corresponds to r! permutations because objects in each combination can be rearranged in r! ways.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The relationship between permutations and combinations is expressed as nPr = nCr \u00d7 r!.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of combinations of 5 objects A, B, C, D, E taken 3 at a time is 10.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Theorem 5 states nPr = nCr r! for 0 < r \u2264 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The general formula for nCr is n! / [r! (n - r)!] for 0 \u2264 r \u2264 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If r = n, then nCn = n! / (n! 0!) = 1.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "nC0 is defined as 1, representing the single way of selecting nothing at all by leaving behind all objects.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Selecting r objects out of n is the same as rejecting (n - r) objects, mathematically nCr = nC(n-r).",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If nCa = nCb, then either a = b or a = n - b (which means n = a + b).",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Theorem 6 states that nCr + nC(r-1) = (n+1)Cr.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 17, if nC9 = nC8, then n must be 17.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A committee of 3 persons from 2 men and 3 women can be formed in 5C3 = 10 ways.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A committee consisting of 1 man (from 2) and 2 women (from 3) can be formed in 2C1 \u00d7 3C2 = 6 ways.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of ways of choosing 4 cards from a pack of 52 playing cards is 52C4 = 270725.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "There are four suits in a card pack: diamond, club, spade, and heart, with 13 cards each.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of ways to choose 4 cards of the same suit from 52 cards is 2860.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of ways to choose 4 cards belonging to four different suits is 13 raised to the power of 4.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "There are 12 face cards in a pack of 52 playing cards.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of ways to select 4 face cards from 12 is 12C4 = 495.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A pack of 52 cards contains 26 red cards and 26 black cards.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of ways to select two red and two black cards is 26C2 \u00d7 26C2 = 105625.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of ways to select 4 cards of the same colour is 26C4 + 26C4 = 29900.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.4 Question 3 asks for the number of chords through 21 points on a circle.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of ways to select 9 balls (3 red, 3 white, 3 blue) from 6 red, 5 white, and 5 blue balls.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of 5-card combinations from 52 cards with exactly one ace in each combination.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Cricket team selection requires choosing 11 players from 17, where 5 can bowl and exactly 4 bowlers must be included.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Ways to select 2 black and 3 red balls from a bag containing 5 black and 6 red balls.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Choosing 5 courses from 9 available courses where 2 specific courses are compulsory for every student.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The word INVOLUTE contains 4 vowels (I, O, E, U) and 4 consonants (N, V, L, T).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of ways to select 3 vowels out of 4 is 4C3, which equals 4.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of ways to select 2 consonants out of 4 is 4C2, which equals 6.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The total number of combinations of 3 vowels and 2 consonants from INVOLUTE is 4 multiplied by 6, equaling 24.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Each 5-letter combination can be arranged among themselves in 5! ways.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The total number of words formed from 3 vowels and 2 consonants of INVOLUTE is 24 multiplied by 120 (5!), equaling 2880.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A group consists of 4 girls and 7 boys for selecting a team of 5 members.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Selecting a team of 5 boys out of 7 (no girls) can be done in 7C5 ways, which equals 21.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A team with at least one boy and one girl can consist of (1B, 4G), (2B, 3G), (3B, 2G), or (4B, 1G).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Total ways for a team with at least one boy and one girl is 7C1\u00d74C4 + 7C2\u00d74C3 + 7C3\u00d74C2 + 7C4\u00d74C1 = 441.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A team with at least 3 girls can consist of (3 girls, 2 boys) or (4 girls, 1 boy).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A team of 5 from 4 girls and 7 boys cannot have 5 girls because only 4 girls are available.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Total ways for a team with at least 3 girls is 4C3\u00d77C2 + 4C4\u00d77C1, which equals 84 + 7 = 91.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The word AGAIN has 5 letters where 'A' appears 2 times; total permutations equal 5! divided by 2!, resulting in 60.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of words starting with 'A' in the dictionary arrangement of AGAIN is 4!, which equals 24.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of words starting with 'G' in AGAIN is 4! divided by 2!, which equals 12.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of words starting with 'I' in AGAIN is 4! divided by 2!, which equals 12.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In the dictionary arrangement of AGAIN, the 49th word is NAAGI.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In the dictionary arrangement of AGAIN, the 50th word is NAAIG.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "To form numbers greater than 1,000,000 using digits 1, 2, 0, 2, 4, 2, 4, the numbers must be 7-digit numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Numbers greater than 1,000,000 using the provided digits can begin with 1, 2, or 4.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of numbers beginning with 1 is 6! divided by (3! multiplied by 2!), which equals 60.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of numbers beginning with 2 is 6! divided by (2! multiplied by 2!), which equals 180.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of numbers beginning with 4 is 6! divided by 3!, which equals 120.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The total required numbers greater than 1,000,000 is 60 + 180 + 120, which equals 360.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The alternative method for Example 23 is total 7-digit arrangements (420) minus those with 0 at the extreme left (60), totaling 360.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If digits are repeated in a given list, they can be used in a number as many times as they appear in the list.",
+  "type": "boxed text"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 23, the digits 1 and 0 are used once, 2 is used 3 times, and 4 is used 2 times.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "5 girls can be seated in a row in 5! ways.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "To ensure no two boys are together among 5 girls, boys are seated in the 6 cross-marked places: \u00d7 G \u00d7 G \u00d7 G \u00d7 G \u00d7 G \u00d7.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Three boys can be seated in 6 available cross-marked places in 6P3 ways.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The total ways to seat 5 girls and 3 boys with no two boys together is 5! \u00d7 6P3 = 14400.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Words with 2 vowels and 3 consonants formed from DAUGHTER.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Words from EQUATION such that vowels and consonants occur together.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A committee of 7 from 9 boys and 4 girls with conditions: exactly 3 girls, at least 3 girls, or at most 3 girls.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Determining how many words appear before the first word starting with 'E' in the dictionary listing of EXAMINATION.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Forming 6-digit numbers from 0, 1, 3, 5, 7, 9 that are divisible by 10 with no digit repeated.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The English alphabet consists of 5 vowels and 21 consonants.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Words with 2 different vowels and 2 different consonants can be formed from the English alphabet.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "An examination paper has 12 questions divided into Part I (5 questions) and Part II (7 questions).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A student must attempt 8 questions selecting at least 3 from each part (Part I and Part II).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of 5-card combinations from 52 cards with exactly one king is calculated by selecting 1 king from 4 and 4 non-kings from 48.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Number of ways to seat 5 men and 4 women in a row with women in even places is 5! \u00d7 4!.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Choosing an excursion party of 10 from 25 students where 3 specific students either all join or none join involves two cases.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Arrangements of the word ASSASSINATION with all S's together treats 'SSSS' as a single object.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fundamental principle of counting states if one event occurs in m ways and another in n ways, total occurrence is m \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of permutations of n different things taken r at a time (no repetition) is nPr = n! / (n - r)!.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The condition for nPr and nCr formulae is 0 \u2264 r \u2264 n.",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "n! is defined as the product 1 \u00d7 2 \u00d7 3 \u00d7 ... \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The recursive identity for factorial is n! = n \u00d7 (n - 1)!.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of permutations of n different things taken r at a time with repetition allowed is n raised to the power r.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Permutations of n objects where p1, p2, ..., pk are of specific kinds is n! / (p1! p2! ... pk!).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number of combinations of n different things taken r at a time is nCr = n! / [r!(n - r)!].",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Permutations and combinations concepts are traced back to the advent of Jainism in India.",
+  "type": "history"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Jains treated permutations and combinations as a self-contained topic named Vikalpa.",
+  "type": "history"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Mahavira (around 850) is credited as the world's first mathematician to provide general formulae for permutations and combinations.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Sushruta (6th century B.C.) asserted in Sushruta Samhita that 63 combinations can be made from 6 different tastes.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Pingala (3rd century B.C.) gave a method for combinations of letters in his work Chhanda Sutra.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Bhaskaracharya (born 1114) treated permutations and combinations under the name Anka Pasha in his work Lilavati.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The Chinese book I-King (Book of Changes) represents the humble beginnings of the subject outside India.",
+  "type": "history"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In 213 B.C., a Chinese emperor ordered all books and manuscripts to be burnt.",
+  "type": "history"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Rabbi ben Ezra (around 1140) determined combinations of known planets taken two or three at a time.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Rabbi ben Ezra was aware of the identity nCr = nCn-r for specific values.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Levi Ben Gerson (1321) provided formulae for nPr, nPn, and the general formula for nCr.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Ars Conjectandi, written by Jacob Bernoulli (1654-1705), was the first book providing a complete treatment of the subject.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Ars Conjectandi was published posthumously in 1713.",
+  "type": "history"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "A permutation is an arrangement in a definite order of a number of objects taken some or all at a time.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of permutations of 4 different letters of the word ROSE taken all at a time is 4P4 or 4!.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of permutations of 4 different letters of ROSE taken all at a time is 24.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of 3-letter words formed from the 6 letters of word NUMBER without repetition is 6 \u00d7 5 \u00d7 4 = 120.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of 3-letter words formed from the 6 letters of word NUMBER with repetition allowed is 6 \u00d7 6 \u00d7 6 = 216.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Theorem 1: Number of permutations of n different objects taken r at a time (0 < r \u2264 n) without repetition is n(n\u20131)(n\u20132)...(n\u2013r+1).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The notation nPr denotes the number of permutations of n different objects taken r at a time without repetition.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "In the proof of Theorem 1, the first place can be filled in n ways.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "In the proof of Theorem 1, the rth place can be filled in (n \u2013 (r \u2013 1)) ways.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The notation n! represents the product of the first n natural numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "n! is read as 'factorial n' or 'n factorial'.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The product 1 \u00d7 2 \u00d7 3 \u00d7 ... \u00d7 (n \u2013 1) \u00d7 n is denoted as n!.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "0! is defined to be equal to 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "For a natural number n, n! = n(n \u2013 1)!.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of 5! is 120.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of 7! is 5040.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of 7! \u2013 5! is 4920.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of 7! / 5! is 42.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of 12! / (10! \u00d7 2!) is 66.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "If 1/8! + 1/9! = x/10!, then x equals 100.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "nPr formula is n! / (n \u2013 r)!, where 0 \u2264 r \u2264 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "nPn is equal to n! / 0! which equals n!.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "nP0 is equal to 1.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Arranging no object at all is the same as leaving behind all objects; there is only one way to do so.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Theorem 2: The number of permutations of n different objects taken r at a time, where repetition is allowed, is n^r.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "If repetition is allowed, the number of words from 4 letters of ROSE is 4^4 = 256.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Number of ways to choose a Chairman and Vice-Chairman from 12 persons (no dual positions) is 12P2 = 132.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The word ROOT contains 4 letters where two 'O's are of the same kind.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of ways of rearranging the letters of the word ROOT is 4! / 2! = 12.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "If 'O1' and 'O2' in ROOT are treated as different, there are 4! = 24 permutations.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "In the table for ROOT, the permutations RO1O2T and RO2O1T are the same (ROOT) if O1 and O2 are not different.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The word INSTITUTE contains 9 letters, with I appearing 2 times and T appearing 3 times.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of permutations of 9 different letters taken all at a time is 9!.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Theorem 3: Permutations of n objects, where p objects are the same kind and rest different, equals n! / p!.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Theorem 4: Permutations of n objects with p1, p2, ..., pk objects of specific kinds is n! / (p1! p2! ... pk!).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The word ALLAHABAD has 9 letters, consisting of 4 A\u2019s, 2 L\u2019s, and others different.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of arrangements for the letters of ALLAHABAD is 9! / (4! 2!), which equals 7560.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "In 4-digit numbers using digits 1 to 9 without repetition, order matters; 1234 and 1324 are different numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of 4-digit numbers formed from digits 1 to 9 without repetition is 9P4, equaling 3024.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Every number lying between 100 and 1000 is a 3-digit number.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Permutations of 6 digits (0, 1, 2, 3, 4, 5) taken 3 at a time is 6P3.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Numbers with 0 at the 100\u2019s place, like 092, are actually 2-digit numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "To find 3-digit numbers from 0-5, subtract numbers with 0 at the 100\u2019s place (5P2) from 6P3.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The total 3-digit numbers formed using digits 0, 1, 2, 3, 4, 5 without repetition is 100.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "If 5 * nP4 = 6 * (n-1)P4, then n equals 10.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "If 5 * 4Pr = 6 * 5Pr-1, then r equals 3 or 8.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The word DAUGHTER has 8 different letters, including 3 vowels: A, U, and E.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "If all vowels in DAUGHTER occur together, they are treated as a single object (AUE).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of arrangements of DAUGHTER where all vowels occur together is 6! \u00d7 3!, equaling 4320.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of permutations of DAUGHTER where vowels are never together is 8! \u2013 (6! \u00d7 3!), equaling 36000.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Arrangements of 4 red, 3 yellow, and 2 green indistinguishable discs in a row is 9! / (4! 3! 2!).",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The total number of arrangements for 9 discs (4 red, 3 yellow, 2 green) is 1260.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The word INDEPENDENCE has 12 letters: N appears 3 times, E appears 4 times, and D appears 2 times.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The total number of arrangements for the letters of INDEPENDENCE is 12! / (3! 4! 2!), equaling 1663200.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Arrangements of INDEPENDENCE starting with P involve fixing P and arranging the remaining 11 letters, equaling 138600.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "INDEPENDENCE contains 5 vowels: four Es and one I.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "To find INDEPENDENCE arrangements with vowels together, treat EEEEI as one object, totaling 8 objects.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of arrangements of INDEPENDENCE where vowels occur together is (8! / (3! 2!)) \u00d7 (5! / 4!), equaling 16800.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Arrangements of INDEPENDENCE where vowels never occur together is 1663200 \u2013 16800, equaling 1646400.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Arrangements of INDEPENDENCE starting with I and ending in P involve arranging the remaining 10 letters, equaling 12600.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The number of 3-digit numbers that can be formed using digits 1 to 9 with no digit repeated is a permutation problem.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The calculation of how many 4-digit numbers exist with no digit repeated involves digits 0 through 9.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "3-digit even numbers can be made using digits 1, 2, 3, 4, 6, 7 if no digit is repeated.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "4-digit numbers can be formed using the digits 1, 2, 3, 4, 5 without repetition.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "A committee of 8 persons can choose a chairman and a vice chairman assuming one person cannot hold more than one position.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of n can be found using the ratio n \u2013 1P3 : nP4 = 1 : 9.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of r is calculated from the equation 5 6 1P 2 Pr r\u2212=.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The value of r is calculated from the equation 5 6 1P Pr r\u2212=.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Words can be formed using all letters of the word EQUATION, using each letter exactly once.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Words can be made from the letters of the word MONDAY assuming no letter is repeated.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "MONDAY word permutations can use 4 letters at a time.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "MONDAY word permutations can use all letters at a time.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "MONDAY word permutations can use all letters with the first letter being a vowel.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Distinct permutations of the letters in MISSISSIPPI can be calculated where the four I\u2019s do not come together.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Letters of the word PERMUTATIONS can be arranged such that words start with P and end with S.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Letters of the word PERMUTATIONS can be arranged such that vowels are all together.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Letters of the word PERMUTATIONS can be arranged such that there are always 4 letters between P and S.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "A suitcase number lock has 4 wheels, each labeled with 10 digits from 0 to 9.",
+  "type": "structure"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The suitcase lock opens if 4 specific digits are arranged in a particular sequence with no repetition.",
+  "type": "rule"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Basic counting techniques enable determining the number of arrangements and selections without actually listing them.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Jacob Bernoulli lived from 1654 to 1705.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "If Mohan has 3 pants and 2 shirts, he can dress up in 3 \u00d7 2 = 6 different pairs.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Figure 6.1, three pants are named P1, P2, P3 and two shirts are named S1, S2.",
+  "type": "label"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Sabnam has 2 school bags, 3 tiffin boxes, and 2 water bottles.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The number of ways Sabnam can carry a bag, tiffin, and bottle is 2 \u00d7 3 \u00d7 2 = 12.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Figure 6.2, school bags are B1, B2; tiffin boxes are T1, T2, T3; water bottles are W1, W2.",
+  "type": "label"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The fundamental principle of counting is also known as the multiplication principle.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Multiplication principle states if an event occurs in m ways and another in n ways, total occurrences in order is m \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The multiplication principle can be generalized for any finite number of events.",
+  "type": "rule"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "For three events occurring in m, n, and p ways, the total number of occurrences in order is m \u00d7 n \u00d7 p.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Number of 4-letter words from ROSE without repetition is 4 \u00d7 3 \u00d7 2 \u00d7 1 = 24.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Number of 4-letter words from ROSE with repetition allowed is 4 \u00d7 4 \u00d7 4 \u00d7 4 = 256.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "With 4 flags of different colors, 12 signals can be generated using 2 flags one below the other.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Using digits 1, 2, 3, 4, 5 with repetition, 10 two-digit even numbers can be formed.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "To form an even number, the unit\u2019s place must be filled first (options 2 and 4).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "With 5 different flags, signals can consist of 2, 3, 4, or 5 flags arranged on a vertical staff.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The number of 2-flag signals from 5 flags is 5 \u00d7 4 = 20.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The number of 3-flag signals from 5 flags is 5 \u00d7 4 \u00d7 3 = 60.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The number of ways for three flag signals is 5 \u00d7 4 \u00d7 3 = 60.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The number of 4 flag signals equals 5 \u00d7 4 \u00d7 3 \u00d7 2 = 120.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The number of 5 flag signals equals 5 \u00d7 4 \u00d7 3 \u00d7 2 \u00d7 1 = 120.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The required total number of signals is 20 + 60 + 120 + 120 = 320.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Exercise 6.1 Question 1 asks for 3-digit numbers using digits 1, 2, 3, 4 and 5.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In forming 3-digit numbers from digits 1 to 5, repetition of digits can be allowed.",
+  "type": "condition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In forming 3-digit numbers from digits 1 to 5, repetition of digits can be not allowed.",
+  "type": "condition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Question 2 asks for 3-digit even numbers from digits 1, 2, 3, 4, 5, 6 with repetition.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Question 3 asks for 4-letter codes using the first 10 letters of the English alphabet.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In the 4-letter code formation using 10 letters, no letter can be repeated.",
+  "type": "condition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Question 4 involves constructing 5-digit telephone numbers using digits 0 to 9.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Each 5-digit telephone number in Question 4 must start with 67.",
+  "type": "condition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In the 5-digit telephone number construction, no digit appears more than once.",
+  "type": "condition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Question 5 describes a coin being tossed 3 times and outcomes recorded.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Question 6 uses 5 flags of different colors to generate signals.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Each signal in Question 6 requires 2 flags, one below the other.",
+  "type": "structure/label"
+ }
+]

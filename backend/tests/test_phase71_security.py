@@ -117,13 +117,25 @@ class TestGuestCap:
         ids = [f"TEST_p71g_{TAG}_{i}_{uuid.uuid4().hex[:6]}" for i in range(7)]
         CREATED["guests"] += ids
         rs = [post("/guest", {"guest_id": g}, self.gip) for g in ids]
-        assert [r.status_code for r in rs] == [200] * 5 + [429] * 2, [r.status_code for r in rs]
-        # iteration_80: over the cap -> 429, never another guest's id
-        assert all("guest_id" not in r.json() and not r.json().get("reused") for r in rs[5:]), [r.json() for r in rs[5:]]
-        assert DB["guests"].find_one({"guest_id": ids[5]}) is None
-        # already registered id is never counted / never swapped
+        # root (20 Dec): no 429 for a student - past the cap the guest is kept but marked over_cap (never paid offline)
+        assert [r.status_code for r in rs] == [200] * 7, [r.status_code for r in rs]
+        assert [r.json().get("limited") for r in rs] == [False] * 5 + [True] * 2, [r.json() for r in rs]
+        assert all(not r.json().get("guest_id") and not r.json().get("reused") for r in rs), [r.json() for r in rs]  # never another's id
+        assert DB["guests"].find_one({"guest_id": ids[5]})["over_cap"] is True
+        assert DB["guests"].find_one({"guest_id": ids[0]})["over_cap"] is False
+        # an already registered id is never counted / never swapped, and stays paid
         again = post("/guest", {"guest_id": ids[0]}, self.gip).json()
-        assert again.get("ok") and not again.get("reused") and not again.get("guest_id"), again
+        assert again.get("ok") and not again.get("reused") and not again.get("guest_id") and not again.get("limited"), again
+        assert DB["auth_limits"].find_one({"key": f"guest_ip:{self.gip}"})["count"] == 5
+        # the over-cap guest's offline round is never paid (same as a made-up id)
+        part = requests.get(f"{LOC}/rf/bank/part", params={"exam": "JEE", "subject": "Physics"}, timeout=30).json()
+        cards = part["cards"][:10]
+        body = {"request_id": f"p71oc{TAG}x", "exam": "JEE", "card_ids": [c["id"] for c in cards],
+                "results": [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 2500} for c in cards]}
+        r = post("/rf/sessions/offline", body, self.gip, **{"X-Guest-Id": ids[6]})
+        assert r.status_code == 200, r.text
+        CREATED["sessions"].append(r.json()["id"])
+        assert DB["rf_sessions"].find_one({"id": r.json()["id"]}).get("unpaid") == "unregistered_guest"
 
 
 # ---------- REQ-7104 RF integrity ----------

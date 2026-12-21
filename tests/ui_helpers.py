@@ -1,5 +1,5 @@
 """Shared UI-check steps. Phase 19 added a once-a-day "TODAY'S BIG MATCH" pop-up on the Arena (by design), so any check that
-opens the Arena (/quiz) must close it first: rf-start-sprint-lom, rf-battles-history, p15-quickmatch-guest-bot-leave."""
+opens the Arena (/quiz) must close it first: rf-battles-history (rf-start-sprint-lom is retired: stale selector; see p45-regression-chapter-rf), p15-quickmatch-guest-bot-leave."""
 
 
 async def dismiss_daily_popup(page, wait_ms: int = 4000) -> bool:

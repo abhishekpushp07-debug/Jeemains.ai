@@ -1,0 +1,503 @@
+{
+"specs": {
+"In hydrocarbons like alkenes, the carbon-carbon double bond length is typically 133 pm.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Sigma and pi bonds in ethene (C=C length 133 pm)"
+},
+"Friedel-Crafts alkylation involves treating benzene with an alkyl halide using anhydrous aluminium chloride.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"CCl"
+],
+"products": [
+"Cc1ccccc1",
+"Cl"
+],
+"conditions": "anh. AlCl3",
+"caption": "Friedel-Crafts alkylation of benzene with methyl chloride"
+},
+"The IUPAC name for the four-carbon alkene CH3–CH2–CH=CH2 is But-1-ene.": {
+"family": "skeletal",
+"smiles": "CCC=C",
+"name": "but-1-ene",
+"caption": "Skeletal structure of but-1-ene"
+},
+"The formation of a pi-bond involves the sideways overlapping of two unhybridized 2p orbitals.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Sideways overlap of 2p orbitals in pi-bond formation"
+},
+"The boiling point of alkenes increases by approximately 20–30 K for each additional –CH2 group.": {
+"family": "graph",
+"x": {
+"label": "Carbon number",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "B.P. (K)",
+"min": 100,
+"max": 500
+},
+"curves": [
+{
+"fn": "30*x+140",
+"label": "Alkene B.P. trend"
+}
+],
+"caption": "Boiling point trend for alkenes"
+},
+"The oxidation of But-2-ene with acidic KMnO4 yields Ethanoic acid (CH3COOH).": {
+"family": "scheme",
+"reactants": [
+"CC=CC"
+],
+"products": [
+"CC(=O)O"
+],
+"conditions": "KMnO4/H+",
+"caption": "Oxidation of but-2-ene to ethanoic acid"
+},
+"Alkane sigma bonds result from head-on overlapping of carbon sp3 orbitals and hydrogen 1s orbitals.": {
+"family": "sigmapi",
+"molecule": "C2H6",
+"caption": "sp3-1s sigma bond overlapping in ethane"
+},
+"Platinum and palladium catalysts allow the hydrogenation of unsaturated hydrocarbons at room temperature.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"[H][H]"
+],
+"products": [
+"CC"
+],
+"conditions": "Pt/Pd",
+"caption": "Hydrogenation of ethene to ethane"
+},
+"The continuous chain isomer, n-pentane, has a boiling point of 309.1 K.": {
+"family": "alkanebp",
+"kind": "chain",
+"caption": "Boiling point of n-pentane (309.1 K)"
+},
+"The highly branched isomer 2,2-dimethylpropane has a lower boiling point of 282.5 K.": {
+"family": "alkanebp",
+"kind": "branching",
+"caption": "Boiling point of 2,2-dimethylpropane (282.5 K)"
+},
+"The IUPAC name for (CH3)2C(C2H5)2 is 3,3-Dimethylpentane.": {
+"family": "skeletal",
+"smiles": "CCC(C)(C)CC",
+"name": "3,3-dimethylpentane",
+"caption": "Skeletal structure of 3,3-dimethylpentane"
+},
+"Substitution reactions involve replacing alkane hydrogens with halogens, nitro groups, or sulphonic acid groups.": {
+"family": "scheme",
+"reactants": [
+"C",
+"ClCl"
+],
+"products": [
+"CCl",
+"Cl"
+],
+"conditions": "hv",
+"caption": "Chlorination of methane (substitution reaction)"
+},
+"Trichloromethane (CHCl3) reacts with chlorine to yield Tetrachloromethane (CCl4).": {
+"family": "scheme",
+"reactants": [
+"ClC(Cl)Cl",
+"ClCl"
+],
+"products": [
+"ClC(Cl)(Cl)Cl",
+"Cl"
+],
+"conditions": "hv",
+"caption": "Conversion of trichloromethane to tetrachloromethane"
+},
+"Methane (CH4): Molecular mass 16 u, b.p. 111.0 K, m.p. 90.5 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 16,
+"y": 111.0,
+"label": "CH4 BP"
+}
+],
+"caption": "Boiling point of methane (111.0 K)"
+},
+"Ethane (C2H6): Molecular mass 30 u, b.p. 184.4 K, m.p. 101.0 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 30,
+"y": 184.4,
+"label": "C2H6 BP"
+}
+],
+"caption": "Boiling point of ethane (184.4 K)"
+},
+"Propane (C3H8): Molecular mass 44 u, b.p. 230.9 K, m.p. 85.3 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 44,
+"y": 230.9,
+"label": "C3H8 BP"
+}
+],
+"caption": "Boiling point of propane (230.9 K)"
+},
+"Butane (C4H10): Molecular mass 58 u, b.p. 272.4 K, m.p. 134.6 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 58,
+"y": 272.4,
+"label": "C4H10 BP"
+}
+],
+"caption": "Boiling point of butane (272.4 K)"
+},
+"2-Methylpropane (C4H10): Molecular mass 58 u, b.p. 261.0 K, m.p. 114.7 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 58,
+"y": 261.0,
+"label": "Isobutane BP"
+}
+],
+"caption": "Boiling point of 2-methylpropane (261.0 K)"
+},
+"2-Methylbutane (C5H12): Molecular mass 72 u, b.p. 301.0 K, m.p. 113.1 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 72,
+"y": 301.0,
+"label": "Isopentane BP"
+}
+],
+"caption": "Boiling point of 2-methylbutane (301.0 K)"
+},
+"2,2-Dimethylpropane (C5H12): Molecular mass 72 u, b.p. 282.5 K, m.p. 256.4 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 72,
+"y": 282.5,
+"label": "Neopentane BP"
+}
+],
+"caption": "Boiling point of 2,2-dimethylpropane (282.5 K)"
+},
+"Hexane (C6H14): Molecular mass 86 u, b.p. 341.9 K, m.p. 178.5 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 86,
+"y": 341.9,
+"label": "C6H14 BP"
+}
+],
+"caption": "Boiling point of hexane (341.9 K)"
+},
+"Heptane (C7H16): Molecular mass 100 u, b.p. 371.4 K, m.p. 182.4 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 100,
+"y": 371.4,
+"label": "C7H16 BP"
+}
+],
+"caption": "Boiling point of heptane (371.4 K)"
+},
+"Octane (C8H18): Molecular mass 114 u, b.p. 398.7 K, m.p. 216.2 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 114,
+"y": 398.7,
+"label": "C8H18 BP"
+}
+],
+"caption": "Boiling point of octane (398.7 K)"
+},
+"Nonane (C9H20): Molecular mass 128 u, b.p. 423.8 K, m.p. 222.0 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 128,
+"y": 423.8,
+"label": "C9H20 BP"
+}
+],
+"caption": "Boiling point of nonane (423.8 K)"
+},
+"Decane (C10H22): Molecular mass 142 u, b.p. 447.1 K, m.p. 243.3 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 142,
+"y": 447.1,
+"label": "C10H22 BP"
+}
+],
+"caption": "Boiling point of decane (447.1 K)"
+},
+"Icosane (C20H42): Molecular mass 282 u, b.p. 615.0 K, m.p. 310.2 K.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "T (K)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 282,
+"y": 615.0,
+"label": "C20H42 BP"
+}
+],
+"caption": "Boiling point of icosane (615.0 K)"
+},
+"The reactivity of halogens toward alkanes follows the order: F2 > Cl2 > Br2 > I2.": {
+"family": "graph",
+"x": {
+"label": "Halogen",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Relative Reactivity",
+"min": 0,
+"max": 110
+},
+"bars": [
+{
+"x": 1,
+"y": 100,
+"label": "F2"
+},
+{
+"x": 2,
+"y": 50,
+"label": "Cl2"
+},
+{
+"x": 3,
+"y": 10,
+"label": "Br2"
+},
+{
+"x": 4,
+"y": 1,
+"label": "I2"
+}
+],
+"caption": "Relative reactivity of halogens toward alkanes"
+}
+},
+"report": {
+"template_planned": 35,
+"spec_written": 33,
+"code_ok": 33,
+"judged_ok": 27,
+"ideas": 51,
+"template_coverage_after": 0.529
+},
+"why": {},
+"figplan": {
+"In hydrocarbons like alkenes, the carbon-carbon double bond length is typically 133 pm.": "sigmapi",
+"Benzene is commercially obtained through the process of isolation from coal tar.": "photo:coal tar",
+"Friedel-Crafts alkylation involves treating benzene with an alkyl halide using anhydrous aluminium chloride.": "scheme",
+"Ethyne (C2H2) is prepared industrially by the reaction of calcium carbide (CaC2) with water.": "scheme",
+"Reacting ethyne with one equivalent of sodium metal forms monosodium ethynide and releases dihydrogen.": "concept",
+"Benzene serves as the precursor for synthesizing various derivatives, dyes, drugs, and organic compounds.": "photo:organic dyes",
+"The IUPAC name for the four-carbon alkene CH3–CH2–CH=CH2 is But-1-ene.": "skeletal",
+"The IUPAC name for the conjugated diene CH2=CH–CH=CH2 is Buta-1,3-diene.": "skeletal",
+"Structure (i) in Problem 9.7 contains exactly 33 sigma bonds and 2 pi bonds.": "concept",
+"Structure (ii) in Problem 9.7 contains exactly 17 sigma bonds and 4 pi bonds.": "sigmapi",
+"Structure (iii) in Problem 9.7 contains exactly 23 sigma bonds and 1 pi bond.": "sigmapi",
+"Structure (iv) in Problem 9.7 contains exactly 41 sigma bonds and 1 pi bond.": "sigmapi",
+"The formation of a pi-bond involves the sideways overlapping of two unhybridized 2p orbitals.": "sigmapi",
+"Ethene is physically characterized as a colourless gas possessing a faint, sweet odour.": "photo:ethene gas",
+"The boiling point of alkenes increases by approximately 20–30 K for each additional –CH2 group.": "graph",
+"Alkenes react with water in the presence of concentrated sulphuric acid to produce alcohols.": "scheme",
+"Acidic potassium permanganate or dichromate oxidizes alkenes into ketones, carboxylic acids, or both.": "concept",
+"The oxidation of But-2-ene with acidic KMnO4 yields Ethanoic acid (CH3COOH).": "scheme",
+"Polymerisation combines many ethene molecules under high temperature, pressure, and specific catalysts.": "concept",
+"Monomers are the fundamental simple compounds used as building blocks for large polymer molecules.": "concept",
+"Polymers are widely used for manufacturing plastic bags, squeeze bottles, toys, and electronic cabinets.": "photo:plastic products",
+"Polypropene is utilized for making milk crates, plastic buckets, and various moulded industrial articles.": "photo:milk crates",
+"Alkane sigma bonds result from head-on overlapping of carbon sp3 orbitals and hydrogen 1s orbitals.": "sigmapi",
+"The boiling point of the straight-chain isomer n-butane is 273 K.": "concept",
+"2-Methylpropane boils at 261 K; the alkane heptane (C7H16) has nine structural isomers.": "concept",
+"The alkane decane (C10H22) can theoretically exist as 75 different structural isomers.": "concept",
+"The molecular formula C5H11 corresponds to a total of eight distinct isomeric alkyl groups.": "concept",
+"In IUPAC alphabetical ordering, 'sec' is ignored, but 'isopropyl' is treated as a single word.": "concept",
+"Platinum and palladium catalysts allow the hydrogenation of unsaturated hydrocarbons at room temperature.": "scheme",
+"Hydrogenation catalysts function by adsorbing dihydrogen on their surface to activate the H–H bond.": "concept",
+"At 298 K, straight-chain alkanes from C5 (pentane) to C17 are liquids.": "photo:liquid alkane",
+"Alkanes containing 18 or more carbon atoms are solids at 298 K.": "photo:paraffin wax",
+"All alkanes are characterized by being completely colourless and odourless.": "photo:mineral oil",
+"Petrol is a hydrocarbon mixture used as fuel and a dry-cleaning solvent for grease.": "photo:petrol",
+"Grease consists of higher alkanes; it is non-polar and hydrophobic (water-repelling).": "photo:grease",
+"The continuous chain isomer, n-pentane, has a boiling point of 309.1 K.": "alkanebp",
+"The highly branched isomer 2,2-dimethylpropane has a lower boiling point of 282.5 K.": "alkanebp",
+"Alkanes are generally unreactive toward acids, bases, and common oxidizing or reducing agents.": "concept",
+"The IUPAC name for (CH3)2C(C2H5)2 is 3,3-Dimethylpentane.": "skeletal",
+"The IUPAC name for (CH3)3C CH2C(CH3)3 is 2,2,4,4-Tetramethylpentane.": "skeletal",
+"Substitution reactions involve replacing alkane hydrogens with halogens, nitro groups, or sulphonic acid groups.": "scheme",
+"Lower alkanes do not typically undergo nitration or sulphonation reactions.": "concept",
+"Chloromethane (CH3Cl) reacts with chlorine to produce Dichloromethane (CH2Cl2).": "concept",
+"Dichloromethane (CH2Cl2) reacts further with chlorine to form Trichloromethane (CHCl3).": "scheme",
+"Trichloromethane (CHCl3) reacts with chlorine to yield Tetrachloromethane (CCl4).": "scheme",
+"Methane (CH4): Molecular mass 16 u, b.p. 111.0 K, m.p. 90.5 K.": "graph",
+"Ethane (C2H6): Molecular mass 30 u, b.p. 184.4 K, m.p. 101.0 K.": "graph",
+"Propane (C3H8): Molecular mass 44 u, b.p. 230.9 K, m.p. 85.3 K.": "graph",
+"Butane (C4H10): Molecular mass 58 u, b.p. 272.4 K, m.p. 134.6 K.": "graph",
+"2-Methylpropane (C4H10): Molecular mass 58 u, b.p. 261.0 K, m.p. 114.7 K.": "graph",
+"Pentane (C5H12): Molecular mass 72 u, b.p. 309.1 K, m.p. 143.3 K.": "graph",
+"2-Methylbutane (C5H12): Molecular mass 72 u, b.p. 301.0 K, m.p. 113.1 K.": "graph",
+"2,2-Dimethylpropane (C5H12): Molecular mass 72 u, b.p. 282.5 K, m.p. 256.4 K.": "graph",
+"Hexane (C6H14): Molecular mass 86 u, b.p. 341.9 K, m.p. 178.5 K.": "graph",
+"Heptane (C7H16): Molecular mass 100 u, b.p. 371.4 K, m.p. 182.4 K.": "graph",
+"Octane (C8H18): Molecular mass 114 u, b.p. 398.7 K, m.p. 216.2 K.": "graph",
+"Nonane (C9H20): Molecular mass 128 u, b.p. 423.8 K, m.p. 222.0 K.": "graph",
+"Decane (C10H22): Molecular mass 142 u, b.p. 447.1 K, m.p. 243.3 K.": "graph",
+"Icosane (C20H42): Molecular mass 282 u, b.p. 615.0 K, m.p. 310.2 K.": "graph",
+"The reactivity of halogens toward alkanes follows the order: F2 > Cl2 > Br2 > I2.": "graph"
+}
+}

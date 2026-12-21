@@ -1,0 +1,206 @@
+{
+"specs": {
+"Substitution of halogen atoms in haloarenes by –OH group yields phenols.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1Cl",
+"[OH-]"
+],
+"products": [
+"c1ccccc1O",
+"[Cl-]"
+],
+"conditions": "623K, 300atm; H+",
+"arrows": [
+[
+[
+1,
+0
+],
+[
+0,
+0
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+0,
+6
+]
+]
+],
+"caption": "Substitution of chlorobenzene to phenol"
+},
+"Intext Question 7.1 classifies structures (i), (ii), and (iii) as primary alcohols.": {
+"family": "skeletal",
+"smiles": "CC(C)CO",
+"name": "2-Methylpropan-1-ol (primary alcohol)"
+},
+"IUPAC name for 7.3 (i): 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": {
+"family": "skeletal",
+"smiles": "OCC(C(C)C)C(CC)CCl",
+"name": "4-Chloro-3-ethyl-2-(1-methylethyl)butan-1-ol",
+"caption": "Structure of 4-Chloro-3-ethyl-2-(1-methylethyl)butan-1-ol"
+},
+"Numbered reagents on an arrow indicate sequential addition after the prior step finishes.": {
+"family": "scheme",
+"reactants": [
+"CC=C"
+],
+"products": [
+"CCCO"
+],
+"conditions": "1. BH3, THF; 2. H2O2, OH-",
+"arrows": [],
+"caption": "Sequential reagents: Hydroboration-oxidation"
+},
+"CrO3 in anhydrous medium acts as the oxidising agent for isolating aldehydes.": {
+"family": "scheme",
+"reactants": [
+"CCCO"
+],
+"products": [
+"CCC=O"
+],
+"conditions": "CrO3 / Pyridine",
+"arrows": [],
+"caption": "CrO3 oxidation of alcohol to aldehyde"
+},
+"H3O+ is formed via the reaction: H2O + H+ -> H3O+.": {
+"family": "scheme",
+"reactants": [
+"O",
+"[H+]"
+],
+"products": [
+"[OH3+]"
+],
+"conditions": "",
+"arrows": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+]
+],
+"caption": "Formation of hydronium ion"
+},
+"CH3–CH2–CH2–OH: n-Propyl alcohol (common) and Propan-1-ol (IUPAC).": {
+"family": "skeletal",
+"smiles": "CCCO",
+"name": "Propan-1-ol (n-Propyl alcohol)",
+"caption": "n-Propyl alcohol (Propan-1-ol)"
+},
+"(CH3)3C–OH: tert-Butyl alcohol (common) and 2-Methylpropan-2-ol (IUPAC).": {
+"family": "skeletal",
+"smiles": "CC(C)(C)O",
+"name": "2-Methylpropan-2-ol (tert-Butyl alcohol)",
+"caption": "tert-Butyl alcohol (2-Methylpropan-2-ol)"
+},
+"CH3–CH2–CH2–OH: n-Propyl alcohol (Common); Propan-1-ol (IUPAC).": {
+"family": "skeletal",
+"smiles": "CCCO",
+"name": "Propan-1-ol",
+"caption": "Propan-1-ol (n-Propyl alcohol)"
+},
+"(CH3)3C-OH: tert-Butyl alcohol (Common); 2-Methylpropan-2-ol (IUPAC).": {
+"family": "skeletal",
+"smiles": "CC(C)(C)O",
+"name": "2-Methylpropan-2-ol",
+"caption": "2-Methylpropan-2-ol (tert-Butyl alcohol)"
+},
+"Catechol is the common name for Benzene-1,2-diol.": {
+"family": "skeletal",
+"smiles": "Oc1ccccc1O",
+"name": "Benzene-1,2-diol",
+"caption": "Catechol (Benzene-1,2-diol)"
+},
+"CH3OCH3 is Dimethyl ether (Common) or Methoxymethane (IUPAC).": {
+"family": "skeletal",
+"smiles": "COC",
+"name": "Methoxymethane (Dimethyl ether)",
+"caption": "Structure of Dimethyl ether"
+},
+"CH3OCH2CH2CH3 is Methyl n-propyl ether (Common) or 1-Methoxypropane (IUPAC).": {
+"family": "skeletal",
+"smiles": "CCCOC",
+"name": "1-Methoxypropane (Methyl n-propyl ether)",
+"caption": "Structure of Methyl n-propyl ether"
+}
+},
+"report": {
+"template_planned": 17,
+"spec_written": 17,
+"code_ok": 16,
+"judged_ok": 13,
+"ideas": 29,
+"template_coverage_after": 0.448
+},
+"why": {
+"o-Cresol, m-Cresol, and p-Cresol are IUPAC named 2-Methylphenol, 3-Methylphenol, and 4-Methylphenol.": "Shows only o-cresol, but idea requires o-, m-, and p-cresol.",
+"Catechol is the common name for Benzene-1,2-diol.": "Shows benzene-1,3-diol instead of benzene-1,2-diol (catechol)."
+},
+"figplan": {
+"Substitution of halogen atoms in haloarenes by –OH group yields phenols.": "scheme",
+"Intext Question 7.1 classifies structures (i), (ii), and (iii) as primary alcohols.": "skeletal",
+"Intext Question 7.1 classifies structures (iv) and (v) as secondary alcohols.": "skeletal",
+"Intext Question 7.1 classifies structure (vi) as a tertiary alcohol.": "skeletal",
+"IUPAC name for 7.3 (i): 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": "skeletal",
+"Reaction of C2H5ONa with CH3CH2CH(CH3)CH(Br)CH3 yields 2-Ethoxy-3-methylpentane.": "concept",
+"Reaction of CH3CH2CH2OCH3 with HI yields CH3OH and CH3CH2CH2Br.": "concept",
+"Reaction of (CH3)3COC2H5 with HI yields (CH3)3CI and C2H5OH.": "scheme",
+"Moderate ethanol consumption affects judgment and lowers inhibitions.": "concept",
+"Numbered reagents on an arrow indicate sequential addition after the prior step finishes.": "scheme",
+"Table 7.3: The pKa value of o-Cresol is 10.2.": "concept",
+"Table 7.3: The pKa value of m-Cresol is 10.1.": "concept",
+"Table 7.3: The pKa value of p-Cresol is 10.2.": "concept",
+"Table 7.3: The pKa value of Ethanol is 15.9.": "concept",
+"Acid strength: Propan-1-ol < 4-methylphenol < phenol < 3-nitrophenol < 3,5-dinitrophenol < 2,4,6-trinitrophenol.": "concept",
+"CrO3 in anhydrous medium acts as the oxidising agent for isolating aldehydes.": "scheme",
+"Methanol is a colourless liquid boiling at 337 K.": "photo:methanol liquid",
+"Methanol serves as a solvent in paints and varnishes.": "photo:paint varnish cans",
+"Ethanol is a colourless liquid with a boiling point of 351 K.": "photo:ethanol liquid",
+"Ethanol is used as a solvent in the paint industry.": "photo:paint solvent",
+"Denaturation makes alcohol unfit for drinking.": "concept",
+"In Figure 7.1, the C–O–H bond angle in methanol is 108.9°.": "concept",
+"In Figure 7.1, the C–O–H bond angle in phenol is 109°.": "concept",
+"H3O+ is formed via the reaction: H2O + H+ -> H3O+.": "scheme",
+"CH3–CH2–CH2–OH: n-Propyl alcohol (common) and Propan-1-ol (IUPAC).": "skeletal",
+"(CH3)2CH–OH: Isopropyl alcohol (common) and Propan-2-ol (IUPAC).": "skeletal",
+"CH3-CH(OH)-CH2-CH3: sec-Butyl alcohol (common) and Butan-2-ol (IUPAC).": "skeletal",
+"(CH3)2CH–CH2–OH: Isobutyl alcohol (common) and 2-Methylpropan-1-ol (IUPAC).": "skeletal",
+"(CH3)3C–OH: tert-Butyl alcohol (common) and 2-Methylpropan-2-ol (IUPAC).": "skeletal",
+"o-Cresol, m-Cresol, and p-Cresol are IUPAC named 2-Methylphenol, 3-Methylphenol, and 4-Methylphenol.": "concept",
+"Catechol is the common name for Benzene-1,2-diol.": "skeletal",
+"Resorcinol is the common name for Benzene-1,3-diol.": "skeletal",
+"Hydroquinone (or quinol) is the common name for Benzene-1,4-diol.": "skeletal",
+"CH3–O–CH2–CH2–OCH3 is named 1,2-Dimethoxyethane in the IUPAC system.": "skeletal",
+"In alcohols, oxygen is attached to carbon by a sigma (σ) bond.": "concept",
+"Alcohol C-O bonds form by overlapping sp3 hybridised carbon and oxygen orbitals.": "concept",
+"CH3–CH2–CH2–OH: n-Propyl alcohol (Common); Propan-1-ol (IUPAC).": "skeletal",
+"(CH3)2CH-OH: Isopropyl alcohol (Common); Propan-2-ol (IUPAC).": "skeletal",
+"CH3-CH(OH)-CH2-CH3: sec-Butyl alcohol (Common); Butan-2-ol (IUPAC).": "skeletal",
+"(CH3)2CH-CH2-OH: Isobutyl alcohol (Common); 2-Methylpropan-1-ol (IUPAC).": "skeletal",
+"(CH3)3C-OH: tert-Butyl alcohol (Common); 2-Methylpropan-2-ol (IUPAC).": "skeletal",
+"Common name o-Cresol is IUPAC name 2-Methylphenol.": "skeletal",
+"Common name m-Cresol is IUPAC name 3-Methylphenol.": "skeletal",
+"Common name p-Cresol is IUPAC name 4-Methylphenol.": "skeletal",
+"CH3OCH3 is Dimethyl ether (Common) or Methoxymethane (IUPAC).": "skeletal",
+"CH3OCH2CH2CH3 is Methyl n-propyl ether (Common) or 1-Methoxypropane (IUPAC).": "skeletal",
+"C6H5O(CH2)6–CH3 has the IUPAC name 1-Phenoxyheptane.": "skeletal",
+"CH3OCH(CH3)2 is Methyl isopropyl ether (Common) or 2-Methoxypropane (IUPAC).": "skeletal",
+"CH3–O–CH2–CH2–OCH3 is IUPAC named 1,2-Dimethoxyethane.": "skeletal",
+"In alcohols, the hydroxyl oxygen bonds to carbon via a sigma bond.": "concept",
+"The alcohol C-O bond results from sp3 carbon and sp3 oxygen orbital overlap.": "concept"
+}
+}

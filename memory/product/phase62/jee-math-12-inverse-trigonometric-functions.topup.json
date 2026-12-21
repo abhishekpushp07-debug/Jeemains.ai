@@ -1,0 +1,1030 @@
+{
+ "plan": {
+  "s02": [
+   "Simplify tan⁻¹(cosx/(1-sinx)) by expressing 1-sinx as (cosx/2 - sinx/2)².",
+   "sin⁻¹x + sin⁻¹y = tan⁻¹((x√(1-y²) + y√(1-x²))/(√(1-x²)√(1-y²) - xy)) helps in proofs.",
+   "Trigonometry originated in India with mathematicians Aryabhata (476 A.D.) and Brahmagupta (598 A.D.).",
+   "Bhaskara I (600 A.D.) developed formulae for sine functions of angles exceeding 90°.",
+   "The Malayalam work Yuktibhasa (16th century) contains a proof for expanding sin(A + B).",
+   "Bhaskara II (1114 A.D.) calculated exact sine and cosine values for 18°, 36°, 54°, 72°.",
+   "Astronomer Sir John F.W. Herschel suggested symbols sin⁻¹x and cos⁻¹x in 1813.",
+   "Thales (600 B.C.) measured Egyptian pyramid heights using shadow ratios H/S = h/s.",
+   "The introduction of the sine function is a primary contribution of Sanskrit Siddhantas.",
+   "Thales used similar triangle side proportionality to calculate the distances of ships at sea."
+  ],
+  "s01": [
+   "Inverse trigonometric functions are used to define various integrals in calculus.",
+   "Cosecant function: cosec : R – {x : x = nπ, n ∈ Z} → R – (–1, 1).",
+   "The Indian mathematician Aryabhata lived from 476 to 550 A.D.",
+   "The inverse of function f is uniquely denoted by the symbol f⁻¹.",
+   "If g is the inverse of f, then g⁻¹ = (f⁻¹)⁻¹ = f.",
+   "The inverse sine function is denoted by sin⁻¹ or arc sine function.",
+   "The identity sin(sin⁻¹x) = x holds for x in the interval [-1, 1].",
+   "NCERT Fig 2.4 illustrates the graphs of y = sec x and y = sec⁻¹ x.",
+   "Domain of tangent: {x : x ∈ R and x ≠ (2n + 1)π/2, n ∈ Z}.",
+   "Tangent is not defined for any odd multiples of π/2.",
+   "Notation for principal branch: tan⁻¹ : R → (-π/2, π/2)."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s02",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 3
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Thales and the origins of height-distance problems",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Historical Context: Aryabhata and Trigonometry",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "formula is not an equation"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "figure shows 600 ('600 AD') - not in the card's text",
+  "formula is not an equation",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 19,
+  "agreed": 19,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 3,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 7
+ },
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Simplifying tan⁻¹(cosx/(1-sinx)) using half-angles",
+   "key": "kit/51dc2f357f30cd0c.webp",
+   "pass": false,
+   "why": "Graph incorrectly shows a sine wave instead of the linear function pi/4 + x/2.",
+   "round": 1
+  },
+  {
+   "title": "Addition property for sin⁻¹x and sin⁻¹y",
+   "key": "kit/9ae1efb1cdbcd549.webp",
+   "pass": false,
+   "why": "Diagram shows a unit circle angle instead of the sin\\u207b\\u00b9x + sin\\u207b\\u00b9y addition property.",
+   "round": 1
+  },
+  {
+   "title": "Indian origins of Trigonometry: Aryabhata and Brahmagupta",
+   "key": "kit/fa0270ed1781b2c2.webp",
+   "pass": false,
+   "why": "The diagram only shows a title line and lacks historical timeline details or sine table.",
+   "round": 1
+  },
+  {
+   "title": "Bhaskara I and angles exceeding 90 degrees",
+   "key": "kit/9615c4c5db660c87.webp",
+   "pass": false,
+   "why": "Diagram shows a generic sine curve instead of Bhaskara I's specific approximation formula.",
+   "round": 1
+  },
+  {
+   "title": "The Yuktibhasa and the expansion of sin(A + B)",
+   "key": "kit/28e815fa2bab3217.webp",
+   "pass": false,
+   "why": "Diagram shows a parabola instead of trigonometric sine addition formula representation.",
+   "round": 1
+  },
+  {
+   "title": "Bhaskara II and exact values for specific angles",
+   "key": "kit/f73500264accc5d3.webp",
+   "pass": false,
+   "why": "Diagram shows irrelevant ellipse/circle equations instead of Bhaskara II pentagon trigonometric values.",
+   "round": 1
+  },
+  {
+   "title": "Notation history: Herschel's inverse symbols",
+   "key": "kit/30544f90d541d881.webp",
+   "pass": false,
+   "why": "Diagram shows a generic mapping instead of Herschel's inverse notation and worked example.",
+   "round": 1
+  },
+  {
+   "title": "Siddhantas: The Ancient Indian Root of Trigonometry",
+   "key": "kit/d34dd4ede31447cf.webp",
+   "pass": true,
+   "why": "Clean text-flow diagram correctly captures the historical origin of the sine function from Siddhantas.",
+   "round": 1
+  },
+  {
+   "title": "Thales and Ship Distances: Similarity in Practice",
+   "key": "kit/a1b40ed4f0a00a14.webp",
+   "pass": false,
+   "why": "Diagram shows 3D coordinates instead of similar triangles for heights and shadows.",
+   "round": 1
+  },
+  {
+   "title": "Calculus Utility of Inverse Trigonometric Functions",
+   "key": "kit/aba053a5b7d116fa.webp",
+   "pass": true,
+   "why": "Graph accurately represents the principal branch of sin^(-1)x with correct domain and range.",
+   "round": 1
+  },
+  {
+   "title": "The Cosecant Function: Domain and Range",
+   "key": "kit/77cba0172af8aee0.webp",
+   "pass": false,
+   "why": "The diagram shows a sine wave instead of the cosecant function graph.",
+   "round": 1
+  },
+  {
+   "title": "Notation of Inverse Functions: f⁻¹",
+   "key": "kit/6db4879ef15cefe2.webp",
+   "pass": true,
+   "why": "Accurately represents bijective mapping between sets X and Y for inverse functions.",
+   "round": 1
+  },
+  {
+   "title": "The Self-Inverse Property: (f⁻¹)⁻¹ = f",
+   "key": "kit/ad9f8844d7d9bfff.webp",
+   "pass": false,
+   "why": "The plotted lines do not show symmetry about y = x; point (2,3) is incorrect.",
+   "round": 1
+  },
+  {
+   "title": "Notation: sin⁻¹ vs Arc Sine",
+   "key": "kit/e605f32b4735efb2.webp",
+   "pass": false,
+   "why": "Diagram shows theta = 150 degrees instead of arcsin(1) = pi/2 as required by card.",
+   "round": 1
+  },
+  {
+   "title": "Identity: sin(sin⁻¹ x) = x",
+   "key": "kit/c0c1fa6030105282.webp",
+   "pass": false,
+   "why": "Domain shown is [-2, 3) instead of [-1, 1].",
+   "round": 1
+  },
+  {
+   "title": "Graphs of Secant and Inverse Secant",
+   "key": "kit/ccf951217bcff189.webp",
+   "pass": false,
+   "why": "The graph incorrectly shows arcsin instead of secant inverse, and range/asymptotes are wrong.",
+   "round": 1
+  },
+  {
+   "title": "Domain of the Tangent Function: R - {(2n+1)π/2}",
+   "key": "kit/88fc84ae3e36ba85.webp",
+   "pass": false,
+   "why": "The diagram incorrectly shows a sine wave instead of the tangent function graph.",
+   "round": 1
+  },
+  {
+   "title": "Undefined Nature of Tangent at Odd Multiples of π/2",
+   "key": "kit/b5e284ca4d443863.webp",
+   "pass": false,
+   "why": "Diagram shows theta = 150 degrees instead of undefined tangent at odd multiples of pi/2.",
+   "round": 1
+  },
+  {
+   "title": "Principal Value Branch of tan⁻¹: R → (-π/2, π/2)",
+   "key": "kit/cd1c76349c5995b1.webp",
+   "pass": false,
+   "why": "Graph label shows incorrect closed interval brackets and mentions sin^-1 instead of tan^-1.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 19,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 4,
+  "concept_planned": 15
+ },
+ "photos": [
+  [
+   "Notation history: Herschel's inverse symbols",
+   "Julia_Margaret_Cameron_-_John_Herschel_(Metropolitan_Museum_",
+   "Wikimedia Commons"
+  ],
+  [
+   "Notation: sin⁻¹ vs Arc Sine",
+   "Inverse trigonometric functions: Arcsin_and_arccos_as_actual",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Graphs of Secant and Inverse Secant",
+   "Secant_Inverse_Function.svg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 16,
+ "import": {
+  "checked": 19,
+  "imported": 19,
+  "added": 19,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-itf-v3-080",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Simplifying tan⁻¹(cosx/(1-sinx)) using half-angles",
+   "gist": "Transform the trigonometric expression into a tan form using half-angle identities to eliminate the inverse tan operator.",
+   "core": "To simplify tan⁻¹(cosx/(1-sinx)), we use the identities cosx = cos²(x/2) - sin²(x/2) and 1 - sinx = (cosx/2 - sinx/2)². By substituting these, the numerator becomes a difference of squares: (cosx/2 - sinx/2)(cosx/2 + sinx/2). One factor cancels with the denominator, leaving (cosx/2 + sinx/2)/(cosx/2 - sinx/2). Dividing both terms by cos(x/2) yields (1 + tan(x/2))/(1 - tan(x/2)), which is tan(π/4 + x/2). The tan⁻¹ then cancels the tan, provided the argument lies within the principal range (-π/2, π/2). This substitution is essential for solving integration and differentiation problems involving inverse functions. The result π/4 + x/2 is valid only for -π/2 < x < 3π/2.",
+   "formula": "\\tan^{-1}\\left(\\frac{\\cos x}{1-\\sin x}\\right) = \\frac{\\pi}{4} + \\frac{x}{2}",
+   "example": "Simplify for x = π/2. LHS: cos(π/2)/(1-sin(π/2)) = 0/0 is undefined, so pick x = π/3: cos(π/3)=0.5, sin(π/3)≈0.866, ratio ≈0.5/0.134≈3.732, tan⁻¹≈75°=5π/12. Formula: π/4+π/6=5π/12. Consistent.",
+   "shortcut": "Recognize (1+tanθ)/(1-tanθ) = tan(π/4 + θ). Use this whenever you see cos and sin ratios in inverse tan functions.",
+   "insight": "The transformation geometrically maps a complex ratio of trigonometric coordinates onto a linear shift of the input angle.",
+   "trap": "Writing tan⁻¹ of the expression as π/4 + x/2 for all x, ignoring that the principal value of tan⁻¹ lies in (-π/2, π/2), so the formula holds only on a restricted interval.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/632092c7a8935e9f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Simplifying tan⁻¹(cosx/(1-sinx)) using half-angles",
+      "tan⁻¹((cos x)/(1-sin x)) = π/4 + x/2",
+      "The result π/4 + x/2 is valid only for -π/2 < x < 3π/2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-081",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Addition property for sin⁻¹x and sin⁻¹y",
+   "gist": "Combine two inverse sine functions into a single inverse tangent or sine expression to facilitate algebraic proofs.",
+   "core": "The sum sin⁻¹x + sin⁻¹y can be converted into other inverse forms using the identity based on sin(A+B). Let A = sin⁻¹x and B = sin⁻¹y, then sin(A+B) = x√(1-y²) + y√(1-x²). The cosine of the sum is √(1-x²)√(1-y²) - xy. By dividing these, we obtain the tangent of the sum. This formula is vital for proving identities where the right-hand side is in tan⁻¹ form. The domain of x and y must be within [-1, 1], and the signs of the square roots depend on the principal value branches. It is standard practice in JEE to convert all terms to tan⁻¹ to use the simpler tan⁻¹x + tan⁻¹y formula.",
+   "formula": "\\sin^{-1}x + \\sin^{-1}y = \\sin^{-1}(x\\sqrt{1-y^2} + y\\sqrt{1-x^2})",
+   "example": "Find sin⁻¹(3/5) + sin⁻¹(8/17). Let x=3/5, y=8/17. Sum = sin⁻¹(3/5 × 15/17 + 8/17 × 4/5) = sin⁻¹(45/85 + 32/85) = sin⁻¹(77/85). In tan⁻¹ form, this is tan⁻¹(77/36). Check: 77²+36² = 5929+1296 = 7225 = 85².",
+   "shortcut": "Convert sin⁻¹ and cos⁻¹ to tan⁻¹ using triangles (perpendicular, base, hypotenuse) before adding, as tan⁻¹ arithmetic is often faster.",
+   "insight": "The identity is simply the sine addition rule re-expressed in terms of coordinates on the unit circle.",
+   "trap": "Incorrectly assuming the formula holds for all x, y without checking if the sum of angles exceeds the principal branch limit.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/83b377f028815a73.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Addition property for sin⁻¹x and sin⁻¹y",
+      "sin⁻¹x + sin⁻¹y = sin⁻¹(x√(1-y²) + y√(1-x²))"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-082",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Indian origins of Trigonometry: Aryabhata and Brahmagupta",
+   "gist": "Trigonometry began in India with pioneers like Aryabhata and Brahmagupta, whose work later reached Europe via Arabia.",
+   "core": "Historical evidence confirms that the study of trigonometry originated in India. Aryabhata, born in 476 A.D., introduced the concept of the sine function, originally called 'jya'. Later, Brahmagupta (598 A.D.) contributed significantly to the field, refining trigonometric calculations for astronomical purposes. Their methods provided a more streamlined approach than the contemporary Greek methods. This Indian knowledge was eventually translated into Arabic and then into Latin, forming the basis of modern Western mathematics. The introduction of the sine function is considered one of the most vital contributions of the Sanskrit 'siddhantas' to global science. These ancient scholars treated trigonometry as a tool for solving celestial distances.",
+   "example": "Aryabhata calculated the value of π as 3.1416 and created one of the earliest sine tables with 24 intervals. Check: π is a dimensionless constant.",
+   "shortcut": "Remember: Aryabhata (476 AD) = Sine (Jya); Brahmagupta (598 AD) = Refined Trigonometry.",
+   "insight": "The term 'sine' is a result of a long chain of translations from Sanskrit 'jya' to Arabic 'jayb' to Latin 'sinus'.",
+   "trap": "Attributing the total origin of trigonometry to the Greeks, whose chord-based system was less efficient than the Indian sine-based system.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/fa0270ed1781b2c2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "timeline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "timeline",
+     "points": [
+      {
+       "time": 476,
+       "label": "Aryabhata"
+      },
+      {
+       "time": 598,
+       "label": "Brahmagupta"
+      }
+     ],
+     "caption": "Timeline of early Indian trigonometric pioneers"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-083",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Bhaskara I and angles exceeding 90 degrees",
+   "gist": "Bhaskara I developed crucial formulae to determine sine values for obtuse angles, expanding the utility of trigonometry.",
+   "core": "Bhaskara I, writing around 600 A.D., was a key figure in expanding the scope of trigonometric functions. While earlier tables often focused on acute angles for simplicity, Bhaskara I provided explicit formulae for finding the sine of angles greater than 90 degrees. This allowed for more complex astronomical calculations involving the entire circle. His work is significant because it bridged the gap between basic right-triangle trigonometry and circular functions. His approximation formula for sin x is remarkably accurate, involving a rational fraction that mirrors modern Taylor series results for small and large angles alike. This work predates similar European discoveries by centuries. The focus was on practical computation for planetary motion.",
+   "example": "Bhaskara I's approximation for sin(x) in degrees is [4x(180-x)] / [40500 - x(180-x)]. For x=30, sin30 ≈ [4*30*150] / [40500 - 30*150] = 18000 / 36000 = 0.5. Check: sin(30°) = 0.5 exactly.",
+   "shortcut": "Bhaskara I (600 A.D.) is the authority for sine values of angles > 90°.",
+   "insight": "Determining sine for obtuse angles was essential for tracking planets throughout their full 360-degree orbits.",
+   "trap": "Confusing Bhaskara I (7th century) with Bhaskara II (12th century), who worked on specific angles like 18°.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/7ca00a23c1d297b5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Bhaskara I and angles exceeding 90 degrees",
+      "The focus was on practical computation for planetary motion"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-084",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "The Yuktibhasa and the expansion of sin(A + B)",
+   "gist": "A 16th-century Malayalam text, Yuktibhasa, contains the mathematical proof for the sine addition formula.",
+   "core": "The Yuktibhasa, a seminal mathematical and astronomical treatise written in Malayalam during the 16th century, represents the pinnacle of the Kerala school of mathematics. It is notable for providing a formal proof for the expansion of sin(A + B), which is a fundamental identity in modern trigonometry. This work demonstrates that Indian mathematicians had developed rigorous proof techniques and series expansions long before the European Renaissance. The text also contains proofs for infinite series of trigonometric functions, often attributed to Western mathematicians like Gregory or Leibniz. The proof for sin(A + B) involves geometric construction within a circle. It confirms that the addition of arcs corresponds to specific algebraic combinations of sines and cosines.",
+   "formula": "\\sin(A + B) = \\sin A \\cos B + \\cos A \\sin B",
+   "example": "If A = 30° and B = 60°, sin(30+60) = sin30cos60 + cos30sin60 = (1/2)(1/2) + (√3/2)(√3/2) = 1/4 + 3/4 = 1. Check: sin(90°) = 1.",
+   "shortcut": "Yuktibhasa (16th C) = Proof of sin(A+B). It's the first 'calculus' textbook in a local language.",
+   "insight": "The Kerala school used geometric reasoning to derive results that we now prove using analytical geometry and calculus.",
+   "trap": "Believing that addition formulae were only developed in the 17th-century European era.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/08d2de14eca2934c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Yuktibhasa and the expansion of sin(A + B)",
+      "sin(A + B) = sin A cos B + cos A sin B"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-085",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Bhaskara II and exact values for specific angles",
+   "gist": "Bhaskara II calculated precise trigonometric values for 18°, 36°, 54°, and 72° in the 12th century.",
+   "core": "Bhaskara II, also known as Bhaskaracharya (1114 A.D.), made significant strides in determining exact algebraic expressions for trigonometric ratios of specific angles. He calculated sines and cosines for 18°, 36°, 54°, and 72°, which are crucial for constructing regular pentagons and decagons. His work in 'Lilavati' and 'Bijaganita' shows a sophisticated understanding of surds and quadratic equations used to derive these values. For example, he recognized that sin 18° = (√5 - 1)/4. These calculations were far ahead of his time and required a deep knowledge of half-angle and multiple-angle identities. His contributions are a testament to the advanced state of algebra and geometry in medieval India. These values are still memorized by students for competitive exams like JEE.",
+   "formula": "\\sin 18^\\circ = \\frac{\\sqrt{5}-1}{4}",
+   "example": "Calculate cos 36°. Using cos 2θ = 1 - 2sin²θ with θ = 18°, cos 36° = 1 - 2((√5-1)/4)² = 1 - 2(6-2√5)/16 = 1 - (3-√5)/4 = (1+√5)/4. Check: sin 54° = cos 36° ≈ 0.809.",
+   "shortcut": "Remember sin 18° = (√5-1)/4. The rest (36°, 54°, 72°) can be derived using cos 2θ or sin(90-θ).",
+   "insight": "Exact values for these angles involve the Golden Ratio, reflecting the inherent beauty in circular geometry.",
+   "trap": "Mistaking sin 18° for (√5+1)/4, which is actually the value for cos 36°.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/b50b3569ffbcd354.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Bhaskara II and exact values for specific angles",
+      "sin 18° = (√5-1)/4"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-086",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Notation history: Herschel's inverse symbols",
+   "gist": "Sir John F.W. Herschel introduced the standard sin⁻¹x and cos⁻¹x symbols in 1813 to represent inverse functions.",
+   "core": "The modern notation for inverse trigonometric functions, such as sin⁻¹x and cos⁻¹x, was proposed by the English astronomer Sir John F.W. Herschel in 1813. Before this, these functions were typically referred to as 'arc sin x' or 'arc cos x', denoting the arc whose sine is x. Herschel's notation followed the general mathematical convention for inverse functions, f⁻¹(x). However, this notation is frequently criticized because the superscript -1 can be easily confused with a reciprocal power (exponentiation). Despite this potential for confusion, it remains the standard notation in most textbooks, including NCERT. It is crucial for students to distinguish between sin⁻¹x and (sin x)⁻¹ = 1/sin x = cosec x. The notation is strictly used within defined principal value branches.",
+   "example": "Let x = 0.5. sin⁻¹(0.5) = π/6 rad ≈ 0.523. However, (sin 0.5)⁻¹ is the reciprocal of the sine of 0.5 radians: 1/sin(0.5) ≈ 1/0.479 ≈ 2.087. Check: 0.523 ≠ 2.087.",
+   "shortcut": "Always read sin⁻¹x as 'the angle whose sine is x'. Never treat the -1 as a power.",
+   "insight": "Herschel's notation aimed for consistency with algebra, but the 'arc' prefix is often clearer in preventing power-rule errors.",
+   "trap": "Confusing the inverse function sin⁻¹x with the reciprocal 1/sin x during algebraic manipulations.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "inverse-trig/a46eab5d701b07b0.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Julia_Margaret_Cameron_-_John_Herschel_(Metropolitan_Museum_of_Art_copy,_restore · Public domain",
+    "licence": "Public domain",
+    "author": "Julia_Margaret_Cameron_-_John_Herschel_(Metropolitan_Museum_of_Art_copy,_restore",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Julia_Margaret_Cameron_-_John_Herschel_%28Metropolitan_Museum_of_Art_copy%2C_restored%29_levels.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-087",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Siddhantas: The Ancient Indian Root of Trigonometry",
+   "gist": "The sine function, fundamental to modern trigonometry, originated in ancient Indian astronomical works called Siddhantas.",
+   "core": "Trigonometry's development began in India with scholars like Aryabhata (476 A.D.), Brahmagupta, and Bhaskara. A pivotal contribution was the introduction of the sine function within the Siddhantas, Sanskrit astronomical treatises. While the Greeks studied trigonometry, their methods were cumbersome; the world eventually adopted the superior Indian approach after it reached Europe via Arabia. Later Indian works, such as the 16th-century Malayalam text Yuktibhasa, even provided proofs for compound angle expansions like sin(A + B). Bhaskara II (1114 A.D.) further calculated exact values for sines of specific angles like 18° and 36°. This historical foundation serves as the basis for the modern notation and inverse functions used today.",
+   "example": "Consider the sine of 18°. Bhaskara II provided exact expressions for such angles. In modern radical form, sin(18°) = (√5 - 1)/4. Calculating this gives (2.236 - 1)/4 ≈ 0.309. Check: This matches the decimal value of sin(18°) on a calculator.",
+   "shortcut": "Remember that the modern word 'sine' is a Latin mistranslation of the Arabic 'jiba', which came from the Sanskrit 'jya'.",
+   "insight": "The evolution of math isn't just about formulas; the transition from chord-based Greek geometry to half-chord Indian sine simplified global calculations.",
+   "trap": "Attributing the discovery of sine solely to European mathematicians; Sir John Herschel only suggested the modern inverse notation (sin⁻¹x) in 1813.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/d34dd4ede31447cf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Siddhantas: The Ancient Indian Root of Trigonometry",
+      "The sine function"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-088",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s02",
+   "title": "Thales and Ship Distances: Similarity in Practice",
+   "gist": "Thales calculated the distance of ships at sea using the proportionality of sides in similar triangles, a principle also found in ancient Indian works.",
+   "core": "Thales (c. 600 B.C.) is credited with solving height and distance problems using the geometric property of similarity. By comparing the ratios of heights and shadows, he determined the height of pyramids. For ships at sea, he utilized the fact that in similar triangles, corresponding sides are proportional. This effectively used the tangent of the sun's altitude or the angle of observation: H/S = h/s = tanθ. Ancient Indian mathematicians similarly utilized similarity to solve practical surveying problems. This geometric foundation eventually evolved into the formal inverse trigonometric functions used to find angles from known side ratios in modern JEE problems.",
+   "formula": "\\frac{H}{S} = \\frac{h}{s} = \\tan \\theta",
+   "example": "A staff of height h = 2 m casts a shadow s = 3 m. A pyramid casts shadow S = 150 m at the same time. Similarity gives H/150 = 2/3, so H = 100 m.",
+   "shortcut": "For similar triangles, 'Height/Base' is constant for a fixed angle. This is the physical meaning of the tan function.",
+   "insight": "Similar triangles allow us to measure the unreachable (like a ship or a star) using small, reachable objects (like a stick).",
+   "trap": "Assuming similarity applies to any two triangles; it only works if all corresponding angles are equal.",
+   "ncert": "NCERT Mathematics XII, 2.3 Properties of Inverse Trigonometric Functions",
+   "figure": {
+    "key": "kit/c82f5d5d24c74ef5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Thales and Ship Distances: Similarity in Practice",
+      "H/S = h/s = tan θ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-089",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Calculus Utility of Inverse Trigonometric Functions",
+   "gist": "Inverse trigonometric functions provide essential definitions for specific integrals and derivatives in calculus and engineering.",
+   "core": "Trigonometric functions are naturally periodic and thus not injective over their entire real domain. To define their inverses, we must restrict their domains to specific intervals where they are bijective (one-one and onto). These inverse functions, such as arcsine and arctangent, are indispensable in integral calculus for solving problems involving rates of change and areas related to circular or periodic motion. They transform algebraic expressions into angular representations, allowing for the integration of functions that otherwise have no elementary algebraic antiderivative. The standard principal value branches ensure that every input maps to a unique, consistent output. This consistency is vital for the uniqueness of solutions in differential equations.",
+   "formula": "\\int \\frac{dx}{\\sqrt{1-x^2}} = \\sin^{-1}x + C",
+   "example": "To find the angle θ whose sine is 0.5, we use θ = sin⁻¹(0.5). In the principal branch [-π/2, π/2], this corresponds to π/6 radians. Check: sin(π/6) = 0.5, which is dimensionless.",
+   "shortcut": "Whenever you see a square root of a difference of squares in a denominator, think of an inverse trigonometric substitution.",
+   "insight": "Think of inverse trig functions as 'unrolling' a circle to find the specific arc length or angle that produced a given linear ratio.",
+   "trap": "Confusing the inverse notation f⁻¹(x) with the reciprocal 1/f(x). They are fundamentally different operations.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/4bdf7ec8df1e9273.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Calculus Utility of Inverse Trigonometric Functions",
+      "∫ dx/(√(1-x²)) = sin⁻¹x + C"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-090",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "The Cosecant Function: Domain and Range",
+   "gist": "The cosecant function maps R – {nπ} to R – (-1, 1), excluding the interior of the unit interval because sin x cannot exceed 1.",
+   "core": "The cosecant function is defined as the reciprocal of the sine function. Since sin x = 0 at integral multiples of π (where x = nπ, n ∈ Z), the cosecant function is undefined at these points. Therefore, its domain is R – {x : x = nπ, n ∈ Z}. Because the absolute value of sine is always less than or equal to 1, its reciprocal, cosec x, must have an absolute value greater than or equal to 1. Consequently, the range of cosecant is (-∞, -1] ∪ [1, ∞), or R – (-1, 1). It never takes values between -1 and 1.",
+   "example": "For x = π/6, sin x = 0.5. Then csc(π/6) = 1/0.5 = 2. For x = π/2, sin x = 1, so csc(π/2) = 1. As x approaches π, csc x tends to infinity. Check: 2 ∈ R - (-1, 1), which is correct.",
+   "shortcut": "The range of csc x is the set of all real numbers y such that |y| ≥ 1.",
+   "insight": "The graph of cosecant consists of U-shaped and n-shaped branches that 'touch' the peaks and valleys of the sine wave.",
+   "trap": "Including 0 or π in the domain. Division by zero is undefined, so csc x has no value at these points.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/778893f643f4a705.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Cosecant Function: Domain and Range",
+      "excluding the interior of the unit interval"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-091",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Notation of Inverse Functions: f⁻¹",
+   "gist": "The unique symbol f⁻¹ denotes the inverse of a one-one and onto function f, mapping the range back to the domain.",
+   "core": "In set theory and functions, if a function f maps set X to set Y (f: X → Y) and is bijective, there exists a unique function g from Y to X. This function g is the inverse of f, denoted specifically as f⁻¹. The primary characteristic is that if f(x) = y, then f⁻¹(y) = x. The domain of f⁻¹ is the range of f, and the range of f⁻¹ is the domain of f. This notation implies a reversal of the mapping process. For trigonometric functions, because they are not naturally bijective, we must apply this notation only after restricting the domain.",
+   "formula": "f(x) = y \\iff f^{-1}(y) = x",
+   "example": "If f(x) = sin x restricted to [-π/2, π/2], and f(π/6) = 0.5, then f⁻¹(0.5) = π/6. The input 0.5 is a ratio; the output π/6 is an angle. Check: f(f⁻¹(0.5)) = 0.5.",
+   "shortcut": "f⁻¹ is a 'reverse machine': it takes the output of the original function and returns the original input.",
+   "insight": "The graph of f⁻¹ is the reflection of the graph of f across the line y = x, so restricting the domain of a trig function is exactly what makes this reflection a function.",
+   "trap": "Treating the -1 in f⁻¹ as an exponent. It is a functional notation, not a power.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/b27f28a92f5a1b4f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Notation of Inverse Functions: f⁻¹",
+      "f(x) = y ⇔ f⁻¹(y) = x"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-092",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "The Self-Inverse Property: (f⁻¹)⁻¹ = f",
+   "gist": "The inverse of an inverse function returns the original function, indicating that the relationship between f and f⁻¹ is symmetric.",
+   "core": "If f is an invertible function with inverse g, then g is also invertible, and its inverse is f. This means g⁻¹ = (f⁻¹)⁻¹ = f. This double-inverse property confirms that the operation of 'inverting' is its own inverse. For this to hold, the function must be a bijection. In the context of inverse trigonometry, this leads to identities like sin(sin⁻¹ x) = x. However, the reverse, sin⁻¹(sin x), only equals x if x is within the restricted principal domain. The property ensures that if we switch the axes twice, we return to the original orientation.",
+   "formula": "(f^{-1})^{-1} = f",
+   "example": "Let f(x) = sin x on [-π/2, π/2]. Its inverse is f⁻¹(x) = sin⁻¹ x. The inverse of sin⁻¹ x must be sin x. Check: If y = sin⁻¹(0.5) = π/6, then sin(y) = sin(π/6) = 0.5.",
+   "shortcut": "Think of the inverse as a reflection; reflecting a point across y = x twice brings it back to its original coordinates.",
+   "insight": "This symmetry is why we call f and f⁻¹ inverse pairs; neither is 'more' original than the other in a strictly mathematical sense.",
+   "trap": "Assuming sin⁻¹(sin x) = x for all real x. It only holds if x ∈ [-π/2, π/2].",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/38bfef18d07ec2ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Self-Inverse Property: (f⁻¹)⁻¹ = f",
+      "(f⁻¹)⁻¹ = f",
+      "The property ensures that if we switch the axes twice"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-093",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Notation: sin⁻¹ vs Arc Sine",
+   "gist": "The inverse sine function is interchangeably called sin⁻¹ or 'arc sine', referring to the arc length on a unit circle.",
+   "core": "The function that reverses the sine mapping is formally denoted as sin⁻¹. Another common and descriptive name is 'arcsin' or the 'arc sine' function. This nomenclature stems from the unit circle where the output of the function is the 'arc' (or angle in radians) whose sine is the given value. While sin⁻¹ is the standard modern notation in NCERT, 'arcsin' is widely used in computer programming and higher mathematics to avoid confusion with exponents. Both refer to the same principal value branch mapping [-1, 1] to [-π/2, π/2].",
+   "formula": "y = \\sin^{-1}x \\iff y = \\text{arcsin } x",
+   "example": "The expression arcsin(1) asks: 'What arc has a sine of 1?' On the unit circle, the y-coordinate is 1 at π/2 radians. Thus, arcsin(1) = π/2. Check: sin(π/2) = 1.",
+   "shortcut": "'Arc' literally means the angle or arc length. So, arc-sin means 'the angle whose sine is...'",
+   "insight": "Using 'arc' reminds us that the output is an angular measure (dimensionless radians), while the input is a ratio.",
+   "trap": "Thinking sin⁻¹ x and arcsin x are two different functions. They are identical in meaning and range.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "inverse-trig/486b6d085e3193be.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Ar2332 · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Ar2332",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arcsin_and_arccos_as_actual_arc_lengths.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-094",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Identity: sin(sin⁻¹ x) = x",
+   "gist": "The composition sin(sin⁻¹ x) always returns x, provided that x lies in the domain [-1, 1].",
+   "core": "The identity sin(sin⁻¹ x) = x is a direct consequence of the definition of an inverse function. Since sin⁻¹ x is the angle θ such that sin θ = x, taking the sine of that angle must yield x. This holds for all x in the domain of sin⁻¹, which is the interval [-1, 1]. Outside this interval, sin⁻¹ x is not defined for real numbers, so the expression becomes invalid. Unlike the reverse composition sin⁻¹(sin x), this identity does not require checking for principal branches because the outer function (sine) accepts any real angle.",
+   "formula": "\\sin(\\sin^{-1} x) = x, \\text{ for } x \\in [-1, 1]",
+   "example": "Evaluate sin(sin⁻¹ 0.8). Since 0.8 is between -1 and 1, the result is simply 0.8. Check: Let θ = sin⁻¹ 0.8, then sin θ = 0.8. Thus, sin(θ) = 0.8.",
+   "shortcut": "If the number is inside the trig function (like sin(sin⁻¹ x)), just 'cancel' them if x is in the valid domain.",
+   "insight": "This is like taking a step forward and a step backward; you end up exactly where you started.",
+   "trap": "Applying this identity when x is outside [-1, 1], such as sin(sin⁻¹ 1.5), which is undefined.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/ddd27e796cc36eaf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Identity: sin(sin⁻¹ x) = x",
+      "sin(sin⁻¹ x) = x, for x ∈ [-1, 1]"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-095",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Graphs of Secant and Inverse Secant",
+   "gist": "The graphs of y = sec x and y = sec⁻¹ x are reflections of each other across y = x, with sec⁻¹ defined on (-∞, -1] ∪ [1, ∞).",
+   "core": "To visualize y = sec⁻¹ x, one must first consider the restricted secant function on the principal branch [0, π] – {π/2}. The graph of secant has a vertical asymptote at x = π/2. Its inverse, sec⁻¹ x, maps the domain R – (-1, 1) back to this principal range. In the graph of sec⁻¹ x, the vertical asymptote of the original function becomes a horizontal asymptote at y = π/2. The 'gap' in the range of secant (the region between -1 and 1) becomes a 'gap' in the domain of sec⁻¹ x. The graph consists of two separate curves that never cross the strip -1 < x < 1.",
+   "example": "Let x = 2. Then y = sec⁻¹(2). We find the angle in [0, π] such that sec y = 2, which means cos y = 0.5. Thus y = π/3. Point (2, π/3) lies on the inverse graph. Check: sec(π/3) = 1/cos(π/3) = 1/0.5 = 2.",
+   "shortcut": "sec⁻¹ x is simply cos⁻¹(1/x). Use this to find values or plot points easily.",
+   "insight": "As x goes to infinity, the angle sec⁻¹ x approaches π/2 from below, mirroring how sec x goes to infinity as x approaches π/2.",
+   "trap": "Forgetting to exclude π/2 from the range. The secant of π/2 is undefined, so the inverse can never output π/2.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "inverse-trig/6c07469cfd08de83.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "John Redden · CC BY-SA 3.0",
+    "licence": "CC BY-SA 3.0",
+    "author": "John Redden",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Secant_Inverse_Function.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-096",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Domain of the Tangent Function: R - {(2n+1)π/2}",
+   "gist": "The tangent function is defined for all real numbers except odd multiples of π/2, where the cosine value becomes zero.",
+   "core": "The tangent function tan x is defined as the ratio of sin x to cos x. In any fraction, the denominator cannot be zero for the function to be defined. Since cos x vanishes at all odd multiples of π/2, specifically at x = (2n + 1)π/2 where n is any integer, these points must be excluded from the domain. Consequently, the domain is R - x : x = (2n + 1)π/2, n ∈ Z. At these excluded points, the graph of y = tan x approaches vertical asymptotes, as the value of the function tends toward positive or negative infinity. This restriction is crucial before defining the inverse tangent function.",
+   "formula": "D_{tan} = \\mathbb{R} - \\{(2n + 1)\\frac{\\pi}{2} : n \\in \\mathbb{Z}\\}",
+   "example": "To check if tan(3π/2) is defined: Here n = 1, so (2(1)+1)π/2 = 3π/2. Since this is an odd multiple of π/2, cos(3π/2) = 0. Thus, tan(3π/2) = sin(3π/2)/0, which is undefined. \nCheck: tan(4.712...) is undefined in radians.",
+   "shortcut": "Tangent's domain excludes the 'zeros' of the cosine function because tan x = sin x / cos x.",
+   "insight": "Think of the unit circle: tan x is the slope of the radius. At π/2 and 3π/2, the radius is vertical, and a vertical line has an undefined slope.",
+   "trap": "Assuming tan x is defined for all real numbers like sin x and cos x. It is not defined at π/2, 3π/2, etc.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/2a299fd0c6d5660f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Domain of the Tangent Function: R - (2n+1)π/2",
+      "where the cosine value becomes zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-097",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Undefined Nature of Tangent at Odd Multiples of π/2",
+   "gist": "Tangent is not defined for any odd multiples of π/2 because the cosine of these angles is zero, leading to division by zero.",
+   "core": "Trigonometric functions are mappings from real numbers to real values. For tan x = sin x / cos x, the output is defined only when the input x does not cause the denominator to vanish. Mathematical odd multiples are expressed as (2n + 1) for any integer n. For x = π/2, 3π/2, 5π/2, and their negative counterparts, the x-coordinate of a point on the unit circle is zero, meaning cos x = 0. Therefore, the tangent ratio becomes 1/0 or -1/0, which is undefined in the real number system. These points create breaks in the continuity of the tangent graph.",
+   "example": "Consider x = -π/2. Here n = -1, as (2(-1)+1)π/2 = -π/2. At this point, cos(-π/2) = 0. Because we cannot divide by zero, tan(-π/2) has no real value. \nCheck: tan(-90°) is undefined.",
+   "shortcut": "Odd multiples of 90 degrees (π/2, 270°, 450°...) always make tan x undefined.",
+   "insight": "As x approaches π/2 from the left, tan x grows without bound (+∞). From the right, it falls without bound (-∞). The 'jump' occurs at the undefined point.",
+   "trap": "Confusing odd multiples (2n+1)π/2 with integral multiples nπ. Tangent is zero at nπ, but undefined at (2n+1)π/2.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/6c767e8bc494b174.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Undefined Nature of Tangent at Odd Multiples of π/2",
+      "Tangent is not defined for any odd multiples of π/2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-itf-v3-098",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subtopic_id": "jee-math-12-inverse-trigonometric-functions-s01",
+   "title": "Principal Value Branch of tan⁻¹: R → (-π/2, π/2)",
+   "gist": "The inverse tangent function maps the set of all real numbers to the open interval (-π/2, π/2), its principal value branch.",
+   "core": "To define the inverse of the tangent function, we must restrict its domain so it becomes one-one and onto. While any interval like (π/2, 3π/2) would work, the standard convention is to use (-π/2, π/2) as the range of the inverse function. This specific interval is known as the principal value branch. Unlike sin⁻¹ and cos⁻¹, the range of tan⁻¹ uses open brackets because the tangent function is undefined exactly at -π/2 and π/2. Thus, for any real number x, y = tan⁻¹ x implies tan y = x, where y must lie strictly between -π/2 and π/2.",
+   "example": "Find the principal value of tan⁻¹(-1). \nLet tan⁻¹(-1) = y. \nThen tan y = -1. \nIn the interval (-π/2, π/2), tan(-π/4) = -1. \nThus, y = -π/4. \nCheck: -π/4 is approximately -0.785, which is within (-1.57, 1.57).",
+   "shortcut": "Range of tan⁻¹ is the same as sin⁻¹ but with open brackets: (-π/2, π/2).",
+   "insight": "The function tan⁻¹ x takes any real input from -∞ to +∞ and 'squeezes' it into a small window of angles between -90° and +90°.",
+   "trap": "Using closed brackets [-π/2, π/2] for tan⁻¹. It must be open because tangent isn't defined at the endpoints.",
+   "ncert": "NCERT Mathematics XII, 2.2 Basic Concepts",
+   "figure": {
+    "key": "kit/0fce5e91990df0dd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Principal Value Branch of tan⁻¹: R → (-π/2, π/2)",
+      "y = tan⁻¹ x implies tan y = x"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-itf-v3-080": {
+   "family": "flow",
+   "steps": [
+    "Simplifying tan⁻¹(cosx/(1-sinx)) using half-angles",
+    "tan⁻¹((cos x)/(1-sin x)) = π/4 + x/2",
+    "The result π/4 + x/2 is valid only for -π/2 < x < 3π/2"
+   ]
+  },
+  "wc-math12-itf-v3-081": {
+   "family": "flow",
+   "steps": [
+    "Addition property for sin⁻¹x and sin⁻¹y",
+    "sin⁻¹x + sin⁻¹y = sin⁻¹(x√(1-y²) + y√(1-x²))"
+   ]
+  },
+  "wc-math12-itf-v3-082": {
+   "family": "timeline",
+   "points": [
+    {
+     "time": 476,
+     "label": "Aryabhata"
+    },
+    {
+     "time": 598,
+     "label": "Brahmagupta"
+    }
+   ],
+   "caption": "Timeline of early Indian trigonometric pioneers"
+  },
+  "wc-math12-itf-v3-083": {
+   "family": "flow",
+   "steps": [
+    "Bhaskara I and angles exceeding 90 degrees",
+    "The focus was on practical computation for planetary motion"
+   ]
+  },
+  "wc-math12-itf-v3-084": {
+   "family": "flow",
+   "steps": [
+    "The Yuktibhasa and the expansion of sin(A + B)",
+    "sin(A + B) = sin A cos B + cos A sin B"
+   ]
+  },
+  "wc-math12-itf-v3-085": {
+   "family": "flow",
+   "steps": [
+    "Bhaskara II and exact values for specific angles",
+    "sin 18° = (√5-1)/4"
+   ]
+  },
+  "wc-math12-itf-v3-086": {
+   "family": "photo"
+  },
+  "wc-math12-itf-v3-087": {
+   "family": "flow",
+   "steps": [
+    "Siddhantas: The Ancient Indian Root of Trigonometry",
+    "The sine function"
+   ]
+  },
+  "wc-math12-itf-v3-088": {
+   "family": "flow",
+   "steps": [
+    "Thales and Ship Distances: Similarity in Practice",
+    "H/S = h/s = tan θ"
+   ]
+  },
+  "wc-math12-itf-v3-089": {
+   "family": "flow",
+   "steps": [
+    "Calculus Utility of Inverse Trigonometric Functions",
+    "∫ dx/(√(1-x²)) = sin⁻¹x + C"
+   ]
+  },
+  "wc-math12-itf-v3-090": {
+   "family": "flow",
+   "steps": [
+    "The Cosecant Function: Domain and Range",
+    "excluding the interior of the unit interval"
+   ]
+  },
+  "wc-math12-itf-v3-091": {
+   "family": "flow",
+   "steps": [
+    "Notation of Inverse Functions: f⁻¹",
+    "f(x) = y ⇔ f⁻¹(y) = x"
+   ]
+  },
+  "wc-math12-itf-v3-092": {
+   "family": "flow",
+   "steps": [
+    "The Self-Inverse Property: (f⁻¹)⁻¹ = f",
+    "(f⁻¹)⁻¹ = f",
+    "The property ensures that if we switch the axes twice"
+   ]
+  },
+  "wc-math12-itf-v3-093": {
+   "family": "photo"
+  },
+  "wc-math12-itf-v3-094": {
+   "family": "flow",
+   "steps": [
+    "Identity: sin(sin⁻¹ x) = x",
+    "sin(sin⁻¹ x) = x, for x ∈ [-1, 1]"
+   ]
+  },
+  "wc-math12-itf-v3-095": {
+   "family": "photo"
+  },
+  "wc-math12-itf-v3-096": {
+   "family": "flow",
+   "steps": [
+    "Domain of the Tangent Function: R - (2n+1)π/2",
+    "where the cosine value becomes zero"
+   ]
+  },
+  "wc-math12-itf-v3-097": {
+   "family": "flow",
+   "steps": [
+    "Undefined Nature of Tangent at Odd Multiples of π/2",
+    "Tangent is not defined for any odd multiples of π/2"
+   ]
+  },
+  "wc-math12-itf-v3-098": {
+   "family": "flow",
+   "steps": [
+    "Principal Value Branch of tan⁻¹: R → (-π/2, π/2)",
+    "y = tan⁻¹ x implies tan y = x"
+   ]
+  }
+ }
+}

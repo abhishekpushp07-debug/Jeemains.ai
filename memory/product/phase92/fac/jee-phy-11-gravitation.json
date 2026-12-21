@@ -1,0 +1,1594 @@
+{
+ "at": "2026-12-21T05:10:02.415244+00:00",
+ "chapter": "jee-phy-11-gravitation",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-gravitation",
+  "cards": 56,
+  "clusters": 56,
+  "skipped_by_model": 3,
+  "traps": 3,
+  "traps_verified": 5,
+  "traps_unresolved": 5,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "F⃗₁₂ = −F⃗₂₁ [teaches]: Does not teach central condition; only states 3rd law",
+   "Fnet = Σ F⃗ᵢ [this_anchor]: Defines superposition, completely distinct from medium independence",
+   "Outer shells exert no F [this_anchor]: Describes the shell theorem explicitly",
+   "g varies linearly with r [correct/teaches]: Lacks the needed condition of a uniform solid sphere",
+   "Total E = 0: Escape state [this_anchor]: Describes escape state, fundamentally opposite of bound system",
+   "E < 0 implies bound orbit [this_anchor]: Defines a bound system, better under that anchor",
+   "vₑ = √(2GM/R) [teaches]: Pure substitution step of the anchor formula",
+   "v ∝ 1/√r [teaches]: Pure algebra restatement of the anchor formula",
+   "T ∝ r³/² [this_anchor/teaches]: Belongs to Kepler's third law anchor",
+   "Surface T ≈ 85 minutes [this_anchor]: Specific value for surface period anchor",
+   "K = |U| / 2 [this_anchor]: Fact perfectly matches the ratio anchor",
+   "E = −K [this_anchor]: Fact belongs under the ratio anchor",
+   "E ≥ 0 implies escape [this_anchor]: Specific anchor for E >= 0 exists",
+   "E is negative → bound [this_anchor]: Fact is about total energy E being negative, better under Bound System",
+   "Gravity is not shielded [this_anchor]: Shielding relates to medium independence, not superposition",
+   "T ∝ a^(1.5) [teaches]: pure algebra restatement",
+   "Unit: N·m/rad [correct/teaches]: implies unit of torque is Nm/rad",
+   "τ_gravity = κθ [correct/teaches]: lacks equilibrium condition"
+  ],
+  "lint_examples": [
+   "a = g/n² at distance nR: ascii_subscript",
+   "Uses center-to-center r: label_tile",
+   "Perp. components cancel: abbrev",
+   "Uses r from center: label_tile",
+   "ANCHOR G = 6.67 × 10⁻¹¹: worked_calc",
+   "Independent of test mass m: label_tile",
+   "Assumes spherical Earth: label_tile",
+   "h = RE → g' = 1/4 g: ascii_subscript",
+   "Condition: h << RE: ascii_subscript",
+   "Δg/g % = −(2h/RE) × 100: ascii_subscript",
+   "d = RE gives g = 0: ascii_subscript",
+   "gmax = (G ME)/RE²: ascii_subscript",
+   "Valid for large distances: label_tile",
+   "Refers Earth to point mass: label_tile",
+   "Zero PE → force is zero: ascii_subscript",
+   "Assumes constant g: label_tile",
+   "Sum of every unique pair: label_tile",
+   "Work to assemble system: label_tile",
+   "Independent of projectile m: label_tile",
+   "Any direction away works: label_tile",
+   "Earth's escape speed: label_tile",
+   "vₑ, moon ≈ 2.3 km/s: mixed_subscript",
+   "v_thermal > vₑ: mixed_subscript",
+   "State of free fall: label_tile",
+   "Independent of satellite m: label_tile",
+   "Independent of satellite m: label_tile",
+   "Fastest orbital period: label_tile",
+   "Negative E indicates binding: label_tile",
+   "Valid for point masses: label_tile",
+   "ANCHOR τ⃗ = r⃗ × F⃗ = 0: worked_calc",
+   "Pairs act independently: label_tile",
+   "Max g is at r = RE: ascii_subscript",
+   "dA/dt is constant: ascii_subscript",
+   "dA/dt = L / (2m): ascii_subscript",
+   "Unique to central mass: label_tile"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 10,
+   "fact_label_tile": 20,
+   "fact_abbrev": 1,
+   "anchor_worked_calc": 2,
+   "fact_mixed_subscript": 2
+  },
+  "reject": {
+   "under_2_after_lint": 14,
+   "anchor_fit": 1,
+   "number_not_in_source": 1,
+   "tile_fit": 6,
+   "under_2_after_gates": 6,
+   "quote_not_verbatim": 9,
+   "verifier_teaches": 8,
+   "verifier_this_anchor": 11,
+   "verifier_correct": 3,
+   "under_2_after_verify": 9
+  },
+  "trap_sources": {
+   "writer": 2,
+   "card": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-g-v3-009",
+    "fact": "g varies linearly with r",
+    "quote": "Inside a uniform planet, g varies directly with distance from the centre: g(r) = g₀ (r/RE).",
+    "why": "Lacks the needed condition of a uniform solid sphere"
+   },
+   {
+    "card": "wc-phy11-g-v3-058",
+    "fact": "Unit: N·m/rad",
+    "quote": "The torsion constant κ = τ/θ = 2 × 10⁻⁸ / 0.1 = 2 × 10⁻⁷ N m/rad.",
+    "why": "implies unit of torque is Nm/rad"
+   },
+   {
+    "card": "wc-phy11-g-v3-058",
+    "fact": "τ_gravity = κθ",
+    "quote": "In equilibrium, the gravitational torque (G M m L / d²) equals κθ.",
+    "why": "lacks equilibrium condition"
+   }
+  ],
+  "cards_already_used": 0,
+  "drafted_sets": 26,
+  "traps_proposed": 5,
+  "verified_sets": 17,
+  "qa": 1,
+  "accepted_sets": 17,
+  "spent": 0.4158,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-g-v3-002",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Central Force",
+    "level": 25,
+    "why": "Determines the direction of gravitational attraction and angular momentum conservation."
+   },
+   "level": 25,
+   "level_reason": "Fundamental vector property of gravity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-002.f1",
+     "text": "Acts along line of centers",
+     "peek": "Gravitational force acts exclusively along the straight line connecting the centers of the two masses",
+     "level": 20,
+     "level_reason": "Definition of a central force.",
+     "type": "condition",
+     "source_quote": "Gravitational force acts exclusively along the straight line connecting the centers of the two interacting masses.",
+     "source_card_id": "wc-phy11-g-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states necessary defining property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-002.f2",
+     "text": "Torque about center is 0",
+     "peek": "Because the force is radial, it cannot produce torque about the center of attraction",
+     "level": 55,
+     "level_reason": "Links central forces to rotational mechanics (JEE-relevant).",
+     "type": "consequence",
+     "source_quote": "Because the force is radial (along the line of centers), it cannot produce torque about the center of attraction",
+     "source_card_id": "wc-phy11-g-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States consequence of central force"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-g-v3-044",
+      "correction": "While central force changes linear momentum (p), it cannot change angular momentum (L)."
+     }
+    }
+   ],
+   "lookalike_key": "gravity_vectors",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-002"
+   ],
+   "source_quotes": [
+    "Gravitational force acts exclusively along the straight line connecting the centers of the two interacting masses.",
+    "Because the force is radial (along the line of centers), it cannot produce torque about the center of attraction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the direction of gravitational attraction and angular momentum conservation."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-003",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Independence of Medium",
+    "level": 20,
+    "why": "Gravity remains constant regardless of intervening materials, unlike electric forces."
+   },
+   "level": 20,
+   "level_reason": "Conceptual foundation of the 'Universal' nature of gravity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-003.f1",
+     "text": "G is same in all media",
+     "peek": "The gravitational constant G is independent of the surrounding medium or intervening bodies",
+     "level": 15,
+     "level_reason": "Core distinction between gravity and electromagnetism.",
+     "type": "condition",
+     "source_quote": "the gravitational force between two masses remains identical regardless of what lies between them.",
+     "source_card_id": "wc-phy11-g-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains independence perfectly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-003.f2",
+     "text": "No screening effect",
+     "peek": "Placing a heavy object between two masses does not block their gravitational attraction",
+     "level": 40,
+     "level_reason": "Clarifies a common conceptual trap regarding 'blocking' gravity.",
+     "type": "condition",
+     "source_quote": "If you place a lead shield, water, or a vacuum between two masses, the force G m₁m₂ / r² does not change.",
+     "source_card_id": "wc-phy11-g-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful conceptual clarification"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-003"
+   ],
+   "source_quotes": [
+    "the gravitational force between two masses remains identical regardless of what lies between them.",
+    "If you place a lead shield, water, or a vacuum between two masses, the force G m₁m₂ / r² does not change."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Gravity remains constant regardless of intervening materials, unlike electric forces."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-014",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Shell Theorem",
+    "level": 55,
+    "why": "Inside a uniform hollow spherical shell, the gravitational forces from all parts of the shell perfectly cancel out at every point."
+   },
+   "level": 55,
+   "level_reason": "Concept involving vector cancellation and geometric symmetry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-014.f1",
+     "text": "Inside shell: g = 0",
+     "peek": "Inside a uniform hollow spherical shell, the gravitational field is zero at every point.",
+     "level": 40,
+     "level_reason": "Primary result of the theorem for interior points.",
+     "type": "consequence",
+     "source_quote": "Inside a shell, g = 0. Outside a shell, it acts like a point mass at the center.",
+     "source_card_id": "wc-phy11-g-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states field result inside shell"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-g-v3-025",
+      "correction": "Gravity is zero at EVERY point inside a hollow uniform shell, not just the center."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-014.f2",
+     "text": "Needs uniform density",
+     "peek": "The shell theorem strictly requires the shell to be spherically symmetric and uniform in density.",
+     "level": 60,
+     "level_reason": "Advanced constraint on the symmetry required for cancellation.",
+     "type": "condition",
+     "source_quote": "It strictly requires the shell to be spherically symmetric and uniform in density.",
+     "source_card_id": "wc-phy11-g-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States necessary condition for theorem"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-014"
+   ],
+   "source_quotes": [
+    "Inside a shell, g = 0. Outside a shell, it acts like a point mass at the center.",
+    "It strictly requires the shell to be spherically symmetric and uniform in density."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Inside a uniform hollow spherical shell, the gravitational forces from all parts of the shell perfectly cancel out at every point."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-017",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Conservative Force",
+    "level": 40,
+    "why": "Gravitational force is conservative, meaning work done against it depends only on the start and end points, not the path."
+   },
+   "level": 40,
+   "level_reason": "Conceptual foundation for potential energy and work-energy theorem.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-017.f1",
+     "text": "Work is path-independent",
+     "peek": "The work done in moving a mass between two points is independent of the trajectory taken.",
+     "level": 35,
+     "level_reason": "Definition of a conservative field.",
+     "type": "consequence",
+     "source_quote": "the work done in moving a mass between two points is independent of the trajectory taken.",
+     "source_card_id": "wc-phy11-g-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches fundamental primary definition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-017.f2",
+     "text": "Closed-loop work is zero",
+     "peek": "For a conservative central force, no net work is done over a complete closed loop.",
+     "level": 50,
+     "level_reason": "Mathematical property of conservative vector fields.",
+     "type": "consequence",
+     "source_quote": "If a force depends only on the distance from a center (central force), it is conservative. No closed-loop work is done.",
+     "source_card_id": "wc-phy11-g-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches valid closed-loop property"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-017"
+   ],
+   "source_quotes": [
+    "the work done in moving a mass between two points is independent of the trajectory taken.",
+    "If a force depends only on the distance from a center (central force), it is conservative. No closed-loop work is done."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Gravitational force is conservative, meaning work done against it depends only on the start and end points, not the path."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-022",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔU = mgh",
+    "level": 20,
+    "why": "Approximates gravitational potential energy changes near a planet's surface for small heights."
+   },
+   "level": 20,
+   "level_reason": "Basic energy formula used throughout introductory physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-022.f1",
+     "text": "Valid for h << Rₑ",
+     "peek": "The formula is an approximation for small heights where h is much less than the Earth's radius.",
+     "level": 15,
+     "level_reason": "Fundamental approximation condition for high school mechanics.",
+     "type": "condition",
+     "source_quote": "For small heights h << Rₑ, the change in potential energy simplifies to the familiar linear formula mgh.",
+     "source_card_id": "wc-phy11-g-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-022.f2",
+     "text": "Fails for h ≈ Rₑ",
+     "peek": "For heights comparable to the Earth's radius, the mgh approximation fails significantly.",
+     "level": 40,
+     "level_reason": "Focuses on the limits of the approximation's validity.",
+     "type": "consequence",
+     "source_quote": "For heights comparable to Earth's radius, this approximation fails significantly.",
+     "source_card_id": "wc-phy11-g-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "grav-pe",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-022"
+   ],
+   "source_quotes": [
+    "For small heights h << Rₑ, the change in potential energy simplifies to the familiar linear formula mgh.",
+    "For heights comparable to Earth's radius, this approximation fails significantly."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Approximates gravitational potential energy changes near a planet's surface for small heights."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-025",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "E ≥ 0",
+    "level": 35,
+    "why": "The energy condition required for an object to escape to infinity."
+   },
+   "level": 35,
+   "level_reason": "Core energy conservation principle applied to gravitation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-025.f1",
+     "text": "Total energy E = K + U",
+     "peek": "An object escapes if its total mechanical energy (Kinetic + Potential) is zero or positive relative to infinity.",
+     "level": 30,
+     "level_reason": "Fundamental definition of total mechanical energy.",
+     "type": "other",
+     "source_quote": "An object escapes if its total mechanical energy (Kinetic + Potential) is zero or positive relative to infinity.",
+     "source_card_id": "wc-phy11-g-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-025.f2",
+     "text": "U = 0 at infinity",
+     "peek": "At an infinite distance, the gravitational potential energy is defined as zero.",
+     "level": 25,
+     "level_reason": "Establishes the reference point for gravitational potential energy.",
+     "type": "value",
+     "source_quote": "At infinity, potential energy is defined as zero.",
+     "source_card_id": "wc-phy11-g-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "energy-bounds",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-025"
+   ],
+   "source_quotes": [
+    "An object escapes if its total mechanical energy (Kinetic + Potential) is zero or positive relative to infinity.",
+    "At infinity, potential energy is defined as zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The energy condition required for an object to escape to infinity."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-033",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T₀ = 2π√(RE/g)",
+    "level": 30,
+    "why": "Defines the fundamental minimum period for any satellite orbiting close to Earth's surface."
+   },
+   "level": 30,
+   "level_reason": "Foundational satellite concept involving surface limits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-033.f1",
+     "text": "T₀ ≈ 85 minutes",
+     "peek": "A satellite orbiting very close to the Earth's surface (h ≈ 0) has a period of approximately 85 minutes",
+     "level": 25,
+     "level_reason": "Standard introductory value for Low Earth Orbit baseline.",
+     "type": "value",
+     "source_quote": "approximate (RE + h) as RE. The orbital velocity becomes v₀ = √(GME/RE) = √(gRE). Similarly, the period T₀ = 2π√(RE/g)",
+     "source_card_id": "wc-phy11-g-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-033.f2",
+     "text": "v₀ ≈ 8 km/s",
+     "peek": "Orbital velocity near Earth's surface is approximately 8 km/s",
+     "level": 30,
+     "level_reason": "Key baseline value for surface-level orbital speed.",
+     "type": "value",
+     "source_quote": "For h << RE, remember T ≈ 85 mins and v ≈ 8 km/s as your 'baseline' values for Earth",
+     "source_card_id": "wc-phy11-g-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-033.f3",
+     "text": "Condition: h ≪ RE",
+     "peek": "The T₀ formula is an approximation valid only when satellite height is negligible compared to Earth's radius",
+     "level": 45,
+     "level_reason": "Crucial validity limit to avoid misapplication in high orbits.",
+     "type": "condition",
+     "source_quote": "When a satellite's height h is much smaller than the Earth's radius RE, we can approximate (RE + h) as RE",
+     "source_card_id": "wc-phy11-g-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "satellite-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-033"
+   ],
+   "source_quotes": [
+    "approximate (RE + h) as RE. The orbital velocity becomes v₀ = √(GME/RE) = √(gRE). Similarly, the period T₀ = 2π√(RE/g)",
+    "For h << RE, remember T ≈ 85 mins and v ≈ 8 km/s as your 'baseline' values for Earth",
+    "When a satellite's height h is much smaller than the Earth's radius RE, we can approximate (RE + h) as RE"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the fundamental minimum period for any satellite orbiting close to Earth's surface."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-034",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "K = GMm / [2(RE + h)]",
+    "level": 35,
+    "why": "Determines the orbital speed required to maintain a stable circular path at a specific altitude."
+   },
+   "level": 35,
+   "level_reason": "Basic orbital energy mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-034.f1",
+     "text": "Energy is always positive",
+     "peek": "Kinetic energy for a satellite is always positive as it depends on mass and squared speed",
+     "level": 15,
+     "level_reason": "Basic property of kinetic energy.",
+     "type": "other",
+     "source_quote": "This energy is always positive because mass and squared speed are positive quantities",
+     "source_card_id": "wc-phy11-g-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Kinetic energy is strictly positive"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-034.f2",
+     "text": "Independent of launch θ",
+     "peek": "The required kinetic energy for a circular orbit depends on altitude, not the direction of launch",
+     "level": 55,
+     "level_reason": "Counter-intuitive conceptual point for students.",
+     "type": "condition",
+     "source_quote": "It depends only on the mass of the central body and the orbital radius, not on the satellite's launch direction",
+     "source_card_id": "wc-phy11-g-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Orbital energy ignores launch angle"
+     }
+    }
+   ],
+   "lookalike_key": "orbital-energies",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-034"
+   ],
+   "source_quotes": [
+    "This energy is always positive because mass and squared speed are positive quantities",
+    "It depends only on the mass of the central body and the orbital radius, not on the satellite's launch direction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the orbital speed required to maintain a stable circular path at a specific altitude."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-037",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "K : U : E = 1 : −2 : −1",
+    "level": 50,
+    "why": "The fixed ratio between kinetic, potential, and total energy in circular orbits."
+   },
+   "level": 50,
+   "level_reason": "Numerical relationships used in JEE for rapid calculation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-037.f1",
+     "text": "|U| = 2K",
+     "peek": "For any stable circular orbit, the magnitude of potential energy is exactly twice the kinetic energy",
+     "level": 40,
+     "level_reason": "Crucial proportionality for fast problem-solving.",
+     "type": "consequence",
+     "source_quote": "For any satellite in a stable circular orbit, the magnitude of potential energy |U| is exactly twice the kinetic energy K",
+     "source_card_id": "wc-phy11-g-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the ratio component directly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-037.f2",
+     "text": "Unique to 1/r² force",
+     "peek": "These specific energy proportions are unique to systems governed by the inverse-square force law",
+     "level": 60,
+     "level_reason": "Academic depth regarding the origin of the virial theorem ratios.",
+     "type": "condition",
+     "source_quote": "These proportions are unique to the 1/r² force law and circular paths",
+     "source_card_id": "wc-phy11-g-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important condition for the ratio"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-g-v3-022",
+      "correction": "The 1:-2:-1 ratio applies only to the 1/r² gravitational field, not to the local mgh approximation."
+     }
+    }
+   ],
+   "lookalike_key": "orbital-energies",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-037"
+   ],
+   "source_quotes": [
+    "For any satellite in a stable circular orbit, the magnitude of potential energy |U| is exactly twice the kinetic energy K",
+    "These proportions are unique to the 1/r² force law and circular paths"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The fixed ratio between kinetic, potential, and total energy in circular orbits."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-041",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W = GMm/2 (1/r₁ − 1/r₂)",
+    "level": 55,
+    "why": "Calculates the work required to transfer a satellite between two circular orbits."
+   },
+   "level": 55,
+   "level_reason": "Intermediate application of energy formulas for orbit transitions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-041.f1",
+     "text": "W > 0 for r₂ > r₁",
+     "peek": "Lifting a satellite to a higher orbit requires positive work (energy input)",
+     "level": 30,
+     "level_reason": "Sign convention for energy input/output.",
+     "type": "condition",
+     "source_quote": "If r₂ > r₁, ΔE is positive, meaning energy must be supplied by the engines",
+     "source_card_id": "wc-phy11-g-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches sign condition for work"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-041.f2",
+     "text": "Includes ΔK and ΔU",
+     "peek": "Orbit transfer work must account for the changes in both Potential and Kinetic energy",
+     "level": 60,
+     "level_reason": "Highlights a common student error of ignoring kinetic energy change.",
+     "type": "other",
+     "source_quote": "potential energy increases (becomes less negative) while the kinetic energy decreases",
+     "source_card_id": "wc-phy11-g-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Work is change in total energy"
+     }
+    }
+   ],
+   "lookalike_key": "orbital-transfer",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-041"
+   ],
+   "source_quotes": [
+    "If r₂ > r₁, ΔE is positive, meaning energy must be supplied by the engines",
+    "potential energy increases (becomes less negative) while the kinetic energy decreases"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the work required to transfer a satellite between two circular orbits."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-043",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "L⃗ = r⃗ × p⃗ = constant",
+    "level": 50,
+    "why": "Gravity is a central force, so angular momentum is conserved in all orbital motion."
+   },
+   "level": 50,
+   "level_reason": "Fundamental law for non-circular (elliptical) orbit analysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-043.f1",
+     "text": "Net torque is zero",
+     "peek": "Since gravity acts along the position vector, no torque is exerted on the satellite",
+     "level": 45,
+     "level_reason": "The mechanical reason for angular momentum conservation.",
+     "type": "cause",
+     "source_quote": "Since the force vector and the position vector are collinear, the torque (τ = r × F) is zero",
+     "source_card_id": "wc-phy11-g-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides condition for L conservation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-043.f2",
+     "text": "r₁v₁ sinθ₁ = r₂v₂ sinθ₂",
+     "peek": "Angular momentum conservation relates radius, speed, and angle at any two points in an orbit",
+     "level": 55,
+     "level_reason": "Practical formula for varying speed in ellipses.",
+     "type": "consequence",
+     "source_quote": "For any two points in an elliptical orbit: r₁v₁ sinθ₁ = r₂v₂ sinθ₂",
+     "source_card_id": "wc-phy11-g-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct consequence of L conservation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-043.f3",
+     "text": "r₁v₁ = r₂v₂ at axes",
+     "peek": "At apogee and perigee, the velocity is perpendicular to the radius, simplifying L conservation",
+     "level": 40,
+     "level_reason": "Essential simplification for perigee/apogee calculations.",
+     "type": "condition",
+     "source_quote": "At perigee/apogee, θ = 90°, so r₁v₁ = r₂v₂",
+     "source_card_id": "wc-phy11-g-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches perigee/apogee specific relation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-043.f4",
+     "text": "Motion is in a fixed plane",
+     "peek": "The conservation of angular momentum vector constrains the satellite to a constant orbital plane",
+     "level": 65,
+     "level_reason": "Geometric consequence of the vector nature of L.",
+     "type": "consequence",
+     "source_quote": "This conservation implies that the satellite's motion is restricted to a fixed plane in space",
+     "source_card_id": "wc-phy11-g-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches geometrical consequence on orbit"
+     }
+    }
+   ],
+   "lookalike_key": "kepler-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-043"
+   ],
+   "source_quotes": [
+    "Since the force vector and the position vector are collinear, the torque (τ = r × F) is zero",
+    "For any two points in an elliptical orbit: r₁v₁ sinθ₁ = r₂v₂ sinθ₂",
+    "At perigee/apogee, θ = 90°, so r₁v₁ = r₂v₂",
+    "This conservation implies that the satellite's motion is restricted to a fixed plane in space"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Gravity is a central force, so angular momentum is conserved in all orbital motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-044",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "p⃗ = mv⃗",
+    "level": 30,
+    "why": "Linear momentum is a vector; it's conserved only if the net external force is zero."
+   },
+   "level": 30,
+   "level_reason": "Introduces vector nature of momentum in circular motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-044.f1",
+     "text": "F⃗g changes direction of v⃗",
+     "peek": "Even if speed v is constant, the direction of velocity changes continuously, so p⃗ changes.",
+     "level": 40,
+     "level_reason": "Understanding that direction change implies momentum change.",
+     "type": "cause",
+     "source_quote": "direction of velocity changes continuously, meaning the momentum vector p is always changing.",
+     "source_card_id": "wc-phy11-g-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains mechanism of momentum change"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-044.f2",
+     "text": "(dp⃗)/dt = F⃗g ≠ 0",
+     "peek": "The rate of change of momentum equals the gravitational force acting on the satellite.",
+     "level": 30,
+     "level_reason": "Relating Newtons second law to orbital motion.",
+     "type": "condition",
+     "source_quote": "The force causes a centripetal acceleration, continuously turning the momentum vector toward the Earth's center.",
+     "source_card_id": "wc-phy11-g-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mathematical statement of non-conservation"
+     }
+    }
+   ],
+   "lookalike_key": "momentum-conservation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-044"
+   ],
+   "source_quotes": [
+    "direction of velocity changes continuously, meaning the momentum vector p is always changing.",
+    "The force causes a centripetal acceleration, continuously turning the momentum vector toward the Earth's center."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Linear momentum is a vector; it's conserved only if the net external force is zero."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-045",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B.E. = (GMₑm)/2r",
+    "level": 40,
+    "why": "Measures the energy required to remove a satellite from its orbit to infinity."
+   },
+   "level": 40,
+   "level_reason": "Core energetics of orbital mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-045.f1",
+     "text": "B.E. = −E",
+     "peek": "Binding energy is defined as the negative of the total mechanical energy E.",
+     "level": 20,
+     "level_reason": "Basic definition of binding energy.",
+     "type": "other",
+     "source_quote": "Binding energy is the negative of the total mechanical energy",
+     "source_card_id": "wc-phy11-g-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the relation between binding energy and total energy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-045.f2",
+     "text": "B.E. = Kinetic Energy",
+     "peek": "In a circular orbit, the binding energy is numerically equal to the kinetic energy.",
+     "level": 45,
+     "level_reason": "Relationship between different energy components in orbit.",
+     "type": "value",
+     "source_quote": "In circular orbits: B.E. = Kinetic Energy = Half of Potential Energy Magnitude.",
+     "source_card_id": "wc-phy11-g-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the relation between binding energy and kinetic energy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-045.f3",
+     "text": "B.E. = 0 at escape",
+     "peek": "Binding energy is zero for a satellite that has reached escape velocity.",
+     "level": 50,
+     "level_reason": "Limit condition for escaping gravitational influence.",
+     "type": "condition",
+     "source_quote": "This energy is zero for a satellite that has just escaped.",
+     "source_card_id": "wc-phy11-g-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition for zero binding energy"
+     }
+    }
+   ],
+   "lookalike_key": "gravitational-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-045"
+   ],
+   "source_quotes": [
+    "Binding energy is the negative of the total mechanical energy",
+    "In circular orbits: B.E. = Kinetic Energy = Half of Potential Energy Magnitude.",
+    "This energy is zero for a satellite that has just escaped."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures the energy required to remove a satellite from its orbit to infinity."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-046",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = G m₁m₂ / r²",
+    "level": 15,
+    "why": "The universal law describing gravitational attraction between any two masses."
+   },
+   "level": 15,
+   "level_reason": "Foundational physics law for Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-046.f1",
+     "text": "F ∝ 1/r²",
+     "peek": "Gravitational force follows an inverse square law relative to distance.",
+     "level": 10,
+     "level_reason": "Fundamental proportional relationship.",
+     "type": "other",
+     "source_quote": "inversely proportional to the square of the distance (r) between their centers.",
+     "source_card_id": "wc-phy11-g-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the inverse square dependence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-046.f2",
+     "text": "r is center to center",
+     "peek": "Distance r must be measured between the centers of the spheres, not surfaces.",
+     "level": 25,
+     "level_reason": "Crucial geometric definition to avoid common traps.",
+     "type": "condition",
+     "source_quote": "for spherical bodies, we measure distance from the center.",
+     "source_card_id": "wc-phy11-g-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how distance r is measured"
+     }
+    }
+   ],
+   "lookalike_key": "inverse-square-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-046"
+   ],
+   "source_quotes": [
+    "inversely proportional to the square of the distance (r) between their centers.",
+    "for spherical bodies, we measure distance from the center."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The universal law describing gravitational attraction between any two masses."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-050",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "g(d) = g (1 − d/RE)",
+    "level": 35,
+    "why": "Describes how acceleration due to gravity decreases linearly with depth."
+   },
+   "level": 35,
+   "level_reason": "Standard variation of g formula application.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-050.f1",
+     "text": "g(d) = 0 at center",
+     "peek": "Gravity decreases linearly with depth, reaching zero at the Earth's center.",
+     "level": 20,
+     "level_reason": "Simple outcome of the linear formula.",
+     "type": "value",
+     "source_quote": "acceleration due to gravity decreases linearly with depth, reaching zero at the center.",
+     "source_card_id": "wc-phy11-g-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the value of gravity at the center"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-050.f2",
+     "text": "g ∝ distance from center",
+     "peek": "Inside a uniform Earth, gravity is directly proportional to the radius r.",
+     "level": 45,
+     "level_reason": "Physical insight into field variation inside a sphere.",
+     "type": "other",
+     "source_quote": "gravity inside a uniform Earth is directly proportional to the distance from the center.",
+     "source_card_id": "wc-phy11-g-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the proportionality inside the Earth"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-050.f3",
+     "text": "No factor 2 in depth",
+     "peek": "Unlike the height approximation (2h/R), the depth formula is g(1 - d/R).",
+     "level": 50,
+     "level_reason": "Distinguishing from the height formula approximation.",
+     "type": "other",
+     "source_quote": "Using the factor 2d/RE by confusing it with the height approximation; the depth formula has no '2'.",
+     "source_card_id": "wc-phy11-g-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies a common formula confusion"
+     }
+    }
+   ],
+   "lookalike_key": "variation-of-g",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-050"
+   ],
+   "source_quotes": [
+    "acceleration due to gravity decreases linearly with depth, reaching zero at the center.",
+    "gravity inside a uniform Earth is directly proportional to the distance from the center.",
+    "Using the factor 2d/RE by confusing it with the height approximation; the depth formula has no '2'."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how acceleration due to gravity decreases linearly with depth."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-051",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "g vs r Graph",
+    "level": 40,
+    "why": "Visualizes the gravitational field strength transition at the Earth's surface."
+   },
+   "level": 40,
+   "level_reason": "Common graphical representation question in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-051.f1",
+     "text": "Linear inside: g ∝ r",
+     "peek": "Inside the Earth (r < RE), g increases linearly from zero at the center.",
+     "level": 30,
+     "level_reason": "Mapping the linear internal field.",
+     "type": "consequence",
+     "source_quote": "Inside the Earth (r < RE), the relation is g(r) = (G ME / RE³)r, which is a straight line passing through the origin.",
+     "source_card_id": "wc-phy11-g-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the graph's behavior inside"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-051.f2",
+     "text": "Curved outside: g ∝ 1/r²",
+     "peek": "Outside the Earth (r > RE), gravity follows an inverse-square law curve.",
+     "level": 30,
+     "level_reason": "Mapping the external field curve.",
+     "type": "consequence",
+     "source_quote": "Outside the Earth (r > RE), the relation is g(r) = (G ME / r²), representing a rectangular hyperbola-like curve",
+     "source_card_id": "wc-phy11-g-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the graph's behavior outside"
+     }
+    }
+   ],
+   "lookalike_key": "field-graphs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-051"
+   ],
+   "source_quotes": [
+    "Inside the Earth (r < RE), the relation is g(r) = (G ME / RE³)r, which is a straight line passing through the origin.",
+    "Outside the Earth (r > RE), the relation is g(r) = (G ME / r²), representing a rectangular hyperbola-like curve"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visualizes the gravitational field strength transition at the Earth's surface."
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-055",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "dA/dt = constant",
+    "level": 35,
+    "why": "Describes the law of areas which reflects the conservation of angular momentum in central force motion."
+   },
+   "level": 35,
+   "level_reason": "Relates a geometric law to the fundamental principle of angular momentum conservation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-g-v3-055.f1",
+     "text": "Needs Central Force",
+     "peek": "Applies to any motion where the force is always directed toward a single center.",
+     "level": 30,
+     "level_reason": "Basic defining condition for the law's applicability.",
+     "type": "condition",
+     "source_quote": "Any motion where the force is always directed toward a single center will satisfy this law.",
+     "source_card_id": "wc-phy11-g-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the necessary condition for the law of areas"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-g-v3-055.f2",
+     "text": "Fails if external torque acts",
+     "peek": "The law of areas is violated if there are external tangential forces or torques.",
+     "level": 50,
+     "level_reason": "Important boundary condition for competitive exams.",
+     "type": "condition",
+     "source_quote": "It fails if external torques act.",
+     "source_card_id": "wc-phy11-g-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches when the law of areas fails"
+     }
+    }
+   ],
+   "lookalike_key": "kepler-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-g-v3-055"
+   ],
+   "source_quotes": [
+    "Any motion where the force is always directed toward a single center will satisfy this law.",
+    "It fails if external torques act."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the law of areas which reflects the conservation of angular momentum in central force motion."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-6fceb0b6-c20b-",
+   "chapter_id": "jee-phy-11-gravitation",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of g at Earth's centre",
+    "level": 25,
+    "why": "At centre d = R, so gd = g(1−R/R) = 0"
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-6fceb0b6-c20b-.a",
+     "text": "Zero",
+     "peek": "Value of g at Earth's centre",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Zero",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "6fceb0b6-c20b-4c86-88ef-814cced2bbdf"
+   ],
+   "source_quotes": [
+    "Value of g at Earth's centre",
+    "Zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "At centre d = R, so gd = g(1−R/R) = 0"
+  }
+ ],
+ "import": {
+  "batch_id": "b-5ae3a8c2a505",
+  "at": "2026-12-21T05:10:02.396636+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 17,
+  "imported": 17,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-gravitation",
+    "set_count": 17,
+    "content_ceiling": 65,
+    "content_hash": "sha256:f057c8794c0f297e3a114e08faceda5eeda82183ab37d8c697d767d6a02f76ce"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-4750d8883ffb",
+   "at": "2026-12-21T05:10:02.410041+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-11-gravitation",
+     "set_count": 18,
+     "content_ceiling": 65,
+     "content_hash": "sha256:c878e3262ec4e079874a44c6f94cd399416fa02bbd0bf99204b603374393e6cd"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

@@ -3803,11 +3803,47 @@
    "caption": "IE1 comparison: N (Group 15) vs C (Group 14)"
   },
   "wc-chem12-pbe-v3-005": {
-   "family": "flow",
-   "steps": [
-    "Metallic Character Transition in Group 15",
-    "Nitrogen and Phosphorus are distinct non-metals"
-   ]
+   "family": "ctable",
+   "title": "Group 15 Metallic Character",
+   "columns": [
+    "Element",
+    "Type",
+    "Electronegativity",
+    "Conductivity"
+   ],
+   "rows": [
+    [
+     "N",
+     "Non-metal",
+     "3.0",
+     "Insulator"
+    ],
+    [
+     "P",
+     "Non-metal",
+     "2.1",
+     "Insulator"
+    ],
+    [
+     "As",
+     "Metalloid",
+     "2.0",
+     "Semiconductor"
+    ],
+    [
+     "Sb",
+     "Metalloid",
+     "1.9",
+     "Semiconductor"
+    ],
+    [
+     "Bi",
+     "Metal",
+     "1.9",
+     "Conductor"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-chem12-pbe-v3-006": {
    "family": "grouptrend",
@@ -3934,11 +3970,26 @@
    ]
   },
   "wc-chem12-pbe-v3-024": {
-   "family": "flow",
-   "steps": [
-    "Chemical Inertness of Dinitrogen",
-    "Bond Enthalpy = 941.4 kJ mol⁻¹"
-   ]
+   "family": "ctable",
+   "title": "N₂ Bond Inertness",
+   "columns": [
+    "Temperature",
+    "Condition",
+    "Reaction"
+   ],
+   "rows": [
+    [
+     "298 K",
+     "Room Temp",
+     "No Reaction"
+    ],
+    [
+     "2000 K",
+     "Electric Arc",
+     "N₂ + O₂ → 2NO"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-chem12-pbe-v3-025": {
    "family": "flow",
@@ -3969,11 +4020,41 @@
    "family": "photo"
   },
   "wc-chem12-pbe-v3-029": {
-   "family": "flow",
-   "steps": [
-    "Acidity and Oxidation States of Nitrogen Oxides",
-    "Acidity ∝ Oxidation State"
-   ]
+   "family": "ctable",
+   "title": "Nitrogen Oxides Acidity",
+   "columns": [
+    "Oxide",
+    "Ox. State",
+    "Property"
+   ],
+   "rows": [
+    [
+     "N₂O",
+     "+1",
+     "Neutral"
+    ],
+    [
+     "NO",
+     "+2",
+     "Neutral"
+    ],
+    [
+     "N₂O₃",
+     "+3",
+     "Acidic"
+    ],
+    [
+     "N₂O₄",
+     "+4",
+     "Acidic"
+    ],
+    [
+     "N₂O₅",
+     "+5",
+     "Strongly Acidic"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-chem12-pbe-v3-030": {
    "family": "skeletal",
@@ -4027,11 +4108,31 @@
    "family": "photo"
   },
   "wc-chem12-pbe-v3-037": {
-   "family": "flow",
-   "steps": [
-    "Graphite: Layered Structure and Conductivity",
-    "Carbon is sp² hybridized in planar hexagonal rings"
-   ]
+   "family": "ctable",
+   "title": "Graphite Structural Dimensions",
+   "columns": [
+    "Feature",
+    "Bond Type",
+    "Distance"
+   ],
+   "rows": [
+    [
+     "Intra-layer C–C",
+     "Covalent (sp²)",
+     "141.5 pm"
+    ],
+    [
+     "Inter-layer spacing",
+     "van der Waals",
+     "340.0 pm"
+    ],
+    [
+     "Ratio",
+     "Inter/Intra",
+     "≈ 2.4"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-chem12-pbe-v3-038": {
    "family": "photo"
@@ -4322,6 +4423,1146 @@
    "conditions": "hydrolysis",
    "arrows": [],
    "caption": "Hydrolysis of ICl to give HCl and HOI"
+  },
+  "wc-chem12-pbe-v3-081": {
+   "family": "ctable",
+   "title": "Stability of Carbon Allotropes",
+   "columns": [
+    "Allotrope",
+    "ΔfH° / kJ/mol"
+   ],
+   "rows": [
+    [
+     "Graphite",
+     "0"
+    ],
+    [
+     "Diamond",
+     "1.90"
+    ],
+    [
+     "Fullerene (C₆₀)",
+     "38.1"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-chem12-pbe-v3-082": {
+   "family": "ctable",
+   "title": "Composition of 500 g Charcoal",
+   "columns": [
+    "Component",
+    "Mass percentage",
+    "Mass / g"
+   ],
+   "rows": [
+    [
+     "Pure Carbon",
+     "85%",
+     "425"
+    ],
+    [
+     "Impurities",
+     "15%",
+     "75"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-085": {
+   "family": "ctable",
+   "title": "Weight Comparison: Tennis Racket",
+   "columns": [
+    "Material",
+    "Weight / g",
+    "Strength"
+   ],
+   "rows": [
+    [
+     "Steel",
+     "350",
+     "Equal"
+    ],
+    [
+     "Graphite Composite",
+     "280",
+     "Equal"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-chem12-pbe-v3-089": {
+   "family": "ctable",
+   "title": "Lab Prep: CO₂ from 10g CaCO₃",
+   "columns": [
+    "Reactant",
+    "Required Amount"
+   ],
+   "rows": [
+    [
+     "CaCO₃",
+     "10 g (0.1 mol)"
+    ],
+    [
+     "2M HCl",
+     "100 mL (0.2 mol)"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-090": {
+   "family": "ctable",
+   "title": "Industrial Calcination of Limestone",
+   "columns": [
+    "Substance",
+    "Mass (kg)",
+    "Moles"
+   ],
+   "rows": [
+    [
+     "CaCO₃ reactant",
+     "1000",
+     "10000"
+    ],
+    [
+     "CO₂ produced",
+     "440",
+     "10000"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-093": {
+   "family": "ctable",
+   "title": "Greenhouse CO₂ Regulation",
+   "columns": [
+    "Stage",
+    "CO₂ Vol (L)",
+    "% by Vol"
+   ],
+   "rows": [
+    [
+     "Initial (10k L air)",
+     "3.0",
+     "0.03%"
+    ],
+    [
+     "After Photosynthesis",
+     "1.0",
+     "0.01%"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-chem12-pbe-v3-095": {
+   "family": "ctable",
+   "title": "Photosynthesis Stoichiometry",
+   "columns": [
+    "Substance",
+    "Moles",
+    "Mass / g"
+   ],
+   "rows": [
+    [
+     "Glucose",
+     "0.5",
+     "90"
+    ],
+    [
+     "Oxygen (O₂)",
+     "3.0",
+     "96"
+    ],
+    [
+     "Water Consumed",
+     "6.0",
+     "108"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-096": {
+   "family": "ctable",
+   "title": "Cement Plant CO₂ Emission",
+   "columns": [
+    "Parameter",
+    "Value"
+   ],
+   "rows": [
+    [
+     "CaCO₃ Decomposed",
+     "1000 kg"
+    ],
+    [
+     "CO₂ Mass Released",
+     "440 kg"
+    ],
+    [
+     "CO₂ Volume (STP)",
+     "224,000 L"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-098": {
+   "family": "graph",
+   "x": {
+    "label": "Gap (mm)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "V (kV)",
+    "min": 0,
+    "max": 60
+   },
+   "curves": [
+    {
+     "fn": "15*x",
+     "label": "Dielectric Strength (15 kV/mm)"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 30,
+     "label": "Breakdown"
+    }
+   ]
+  },
+  "wc-chem12-pbe-v3-102": {
+   "family": "ctable",
+   "title": "Forsterite Charge Balance",
+   "columns": [
+    "Ion",
+    "Charge",
+    "Count",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Mg²⁺",
+     "+2",
+     "2",
+     "+4"
+    ],
+    [
+     "SiO₄⁴⁻",
+     "-4",
+     "1",
+     "-4"
+    ],
+    [
+     "Net",
+     "0",
+     "-",
+     "0"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-chem12-pbe-v3-103": {
+   "family": "graph",
+   "x": {
+    "label": "Component",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "Mass (kg)",
+    "min": 0,
+    "max": 1000
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 750,
+     "label": "SiO2"
+    },
+    {
+     "x": 2,
+     "y": 150,
+     "label": "Na2O"
+    },
+    {
+     "x": 3,
+     "y": 100,
+     "label": "CaO"
+    }
+   ]
+  },
+  "wc-chem12-pbe-v3-105": {
+   "family": "ctable",
+   "title": "Zeolite Neutralization",
+   "columns": [
+    "Cation",
+    "Charge",
+    "Requirement",
+    "Net"
+   ],
+   "rows": [
+    [
+     "Na⁺",
+     "+1",
+     "2 mol",
+     "0"
+    ],
+    [
+     "Ca²⁺",
+     "+2",
+     "1 mol",
+     "0"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-112": {
+   "family": "ctable",
+   "title": "Bond Enthalpy Comparison",
+   "columns": [
+    "Bond",
+    "Enthalpy (kJ/mol)"
+   ],
+   "rows": [
+    [
+     "Si-O",
+     "466"
+    ],
+    [
+     "Si-Br",
+     "310"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-125": {
+   "family": "ctable",
+   "title": "Comparison of Hb Complexes",
+   "columns": [
+    "Ligand",
+    "Complex",
+    "Relative Stability",
+    "Status"
+   ],
+   "rows": [
+    [
+     "O₂",
+     "HbO₂",
+     "1",
+     "Essential"
+    ],
+    [
+     "CO",
+     "HbCO",
+     "300",
+     "Toxic"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-126": {
+   "family": "ctable",
+   "title": "Quartz Piezoelectricity",
+   "columns": [
+    "Mode",
+    "Input",
+    "Output"
+   ],
+   "rows": [
+    [
+     "Direct",
+     "Pressure (10⁴ N/m²)",
+     "Voltage"
+    ],
+    [
+     "Converse",
+     "AC Voltage",
+     "Vibration (32,768 Hz)"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-139": {
+   "family": "ctable",
+   "title": "ZSM-5 Methanol to Gasoline",
+   "columns": [
+    "Process Step",
+    "Feed",
+    "Product"
+   ],
+   "rows": [
+    [
+     "Dehydration",
+     "Methanol",
+     "Dimethyl ether"
+    ],
+    [
+     "Chain Growth",
+     "C1 units",
+     "C5-C12 Hydrocarbons"
+    ],
+    [
+     "Efficiency",
+     "100 g feed",
+     "95 g converted"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-141": {
+   "family": "scheme",
+   "reactants": [
+    "CCCCCC"
+   ],
+   "products": [
+    "CC(C)CCC"
+   ],
+   "conditions": "Zeolite Isomerisation",
+   "arrows": []
+  },
+  "wc-chem12-pbe-v3-144": {
+   "family": "ctable",
+   "title": "Graphite Lattice Dimensions",
+   "columns": [
+    "Dimension",
+    "Value / pm",
+    "Bond Type"
+   ],
+   "rows": [
+    [
+     "Intra-layer (C-C)",
+     "141.5",
+     "Covalent"
+    ],
+    [
+     "Inter-layer gap",
+     "340",
+     "Van der Waals"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-150": {
+   "family": "ctable",
+   "title": "B2H6 Combustion",
+   "columns": [
+    "Reactant",
+    "Mass (g)",
+    "Energy (kJ)"
+   ],
+   "rows": [
+    [
+     "B₂H₆ (1 mol)",
+     "27.67",
+     "1976"
+    ],
+    [
+     "B₂H₆ (2 mol)",
+     "55.34",
+     "3952"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-165": {
+   "family": "ctable",
+   "title": "Isotopic Composition of Boron",
+   "columns": [
+    "Isotope",
+    "Abundance",
+    "Mass (u)"
+   ],
+   "rows": [
+    [
+     "10B",
+     "19%",
+     "10.01"
+    ],
+    [
+     "11B",
+     "81%",
+     "11.01"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-167": {
+   "family": "ctable",
+   "title": "Carbon in Earth's Crust",
+   "columns": [
+    "Sample Mass",
+    "Concentration",
+    "Carbon Mass"
+   ],
+   "rows": [
+    [
+     "100 kg",
+     "200 ppm",
+     "0.02 kg"
+    ],
+    [
+     "1000 kg",
+     "200 ppm",
+     "0.2 kg"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-173": {
+   "family": "ctable",
+   "title": "Bauxite Composition (Odisha)",
+   "columns": [
+    "Material",
+    "Mass (kg)"
+   ],
+   "rows": [
+    [
+     "Bauxite Ore",
+     "1000"
+    ],
+    [
+     "Al2O3 (50%)",
+     "500"
+    ],
+    [
+     "Pure Al",
+     "264.7"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-177": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 60
+   },
+   "y": {
+    "label": "Atoms",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "100*(0.5**(x/20))",
+     "label": "N(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 20,
+     "y": 50,
+     "label": "t1/2"
+    },
+    {
+     "x": 60,
+     "y": 12.5,
+     "label": "3 t1/2"
+    }
+   ]
+  },
+  "wc-chem12-pbe-v3-183": {
+   "family": "ctable",
+   "title": "Carbon Mass Comparison",
+   "columns": [
+    "Form",
+    "Mass / mg",
+    "Usage"
+   ],
+   "rows": [
+    [
+     "Diamond (5 ct)",
+     "1000",
+     "Gemstone"
+    ],
+    [
+     "Carbon Black",
+     "1000",
+     "Tire Filler (trace)"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-194": {
+   "family": "ctable",
+   "title": "Duralumin Composition",
+   "columns": [
+    "Element",
+    "Mass %",
+    "Mass in 200kg"
+   ],
+   "rows": [
+    [
+     "Al",
+     "95%",
+     "190 kg"
+    ],
+    [
+     "Cu",
+     "4%",
+     "8 kg"
+    ],
+    [
+     "Mg",
+     "0.5%",
+     "1 kg"
+    ],
+    [
+     "Mn",
+     "0.5%",
+     "1 kg"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-197": {
+   "family": "ctable",
+   "title": "Reactivity at 298 K",
+   "columns": [
+    "Element",
+    "Reagent",
+    "Observation"
+   ],
+   "rows": [
+    [
+     "Boron (c)",
+     "HCl (conc)",
+     "No reaction"
+    ],
+    [
+     "Aluminium",
+     "HCl (dil)",
+     "Vigorous reaction"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-chem12-pbe-v3-203": {
+   "family": "scheme",
+   "reactants": [
+    "[Al]",
+    "[OH-]",
+    "O"
+   ],
+   "products": [
+    "[Al+3].[OH-].[OH-].[OH-].[OH-]",
+    "[H][H]"
+   ],
+   "conditions": "NaOH (aq)",
+   "arrows": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-204": {
+   "family": "vsepr",
+   "bp": 4,
+   "lp": 0,
+   "A": "M",
+   "X": "OH",
+   "formula": "[M(OH)₄]⁻"
+  },
+  "wc-chem12-pbe-v3-205": {
+   "family": "vsepr",
+   "bp": 6,
+   "lp": 0,
+   "A": "Al",
+   "X": "H₂O",
+   "formula": "[Al(H₂O)₆]³⁺"
+  },
+  "wc-chem12-pbe-v3-206": {
+   "family": "hybrid",
+   "kind": "sp3d2"
+  },
+  "wc-chem12-pbe-v3-207": {
+   "family": "ctable",
+   "title": "Reaction: C₁₀H₁₆ + 8Cl₂",
+   "columns": [
+    "Component",
+    "Mass (g)",
+    "Moles"
+   ],
+   "rows": [
+    [
+     "Turpentine",
+     "136",
+     "1"
+    ],
+    [
+     "Chlorine",
+     "568",
+     "8"
+    ],
+    [
+     "HCl",
+     "584",
+     "16"
+    ],
+    [
+     "Carbon",
+     "120",
+     "10"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-074": {
+   "family": "ctable",
+   "title": "Partial Combustion of Carbon",
+   "columns": [
+    "Reactant",
+    "Mass / g",
+    "Moles",
+    "Volume @ STP"
+   ],
+   "rows": [
+    [
+     "Carbon (C)",
+     "24",
+     "2.0",
+     "-"
+    ],
+    [
+     "Oxygen (O₂)",
+     "32",
+     "1.0",
+     "-"
+    ],
+    [
+     "Product (CO)",
+     "-",
+     "2.0",
+     "44.8 L"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-078": {
+   "family": "graph",
+   "x": {
+    "label": "[CO] / [O₂] ratio",
+    "min": 0,
+    "max": 0.01
+   },
+   "y": {
+    "label": "% Hb occupancy",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "100*(300*x)/(1 + 300*x)",
+     "label": "CO-Hb binding"
+    }
+   ]
+  },
+  "wc-chem12-pbe-v3-099": {
+   "family": "graph",
+   "x": {
+    "label": "Time (days)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Adsorption (%)",
+    "min": 0,
+    "max": 100
+   },
+   "bars": [
+    {
+     "x": 4,
+     "y": 100,
+     "label": "Latex"
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "label": "Silicone"
+    }
+   ]
+  },
+  "wc-chem12-pbe-v3-107": {
+   "family": "graph",
+   "x": {
+    "label": "Component",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Mass (kg)",
+    "min": 0,
+    "max": 1000
+   },
+   "bars": [
+    {
+     "x": 3,
+     "y": 950,
+     "label": "Silicates"
+    },
+    {
+     "x": 7,
+     "y": 50,
+     "label": "Others"
+    }
+   ]
+  },
+  "wc-chem12-pbe-v3-114": {
+   "family": "ctable",
+   "title": "Stoichiometry: SiO₂ + 4HF",
+   "columns": [
+    "Species",
+    "Mass / g",
+    "Moles"
+   ],
+   "rows": [
+    [
+     "SiO₂",
+     "60.0",
+     "1.0"
+    ],
+    [
+     "HF",
+     "80.0",
+     "4.0"
+    ],
+    [
+     "SiF₄",
+     "104.0",
+     "1.0"
+    ],
+    [
+     "H₂O",
+     "36.0",
+     "2.0"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-130": {
+   "family": "ctable",
+   "title": "Stoichiometry: SiO₂ + 2NaOH",
+   "columns": [
+    "Species",
+    "SiO₂",
+    "NaOH",
+    "Na₂SiO₃",
+    "H₂O"
+   ],
+   "rows": [
+    [
+     "Mass / g",
+     "60",
+     "80",
+     "122",
+     "18"
+    ],
+    [
+     "Moles",
+     "1.0",
+     "2.0",
+     "1.0",
+     "1.0"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-131": {
+   "family": "skeletal",
+   "smiles": "C[Si](C)(O)O[Si](C)(C)O[Si](C)(C)C",
+   "name": "Silicone Chain Segment (R=Me)"
+  },
+  "wc-chem12-pbe-v3-151": {
+   "family": "ctable",
+   "title": "B2H6 Hydrolysis",
+   "columns": [
+    "Reactant",
+    "Moles",
+    "Product",
+    "Volume (L)"
+   ],
+   "rows": [
+    [
+     "B2H6",
+     "1.0",
+     "H2",
+     "134.4"
+    ],
+    [
+     "H2O",
+     "6.0",
+     "H3BO3",
+     "n/a"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-158": {
+   "family": "ctable",
+   "title": "Boric Acid Bonding Distances",
+   "columns": [
+    "Bond Type",
+    "Distance (Å)"
+   ],
+   "rows": [
+    [
+     "Covalent O-H",
+     "0.96"
+    ],
+    [
+     "Hydrogen bond O...H",
+     "1.80"
+    ],
+    [
+     "Total O...O",
+     "2.76"
+    ]
+   ],
+   "mark": "min"
+  },
+  "wc-chem12-pbe-v3-161": {
+   "family": "ctable",
+   "title": "Group 13 Chlorides",
+   "columns": [
+    "Compound",
+    "Bonding",
+    "State"
+   ],
+   "rows": [
+    [
+     "BF₃",
+     "Covalent",
+     "Monomer"
+    ],
+    [
+     "AlCl₃",
+     "Covalent",
+     "Anhydrous dimer"
+    ],
+    [
+     "[Al(H₂O)₆]³⁺",
+     "Ionic",
+     "Aqueous"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-181": {
+   "family": "ctable",
+   "title": "Melting Points of Group 13 Elements",
+   "columns": [
+    "Element",
+    "Melting Point / K"
+   ],
+   "rows": [
+    [
+     "Boron",
+     "2453"
+    ],
+    [
+     "Gallium",
+     "303"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-185": {
+   "family": "ctable",
+   "title": "Structure of Borax Unit [B₄O₅(OH)₄]²⁻",
+   "columns": [
+    "Component",
+    "Count"
+   ],
+   "rows": [
+    [
+     "Boron atoms",
+     "4"
+    ],
+    [
+     "Bridging O atoms",
+     "5"
+    ],
+    [
+     "OH groups",
+     "4"
+    ],
+    [
+     "Charge",
+     "-2"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-186": {
+   "family": "ctable",
+   "title": "Stoichiometry of Borax Hydrolysis",
+   "columns": [
+    "Reactant/Product",
+    "Moles"
+   ],
+   "rows": [
+    [
+     "Na₂B₄O₇",
+     "3"
+    ],
+    [
+     "H₃BO₃",
+     "12"
+    ],
+    [
+     "NaOH",
+     "6"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-188": {
+   "family": "ctable",
+   "title": "Dehydration of Metaboric Acid",
+   "columns": [
+    "Substance",
+    "Mass / g"
+   ],
+   "rows": [
+    [
+     "2 HBO₂",
+     "87.64"
+    ],
+    [
+     "B₂O₃ produced",
+     "69.62"
+    ],
+    [
+     "H₂O lost",
+     "18.02"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-192": {
+   "family": "ctable",
+   "title": "Preparation of 2% Boric Acid Solution",
+   "columns": [
+    "Component",
+    "Quantity"
+   ],
+   "rows": [
+    [
+     "Total Volume",
+     "500 mL"
+    ],
+    [
+     "Concentration",
+     "2% w/v"
+    ],
+    [
+     "Mass H₃BO₃",
+     "10 g"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-198": {
+   "family": "ctable",
+   "title": "Combustion of Amorphous Boron",
+   "columns": [
+    "Substance",
+    "Moles",
+    "Mass / g"
+   ],
+   "rows": [
+    [
+     "Boron",
+     "1.0",
+     "10.8"
+    ],
+    [
+     "B₂O₃",
+     "0.5",
+     "34.8"
+    ]
+   ]
+  },
+  "wc-chem12-pbe-v3-199": {
+   "family": "ctable",
+   "title": "Group 13 Oxides (E₂O₃)",
+   "columns": [
+    "Element",
+    "Oxide",
+    "Nature"
+   ],
+   "rows": [
+    [
+     "B",
+     "B₂O₃",
+     "Acidic"
+    ],
+    [
+     "Al",
+     "Al₂O₃",
+     "Amphoteric"
+    ],
+    [
+     "Ga",
+     "Ga₂O₃",
+     "Amphoteric"
+    ],
+    [
+     "In",
+     "In₂O₃",
+     "Basic"
+    ],
+    [
+     "Tl",
+     "Tl₂O₃",
+     "Basic"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-chem12-pbe-v3-201": {
+   "family": "ctable",
+   "title": "Reaction: 2Al + 6HCl → 2AlCl₃ + 3H₂",
+   "columns": [
+    "Quantity",
+    "Al",
+    "HCl",
+    "H₂ (STP)"
+   ],
+   "rows": [
+    [
+     "Moles",
+     "2 mol",
+     "6 mol",
+     "3 mol"
+    ],
+    [
+     "Mass/Vol",
+     "54 g",
+     "219 g",
+     "67.2 L"
+    ]
+   ],
+   "mark": "max"
   }
+ },
+ "refigure": {
+  "replaced": [],
+  "unresolved": {
+   "wc-chem12-pbe-v3-198": [
+    "figure shows 0.75 ('0.75') - not in the card's text",
+    "figure shows 24.0 ('24.0') - not in the card's text"
+   ]
+  },
+  "stopped": null
  }
 }

@@ -1,0 +1,920 @@
+[
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Composition of functions f: A \u2192 B and g: B \u2192 C is denoted by gof.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The function gof: A \u2192 C is defined by gof(x) = g(f(x)), \u2200 x \u2208 A.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Fig 1.5 illustrates the composition of functions f and g.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In Example 15, f(2)=3, f(3)=4, f(4)=5, f(5)=5, g(3)=7, g(4)=7, g(5)=11, and g(9)=11.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In Example 15, gof(2)=7, gof(3)=7, gof(4)=11, and gof(5)=11.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In Example 16, if f(x)=cos x and g(x)=3x^2, then gof(x)=3 cos^2 x.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In Example 16, if f(x)=cos x and g(x)=3x^2, then fog(x)=cos(3x^2).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Composition of functions is not generally commutative; gof \u2260 fog (e.g., at x=0 in Example 16).",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A function f: X \u2192 Y is invertible if there exists g: Y \u2192 X such that gof = IX and fog = IY.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The function g in an invertible relation is called the inverse of f and denoted by f^\u20131.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A function f is invertible if and only if f is one-one and onto.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In Example 17, f: N \u2192 Y where f(x)=4x+3 is invertible with inverse g(y)=(y-3)/4.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "If R1 and R2 are equivalence relations in set A, then R1 \u2229 R2 is also an equivalence relation.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A relation R on ordered pairs where (x, y) R (u, v) if xv = yu is an equivalence relation.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In Example 20, R1 = {(x, y) : x \u2013 y is divisible by 3} and R2 involves subsets {1,4,7}, {2,5,8}, {3,6,9}.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In Example 20, the relations R1 and R2 are equal (R1 = R2).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A relation R = {(a, b): f(a) = f(b)} for any function f: X \u2192 Y is an equivalence relation.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The number of one-one functions from set A = {1, 2, 3} to itself is 3! = 6.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The number of relations on {1, 2, 3} containing (1, 2) and (2, 3) that are reflexive and transitive but not symmetric is three.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The smallest reflexive and transitive relation on {1, 2, 3} containing (1, 2) and (2, 3) is {(1,1), (2,2), (3,3), (1,2), (2,3), (1,3)}.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The number of equivalence relations in set {1, 2, 3} containing (1, 2) and (2, 1) is two.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The smallest equivalence relation containing (1, 2) and (2, 1) in {1, 2, 3} is {(1,1), (2,2), (3,3), (1,2), (2,1)}.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The identity function IN: N \u2192 N is onto, but IN + IN defined by (IN + IN)(x) = 2x is not onto.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "In the domain [0, \u03c0/2], f(x) = sin x and g(x) = cos x are one-one functions.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The sum of two one-one functions (f + g) is not necessarily one-one.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Two functions f : A \u2192 B and g : A \u2192 B are equal if f(a) = g(a) for all a \u2208 A.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The function f : R \u2192 {x \u2208 R : \u2013 1 < x < 1} defined by f(x) = x / (1 + |x|) is one-one and onto.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The function f : R \u2192 R given by f(x) = x^3 is injective.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "P(X) is the set of all subsets of a non-empty set X.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A relation R in P(X) is defined as ARB if and only if A \u2282 B.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "For A = {1, 2, 3}, the number of relations containing (1, 2) and (1, 3) which are reflexive and symmetric but not transitive is 1.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "For A = {1, 2, 3}, the number of equivalence relations containing (1, 2) is 2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Empty relation R in X is given by R = \u03c6 \u2282 X \u00d7 X.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Universal relation R in X is given by R = X \u00d7 X.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Reflexive relation R in X satisfies (a, a) \u2208 R for all a \u2208 X.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Symmetric relation R in X satisfies (a, b) \u2208 R implies (b, a) \u2208 R.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Transitive relation R in X satisfies (a, b) \u2208 R and (b, c) \u2208 R implies (a, c) \u2208 R.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Equivalence relation R in X is a relation which is reflexive, symmetric and transitive.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Equivalence class [a] containing a \u2208 X is the subset of X containing all elements b related to a.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A function f : X \u2192 Y is one-one (injective) if f(x1) = f(x2) \u21d2 x1 = x2 for all x1, x2 \u2208 X.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A function f : X \u2192 Y is onto (surjective) if for every y \u2208 Y, there exists x \u2208 X such that f(x) = y.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "A function f : X \u2192 Y is one-one and onto (bijective) if it is both one-one and onto.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "For a finite set X, a function f : X \u2192 X is one-one if and only if it is onto.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "The property that a one-one function f : X \u2192 X must be onto is not true for infinite sets.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "R. Descartes (1596-1650) used the word 'function' in 1637 in his manuscript 'Geometrie'.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Descartes defined 'function' as a positive integral power x^n of a variable x.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "James Gregory (1636-1675) published 'Vera Circuli et Hyperbolae Quadratura' in 1667.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "James Gregory defined function as a quantity obtained by algebraic or other operations.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "G. W. Leibnitz (1646-1716) used 'function' in 1673 to mean quantities varying point to point on a curve.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Leibnitz was the first scientist to use the phrase 'function of x'.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "John Bernoulli (1667-1748) used the notation \u03c6x for the first time in 1718 to indicate a function of x.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Leonhard Euler (1707-1783) introduced symbols f, F, \u03c6, \u03c8 to represent functions in 1734.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Euler\u2019s symbols for functions appeared in the first part of his manuscript 'Analysis Infinitorium'.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Joseph Louis Lagrange (1736-1813) published 'Theorie des functions analytiques' in 1793.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Lagrange used notations f(x), F(x), \u03c6(x) for different functions of x.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Lejeunne Dirichlet (1805-1859) provided a definition of function used before the set theoretic definition.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s03",
+  "section": "1.4",
+  "fact": "Georg Cantor (1845-1918) developed set theory, leading to the current set theoretic definition of function.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Identity function, constant function, polynomial function, rational function, modulus function, and signum function are types of special functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "A function f: X \u2192 Y is one-one (injective) if images of distinct elements of X under f are distinct.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: X \u2192 Y is one-one if for every x1, x2 in X, f(x1) = f(x2) implies x1 = x2.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "A function that is not one-one is called many-one.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "In Figure 1.2, functions f1 and f4 are one-one.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "In Figure 1.2, functions f2 and f3 are many-one.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "A function f: X \u2192 Y is onto (surjective) if every element of Y is the image of some element of X under f.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: X \u2192 Y is onto if for every y in Y, there exists x in X such that f(x) = y.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "In Figure 1.2, functions f3 and f4 are onto.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "In Figure 1.2, function f1 is not onto because elements e, f in X2 have no pre-image in X1.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: X \u2192 Y is onto if and only if Range of f = Y.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "A function f: X \u2192 Y is bijective if it is both one-one and onto.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "In Figure 1.2, function f4 is one-one and onto (bijective).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: A \u2192 N where f(x) = roll number of student x (50 students) is one-one but not onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: N \u2192 N given by f(x) = 2x is one-one but not onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: R \u2192 R given by f(x) = 2x is one-one and onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: N \u2192 N given by f(1)=f(2)=1 and f(x)=x-1 for x > 2 is onto but not one-one.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: R \u2192 R defined as f(x) = x^2 is neither one-one nor onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: N \u2192 N where f(x)=x+1 (odd x) and f(x)=x-1 (even x) is both one-one and onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "An onto function f: {1, 2, 3} \u2192 {1, 2, 3} is always one-one.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "A one-one function f: {1, 2, 3} \u2192 {1, 2, 3} must be onto.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "For every finite set X, a one-one function f: X \u2192 X is necessarily onto.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "For every finite set X, an onto map f: X \u2192 X is necessarily one-one.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "The property that one-one implies onto (and vice versa) for f: X \u2192 X may not hold for infinite sets.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Greatest Integer Function f: R \u2192 R, f(x) = [x], is neither one-one nor onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Modulus Function f: R \u2192 R, f(x) = |x|, is neither one-one nor onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Signum Function f: R \u2192 R is neither one-one nor onto.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "f: R \u2192 R defined by f(x) = 3 \u2013 4x is bijective.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Function f : A \u00d7 B \u2192 B \u00d7 A defined by f(a, b) = (b, a) is a bijective function.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Function f : N \u2192 N is defined as f(n) = (n + 1) / 2 if n is odd.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Function f : N \u2192 N is defined as f(n) = n / 2 if n is even.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "In the function f(x) = (x - 2) / (x - 3), set A is defined as R \u2013 {3}.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "In the function f(x) = (x - 2) / (x - 3), set B is defined as R \u2013 {1}.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Function f : R \u2192 R defined as f(x) = x^4 is neither one-one nor onto.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "Function f : R \u2192 R defined as f(x) = 3x is one-one onto.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "The domain and codomain for the function f(x) = x^4 are the set of real numbers R.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "The domain and codomain for the function f(x) = 3x are the set of real numbers R.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "1.3",
+  "fact": "The function f : A \u2192 B defined by f(x) = (x - 2) / (x - 3) maps from domain A to codomain B.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Two objects or quantities are related if there is a recognisable connection or link between them.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A relation R from set A to B is defined mathematically as an arbitrary subset of A \u00d7 B.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "If (a, b) \u2208 R, it is said that a is related to b under relation R, written as a R b.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Functions are a special kind of relations, as introduced in Class XI.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Lejeune Dirichlet lived from 1805 to 1859.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A relation in a set A is defined as a subset of A \u00d7 A.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The empty set \u03c6 and the universal set A \u00d7 A are two extreme relations in a set A.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A relation R in set A is an empty relation if no element of A is related to any element of A (R = \u03c6).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A relation R in set A is a universal relation if each element of A is related to every element of A (R = A \u00d7 A).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Empty and universal relations are sometimes called trivial relations.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In a boys school, the relation R = {(a, b) : a is sister of b} is an empty relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In a boys school, the relation of height difference less than 3 meters between any two students is a universal relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Two ways of representing a relation are the roster method and the set builder method.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A relation R in set A is reflexive if (a, a) \u2208 R for every a \u2208 A.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A relation R in set A is symmetric if (a1, a2) \u2208 R implies (a2, a1) \u2208 R for all a1, a2 \u2208 A.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A relation R in set A is transitive if (a1, a2) \u2208 R and (a2, a3) \u2208 R implies (a1, a3) \u2208 R.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "An equivalence relation is a relation that is reflexive, symmetric, and transitive.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The relation of congruence among triangles in a plane is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In a plane, the perpendicular relation between lines is symmetric but neither reflexive nor transitive.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Parallelism is the result when line L1 is perpendicular to L2 and L2 is perpendicular to L3.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The relation R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)} in set {1, 2, 3} is reflexive but not symmetric or transitive.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The relation R = {(a, b) : 2 divides a \u2013 b} in the set of integers Z is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In the relation '2 divides a - b', all even integers are related to zero.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In the relation '2 divides a - b', no odd integer is related to zero.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The set of even integers E and odd integers O in Z are disjoint and Z = E \u222a O.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The subset of even integers E is the equivalence class containing zero, denoted by [0].",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The subset of odd integers O is the equivalence class containing one, denoted by [1].",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Equivalence classes [0] and [1] in the set of integers Z under the relation '2 divides a-b' are not equal.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "An arbitrary equivalence relation R in set X divides X into mutually disjoint subsets Ai called partitions or subdivisions.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In partitions Ai, all elements of Ai are related to each other for all i.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In partitions Ai, no element of Ai is related to any element of Aj where i \u2260 j.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The union of all partitions Aj equals the set X (\u222a Aj = X).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The intersection of distinct partitions Ai and Aj is the empty set \u03c6 (Ai \u2229 Aj = \u03c6).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The disjoint subsets Ai formed by an equivalence relation are called equivalence classes.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Set Z can be subdivided into A1 = {x \u2208 Z : x is a multiple of 3}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Set Z can be subdivided into A2 = {x \u2208 Z : x \u2013 1 is a multiple of 3}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Set Z can be subdivided into A3 = {x \u2208 Z : x \u2013 2 is a multiple of 3}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "A1 = [0], A2 = [1], and A3 = [2] are equivalence classes for the relation R = {(a, b) : 3 divides a \u2013 b}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Equivalence classes of R = {(a, b) : 3 divides a \u2013 b} are A1 = [3r], A2 = [3r + 1], and A3 = [3r + 2].",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In A = {1, 2, 3, 4, 5, 6, 7}, R = {(a, b) : both a and b are either odd or even} is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Elements of subset {1, 3, 5, 7} are related to each other because all are odd.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Elements of subset {2, 4, 6} are related to each other because all are even.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "No element of {1, 3, 5, 7} is related to any element of {2, 4, 6}.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in A = {1, 2, ..., 14} where R = {(x, y) : 3x \u2013 y = 0} is a specific relation for testing properties.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in N where R = {(x, y) : y = x + 5 and x < 4} is a specific relation for testing properties.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in Z where R = {(x, y) : x \u2013 y is an integer} is a specific relation for testing properties.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in real numbers R where R = {(a, b) : a \u2264 b^2} is neither reflexive, symmetric, nor transitive.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in real numbers R where R = {(a, b) : a \u2264 b} is reflexive and transitive but not symmetric.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in set {1, 2, 3} given by R = {(1, 2), (2, 1)} is symmetric but neither reflexive nor transitive.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in set A of library books where x and y have the same number of pages is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in A = {1, 2, 3, 4, 5} where |a \u2013 b| is even is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The set of all points related to a point P \u2260 (0, 0) in a plane is the circle passing through P with origin as centre.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in triangles where T1 is similar to T2 is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Triangle T1 (sides 3, 4, 5) and T3 (sides 6, 8, 10) are related because they are similar.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in polygons where P1 and P2 have same number of sides is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "The set of elements related to a right angle triangle T in the polygon relation is the set of all triangles.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "Relation R in set L of lines in XY plane where L1 is parallel to L2 is an equivalence relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "1.2",
+  "fact": "In R = {(a, b) : a = b \u2013 2, b > 6} in set N, the pair (6, 8) belongs to R.",
+  "type": "example organism"
+ }
+]

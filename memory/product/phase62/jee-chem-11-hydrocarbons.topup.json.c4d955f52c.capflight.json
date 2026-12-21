@@ -1,0 +1,212 @@
+{
+"specs": {
+"The common name for 1,2-dimethylbenzene is o-xylene.": {
+"family": "skeletal",
+"smiles": "Cc1ccccc1C",
+"name": "o-xylene",
+"caption": "Structure of 1,2-dimethylbenzene (o-xylene)"
+},
+"Decarboxylation: Heating the sodium salt of benzoic acid with sodalime produces benzene.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1C(=O)[O-].[Na+]",
+"[OH-].[Na+]"
+],
+"products": [
+"c1ccccc1",
+"[O-]C(=O)[O-].[Na+].[Na+]"
+],
+"conditions": "CaO, heat",
+"arrows": [],
+"caption": "Decarboxylation of sodium benzoate to benzene"
+},
+"Table 9.2: C4H6 (CH3CH2-C≡CH) is Ethylacetylene or But-1-yne.": {
+"family": "skeletal",
+"smiles": "CCC#C",
+"name": "but-1-yne",
+"caption": "Structure of but-1-yne (ethylacetylene)"
+},
+"Table 9.2: C4H6 (CH3-C≡C-CH3) is Dimethylacetylene or But-2-yne.": {
+"family": "skeletal",
+"smiles": "CC#CC",
+"name": "but-2-yne",
+"caption": "Structure of but-2-yne (dimethylacetylene)"
+},
+"Hydrogen atoms in ethyne are bonded to sp hybridised carbon atoms.": {
+"family": "sigmapi",
+"molecule": "C2H2",
+"caption": "sp hybridised carbon atoms in ethyne"
+},
+"Gem dihalides are compounds with two halogen atoms attached to the same carbon atom.": {
+"family": "skeletal",
+"smiles": "CC(Cl)Cl",
+"name": "1,1-dichloroethane",
+"caption": "Gem-dihalide: 1,1-dichloroethane"
+},
+"Ethyne reacts with HBr to form bromoethene, which then yields 1,1-dibromoethane.": {
+"family": "scheme",
+"reactants": [
+"C#C",
+"Br[H]",
+"Br[H]"
+],
+"products": [
+"C=CBr",
+"CC(Br)Br"
+],
+"conditions": "addition",
+"arrows": [],
+"caption": "Conversion of ethyne to 1,1-dibromoethane"
+},
+"Ethyne reacts with water at 333 K with Hg2+/H+ to produce ethanal.": {
+"family": "scheme",
+"reactants": [
+"C#C",
+"O"
+],
+"products": [
+"CC=O"
+],
+"conditions": "333 K, Hg2+/H+",
+"arrows": [],
+"caption": "Hydration of ethyne to ethanal"
+},
+"Linear polymerisation of ethyne produces polyacetylene, also known as polyethyne.": {
+"family": "skeletal",
+"smiles": "C=CC=CC=C",
+"name": "polyacetylene",
+"caption": "Linear polymerisation of ethyne to polyacetylene"
+},
+"Polyacetylene is a high molecular weight polyene with repeating -(CH=CH-CH=CH)-n units.": {
+"family": "skeletal",
+"smiles": "C=CC=CC=C",
+"name": "polyacetylene",
+"caption": "Repeating polyene units in polyacetylene"
+},
+"Three molecules of ethyne polymerise to form benzene.": {
+"family": "scheme",
+"reactants": [
+"C#C",
+"C#C",
+"C#C"
+],
+"products": [
+"c1ccccc1"
+],
+"conditions": "red hot iron tube, 873 K",
+"arrows": [],
+"caption": "Trimerisation of ethyne molecules to benzene"
+},
+"Alkenes are less stable than alkanes due to the presence of a weaker pi bond.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Pi bond in ethene contributing to lower stability"
+},
+"The compound CH3–CH=CH2 is named Propene.": {
+"family": "skeletal",
+"smiles": "CC=C",
+"name": "propene",
+"caption": "Skeletal structure of propene"
+},
+"Cis-but-2-ene possesses a dipole moment of 0.33 Debye.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 0.33,
+"label": "μ",
+"components": false,
+"x_comp": "",
+"y_comp": "",
+"angle_label": ""
+}
+],
+"resultant": null,
+"caption": "Dipole moment of cis-but-2-ene (0.33 D)"
+},
+"Fig 9.5a illustrates the formation of a pi-bond via lateral orbital overlap.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Lateral overlap of p-orbitals forming a pi-bond"
+},
+"Fig 9.5b shows the delocalised pi-cloud in an ethene molecule.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Delocalised pi-cloud in ethene molecule"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 25,
+"code_ok": 21,
+"judged_ok": 16,
+"ideas": 44,
+"template_coverage_after": 0.364
+},
+"why": {
+"Fig 9.5c details the bond angles and bond lengths within ethene.": "Shows pi cloud instead of bond angles and lengths.",
+"Geometrical isomerism occurs in alkenes of types XYC=CXZ and XYC=CZW.": "Shows a trapezoidal diagram instead of alkene isomers."
+},
+"figplan": {
+"The common name for 1,2-dimethylbenzene is o-xylene.": "skeletal",
+"The common name for 1,3-dimethylbenzene is m-xylene.": "skeletal",
+"The common name for 1,4-dimethylbenzene is p-xylene.": "skeletal",
+"The C—C double bond length is 133 pm.": "concept",
+"Benzene is commercially isolated from coal tar.": "photo:coal tar",
+"Decarboxylation: Heating the sodium salt of benzoic acid with sodalime produces benzene.": "scheme",
+"Reduction: Passing phenol vapours over heated zinc dust reduces it to benzene.": "concept",
+"Aromatic hydrocarbons are characterized by burning with a sooty flame.": "photo:sooty flame",
+"Friedel-Crafts alkylation: Benzene reacts with an alkyl halide using anhydrous aluminium chloride.": "scheme",
+"General combustion equation: CxHy + (x + y/4) O2 → x CO2 + y/2 H2O.": "concept",
+"Table 9.2: C4H6 (CH3CH2-C≡CH) is Ethylacetylene or But-1-yne.": "skeletal",
+"Table 9.2: C4H6 (CH3-C≡C-CH3) is Dimethylacetylene or But-2-yne.": "skeletal",
+"Isomers of C6H10 include hex-1-yne, hex-2-yne, hex-3-yne, methylpentynes, and 3,3-dimethylbut-1-yne.": "concept",
+"Calcium carbide (CaC2) reacts with water to form calcium hydroxide and ethyne (C2H2).": "scheme",
+"Hydrogen atoms in ethyne are bonded to sp hybridised carbon atoms.": "sigmapi",
+"Reacting ethyne (HC≡CH) with one equivalent of sodium (Na) forms monosodium ethynide.": "concept",
+"Gem dihalides are compounds with two halogen atoms attached to the same carbon atom.": "skeletal",
+"Ethyne reacts with HBr to form bromoethene, which then yields 1,1-dibromoethane.": "scheme",
+"Alkynes add one water molecule when warmed with mercuric sulphate and dilute sulphuric acid.": "concept",
+"The addition of water to alkynes produces carbonyl compounds.": "concept",
+"Ethyne reacts with water at 333 K with Hg2+/H+ to produce ethanal.": "scheme",
+"Propyne reacts with water at 333 K with Hg2+/H+ to produce propanone.": "scheme",
+"Linear polymerisation of ethyne produces polyacetylene, also known as polyethyne.": "skeletal",
+"Polyacetylene is a high molecular weight polyene with repeating -(CH=CH-CH=CH)-n units.": "skeletal",
+"Under special conditions, the polyacetylene polymer is capable of conducting electricity.": "photo:conductive polymer film",
+"Thin films of polyacetylene find application as electrodes in batteries.": "photo:battery electrode",
+"Polyacetylene films are good conductors, lighter, and cheaper than conventional metal conductors.": "concept",
+"Ethyne undergoes cyclic polymerisation when passed through a red hot iron tube at 873 K.": "scheme",
+"Three molecules of ethyne polymerise to form benzene.": "scheme",
+"Benzene is the precursor for preparing benzene derivatives, dyes, drugs, and organic compounds.": "photo:synthetic dyes",
+"Cyclic polymerisation of ethyne is the best route from aliphatic to aromatic compounds.": "concept",
+"The general formula for alkenes is CnH2n.": "concept",
+"The C=C double bond length is 134 pm.": "concept",
+"Alkenes are less stable than alkanes due to the presence of a weaker pi bond.": "sigmapi",
+"The compound CH3–CH=CH2 is named Propene.": "skeletal",
+"The compound CH3–CH2–CH=CH2 is named But-1-ene.": "skeletal",
+"The compound CH2=CH–CH=CH2 is named Buta-1,3-diene.": "skeletal",
+"The compound CH2=C(CH3)2 is named 2-Methylprop-1-ene.": "skeletal",
+"The compound CH2=CH–CH(CH3)2 is named 3-Methylbut-1-ene.": "skeletal",
+"Structure (i) in Problem 9.7 contains 33 sigma bonds and 2 pi bonds.": "concept",
+"Structure (ii) in Problem 9.7 contains 17 sigma bonds and 4 pi bonds.": "sigmapi",
+"Structure (iii) in Problem 9.7 contains 23 sigma bonds and 1 pi bond.": "sigmapi",
+"Structure (iv) in Problem 9.7 contains 41 sigma bonds and 1 pi bond.": "sigmapi",
+"Ethene (C2H4) and propene (C3H6) possess only one structural isomer each.": "concept",
+"Alkenes with the molecular formula C4H8 have three structural isomers.": "concept",
+"But-1-ene and 2-methylprop-1-ene are examples of chain isomers.": "concept",
+"C5H10 isomers include pentenes, 2-methylbut-2-ene, 3-methylbut-1-ene, and 2-methylbut-1-ene.": "concept",
+"Cis-but-2-ene possesses a dipole moment of 0.33 Debye.": "vectors",
+"Fig 9.5a illustrates the formation of a pi-bond via lateral orbital overlap.": "sigmapi",
+"Fig 9.5b shows the delocalised pi-cloud in an ethene molecule.": "sigmapi",
+"Fig 9.5c details the bond angles and bond lengths within ethene.": "concept",
+"Ethyne reacts with H2 over Pd/C to form ethene.": "concept",
+"Propyne reacts with H2 over Pd/C to form propene.": "scheme",
+"Geometrical isomerism occurs in alkenes of types XYC=CXZ and XYC=CZW.": "concept",
+"The dipole moment (μ) of cis-but-2-ene is 0.33 D.": "vectors",
+"Dehydrohalogenation rates: I > Br > Cl (halogens); tertiary > secondary > primary (alkyl groups).": "concept",
+"Alkenes' physical properties resemble alkanes, but they differ in isomerism and polarity.": "concept",
+"The first three members of the alkene series are gases.": "concept",
+"The next fourteen alkenes are liquids; higher members are solids.": "concept",
+"Ethene is a colourless gas with a faint sweet smell.": "photo:ethene gas cylinder"
+}
+}

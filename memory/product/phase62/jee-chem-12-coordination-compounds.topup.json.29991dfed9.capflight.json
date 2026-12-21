@@ -1,0 +1,313 @@
+{
+"specs": {
+"In [Ni(CN)4]2-, nickel exists in the +2 oxidation state with a 3d8 configuration.": {
+"family": "geometry",
+"geometry": "square planar",
+"metal": "Ni",
+"d": 8,
+"ligand": "CN",
+"strong_field": true,
+"caption": "[Ni(CN)4]2- square planar d8 complex"
+},
+"[FeF6]3- is a paramagnetic complex characterized by a moment of five unpaired electrons.": {
+"family": "magmoment",
+"ion": "Fe³⁺",
+"d": 5,
+"caption": "[FeF6]3- magnetic moment (d5 high spin)"
+},
+"[CoF6]3- is a paramagnetic coordination entity containing four unpaired electrons.": {
+"family": "magmoment",
+"ion": "Co³⁺",
+"d": 6,
+"caption": "[CoF6]3- magnetic moment (d6 high spin)"
+},
+"[MnBr4]2- possesses a spin-only magnetic moment measured at 5.9 BM.": {
+"family": "magmoment",
+"ion": "Mn²⁺",
+"d": 5,
+"caption": "[MnBr4]2- magnetic moment (5.9 BM)"
+},
+"Coordination entities with d4 to d7 configurations are more stable in strong field cases.": {
+"family": "cft",
+"d": 6,
+"geometry": "octahedral",
+"strong_field": true,
+"caption": "d6 configuration stability in strong field"
+},
+"Electronic excitation in [Ti(H2O)6]3+ involves a transition from t2g1 eg0 to t2g0 eg1.": {
+"family": "cft",
+"d": 1,
+"geometry": "octahedral",
+"strong_field": false,
+"caption": "d-d transition (t2g to eg) in [Ti(H2O)6]3+"
+},
+"Tetrahedral energy levels omit the 'g' subscript due to the lack of a symmetry centre.": {
+"family": "cft",
+"d": 1,
+"geometry": "tetrahedral",
+"strong_field": false,
+"caption": "Tetrahedral splitting energy levels (no g)"
+},
+"Octahedral and square planar complexes use 'g' subscripts because they possess a symmetry centre.": {
+"family": "cft",
+"d": 1,
+"geometry": "octahedral",
+"strong_field": false,
+"caption": "Symmetry and g subscripts in octahedral fields"
+},
+"Alfred Werner made the first systematic attempt to explain coordination compound formation and bonding.": {
+"family": "werner",
+"metal": "Co",
+"ligands": [
+{
+"L": "NH3",
+"n": 6
+}
+],
+"counter": {
+"Cl": 3
+},
+"caption": "Werner's coordination model for [Co(NH3)6]Cl3"
+},
+"[Fe(H2O)6]3+ is strongly paramagnetic, whereas [Fe(CN)6]3– exhibits weak paramagnetism.": {
+"family": "magmoment",
+"ion": "Fe³⁺",
+"d": 5,
+"caption": "Fe(III) magnetic moment: High vs Low spin"
+},
+"[Ni(NH3)6]2+ is classified as an outer orbital complex in valence bond theory.": {
+"family": "geometry",
+"geometry": "octahedral",
+"metal": "Ni",
+"d": 8,
+"ligand": "NH3",
+"strong_field": false,
+"caption": "[Ni(NH3)6]2+ as an outer orbital complex"
+},
+"The hexaquomanganese(II) ion contains five unpaired electrons.": {
+"family": "magmoment",
+"ion": "Mn²⁺",
+"d": 5,
+"caption": "[Mn(H2O)6]2+ with five unpaired electrons"
+},
+"The chemical formula for Potassium tetracyanidonickelate(II) is K2[Ni(CN)4].": {
+"family": "cname",
+"metal": "Ni",
+"ligands": [
+{
+"L": "CN",
+"n": 4
+}
+],
+"counter": {
+"K": 2
+},
+"caption": "Potassium tetracyanidonickelate(II)"
+},
+"In the tetrahedral complex ion NiCl4 2–, Nickel is in the +2 oxidation state.": {
+"family": "geometry",
+"geometry": "tetrahedral",
+"metal": "Ni",
+"d": 8,
+"ligand": "Cl",
+"strong_field": false,
+"caption": "Ni(II) in tetrahedral [NiCl4]2-"
+},
+"CN– pairs 3d electrons (strong ligand); H2O does not pair 3d electrons (weak ligand).": {
+"family": "cft",
+"d": 6,
+"geometry": "octahedral",
+"strong_field": true,
+"caption": "Electron pairing by strong ligand CN-"
+},
+"Ni(NH3)6 2+ features a d8 configuration and sp3d2 hybridisation as an outer orbital complex.": {
+"family": "geometry",
+"geometry": "octahedral",
+"metal": "Ni",
+"d": 8,
+"ligand": "NH3",
+"strong_field": false,
+"caption": "sp3d2 hybridisation in [Ni(NH3)6]2+"
+},
+"In dsp2 hybridisation for square planar complexes, d electrons pair to empty one d orbital.": {
+"family": "geometry",
+"geometry": "square planar",
+"metal": "Ni",
+"d": 8,
+"ligand": "CN",
+"strong_field": true,
+"caption": "dsp2 hybridisation in square planar complexes"
+},
+"[Fe(C2O4)3]3– is more stable than [Fe(H2O)6]3+, [Fe(NH3)6]3+, or [FeCl6]3– complexes.": {
+"family": "stability",
+"logK": [
+9.4,
+6.8,
+4.0
+],
+"caption": "Stepwise stability constants for [Fe(C2O4)3]3-"
+},
+"[CoF6]3- is a paramagnetic complex with an octahedral geometry.": {
+"family": "geometry",
+"geometry": "octahedral",
+"metal": "Co",
+"d": 6,
+"ligand": "F",
+"strong_field": false,
+"caption": "Octahedral geometry of [CoF6]3- (d6 high spin)"
+},
+"In octahedral splitting, the energy of the two eg orbitals increases by (3/5) Δo.": {
+"family": "cft",
+"d": 4,
+"geometry": "octahedral",
+"strong_field": false,
+"caption": "Energy increase of eg orbitals (3/5 Delta o)"
+},
+"Crystal field splitting Δo is determined by ligand field strength and metal ion charge.": {
+"family": "cft",
+"d": 6,
+"geometry": "octahedral",
+"strong_field": true,
+"caption": "Delta o dependency on charge and field strength"
+},
+"Spectrochemical series: I– < Br– < SCN– < Cl– < S2– < F– < OH– < C2O42– < H2O < NCS– < edta4– < NH3 < en < CN– < CO.": {
+"family": "spectro",
+"ligands": [
+"Cl-",
+"F-",
+"H2O",
+"NH3",
+"CN-"
+],
+"caption": "Ranking of ligands in the spectrochemical series"
+},
+"The spectrochemical series is experimentally determined from light absorption data of complexes.": {
+"family": "spectro",
+"ligands": [
+"H2O",
+"en",
+"CN-"
+],
+"caption": "Spectrochemical series from absorption data"
+},
+"Coordination entities with d4 to d7 are more stable in strong fields than weak fields.": {
+"family": "cft",
+"d": 7,
+"geometry": "octahedral",
+"strong_field": true,
+"caption": "Strong field stabilization for d7 configuration"
+},
+"[CoCl(NH3)5]2+ absorbs light at 535 nm (yellow) and appears violet.": {
+"family": "spectro",
+"ligands": [
+"Cl-",
+"NH3"
+],
+"caption": "Absorption at 535 nm in [CoCl(NH3)5]2+"
+},
+"In [Ti(H2O)6]3+, absorbing blue-green light excites the d electron from t2g to eg.": {
+"family": "cft",
+"d": 1,
+"geometry": "octahedral",
+"strong_field": false,
+"caption": "Electron excitation (t2g to eg) in [Ti(H2O)6]3+"
+},
+"Octahedral and square planar complexes use 'g' subscripts because they have a center of symmetry.": {
+"family": "cft",
+"d": 1,
+"geometry": "octahedral",
+"strong_field": false,
+"caption": "Center of symmetry and g subscripts in CFT"
+},
+"Tetrahedral complexes lack a center of symmetry, so the 'g' subscript is not used.": {
+"family": "cft",
+"d": 1,
+"geometry": "tetrahedral",
+"strong_field": false,
+"caption": "Lack of symmetry center in tetrahedral complexes"
+}
+},
+"report": {
+"template_planned": 52,
+"spec_written": 47,
+"code_ok": 47,
+"judged_ok": 28,
+"ideas": 54,
+"template_coverage_after": 0.519
+},
+"why": {
+"K[Cr(H2O)2(C2O4)2] exhibits both geometrical (cis/trans) and optical isomerism.": "Label says [Cr(en)3] instead of [Cr(H2O)2(C2O4)2].",
+"The crystal field splitting Δo depends on ligand-produced field strength and metal ion charge.": "d5 low spin has 5 electrons in t2g, but diagram shows 3.",
+"Spectrochemical series: I– < Br– < SCN– < Cl– < S2– < F– < OH– < C2O42– < H2O < NCS– < edta4– < NH3 < en < CN– < CO.": "Reuses spectrochemical chart instead of specific idea focus",
+"The spectrochemical series is experimentally derived from the light absorption of various complexes.": "Reuses spectrochemical chart instead of absorption spectra setup",
+"[Co(NH3)5(H2O)]3+ absorbs blue-green light (500 nm) and consequently appears red.": "Reuses spectrochemical chart instead of [Co(NH3)5(H2O)]3+ spectrum",
+"[Co(CN)6]3– absorbs ultraviolet light (310 nm) and appears pale yellow.": "Reuses spectrochemical chart instead of [Co(CN)6]3- UV absorption",
+"In [NiCl4]2-, nickel is in the +2 oxidation state with a 3d8 configuration.": "Incorrect hybridization/splitting shown for tetrahedral NiCl42-.",
+"[Ni(CN)4]2- contains Ni2+ and is diamagnetic due to the absence of unpaired electrons.": "CN- is a strong field ligand, dsp2 pairing is wrong.",
+"[Mn(CN)6]3- has two unpaired electrons; [FeF6]3- has five unpaired electrons.": "Mn(CN)63- is a low spin d4 complex with 2 unpaired electrons.",
+"[CoF6]3- is paramagnetic (four unpaired electrons), while [Co(C2O4)3]3- is diamagnetic.": "Co(C2O4)33- is diamagnetic, but diagram shows 4 unpaired electrons.",
+"[Mn(CN)6]3-, [Fe(CN)6]3-, and [Co(C2O4)3]3- are inner orbital complexes using d2sp3 hybridisation.": "Mn(CN)63- is Mn3+ (d4), not Fe.",
+"[MnCl6]3-, [FeF6]3-, and [CoF6]3- are outer orbital complexes using sp3d2 hybridisation.": "FeF3- or FeF63- should be d5 high spin with 5 unpaired electrons."
+},
+"figplan": {
+"In [Ni(CN)4]2-, nickel exists in the +2 oxidation state with a 3d8 configuration.": "geometry",
+"[FeF6]3- is a paramagnetic complex characterized by a moment of five unpaired electrons.": "magmoment",
+"[CoF6]3- is a paramagnetic coordination entity containing four unpaired electrons.": "magmoment",
+"[MnBr4]2- possesses a spin-only magnetic moment measured at 5.9 BM.": "magmoment",
+"K[Cr(H2O)2(C2O4)2] exhibits both geometrical (cis/trans) and optical isomerism.": "concept",
+"[Co(NH3)5Cl]SO4 and [Co(NH3)5(SO4)]Cl are distinct ionisation isomers.": "concept",
+"The crystal field splitting Δo depends on ligand-produced field strength and metal ion charge.": "concept",
+"Spectrochemical series: I– < Br– < SCN– < Cl– < S2– < F– < OH– < C2O42– < H2O < NCS– < edta4– < NH3 < en < CN– < CO.": "spectro",
+"The spectrochemical series is experimentally derived from the light absorption of various complexes.": "concept",
+"Coordination entities with d4 to d7 configurations are more stable in strong field cases.": "cft",
+"[Co(NH3)5(H2O)]3+ absorbs blue-green light (500 nm) and consequently appears red.": "concept",
+"[Co(CN)6]3– absorbs ultraviolet light (310 nm) and appears pale yellow.": "concept",
+"Electronic excitation in [Ti(H2O)6]3+ involves a transition from t2g1 eg0 to t2g0 eg1.": "cft",
+"Tetrahedral energy levels omit the 'g' subscript due to the lack of a symmetry centre.": "cft",
+"Octahedral and square planar complexes use 'g' subscripts because they possess a symmetry centre.": "cft",
+"Emerald gemstones, as depicted in Fig.5.12(b), were famously found in Muzo, Columbia.": "photo:emerald gemstone",
+"[Co2(CO)8] features a Co–Co bond bridged by two carbonyl (CO) groups.": "concept",
+"Alfred Werner made the first systematic attempt to explain coordination compound formation and bonding.": "werner",
+"[Fe(H2O)6]3+ is strongly paramagnetic, whereas [Fe(CN)6]3– exhibits weak paramagnetism.": "magmoment",
+"[Ni(NH3)6]2+ is classified as an outer orbital complex in valence bond theory.": "geometry",
+"The hexaquomanganese(II) ion contains five unpaired electrons.": "magmoment",
+"[Ti(H2O)6]3+ is a violet coloured complex resulting from d-d electron transition.": "concept",
+"[Cr(NH3)6]3+ is a paramagnetic complex, while [Ni(CN)4]2– is diamagnetic.": "concept",
+"The chemical formula for Potassium tetracyanidonickelate(II) is K2[Ni(CN)4].": "cname",
+"The formula for the Amminebromidochloridonitrito-N-platinate(II) ion is [Pt(NH3)BrCl(NO2)]–.": "concept",
+"Iron(III) hexacyanidoferrate(II) is represented by the formula Fe4[Fe(CN)6]3.": "concept",
+"[Pt(NH3)2Cl(NH2CH3)]Cl is named Diamminechlorido(methanamine)platinum(II) chloride.": "concept",
+"[Pt(NH3)BrCl(NO2)]– has 10 possible isomers, including geometrical, ionisation, and linkage types.": "concept",
+"[Co(NH3)5SO4]Br shows no reaction with Ba2+ ions as sulfate is coordinated.": "concept",
+"[Co(NH3)5Br]SO4 shows no reaction with Ag+ ions as bromide is coordinated.": "concept",
+"In the tetrahedral complex ion NiCl4 2–, Nickel is in the +2 oxidation state.": "geometry",
+"CN– pairs 3d electrons (strong ligand); H2O does not pair 3d electrons (weak ligand).": "cft",
+"An outer orbital complex with five unpaired electrons is strongly paramagnetic.": "magmoment",
+"Ni(NH3)6 2+ features a d8 configuration and sp3d2 hybridisation as an outer orbital complex.": "geometry",
+"In dsp2 hybridisation for square planar complexes, d electrons pair to empty one d orbital.": "geometry",
+"[Fe(C2O4)3]3– is more stable than [Fe(H2O)6]3+, [Fe(NH3)6]3+, or [FeCl6]3– complexes.": "stability",
+"[CoF6]3- is a paramagnetic complex with an octahedral geometry.": "geometry",
+"In [NiCl4]2-, nickel is in the +2 oxidation state with a 3d8 configuration.": "concept",
+"[Ni(CN)4]2- contains Ni2+ and is diamagnetic due to the absence of unpaired electrons.": "concept",
+"[Mn(CN)6]3- has two unpaired electrons; [FeF6]3- has five unpaired electrons.": "concept",
+"[CoF6]3- is paramagnetic (four unpaired electrons), while [Co(C2O4)3]3- is diamagnetic.": "concept",
+"[Mn(CN)6]3-, [Fe(CN)6]3-, and [Co(C2O4)3]3- are inner orbital complexes using d2sp3 hybridisation.": "concept",
+"[MnCl6]3-, [FeF6]3-, and [CoF6]3- are outer orbital complexes using sp3d2 hybridisation.": "concept",
+"[MnBr4]2- has a 5.9 BM magnetic moment, indicating five unpaired electrons and tetrahedral geometry.": "magmoment",
+"In octahedral splitting, the energy of the two eg orbitals increases by (3/5) Δo.": "cft",
+"Crystal field splitting Δo is determined by ligand field strength and metal ion charge.": "cft",
+"The spectrochemical series is experimentally determined from light absorption data of complexes.": "spectro",
+"Coordination entities with d4 to d7 are more stable in strong fields than weak fields.": "cft",
+"[CoCl(NH3)5]2+ absorbs light at 535 nm (yellow) and appears violet.": "spectro",
+"[Co(NH3)5(H2O)]3+ absorbs light at 500 nm (blue-green) and appears red.": "concept",
+"[Co(NH3)6]3+ absorbs light at 475 nm (blue) and appears yellow-orange.": "spectro",
+"[Co(CN)6]3– absorbs light at 310 nm (ultraviolet) and appears pale yellow.": "concept",
+"[Cu(H2O)4]2+ absorbs light at 600 nm (red) and appears blue.": "spectro",
+"[Ti(H2O)6]3+ absorbs light at 498 nm (blue-green) and appears violet.": "spectro",
+"In [Ti(H2O)6]3+, absorbing blue-green light excites the d electron from t2g to eg.": "cft",
+"Octahedral and square planar complexes use 'g' subscripts because they have a center of symmetry.": "cft",
+"Tetrahedral complexes lack a center of symmetry, so the 'g' subscript is not used.": "cft",
+"Adding ethylenediamine (en) to [Ni(H2O)4(en)]2+ forms the blue/purple [Ni(H2O)2(en)2]2+.": "concept",
+"Adding en to [Ni(H2O)2(en)2]2+ results in the formation of the violet [Ni(en)3]2+.": "concept"
+}
+}

@@ -1,0 +1,386 @@
+[
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Binomial theorem overcomes the difficulty of calculating higher powers like (98)^5 or (101)^6 by repeated multiplication.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The binomial theorem provides a way to expand (a + b)^n where n is an integer or a rational number.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Chapter 7 focuses on the binomial theorem for positive integral indices only.",
+  "type": "scope"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(a + b)^0 = 1, where a + b \u2260 0.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(a + b)^1 = a + b.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(a + b)^2 = a^2 + 2ab + b^2.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The total number of terms in a binomial expansion is one more than the index.",
+  "type": "observation"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "In the expansion of (a + b)^2, the number of terms is 3 while the index is 2.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Powers of the first quantity 'a' decrease by 1 in successive terms.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Powers of the second quantity 'b' increase by 1 in successive terms.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The sum of the indices of a and b in each term is equal to the index n.",
+  "type": "observation"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Blaise Pascal lived from 1623 to 1662.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Pascal's triangle is an array of coefficients arranged in a triangular structure with 1 at the top vertex.",
+  "type": "structure"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Pascal's triangle is also known as Meru Prastara by Pingla.",
+  "type": "synonym"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "In Pascal's triangle, 1 is present at the beginning and end of each row.",
+  "type": "structure"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Addition of 1s in the row for index 1 gives 2 in the row for index 2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Addition of 1, 2 and 2, 1 in the row for index 2 gives 3 and 3 for index 3.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The row coefficients for index 5 are 1, 5, 10, 10, 5, 1.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(2x + 3y)^5 equals 32x^5 + 240x^4y + 720x^3y^2 + 1080x^2y^3 + 810xy^4 + 243y^5.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "nCr = n! / (r!(n - r)!), where 0 \u2264 r \u2264 n and n is a non-negative integer.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "nC0 = 1 and nCn = 1.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Fig 7.3 shows Pascal's triangle rewritten using the concept of combinations (nCr).",
+  "type": "figure label"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The row for index 7 is 7C0, 7C1, 7C2, 7C3, 7C4, 7C5, 7C6, 7C7.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Binomial theorem formula: (a + b)^n = nC0a^n + nC1a^(n-1)b + ... + nCnb^n.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The proof of the binomial theorem is obtained by applying the principle of mathematical induction.",
+  "type": "experiment"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "In the induction proof, P(1) is true as (a + b)^1 = 1C0a^1 + 1C1b^1 = a + b.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The identity kCr + kCr-1 = (k+1)Cr is used in the induction proof.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(x + 2)^6 = x^6 + 12x^5 + 60x^4 + 160x^3 + 240x^2 + 192x + 64.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The sigma notation for binomial expansion is \u03a3 (k=0 to n) nCk a^(n-k) b^k.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The coefficients nCr occurring in the binomial theorem are known as binomial coefficients.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "There are (n + 1) terms in the expansion of (a + b)^n.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The index of 'a' starts at n and ends at 0 in the last term.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The index of 'b' starts at 0 and ends at n in the last term.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "In the expansion of (x - y)^n, terms have alternating signs.",
+  "type": "special case"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(x - y)^n = nC0x^n - nC1x^(n-1)y + nC2x^(n-2)y^2 - ... + (-1)^n nCny^n.",
+  "type": "identity"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The formula for (x\u2013y)\u207f is nC0x\u207f \u2013 nC1x\u207f\u207b\u00b9y + nC2x\u207f\u207b\u00b2y\u00b2 \u2013 ... + (\u20131)\u207fnCn y\u207f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The expansion of (x\u20132y)\u2075 equals x\u2075 \u2013 10x\u2074y + 40x\u00b3y\u00b2 \u2013 80x\u00b2y\u00b3 + 80xy\u2074 \u2013 32y\u2075.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The expansion of (1 + x)\u207f is nC0 + nC1x + nC2x\u00b2 + nC3x\u00b3 + ... + nCnx\u207f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "For x = 1, the sum of binomial coefficients 2\u207f = nC0 + nC1 + nC2 + ... + nCn.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The expansion of (1 \u2013 x)\u207f is nC0 \u2013 nC1x + nC2x\u00b2 \u2013 ... + (\u20131)\u207fnCnx\u207f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "For (1 \u2013 x)\u207f, if x = 1, then 0 = nC0 \u2013 nC1 + nC2 \u2013 ... + (\u20131)\u207fnCn.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The expansion of (x\u00b2 + 3/x)\u2074, x \u2260 0, equals x\u2078 + 12x\u2075 + 54x\u00b2 + 108/x + 81/x\u2074.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "To compute (98)\u2075 using Binomial Theorem, 98 is expressed as (100 \u2013 2).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(98)\u2075 equals 9,039,207,968.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "(1.01)\u00b9\u2070\u2070\u2070\u2070\u2070\u2070 is larger than 10,000.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "In (1.01)\u00b9\u2070\u2070\u2070\u2070\u2070\u2070 = (1 + 0.01)\u00b9\u2070\u2070\u2070\u2070\u2070\u2070, the first two terms are 1 + 10,000.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "If a = bq + r, then b divides a with quotient q and remainder r.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "6\u207f \u2013 5\u207f always leaves remainder 1 when divided by 25.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "To prove 6\u207f \u2013 5\u207f leaves remainder 1, it is shown that 6\u207f \u2013 5\u207f = 25k + 1.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "9\u207f\u207a\u00b9 \u2013 8n \u2013 9 is divisible by 64, whenever n is a positive integer.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The sum \u03a3 (from r=0 to n) of 3\u02b3 nCr equals 4\u207f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "If a and b are distinct integers, a \u2013 b is a factor of a\u207f \u2013 b\u207f for positive integer n.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Binomial Theorem for positive integral n: (a + b)\u207f = nC0a\u207f + nC1a\u207f\u207b\u00b9b + ... + nCnb\u207f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The array of coefficients of the expansions is called Pascal\u2019s triangle.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Ancient Indian mathematicians knew coefficients for (x + y)\u207f for 0 \u2264 n \u2264 7.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Pingla provided the diagram called Meru-Prastara in his book Chhanda shastra (200 B.C.).",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The triangular arrangement is found in Chinese mathematician Chu-shi-kie's work in 1303.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Michael Stipel (1486-1567) introduced the term 'binomial coefficients' approximately in 1544.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Bombelli (1572) gave coefficients in the expansion of (a + b)\u207f for n = 1 to 7.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Oughtred (1631) gave coefficients in the expansion of (a + b)\u207f for n = 1 to 10.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "Blaise Pascal (1623-1662) constructed the arithmetic triangle, known as Pascal\u2019s triangle, in 1665.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "7.2",
+  "fact": "The present form of binomial theorem for integral n appeared in Pascal's 'Trate du triange arithmetic' in 1665.",
+  "type": "named scientist/experiment"
+ }
+]

@@ -390,6 +390,7 @@ async def merge(body: MergeIn, authorization: Optional[str] = Header(None)):
 class GuestOut(Done):
     guest_id: Optional[str] = None  # Phase 71 (REQ-7102): set when the device must reuse this guest instead of its new id
     reused: bool = False
+    limited: bool = False  # root (20 Dec): over the network's new-guest cap - the guest works, offline Rapid Fire never pays it
 
 
 @router.post("/guest", response_model=GuestOut)
@@ -400,12 +401,16 @@ async def guest(body: GuestIn, request: Request):
     if not (8 <= len(gid) <= 64):
         return fail(400, "Bad guest id")
     db, now, ip = get_db(), datetime.now(timezone.utc), client_ip(request)
-    if not await db["guests"].find_one({"guest_id": gid}, {"_id": 1}):
-        wait = await limits.reserve(db, "guest_ip", ip)
-        if wait:  # REQ-7102: >5 new guests from one network a day - refused (never another person's guest: shared mobile IPs)
-            return fail(429, "Too many new guests from this network today. Keep using the app; your progress stays on this phone.", wait)
-    await db["guests"].update_one({"guest_id": gid}, {"$setOnInsert": {"created_at": now, "ip": ip}, "$set": {"last_seen": now, **({"exam": body.exam} if body.exam else {})}}, upsert=True)
-    return {"ok": True, "message": "Guest ready"}
+    known = await db["guests"].find_one({"guest_id": gid}, {"_id": 1, "over_cap": 1})
+    over = bool(known and known.get("over_cap"))
+    if not known or over:  # a new guest, or one still over the cap, takes (or retries) one of the network's 5 a day
+        over = bool(await limits.reserve(db, "guest_ip", ip))
+    # root (20 Dec): never a 429 on a student's first open (carrier / college IPs are shared by thousands). Past 5 new guests a
+    # network a day (REQ-7102) the guest is kept but marked over_cap: it browses and practises, offline Rapid Fire never pays it
+    # (rapid.offline_unpaid), exactly as an unregistered id before. A later open retries the cap; never another person's guest.
+    await db["guests"].update_one({"guest_id": gid}, {"$setOnInsert": {"created_at": now, "ip": ip},
+                                                      "$set": {"last_seen": now, "over_cap": over, **({"exam": body.exam} if body.exam else {})}}, upsert=True)
+    return {"ok": True, "message": "Guest ready", "limited": over}
 
 
 async def ensure_indexes(db) -> None:

@@ -1,0 +1,2846 @@
+{
+ "at": "2026-12-21T07:39:40.938383+00:00",
+ "chapter": "jee-phy-12-wave-optics",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-wave-optics",
+  "cards": 59,
+  "clusters": 57,
+  "skipped_by_model": 1,
+  "traps": 4,
+  "traps_verified": 4,
+  "traps_unresolved": 5,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "sin i / sin r = v₁/v₂ [this_anchor]: Matches another anchor exactly",
+   "ν is the identity of wave [this_anchor]: About frequency, not energy or amplitude",
+   "Speed scales by 1/n [this_anchor]: About speed/refractive index, not energy",
+   "Add A, not intensity [correct]: Displacements (y) add, not amplitudes (A), unless phase diff is 0",
+   "Re­sul­tant A = 2a [correct/teaches]: Lacks the needed condition 'for equal amplitudes'",
+   "Re­sul­tant I = 4I₀ [correct/teaches]: Lacks the needed condition 'for equal intensities'",
+   "I = 4I₀ cos²(φ/2) [correct/teaches]: Lacks condition 'if I1=I2'; pure algebra substitution",
+   "Cross term: 2√(I₁I₂) cos φ [teaches]: Just a label for a term in the anchor equation",
+   "Δx = λ → φ = 2π [teaches]: Pure algebraic substitution step of the anchor",
+   "Δx = λ/2 → φ = π [teaches]: Pure algebraic substitution step of the anchor",
+   "xₙ = (n + ½)λD/d [this_anchor]: Formula is for dark fringes, not this anchor",
+   "Width ≈ (2λ D)/a [this_anchor]: Formula specifically defines the linear width",
+   "Max: θ ≈ (n + 0.5)λ/a [this_anchor]: Defines secondary maxima, belongs under that anchor",
+   "1st min­i­mum: a sinθ = λ [this_anchor]: Belongs under the specific formula anchor"
+  ],
+  "lint_examples": [
+   "Modeled as me­chan­i­cal wave: label_tile",
+   "Refuted cor­pus­cu­lar model: label_tile",
+   "Path of energy flow: label_tile",
+   "Source at principal focus: label_tile",
+   "Bends away from normal: label_tile",
+   "AE = v₂τ > BC = v₁τ: ascii_subscript",
+   "Thickest part lags most: label_tile",
+   "Vector sum of dis­place­ments: label_tile",
+   "Uniform bright­ness: label_tile",
+   "On per­pen­dic­u­lar bisector: label_tile",
+   "Rotating hy­per­bo­las: label_tile",
+   "Uses one primary source S: label_tile",
+   "Locks phase re­la­tion­ship: label_tile",
+   "In­de­pen­dent of D: label_tile",
+   "Uses Huygens' principle: label_tile",
+   "Twice as wide as others: label_tile",
+   "Decays with order: label_tile",
+   "Random E-vector ori­en­ta­tions: label_tile",
+   "E confined to single plane: label_tile",
+   "E-vector traces straight line: label_tile",
+   "Absorbs E parallel to chains: label_tile",
+   "In­de­pen­dent of intensity: label_tile",
+   "ANCHOR I = 1/2 I₀: worked_calc",
+   "Assumes ideal polarizer: label_tile",
+   "Tests trans­verse waves: label_tile",
+   "Blocks non-metal­lic glare: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 24,
+   "fact_ascii_subscript": 1,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "under_2_after_lint": 9,
+   "tile_fit": 3,
+   "under_2_after_gates": 4,
+   "quote_not_verbatim": 4,
+   "verifier_this_anchor": 7,
+   "under_2_after_verify": 4,
+   "verifier_correct": 4,
+   "verifier_teaches": 6
+  },
+  "trap_sources": {
+   "writer": 4
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-wo-v3-021",
+    "fact": "Add A, not intensity",
+    "quote": "Intensities do not obey the superposition principle; amplitudes do.",
+    "why": "Displacements (y) add, not amplitudes (A), unless phase diff is 0"
+   },
+   {
+    "card": "wc-phy12-wo-v3-023",
+    "fact": "Re­sul­tant A = 2a",
+    "quote": "For two sources of amplitude 'a', the resultant amplitude becomes 2a",
+    "why": "Lacks the needed condition 'for equal amplitudes'"
+   },
+   {
+    "card": "wc-phy12-wo-v3-023",
+    "fact": "Re­sul­tant I = 4I₀",
+    "quote": "the combined intensity is 4 times the intensity of a single source (4I₀)",
+    "why": "Lacks the needed condition 'for equal intensities'"
+   },
+   {
+    "card": "wc-phy12-wo-v3-027",
+    "fact": "I = 4I₀ cos²(φ/2)",
+    "quote": "If the sources have equal intensity I₀, the formula simplifies to 4I₀ cos²(φ/2)",
+    "why": "Lacks condition 'if I1=I2'; pure algebra substitution"
+   }
+  ],
+  "notation": {
+   "changed": 72,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 35,
+  "traps_proposed": 4,
+  "verified_sets": 31,
+  "qa": 0,
+  "accepted_sets": 31,
+  "spent": 0.4779,
+  "ai_calls": 13,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-wo-v3-001",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Huygens' Wave Theory",
+    "level": 15,
+    "why": "It shifted the model of light from particles to waves, explaining refraction via speed changes."
+   },
+   "level": 15,
+   "level_reason": "Introductory wave optics concept in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-001.f1",
+     "text": "Light is a wave phe­nom­e­non",
+     "peek": "Christiaan Huygens proposed that light is a wave phenomenon.",
+     "level": 10,
+     "level_reason": "Fundamental definition of the theory.",
+     "type": "other",
+     "source_quote": "Christiaan Huygens proposed that light is a wave phenomenon.",
+     "source_card_id": "wc-phy12-wo-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the fundamental premise of the theory."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-001.f2",
+     "text": "Bends to normal: v de­creas­es",
+     "peek": "If a wave bends toward the normal, its speed must be lower in the second medium.",
+     "level": 45,
+     "level_reason": "Relates ray geometry to wave speed change.",
+     "type": "consequence",
+     "source_quote": "if a wave bends toward the normal, its speed must be lower in the second medium.",
+     "source_card_id": "wc-phy12-wo-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a physical prediction of the theory."
+     }
+    }
+   ],
+   "lookalike_key": "light-models",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-001"
+   ],
+   "source_quotes": [
+    "Christiaan Huygens proposed that light is a wave phenomenon.",
+    "if a wave bends toward the normal, its speed must be lower in the second medium."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It shifted the model of light from particles to waves, explaining refraction via speed changes."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-003",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Wave­front",
+    "level": 15,
+    "why": "Defines the surface of constant phase, essential for Huygens' construction."
+   },
+   "level": 15,
+   "level_reason": "Basic definition in wave motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-003.f1",
+     "text": "Phase dif­fer­ence is zero",
+     "peek": "The phase difference between any two points on the same wavefront is zero.",
+     "level": 15,
+     "level_reason": "Core definition of a wavefront.",
+     "type": "condition",
+     "source_quote": "The phase difference between any two points on the same wavefront is zero.",
+     "source_card_id": "wc-phy12-wo-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a key property of points on the wavefront."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-003.f2",
+     "text": "φ = constant",
+     "peek": "A wavefront is defined as a surface where every point has the same phase of oscillation.",
+     "level": 20,
+     "level_reason": "Mathematical representation of constant phase.",
+     "type": "symbol",
+     "source_quote": "A wavefront is defined as a surface where every point has the same phase of oscillation at any moment.",
+     "source_card_id": "wc-phy12-wo-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mathematical definition of a wavefront."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-003.f3",
+     "text": "Vi­bra­tion state is identical",
+     "peek": "All points on a wavefront are in the same state of vibration (same phase).",
+     "level": 25,
+     "level_reason": "Physical interpretation of phase.",
+     "type": "other",
+     "source_quote": "All points on a wavefront are in the same state of vibration (same phase).",
+     "source_card_id": "wc-phy12-wo-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical meaning of constant phase."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-003"
+   ],
+   "source_quotes": [
+    "The phase difference between any two points on the same wavefront is zero.",
+    "A wavefront is defined as a surface where every point has the same phase of oscillation at any moment.",
+    "All points on a wavefront are in the same state of vibration (same phase)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the surface of constant phase, essential for Huygens' construction."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-004",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Light Ray",
+    "level": 25,
+    "why": "Relates the wavefronts of wave optics to the rays of geometrical optics."
+   },
+   "level": 25,
+   "level_reason": "Bridges the two major theories of optics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-004.f1",
+     "text": "Ray ⊥ Wave­front",
+     "peek": "A ray is a directed line perpendicular to the wavefront.",
+     "level": 15,
+     "level_reason": "Essential geometric relation in optics.",
+     "type": "condition",
+     "source_quote": "A ray is a directed line perpendicular to the wavefront, indicating the path along which wave energy propagates.",
+     "source_card_id": "wc-phy12-wo-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the geometric relationship to wavefronts."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-004.f2",
+     "text": "Straight line if λ → 0",
+     "peek": "In the limit where λ → 0, light appears to travel in perfectly straight lines.",
+     "level": 55,
+     "level_reason": "Explains the ray-wave optics transition.",
+     "type": "condition",
+     "source_quote": "In the limit where the wavelength tends to zero (λ → 0), the effects of diffraction disappear, and light appears to travel in perfectly straight lines",
+     "source_card_id": "wc-phy12-wo-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the condition under which ray optics is valid."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-004"
+   ],
+   "source_quotes": [
+    "A ray is a directed line perpendicular to the wavefront, indicating the path along which wave energy propagates.",
+    "In the limit where the wavelength tends to zero (λ → 0), the effects of diffraction disappear, and light appears to travel in perfectly straight lines"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the wavefronts of wave optics to the rays of geometrical optics."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-005",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Spher­i­cal Wave­front",
+    "level": 25,
+    "why": "Describes how waves spread out from a point source in space."
+   },
+   "level": 25,
+   "level_reason": "Standard wave propagation geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-005.f1",
+     "text": "Intensity I ∝ 1/r²",
+     "peek": "The intensity of light in a spherical wave decreases as the inverse square of the distance.",
+     "level": 30,
+     "level_reason": "Inverse square law for point sources.",
+     "type": "value",
+     "source_quote": "The intensity of light in a spherical wave decreases as the inverse square of the distance",
+     "source_card_id": "wc-phy12-wo-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the intensity variation with distance."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-005.f2",
+     "text": "Am­pli­tude A ∝ 1/r",
+     "peek": "The amplitude of the wave decreases with distance r.",
+     "level": 40,
+     "level_reason": "Distinction between intensity and amplitude decay.",
+     "type": "value",
+     "source_quote": "the amplitude of the wave decreases with distance.",
+     "source_card_id": "wc-phy12-wo-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the amplitude variation with distance."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-005.f3",
+     "text": "Locus is a sphere",
+     "peek": "In an isotropic medium, the locus of points reaching the same phase will be a sphere.",
+     "level": 15,
+     "level_reason": "Basic geometry of point source waves.",
+     "type": "other",
+     "source_quote": "the locus of points reaching the same phase will be a sphere. These are called spherical wavefronts.",
+     "source_card_id": "wc-phy12-wo-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the geometric shape of the locus."
+     }
+    }
+   ],
+   "lookalike_key": "wavefront-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-005"
+   ],
+   "source_quotes": [
+    "The intensity of light in a spherical wave decreases as the inverse square of the distance",
+    "the amplitude of the wave decreases with distance.",
+    "the locus of points reaching the same phase will be a sphere. These are called spherical wavefronts."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how waves spread out from a point source in space."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-006",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Plane Wave­front",
+    "level": 25,
+    "why": "Simplifies optics for distant sources like stars or the Sun."
+   },
+   "level": 25,
+   "level_reason": "Fundamental approximation in wave optics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-006.f1",
+     "text": "Rays are parallel",
+     "peek": "In a plane wave, the rays are all parallel to each other.",
+     "level": 15,
+     "level_reason": "Key property of plane waves.",
+     "type": "condition",
+     "source_quote": "In a plane wave, the rays are all parallel to each other",
+     "source_card_id": "wc-phy12-wo-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the ray geometry for this wavefront."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-006.f2",
+     "text": "Intensity remains constant",
+     "peek": "The intensity and amplitude remain constant as the wave propagates.",
+     "level": 35,
+     "level_reason": "Contrasts with spherical wave decay.",
+     "type": "value",
+     "source_quote": "the intensity and amplitude remain constant as the wave propagates (neglecting medium absorption).",
+     "source_card_id": "wc-phy12-wo-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the intensity behavior for a plane wave."
+     }
+    }
+   ],
+   "lookalike_key": "wavefront-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-006"
+   ],
+   "source_quotes": [
+    "In a plane wave, the rays are all parallel to each other",
+    "the intensity and amplitude remain constant as the wave propagates (neglecting medium absorption)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies optics for distant sources like stars or the Sun."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-012",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sin i / sin r = v₁/v₂",
+    "level": 30,
+    "why": "The wave-theoretical derivation of Snell's law based on relative speeds."
+   },
+   "level": 30,
+   "level_reason": "Standard Class 12 derivation for refractive index.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-012.f1",
+     "text": "n₂₁ is constant",
+     "peek": "The ratio v₁/v₂ represents the relative refractive index n₂₁.",
+     "level": 15,
+     "level_reason": "Connects wave speeds to refractive index.",
+     "type": "value",
+     "source_quote": "This ratio is constant for a given pair of media and represents the relative refractive index n₂₁.",
+     "source_card_id": "wc-phy12-wo-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the constant ratio as refractive index."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-012.f2",
+     "text": "Faster medium: larger angle",
+     "peek": "Sin is proportional to speed. Faster medium = larger angle from the normal.",
+     "level": 35,
+     "level_reason": "Physical insight into the sine ratio.",
+     "type": "consequence",
+     "source_quote": "Remember: Sin is proportional to speed. Faster medium = larger angle from the normal.",
+     "source_card_id": "wc-phy12-wo-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical consequence of the ratio."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-012.f3",
+     "text": "Needs smooth bound­ary",
+     "peek": "This derivation holds strictly for plane waves incident on a sharp, smooth boundary.",
+     "level": 60,
+     "level_reason": "Identifies the limiting assumptions of the derivation.",
+     "type": "condition",
+     "source_quote": "It holds strictly for plane waves incident on a sharp, smooth boundary.",
+     "source_card_id": "wc-phy12-wo-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition for the derivation."
+     }
+    }
+   ],
+   "lookalike_key": "refraction-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-012"
+   ],
+   "source_quotes": [
+    "This ratio is constant for a given pair of media and represents the relative refractive index n₂₁.",
+    "Remember: Sin is proportional to speed. Faster medium = larger angle from the normal.",
+    "It holds strictly for plane waves incident on a sharp, smooth boundary."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The wave-theoretical derivation of Snell's law based on relative speeds."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-013",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "v₂ < v₁ ⇒ r < i",
+    "level": 20,
+    "why": "Explains why light bends toward the normal in optically denser media using wave theory."
+   },
+   "level": 20,
+   "level_reason": "Introductory wave optics: refraction and speed-angle relations",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-013.f1",
+     "text": "v₂ < v₁: bends toward normal",
+     "peek": "When light slows down in the second medium, it bends toward the normal line.",
+     "level": 15,
+     "level_reason": "Basic directional rule for refraction",
+     "type": "consequence",
+     "source_quote": "If v₂ < v₁, the ratio sin i / sin r = v₁/v₂ becomes greater than 1. This mathematically forces sin i > sin r",
+     "source_card_id": "wc-phy12-wo-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Translates math condition to physical bending"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-013.f2",
+     "text": "v slows in water: Foucault",
+     "peek": "Foucault's experiment proved light slows in water, validating wave theory over particles.",
+     "level": 45,
+     "level_reason": "Historical experimental verification of wave theory",
+     "type": "example",
+     "source_quote": "Foucault's experiment proved light slows down, validating Huygens' wave theory",
+     "source_card_id": "wc-phy12-wo-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Validates the physical premise of the anchor"
+     }
+    }
+   ],
+   "lookalike_key": "refraction-direction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-013"
+   ],
+   "source_quotes": [
+    "If v₂ < v₁, the ratio sin i / sin r = v₁/v₂ becomes greater than 1. This mathematically forces sin i > sin r",
+    "Foucault's experiment proved light slows down, validating Huygens' wave theory"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why light bends toward the normal in optically denser media using wave theory."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-014",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "n₁ sin i = n₂ sin r",
+    "level": 25,
+    "why": "Snell's Law: The fundamental equation for calculating ray paths across interfaces."
+   },
+   "level": 25,
+   "level_reason": "Core law of geometric and wave optics used throughout JEE",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-014.f1",
+     "text": "n = c/v",
+     "peek": "Refractive index is the ratio of speed of light in vacuum to speed in the medium.",
+     "level": 10,
+     "level_reason": "Basic definition of refractive index",
+     "type": "symbol",
+     "source_quote": "The absolute refractive index n of a medium is the ratio of the speed of light in vacuum c to its speed in that medium v",
+     "source_card_id": "wc-phy12-wo-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the refractive index term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-014.f2",
+     "text": "n ≥ 1",
+     "peek": "The refractive index of a medium is always greater than or equal to one.",
+     "level": 15,
+     "level_reason": "Physical constraint on refractive index",
+     "type": "value",
+     "source_quote": "Since v is always less than or equal to c, n ≥ 1",
+     "source_card_id": "wc-phy12-wo-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives property of the index term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-014.f3",
+     "text": "n sin θ is an invariant",
+     "peek": "Across any boundary, the product of refractive index and the sine of the angle remains constant.",
+     "level": 30,
+     "level_reason": "Advanced interpretation of Snell's Law",
+     "type": "consequence",
+     "source_quote": "The product 'n sin θ' is an invariant at the point of incidence on the interface.",
+     "source_card_id": "wc-phy12-wo-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides an invariant formulation of Snell's law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-014.f4",
+     "text": "n depends on fre­quen­cy",
+     "peek": "The refractive index varies with the color of light, causing dispersion.",
+     "level": 55,
+     "level_reason": "Introduction of dispersion and frequency dependence",
+     "type": "condition",
+     "source_quote": "Note that n depends on the frequency of light, a phenomenon called dispersion.",
+     "source_card_id": "wc-phy12-wo-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Notes dispersion condition on n"
+     }
+    }
+   ],
+   "lookalike_key": "snells-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-014"
+   ],
+   "source_quotes": [
+    "The absolute refractive index n of a medium is the ratio of the speed of light in vacuum c to its speed in that medium v",
+    "Since v is always less than or equal to c, n ≥ 1",
+    "The product 'n sin θ' is an invariant at the point of incidence on the interface.",
+    "Note that n depends on the frequency of light, a phenomenon called dispersion."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Snell's Law: The fundamental equation for calculating ray paths across interfaces."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-015",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "λ = λ₀/n",
+    "level": 35,
+    "why": "Relates the wavelength in a medium to its vacuum wavelength via refractive index."
+   },
+   "level": 35,
+   "level_reason": "Intermediate concept linking refractive index to spatial wave properties",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-015.f1",
+     "text": "ν remains constant",
+     "peek": "The frequency of a wave is determined by the source and does not change during refraction.",
+     "level": 40,
+     "level_reason": "Critical invariant in wave optics problem-solving",
+     "type": "condition",
+     "source_quote": "The frequency ν is determined by the source and remains constant as the wave crosses the boundary.",
+     "source_card_id": "wc-phy12-wo-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Key condition for this formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-015.f2",
+     "text": "v = ν λ",
+     "peek": "Wave speed equals the product of frequency and wavelength.",
+     "level": 10,
+     "level_reason": "Universal wave equation",
+     "type": "other",
+     "source_quote": "Since v = νλ, any change in speed v must result in a proportional change in wavelength λ.",
+     "source_card_id": "wc-phy12-wo-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Underlying wave equation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-015.f3",
+     "text": "Color depends on fre­quen­cy",
+     "peek": "The perceived color of light does not change in a lens because frequency is constant.",
+     "level": 50,
+     "level_reason": "Physical consequence often tested in conceptual JEE questions",
+     "type": "consequence",
+     "source_quote": "The color of light depends on frequency, not wavelength, so it does not change on entering glass.",
+     "source_card_id": "wc-phy12-wo-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies perceptual property linked to invariants"
+     }
+    }
+   ],
+   "lookalike_key": "wave-refraction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-015"
+   ],
+   "source_quotes": [
+    "The frequency ν is determined by the source and remains constant as the wave crosses the boundary.",
+    "Since v = νλ, any change in speed v must result in a proportional change in wavelength λ.",
+    "The color of light depends on frequency, not wavelength, so it does not change on entering glass."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the wavelength in a medium to its vacuum wavelength via refractive index."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-016",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "λ₁/λ₂ = n₂/n₁",
+    "level": 40,
+    "why": "Describes the inverse relationship between wavelength and refractive index across two media."
+   },
+   "level": 40,
+   "level_reason": "Applied in Young's Double Slit Experiment (YDSE) medium shifts",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-016.f1",
+     "text": "λ₁/λ₂ = v₁/v₂",
+     "peek": "The ratio of wavelengths equals the ratio of speeds in two media.",
+     "level": 30,
+     "level_reason": "Derived from Huygens principle and constant frequency",
+     "type": "consequence",
+     "source_quote": "Taking the ratio gives λ₁/λ₂ = v₁/v₂.",
+     "source_card_id": "wc-phy12-wo-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates wavelength ratio to speed ratio"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-016.f2",
+     "text": "n λ = constant",
+     "peek": "The product of refractive index and wavelength is constant across media.",
+     "level": 35,
+     "level_reason": "Shortcut for calculating wavelength shifts",
+     "type": "other",
+     "source_quote": "n λ = constant. If the refractive index increases by 1.5x, the wavelength decreases by 1.5x.",
+     "source_card_id": "wc-phy12-wo-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the invariant form"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-016.f3",
+     "text": "λ ∝ 1/n",
+     "peek": "Wavelength in a medium is inversely proportional to the refractive index.",
+     "level": 25,
+     "level_reason": "Fundamental proportionality rule",
+     "type": "consequence",
+     "source_quote": "Wavelength is inversely proportional to n.",
+     "source_card_id": "wc-phy12-wo-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the proportionality"
+     }
+    }
+   ],
+   "lookalike_key": "wave-refraction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-016"
+   ],
+   "source_quotes": [
+    "Taking the ratio gives λ₁/λ₂ = v₁/v₂.",
+    "n λ = constant. If the refractive index increases by 1.5x, the wavelength decreases by 1.5x.",
+    "Wavelength is inversely proportional to n."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the inverse relationship between wavelength and refractive index across two media."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-018",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sin ic = n₂/n₁",
+    "level": 40,
+    "why": "The critical angle condition for total internal reflection."
+   },
+   "level": 40,
+   "level_reason": "Crucial optics phenomenon with many numerical applications",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-018.f1",
+     "text": "r = 90° for i = ic",
+     "peek": "At the critical angle, the refracted ray grazes the surface boundary.",
+     "level": 20,
+     "level_reason": "Definition of critical angle",
+     "type": "condition",
+     "source_quote": "The critical angle is the incident angle for which r = 90°.",
+     "source_card_id": "wc-phy12-wo-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the critical condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-018.f2",
+     "text": "Needs n₁ > n₂",
+     "peek": "Total Internal Reflection only occurs when light travels from a denser to a rarer medium.",
+     "level": 30,
+     "level_reason": "Key constraint for the phenomenon",
+     "type": "condition",
+     "source_quote": "Critical angle and TIR exist only for denser → rarer.",
+     "source_card_id": "wc-phy12-wo-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Necessary condition for TIR"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-018.f3",
+     "text": "TIR if i > ic",
+     "peek": "Total Internal Reflection occurs when the incident angle exceeds the critical angle.",
+     "level": 25,
+     "level_reason": "Condition for reflection over refraction",
+     "type": "consequence",
+     "source_quote": "For any i > ic, the value of sin r would exceed 1, which is mathematically impossible for a real refracted wave.",
+     "source_card_id": "wc-phy12-wo-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Consequence of exceeding critical angle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-018.f4",
+     "text": "Air: sin ic = 1/n",
+     "peek": "For light entering air, the critical angle depends only on the medium's refractive index.",
+     "level": 20,
+     "level_reason": "Standard simplified case used in JEE",
+     "type": "other",
+     "source_quote": "For air as medium 2, sin ic = 1/n. Larger n means a smaller critical angle.",
+     "source_card_id": "wc-phy12-wo-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Useful special case for air"
+     }
+    }
+   ],
+   "lookalike_key": "tir",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-018"
+   ],
+   "source_quotes": [
+    "The critical angle is the incident angle for which r = 90°.",
+    "Critical angle and TIR exist only for denser → rarer.",
+    "For any i > ic, the value of sin r would exceed 1, which is mathematically impossible for a real refracted wave.",
+    "For air as medium 2, sin ic = 1/n. Larger n means a smaller critical angle."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The critical angle condition for total internal reflection."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-022",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Δ φ = constant",
+    "level": 45,
+    "why": "Coherence: The requirement of a stable phase relationship for interference."
+   },
+   "level": 45,
+   "level_reason": "A core conceptual requirement for the Young's Double Slit Experiment",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-022.f1",
+     "text": "Phase diff is sta­tion­ary",
+     "peek": "For coherent sources, the phase difference between waves does not change over time.",
+     "level": 30,
+     "level_reason": "Definition of coherence",
+     "type": "condition",
+     "source_quote": "sources are called coherent if the waves they emit have a constant phase difference that does not fluctuate with time.",
+     "source_card_id": "wc-phy12-wo-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states the meaning of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-022.f2",
+     "text": "Needs single parent source",
+     "peek": "Practical coherence in labs is usually achieved by splitting light from one source.",
+     "level": 50,
+     "level_reason": "Experimental requirement for interference",
+     "type": "example",
+     "source_quote": "Only sources derived from the same parent source are reliably coherent in classic lab experiments.",
+     "source_card_id": "wc-phy12-wo-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a physical condition to achieve coherence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-022.f3",
+     "text": "Stable pattern needs Δ φ",
+     "peek": "A fixed phase difference is necessary for the interference pattern to remain stationary.",
+     "level": 45,
+     "level_reason": "Link between coherence and observable patterns",
+     "type": "consequence",
+     "source_quote": "Coherence ensures that the interference pattern—the spatial distribution of bright and dark spots—remains stationary.",
+     "source_card_id": "wc-phy12-wo-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why the anchor condition is physically necessary"
+     }
+    }
+   ],
+   "lookalike_key": "coherence",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-022"
+   ],
+   "source_quotes": [
+    "sources are called coherent if the waves they emit have a constant phase difference that does not fluctuate with time.",
+    "Only sources derived from the same parent source are reliably coherent in classic lab experiments.",
+    "Coherence ensures that the interference pattern—the spatial distribution of bright and dark spots—remains stationary."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Coherence: The requirement of a stable phase relationship for interference."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-023",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Con­struc­tive In­ter­fer­ence",
+    "level": 25,
+    "why": "Explains how waves reinforce to produce maximum intensity regions in interference patterns."
+   },
+   "level": 25,
+   "level_reason": "Foundational concept in wave optics introduced early in class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-023.f1",
+     "text": "Path diff Δx = nλ",
+     "peek": "Path difference is an integer multiple of the wavelength: Δx = nλ",
+     "level": 15,
+     "level_reason": "Fundamental condition for constructive interference.",
+     "type": "condition",
+     "source_quote": "path difference between two coherent waves is an integer multiple of the wavelength",
+     "source_card_id": "wc-phy12-wo-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the path difference condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-023.f2",
+     "text": "Phase diff φ = 2nπ",
+     "peek": "Phase difference must be 0, 2π, or 2nπ for waves to be in phase.",
+     "level": 20,
+     "level_reason": "Relates spatial path difference to angular phase.",
+     "type": "condition",
+     "source_quote": "if the phase difference is 0, 2π, or 2nπ, the waves are in phase",
+     "source_card_id": "wc-phy12-wo-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the phase difference condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-023.f3",
+     "text": "Only if sources are coherent",
+     "peek": "Constructive interference applies only when sources are coherent.",
+     "level": 40,
+     "level_reason": "Identifies the physical requirement for a stable pattern.",
+     "type": "condition",
+     "source_quote": "It applies only when sources are coherent",
+     "source_card_id": "wc-phy12-wo-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition for observable interference"
+     }
+    }
+   ],
+   "lookalike_key": "interference-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-023"
+   ],
+   "source_quotes": [
+    "path difference between two coherent waves is an integer multiple of the wavelength",
+    "if the phase difference is 0, 2π, or 2nπ, the waves are in phase",
+    "It applies only when sources are coherent"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how waves reinforce to produce maximum intensity regions in interference patterns."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-027",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "I = I₁ + I₂ + 2√(I₁I₂) cos φ",
+    "level": 40,
+    "why": "The general law for adding intensities of two coherent waves with a phase difference."
+   },
+   "level": 40,
+   "level_reason": "Key formula for quantitative interference problems in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-027.f1",
+     "text": "Requires same po­lar­iza­tion",
+     "peek": "This formula assumes the waves are polarized in the same direction.",
+     "level": 75,
+     "level_reason": "Advanced constraint often ignored in basic textbooks.",
+     "type": "condition",
+     "source_quote": "This formula assumes the waves are polarized in the same direction",
+     "source_card_id": "wc-phy12-wo-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important physical assumption"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-027.f2",
+     "text": "φ remains constant",
+     "peek": "Coherence ensures that φ remains constant over time, making the pattern stable.",
+     "level": 35,
+     "level_reason": "Explains the role of coherence in the general formula.",
+     "type": "condition",
+     "source_quote": "coherence ensures that φ remains constant over time",
+     "source_card_id": "wc-phy12-wo-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights the coherence requirement for a stable pattern"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-027"
+   ],
+   "source_quotes": [
+    "This formula assumes the waves are polarized in the same direction",
+    "coherence ensures that φ remains constant over time"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The general law for adding intensities of two coherent waves with a phase difference."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-030",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "In­co­her­ent Addition",
+    "level": 30,
+    "why": "Describes how independent light sources combine intensities without interference."
+   },
+   "level": 30,
+   "level_reason": "Essential for understanding why ordinary bulbs don't show fringes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-030.f1",
+     "text": "Iavg = I₁ + I₂",
+     "peek": "For incoherent sources, the total intensity is simply the sum of individual intensities.",
+     "level": 20,
+     "level_reason": "Contrast with coherent addition (4I₀).",
+     "type": "value",
+     "source_quote": "For incoherent sources, the total intensity is simply the sum of individual intensities",
+     "source_card_id": "wc-phy12-wo-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the result for the concept anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-030.f2",
+     "text": "Average of cos φ is zero",
+     "peek": "The interference term vanishes because the average of cos φ over a cycle is zero.",
+     "level": 50,
+     "level_reason": "Explains the mathematical origin of intensity summation.",
+     "type": "cause",
+     "source_quote": "the integral of cos φ over a full period is zero",
+     "source_card_id": "wc-phy12-wo-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why the interference term vanishes"
+     }
+    }
+   ],
+   "lookalike_key": "interference-averaging",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-030"
+   ],
+   "source_quotes": [
+    "For incoherent sources, the total intensity is simply the sum of individual intensities",
+    "the integral of cos φ over a full period is zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how independent light sources combine intensities without interference."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-032",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Con­ser­va­tion of Energy",
+    "level": 40,
+    "why": "Confirms that interference only redistributes energy, never destroying it."
+   },
+   "level": 40,
+   "level_reason": "Theoretical justification of the wave model of light.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-032.f1",
+     "text": "Energy is re­dis­tribut­ed",
+     "peek": "Interference simply redistributes light energy from dark regions to bright regions.",
+     "level": 30,
+     "level_reason": "Conceptual understanding of the principle.",
+     "type": "other",
+     "source_quote": "simply redistributes it from dark regions to bright regions",
+     "source_card_id": "wc-phy12-wo-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains concept clearly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-032.f2",
+     "text": "Iavg = (Imax + Imin)/2",
+     "peek": "The spatial average of intensity equals the mean of the maximum and minimum intensities.",
+     "level": 45,
+     "level_reason": "Relates fringe visibility to energy conservation.",
+     "type": "other",
+     "source_quote": "Iavg = (Imax + Imin)/2 = 2I₀",
+     "source_card_id": "wc-phy12-wo-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides relevant average intensity equation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-032"
+   ],
+   "source_quotes": [
+    "simply redistributes it from dark regions to bright regions",
+    "Iavg = (Imax + Imin)/2 = 2I₀"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Confirms that interference only redistributes energy, never destroying it."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-033",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Hy­per­boloids of Rev­o­lu­tion",
+    "level": 65,
+    "why": "The true 3D shape of interference fringes in space."
+   },
+   "level": 65,
+   "level_reason": "Advanced geometric visualization of interference beyond 2D slits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-033.f1",
+     "text": "|S₁P − S₂P| = nλ",
+     "peek": "The locus of points with a constant path difference forms a hyperbola in 2D.",
+     "level": 60,
+     "level_reason": "Geometric definition applied to wave optics.",
+     "type": "condition",
+     "source_quote": "path difference |S₁P - S₂P| must be a constant value",
+     "source_card_id": "wc-phy12-wo-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the locus condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-033.f2",
+     "text": "Near central screen: straight",
+     "peek": "Fringes look like nearly straight lines near the center of a distant screen.",
+     "level": 40,
+     "level_reason": "Common approximation used in YDSE derivations.",
+     "type": "consequence",
+     "source_quote": "these fringes look like nearly straight lines near the center",
+     "source_card_id": "wc-phy12-wo-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes geometric appearance"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-033"
+   ],
+   "source_quotes": [
+    "path difference |S₁P - S₂P| must be a constant value",
+    "these fringes look like nearly straight lines near the center"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The true 3D shape of interference fringes in space."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-035",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Δ = d sin θ",
+    "level": 40,
+    "why": "The difference in distance traveled by waves from S₁ and S₂ to a point P on the screen determines the phase at P."
+   },
+   "level": 40,
+   "level_reason": "Fundamental geometric relation in wave optics for path difference.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-035.f1",
+     "text": "Δ ≈ dx/D",
+     "peek": "For small angles, the path difference Δ is approximately xd/D.",
+     "level": 42,
+     "level_reason": "Standard approximation used for calculations on a distant screen.",
+     "type": "consequence",
+     "source_quote": "Using the small-angle approximation where sin θ ≈ tan θ = x/D, we find Δ ≈ dx/D.",
+     "source_card_id": "wc-phy12-wo-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives strictly valid small angle substitution"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-035.f2",
+     "text": "Valid: x << D and d << D",
+     "peek": "The approximation Δ ≈ dx/D is only valid when x and d are much smaller than D.",
+     "level": 55,
+     "level_reason": "Crucial geometric constraint for the small-angle formula.",
+     "type": "condition",
+     "source_quote": "This approximation is valid only when x << D and d << D.",
+     "source_card_id": "wc-phy12-wo-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States conditions for the approximation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-035.f3",
+     "text": "d is slit sep­a­ra­tion",
+     "peek": "The symbol d represents the distance between the two slits S₁ and S₂.",
+     "level": 15,
+     "level_reason": "Basic symbol identification.",
+     "type": "symbol",
+     "source_quote": "Let 'd' be the slit separation and 'D' be the distance to the screen.",
+     "source_card_id": "wc-phy12-wo-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies key variable parameter"
+     }
+    }
+   ],
+   "lookalike_key": "ydse-geometry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-035"
+   ],
+   "source_quotes": [
+    "Using the small-angle approximation where sin θ ≈ tan θ = x/D, we find Δ ≈ dx/D.",
+    "This approximation is valid only when x << D and d << D.",
+    "Let 'd' be the slit separation and 'D' be the distance to the screen."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The difference in distance traveled by waves from S₁ and S₂ to a point P on the screen determines the phase at P."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-036",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "xₙ = nλD/d",
+    "level": 45,
+    "why": "Constructive interference occurs at positions where the path difference is an integer multiple of the wavelength."
+   },
+   "level": 45,
+   "level_reason": "Core YDSE formula for constructive interference positions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-036.f1",
+     "text": "n = 0: Central bright fringe",
+     "peek": "The value n = 0 corresponds to the central maximum where path difference is zero.",
+     "level": 30,
+     "level_reason": "Basic property of the central point in YDSE.",
+     "type": "consequence",
+     "source_quote": "The value n = 0 corresponds to the central bright fringe, which is always bright",
+     "source_card_id": "wc-phy12-wo-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines central condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-036.f2",
+     "text": "Central fringe: Δ = 0",
+     "peek": "The central fringe is always bright because the path difference between slits is zero.",
+     "level": 35,
+     "level_reason": "Explanation for central maximum status.",
+     "type": "condition",
+     "source_quote": "central bright fringe, which is always bright because the path difference is zero.",
+     "source_card_id": "wc-phy12-wo-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains path difference at center"
+     }
+    }
+   ],
+   "lookalike_key": "ydse-fringe",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-036"
+   ],
+   "source_quotes": [
+    "The value n = 0 corresponds to the central bright fringe, which is always bright",
+    "central bright fringe, which is always bright because the path difference is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Constructive interference occurs at positions where the path difference is an integer multiple of the wavelength."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-038",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "β = λD/d",
+    "level": 50,
+    "why": "The separation between any two consecutive bright or dark fringes is constant and depends on λ, D, and d."
+   },
+   "level": 50,
+   "level_reason": "Defines the scale of the interference pattern.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-038.f1",
+     "text": "Spacing is constant",
+     "peek": "The distance between any two successive maxima or minima is identical.",
+     "level": 35,
+     "level_reason": "Uniformity is a key feature of YDSE.",
+     "type": "consequence",
+     "source_quote": "interference pattern consists of a series of parallel, equally spaced bands.",
+     "source_card_id": "wc-phy12-wo-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes fringe spacing property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-038.f2",
+     "text": "In medium: β' = β/μ",
+     "peek": "Fringe width shrinks when the apparatus is submerged in a medium with refractive index μ.",
+     "level": 65,
+     "level_reason": "Involves refractive index and wavelength change.",
+     "type": "consequence",
+     "source_quote": "submerged in a medium of refractive index μ, the wavelength becomes λ/μ, causing the fringe width to shrink to β/μ.",
+     "source_card_id": "wc-phy12-wo-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes medium dependency"
+     }
+    }
+   ],
+   "lookalike_key": "ydse-fringe",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-038"
+   ],
+   "source_quotes": [
+    "interference pattern consists of a series of parallel, equally spaced bands.",
+    "submerged in a medium of refractive index μ, the wavelength becomes λ/μ, causing the fringe width to shrink to β/μ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The separation between any two consecutive bright or dark fringes is constant and depends on λ, D, and d."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-043",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a sin θ = nλ",
+    "level": 60,
+    "why": "Minima (zero intensity) occur when the slit can be divided into even parts that pair up to cancel each other out perfectly."
+   },
+   "level": 60,
+   "level_reason": "Critical condition for locating dark bands in diffraction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-043.f1",
+     "text": "n gives MINIMA",
+     "peek": "In diffraction, integer multiples of wavelength define dark spots, not bright ones.",
+     "level": 70,
+     "level_reason": "Common trap for students used to YDSE bright fringe formulas.",
+     "type": "consequence",
+     "source_quote": "In diffraction, nλ gives the MINIMA.",
+     "source_card_id": "wc-phy12-wo-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the meaning of n in formula"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-wo-v3-036",
+      "correction": "In diffraction, nλ gives minima, unlike interference where it gives maxima."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-043.f2",
+     "text": "n = 0: Not a minimum",
+     "peek": "n = 0 corresponds to the central maximum, not a dark fringe.",
+     "level": 50,
+     "level_reason": "Excludes the central peak from the minima formula.",
+     "type": "condition",
+     "source_quote": "Note that n=0 is not a minimum but the central maximum.",
+     "source_card_id": "wc-phy12-wo-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important exception for the anchor formula"
+     }
+    }
+   ],
+   "lookalike_key": "diffraction-minima",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-043"
+   ],
+   "source_quotes": [
+    "In diffraction, nλ gives the MINIMA.",
+    "Note that n=0 is not a minimum but the central maximum."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Minima (zero intensity) occur when the slit can be divided into even parts that pair up to cancel each other out perfectly."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-044",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Intensity Dis­tri­bu­tion",
+    "level": 75,
+    "why": "A dominant central maximum with width twice that of others, flanked by rapidly decaying secondary peaks."
+   },
+   "level": 75,
+   "level_reason": "Advanced analysis involving intensity decay and energy conservation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-044.f1",
+     "text": "I₁ ≈ I₀/22",
+     "peek": "The intensity of the first secondary maximum is roughly 4.5% of the central peak.",
+     "level": 85,
+     "level_reason": "Quantitative measure of rapid intensity decay.",
+     "type": "value",
+     "source_quote": "first secondary maximum intensity is about I₀/22 (roughly 4.5% of I₀)",
+     "source_card_id": "wc-phy12-wo-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Quantifies the intensity distribution"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-044.f2",
+     "text": "Energy is con­served",
+     "peek": "Light energy is redistributed, not lost, in the pattern.",
+     "level": 55,
+     "level_reason": "Fundamental physical constraint.",
+     "type": "condition",
+     "source_quote": "redistribution of energy obeys the law of conservation",
+     "source_card_id": "wc-phy12-wo-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains principle underlying the distribution"
+     }
+    }
+   ],
+   "lookalike_key": "diffraction-peaks",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-044"
+   ],
+   "source_quotes": [
+    "first secondary maximum intensity is about I₀/22 (roughly 4.5% of I₀)",
+    "redistribution of energy obeys the law of conservation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A dominant central maximum with width twice that of others, flanked by rapidly decaying secondary peaks."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-045",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Angular width of central max",
+    "level": 35,
+    "why": "The angular spread of the main bright fringe, measured between the first minima on either side of the center."
+   },
+   "level": 35,
+   "level_reason": "Core wave optics concept involving small angle approximations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-045.f1",
+     "text": "Angular width Δθ = 2λ/a",
+     "peek": "The total angular width of the central maximum is 2λ/a.",
+     "level": 30,
+     "level_reason": "Primary formula for angular width.",
+     "type": "other",
+     "source_quote": "the total angular width is the distance between +λ/a and -λ/a, which equals 2λ/a.",
+     "source_card_id": "wc-phy12-wo-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct formula for the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-045.f2",
+     "text": "Width ∝ 1/a",
+     "peek": "The width of the central maximum is inversely proportional to the slit width 'a'.",
+     "level": 35,
+     "level_reason": "Qualitative understanding of the diffraction pattern spread.",
+     "type": "consequence",
+     "source_quote": "This width is inversely proportional to the slit width 'a'.",
+     "source_card_id": "wc-phy12-wo-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States key dependency of the width"
+     }
+    }
+   ],
+   "lookalike_key": "diffraction-width",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-045"
+   ],
+   "source_quotes": [
+    "the total angular width is the distance between +λ/a and -λ/a, which equals 2λ/a.",
+    "This width is inversely proportional to the slit width 'a'."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The angular spread of the main bright fringe, measured between the first minima on either side of the center."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-046",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Linear width of central max",
+    "level": 38,
+    "why": "The physical size of the central bright fringe on a screen placed at a distance D from the slit."
+   },
+   "level": 38,
+   "level_reason": "Applies geometry to angular width for screen measurements.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-046.f1",
+     "text": "Width W = 2Dλ/a",
+     "peek": "The total linear width (W) of the central maximum is 2Dλ/a.",
+     "level": 35,
+     "level_reason": "Main formula for linear width on screen.",
+     "type": "other",
+     "source_quote": "Therefore, W = 2Dλ/a. This formula is vital for designing optical systems",
+     "source_card_id": "wc-phy12-wo-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct formula for the anchor"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-wo-v3-045",
+      "correction": "Linear width includes the distance D to the screen; angular width does not."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-046.f2",
+     "text": "W = (Angular Width) × D",
+     "peek": "The linear width is the product of the angular width and the screen distance D.",
+     "level": 25,
+     "level_reason": "Basic geometric relationship between arc and radius.",
+     "type": "consequence",
+     "source_quote": "Linear width W is simply (Angular Width) × D.",
+     "source_card_id": "wc-phy12-wo-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates linear width to angular width"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-046.f3",
+     "text": "y = Dλ/a is half-width",
+     "peek": "The distance from the center to the first dark spot is Dλ/a.",
+     "level": 50,
+     "level_reason": "Clarifies common confusion between total width and half-width.",
+     "type": "condition",
+     "source_quote": "The distance Dλ/a is just the distance from the center to the first dark spot.",
+     "source_card_id": "wc-phy12-wo-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies common confusion about the formula"
+     }
+    }
+   ],
+   "lookalike_key": "diffraction-width",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-046"
+   ],
+   "source_quotes": [
+    "Therefore, W = 2Dλ/a. This formula is vital for designing optical systems",
+    "Linear width W is simply (Angular Width) × D.",
+    "The distance Dλ/a is just the distance from the center to the first dark spot."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The physical size of the central bright fringe on a screen placed at a distance D from the slit."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-047",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sec­ondary Maxima",
+    "level": 60,
+    "why": "Secondary maxima occur roughly at θ ≈ (n + ½)λ/a, where n = ±1, ±2.."
+   },
+   "level": 60,
+   "level_reason": "Covers higher-order fringes and decreasing intensity patterns.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-047.f1",
+     "text": "θ ≈ (n + ½)λ/a",
+     "peek": "Secondary maxima occur approximately at θ ≈ (n + 1/2)λ/a for n = ±1, ±2...",
+     "level": 55,
+     "level_reason": "Formula for the position of secondary peaks.",
+     "type": "other",
+     "source_quote": "Secondary maxima occur roughly at θ ≈ (n + ½)λ/a, where n = ±1, ±2...",
+     "source_card_id": "wc-phy12-wo-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives position condition for secondary maxima"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-wo-v3-043",
+      "correction": "Integer nλ identifies minima; the half-integer (n + ½) identifies secondary maxima."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-047.f2",
+     "text": "Intensity drops as n rises",
+     "peek": "The brightness of secondary maxima decreases sharply as the order n increases.",
+     "level": 45,
+     "level_reason": "Key qualitative difference from YDSE fringes.",
+     "type": "consequence",
+     "source_quote": "the intensity drops sharply as we move away from the center.",
+     "source_card_id": "wc-phy12-wo-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes property of secondary maxima"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-047.f3",
+     "text": "1st max intensity ≈ 4.7%",
+     "peek": "The intensity of the first secondary maximum is only about 4.7% of the central peak.",
+     "level": 70,
+     "level_reason": "Specific numerical fact often tested in JEE for intensity ratios.",
+     "type": "value",
+     "source_quote": "Intensity of the 1st secondary max is only about 4.7% of the central maximum's intensity.",
+     "source_card_id": "wc-phy12-wo-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Quantifies intensity of first secondary maximum"
+     }
+    }
+   ],
+   "lookalike_key": "diffraction-maxima",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-047"
+   ],
+   "source_quotes": [
+    "Secondary maxima occur roughly at θ ≈ (n + ½)λ/a, where n = ±1, ±2...",
+    "the intensity drops sharply as we move away from the center.",
+    "Intensity of the 1st secondary max is only about 4.7% of the central maximum's intensity."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Secondary maxima occur roughly at θ ≈ (n + ½)λ/a, where n = ±1, ±2.."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-048",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Dou­ble-Slit En­ve­lope",
+    "level": 75,
+    "why": "The YDSE pattern is the interference of two waves, each of which is modulated by a single-slit diffraction envelope."
+   },
+   "level": 75,
+   "level_reason": "Advanced combination of interference and diffraction concepts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-048.f1",
+     "text": "Fringes inside: 2d/a",
+     "peek": "The number of interference fringes within the central diffraction peak is roughly 2d/a.",
+     "level": 70,
+     "level_reason": "Standard formula for counting fringes in the envelope.",
+     "type": "value",
+     "source_quote": "Roughly 2d/a = 10 bright fringes fit within the central diffraction maximum.",
+     "source_card_id": "wc-phy12-wo-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Quantifies number of fringes inside envelope"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-048.f2",
+     "text": "Visibility kills at θ = ±λ/a",
+     "peek": "Interference fringe visibility is lost at the diffraction minima positions θ = ±λ/a.",
+     "level": 80,
+     "level_reason": "Deep conceptual point about modulation by diffraction.",
+     "type": "condition",
+     "source_quote": "Fringe visibility is 'killed' at the diffraction minima locations: θ = ±λ/a.",
+     "source_card_id": "wc-phy12-wo-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the boundaries of the envelope"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-048"
+   ],
+   "source_quotes": [
+    "Roughly 2d/a = 10 bright fringes fit within the central diffraction maximum.",
+    "Fringe visibility is 'killed' at the diffraction minima locations: θ = ±λ/a."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The YDSE pattern is the interference of two waves, each of which is modulated by a single-slit diffraction envelope."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-049",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dif­frac­tion visibility",
+    "level": 20,
+    "why": "Diffraction is most noticeable when the wavelength is comparable to the size of the obstacle or aperture."
+   },
+   "level": 20,
+   "level_reason": "General conceptual foundation for wave optics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-049.f1",
+     "text": "λ com­pa­ra­ble to a",
+     "peek": "Diffraction is most noticeable when wavelength λ is comparable to the obstacle size a.",
+     "level": 20,
+     "level_reason": "Fundamental condition for observing diffraction.",
+     "type": "condition",
+     "source_quote": "Diffraction is most noticeable when the wavelength is comparable to the size of the obstacle",
+     "source_card_id": "wc-phy12-wo-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains condition for noticing diffraction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-049.f2",
+     "text": "λ → 0: Ge­o­met­ri­cal optics",
+     "peek": "Geometrical optics is the limiting case of wave optics where λ approaches zero.",
+     "level": 50,
+     "level_reason": "Connects wave optics to ray optics concepts.",
+     "type": "consequence",
+     "source_quote": "Geometrical optics is just the limiting case of wave optics where λ → 0.",
+     "source_card_id": "wc-phy12-wo-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines geometrical optics as limit"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-049"
+   ],
+   "source_quotes": [
+    "Diffraction is most noticeable when the wavelength is comparable to the size of the obstacle",
+    "Geometrical optics is just the limiting case of wave optics where λ → 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Diffraction is most noticeable when the wavelength is comparable to the size of the obstacle or aperture."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-056",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Malus' Law",
+    "level": 20,
+    "why": "Calculates the intensity of light after passing through an analyzer at a specific angle."
+   },
+   "level": 20,
+   "level_reason": "Standard Class 12 Wave Optics concept",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-056.f1",
+     "text": "I = I₀ cos² θ",
+     "peek": "The transmitted intensity I equals I₀ cos² θ",
+     "level": 15,
+     "level_reason": "Fundamental law for polarization intensity",
+     "type": "other",
+     "source_quote": "the transmitted intensity I equals I₀ cos²θ",
+     "source_card_id": "wc-phy12-wo-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States formula for Malus' Law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-056.f2",
+     "text": "Etrans = E₀ cos θ",
+     "peek": "Only the component E₀ cosθ of the electric field is transmitted.",
+     "level": 25,
+     "level_reason": "Relates field amplitude to transmission angle",
+     "type": "consequence",
+     "source_quote": "only the component E₀ cosθ of the electric field is transmitted",
+     "source_card_id": "wc-phy12-wo-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains electric field transmission"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-056.f3",
+     "text": "θ: light vs pass-axis",
+     "peek": "θ is the angle between the polarization direction of incident light and the analyzer's pass-axis.",
+     "level": 40,
+     "level_reason": "Common trap: misidentifying the reference angle",
+     "type": "condition",
+     "source_quote": "angle between the polarisation direction of the incident light and the pass-axis",
+     "source_card_id": "wc-phy12-wo-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines angle reference"
+     }
+    }
+   ],
+   "lookalike_key": "malus_polar",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-056"
+   ],
+   "source_quotes": [
+    "the transmitted intensity I equals I₀ cos²θ",
+    "only the component E₀ cosθ of the electric field is transmitted",
+    "angle between the polarisation direction of the incident light and the pass-axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the intensity of light after passing through an analyzer at a specific angle."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-057",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Crossed Po­laroids",
+    "level": 25,
+    "why": "Demonstrates the transverse nature of light by achieving zero transmission."
+   },
+   "level": 25,
+   "level_reason": "Key experimental setup for polarization",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-057.f1",
+     "text": "θ = 90° → I = 0",
+     "peek": "When pass-axes are at 90° to each other, they are 'crossed' and no light is transmitted.",
+     "level": 15,
+     "level_reason": "Definition of crossed state",
+     "type": "consequence",
+     "source_quote": "pass-axes are at 90° to each other (θ = 90°), they are said to be 'crossed'",
+     "source_card_id": "wc-phy12-wo-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines condition for zero intensity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-057.f2",
+     "text": "E ⊥ to second pass-axis",
+     "peek": "The electric field vector is completely perpendicular to the second pass-axis.",
+     "level": 25,
+     "level_reason": "Explains why intensity drops to zero",
+     "type": "condition",
+     "source_quote": "electric field vector is completely perpendicular to the second pass-axis",
+     "source_card_id": "wc-phy12-wo-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains polarization state"
+     }
+    }
+   ],
+   "lookalike_key": "malus_polar",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-057"
+   ],
+   "source_quotes": [
+    "pass-axes are at 90° to each other (θ = 90°), they are said to be 'crossed'",
+    "electric field vector is completely perpendicular to the second pass-axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Demonstrates the transverse nature of light by achieving zero transmission."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-060",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "I = (I₀/4) sin²(2θ)",
+    "level": 60,
+    "why": "Determines intensity when a third polaroid is inserted between crossed ones."
+   },
+   "level": 60,
+   "level_reason": "Involves multi-stage polarization and trig identities",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-060.f1",
+     "text": "Max at θ = 45°",
+     "peek": "Intensity is zero at 0°/90° and maximum at 45° between crossed polarizers.",
+     "level": 55,
+     "level_reason": "Deducing max transmission points",
+     "type": "value",
+     "source_quote": "intensity is zero at 0°, 90°, 180° etc., and max at 45°.",
+     "source_card_id": "wc-phy12-wo-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives maximum condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-060.f2",
+     "text": "I₀: intensity after P₁",
+     "peek": "Let I₀ be the intensity of light after the first polariser P₁.",
+     "level": 40,
+     "level_reason": "Clarifies the baseline intensity symbol",
+     "type": "symbol",
+     "source_quote": "Let I₀ be the intensity after the first polariser P₁.",
+     "source_card_id": "wc-phy12-wo-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines term in formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-060.f3",
+     "text": "θ: angle of middle P₂",
+     "peek": "θ is the angle of the middle polariser relative to the first.",
+     "level": 30,
+     "level_reason": "Defines the variable in the formula",
+     "type": "symbol",
+     "source_quote": "If the middle polariser P₂ is at angle θ",
+     "source_card_id": "wc-phy12-wo-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines angle in formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-060.f4",
+     "text": "Sym­met­ric for θ + 90°",
+     "peek": "Rotating the middle polaroid by 90° from 45° to 135° results in the same max intensity.",
+     "level": 70,
+     "level_reason": "Advanced symmetry observation",
+     "type": "consequence",
+     "source_quote": "rotating the middle polaroid by 90° from 45° to 135° results in the same max intensity",
+     "source_card_id": "wc-phy12-wo-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains formula symmetry"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-060"
+   ],
+   "source_quotes": [
+    "intensity is zero at 0°, 90°, 180° etc., and max at 45°.",
+    "Let I₀ be the intensity after the first polariser P₁.",
+    "If the middle polariser P₂ is at angle θ",
+    "rotating the middle polaroid by 90° from 45° to 135° results in the same max intensity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines intensity when a third polaroid is inserted between crossed ones."
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-064",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "I = ½ Iincident",
+    "level": 40,
+    "why": "The result of passing unpolarized light through a single ideal polaroid."
+   },
+   "level": 40,
+   "level_reason": "Important starting point for all intensity calculations",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-064.f1",
+     "text": "avg cos²θ is 1/2",
+     "peek": "The average value of cos²θ over all angles from 0 to 2π is 1/2.",
+     "level": 45,
+     "level_reason": "Mathematical basis for intensity halving",
+     "type": "value",
+     "source_quote": "average value of cos²θ over all angles from 0 to 2π is 1/2.",
+     "source_card_id": "wc-phy12-wo-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains statistical averaging"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-wo-v3-056",
+      "correction": "Malus' Law for polarized light uses cos²θ; the 1/2 factor applies to unpolarized light."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-064.f2",
+     "text": "Ro­ta­tion: no change",
+     "peek": "Rotating a single polaroid in the path of unpolarised light does not change intensity.",
+     "level": 50,
+     "level_reason": "Key test for unpolarized light",
+     "type": "consequence",
+     "source_quote": "rotating the polaroid doesn't change this 'averaging' process",
+     "source_card_id": "wc-phy12-wo-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives observable consequence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-wo-v3-064.f3",
+     "text": "No pre­ferred direction",
+     "peek": "Incident unpolarised light has no preferred direction of oscillation.",
+     "level": 30,
+     "level_reason": "Defining property of unpolarized light",
+     "type": "condition",
+     "source_quote": "unpolarised input has no preferred direction",
+     "source_card_id": "wc-phy12-wo-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains unpolarized light property"
+     }
+    }
+   ],
+   "lookalike_key": "malus_polar",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-wo-v3-064"
+   ],
+   "source_quotes": [
+    "average value of cos²θ over all angles from 0 to 2π is 1/2.",
+    "rotating the polaroid doesn't change this 'averaging' process",
+    "unpolarised input has no preferred direction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The result of passing unpolarized light through a single ideal polaroid."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-1475836075e2",
+  "at": "2026-12-21T07:39:40.924699+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 31,
+  "imported": 31,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-wave-optics",
+    "set_count": 31,
+    "content_ceiling": 75,
+    "content_hash": "sha256:5bb15fd4e90abca86ab54c0f79004ec8cf42eaa8aca3e4d70892e96f7aa374a1"
+   }
+  ],
+  "status": "ok"
+ }
+}

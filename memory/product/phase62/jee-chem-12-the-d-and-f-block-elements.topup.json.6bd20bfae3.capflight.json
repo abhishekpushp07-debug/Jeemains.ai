@@ -1,0 +1,213 @@
+{
+"specs": {
+"The f-block elements are placed outside at the bottom of the periodic table.": {
+"family": "ptable",
+"highlight": "f",
+"caption": "Position of f-block elements in the Periodic Table"
+},
+"The standard electrode potential (E°) for the Cr2+/Cr couple is -0.9V.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "E° (V)",
+"min": -1.0,
+"max": 0
+},
+"bars": [
+{
+"x": 1,
+"y": -0.9,
+"label": "Cr²⁺/Cr"
+}
+],
+"caption": "Standard electrode potential for Cr²⁺/Cr couple"
+},
+"Lanthanoids typically exhibit standard electrode potentials (E°) in the range -2.2 to -2.4 V.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number",
+"min": 57,
+"max": 71
+},
+"y": {
+"label": "E° (V)",
+"min": -2.6,
+"max": -2.0
+},
+"shade": {
+"fn": "-2.3",
+"from": 58,
+"to": 71,
+"label": "-2.2 to -2.4 V"
+},
+"caption": "Range of standard electrode potentials for Lanthanoids"
+},
+"Europium (Eu) is an exception with a standard electrode potential value of -2.0 V.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number",
+"min": 60,
+"max": 66
+},
+"y": {
+"label": "E° (V)",
+"min": -2.5,
+"max": -1.5
+},
+"points": [
+{
+"x": 63,
+"y": -2.0,
+"label": "Eu"
+}
+],
+"caption": "Exception: Standard electrode potential of Europium"
+},
+"Eu2+ possesses a stable f7 configuration, which accounts for its formation.": {
+"family": "boxes",
+"Z": 63,
+"caption": "Stable f⁷ configuration of Eu²⁺ ion"
+},
+"Yb2+ has a filled f14 configuration and acts as a strong reducing agent.": {
+"family": "boxes",
+"Z": 70,
+"caption": "Filled f¹⁴ configuration of Ytterbium(II)"
+},
+"The first ionisation enthalpies of lanthanoids are approximately 600 kJ mol-1.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number",
+"min": 57,
+"max": 71
+},
+"y": {
+"label": "IE₁ (kJ/mol)",
+"min": 500,
+"max": 700
+},
+"curves": [
+{
+"fn": "600",
+"label": "Avg ≈ 600"
+}
+],
+"caption": "First ionisation enthalpies of Lanthanoids"
+},
+"Abnormally low third ionisation enthalpies are observed for La, Gd, and Lu due to stability.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number",
+"min": 55,
+"max": 75
+},
+"y": {
+"label": "IE₃ (kJ/mol)",
+"min": 1800,
+"max": 2500
+},
+"points": [
+{
+"x": 57,
+"y": 1937,
+"label": "La"
+},
+{
+"x": 64,
+"y": 1990,
+"label": "Gd"
+},
+{
+"x": 71,
+"y": 2090,
+"label": "Lu"
+}
+],
+"caption": "Local minima in IE₃ for La, Gd, and Lu"
+}
+},
+"report": {
+"template_planned": 31,
+"spec_written": 30,
+"code_ok": 18,
+"judged_ok": 8,
+"ideas": 50,
+"template_coverage_after": 0.16
+},
+"why": {
+"The d1 electronic configuration is highly unstable in transition metal ions.": "Sc electronic configuration shown is incorrect for d1 ion.",
+"Disproportionation occurs when the same species is simultaneously oxidised and reduced in a reaction.": "Diagram shows oxidation state of Cu instead of disproportionation.",
+"Converting Cr2+ to Cr3+ involves a d4 to d3 electronic configuration transition.": "Cr configuration and unpaired electrons count are completely wrong.",
+"In aqueous solution, Cu+ undergoes disproportionation to form Cu2+ and solid copper.": "Diagram shows copper oxidation state instead of disproportionation reaction.",
+"When heated with nitrogen, lanthanoids react to form nitrides with the formula LnN.": "Shows lanthanoid contraction radius graph instead of nitride reaction",
+"Lanthanoids react with sulfur upon heating to form sulfides with the formula Ln2S3.": "Shows lanthanoid contraction radius graph instead of sulfide reaction",
+"Lanthanoids react with carbon at 2773 K to form carbides with the formula LnC2.": "Shows lanthanoid contraction radius graph instead of carbide reaction",
+"Disproportionation of Mn(VI): 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "Shows KMnO4 oxidizing properties instead of Mn(VI) disproportionation",
+"Mn2O7 yields HMnO4, while CrO3 forms H2CrO4 and H2Cr2O7 upon reaction with water.": "Shows KMnO4 oxidizing properties instead of Mn2O7/CrO3 reactions"
+},
+"figplan": {
+"In the Wacker process, PdCl2 catalyses the oxidation of ethyne to ethanal.": "photo:palladium chloride catalyst",
+"The f-block elements are placed outside at the bottom of the periodic table.": "ptable",
+"In the first transition series, copper is the unique exception to being relatively reactive.": "concept",
+"The standard electrode potential (E°) for the Cr2+/Cr couple is -0.9V.": "graph",
+"The standard electrode potential (E°) for the Mn2+/Mn couple is -1.2V.": "graph",
+"The standard electrode potential (E°) for the Fe2+/Fe couple is -0.4V.": "graph",
+"Ti3+, V3+, Mn2+, Fe3+, and Co2+ ions appear colored in aqueous solutions.": "photo:colored metal solutions",
+"Cobalt(II) is stable in aqueous solution but oxidises easily when complexing reagents are present.": "concept",
+"The d1 electronic configuration is highly unstable in transition metal ions.": "concept",
+"Disproportionation occurs when the same species is simultaneously oxidised and reduced in a reaction.": "concept",
+"Converting Cr2+ to Cr3+ involves a d4 to d3 electronic configuration transition.": "concept",
+"Converting Fe2+ to Fe3+ involves a d6 to d5 electronic configuration transition.": "boxes",
+"In aqueous solution, Cu+ undergoes disproportionation to form Cu2+ and solid copper.": "concept",
+"The calculated spin-only magnetic moment of the complex K4[Mn(CN)6] is 2.2 BM.": "magmoment",
+"The calculated spin-only magnetic moment of [Fe(H2O)6]2+ is 5.3 BM.": "magmoment",
+"The calculated spin-only magnetic moment of the complex K2[MnCl4] is 5.9 BM.": "magmoment",
+"Lanthanoids typically exhibit standard electrode potentials (E°) in the range -2.2 to -2.4 V.": "graph",
+"Europium (Eu) is an exception with a standard electrode potential value of -2.0 V.": "graph",
+"Heating lanthanoids with carbon produces carbides with formulas Ln3C, Ln2C3, and LnC2.": "concept",
+"Mischmetall alloy contains the lanthanoid metal, iron, and traces of S, C, Ca, and Al.": "photo:mischmetall flint",
+"Mixed oxides of lanthanoids are used as industrial catalysts in petroleum cracking processes.": "photo:oil refinery",
+"5f electrons in actinoids are more effectively shielded from nuclear charge than 4f electrons.": "concept",
+"Lanthanoid contraction is currently more significant as the chemistry of elements post-actinoids is less known.": "concept",
+"Lanthanoids react with acids, halogens, water, carbon, nitrogen, sulfur, and oxygen to form various compounds.": "concept",
+"Lanthanum(II) and Lanthanoid(III) compounds are the predominant chemical species in this series.": "concept",
+"The standard electrode potential (E°) for the Ce4+/Ce3+ couple is +1.74 V.": "concept",
+"Eu2+ possesses a stable f7 configuration, which accounts for its formation.": "boxes",
+"Yb2+ has a filled f14 configuration and acts as a strong reducing agent.": "boxes",
+"Samarium behaves similarly to europium, exhibiting stable +2 and +3 oxidation states.": "concept",
+"Cerium (Ce, 58): [Xe]4f1 5d1 6s2; atomic radius 183 pm, ionic Ln3+ radius 103 pm.": "concept",
+"Praseodymium (Pr, 59): [Xe]4f3 6s2; atomic radius 182 pm, ionic Ln3+ radius 101 pm.": "concept",
+"Neodymium (Nd, 60): [Xe]4f4 6s2; atomic radius 181 pm, ionic Ln3+ radius 99 pm.": "concept",
+"Promethium (Pm, 61): [Xe]4f5 6s2; atomic radius 181 pm, ionic Ln3+ radius 98 pm.": "dconfig",
+"Samarium (Sm, 62): [Xe]4f6 6s2; atomic radius 180 pm, ionic Ln3+ radius 96 pm.": "concept",
+"Europium (Eu, 63): [Xe]4f7 6s2; atomic radius 199 pm, ionic Ln3+ radius 95 pm.": "concept",
+"Gadolinium (Gd, 64): [Xe]4f7 5d1 6s2; atomic radius 180 pm, ionic Ln3+ radius 94 pm.": "dconfig",
+"Terbium (Tb, 65): [Xe]4f9 6s2; atomic radius 178 pm, ionic Ln3+ radius 92 pm.": "concept",
+"Dysprosium (Dy, 66): [Xe]4f10 6s2; atomic radius 177 pm, ionic Ln3+ radius 91 pm.": "concept",
+"Holmium (Ho, 67): [Xe]4f11 6s2; atomic radius 176 pm, ionic Ln3+ radius 89 pm.": "concept",
+"Erbium (Er, 68): [Xe]4f12 6s2; atomic radius 175 pm, ionic Ln3+ radius 88 pm.": "concept",
+"Thulium (Tm, 69): [Xe]4f13 6s2; atomic radius 174 pm, ionic Ln3+ radius 87 pm.": "concept",
+"Ytterbium (Yb, 70): [Xe]4f14 6s2; atomic radius 173 pm, ionic Ln3+ radius 86 pm.": "concept",
+"Lutetium (Lu, 71): [Xe]4f14 5d1 6s2; the tripositive Lu3+ ion has a 4f14 configuration.": "concept",
+"Neither La3+ (f0) nor Lu3+ (f14) show color; other trivalent lanthanoid ions are colored.": "photo:lanthanide salts",
+"The first ionisation enthalpies of lanthanoids are approximately 600 kJ mol-1.": "graph",
+"The second ionisation enthalpies of lanthanoids are approximately 1200 kJ mol-1.": "graph",
+"Abnormally low third ionisation enthalpies are observed for La, Gd, and Lu due to stability.": "graph",
+"As the atomic number increases, lanthanoid members behave more chemically like aluminium.": "concept",
+"When heated with nitrogen, lanthanoids react to form nitrides with the formula LnN.": "concept",
+"Lanthanoids react with sulfur upon heating to form sulfides with the formula Ln2S3.": "concept",
+"Lanthanoids react with carbon at 2773 K to form carbides with the formula LnC2.": "concept",
+"In acidic solution, manganese(VI) disproportionates into manganese(VII) and manganese(IV).": "oxnum",
+"Disproportionation of Mn(VI): 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "concept",
+"All transition metals except scandium form ionic oxides with the general formula MO.": "concept",
+"No higher oxides of iron above Fe2O3 are known for elements beyond group 7.": "concept",
+"Oxocations stabilize V(V) as VO2+, V(IV) as VO2+, and Ti(IV) as TiO2+.": "concept",
+"Mn2O7 yields HMnO4, while CrO3 forms H2CrO4 and H2Cr2O7 upon reaction with water.": "concept",
+"V2O5 is amphoteric, forming VO4 3– salts with alkalies and VO2+ salts with acids.": "concept",
+"Potassium dichromate is essential in the leather industry and for synthesis of azo compounds.": "photo:leather factory",
+"Chromite ore fusion: 4 FeCr2O4 + 8 Na2CO3 + 7 O2 → 8 Na2CrO4 + 2 Fe2O3 + 8 CO2.": "concept"
+}
+}

@@ -1,0 +1,110 @@
+{
+"specs": {
+"Body resistance in parallel with a component can inaccurately lower the measured resistance value.": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "resistor",
+"label": "R = 100 Ω"
+}
+],
+[
+{
+"type": "resistor",
+"label": "R_b = 20 kΩ"
+}
+]
+],
+"external": [
+{
+"type": "cell",
+"label": "V = 10 V",
+"side": "bottom"
+},
+{
+"type": "ammeter",
+"label": "A",
+"side": "left"
+}
+],
+"labels": [
+"I₁",
+"I₂"
+],
+"caption": "Body resistance R_b in parallel with component R"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 1,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 39,
+"template_coverage_after": 0.026
+},
+"why": {},
+"figplan": {
+"Some ICs, like voltage regulators 7805, 7806, 7809, and 7912, have only three terminals.": "photo:three terminal IC",
+"To confirm a transistor, set the multimeter to its highest resistance range mode.": "photo:multimeter resistance mode",
+"Resistors typically feature three color bands followed by a silver or gold tolerance band.": "photo:color coded resistor",
+"Analog multimeters are preferred over digital multimeters for identifying these electronic components.": "photo:analog multimeter",
+"In digital multimeters, instructions mentioning 'deflection' should be interpreted as the numerical 'reading'.": "photo:digital multimeter display",
+"Figure A 8.1 (a) identifies the physical appearance of a standard semiconductor diode.": "photo:semiconductor diode",
+"Figure A 8.1 (b) identifies the physical appearance of a Light Emitting Diode (LED).": "photo:LED",
+"Figure A 8.1 (c) identifies the physical appearance of a three-terminal transistor.": "photo:transistor package",
+"Figure A 8.1 (d) identifies the physical appearance of a multi-terminal Integrated Circuit chip.": "photo:IC chip",
+"Figure A 8.1 (e) identifies the physical appearance of a standard color-coded resistor.": "photo:axial resistor",
+"Electronic devices are categorized by having two terminals, three terminals, or more than three terminals.": "concept",
+"Use the 'Zero Adj knob' to calibrate the analog multimeter pointer to zero resistance.": "photo:multimeter zero adj knob",
+"Body resistance in parallel with a component can inaccurately lower the measured resistance value.": "circuit",
+"Wire wound resistors are constructed using alloy wires like manganin, constantan, or nichrome.": "photo:wire wound resistor",
+"Wire wound resistors possess higher undesirable inductance compared to other resistor types.": "concept",
+"Carbon resistors are made of graphite mixed with shellac insulator, then pressed and moulded.": "photo:carbon resistor interior",
+"Carbon resistors are small and inexpensive but exhibit poor value stability over time.": "concept",
+"Carbon film resistors are formed by depositing a thin carbon film onto a ceramic rod.": "photo:carbon film resistor",
+"Thin film resistors achieve high resistance due to their extremely small cross-sectional area.": "concept",
+"Tolerance is resistance deviation caused by manufacturing limitations or external environmental influences.": "concept",
+"Wattage is the maximum power a resistor can safely dissipate without being damaged.": "concept",
+"Carbon resistors are commonly available in 1/8, 1/2, 1, and 2 watt ratings.": "photo:resistors various wattages",
+"Resistor color codes usually consist of three color bands located at one end.": "photo:resistor color bands",
+"In the resistor color code, the color Black represents the numerical value 0.": "concept",
+"In the resistor color code, the color Brown represents the numerical value 1.": "concept",
+"In the resistor color code, the color Red represents the numerical value 2.": "concept",
+"In the resistor color code, the color Orange represents the numerical value 3.": "concept",
+"In the resistor color code, the color Yellow represents the numerical value 4.": "concept",
+"In the resistor color code, the color Green represents the numerical value 5.": "concept",
+"In the resistor color code, the color Blue represents the numerical value 6.": "concept",
+"In the resistor color code, the color Violet represents the numerical value 7.": "concept",
+"In the resistor color code, the color Grey represents the numerical value 8.": "concept",
+"In the resistor color code, the color White represents the numerical value 9.": "concept",
+"The mnemonic for resistor color codes is BBROY GB VGW (Great Britain Very Good Wife).": "concept",
+"Always start reading a color-coded resistor from the band closest to the end.": "photo:resistor reading direction",
+"The first color strip identifies the first digit of the resistor's value.": "photo:resistor first digit",
+"The second color strip identifies the second digit of the resistor's value.": "photo:resistor second digit",
+"The third color strip indicates the multiplier or the number of trailing zeros.": "photo:resistor multiplier band",
+"Figure A 8.2 illustrates the standard positioning of color code markings on carbon resistors.": "photo:labeled carbon resistor",
+"Resistors featuring only three color bands have a manufacturing tolerance of 20%.": "concept",
+"The color of the fourth band on a resistor identifies its specific tolerance.": "photo:resistor tolerance band",
+"A silver fourth band indicates that the resistor has a 10% tolerance.": "concept",
+"A gold fourth band indicates that the resistor has a 5% tolerance.": "concept",
+"A red fourth band indicates that the resistor has a precision tolerance of 2%.": "concept",
+"A brown fourth band indicates that the resistor has a precision tolerance of 1%.": "concept",
+"High-precision 1% and 2% resistors often have their ohmic values printed directly on them.": "photo:printed precision resistor",
+"Air capacitors are typically used as variable gang capacitors in tuning applications.": "photo:variable air capacitor",
+"Mica capacitors have low capacitance; ceramic capacitors have very low capacitance.": "photo:mica and ceramic capacitors",
+"Paper capacitors have low capacitance; electrolytic capacitors have medium capacitance values.": "photo:electrolytic capacitor",
+"Oil filled capacitors are designed to provide high capacitance values.": "photo:oil filled capacitor",
+"On many semiconductor junction diodes, the n-side is marked by a silver ring.": "photo:diode silver ring",
+"In a diode, the p-side is the terminal located opposite the silver ring marker.": "photo:diode p-side",
+"In a diode symbol, the arrow's direction indicates the direction of conventional current flow.": "concept",
+"In a diode symbol, the side where the arrow originates is the p-side.": "concept",
+"In a diode symbol, the side the arrow points toward is the n-side.": "circuit",
+"In bullet-shaped diodes, the flat side identifies the p-side (anode).": "photo:bullet diode flat side",
+"In bullet-shaped diodes, the cylindrical side identifies the n-side (cathode).": "photo:bullet diode cylindrical side",
+"Figure A 8.3 displays the various physical shapes and packages of semiconductor diodes.": "photo:diode package variety",
+"Table A 9.5 summarizes characteristic resistance values for identifying n-p-n and p-n-p transistors.": "concept",
+"Figure A 8.4 illustrates the physical locations of emitter, base, and collector terminals.": "photo:transistor pinout diagram"
+}
+}

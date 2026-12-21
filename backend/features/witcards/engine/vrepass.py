@@ -53,25 +53,27 @@ def busy() -> set:
     return b
 
 
-def chapter(ch: str, cap: float) -> dict:
+def chapter(ch: str, cap: float, tag: str = "") -> dict:
     from . import webimg as WI
     from .approvals import check
     W = db()["witcards"]
     istext = lambda d: (d.get("figure") or {}).get("family") in TEXTF or not d.get("figure")  # noqa: E731
     before = {d["id"]: (d.get("figure") or {}).get("key") for d in W.find({"chapter_id": ch, "hidden": {"$ne": True}}, {"_id": 0, "id": 1, "figure": 1}) if istext(d)}
-    check(f"visual-repass-{ch}", "visual-repass", round(cap, 3))
+    check(f"visual-repass-{ch}{tag}", "visual-repass", round(cap, 3))
     R.REFIG_ALL = True
     try:
-        rf = R.refigure(ch, round(cap * 0.5, 3), tag="-vr104", bucket="visual-repass")
+        webable = W.count_documents({"id": {"$in": list(before)}, "hidden": {"$ne": True}, "figure_locked": {"$ne": True}, "vr104_tried": {"$ne": True}})
+        share = 0.5 if webable else 1.0  # root (20 Dec): no card left for the web step -> the whole cap goes to the kits
+        rf = R.refigure(ch, round(cap * share, 3), tag="-vr104" + tag, bucket="visual-repass")  # a second pass (tag) has its own spend name
     finally:
         R.REFIG_ALL = False
     left = round(cap - (rf.get("spent") or 0), 3)
-    run = Run(f"visual-repass-{ch}", max(0.0, left), bucket="visual-repass")
+    run = Run(f"visual-repass-{ch}{tag}", max(0.0, left), bucket="visual-repass")
     pages = {d["figure"].get("source_url") for d in W.find({"figure.source_url": {"$exists": True}}, {"figure.source_url": 1})}
     n_web, stopped = 0, rf.get("stopped")
     s = WI.subject_of(ch)
     try:
-        for d in W.find({"id": {"$in": list(before)}, "hidden": {"$ne": True}, "figure_locked": {"$ne": True}, "vr104_tried": {"$ne": True}}, {"_id": 0}):
+        for d in list(W.find({"id": {"$in": list(before)}, "hidden": {"$ne": True}, "figure_locked": {"$ne": True}, "vr104_tried": {"$ne": True}}, {"_id": 0})):  # a list: the web step is slow, a cursor would time out
             if not istext(d):
                 continue  # the kit re-spec already drew it
             W.update_one({"id": d["id"]}, {"$set": {"vr104_tried": True}})  # root: a card that failed kit + web is never re-paid

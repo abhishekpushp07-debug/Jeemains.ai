@@ -3407,28 +3407,21 @@
    ]
   },
   "wc-math11-tf-v3-028": {
-   "family": "flow",
-   "steps": [
-    "Identity for Secant: 1 + tan² x = sec² x",
-    "1 + tan² x = sec² x"
-   ]
+   "family": "unitcircle",
+   "deg": 36.87
   },
   "wc-math11-tf-v3-029": {
    "family": "photo"
   },
   "wc-math11-tf-v3-030": {
-   "family": "flow",
-   "steps": [
-    "Sine of Negative Angle: sin = -sin x",
-    "sin(-x) = -sin x"
-   ]
+   "family": "unitcircle",
+   "deg": -30,
+   "note": "Sine of Negative Angle: sin(-x) = -sin x",
+   "seed": 34
   },
   "wc-math11-tf-v3-031": {
-   "family": "flow",
-   "steps": [
-    "Cosine of Negative Angle: cos = cos x",
-    "cos(-x) = cos x"
-   ]
+   "family": "unitcircle",
+   "deg": -60
   },
   "wc-math11-tf-v3-032": {
    "family": "unitcircle",
@@ -3458,12 +3451,11 @@
    "caption": "Range of Sine and Cosine functions"
   },
   "wc-math11-tf-v3-036": {
-   "family": "flow",
-   "steps": [
-    "Range of Tangent and Cotangent:",
-    "y ∈ mathbbR for y = tan x, cot x",
-    "creating vertical asymptotes in their graphs"
-   ]
+   "family": "trigplot",
+   "fn": "tan",
+   "A": 1,
+   "B": 1,
+   "C": 0
   },
   "wc-math11-tf-v3-037": {
    "family": "numline",
@@ -3486,11 +3478,8 @@
    "family": "photo"
   },
   "wc-math11-tf-v3-039": {
-   "family": "flow",
-   "steps": [
-    "Cosine Function Behavior: Quadrant Cycle",
-    "cos(0)=1, cos(π/2)=0, cos(π)=-1"
-   ]
+   "family": "unitcircle",
+   "deg": 100
   },
   "wc-math11-tf-v3-040": {
    "family": "photo"
@@ -3524,20 +3513,12 @@
    "caption": "Reduction: angle pi - x in the second quadrant."
   },
   "wc-math11-tf-v3-046": {
-   "family": "trigplot",
-   "fn": "cos",
-   "A": 1,
-   "B": -1,
-   "C": 6.283,
-   "caption": "Reduction formula: cos(2π - x) = cos x"
+   "family": "unitcircle",
+   "deg": 300
   },
   "wc-math11-tf-v3-047": {
-   "family": "flow",
-   "steps": [
-    "Tangent of Sum: tan Formula",
-    "tan(x + y) = (tan x + tan y)/(1 - tan x tan y)",
-    "requires that none of the angles x"
-   ]
+   "family": "incline",
+   "theta": 75
   },
   "wc-math11-tf-v3-048": {
    "family": "compare",
@@ -3552,18 +3533,25 @@
    "caption": "Double angle identity: sin 2x = 2 sin x cos x"
   },
   "wc-math11-tf-v3-050": {
-   "family": "flow",
-   "steps": [
-    "Double Angle Sine : sin 2x = 2 tan x /",
-    "sin 2x = (2 tan x)/(1 + tan² x)"
+   "family": "fplot",
+   "f": [
+    "sin(2*x)",
+    "(2*tan(x))/(1+tan(x)**2)"
+   ],
+   "x": [
+    0,
+    3.14
    ]
   },
   "wc-math11-tf-v3-051": {
-   "family": "flow",
-   "steps": [
-    "Double Angle Cosine : cos 2x = cos² x - sin² x",
-    "cos 2x = cos² x - sin² x",
-    "The identity is valid for all real values of x"
+   "family": "fplot",
+   "f": [
+    "cos(2*x)",
+    "cos(x)**2 - sin(x)**2"
+   ],
+   "x": [
+    0,
+    6.28
    ]
   },
   "wc-math11-tf-v3-052": {
@@ -3581,11 +3569,11 @@
    ]
   },
   "wc-math11-tf-v3-054": {
-   "family": "flow",
-   "steps": [
-    "Double Angle Cosine : cos 2x = /",
-    "cos 2x = (1 - tan² x)/(1 + tan² x)"
-   ]
+   "family": "trigplot",
+   "fn": "cos",
+   "A": 0.6,
+   "B": 2,
+   "C": 0
   },
   "wc-math11-tf-v3-055": {
    "family": "trigplot",
@@ -3618,7 +3606,8 @@
     0,
     6.28
    ],
-   "caption": "Sum to product: cos x + cos y identity"
+   "note": "Sum to Product of Cosines: cos x + cos y",
+   "seed": 95
   },
   "wc-math11-tf-v3-059": {
    "family": "fplot",
@@ -3642,7 +3631,8 @@
     0,
     6.28
    ],
-   "caption": "Sum to product: sin x - sin y identity"
+   "note": "Difference of Sines: sin x - sin y",
+   "seed": 48
   },
   "wc-math11-tf-v3-061": {
    "family": "fplot",
@@ -3659,14 +3649,13 @@
   "wc-math11-tf-v3-062": {
    "family": "fplot",
    "f": [
-    "2*sin(x)*cos(2)",
-    "sin(x+2)+sin(x-2)"
+    "2*sin(4)*cos(x)",
+    "sin(4+x)+sin(4-x)"
    ],
    "x": [
     0,
     6.28
-   ],
-   "caption": "Product to sum: 2 sin x cos y identity"
+   ]
   },
   "wc-math11-tf-v3-063": {
    "family": "trigplot",
@@ -3674,7 +3663,8 @@
    "A": 5,
    "B": 1,
    "C": 0.927,
-   "caption": "Max value of 3 sin x + 4 cos x is 5."
+   "note": "Max value of a sin x + b cos x",
+   "seed": 44
   },
   "wc-math11-tf-v3-064": {
    "family": "trigplot",
@@ -3682,19 +3672,15 @@
    "A": 5,
    "B": 1,
    "C": 0.927,
-   "caption": "Min value of 3 sin x + 4 cos x is -5."
+   "note": "Min value of a sin x + b cos x",
+   "seed": 42
   },
   "wc-math11-tf-v3-065": {
-   "family": "fplot",
-   "f": [
-    "3*sin(x)+4*cos(x)",
-    "5*sin(x+0.927)"
-   ],
-   "x": [
-    0,
-    6.28
-   ],
-   "caption": "Transformation: a sin x + b cos x"
+   "family": "trigplot",
+   "fn": "sin",
+   "A": 5,
+   "B": 1,
+   "C": 0.927
   },
   "wc-math11-tf-v3-066": {
    "family": "trigplot",
@@ -3741,6 +3727,454 @@
     "Sum of Sines of Double Angles in a Triangle",
     "Σ sin 2A = 4 sin A sin B sin C"
    ]
+  },
+  "wc-math11-tf-v3-075": {
+   "family": "unitcircle",
+   "deg": 210
+  },
+  "wc-math11-tf-v3-080": {
+   "family": "trigplot",
+   "fn": "cos",
+   "A": 1.414,
+   "B": 1,
+   "C": 0
+  },
+  "wc-math11-tf-v3-093": {
+   "family": "unitcircle",
+   "deg": 300,
+   "note": "Full Rotation Symmetry: cos(2π - x) = cos x",
+   "seed": 64
+  },
+  "wc-math11-tf-v3-094": {
+   "family": "unitcircle",
+   "deg": 330
+  },
+  "wc-math11-tf-v3-095": {
+   "family": "fplot",
+   "f": "32*x**6 - 48*x**4 + 18*x**2 - 1",
+   "x": [
+    -1,
+    1
+   ]
+  },
+  "wc-math11-tf-v3-097": {
+   "family": "trigplot",
+   "fn": "cos",
+   "A": 1,
+   "B": 1,
+   "C": 0,
+   "note": "Periodicity of Cosine: cos(2nπ + x) = cos x",
+   "seed": 26
+  },
+  "wc-math11-tf-v3-117": {
+   "family": "unitcircle",
+   "deg": 233.13
+  },
+  "wc-math11-tf-v3-119": {
+   "family": "trigplot",
+   "fn": "tan",
+   "A": 1,
+   "B": 1,
+   "C": 0,
+   "note": "Visualizing Periodic Behavior: Trig Function",
+   "seed": 29
+  },
+  "wc-math11-tf-v3-136": {
+   "family": "unitcircle",
+   "deg": 216.87
+  },
+  "wc-math11-tf-v3-137": {
+   "family": "unitcircle",
+   "deg": 330,
+   "note": "Full rotation invariance: cos(2π – x) = cos x",
+   "seed": 5
+  },
+  "wc-math11-tf-v3-145": {
+   "family": "unitcircle",
+   "deg": 233.13,
+   "note": "Example 6: Finding sin x when cos x = -3/5 in",
+   "seed": 33
+  },
+  "wc-math11-tf-v3-153": {
+   "family": "unitcircle",
+   "deg": 210,
+   "note": "Symmetry Identity: sin(π + x) = -sin x",
+   "seed": 14
+  },
+  "wc-math11-tf-v3-154": {
+   "family": "unitcircle",
+   "deg": 300,
+   "note": "The Reflection Identity: cos(2π – x) = cos x",
+   "seed": 26
+  },
+  "wc-math11-tf-v3-156": {
+   "family": "unitcircle",
+   "deg": 300,
+   "note": "Full-Cycle Reflection: cos(2π - x) = cos x",
+   "seed": 80
+  },
+  "wc-math11-tf-v3-157": {
+   "family": "unitcircle",
+   "deg": 112.6
+  },
+  "wc-math11-tf-v3-167": {
+   "family": "fplot",
+   "f": [
+    "cos(x)",
+    "4*cos(x)**3 - 3*cos(x)"
+   ],
+   "x": [
+    0,
+    6.28
+   ]
+  },
+  "wc-math11-tf-v3-168": {
+   "family": "unitcircle",
+   "deg": -30,
+   "note": "Parity of functions: cos(-x) = cos x and",
+   "seed": 4
+  },
+  "wc-math11-tf-v3-173": {
+   "family": "fplot",
+   "f": [
+    "sin(x)",
+    "3*sin(x) - 4*sin(x)**3"
+   ],
+   "x": [
+    0,
+    6.28
+   ]
+  },
+  "wc-math11-tf-v3-078": {
+   "family": "fplot",
+   "f": [
+    "2*cos(x)*cos(pi/6)",
+    "cos(x+pi/6)+cos(x-pi/6)"
+   ],
+   "x": [
+    0,
+    6.28
+   ]
+  },
+  "wc-math11-tf-v3-081": {
+   "family": "unitcircle",
+   "deg": 75,
+   "note": "The exact value of sin 75° is (√3 + 1) / (2√2)",
+   "seed": 13
+  },
+  "wc-math11-tf-v3-105": {
+   "family": "unitcircle",
+   "deg": 120,
+   "note": "sin(120) = sin(180-120)"
+  },
+  "wc-math11-tf-v3-108": {
+   "family": "invtrig",
+   "fn": "asin",
+   "x": 0.5
+  },
+  "wc-math11-tf-v3-111": {
+   "family": "unitcircle",
+   "deg": 210,
+   "note": "cos(π+x) = -cos x"
+  },
+  "wc-math11-tf-v3-114": {
+   "family": "unitcircle",
+   "deg": 300,
+   "note": "cos(2π-x) = cos x"
+  },
+  "wc-math11-tf-v3-116": {
+   "family": "unitcircle",
+   "deg": 330,
+   "note": "cos(-x) = cos x"
+  },
+  "wc-math11-tf-v3-146": {
+   "family": "unitcircle",
+   "deg": 233.13,
+   "note": "Q3: cot x = 3/4"
+  },
+  "wc-math11-tf-v3-147": {
+   "family": "unitcircle",
+   "deg": 60,
+   "note": "sin(31π/3) = sin(π/3)"
+  },
+  "wc-math11-tf-v3-155": {
+   "family": "trigplot",
+   "fn": "cos",
+   "A": 1,
+   "B": 4,
+   "C": 0,
+   "note": "cos 4x = 1 - 8 sin²x cos²x",
+   "seed": 10
+  },
+  "wc-math11-tf-v3-163": {
+   "family": "unitcircle",
+   "deg": 120,
+   "note": "sin(π/2 + x) = cos x"
+  },
+  "wc-math11-tf-v3-166": {
+   "family": "unitcircle",
+   "deg": 210,
+   "note": "sin(π + x) = -sin x"
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math11-tf-v3-028",
+   "wc-math11-tf-v3-031",
+   "wc-math11-tf-v3-036",
+   "wc-math11-tf-v3-039",
+   "wc-math11-tf-v3-046",
+   "wc-math11-tf-v3-047",
+   "wc-math11-tf-v3-051",
+   "wc-math11-tf-v3-054",
+   "wc-math11-tf-v3-065",
+   "wc-math11-tf-v3-075",
+   "wc-math11-tf-v3-080",
+   "wc-math11-tf-v3-093",
+   "wc-math11-tf-v3-094",
+   "wc-math11-tf-v3-095",
+   "wc-math11-tf-v3-097",
+   "wc-math11-tf-v3-117",
+   "wc-math11-tf-v3-119",
+   "wc-math11-tf-v3-136",
+   "wc-math11-tf-v3-137",
+   "wc-math11-tf-v3-145",
+   "wc-math11-tf-v3-153",
+   "wc-math11-tf-v3-154",
+   "wc-math11-tf-v3-156",
+   "wc-math11-tf-v3-157",
+   "wc-math11-tf-v3-167",
+   "wc-math11-tf-v3-168",
+   "wc-math11-tf-v3-173",
+   "wc-math11-tf-v3-030",
+   "wc-math11-tf-v3-050",
+   "wc-math11-tf-v3-058",
+   "wc-math11-tf-v3-060",
+   "wc-math11-tf-v3-062",
+   "wc-math11-tf-v3-063",
+   "wc-math11-tf-v3-064",
+   "wc-math11-tf-v3-078",
+   "wc-math11-tf-v3-081",
+   "wc-math11-tf-v3-105",
+   "wc-math11-tf-v3-108",
+   "wc-math11-tf-v3-111",
+   "wc-math11-tf-v3-114",
+   "wc-math11-tf-v3-116",
+   "wc-math11-tf-v3-146",
+   "wc-math11-tf-v3-147",
+   "wc-math11-tf-v3-155",
+   "wc-math11-tf-v3-163",
+   "wc-math11-tf-v3-166"
+  ],
+  "unresolved": {
+   "wc-math11-tf-v3-001": [
+    "unitcircle cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-003": [
+    "unitcircle cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-006": [
+    "judge: Diagram shows trigonometric values and angles instead of arc length and radius (theta = l/r)."
+   ],
+   "wc-math11-tf-v3-011": [
+    "judge: Diagram shows trigonometric values instead of the radian to degree conversion formula."
+   ],
+   "wc-math11-tf-v3-013": [
+    "judge: Shows generic trig values instead of the unit circle real number wrapping concept."
+   ],
+   "wc-math11-tf-v3-019": [
+    "judge: Diagram shows unrelated trigonometric values instead of angular velocity and revolutions."
+   ],
+   "wc-math11-tf-v3-027": [
+    "judge: Diagram shows tan theta instead of cot theta for the 45 degree example."
+   ],
+   "wc-math11-tf-v3-041": [
+    "judge: Diagram shows a generic angle 15 degrees instead of the cosine difference identity setup."
+   ],
+   "wc-math11-tf-v3-042": [
+    "unitcircle cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-052": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-053": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-059": [
+    "judge: The diagram displays incorrect root calculations and unnecessary redundant text labels below the axes."
+   ],
+   "wc-math11-tf-v3-061": [
+    "judge: The diagram incorrectly plots a function of a single variable x instead of the product of sines."
+   ],
+   "wc-math11-tf-v3-066": [
+    "figure shows 180 ('(sin(x*pi/180))**2') - not in the card's text",
+    "figure shows 180 ('(1-cos(2*x*pi/180))/2') - not in the card's text"
+   ],
+   "wc-math11-tf-v3-067": [
+    "figure shows 180 ('tan(x*pi/180)') - not in the card's text",
+    "figure shows 180 ('(1-cos(2*x*pi/180))/sin(2*x*pi') - not in the card's text"
+   ],
+   "wc-math11-tf-v3-068": [
+    "figure shows 180 ('cos((x+15)*pi/180)*cos((x-15)*') - not in the card's text",
+    "figure shows 180 ('cos((x+15)*pi/180)*cos((x-15)*') - not in the card's text"
+   ],
+   "wc-math11-tf-v3-069": [
+    "unitcircle cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-070": [
+    "detarea cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-071": [
+    "detarea cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-072": [
+    "duplicate figure"
+   ],
+   "wc-math11-tf-v3-073": [
+    "duplicate figure"
+   ],
+   "wc-math11-tf-v3-074": [
+    "judge: Angle labeled 315 degrees instead of -45 degrees / -y, and includes tangent."
+   ],
+   "wc-math11-tf-v3-076": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-077": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-079": [
+    "unitcircle cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-082": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-083": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-084": [
+    "duplicate figure"
+   ],
+   "wc-math11-tf-v3-085": [
+    "judge: Diagram shows 210 degrees and quadrant III instead of the shift identity sin(pi/2 + x) = cos x."
+   ],
+   "wc-math11-tf-v3-086": [
+    "duplicate figure"
+   ],
+   "wc-math11-tf-v3-087": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-088": [
+    "judge: Fails exact match: diagram lacks angle x and y points P1 and P2 clearly."
+   ],
+   "wc-math11-tf-v3-089": [
+    "judge: Cosine value shows numerical floating point error (6.12e-17) instead of 0."
+   ],
+   "wc-math11-tf-v3-090": [
+    "vec2d cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-091": [
+    "vec2d cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-092": [
+    "unitcircle cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-096": [
+    "duplicate figure"
+   ],
+   "wc-math11-tf-v3-099": [
+    "text family again"
+   ],
+   "wc-math11-tf-v3-100": [
+    "text family again"
+   ],
+   "wc-math11-tf-v3-101": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-102": [
+    "text family again"
+   ],
+   "wc-math11-tf-v3-103": [
+    "judge: Diagram shows random math equations instead of the Greek chord vs Indian sine geometric comparison."
+   ],
+   "wc-math11-tf-v3-106": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-107": [
+    "judge: The diagram plots a generic function with incorrect root and unrelated curve instead of exact trigonometric values."
+   ],
+   "wc-math11-tf-v3-113": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-118": [
+    "judge: The diagram incorrectly shows cos(\\u03b8) = 6.12e-17 instead of 0 for 90 degrees."
+   ],
+   "wc-math11-tf-v3-120": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-123": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-126": [
+    "judge: Diagram shows unit circle with sin and cos, but fails to show cotangent."
+   ],
+   "wc-math11-tf-v3-127": [
+    "judge: Example uses cos x = -5/13, but diagram shows theta = 113 degrees with cos theta = -0.385."
+   ],
+   "wc-math11-tf-v3-128": [
+    "duplicate figure"
+   ],
+   "wc-math11-tf-v3-130": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-133": [
+    "judge: Diagram shows trigonometric values for 240 degrees instead of radian-to-degree conversion for 6 radians."
+   ],
+   "wc-math11-tf-v3-134": [
+    "judge: Diagram shows trigonometric values for -30 degrees instead of watch minute hand arc length."
+   ],
+   "wc-math11-tf-v3-135": [
+    "figure shows 2.4 ('2.4*x') - not in the card's text"
+   ],
+   "wc-math11-tf-v3-140": [
+    "no spec"
+   ],
+   "wc-math11-tf-v3-141": [
+    "judge: Diagram shows floating point precision error (cos theta = 6.12e-17) instead of exact zero."
+   ],
+   "wc-math11-tf-v3-142": [
+    "text family again"
+   ],
+   "wc-math11-tf-v3-144": [
+    "duplicate figure"
+   ],
+   "wc-math11-tf-v3-148": [
+    "text family again"
+   ],
+   "wc-math11-tf-v3-149": [
+    "text family again"
+   ],
+   "wc-math11-tf-v3-150": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-151": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-tf-v3-152": [
+    "no spec"
+   ],
+   "wc-math11-tf-v3-158": [
+    "judge: The diagram introduces extraneous numerical values and variables not matching the exact card example."
+   ],
+   "wc-math11-tf-v3-160": [
+    "judge: Diagram shows a generic trig values card instead of the cos(x+y) geometric proof."
+   ],
+   "wc-math11-tf-v3-165": [
+    "judge: Diagram shows trigonometric values for 75 degrees instead of the co-function property identity."
+   ],
+   "wc-math11-tf-v3-175": [
+    "judge: Shows floating-point rounding errors like sin theta = 1.22e-16 instead of exact zero."
+   ]
+  },
+  "stopped": null
  }
 }

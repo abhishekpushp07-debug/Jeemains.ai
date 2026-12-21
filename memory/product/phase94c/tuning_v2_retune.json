@@ -1,0 +1,236 @@
+{
+ "constants": {
+  "TV6_ICE": [
+   [
+    2,
+    26
+   ],
+   [
+    2,
+    31
+   ],
+   [
+    2,
+    48
+   ]
+  ],
+  "ice_deck_scale": 1.3,
+  "from31_facts_per_set": 4,
+  "budget": "floor(0.08*(29+L)), never below set minimums, seeded trim",
+  "openFill": 16,
+  "openMin": 14,
+  "openThaw": 10
+ },
+ "runs": {
+  "fin_route15": {
+   "probe": {
+    "policy": "route"
+   },
+   "res": {
+    "L10-30": {
+     "rounds": 2400,
+     "clear_rate": 0.852,
+     "median_cleared_elapsed_of_limit": 0.516,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 6,
+     "cleared_moves_median": 15,
+     "cleared_with_timeout": 0.31,
+     "fail_timeouts_mean": 4.95,
+     "fail_rescues_mean": 0.05,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L40-70": {
+     "rounds": 2400,
+     "clear_rate": 0.617,
+     "median_cleared_elapsed_of_limit": 0.608,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 8,
+     "cleared_moves_median": 25,
+     "cleared_with_timeout": 0.25,
+     "fail_timeouts_mean": 4.98,
+     "fail_rescues_mean": 0.02,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L80-100": {
+     "rounds": 2400,
+     "clear_rate": 0.439,
+     "median_cleared_elapsed_of_limit": 0.516,
+     "open_fill_median": 0.6,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.6,
+     "deck_facts_median": 10,
+     "cleared_moves_median": 31,
+     "cleared_with_timeout": 0.28,
+     "fail_timeouts_mean": 4.98,
+     "fail_rescues_mean": 0.02,
+     "invariant_fail": 0,
+     "unfinished": 0
+    }
+   }
+  },
+  "fin_route20": {
+   "probe": {
+    "policy": "route",
+    "swipe": 2000
+   },
+   "res": {
+    "L10-30": {
+     "rounds": 2400,
+     "clear_rate": 0.775,
+     "median_cleared_elapsed_of_limit": 0.644,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 6,
+     "cleared_moves_median": 14,
+     "cleared_with_timeout": 0.31,
+     "fail_timeouts_mean": 4.97,
+     "fail_rescues_mean": 0.03,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L40-70": {
+     "rounds": 2400,
+     "clear_rate": 0.544,
+     "median_cleared_elapsed_of_limit": 0.654,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 8,
+     "cleared_moves_median": 22,
+     "cleared_with_timeout": 0.29,
+     "fail_timeouts_mean": 4.99,
+     "fail_rescues_mean": 0.01,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L80-100": {
+     "rounds": 2400,
+     "clear_rate": 0.375,
+     "median_cleared_elapsed_of_limit": 0.517,
+     "open_fill_median": 0.6,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.6,
+     "deck_facts_median": 10,
+     "cleared_moves_median": 27,
+     "cleared_with_timeout": 0.32,
+     "fail_timeouts_mean": 4.99,
+     "fail_rescues_mean": 0.01,
+     "invariant_fail": 0,
+     "unfinished": 0
+    }
+   }
+  },
+  "fin_greedy15": {
+   "probe": {
+    "policy": "greedy"
+   },
+   "res": {
+    "L10-30": {
+     "rounds": 2400,
+     "clear_rate": 0.57,
+     "median_cleared_elapsed_of_limit": 0.637,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 6,
+     "cleared_moves_median": 16,
+     "cleared_with_timeout": 0.38,
+     "fail_timeouts_mean": 4.98,
+     "fail_rescues_mean": 0.02,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L40-70": {
+     "rounds": 2400,
+     "clear_rate": 0.328,
+     "median_cleared_elapsed_of_limit": 0.597,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 8,
+     "cleared_moves_median": 25,
+     "cleared_with_timeout": 0.33,
+     "fail_timeouts_mean": 5,
+     "fail_rescues_mean": 0,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L80-100": {
+     "rounds": 2400,
+     "clear_rate": 0.191,
+     "median_cleared_elapsed_of_limit": 0.373,
+     "open_fill_median": 0.6,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.6,
+     "deck_facts_median": 10,
+     "cleared_moves_median": 26,
+     "cleared_with_timeout": 0.27,
+     "fail_timeouts_mean": 5,
+     "fail_rescues_mean": 0,
+     "invariant_fail": 0,
+     "unfinished": 0
+    }
+   }
+  },
+  "fin_greedy20": {
+   "probe": {
+    "policy": "greedy",
+    "swipe": 2000
+   },
+   "res": {
+    "L10-30": {
+     "rounds": 2400,
+     "clear_rate": 0.504,
+     "median_cleared_elapsed_of_limit": 0.733,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 6,
+     "cleared_moves_median": 15,
+     "cleared_with_timeout": 0.37,
+     "fail_timeouts_mean": 4.99,
+     "fail_rescues_mean": 0.01,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L40-70": {
+     "rounds": 2400,
+     "clear_rate": 0.277,
+     "median_cleared_elapsed_of_limit": 0.618,
+     "open_fill_median": 0.56,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.56,
+     "deck_facts_median": 8,
+     "cleared_moves_median": 20,
+     "cleared_with_timeout": 0.3,
+     "fail_timeouts_mean": 5,
+     "fail_rescues_mean": 0,
+     "invariant_fail": 0,
+     "unfinished": 0
+    },
+    "L80-100": {
+     "rounds": 2400,
+     "clear_rate": 0.162,
+     "median_cleared_elapsed_of_limit": 0.417,
+     "open_fill_median": 0.6,
+     "open_fill_min": 0.56,
+     "open_fill_max": 0.6,
+     "deck_facts_median": 10,
+     "cleared_moves_median": 23,
+     "cleared_with_timeout": 0.26,
+     "fail_timeouts_mean": 5,
+     "fail_rescues_mean": 0,
+     "invariant_fail": 0,
+     "unfinished": 0
+    }
+   }
+  }
+ }
+}

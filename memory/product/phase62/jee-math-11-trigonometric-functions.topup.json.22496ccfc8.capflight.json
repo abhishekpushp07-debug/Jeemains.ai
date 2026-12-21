@@ -1,0 +1,108 @@
+{
+"specs": {
+"In the unit circle proof for cos(x+y), angle P4OP3 represents the rotation (– y).": {
+"family": "unitcircle",
+"deg": 330,
+"caption": "Rotation of -30 degrees for angle P4OP3"
+},
+"The complementary angle identity for sine is sin (π/2 – x) = cos x.": {
+"family": "unitcircle",
+"deg": 60,
+"caption": "Complementary angle 60 degrees (90 - 30)"
+},
+"The sine function shifted by π/2 satisfies sin (π/2 + x) = cos x.": {
+"family": "unitcircle",
+"deg": 120,
+"caption": "Sine shift to 120 degrees (90 + 30)"
+},
+"Due to 2π periodicity, the cosine of a fourth-quadrant angle cos (2π – x) = cos x.": {
+"family": "unitcircle",
+"deg": 315,
+"caption": "Cosine in 4th quadrant at 315 degrees"
+},
+"The sine function repeats every 2π: sin (2nπ + x) = sin x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Sine wave showing 2pi periodicity"
+},
+"The co-function relation sin (π/2 – x) = cos x is derived from shift properties.": {
+"family": "unitcircle",
+"deg": 30,
+"caption": "Co-function relation at 30 degrees (90 - 60)"
+},
+"Sine shift by 90 degrees: sin (π/2 + x) equals cos x.": {
+"family": "unitcircle",
+"deg": 135,
+"caption": "Sine shift at 135 degrees (90 + 45)"
+},
+"Quadrant IV reduction: sin (2π – x) equals – sin x.": {
+"family": "unitcircle",
+"deg": 300,
+"caption": "Sine reduction in 4th quadrant (360 - 60)"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 8,
+"ideas": 22,
+"template_coverage_after": 0.364
+},
+"why": {},
+"figplan": {
+"The cosine function is even, meaning cos (– x) = cos x for any real x.": "unitcircle",
+"In the unit circle proof for cos(x+y), angle P4OP3 represents the rotation (– y).": "unitcircle",
+"The co-function identity states that cos (π/2 – x) is equal to sin x.": "concept",
+"The complementary angle identity for sine is sin (π/2 – x) = cos x.": "unitcircle",
+"The sine addition formula is sin (x + y) = sin x cos y + cos x sin y.": "concept",
+"The sine subtraction formula is sin (x – y) = sin x cos y – cos x sin y.": "concept",
+"The sine function shifted by π/2 satisfies sin (π/2 + x) = cos x.": "unitcircle",
+"Adding π to an angle negates its cosine: cos (π + x) = – cos x.": "concept",
+"Adding π to an angle negates its sine: sin (π + x) = – sin x.": "unitcircle",
+"Due to 2π periodicity, the cosine of a fourth-quadrant angle cos (2π – x) = cos x.": "unitcircle",
+"The sine of a fourth-quadrant reflection satisfies sin (2π – x) = – sin x.": "unitcircle",
+"For x ≠ nπ + π/2, cos 2x = (1 – tan^2 x) / (1 + tan^2 x).": "concept",
+"The triple angle identity for sine is sin 3x = 3 sin x – 4 sin^3 x.": "concept",
+"The exact value of sin 15° is (sqrt(3) - 1) / (2 * sqrt(2)).": "concept",
+"The exact value of sin 75° is (sqrt(3) + 1) / (2 * sqrt(2)).": "concept",
+"A multiple angle identity for cosine is cos 4x = 1 – 8sin^2(x) cos^2(x).": "concept",
+"The sextuple angle expansion: cos 6x = 32 cos^6(x) – 48cos^4(x) + 18 cos^2(x) – 1.": "concept",
+"If tan x = 3/4 and π < x < 3π/2, then sin(x/2) = 3/sqrt(10).": "concept",
+"The fundamental Pythagorean identity for any angle x is cos² x + sin² x = 1.": "unitcircle",
+"The cosine function repeats every 2π: cos (2nπ + x) = cos x.": "trigplot",
+"The sine function repeats every 2π: sin (2nπ + x) = sin x.": "trigplot",
+"The co-function relation sin (π/2 – x) = cos x is derived from shift properties.": "unitcircle",
+"Sine shift by 90 degrees: sin (π/2 + x) equals cos x.": "unitcircle",
+"Quadrant III reduction: cos (π + x) reflects to – cos x.": "unitcircle",
+"Quadrant III reduction: sin (π + x) reflects to – sin x.": "unitcircle",
+"Quadrant IV reduction: sin (2π – x) equals – sin x.": "unitcircle",
+"Triple angle sine expansion: sin 3x equals 3 sin x – 4 sin³ x.": "concept",
+"Triple angle cosine expansion: cos 3x equals 4 cos³ x – 3 cos x.": "concept",
+"Triple angle tangent formula: tan 3x = (3 tan x – tan³ x) / (1 – 3 tan² x).": "concept",
+"The sum-to-product formula: cos x + cos y = 2 cos((x+y)/2) cos((x-y)/2).": "concept",
+"The difference-to-product formula: cos x – cos y = – 2 sin((x+y)/2) sin((x-y)/2).": "concept",
+"Product-to-sum identity: 2 cos x cos y = cos (x + y) + cos (x – y).": "concept",
+"Product-to-sum identity: – 2 sin x sin y = cos (x + y) – cos (x – y).": "concept",
+"At π/6 (30°): sin is 1/2, cos is √3/2, and tan is 1/√3.": "concept",
+"At π/4 (45°): sin x and cos x are 1/√2, and tan x is 1.": "unitcircle",
+"At π/3 (60°): sin is √3/2, cos is 1/2, and tan is √3.": "unitcircle",
+"At π (180°): sin x is 0, cos x is -1, and tan x is 0.": "unitcircle",
+"Negative angle properties: cos (-x) = cos x and sin (-x) = -sin x.": "unitcircle",
+"The range of both sine and cosine functions is restricted to [-1, 1].": "concept",
+"If cos x = -3/5 and x is in Quadrant III, then tan x = 4/3.": "concept",
+"If cot x = -5/12 and x is in Quadrant II, then tan x = -12/5.": "concept",
+"If cot x = -5/12 and x is in Quadrant II, then cos x = -5/13.": "concept",
+"If cot x = -5/12 and x is in Quadrant II, then sin x = 12/13.": "concept",
+"Large angle evaluation: sin (31π/3) simplifies to sin (10π + π/3) = sin (π/3).": "concept",
+"In radians, the degree measure 240° is equal to 4π/3.": "concept",
+"In radians, the degree measure 520° is equal to 26π/9.": "concept",
+"A wheel completing 360 revolutions per minute turns through 12π radians per second.": "photo:spinning wheel",
+"A circle (r=100 cm, arc l=22 cm) has a central angle θ = 12.6 degrees.": "concept",
+"For equal arc lengths, r1/r2 equals θ2/θ1; here 75/60 = 5/4.": "concept",
+"A 75 cm pendulum swinging 10 cm describes an angle of 2/15 radians.": "photo:clock pendulum"
+}
+}

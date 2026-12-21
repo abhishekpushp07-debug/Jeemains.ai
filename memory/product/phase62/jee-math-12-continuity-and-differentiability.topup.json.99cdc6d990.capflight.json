@@ -1,0 +1,110 @@
+{
+"specs": {
+"f(x) = 1 (x ≠ 0), 2 (x = 0) is discontinuous at 0 because f(0) = 2.": {
+"family": "piecewise",
+"left": "1",
+"right": "1",
+"a": 0,
+"at": 2,
+"caption": "Discontinuous function f(x) at x=0 with f(0)=2"
+},
+"Fig 5.4 displays the graph of the polynomial function from Example 10.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -3,
+"max": 3
+},
+"y": {
+"label": "y",
+"min": -5,
+"max": 5
+},
+"curves": [
+{
+"fn": "x**3 - 3*x",
+"label": "f(x) = x^3 - 3x"
+}
+],
+"caption": "Graph of polynomial function f(x) = x^3 - 3x"
+},
+"The piecewise function f(x) = x² (x ≥ 0), x (x < 0) is continuous.": {
+"family": "piecewise",
+"left": "x",
+"right": "x**2",
+"a": 0,
+"at": 0,
+"caption": "Continuous piecewise function f(x) at x=0"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 3,
+"code_ok": 3,
+"judged_ok": 3,
+"ideas": 24,
+"template_coverage_after": 0.125
+},
+"why": {},
+"figplan": {
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is 6e²ˣ + 6e³ˣ.": "graph",
+"The derivative of f(x) = cos⁻¹(sin x) is -1.": "invtrig",
+"f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined for every real number x.": "graph",
+"The derivative of sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is (2ˣ⁺¹ log 2) / (1 + 4ˣ).": "graph",
+"The function f(x) = (sin x)^(sin x) is defined for all x in (0, π).": "concept",
+"Derivative of (sin x)^(sin x) is (sin x)^(sin x) cos x (1 + log(sin x)).": "graph",
+"Parametric functions x = a^(t + 1/t) and y = (t + 1/t)ᵃ require t ≠ 0.": "concept",
+"The derivative of sin² x with respect to e^(cos x) is -2 cos x / e^(cos x).": "concept",
+"If eʸ(x + 1) = 1, then the second derivative d²y/dx² equals (dy/dx)².": "concept",
+"The function sin⁻¹(x√x) is defined on the interval 0 ≤ x ≤ 1.": "invtrig",
+"dy/dx for y = 12(1-cos t), x = 10(t-sin t) defined for -π/2 < t < π/2.": "graph",
+"For x = a(θ + sin θ) and y = a(1 – cos θ), dx/dθ = a(1 + cos θ).": "graph",
+"Exercise 5.6.7 involves x and y defined by sin³t, cos³t, and √(cos 2t).": "concept",
+"Derivative of x^(sin x) for x > 0 is x^(sin x)[(sin x / x) + cos x log x].": "graph",
+"Differentiating f(x) = (1+x)(1+x²)(1+x⁴)(1+x⁸) uses the logarithmic differentiation method.": "concept",
+"Fig 5.9 sketches y = x, x², x³, x⁴, and 10ˣ to show growth rates.": "concept",
+"Theorem 5 states the derivative of the natural exponential eˣ is eˣ.": "concept",
+"The derivative of e⁻ˣ is calculated as -e⁻ˣ using the chain rule.": "concept",
+"The derivative of e^(cos x) is -sin x * e^(cos x).": "graph",
+"Table 5.3: The derivative of the power function f(x) = xⁿ is nxⁿ⁻¹.": "concept",
+"For f(x) = |x| at x = 0, LHL is -1 and RHL is 1.": "limit",
+"Example 21: The derivative of the composite function sin(x²) is 2x cos(x²).": "concept",
+"Exercise 5.3 Equation 11: y = cos–1((1 – x²)/(1 + x²)) restricted to 0 < x < 1.": "concept",
+"Exercise 5.3 Equation 14: y = sin–1(2x√(1 – x²)) for –1/√2 < x < 1/√2.": "invtrig",
+"f(x) = 1 (x ≤ 0), 2 (x > 0) is defined everywhere on R.": "concept",
+"f(x) = 1 (x ≠ 0), 2 (x = 0) is discontinuous at 0 because f(0) = 2.": "piecewise",
+"Fig 5.2 illustrates a jump discontinuity at x = 0.": "concept",
+"For f(x) = 1/x, if c ≠ 0, then the value f(c) is 1/c.": "concept",
+"Table 5.1: For f(x) = 1/x, at x = 1, f(x) = 1.": "concept",
+"Table 5.1: For f(x) = 1/x, at x = 0.3, f(x) = 3.333...": "graph",
+"Table 5.1: For f(x) = 1/x, at x = 0.2, f(x) = 5.": "graph",
+"Table 5.1: For f(x) = 1/x, at x = 0.1 (10⁻¹), f(x) = 10.": "graph",
+"Table 5.1: For f(x) = 1/x, at x = 0.01 (10⁻²), f(x) = 100.": "graph",
+"Table 5.1: For f(x) = 1/x, at x = 10⁻ⁿ, f(x) = 10ⁿ.": "graph",
+"Table 5.2: For f(x) = 1/x, at x = -1, f(x) = -1.": "graph",
+"Table 5.2: For f(x) = 1/x, at x = -0.3, f(x) = -3.333...": "graph",
+"Table 5.2: For f(x) = 1/x, at x = -0.2, f(x) = -5.": "graph",
+"Table 5.2: For f(x) = 1/x, at x = -10⁻¹, f(x) = -10.": "graph",
+"Table 5.2: For f(x) = 1/x, at x = -10⁻², f(x) = -10².": "graph",
+"Table 5.2: For f(x) = 1/x, at x = -10⁻³, f(x) = -10³.": "graph",
+"Table 5.2: For f(x) = 1/x, at x = -10⁻ⁿ, f(x) = -10ⁿ.": "graph",
+"Fig 5.4 displays the graph of the polynomial function from Example 10.": "graph",
+"Fig 5.5 displays the graph of the function from Example 11.": "graph",
+"Fig 5.6 displays the graph of the function from Example 12.": "graph",
+"f(x) = x² (x ≥ 0) and x (x < 0) is defined for all R.": "piecewise",
+"Fig 5.7 represents the graph of the piecewise function in Example 13.": "graph",
+"Example 13: At x=0, f(0)=0, LHL=0, and RHL=0.": "limit",
+"The piecewise function f(x) = x² (x ≥ 0), x (x < 0) is continuous.": "piecewise",
+"Theorem 1: If f and g are continuous at c, their product f·g is continuous.": "concept",
+"Constant λ = -1 implies continuity of f leads to continuity of -f.": "concept",
+"The composite function f(x) = sin(x²) is continuous everywhere.": "graph",
+"Power function f(x) = xⁿ is continuous at x = n for positive integers.": "concept",
+"The composite function f(x) = cos(x²) is continuous everywhere.": "graph",
+"The composite function f(x) = |cos x| is continuous everywhere.": "graph",
+"The composite function f(x) = sin|x| is continuous everywhere.": "graph",
+"f(x) = (k cos x)/(π – 2x) (x ≠ π/2) and 3 (x = π/2).": "concept",
+"f(x) = kx + 1 (x ≤ π) and cos x (x > π).": "piecewise",
+"f(x) = |x| – |x + 1| is analyzed for points of discontinuity.": "concept",
+"NCERT Mathematics Part I, Class XII, Reprint 2026-27, Page 118.": "photo:NCERT textbook"
+}
+}

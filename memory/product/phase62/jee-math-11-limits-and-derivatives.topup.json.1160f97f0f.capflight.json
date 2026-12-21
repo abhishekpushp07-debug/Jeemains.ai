@@ -1,0 +1,132 @@
+{
+"specs": {
+"For $f(x) = 2x^2 + 3x - 5$, calculate derivatives at points to show $f'(0) + 3f'(-1) = 0$.": {
+"family": "fplot",
+"f": "2*x**2 + 3*x - 5",
+"x": [
+-3,
+2
+],
+"caption": "Plot of f(x) = 2x^2 + 3x - 5"
+},
+"Differentiate $f(x) = (x + 1) / x$ by simplifying to $1 + 1/x$ to get $-1/x^2$.": {
+"family": "fplot",
+"f": [
+"(x+1)/x",
+"-1/x**2"
+],
+"x": [
+0.5,
+4
+],
+"caption": "f(x) = (x+1)/x and its derivative f'(x) = -1/x^2"
+},
+"Theorem 5(ii) establishes the fundamental trigonometric limit: $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$.": {
+"family": "limit",
+"f": "(1 - cos(x))/x",
+"a": 0,
+"caption": "Limit of (1 - cos x)/x as x approaches 0"
+},
+"The limit $\\lim_{x \\to 2} \\frac{x^3 - 4x^2 + 4x}{x^2 - 4} = 0$ after canceling the common factor $(x-2)$.": {
+"family": "limit",
+"f": "(x**3 - 4*x**2 + 4*x)/(x**2 - 4)",
+"a": 2,
+"caption": "Limit of (x^3 - 4x^2 + 4x) / (x^2 - 4) as x approaches 2"
+},
+"The limit $\\lim_{x \\to 2} \\frac{x^3 - 2x^2}{x^2 - 5x + 6}$ equals $-4$ by simplifying the rational expression.": {
+"family": "limit",
+"f": "(x**3 - 2*x**2)/(x**2 - 5*x + 6)",
+"a": 2,
+"caption": "Limit of (x^3 - 2x^2) / (x^2 - 5x + 6) as x approaches 2"
+},
+"Fig 12.1 plots distance $s$ against elapsed time $t$ for a falling body.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "s (m)",
+"min": 0,
+"max": 130
+},
+"curves": [
+{
+"fn": "4.9*x**2",
+"label": "s = 1/2 gt^2"
+}
+],
+"caption": "Distance s vs time t for a falling body"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 6,
+"ideas": 24,
+"template_coverage_after": 0.25
+},
+"why": {
+"The limit $\\lim_{x \\to 2} \\frac{x^2 - 4}{x^3 - 4x^2 + 4x}$ is not defined as the denominator vanishes.": "Text says lim = -444 instead of undefined or infinity."
+},
+"figplan": {
+"For $f(x) = 2x^2 + 3x - 5$, calculate derivatives at points to show $f'(0) + 3f'(-1) = 0$.": "fplot",
+"The derivative of the reciprocal function $f(x) = 1/x$ is found to be $-1/x^2$.": "fplot",
+"Differentiate $f(x) = (x + 1) / x$ by simplifying to $1 + 1/x$ to get $-1/x^2$.": "fplot",
+"Using the Quotient Rule, the derivative of $f(x) = (x + 3) / (x - 2)$ is $-5 / (x - 2)^2$.": "fplot",
+"The first principle confirms the derivative of $f(x) = 1/x$ is $-1/x^2$.": "fplot",
+"The limit of a sum or difference of functions equals the sum or difference of their limits.": "concept",
+"The derivative of a sum or difference, $(u \\pm v)'$, equals the sum or difference of derivatives $u' \\pm v'$.": "concept",
+"Theorem 5(ii) establishes the fundamental trigonometric limit: $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$.": "limit",
+"The function $\\frac{\\sin x}{x}$ is bounded between $\\cos x$ and $1$ for $x$ near zero.": "concept",
+"For $g(x) = |x|$ ($x \\neq 0$), the limit $\\lim_{x \\to 0} g(x)$ equals $0$.": "concept",
+"If $f(x)=1$ for $x \\le 0$ and $f(x)=2$ for $x > 0$, the limit at $0$ doesn't exist.": "concept",
+"For $f(x) = x + 10$, the limit as $x$ approaches $5$ is exactly $15$.": "graph",
+"Fig 12.4 depicts $f(x) = 3x$, showing the function approaching $6$ as $x$ tends toward $2$.": "concept",
+"In Table 12.7, $f(x) = 1.9701$ when $x = 0.99$, approaching the limit from the left.": "concept",
+"In Table 12.7, $f(x) = 2.0301$ when $x = 1.01$, approaching the limit from the right.": "concept",
+"In Table 12.7, at $x = 1.1$, the function value $f(x) = 2.31$ helps estimate the limit.": "concept",
+"In Table 12.7, at $x = 1.2$, the function value $f(x) = 2.64$ tracks the limit's approach.": "concept",
+"The limit of the identity function $f(x) = x$ as $x$ approaches $1$ is $1$.": "graph",
+"In Table 12.8, for $f(x) = \\sin x$, $x = \\pi/2 - 0.1$ yields $f(x) = 0.9950$.": "concept",
+"In Table 12.8, for $f(x) = \\sin x$, $x = \\pi/2 + 0.1$ yields $f(x) = 0.9950$.": "concept",
+"For $f(x) = x + \\cos x$, the limit as $x \\to 0$ is $f(0) = 1$.": "limit",
+"In Table 12.10, as $x = 10^{-n}$ approaches $0$, $f(x) = 10^{2n}$ grows towards infinity.": "concept",
+"For $f(x) = (x^2+x)/x$ ($x \\neq 1$) and $f(1)=0$, the limit as $x \\to 1$ is $3$.": "limit",
+"Theorem 1: The limit of a difference of functions equals the difference of their individual limits.": "concept",
+"If $g(a)=0$ and $h(a)=0$, factor them as $(x-a)^k g_1(x)$ and $(x-a)^l h_1(x)$ to solve limits.": "concept",
+"In $0/0$ forms: the limit is $0$ if $k > l$, and undefined if $k < l$.": "concept",
+"The limit $\\lim_{x \\to 2} \\frac{x^3 - 4x^2 + 4x}{x^2 - 4} = 0$ after canceling the common factor $(x-2)$.": "limit",
+"The limit $\\lim_{x \\to 2} \\frac{x^2 - 4}{x^3 - 4x^2 + 4x}$ is not defined as the denominator vanishes.": "concept",
+"The limit $\\lim_{x \\to 2} \\frac{x^3 - 2x^2}{x^2 - 5x + 6}$ equals $-4$ by simplifying the rational expression.": "limit",
+"At $t = 1.8$ seconds, the distance $s$ fallen by the body is $15.876$ metres.": "concept",
+"At $t = 1.95$ seconds, the distance $s$ fallen by the body is $18.63225$ metres.": "graph",
+"At $t = 2.05$ seconds, the distance $s$ fallen by the body is $20.59225$ metres.": "graph",
+"At $t = 2.1$ seconds, the distance $s$ fallen by the body is $21.609$ metres.": "graph",
+"At $t = 2.2$ seconds, the distance $s$ fallen by the body is $23.716$ metres.": "graph",
+"At $t = 2.5$ seconds, the distance $s$ fallen by the body is $30.625$ metres.": "graph",
+"At $t = 3$ seconds, the distance $s$ fallen by the body is $44.1$ metres.": "graph",
+"At $t = 4$ seconds, the distance $s$ fallen by the body is $78.4$ metres.": "graph",
+"The average velocity $v$ for the interval $t_1 = 0$ to $t = 2$ is $9.8$ m/s.": "concept",
+"The average velocity $v$ for the interval $t_1 = 1$ to $t = 2$ is $14.7$ m/s.": "rates",
+"The average velocity $v$ for the interval $t_1 = 1.5$ to $t = 2$ is $17.15$ m/s.": "rates",
+"The average velocity $v$ for the interval $t_1 = 1.8$ to $t = 2$ is $18.62$ m/s.": "rates",
+"The average velocity $v$ for the interval $t_1 = 1.9$ to $t = 2$ is $19.11$ m/s.": "rates",
+"The average velocity $v$ for the interval $t_1 = 1.95$ to $t = 2$ is $19.355$ m/s.": "rates",
+"The average velocity $v$ for the interval $t_1 = 1.99$ to $t = 2$ is $19.551$ m/s.": "rates",
+"Calculations show average velocity at $t = 2$ seconds is slightly above $19.551$ m/s.": "concept",
+"For the time interval $t = 2$ to $t_2 = 4$, the average velocity is $29.4$ m/s.": "rates",
+"For the time interval $t = 2$ to $t_2 = 3$, the average velocity is $24.5$ m/s.": "rates",
+"For the time interval $t = 2$ to $t_2 = 2.5$, the average velocity is $22.05$ m/s.": "rates",
+"For the time interval $t = 2$ to $t_2 = 2.2$, the average velocity is $20.58$ m/s.": "rates",
+"For the time interval $t = 2$ to $t_2 = 2.1$, the average velocity is $20.09$ m/s.": "rates",
+"For the time interval $t = 2$ to $t_2 = 2.05$, the average velocity is $19.845$ m/s.": "rates",
+"For the time interval $t = 2$ to $t_2 = 2.01$, the average velocity is $19.649$ m/s.": "rates",
+"Instantaneous velocity at $t = 2$ is bounded between $19.551$ m/s and $19.649$ m/s.": "concept",
+"The derivative of $s = 4.9t^2$ at $t = 2$ lies between $19.551$ and $19.649$ numerically.": "tangent",
+"Fig 12.1 plots distance $s$ against elapsed time $t$ for a falling body.": "graph",
+"In Fig 12.1, $C_1B_1 = s_1 - s_0$ represents the distance covered in time $h_1 = AC_1$.": "concept"
+}
+}

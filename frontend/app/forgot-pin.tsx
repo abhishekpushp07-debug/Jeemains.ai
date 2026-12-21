@@ -38,7 +38,7 @@ export default function ForgotPin() {
   const toSignIn = () => (router.canGoBack() ? router.back() : router.replace({ pathname: "/entry", params: { mode: "signin" } }));
 
   return (
-    <AuthShell testID="forgot-screen" title="Forgot PIN?" subtitle="Enter your mobile number and create a new 4-digit PIN.">
+    <AuthShell testID="forgot-screen" brand title="Forgot PIN?" subtitle="Enter your mobile number and create a new 4-digit PIN.">
       {done ? (
         <View style={{ gap: 14 }}>
           <Card testID="forgot-done"><T testID="forgot-done-text" variant="headline">{doneText}</T></Card>

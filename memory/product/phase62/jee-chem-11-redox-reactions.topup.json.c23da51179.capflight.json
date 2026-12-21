@@ -1,0 +1,192 @@
+{
+"specs": {
+"Oxygen reduction to hydrogen peroxide (O2 + 2H+ + 2e– → H2O2) has E0 of 0.68 V.": {
+"family": "eseries",
+"couples": [
+"O2/H2O2",
+"H+/H2"
+],
+"caption": "Standard reduction potential of O2/H2O2 (0.68 V)"
+},
+"Silver chloride reduction (AgCl + e– → Ag + Cl–) has E0 of 0.22 V.": {
+"family": "eseries",
+"couples": [
+"AgCl/Ag",
+"H+/H2"
+],
+"caption": "Standard reduction potential of AgCl/Ag (0.22 V)"
+},
+"Silver bromide reduction (AgBr + e– → Ag + Br–) has E0 of 0.10 V.": {
+"family": "eseries",
+"couples": [
+"AgBr/Ag",
+"H+/H2"
+],
+"caption": "Standard reduction potential of AgBr/Ag (0.10 V)"
+},
+"Hydrogen (2H+ + 2e– → H2) defines the reference point with E0 of 0.00 V.": {
+"family": "eseries",
+"couples": [
+"H+/H2"
+],
+"caption": "Standard Hydrogen Electrode reference E0 = 0.00 V"
+},
+"Mercury(I) chloride (Hg2Cl2) is the reduced form of mercury(II) chloride (HgCl2).": {
+"family": "oxnum",
+"formula": "Hg2Cl2",
+"charge": 0,
+"caption": "Oxidation state of Mercury in Hg2Cl2 (+1)"
+},
+"In the complex HAuCl4, gold exists in the +3 oxidation state.": {
+"family": "oxnum",
+"formula": "HAuCl4",
+"charge": 0,
+"caption": "Oxidation state of Gold in HAuCl4 (+3)"
+},
+"In ferric oxide (Fe2O3), iron has an oxidation number of +3.": {
+"family": "oxnum",
+"formula": "Fe2O3",
+"charge": 0,
+"caption": "Oxidation state of Iron in Fe2O3 (+3)"
+},
+"In manganese(IV) oxide (MnO2), manganese has an oxidation number of +4.": {
+"family": "oxnum",
+"formula": "MnO2",
+"charge": 0,
+"caption": "Oxidation state of Manganese in MnO2 (+4)"
+},
+"Silicon (Group 14) in SiCl4 exhibits its highest oxidation number of +4.": {
+"family": "oxnum",
+"formula": "SiCl4",
+"charge": 0,
+"caption": "Oxidation state of Silicon in SiCl4 (+4)"
+},
+"Hydrogen evolution from acids is fastest for Mg and slowest for Fe among reactive metals.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "V (mL)",
+"min": 0,
+"max": 25
+},
+"curves": [
+{
+"fn": "5*x",
+"label": "Mg (Fast)"
+},
+{
+"fn": "x",
+"label": "Fe (Slow)"
+}
+],
+"caption": "Hydrogen evolution rate: Mg vs Fe"
+},
+"Fluorine reacting with hydroxide: 2F2 + 2OH– → 2F– + OF2 + H2O.": {
+"family": "halfrxn",
+"ox": [
+"OH-",
+"OF2",
+4
+],
+"red": [
+"F2",
+"F-",
+2
+],
+"caption": "Reaction of fluorine with hydroxide"
+}
+},
+"report": {
+"template_planned": 30,
+"spec_written": 30,
+"code_ok": 30,
+"judged_ok": 11,
+"ideas": 41,
+"template_coverage_after": 0.268
+},
+"why": {
+"In the modified indirect experiment, a copper strip is placed in copper sulphate solution.": "Shows a galvanic cell with Cu electrodes instead of modified indirect experiment.",
+"No chemical reaction or current flow occurs when the Daniell cell switch is off.": "Shows Daniell cell with 1.1 V instead of equilibrium/switch off state.",
+"Permanganate (MnO4– + 8H+ + 5e– → Mn2+ + 4H2O) has a standard reduction potential of 1.51 V.": "Missing MnO4-/Mn2+ standard reduction potential value on the scale.",
+"Dichromate (Cr2O7 2– + 14H+ + 6e– → 2Cr3+ + 7H2O) has E0 of 1.33 V.": "Missing Cr2O7 2-/Cr3+ standard reduction potential value on the scale.",
+"Oxygen (O2 + 4H+ + 4e– → 2H2O) has a standard reduction potential of 1.23 V.": "Missing O2/H2O standard reduction potential value on the scale.",
+"Iron (Fe3+ + e– → Fe2+) has a standard reduction potential of 0.77 V.": "Missing Fe3+/Fe2+ standard reduction potential value on the scale.",
+"Fluorine is reactive enough to attack water and displace elemental oxygen.": "Stoichiometry incorrect in overall equation (missing H+ and HF).",
+"The displacement of oxygen from water by fluorine: 2H2O + 2F2 → 4HF + O2.": "Stoichiometry incorrect in overall equation (missing HF).",
+"Chlorine displaces bromine from aqueous KBr: Cl2 + 2KBr → 2KCl + Br2.": "Reduction half-reaction equation has unbalanced charge and stoichiometry.",
+"Ionic displacement of bromine: Cl2(g) + 2Br–(aq) → 2Cl–(aq) + Br2(l).": "Net ionic equation and reduction half-reaction have incorrect stoichiometry.",
+"Elemental fluorine is prepared from fluoride ions exclusively through electrolytic oxidation.": "Content describes electrolytic preparation, but diagram lacks labels and details.",
+"Phosphorus disproportionation in alkali: P4 + 3OH– + 3H2O → PH3 + 3H2PO2–.": "Content describes disproportionation of P4, but diagram only shows oxidation state.",
+"Disproportionation of hypochlorite: 3ClO– → 2Cl– + ClO3–.": "Wrong chemistry: shows oxidation state instead of disproportionation reaction.",
+"Disproportionation of chlorite ions: 6ClO2– → 4ClO3– + 2Cl–.": "Wrong chemistry: shows oxidation state instead of disproportionation reaction.",
+"Disproportionation of chlorate ions: 4ClO3– → Cl– + 3ClO4–.": "Wrong chemistry: shows oxidation state instead of disproportionation reaction.",
+"Tribromooctaoxide (Br3O8) has an average bromine oxidation state of 16/3.": "Wrong chemistry/math: oxidation state calculation is incorrect for Br3O8.",
+"In Br3O8, terminal bromines are +6 while the middle bromine is +4.": "Wrong data: table still shows +16/3 instead of terminal +6 and central +4."
+},
+"figplan": {
+"In the modified indirect experiment, a copper strip is placed in copper sulphate solution.": "concept",
+"No chemical reaction or current flow occurs when the Daniell cell switch is off.": "concept",
+"Fluorine (F2 + 2e– → 2F–) has a standard reduction potential E0 of 2.87 V.": "eseries",
+"Hydrogen peroxide (H2O2 + 2H+ + 2e– → 2H2O) has a standard reduction potential of 1.78 V.": "eseries",
+"Permanganate (MnO4– + 8H+ + 5e– → Mn2+ + 4H2O) has a standard reduction potential of 1.51 V.": "concept",
+"Dichromate (Cr2O7 2– + 14H+ + 6e– → 2Cr3+ + 7H2O) has E0 of 1.33 V.": "concept",
+"Oxygen (O2 + 4H+ + 4e– → 2H2O) has a standard reduction potential of 1.23 V.": "concept",
+"Nitrate (NO3– + 4H+ + 3e– → NO + 2H2O) has a standard reduction potential of 0.97 V.": "eseries",
+"Iron (Fe3+ + e– → Fe2+) has a standard reduction potential of 0.77 V.": "concept",
+"Oxygen reduction to hydrogen peroxide (O2 + 2H+ + 2e– → H2O2) has E0 of 0.68 V.": "eseries",
+"Copper (Cu+ + e– → Cu) has a standard reduction potential of 0.52 V.": "eseries",
+"Silver chloride reduction (AgCl + e– → Ag + Cl–) has E0 of 0.22 V.": "eseries",
+"Silver bromide reduction (AgBr + e– → Ag + Br–) has E0 of 0.10 V.": "eseries",
+"Hydrogen (2H+ + 2e– → H2) defines the reference point with E0 of 0.00 V.": "eseries",
+"Iron (Fe2+ + 2e– → Fe) has a standard reduction potential of -0.44 V.": "eseries",
+"Zinc (Zn2+ + 2e– → Zn) has a standard reduction potential of -0.76 V.": "eseries",
+"Water reduction (2H2O + 2e– → H2 + 2OH–) has a standard reduction potential of -0.83 V.": "eseries",
+"Oxidation state is a term often used interchangeably with the term oxidation number.": "concept",
+"In Stock notation, aurous chloride is Au(I)Cl and auric chloride is Au(III)Cl3.": "photo:gold chloride",
+"In Stock notation, stannous chloride is Sn(II)Cl2 and stannic chloride is Sn(IV)Cl4.": "photo:tin chloride",
+"Mercury(I) chloride (Hg2Cl2) is the reduced form of mercury(II) chloride (HgCl2).": "oxnum",
+"In the complex HAuCl4, gold exists in the +3 oxidation state.": "oxnum",
+"In thallium(I) oxide (Tl2O), thallium has an oxidation number of +1.": "oxnum",
+"In ferric oxide (Fe2O3), iron has an oxidation number of +3.": "oxnum",
+"In manganese(II) oxide (MnO), manganese has an oxidation number of +2.": "oxnum",
+"In manganese(IV) oxide (MnO2), manganese has an oxidation number of +4.": "oxnum",
+"A reducing agent is a reagent that lowers the oxidation number of another element.": "concept",
+"In 2Cu2O + Cu2S → 6Cu + SO2, copper is reduced from +1 to zero.": "concept",
+"In 2Cu2O + Cu2S → 6Cu + SO2, sulphur is oxidised from –2 to +4.": "oxnum",
+"In the reaction 2Cu2O + Cu2S → 6Cu + SO2, Cu(I) acts as the oxidant.": "oxnum",
+"In 2Cu2O + Cu2S → 6Cu + SO2, the sulphur in Cu2S acts as reductant.": "oxnum",
+"Aluminium (Group 13) in AlF3 exhibits its highest oxidation number of +3.": "oxnum",
+"Silicon (Group 14) in SiCl4 exhibits its highest oxidation number of +4.": "oxnum",
+"Phosphorus (Group 15) in P4O10 exhibits its highest oxidation number of +5.": "oxnum",
+"Sulphur (Group 16) in SF6 exhibits its highest oxidation number of +6.": "oxnum",
+"Chlorine (Group 17) in HClO4 exhibits its highest oxidation number of +7.": "oxnum",
+"All combustion reactions utilizing elemental dioxygen are classified as redox processes.": "photo:flame",
+"During KClO3 decomposition, there is no change in the oxidation number of potassium.": "concept",
+"Cadmium and tin displace hydrogen from acids despite not reacting with steam.": "photo:acid reaction",
+"Hydrogen evolution from acids is fastest for Mg and slowest for Fe among reactive metals.": "graph",
+"Silver (Ag) and gold (Au) do not react even with concentrated hydrochloric acid.": "photo:precious metals",
+"Fluorine is reactive enough to attack water and displace elemental oxygen.": "concept",
+"The displacement of oxygen from water by fluorine: 2H2O + 2F2 → 4HF + O2.": "concept",
+"Reactions involving fluorine are typically not carried out in aqueous solution.": "photo:gas reactor",
+"Chlorine displaces bromine from aqueous KBr: Cl2 + 2KBr → 2KCl + Br2.": "concept",
+"Chlorine displaces iodine from aqueous KI: Cl2 + 2KI → 2KCl + I2.": "halfrxn",
+"Bromine and iodine dissolve in CCl4, producing distinct colours for identification.": "photo:test tubes",
+"Ionic displacement of bromine: Cl2(g) + 2Br–(aq) → 2Cl–(aq) + Br2(l).": "concept",
+"Ionic displacement of iodine: Cl2(g) + 2I–(aq) → 2Cl–(aq) + I2(s).": "halfrxn",
+"Elemental fluorine is prepared from fluoride ions exclusively through electrolytic oxidation.": "concept",
+"Phosphorus disproportionation in alkali: P4 + 3OH– + 3H2O → PH3 + 3H2PO2–.": "concept",
+"Sulphur disproportionation in alkali: S8 + 12OH– → 4S2– + 2S2O3 2– + 6H2O.": "oxnum",
+"The hypochlorite ion (ClO–) is the active component in household bleaching agents.": "photo:bleach",
+"Fluorine reacting with hydroxide: 2F2 + 2OH– → 2F– + OF2 + H2O.": "halfrxn",
+"Fluorine decomposes water to produce some oxygen gas alongside hydrogen fluoride.": "photo:gas bubbles",
+"Disproportionation of hypochlorite: 3ClO– → 2Cl– + ClO3–.": "concept",
+"Disproportionation of chlorite ions: 6ClO2– → 4ClO3– + 2Cl–.": "concept",
+"Disproportionation of chlorate ions: 4ClO3– → Cl– + 3ClO4–.": "concept",
+"Tribromooctaoxide (Br3O8) has an average bromine oxidation state of 16/3.": "concept",
+"In Br3O8, terminal bromines are +6 while the middle bromine is +4.": "concept"
+}
+}

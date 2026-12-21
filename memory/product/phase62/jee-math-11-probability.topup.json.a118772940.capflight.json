@@ -1,0 +1,90 @@
+{
+"specs": {
+"P(only one of E or F qualifies) = P(E) + P(F) – 2P(E ∩ F)": {
+"family": "venn2",
+"op": "symmetric",
+"nA": 40,
+"nB": 30,
+"nAB": 10,
+"nU": 100,
+"caption": "Only one of E or F qualifies (Symmetric Difference)"
+},
+"P(A) and P(B) are consistent only if P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B)": {
+"family": "venn2",
+"op": "intersection",
+"nA": 60,
+"nB": 50,
+"nAB": 20,
+"nU": 100,
+"caption": "Consistency: P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B)"
+},
+"The probability of 'A or B' is P(A ∪ B) = P(A) + P(B) – P(A ∩ B)": {
+"family": "venn2",
+"op": "union",
+"nA": 45,
+"nB": 35,
+"nAB": 15,
+"nU": 100,
+"caption": "Probability of A or B: P(A ∪ B)"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 3,
+"ideas": 33,
+"template_coverage_after": 0.091
+},
+"why": {
+"Probability of a committee of two having 1 man and 1 woman from 2M, 2W is 2/3": "Shows generic permutation formula instead of committee probability setup.",
+"Probability of a committee of two having two men from 2 men and 2 women is 1/6": "Shows generic permutation formula instead of two men committee probability."
+},
+"figplan": {
+"In two coin tosses, if P(HH)=1/4 and P(TT)=9/28, then P(same result) = 4/7": "photo:two coins",
+"A ∪ B is the union of mutually exclusive sets (A–B), (A ∩ B), and (B–A)": "venn",
+"A ∪ B can be expressed as A ∪ (B – A), where A and B – A are disjoint": "venn2",
+"Axiom (iii) implies P(B) = P(A ∩ B) + P(B – A) for any sets A and B": "venn2",
+"For any event A, A ∩ A′ = φ and A ∪ A′ = S": "venn",
+"The probability of the complement of A is P(A′) = P(not A) = 1 – P(A)": "concept",
+"A bag containing 4 red, 3 blue, and 2 yellow discs has 9 total outcomes": "photo:colored discs",
+"P(only one of E or F qualifies) = P(E) + P(F) – 2P(E ∩ F)": "venn2",
+"Probability of a committee of two having 1 man and 1 woman from 2M, 2W is 2/3": "concept",
+"Probability of a committee of two having two men from 2 men and 2 women is 1/6": "concept",
+"Sample Space S for exercise 1 is the set {ω1, ω2, ω3, ω4, ω5, ω6, ω7}": "concept",
+"P(A) and P(B) are consistent only if P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B)": "venn2",
+"Case i: P(A)=1/3, P(B)=1/5, P(A∩B)=1/15; Case ii: P(A)=0.35, P(A∩B)=0.25, P(A∪B)=0.6": "concept",
+"In Example 13 row (iii): P(A)=0.5, P(B)=0.35, and P(A ∪ B)=0.7": "concept",
+"In an entrance test, passing probability is 0.8 for exam 1 and 0.7 for exam 2": "concept",
+"The number of visit orders for 4 cities where A is visited before B is 12": "concept",
+"The number of visit orders for 4 cities where A precedes B and B precedes C is 4": "perm",
+"Total possible hands of 7 cards drawn from a deck of 52 is 52C7": "photo:playing cards",
+"P(at least 3 Kings) = P(exactly 3 Kings) + P(exactly 4 Kings)": "concept",
+"P(A ∪ B ∪ C) = ΣP(A) - ΣP(A ∩ B) + P(A ∩ B ∩ C)": "concept",
+"The distributive property for events states A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)": "concept",
+"Probability that specific participants A, B, and C are the first three finishers is 1/10": "concept",
+"A box contains 10 red, 20 blue, and 30 green marbles, totaling 60 outcomes": "photo:marbles",
+"A non-standard die has faces numbered '1' (twice), '2' (thrice), and '3' (once)": "photo:die",
+"Two sections of 40 and 60 students are formed from 100 students total": "concept",
+"Employee 1 (Harish) is categorized as Male and 30 years old": "photo:man",
+"Employee 2 (Rohan) is categorized as Male and 33 years old": "photo:man",
+"Employee 3 (Sheetal) is categorized as Female and 46 years old": "photo:woman",
+"Employee 4 (Alis) is categorized as Female and 28 years old": "photo:woman",
+"Employee 5 (Salim) is categorized as Male and 41 years old": "photo:man",
+"Suitcase number locks with 4 wheels (0-9 digits) have 10^4 total combinations": "photo:suitcase lock",
+"The probability of 'A or B' is P(A ∪ B) = P(A) + P(B) – P(A ∩ B)": "venn2",
+"Probability of event 'not A' is calculated as 1 minus the probability of A": "concept",
+"Jerome Cardan's book 'Liber de Ludo Aleae' was published posthumously in 1663": "photo:old book",
+"Chevalier de Méré approached Blaise Pascal in 1654 regarding stakes in dice games": "photo:Blaise Pascal",
+"Dutchman Christian Huygens (1629–1665) wrote the first book on probability theory": "photo:Christian Huygens",
+"Pierre Laplace and A.A. Markov made outstanding historical contributions to probability theory": "concept",
+"Event A (exactly 2 tails) = {TT}; Event B (at least 1 tail) = {HT, TH, TT}": "photo:two coins",
+"Event C (at most 1 head) = {HT, TH, TT}; Event D (no head on 2nd) = {HT, TT}": "photo:two coins",
+"The event 'Number of tails is more than two' in two tosses is φ": "concept",
+"Complementary event A′ is defined as the set difference S – A": "venn",
+"Throwing two dice yields 36 sample space elements: (x, y) where x, y ∈ {1...6}": "photo:two dice",
+"In a two-dice experiment, the event 'sum > 11' is the singleton set {(6, 6)}": "photo:two dice",
+"Events C (sum < 4) and D (sum > 11) are mutually exclusive as C ∩ D = φ": "venn2",
+"Event A 'even on first die' is the complement of event B 'odd on first die'": "concept"
+}
+}

@@ -1,0 +1,1386 @@
+{
+ "at": "2026-12-21T04:35:49.318268+00:00",
+ "chapter": "jee-phy-11-units-and-measurement",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-units-and-measurement",
+  "cards": 55,
+  "clusters": 53,
+  "skipped_by_model": 1,
+  "traps": 3,
+  "traps_verified": 3,
+  "traps_unresolved": 3,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH sfᵣₑₛᵤₗₜ = min(sfᵢₙₚᵤₜₛ)",
+   "ANCHOR-GLYPH T = k · lˣ gʸ",
+   "ANCHOR-GLYPH Mᵃ Lᵇ Tᶜ = Mˣ Lʸ Tᶻ",
+   "ANCHOR-GLYPH [Q] = [Mᵃ Lᵇ Tᶜ]",
+   "Base units are independent [this_anchor]: Describes base units, not derived units.",
+   "1 rad: arc length = r [this_anchor]: Defines a radian, best suited for the arc length formula.",
+   "Trapped zeros: significant [this_anchor]: Trapped zeros rule is a general SF rule, not specific to scientific notation.",
+   "Acts as preliminary filter [teaches]: Lacks specific effect or condition",
+   "ω has dimension [T⁻¹] [teaches]: Lacks the required context 'in sin(ωt)'",
+   "Necessity ≠ sufficiency [this_anchor/teaches]: Heading label lacking specific meaning",
+   "Pressure: [M L⁻¹ T⁻²] [this_anchor]: Specific dimensional formula example"
+  ],
+  "lint_examples": [
+   "Coherent system: label_tile",
+   "kg defined by h: label_tile",
+   "Kelvin defined by k: label_tile",
+   "Ampere defined by e: label_tile",
+   "ANCHOR [rad] = [sr] = 1: worked_calc",
+   "More SF → higher precision: ascii_subscript",
+   "Limits the last digit: label_tile",
+   "Use scientific notation: label_tile",
+   "10ᵇ term is ignored: unsafe_glyph",
+   "a ≤ 5 → Order is 10ᵇ: unsafe_glyph",
+   "a > 5 → Order is 10ᵇ⁺¹: unsafe_glyph",
+   "Infinite sig figs: label_tile",
+   "Match fewest decimal places: label_tile",
+   "Uses absolute precision: label_tile",
+   "Round at the final step: label_tile",
+   "Ignore numerical constants: label_tile",
+   "Checks equation validity: label_tile",
+   "LHS dim matches RHS dim: label_tile",
+   "Tool for MCQ elimination: label_tile",
+   "Misses numerical errors: label_tile",
+   "Ignores numerical factors: label_tile",
+   "Independent of unit scale: label_tile",
+   "Catches algebraic blunders: label_tile",
+   "Indicates independence: label_tile",
+   "Fails for sin(x) or log(x): label_tile",
+   "Treats mass as a continuum: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 21,
+   "anchor_worked_calc": 1,
+   "fact_ascii_subscript": 1,
+   "fact_unsafe_glyph": 3
+  },
+  "reject": {
+   "tile_fit": 10,
+   "under_2_after_gates": 8,
+   "under_2_after_lint": 14,
+   "quote_not_verbatim": 5,
+   "anchor_fit": 1,
+   "anchor_glyph": 4,
+   "verifier_this_anchor": 5,
+   "verifier_teaches": 3,
+   "under_2_after_verify": 3
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [],
+  "cards_already_used": 0,
+  "drafted_sets": 18,
+  "traps_proposed": 7,
+  "verified_sets": 15,
+  "qa": 0,
+  "accepted_sets": 15,
+  "spent": 0.303,
+  "ai_calls": 10,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-uam-v3-002",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "n₁u₁ = n₂u₂",
+    "level": 20,
+    "why": "Enables unit conversion by keeping the physical quantity constant across different scales."
+   },
+   "level": 20,
+   "level_reason": "Basic conversion logic essential for solving numerical problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-002.f1",
+     "text": "n ∝ 1/u",
+     "peek": "The numerical value changes inversely with the unit size to keep the quantity constant.",
+     "level": 20,
+     "level_reason": "Explains the inverse relationship between unit size and magnitude.",
+     "type": "consequence",
+     "source_quote": "numerical value changes inversely to keep the actual physical quantity constant",
+     "source_card_id": "wc-phy11-uam-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct consequence of the conversion formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-002.f2",
+     "text": "Larger unit → smaller n",
+     "peek": "Using a larger unit for the same quantity results in a smaller numerical measure.",
+     "level": 22,
+     "level_reason": "Practical rule of thumb for unit conversion.",
+     "type": "consequence",
+     "source_quote": "Larger the unit, smaller the numerical value",
+     "source_card_id": "wc-phy11-uam-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the inverse relation between unit size and number."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-002.f3",
+     "text": "3 kg = 3000 g",
+     "peek": "Example: n₁=3, u₁=kg and n₂=3000, u₂=g; the product remains constant.",
+     "level": 15,
+     "level_reason": "Simple application of the constant-product principle.",
+     "type": "example",
+     "source_quote": "3 kg is converted to grams. Since 1 kg = 1000 g, we have 3 × 1000 g = 3000 g",
+     "source_card_id": "wc-phy11-uam-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a practical example of the conservation of magnitude."
+     }
+    }
+   ],
+   "lookalike_key": "measurement-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-002"
+   ],
+   "source_quotes": [
+    "numerical value changes inversely to keep the actual physical quantity constant",
+    "Larger the unit, smaller the numerical value",
+    "3 kg is converted to grams. Since 1 kg = 1000 g, we have 3 × 1000 g = 3000 g"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enables unit conversion by keeping the physical quantity constant across different scales."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-003",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Derived Units",
+    "level": 15,
+    "why": "Allows complex physical quantities to be expressed using seven fundamental base units."
+   },
+   "level": 15,
+   "level_reason": "Fundamental distinction in the structure of unit systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-003.f1",
+     "text": "1 N = 1 kg·m/s²",
+     "peek": "The Newton (N) is a derived unit expressed in base units of mass, length, and time.",
+     "level": 15,
+     "level_reason": "Classic example of a derived unit in mechanics.",
+     "type": "value",
+     "source_quote": "For Force, the derived unit is kg m s⁻², also called a Newton",
+     "source_card_id": "wc-phy11-uam-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Illustrates a derived unit in terms of base units."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-003.f2",
+     "text": "Speed unit is m/s",
+     "peek": "In SI, speed is a derived unit of length (m) divided by time (s).",
+     "level": 10,
+     "level_reason": "Simplest derived unit for beginners.",
+     "type": "example",
+     "source_quote": "In SI, the base units are metre (m) and second (s). Thus, the derived unit of speed is m/s",
+     "source_card_id": "wc-phy11-uam-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard example of a fundamental derived unit."
+     }
+    }
+   ],
+   "lookalike_key": "unit-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-003"
+   ],
+   "source_quotes": [
+    "For Force, the derived unit is kg m s⁻², also called a Newton",
+    "In SI, the base units are metre (m) and second (s). Thus, the derived unit of speed is m/s"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Allows complex physical quantities to be expressed using seven fundamental base units."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-005",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "CGS System",
+    "level": 25,
+    "why": "A metric system based on cm, g, and s, common in laboratory and theoretical contexts."
+   },
+   "level": 25,
+   "level_reason": "Historical but still relevant system for specific unit transformations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-005.f1",
+     "text": "1 dyne = 1 g·cm/s²",
+     "peek": "The CGS unit of force is the dyne, defined using grams, centimeters, and seconds.",
+     "level": 20,
+     "level_reason": "Core unit definition of the CGS system.",
+     "type": "unit",
+     "source_quote": "In this system, force is measured in 'dynes'",
+     "source_card_id": "wc-phy11-uam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the CGS unit of force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-005.f2",
+     "text": "1 Newton = 10⁵ dynes",
+     "peek": "Conversion factor between the SI and CGS units of force.",
+     "level": 30,
+     "level_reason": "Crucial conversion factor often used in competitive exams.",
+     "type": "value",
+     "source_quote": "Useful conversion factors: 1 Newton = 10⁵ dynes",
+     "source_card_id": "wc-phy11-uam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the essential conversion factor to SI for force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-005.f3",
+     "text": "1 Joule = 10⁷ ergs",
+     "peek": "Conversion factor between the SI and CGS units of work/energy.",
+     "level": 30,
+     "level_reason": "Key energy conversion factor.",
+     "type": "value",
+     "source_quote": "1 Joule = 10⁷ ergs",
+     "source_card_id": "wc-phy11-uam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the essential conversion factor for energy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-005.f4",
+     "text": "Gaussian CGS lacks ε₀",
+     "peek": "Electromagnetic formulas in Gaussian CGS differ as they do not contain ε₀.",
+     "level": 80,
+     "level_reason": "Advanced detail concerning electromagnetic theory.",
+     "type": "other",
+     "source_quote": "Gaussian CGS electromagnetic formulas have no ε₀",
+     "source_card_id": "wc-phy11-uam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights a critical difference in CGS electromagnetism."
+     }
+    }
+   ],
+   "lookalike_key": "system-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-005"
+   ],
+   "source_quotes": [
+    "In this system, force is measured in 'dynes'",
+    "Useful conversion factors: 1 Newton = 10⁵ dynes",
+    "1 Joule = 10⁷ ergs",
+    "Gaussian CGS electromagnetic formulas have no ε₀"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A metric system based on cm, g, and s, common in laboratory and theoretical contexts."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-011",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "dθ = ds/r",
+    "level": 15,
+    "why": "Defines the plane angle as a geometric ratio connecting arc length and radius."
+   },
+   "level": 15,
+   "level_reason": "Foundational geometry used in 2D circular motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-011.f1",
+     "text": "Unit: radian",
+     "peek": "The plane angle is assigned the supplementary unit 'radian'",
+     "level": 10,
+     "level_reason": "Basic SI unit for angles.",
+     "type": "unit",
+     "source_quote": "it is assigned the supplementary unit 'radian'",
+     "source_card_id": "wc-phy11-uam-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the unit for the calculated plane angle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-011.f2",
+     "text": "[dθ] = M⁰L⁰T⁰",
+     "peek": "Ratio of two lengths (L/L) has no physical dimensions",
+     "level": 25,
+     "level_reason": "Understanding dimensionless quantities in physics.",
+     "type": "dimension",
+     "source_quote": "it is a ratio of two lengths (L/L), it has no physical dimensions",
+     "source_card_id": "wc-phy11-uam-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the dimensional formula derived from length ratio."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-011.f3",
+     "text": "Full circle: dθ = 2π rad",
+     "peek": "For a complete circle, the total angle is 2π radians",
+     "level": 15,
+     "level_reason": "Standard geometric value for a full rotation.",
+     "type": "value",
+     "source_quote": "for a complete circle, the total angle is 2πr / r = 2π radians",
+     "source_card_id": "wc-phy11-uam-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Applies the formula to a complete circle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-011.f4",
+     "text": "Valid only in radians",
+     "peek": "The formula holds only when the angle is expressed in radians",
+     "level": 40,
+     "level_reason": "Crucial constraint for using angular formulas in physics.",
+     "type": "condition",
+     "source_quote": "The formula holds only when the angle is expressed in radians",
+     "source_card_id": "wc-phy11-uam-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial condition for the arc length formula to hold."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-uam-v3-012",
+      "correction": "This limit is on the arc length formula itself, not the conversion factor."
+     }
+    }
+   ],
+   "lookalike_key": "plane-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-011"
+   ],
+   "source_quotes": [
+    "it is assigned the supplementary unit 'radian'",
+    "it is a ratio of two lengths (L/L), it has no physical dimensions",
+    "for a complete circle, the total angle is 2πr / r = 2π radians",
+    "The formula holds only when the angle is expressed in radians"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the plane angle as a geometric ratio connecting arc length and radius."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-012",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "θrad = θdeg × π/180",
+    "level": 20,
+    "why": "Converts arbitrary degree units into natural radian units for calculus and motion."
+   },
+   "level": 20,
+   "level_reason": "Standard unit conversion required for circular motion calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-012.f1",
+     "text": "180° = π radians",
+     "peek": "Common conversion factor: 180 degrees equals π radians",
+     "level": 10,
+     "level_reason": "Standard numerical conversion used in all physics problems.",
+     "type": "value",
+     "source_quote": "Remember common conversions: 30° = π/6, 45° = π/4, 60° = π/3, and 180° = π",
+     "source_card_id": "wc-phy11-uam-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct consequence and basis of the conversion formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-012.f2",
+     "text": "d(sin x)/dx = cos x",
+     "peek": "The derivative of sin(x) is cos(x) only if x is in radians",
+     "level": 55,
+     "level_reason": "Advanced constraint for calculus-based physics.",
+     "type": "consequence",
+     "source_quote": "the derivative of sin(x) is cos(x) only if x is in radians",
+     "source_card_id": "wc-phy11-uam-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why radians are mathematically necessary in calculus."
+     }
+    }
+   ],
+   "lookalike_key": "plane-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-012"
+   ],
+   "source_quotes": [
+    "Remember common conversions: 30° = π/6, 45° = π/4, 60° = π/3, and 180° = π",
+    "the derivative of sin(x) is cos(x) only if x is in radians"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts arbitrary degree units into natural radian units for calculus and motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-015",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Significant Figures",
+    "level": 15,
+    "why": "Communicates the precision and uncertainty of a physical measurement."
+   },
+   "level": 15,
+   "level_reason": "Initial measurement reporting in Class 11 Physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-015.f1",
+     "text": "Certain + 1 uncertain digit",
+     "peek": "Count of all digits known with certainty plus the first estimated digit",
+     "level": 20,
+     "level_reason": "Basic definition of significant figures.",
+     "type": "other",
+     "source_quote": "include all digits we are sure of, plus one final digit that carries some doubt",
+     "source_card_id": "wc-phy11-uam-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the composition of significant figures."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-015.f2",
+     "text": "Last digit is an estimate",
+     "peek": "The last digit is an estimate based on the instrument's limits",
+     "level": 35,
+     "level_reason": "Understanding the physical meaning of the final digit.",
+     "type": "consequence",
+     "source_quote": "the '1' and '6' are reliable, while the '2' is an estimate based on the instrument's limits",
+     "source_card_id": "wc-phy11-uam-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the nature of the final significant figure."
+     }
+    }
+   ],
+   "lookalike_key": "sig-figs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-015"
+   ],
+   "source_quotes": [
+    "include all digits we are sure of, plus one final digit that carries some doubt",
+    "the '1' and '6' are reliable, while the '2' is an estimate based on the instrument's limits"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Communicates the precision and uncertainty of a physical measurement."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-018",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Unit Invariance of SF",
+    "level": 45,
+    "why": "Ensures that changing units (m to mm) doesn't artificially change measurement precision."
+   },
+   "level": 45,
+   "level_reason": "Addresses common student errors during unit conversion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-018.f1",
+     "text": "SF remains constant",
+     "peek": "Significant figures stay the same regardless of units chosen",
+     "level": 35,
+     "level_reason": "Critical rule for unit conversion.",
+     "type": "condition",
+     "source_quote": "Whether you express a length in meters, centimeters, or kilometers, the number of significant figures must stay constant",
+     "source_card_id": "wc-phy11-uam-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurately states the core principle of unit invariance."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-018.f2",
+     "text": "Use power of 10 for SF",
+     "peek": "To maintain SF, 1.2 m must be 1.2 x 10³ mm, not 1200 mm",
+     "level": 60,
+     "level_reason": "Advanced notation to avoid precision errors.",
+     "type": "other",
+     "source_quote": "Thinking that 1.2 m (2 SF) becomes 1200 mm (4 SF). It must be written as 1.2 x 10³ mm to maintain 2 SF",
+     "source_card_id": "wc-phy11-uam-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to maintain SF during unit conversion."
+     }
+    }
+   ],
+   "lookalike_key": "sig-figs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-018"
+   ],
+   "source_quotes": [
+    "Whether you express a length in meters, centimeters, or kilometers, the number of significant figures must stay constant",
+    "Thinking that 1.2 m (2 SF) becomes 1200 mm (4 SF). It must be written as 1.2 x 10³ mm to maintain 2 SF"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures that changing units (m to mm) doesn't artificially change measurement precision."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-021",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Leading zeros",
+    "level": 15,
+    "why": "In numbers less than 1, zeros to the left of the first non-zero digit are never significant; they are only placeholders."
+   },
+   "level": 15,
+   "level_reason": "Basic rule for significant figures in decimal measurements.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-021.f1",
+     "text": "Never significant if < 1",
+     "peek": "In numbers less than 1, zeros to the left of the first non-zero digit are never significant.",
+     "level": 15,
+     "level_reason": "Fundamental definition of leading zero significance.",
+     "type": "condition",
+     "source_quote": "zeros to the left of the first non-zero digit are never significant; they are only placeholders.",
+     "source_card_id": "wc-phy11-uam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the leading zeros rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-021.f2",
+     "text": "Indicate magnitude only",
+     "peek": "Leading zeros serve only to indicate the position of the decimal point and the magnitude of the number.",
+     "level": 20,
+     "level_reason": "Explains the physical role of these zeros.",
+     "type": "consequence",
+     "source_quote": "These zeros serve only to indicate the position of the decimal point and the magnitude of the number",
+     "source_card_id": "wc-phy11-uam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the function of leading zeros."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-021.f3",
+     "text": "0.00052 m has 2 sig figs",
+     "peek": "In 0.00052 m, only '5' and '2' are significant; leading zeros are placeholders.",
+     "level": 25,
+     "level_reason": "Application of the rule to a specific measurement.",
+     "type": "example",
+     "source_quote": "diameter is 0.00052 m. The four zeros (one before decimal, three after) are placeholders. Only '5' and '2' are significant.",
+     "source_card_id": "wc-phy11-uam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a clear, correct example."
+     }
+    }
+   ],
+   "lookalike_key": "sig-fig-zeros",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-021"
+   ],
+   "source_quotes": [
+    "zeros to the left of the first non-zero digit are never significant; they are only placeholders.",
+    "These zeros serve only to indicate the position of the decimal point and the magnitude of the number",
+    "diameter is 0.00052 m. The four zeros (one before decimal, three after) are placeholders. Only '5' and '2' are significant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In numbers less than 1, zeros to the left of the first non-zero digit are never significant; they are only placeholders."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-023",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Terminal zeros",
+    "level": 20,
+    "why": "Trailing zeros in an integer without a decimal point are not significant as they act only as placeholders."
+   },
+   "level": 20,
+   "level_reason": "Distinguishes between magnitude placeholders and measured precision.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-023.f1",
+     "text": "Non-sig if no decimal",
+     "peek": "For numbers greater than 1 without a decimal point, terminal or trailing zeros are non-significant.",
+     "level": 20,
+     "level_reason": "Core rule for integers without decimal points.",
+     "type": "condition",
+     "source_quote": "For numbers greater than 1 without a decimal point, terminal or trailing zeros are generally considered non-significant.",
+     "source_card_id": "wc-phy11-uam-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the rule for terminal zeros."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-023.f2",
+     "text": "12300 mm has 3 sig figs",
+     "peek": "A distance of 12300 mm has only three significant figures (1, 2, 3) as zeros are placeholders.",
+     "level": 25,
+     "level_reason": "Illustrates non-significance in large whole numbers.",
+     "type": "example",
+     "source_quote": "distance is reported as 12300 mm, it has only three significant figures (1, 2, 3).",
+     "source_card_id": "wc-phy11-uam-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a clear, correct example."
+     }
+    }
+   ],
+   "lookalike_key": "sig-fig-zeros",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-023"
+   ],
+   "source_quotes": [
+    "For numbers greater than 1 without a decimal point, terminal or trailing zeros are generally considered non-significant.",
+    "distance is reported as 12300 mm, it has only three significant figures (1, 2, 3)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Trailing zeros in an integer without a decimal point are not significant as they act only as placeholders."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-025",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Trailing decimal zeros",
+    "level": 25,
+    "why": "Zeros at the end of a number are significant if a decimal point is present, as they indicate measured precision."
+   },
+   "level": 25,
+   "level_reason": "Key rule for identifying significance when decimal points are present.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-025.f1",
+     "text": "Always significant",
+     "peek": "Trailing zeros in a number containing a decimal point are always significant.",
+     "level": 25,
+     "level_reason": "Fundamental rule for decimal trailing zeros.",
+     "type": "condition",
+     "source_quote": "trailing zeros in a number containing a decimal point are always significant.",
+     "source_card_id": "wc-phy11-uam-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the rule for trailing decimal zeros."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-025.f2",
+     "text": "0.06900 has 4 sig figs",
+     "peek": "Leading zeros are not significant, but trailing zeros after the decimal are; total is 4.",
+     "level": 45,
+     "level_reason": "Tests combined knowledge of leading and trailing decimal zeros.",
+     "type": "example",
+     "source_quote": "value is 0.06900 kg. Leading zeros are not sig, but trailing zeros are. Total sig figs = 4.",
+     "source_card_id": "wc-phy11-uam-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a clear, correct example."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-uam-v3-021",
+      "correction": "Trailing zeros after decimals are significant; leading zeros never are."
+     }
+    }
+   ],
+   "lookalike_key": "sig-fig-zeros",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-025"
+   ],
+   "source_quotes": [
+    "trailing zeros in a number containing a decimal point are always significant.",
+    "value is 0.06900 kg. Leading zeros are not sig, but trailing zeros are. Total sig figs = 4."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Zeros at the end of a number are significant if a decimal point is present, as they indicate measured precision."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-027",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a × 10ⁿ",
+    "level": 40,
+    "why": "The base number 'a' in a × 10^b contains only the significant digits of the measurement, including necessary trailing zeros."
+   },
+   "level": 40,
+   "level_reason": "Standard scientific notation requires understanding the base 'a'.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-027.f1",
+     "text": "a has all sig figs",
+     "peek": "The base number 'a' represents the significant part of the measurement; all its digits are significant.",
+     "level": 40,
+     "level_reason": "Definition of significance in scientific notation.",
+     "type": "consequence",
+     "source_quote": "base number 'a' represents the significant part of the measurement. All digits in 'a', including zeros, are counted",
+     "source_card_id": "wc-phy11-uam-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states that 'a' contains all sig figs."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-027.f2",
+     "text": "1 ≤ a < 10",
+     "peek": "The decimal point is conventionally placed after the first non-zero digit in the base 'a'.",
+     "level": 20,
+     "level_reason": "Standard formatting rule for scientific notation.",
+     "type": "condition",
+     "source_quote": "The decimal point is conventionally placed after the first non-zero digit.",
+     "source_card_id": "wc-phy11-uam-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the required mathematical condition for base 'a'."
+     }
+    }
+   ],
+   "lookalike_key": "scientific-notation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-027"
+   ],
+   "source_quotes": [
+    "base number 'a' represents the significant part of the measurement. All digits in 'a', including zeros, are counted",
+    "The decimal point is conventionally placed after the first non-zero digit."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The base number 'a' in a × 10^b contains only the significant digits of the measurement, including necessary trailing zeros."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-028",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Order of magnitude term",
+    "level": 30,
+    "why": "The power of ten in scientific notation determines the scale but never changes the number of significant figures."
+   },
+   "level": 30,
+   "level_reason": "Differentiates the role of the exponent from significant figures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-028.f1",
+     "text": "b defines decimal scale",
+     "peek": "The exponent 'b' defines the order of magnitude or the decimal scale, not the precision.",
+     "level": 35,
+     "level_reason": "Explains the function of the exponent.",
+     "type": "consequence",
+     "source_quote": "exponent 'b' in the scientific notation a × 10^b defines the order of magnitude or the decimal scale",
+     "source_card_id": "wc-phy11-uam-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly explains the role of the exponent 'b'."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-028.f2",
+     "text": "3.00 × 10⁸: 3 sig figs",
+     "peek": "Despite the large exponent, the speed of light 3.00 × 10⁸ m/s has only three significant figures.",
+     "level": 40,
+     "level_reason": "Common JEE example for scale vs precision.",
+     "type": "example",
+     "source_quote": "speed of light 3.00 × 10⁸ m/s has three significant figures (3, 0, 0), despite the large exponent.",
+     "source_card_id": "wc-phy11-uam-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a clear example ignoring the order of magnitude."
+     }
+    }
+   ],
+   "lookalike_key": "scientific-notation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-028"
+   ],
+   "source_quotes": [
+    "exponent 'b' in the scientific notation a × 10^b defines the order of magnitude or the decimal scale",
+    "speed of light 3.00 × 10⁸ m/s has three significant figures (3, 0, 0), despite the large exponent."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The power of ten in scientific notation determines the scale but never changes the number of significant figures."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-044",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dimensional Equivalence",
+    "level": 20,
+    "why": "Recognizes that quantities of the same physical type share dimensions regardless of context."
+   },
+   "level": 20,
+   "level_reason": "Understanding that dimensions represent 'type' rather than 'value'.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-044.f1",
+     "text": "[L] + [L] = [L]",
+     "peek": "Dimensions do not add like numbers; quantities of the same type are dimensionally identical.",
+     "level": 20,
+     "level_reason": "Key conceptual difference from algebra.",
+     "type": "other",
+     "source_quote": "quantities of the same type are dimensionally identical regardless of their context.",
+     "source_card_id": "wc-phy11-uam-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows dimensions do not add algebraically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-044.f2",
+     "text": "[u] = [v] = [Δv]",
+     "peek": "Initial velocity, average speed, and change in velocity all share the same dimensions [L T⁻¹].",
+     "level": 25,
+     "level_reason": "Application to velocity variations.",
+     "type": "example",
+     "source_quote": "initial velocity, average speed, and the change in velocity all share the same dimensions",
+     "source_card_id": "wc-phy11-uam-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows dimensional equivalence of velocities"
+     }
+    }
+   ],
+   "lookalike_key": "dimensions-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-044"
+   ],
+   "source_quotes": [
+    "quantities of the same type are dimensionally identical regardless of their context.",
+    "initial velocity, average speed, and the change in velocity all share the same dimensions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Recognizes that quantities of the same physical type share dimensions regardless of context."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-050",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "[M⁰ L⁰ T⁰]",
+    "level": 20,
+    "why": "Ratios of identical physical quantities and pure numbers have no dimensions."
+   },
+   "level": 20,
+   "level_reason": "Covers dimensionless quantities and the distinction between units and dimensions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-050.f1",
+     "text": "n = c/v is dimensionless",
+     "peek": "Refractive index (n = c/v) possesses no dimensions because identical units cancel algebraically.",
+     "level": 15,
+     "level_reason": "Standard example of a dimensionless ratio.",
+     "type": "example",
+     "source_quote": "refractive index (n = c/v) or strain (Δ L/L), possess no dimensions, represented as [M⁰ L⁰ T⁰]",
+     "source_card_id": "wc-phy11-uam-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides example of a dimensionless ratio"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-050.f2",
+     "text": "sin θ argument: [M⁰ L⁰ T⁰]",
+     "peek": "The arguments of trigonometric, logarithmic, and exponential expressions must be dimensionless.",
+     "level": 40,
+     "level_reason": "Constraint on transcendental function arguments.",
+     "type": "condition",
+     "source_quote": "arguments of special functions, including trigonometric (sin θ), logarithmic (ln x), and exponential (e^(kt)) expressions, must be dimensionless",
+     "source_card_id": "wc-phy11-uam-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches arguments must be dimensionless"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-050.f3",
+     "text": "Angles have units, no dims",
+     "peek": "Specific quantities like plane angles have units (radians) without having dimensions.",
+     "level": 45,
+     "level_reason": "Subtle distinction between unitless and dimensionless.",
+     "type": "consequence",
+     "source_quote": "specific quantities like plane angles have units (radians) without having dimensions",
+     "source_card_id": "wc-phy11-uam-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Distinguishes units from dimensions"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-uam-v3-003",
+      "correction": "Angles are dimensionless constants with units like radians, unlike derived units."
+     }
+    }
+   ],
+   "lookalike_key": "dim-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-050"
+   ],
+   "source_quotes": [
+    "refractive index (n = c/v) or strain (Δ L/L), possess no dimensions, represented as [M⁰ L⁰ T⁰]",
+    "arguments of special functions, including trigonometric (sin θ), logarithmic (ln x), and exponential (e^(kt)) expressions, must be dimensionless",
+    "specific quantities like plane angles have units (radians) without having dimensions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ratios of identical physical quantities and pure numbers have no dimensions."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-056",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "[log(x)] = 1",
+    "level": 50,
+    "why": "The inputs to trigonometric, logarithmic, and exponential functions must have no units."
+   },
+   "level": 50,
+   "level_reason": "High-yield concept for solving unknown exponent problems in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-056.f1",
+     "text": "[x] = [M⁰ L⁰ T⁰]",
+     "peek": "The argument 'x' of any special function must have dimensions [M⁰ L⁰ T⁰].",
+     "level": 45,
+     "level_reason": "Requirement for function arguments.",
+     "type": "condition",
+     "source_quote": "the argument 'x' of any such function must have dimensions [M⁰ L⁰ T⁰]",
+     "source_card_id": "wc-phy11-uam-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the argument is dimensionless"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-056.f2",
+     "text": "Entire result is dimensionless",
+     "peek": "The entire result of a sin, log, or exponential function is also a dimensionless pure number.",
+     "level": 60,
+     "level_reason": "Common student trap.",
+     "type": "consequence",
+     "source_quote": "the entire result of a sin or log function is also a dimensionless pure number, not just the argument",
+     "source_card_id": "wc-phy11-uam-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the whole result is dimensionless"
+     }
+    }
+   ],
+   "lookalike_key": "dim-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-056"
+   ],
+   "source_quotes": [
+    "the argument 'x' of any such function must have dimensions [M⁰ L⁰ T⁰]",
+    "the entire result of a sin or log function is also a dimensionless pure number, not just the argument"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The inputs to trigonometric, logarithmic, and exponential functions must have no units."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-ebd7572d6527",
+  "at": "2026-12-21T04:35:49.309301+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 15,
+  "imported": 15,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-units-and-measurement",
+    "set_count": 29,
+    "content_ceiling": 60,
+    "content_hash": "sha256:8967690d4042986f19395aa3609d40b774412e263caaa094162a0064f3d8958f"
+   }
+  ],
+  "status": "ok"
+ }
+}

@@ -1,0 +1,475 @@
+{
+"specs": {
+"CH3CH2CONH2 reacts with NaOH and Br2 to form CH3CH2NH2 via Hoffmann bromamide degradation.": {
+"family": "scheme",
+"reactants": [
+"CCC(=O)N"
+],
+"products": [
+"CCN"
+],
+"conditions": "NaOH, Br2 (Hoffmann Bromamide)",
+"caption": "Hoffmann Bromamide Degradation of Propanamide"
+},
+"C6H5CN (Benzonitrile) reacts with H2O/H+ to form benzoic acid (C6H5COOH).": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1C#N"
+],
+"products": [
+"c1ccccc1C(=O)O"
+],
+"conditions": "H3O+, Δ",
+"caption": "Hydrolysis of Benzonitrile to Benzoic Acid"
+},
+"C6H5COOH reacts with NH3 and heat to form benzamide (C6H5CONH2).": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1C(=O)O"
+],
+"products": [
+"c1ccccc1C(=O)N"
+],
+"conditions": "NH3, Δ",
+"caption": "Ammonolysis of Benzoic Acid to Benzamide"
+},
+"CH3CH2Br reacts with KCN to form propanenitrile (CH3CH2CN).": {
+"family": "scheme",
+"reactants": [
+"CCBr"
+],
+"products": [
+"CCC#N"
+],
+"conditions": "KCN (ethanolic)",
+"caption": "Synthesis of Propanenitrile from Ethyl Bromide"
+},
+"CH3CH2CN is reduced by LiAlH4 to form propan-1-amine (CH3CH2CH2NH2).": {
+"family": "scheme",
+"reactants": [
+"CCC#N"
+],
+"products": [
+"CCCN"
+],
+"conditions": "LiAlH4",
+"caption": "Reduction of Propanenitrile to Propan-1-amine"
+},
+"CH3CH2CH2NH2 reacts with HNO2 at 0°C to form propan-1-ol (CH3CH2CH2OH).": {
+"family": "scheme",
+"reactants": [
+"CCCN"
+],
+"products": [
+"CCCO"
+],
+"conditions": "NaNO2, HCl, 273 K",
+"caption": "Reaction of Propan-1-amine with Nitrous Acid"
+},
+"C6H5N2Cl reacts with H2O/H+ and heat to form phenol (C6H5OH).": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N"
+],
+"products": [
+"c1ccccc1O"
+],
+"conditions": "H2O, Δ",
+"caption": "Hydrolysis of Benzenediazonium Salt to Phenol"
+},
+"CH3COOH reacts with NH3 and heat to form acetamide (CH3CONH2).": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O"
+],
+"products": [
+"CC(=O)N"
+],
+"conditions": "NH3, Δ",
+"caption": "Synthesis of Acetamide from Acetic Acid"
+},
+"C6H5N2Cl reacts with H3PO2 and H2O to produce benzene (C6H6).": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N"
+],
+"products": [
+"c1ccccc1"
+],
+"conditions": "H3PO2, H2O",
+"caption": "Deamination of Diazonium Salt to Benzene using H3PO2"
+},
+"C6H5N2Cl reacts with C2H5OH to yield C6H6, CH3CHO, HCl, and N2.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1[N+]#N"
+],
+"products": [
+"c1ccccc1",
+"CC=O"
+],
+"conditions": "C2H5OH",
+"caption": "Reduction of Diazonium Salt to Benzene by Ethanol"
+},
+"The pKb value of N-ethylethanamine (diethylamine) is 3.00.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 3.0,
+"label": "Diethylamine"
+}
+],
+"caption": "pKb Value of Diethylamine"
+},
+"The pKb value of N,N-diethylethanamine (triethylamine) is 3.25.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 3.25,
+"label": "Triethylamine"
+}
+],
+"caption": "pKb Value of Triethylamine"
+},
+"The pKb value of benzenamine (aniline) is 9.38.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 9.38,
+"label": "Aniline"
+}
+],
+"caption": "pKb Value of Benzenamine (Aniline)"
+},
+"The pKb value of phenylmethanamine (benzylamine) is 4.70.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 4.7,
+"label": "Benzylamine"
+}
+],
+"caption": "pKb Value of Phenylmethanamine (Benzylamine)"
+},
+"The pKb value of N-methylaniline is 9.30.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 9.3,
+"label": "N-methylaniline"
+}
+],
+"caption": "pKb Value of N-methylaniline"
+},
+"The pKb value of N,N-dimethylaniline is 8.92.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 8.92,
+"label": "N,N-dimethylaniline"
+}
+],
+"caption": "pKb Value of N,N-dimethylaniline"
+},
+"The pKb value of ammonia (NH3) is 4.75.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 4.75,
+"label": "Ammonia"
+}
+],
+"caption": "pKb Value of Ammonia"
+},
+"pKb values of aliphatic amines typically lie in the range of 3 to 4.22.": {
+"family": "graph",
+"x": {
+"label": "Range",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 12
+},
+"bars": [
+{
+"x": 1,
+"y": 3.0,
+"label": "Min"
+},
+{
+"x": 2,
+"y": 4.22,
+"label": "Max"
+}
+],
+"caption": "pKb Range of Aliphatic Amines"
+},
+"Benzene can be converted into aniline via nitration followed by reduction with Sn/HCl or Fe/HCl.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1"
+],
+"products": [
+"c1ccccc1N"
+],
+"conditions": "1. HNO3/H2SO4, 2. Sn, HCl",
+"caption": "Nitration and Reduction of Benzene to Aniline"
+},
+"Cl–(CH2)4–Cl converts to hexan-1,6-diamine via KCN then reduction; propanamine has three carbons.": {
+"family": "scheme",
+"reactants": [
+"ClCCCCCl"
+],
+"products": [
+"NCCCCCCN"
+],
+"conditions": "1. KCN, 2. LiAlH4",
+"caption": "Hexan-1,6-diamine from 1,4-Dichlorobutane"
+},
+"Benzamide is an aromatic amide with seven carbons, yielding aniline (six carbons) upon degradation.": {
+"family": "skeletal",
+"smiles": "c1ccccc1C(=O)N",
+"name": "Benzamide",
+"caption": "Structure of Benzamide (7 Carbons)"
+},
+"n-C4H9NH2 (butan-1-amine) has a molar mass of 73 and boiling point 350.8 K.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 300,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 350.8,
+"label": "Butan-1-amine"
+}
+],
+"caption": "Boiling Point of Butan-1-amine (Mass 73)"
+},
+"(C2H5)2NH (diethylamine) has a molar mass of 73 and boiling point 329.3 K.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 300,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 329.3,
+"label": "Diethylamine"
+}
+],
+"caption": "Boiling Point of Diethylamine (Mass 73)"
+},
+"C2H5N(CH3)2 (dimethylethylamine) has a molar mass of 73 and boiling point 310.5 K.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 300,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 310.5,
+"label": "Dimethylethylamine"
+}
+],
+"caption": "Boiling Point of Dimethylethylamine (Mass 73)"
+},
+"Amides undergo reduction with lithium aluminium hydride (LiAlH4) to yield primary amines.": {
+"family": "scheme",
+"reactants": [
+"CC(=O)N"
+],
+"products": [
+"CCN"
+],
+"conditions": "LiAlH4",
+"caption": "Reduction of Acetamide to Ethanamine using LiAlH4"
+},
+"Ethanolic NH3 reacts with C2H5Cl to form ethanamine as the first product.": {
+"family": "scheme",
+"reactants": [
+"CCCl",
+"N"
+],
+"products": [
+"CCN"
+],
+"conditions": "Ethanolic NH3",
+"caption": "Reaction of Ethyl Chloride with Ammonia"
+},
+"CH3-CH2-Cl converts to CH3-CH2-CH2-NH2 via KCN treatment followed by reduction.": {
+"family": "scheme",
+"reactants": [
+"CCCl"
+],
+"products": [
+"CCCN"
+],
+"conditions": "1. KCN, 2. H2/Ni",
+"caption": "Ethyl Chloride to Propan-1-amine via Nitrile"
+}
+},
+"report": {
+"template_planned": 47,
+"spec_written": 45,
+"code_ok": 43,
+"judged_ok": 27,
+"ideas": 54,
+"template_coverage_after": 0.5
+},
+"why": {
+"CH3NH2 reacts with NaNO2/HCl to form methanol (CH3OH) with nitrogen evolution.": "Methylamine with NaNO2/HCl gives CH3Cl/CH3OH/CH3ONO mixture, not pure methanol.",
+"C6H5N2Cl yields C6H5NO2 after reacting with HBF4, then NaNO2/Cu and heat.": "Nitrobenzene synthesis from diazonium salt uses NaNO2/Cu, not HBF4 first.",
+"Primary amine is the major product in ammonolysis when using a large excess of ammonia.": "Reaction equation format is chemically malformed and unconventional.",
+"Ammonolysis of benzyl chloride followed by reaction with two moles of CH3Cl yields a tertiary amine.": "Product structure shows incorrect methylation on benzyl group."
+},
+"figplan": {
+"CH3CH2CONH2 reacts with NaOH and Br2 to form CH3CH2NH2 via Hoffmann bromamide degradation.": "scheme",
+"C6H5CN (Benzonitrile) reacts with H2O/H+ to form benzoic acid (C6H5COOH).": "scheme",
+"C6H5COOH reacts with NH3 and heat to form benzamide (C6H5CONH2).": "scheme",
+"CH3CH2Br reacts with KCN to form propanenitrile (CH3CH2CN).": "scheme",
+"CH3CH2CN is reduced by LiAlH4 to form propan-1-amine (CH3CH2CH2NH2).": "scheme",
+"CH3CH2CH2NH2 reacts with HNO2 at 0°C to form propan-1-ol (CH3CH2CH2OH).": "scheme",
+"C6H5N2Cl reacts with H2O/H+ and heat to form phenol (C6H5OH).": "scheme",
+"CH3COOH reacts with NH3 and heat to form acetamide (CH3CONH2).": "scheme",
+"CH3NH2 reacts with NaNO2/HCl to form methanol (CH3OH) with nitrogen evolution.": "concept",
+"C6H5N2Cl reacts with H3PO2 and H2O to produce benzene (C6H6).": "scheme",
+"C6H5N2Cl reacts with C2H5OH to yield C6H6, CH3CHO, HCl, and N2.": "scheme",
+"C6H5N2Cl yields C6H5NO2 after reacting with HBF4, then NaNO2/Cu and heat.": "concept",
+"Aqueous basicity: C6H5NH2 < NH3 < C6H5CH2NH2 < C2H5NH2 < (C2H5)2NH; C6H5NH2 < C2H5NH2 < (C2H5)3N < (C2H5)2NH.": "concept",
+"Aqueous basicity: C6H5NH2 < C6H5CH2NH2 < (CH3)3N < CH3NH2 < (CH3)2NH.": "basicity",
+"Benzenediazonium chloride is a colourless crystalline solid that decomposes easily when dry.": "photo:dry diazonium salt",
+"The pKb value of N-ethylethanamine (diethylamine) is 3.00.": "graph",
+"The pKb value of N,N-diethylethanamine (triethylamine) is 3.25.": "graph",
+"The pKb value of benzenamine (aniline) is 9.38.": "graph",
+"The pKb value of phenylmethanamine (benzylamine) is 4.70.": "graph",
+"The pKb value of N-methylaniline is 9.30.": "graph",
+"The pKb value of N,N-dimethylaniline is 8.92.": "graph",
+"The pKb value of ammonia (NH3) is 4.75.": "graph",
+"pKb values of aliphatic amines typically lie in the range of 3 to 4.22.": "graph",
+"In diazonium salts [ArN2+X-], X- can be Cl-, Br-, HSO4-, or BF4-.": "concept",
+"Benzene can be converted into aniline via nitration followed by reduction with Sn/HCl or Fe/HCl.": "scheme",
+"Benzene is converted to N,N-dimethylaniline via nitration, reduction, and subsequent alkylation.": "scheme",
+"Cl–(CH2)4–Cl converts to hexan-1,6-diamine via KCN then reduction; propanamine has three carbons.": "scheme",
+"Benzamide is an aromatic amide with seven carbons, yielding aniline (six carbons) upon degradation.": "skeletal",
+"n-C4H9NH2 (butan-1-amine) has a molar mass of 73 and boiling point 350.8 K.": "graph",
+"(C2H5)2NH (diethylamine) has a molar mass of 73 and boiling point 329.3 K.": "graph",
+"C2H5N(CH3)2 (dimethylethylamine) has a molar mass of 73 and boiling point 310.5 K.": "graph",
+"C2H5CH(CH3)2 (isopentane) has a molar mass of 72 and boiling point 300.8 K.": "graph",
+"n-C4H9OH (butan-1-ol) has a molar mass of 74 and boiling point 390.3 K.": "graph",
+"Electronegativity differences between N and H and the lone pair make amines reactive nucleophiles.": "concept",
+"The number of hydrogen atoms attached to nitrogen decides the course of amine reactions.": "concept",
+"Primary amine is the major product in ammonolysis when using a large excess of ammonia.": "concept",
+"The order of reactivity of alkyl halides with amines is RI > RBr > RCl.": "concept",
+"Amides undergo reduction with lithium aluminium hydride (LiAlH4) to yield primary amines.": "scheme",
+"Ethanolic NH3 reacts with C2H5Cl to form ethanamine as the first product.": "scheme",
+"Ammonolysis of benzyl chloride followed by reaction with two moles of CH3Cl yields a tertiary amine.": "concept",
+"Aryl halides do not undergo nucleophilic substitution with phthalimide anion in Gabriel synthesis.": "concept",
+"CH3-CH2-Cl converts to CH3-CH2-CH2-NH2 via KCN treatment followed by reduction.": "scheme",
+"C6H5-CH2-Cl converts to C6H5-CH2-CH2-NH2 via KCN treatment followed by reduction.": "scheme",
+"Lower aliphatic amines are gases with a characteristic fishy odour.": "photo:gas amine",
+"Primary amines containing three or more carbon atoms exist as liquids.": "photo:liquid amine",
+"Still higher amines (with many carbon atoms) exist as solids.": "photo:solid amine"
+}
+}

@@ -1,0 +1,1856 @@
+[
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Derivatives are used to calculate the maximum or minimum values of various functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Turning points are points where the graph of a function reaches its highest or lowest locally.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Profit function for orange trees is P(x) = ax + bx^2, where x is trees per acre.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A ball thrown from a 60 metres high building follows path h(x) = 60 + x - 82x^2/60.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "An Apache helicopter flies along the curve f(x) = x^2 + 7.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f has maximum value in I if there exists c in I such that f(c) > f(x) for all x in I.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The point c where f(c) is the highest value in interval I is called a point of maximum value.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f has minimum value in I if there exists c in I such that f(c) < f(x) for all x in I.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The number f(c) where f(c) < f(x) for all x in I is called the minimum value of f in I.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "An extreme value exists if f(c) is either a maximum value or a minimum value in interval I.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Maximum or minimum values can exist at points where a function is not differentiable.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.7 exhibits graphs of functions showing maximum and minimum values at a point.",
+  "type": "figure"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "For f(x) = x^2, x in R, the minimum value is 0 at x = 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "For f(x) = x^2, x in R, there is no maximum value.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.8 shows the graph of the function f(x) = x^2.",
+  "type": "figure"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If f(x) = x^2 domain is restricted to [-2, 1], maximum value is 4 at x = -2.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "For f(x) = |x|, x in R, the minimum value is 0 at x = 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.9 shows the graph of the function f(x) = |x|.",
+  "type": "figure"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The function f(x) = |x| is not differentiable at x = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If f(x) = |x| domain is restricted to [-2, 1], the maximum value is 2.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f(x) = x in interval (0, 1) has neither maximum nor minimum value.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.10 shows the graph of the function f(x) = x for x in (0, 1).",
+  "type": "figure"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Every monotonic function assumes its maximum/minimum value at the end points of the domain.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Every continuous function on a closed interval has a maximum and a minimum value.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A monotonic function is either increasing or decreasing in an interval I.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Points A, B, C, D in Fig 6.11 are turning points where function nature changes.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Fig 6.11, points A and C are at the bottom of valleys, representing local minimum values.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Fig 6.11, points B and D are at the top of hills, representing local maximum values.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Point c is local maxima if f(c) >= f(x) for all x in a neighbourhood (c - h, c + h).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Point c is local minima if f(c) <= f(x) for all x in a neighbourhood (c - h, c + h).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The value f(c) is called the local minimum value of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "At local maxima point c, f is increasing (f\u2032(x) > 0) in (c \u2013 h, c) and decreasing (f\u2032(x) < 0) in (c, c + h).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "At local minima point c, f is decreasing (f\u2032(x) < 0) in (c \u2013 h, c) and increasing (f\u2032(x) > 0) in (c, c + h).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If f has local maxima or minima at x = c, then either f\u2032(c) = 0 or f is not differentiable at c (Theorem 2).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A point where the derivative vanishes need not be a point of local maxima or local minima.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "For f(x) = x\u00b3, f\u2032(0) = 0, but 0 is neither a point of local maxima nor local minima (Fig 6.13).",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A point c where f\u2032(c) = 0 or f is not differentiable is called a critical point of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "First Derivative Test: c is local maxima if f\u2032(x) changes sign from positive to negative as x increases through c.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "First Derivative Test: c is local minima if f\u2032(x) changes sign from negative to positive as x increases through c.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If f\u2032(x) does not change sign as x increases through c, c is a point of inflection (Fig 6.13).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If c is a point of local maxima of f, then f(c) is a local maximum value of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 17, f(x) = x\u00b3 \u2013 3x + 3 has critical points at x = 1 and x = \u20131.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 17, for x = 1, f\u2032(x) is < 0 to the left and > 0 to the right; x = 1 is local minima.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 17, for x = \u20131, f\u2032(x) is > 0 to the left and < 0 to the right; x = \u20131 is local maxima.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 17 table: x close to 1 to the right (1.1), Sign of f\u2032(x) is > 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 17 table: x close to 1 to the left (0.9), Sign of f\u2032(x) is < 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 17 table: x close to \u20131 to the right (\u20130.9), Sign of f\u2032(x) is < 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 17 table: x close to \u20131 to the left (\u20131.1), Sign of f\u2032(x) is > 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 18, f(x) = 2x\u00b3 \u2013 6x\u00b2 + 6x + 5, x = 1 is the only critical point and is a point of inflection.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Second Derivative Test: x = c is local maxima if f\u2032(c) = 0 and f\u2033(c) < 0.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Second Derivative Test: x = c is local minima if f\u2032(c) = 0 and f\u2033(c) > 0.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Second Derivative Test fails if f\u2032(c) = 0 and f\u2033(c) = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "f(x) = 3 + |x| is not differentiable at x = 0; first derivative test shows x = 0 is local minima.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 20, f(x) = 3x\u2074 + 4x\u00b3 \u2013 12x\u00b2 + 12 has critical points at x = 0, x = 1, x = \u20132.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 20, f\u2033(0) = \u201324 (< 0), so x = 0 is local maxima; f(0) = 12.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 20, f\u2033(1) = 36 (> 0), so x = 1 is local minima; f(1) = 7.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 20, f\u2033(\u20132) = 72 (> 0), so x = \u20132 is local minima; f(\u20132) = \u201320.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If f''(1) = 0, the second derivative test fails and first derivative test must be used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A point is of inflexion if it is neither a point of local maxima nor local minima.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 22: Sum of two positive numbers is 15.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 22: Sum of squares S(x) = x^2 + (15 - x)^2 = 2x^2 - 30x + 225.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 22: S'(x) = 4x - 30.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 22: S''(x) = 4.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 22: The critical point where S'(x) = 0 is x = 15/2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 22: S''(15/2) = 4, which is greater than 0, indicating a local minima.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 22: Two positive numbers with sum 15 and minimum sum of squares are 15/2 and 15/2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Remark: Two positive numbers with sum k and minimum sum of squares are k/2 and k/2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 23: Find shortest distance from (0, c) to parabola y = x^2 where 1/2 <= c <= 5.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 23: Distance squared D(k) = k + (k - c)^2 where k = h^2.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 23: D'(k) = 1 + 2(k - c).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 23: D'(k) = 0 gives critical point k = (2c - 1)/2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 23: Shortest distance is sqrt(4c - 1)/2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 24: AP and BQ are vertical poles at points A and B.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 24: AP = 16 m, BQ = 22 m, and AB = 20 m.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 24: Distance AR = x, RB = 20 - x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 24: S(x) = RP^2 + RQ^2 = 2x^2 - 40x + 1140.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 24: S'(x) = 4x - 40; S'(x) = 0 gives x = 10.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 24: S''(10) = 4 > 0, confirming x = 10 is the point of local minima.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 25: Trapezium has three sides other than base equal to 10 cm.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 25: Height of trapezium DP = QC = sqrt(100 - x^2).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 25: Area A(x) = (x + 10) * sqrt(100 - x^2).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 25: A'(x) = 0 gives x = 5 (ignoring negative distance x = -10).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 25: Maximum area of the trapezium is 75 * sqrt(3) cm^2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 26: Radius of cylinder of greatest curved surface area inscribed in a cone is half the cone's radius.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 26: Radius of cone is r, height is h; cylinder radius is x, height is h(r-x)/r.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 26: Curved surface area S(x) = 2 * pi * x * h * (r - x) / r.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 26: S'(x) = 0 gives x = r/2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Absolute maximum value is also called global maximum or greatest value.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Absolute minimum value is also called global minimum or least value.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f(x) = x + 2 on (0, 1) has no maximum or minimum value.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f(x) = x + 2 on [0, 1] has absolute maximum 3 at x = 1.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f(x) = x + 2 on [0, 1] has absolute minimum 2 at x = 0.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Theorem 5: A continuous function on closed interval I = [a, b] has absolute maximum and minimum values.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Theorem 6: If differentiable f attains absolute extrema at interior point c, then f'(c) = 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Working Rule Step 1: Find all critical points where f'(x) = 0 or f is not differentiable.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Working Rule Step 2: Take the end points of the interval.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Working Rule Step 3: Calculate f(x) at all critical and end points.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.16: Depicts poles AP, BQ and point R on line AB.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.17: Depicts a trapezium with parallel sides and perpendiculars DP, CQ.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.18: Depicts a cylinder inscribed in a cone with dimensions h, r, x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Fig 6.19: Graph of continuous function on [a, d] showing local and absolute extrema.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Step 3 of finding absolute extrema, the values of f are calculated for all points identified in Steps 1 and 2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Step 4, the maximum value calculated in Step 3 is the absolute maximum (greatest) value of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Step 4, the minimum value calculated in Step 3 is the absolute minimum (least) value of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 27, the function f(x) equals 2x^3 \u2013 15x^2 + 36x + 1 on the interval [1, 5].",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The derivative f\u2032(x) for Example 27 is 6x^2 \u2013 30x + 36, which factors to 6(x \u2013 3)(x \u2013 2).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 27, f\u2032(x) = 0 results in x = 2 and x = 3.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The values of f in Example 27 are evaluated at x = 1, x = 2, x = 3, and x = 5.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 27, f(1) = 24, f(2) = 29, f(3) = 28, and f(5) = 56.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The absolute maximum value of f on [1, 5] in Example 27 is 56, occurring at x = 5.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The absolute minimum value of f on [1, 5] in Example 27 is 24, occurring at x = 1.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Example 28 function f(x) is 12x^(4/3) \u2013 6x^(1/3) on the interval [\u20131, 1].",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 28, f\u2032(x) = (16x - 2) / (3x^(2/3)).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 28, f\u2032(x) = 0 gives x = 1/8.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 28, f\u2032(x) is not defined at x = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Critical points for Example 28 are x = 0 and x = 1/8.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 28, values of f at evaluated points are f(-1) = 18, f(0) = 0, f(1/8) = -9/4, and f(1) = 6.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The absolute maximum value of f in Example 28 is 18 at x = \u20131.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The absolute minimum value of f in Example 28 is \u20139/4 at x = 1/8.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 29, an Apache helicopter flies along the curve y = x^2 + 7.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A soldier in Example 29 is placed at the point (3, 7).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The distance between the helicopter at (x, x^2 + 7) and the soldier at (3, 7) is sqrt((x - 3)^2 + x^4).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 29, f\u2032(x) = 2(x \u2013 1)(2x^2 + 2x + 3).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Example 29, f\u2032(x) = 0 gives x = 1; the quadratic factor has no real roots.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The minimum distance between the soldier and the Apache helicopter is sqrt(5).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 17: A square piece of tin has a side of 18 cm.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 18: A rectangular sheet of tin measures 45 cm by 24 cm.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 21: A closed cylindrical can has a given volume of 100 cubic centimetres.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 22: A wire used to make a square and circle has a length of 28 m.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 23: The volume of the largest cone inscribed in a sphere of radius R is 8/27 of the sphere's volume.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 24: A right circular cone of least curved surface area has altitude equal to sqrt(2) times its base radius.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 25: The semi-vertical angle of a cone with maximum volume and given slant height is tan^-1(sqrt(2)).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Exercise 6.3 Question 26: The semi-vertical angle of a cone with maximum volume and given surface area is sin^-1(1/3).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The point on the curve x^2 = 2y nearest to the point (0, 5) is (2\u221a2, 4).",
+  "type": "Example 27 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "For all real values of x, the minimum value of (x^2 \u2013 x + 1) / (x^2 + x + 1) is 1/3.",
+  "type": "Example 28 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The maximum value of [x(x \u2013 1) + 1]^(1/3) for 0 \u2264 x \u2264 1 is 1.",
+  "type": "Example 29 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A car starts from point P at time t = 0 and stops at point Q.",
+  "type": "Example 30 Scenario"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The distance x covered by a car in t seconds is given by x = t^2(2 - t/3).",
+  "type": "Example 30 Formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The car reaches point Q when velocity v = dx/dt = 0, which occurs at t = 4 seconds.",
+  "type": "Example 30 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The distance between point P and point Q is 32/3 metres.",
+  "type": "Example 30 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A water tank has the shape of an inverted right circular cone with vertical axis and lowermost vertex.",
+  "type": "Example 31 Structure"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The semi-vertical angle \u03b1 of the water tank is tan\u207b\u00b9(0.5).",
+  "type": "Example 31 Value"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Water is poured into the tank at a constant rate of 5 cubic metres per hour.",
+  "type": "Example 31 Value"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In the water tank, the ratio r/h equals 0.5, implying r = h/2.",
+  "type": "Example 31 Relation"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The volume V of the cone is (1/3)\u03c0r\u00b2h, which simplifies to \u03c0h\u00b3/12 when r = h/2.",
+  "type": "Example 31 Formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "dV/dt equals (\u03c0/4)h\u00b2(dh/dt) by applying the Chain Rule.",
+  "type": "Example 31 Formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "When depth h is 4 m, the water level rises at 35/88 m/h.",
+  "type": "Example 31 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Figure 6.20 depicts an inverted right circular cone with radius r, height h, and semi-vertical angle \u03b1.",
+  "type": "Figure 6.20 Label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A man of height 2 metres walks at 5 km/h away from a 6-metre high lamp post.",
+  "type": "Example 32 Scenario"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Figure 6.21, AB represents the 6-metre lamp post and MN represents the 2-metre man.",
+  "type": "Figure 6.21 Label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "In Figure 6.21, AM is denoted as l and MS (the man's shadow) is denoted as s.",
+  "type": "Figure 6.21 Label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Triangles MSN and ASB are similar, leading to the relation AS = 3s.",
+  "type": "Example 32 Comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The relation between distance from post l and shadow length s is l = 2s.",
+  "type": "Example 32 Relation"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The rate at which the length of the man's shadow increases is 5/2 km/h.",
+  "type": "Example 32 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The derivative of f(x) = 3x^4/10 - 4x^3/5 - 3x^2 + 36x/5 + 11 is 6(x - 1)(x + 2)(x - 3)/5.",
+  "type": "Example 33 Step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Critical points x = 1, x = -2, and x = 3 divide the real line into four disjoint intervals.",
+  "type": "Example 33 Sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The function f is decreasing in the intervals (-\u221e, -2) and (1, 3).",
+  "type": "Example 33 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The function f is increasing in the intervals (-2, 1) and (3, \u221e).",
+  "type": "Example 33 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Figure 6.22 is a real number line marked with points -2, 1, and 3.",
+  "type": "Figure 6.22 Label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The function f(x) = tan\u207b\u00b9(sin x + cos x) is increasing in the interval (0, \u03c0/4).",
+  "type": "Example 34 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A circular disc radius increases at 0.05 cm/s due to heating expansion.",
+  "type": "Example 35 Scenario"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The rate of increase in area A of a circular disc is dA/dt = 2\u03c0r(dr/dt).",
+  "type": "Example 35 Formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "When the radius is 3.2 cm, the disc area increases at 0.320\u03c0 cm\u00b2/s.",
+  "type": "Example 35 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "An open topped box is made from an 8m by 3m aluminium sheet by removing squares of side x.",
+  "type": "Example 36 Structure"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The box dimensions are height x, length 8-2x, and breadth 3-2x.",
+  "type": "Example 36 Structure"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Figure 6.23 shows a rectangle with squares removed from corners and sides folded to form a box.",
+  "type": "Figure 6.23 Label"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The volume V(x) of the box is 4x\u00b3 - 22x\u00b2 + 24x.",
+  "type": "Example 36 Formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The volume is largest when x = 2/3 metre.",
+  "type": "Example 36 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The maximum volume of the box is 200/27 m\u00b3.",
+  "type": "Example 36 Value"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The selling price S(x) of x items at (100 - x/5) each is 100x - x\u00b2/5.",
+  "type": "Example 37 Formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The cost price C(x) for x items is (x/5 + 500).",
+  "type": "Example 37 Formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Maximum profit is earned when the manufacturer sells 240 items.",
+  "type": "Example 37 Solution"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The function f(x) = (log x)/x has a maximum value at x = e.",
+  "type": "fact"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "An isosceles triangle with fixed base b and equal sides decreasing at 3 cm/s has a specific rate of area decrease.",
+  "type": "problem"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The function f(x) = x + 1/x for x \u2260 0 can be tested for intervals of increasing or decreasing behavior.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "An isosceles triangle inscribed in ellipse x\u00b2/a\u00b2 + y\u00b2/b\u00b2 = 1 with vertex at major axis end has a maximum area.",
+  "type": "geometric_fact"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A tank with depth 2m, volume 8m\u00b3, base cost Rs 70/sq m, side cost Rs 45/sq m has a least expensive cost.",
+  "type": "problem_detail"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Sum of areas of a circle and square is least when the side of square is double the radius of the circle.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Minimum length of hypotenuse for triangle with point distances a and b from sides is (a^(2/3) + b^(2/3))^(3/2).",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A point c where f'(c) = 0 or f is not differentiable is called a critical point of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Altitude of right circular cone of maximum volume inscribed in sphere of radius r is 4r/3.",
+  "type": "geometric_constant"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Height of cylinder of maximum volume inscribed in sphere of radius R is 2R/\u221a3.",
+  "type": "geometric_constant"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Height of greatest volume cylinder in cone of height h is h/3.",
+  "type": "geometric_constant"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Greatest volume of cylinder inscribed in cone is (4/27)\u03c0h\u00b3 tan\u00b2\u03b1.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If y varies with x as y=f(x), dy/dx represents the rate of change of y with respect to x.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If x=f(t) and y=g(t), then dy/dx = (dy/dt) / (dx/dt), provided dx/dt \u2260 0.",
+  "type": "sequence_step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f is increasing on (a, b) if x1 < x2 implies f(x1) < f(x2).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f is increasing on (a, b) if f'(x) \u2265 0 for each x in (a, b).",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f is decreasing on (a, b) if x1 < x2 implies f(x1) > f(x2).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Function f is constant in (a, b) if f(x) = c for all x in (a, b).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "First Derivative Test: c is local maxima if f'(x) changes sign from positive to negative as x increases through c.",
+  "type": "sequence_step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "First Derivative Test: c is local minima if f'(x) changes sign from negative to positive as x increases through c.",
+  "type": "sequence_step"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "A point where f'(x) does not change sign as x increases through c is called a point of inflexion.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Second Derivative Test: x = c is local maxima if f'(c) = 0 and f''(c) < 0.",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "Second Derivative Test: x = c is local minima if f'(c) = 0 and f''(c) > 0.",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "The Second Derivative Test fails if both f'(c) = 0 and f''(c) = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "6.4",
+  "fact": "If Second Derivative Test fails, use First Derivative Test to find maxima, minima, or point of inflexion.",
+  "type": "sequence_step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Differentiation is used to find out whether a function is increasing, decreasing, or none.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = x^2 is a parabola represented in Fig 6.1.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "For f(x) = x^2, as x moves from left to right for x > 0, the graph height continuously increases.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = x^2 is increasing for the real numbers x > 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "For f(x) = x^2, as x moves from left to right for x < 0, the graph height continuously decreases.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = x^2 is decreasing for the real numbers x < 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Let I be an interval in the domain of real valued function f; f is increasing on I if x1 < x2 implies f(x1) < f(x2).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f is decreasing on I if x1 < x2 in I implies f(x1) > f(x2) for all x1, x2 in I.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f is constant on I if f(x) = c for all x in I, where c is a constant.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f is strictly increasing on I if x1 < x2 in I implies f(x1) < f(x2) for all x1, x2 in I.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f is strictly decreasing on I if x1 < x2 in I implies f(x1) > f(x2) for all x1, x2 in I.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Fig 6.2 (i) represents a strictly increasing function.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Fig 6.2 (ii) represents a strictly decreasing function.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Fig 6.2 (iii) represents a function that is neither increasing nor decreasing.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "A function f is increasing or decreasing at a point x0 if there exists an open interval I containing x0 where f is increasing or decreasing.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = 7x - 3 is strictly increasing on R.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Theorem 1: Let f be continuous on [a, b] and differentiable on (a, b).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f is increasing in [a, b] if f'(x) > 0 for each x in (a, b).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f is decreasing in [a, b] if f'(x) < 0 for each x in (a, b).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f is a constant function in [a, b] if f'(x) = 0 for each x in (a, b).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The proof of Theorem 1 requires the Mean Value Theorem (Theorem 8 in Chapter 5).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Mean Value Theorem states there exists a point c between x1 and x2 such that f(x2) \u2013 f(x1) = f'(c)(x2 \u2013 x1).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Generalised theorem: f is increasing if f'(x) > 0 excluding end points and f is continuous in the interval.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Generalised theorem: f is decreasing if f'(x) < 0 excluding end points and f is continuous in the interval.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = x^3 \u2013 3x^2 + 4x is increasing on R because f'(x) = 3(x \u2013 1)^2 + 1 > 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = cos x is decreasing in (0, \u03c0) because f'(x) = -sin x is less than 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = cos x is increasing in (\u03c0, 2\u03c0) because f'(x) = -sin x is greater than 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = cos x is neither increasing nor decreasing in (0, 2\u03c0).",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "For f(x) = x^2 \u2013 4x + 6, the point x = 2 divides the real line into disjoint intervals (-\u221e, 2) and (2, \u221e).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = x^2 \u2013 4x + 6 is decreasing in (-\u221e, 2) and increasing in (2, \u221e).",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Fig 6.3 shows the real line divided by point 2 into intervals (-\u221e, 2) and (2, \u221e).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "For f(x) = 4x^3 \u2013 6x^2 \u2013 72x + 30, f'(x) = 0 gives x = -2 and x = 3.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = 4x^3 \u2013 6x^2 \u2013 72x + 30 is increasing in (-\u221e, -2) and (3, \u221e).",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = 4x^3 \u2013 6x^2 \u2013 72x + 30 is decreasing in (-2, 3).",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Table for f(x) = 4x^3 \u2013 6x^2 \u2013 72x + 30: Interval (-\u221e, -2) has sign of f'(x) > 0 and is increasing.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Table for f(x) = 4x^3 \u2013 6x^2 \u2013 72x + 30: Interval (-2, 3) has sign of f'(x) < 0 and is decreasing.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Table for f(x) = 4x^3 \u2013 6x^2 \u2013 72x + 30: Interval (3, \u221e) has sign of f'(x) > 0 and is increasing.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = 4x^3 \u2013 6x^2 \u2013 72x + 30 is neither increasing nor decreasing in R.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "For f(x) = sin 3x on [0, \u03c0/2], f'(x) = 0 gives x = \u03c0/6 and x = \u03c0/2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = sin 3x is increasing on [0, \u03c0/6] and decreasing on [\u03c0/6, \u03c0/2].",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The point x = \u03c0/6 divides [0, \u03c0/2] into intervals [0, \u03c0/6) and (\u03c0/6, \u03c0/2].",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "f(x) = sin x + cos x has f'(x) = cos x - sin x.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The equation f'(x) = 0 for the function x - sin x gives x = \u03c0/4 and 5\u03c0/4 within 0 \u2264 x \u2264 2\u03c0.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Points x = \u03c0/4 and x = 5\u03c0/4 divide [0, 2\u03c0] into three disjoint intervals: [0, \u03c0/4), (\u03c0/4, 5\u03c0/4), and (5\u03c0/4, 2\u03c0].",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f is increasing in the intervals [0, \u03c0/4) and (5\u03c0/4, 2\u03c0] because f'(x) > 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f is decreasing in (\u03c0/4, 5\u03c0/4) because f'(x) < 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "In interval [0, \u03c0/4), the sign of f'(x) is > 0 and nature of function is increasing.",
+  "type": "Table 6.6 row"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "In interval (\u03c0/4, 5\u03c0/4), the sign of f'(x) is < 0 and nature of function is decreasing.",
+  "type": "Table 6.6 row"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "In interval (5\u03c0/4, 2\u03c0], the sign of f'(x) is > 0 and nature of function is increasing.",
+  "type": "Table 6.6 row"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = 3x + 17 is increasing on R.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = e^2x is increasing on R.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = sin x is increasing in (0, \u03c0/2).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = sin x is decreasing in (\u03c0/2, \u03c0).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = sin x is neither increasing nor decreasing in (0, \u03c0).",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function y = log(1 + x) - 2x/(2 + x), x > - 1, is increasing throughout its domain.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The logarithmic function is increasing on (0, \u221e).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = x^2 - x + 1 is neither strictly increasing nor decreasing on (-1, 1).",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Function f(x) = log sin x is increasing on (0, \u03c0/2).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Function f(x) = log sin x is decreasing on (\u03c0/2, \u03c0).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Function f(x) = log |cos x| is decreasing on (0, \u03c0/2).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "Function f(x) = log |cos x| is increasing on (3\u03c0/2, 2\u03c0).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The function f(x) = x^3 - 3x^2 + 3x - 100 is increasing in R.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "6.3",
+  "fact": "The interval in which y = x^2 e^-x is increasing is (0, 2).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Derivatives are used to determine the rate of change of quantities.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Derivatives find equations of tangent and normal to a curve at a point.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Derivatives help find turning points on a graph to locate local largest or smallest values.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Derivatives are used to find intervals on which a function is increasing or decreasing.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Derivatives are used to find the approximate value of certain quantities.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The derivative ds/dt represents the rate of change of distance s with respect to time t.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "If y = f(x), then dy/dx or f'(x) represents the rate of change of y with respect to x.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The notation dy/dx at x = x0 represents the rate of change of y with respect to x at x = x0.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "If x = f(t) and y = g(t), then dy/dx = (dy/dt) / (dx/dt), provided dx/dt is not zero.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Area A of a circle with radius r is given by A = \u03c0r\u00b2.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Rate of change of area A of a circle with respect to radius r is dA/dr = 2\u03c0r.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "When r = 5 cm, the rate of change of area of a circle is 10\u03c0 cm\u00b2/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Volume V of a cube with side x is V = x\u00b3.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Surface area S of a cube with side x is S = 6x\u00b2.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Example 2, if dV/dt = 9 cm\u00b3/s and x = 10 cm, dS/dt equals 3.6 cm\u00b2/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Area of a circle A changes with time t as dA/dt = 2\u03c0r(dr/dt) using the Chain Rule.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Example 3, if dr/dt = 4 cm/s and r = 10 cm, dA/dt equals 80\u03c0 cm\u00b2/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "dy/dx is positive if y increases as x increases.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "dy/dx is negative if y decreases as x increases.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Perimeter P of a rectangle with length x and width y is P = 2(x + y).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Example 4, if dx/dt = -3 cm/min and dy/dt = 2 cm/min, dP/dt is -2 cm/min.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Area A of a rectangle is A = x * y.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Example 4, if x=10, y=6, dx/dt=-3, and dy/dt=2, dA/dt equals 2 cm\u00b2/min.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Marginal cost means the instantaneous rate of change of total cost at any level of output.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Marginal cost (MC) is calculated as dC/dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Example 5, for C(x) = 0.005x\u00b3 \u2013 0.02x\u00b2 + 30x + 5000, MC at x=3 is \u20b9 30.02 nearly.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Marginal revenue means the rate of change of total revenue with respect to the number of items sold.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Marginal revenue (MR) is calculated as dR/dx.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Example 6, for R(x) = 3x\u00b2 + 36x + 5, MR at x=5 is \u20b9 66.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "In Exercise 6.1, a ladder 5 m long leans against a wall; its foot is 4 m from the wall.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "A particle moves along the curve defined by the equation 6y = x3 + 2.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The y-coordinate of a moving particle changes 8 times as fast as the x-coordinate.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The radius of an air bubble increases at a rate of 1/2 cm/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The rate of volume increase of an air bubble is calculated when the radius is 1 cm.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "A balloon mentioned in the text always remains spherical.",
+  "type": "structure"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The variable diameter of the spherical balloon is given by the expression 3/2(2x + 1).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Sand pours from a pipe at a rate of 12 cm3/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Falling sand forms a cone on the ground.",
+  "type": "structure"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The height of the falling sand cone is always one-sixth of the radius of the base.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The increase in height of the sand cone is calculated specifically when the height is 4 cm.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Total cost C(x) in Rupees is given by C(x) = 0.007x3 \u2013 0.003x2 + 15x + 4000.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Marginal cost is determined when 17 units of an item are produced.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Total revenue R(x) in Rupees is given by R(x) = 13x2 + 26x + 15.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Marginal revenue from the sale of x units is calculated at x = 7.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "The rate of change of circle area with respect to radius r is calculated at r = 6 cm.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Option (B) for the rate of change of circle area is 12\u03c0.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Total revenue R(x) for question 18 is given by R(x) = 3x2 + 36x + 5.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Marginal revenue for R(x) = 3x2 + 36x + 5 is calculated when x = 15.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "6.2",
+  "fact": "Options for marginal revenue at x = 15 include 116, 96, 90, and 126.",
+  "type": "number"
+ }
+]

@@ -1,0 +1,38 @@
+{
+"specs": {
+"$(a+b)^n = {}^nC_0 a^n + {}^nC_1 a^{n-1}b + {}^nC_2 a^{n-2}b^2 + \\dots + {}^nC_n b^n$.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "Pascal's triangle row 4 for (a+b)^4 expansion"
+},
+"In 1572, Bombelli provided the coefficients for $(a + b)^n$ for indices $n = 1$ to $7$.": {
+"family": "pascal",
+"n": 7,
+"r": 3,
+"caption": "Bombelli's binomial coefficients for index n=7"
+}
+},
+"report": {
+"template_planned": 2,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 7,
+"template_coverage_after": 0.286
+},
+"why": {},
+"figplan": {
+"The zeroth power of any non-zero binomial expression $(a + b)$ is defined as 1.": "concept",
+"For any binomial, $(a + b)^1 = a + b$, where the index and term sum match.": "concept",
+"$(a+b)^n = {}^nC_0 a^n + {}^nC_1 a^{n-1}b + {}^nC_2 a^{n-2}b^2 + \\dots + {}^nC_n b^n$.": "pascal",
+"In $(x - y)^n$, the terms alternate signs: ${}^nC_0 x^n - {}^nC_1 x^{n-1}y + {}^nC_2 x^{n-2}y^2 - \\dots$": "pascal",
+"The general expansion for $(x - y)^n$ is $\\sum_{r=0}^{n} (-1)^r {}^nC_r x^{n-r} y^r$.": "concept",
+"The expansion of $(1 - x)^n$ is ${}^nC_0 - {}^nC_1 x + {}^nC_2 x^2 - \\dots + (-1)^n {}^nC_n x^n$.": "concept",
+"Setting $x = 1$ in $(1 - x)^n$ proves ${}^nC_0 - {}^nC_1 + {}^nC_2 - \\dots + (-1)^n {}^nC_n = 0$.": "concept",
+"$(x^2 + 3/x)^4 = x^8 + 12x^5 + 54x^2 + 108/x + 81/x^4$; $(98)^5$ is $9,039,207,968$.": "concept",
+"Using $(1+5)^n$, $6^n - 5n$ always leaves a remainder of 1 when divided by 25.": "concept",
+"Michael Stipel (1486-1567) introduced the term 'binomial coefficients' in approximately 1544.": "photo:Michael Stipel",
+"In 1572, Bombelli provided the coefficients for $(a + b)^n$ for indices $n = 1$ to $7$.": "pascal"
+}
+}

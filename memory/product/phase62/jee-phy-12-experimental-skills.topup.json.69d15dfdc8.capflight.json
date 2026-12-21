@@ -1,0 +1,133 @@
+{
+"specs": {
+"Equation E 13.1 states the geometric relationship r + r′ = A.": {
+"family": "optics",
+"element": "prism",
+"u": 2,
+"h": 1,
+"i": 45,
+"n": 1.5,
+"caption": "Prism geometry showing r + r' = A"
+},
+"Fig. E 13.2 illustrates refraction through a glass prism for various angles of incidence.": {
+"family": "optics",
+"element": "prism",
+"u": 2,
+"h": 1,
+"i": 55,
+"n": 1.5,
+"caption": "Refraction through a glass prism"
+},
+"In the graph between R and 1/θ, resistance R is plotted along the x-axis.": {
+"family": "graph",
+"x": {
+"label": "R (Ω)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "1/θ (div⁻¹)",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "0.015*x + 0.3",
+"label": "1/θ"
+}
+],
+"caption": "Graph of 1/θ versus resistance R"
+},
+"The graph plots r^2 along the x-axis and v along the y-axis.": {
+"family": "graph",
+"x": {
+"label": "r² (mm²)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "v (cm/s)",
+"min": 0,
+"max": 20
+},
+"curves": [
+{
+"fn": "1.8*x",
+"label": "v ∝ r²"
+}
+],
+"caption": "Terminal velocity v vs square of radius r²"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 4,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 55,
+"template_coverage_after": 0.073
+},
+"why": {},
+"figplan": {
+"Fig. A 8.1 (a) labels a Diode.": "photo:semiconductor diode",
+"Fig. A 8.1 (d) labels an IC.": "photo:integrated circuit chip",
+"Fig. A 8.1 (e) labels a Resistor.": "photo:carbon resistor",
+"Fig. A 8.3 displays the shapes of some diodes.": "photo:various diodes",
+"Table A 9.5 summarises the nature of resistance values for n-p-n and p-n-p transistors.": "concept",
+"For diode IN 758 with 15V supply and 10V VZ, required protective resistance is 125 Ω.": "concept",
+"Apparatus includes a resistor of value 3Ω, 1/2W.": "photo:resistor",
+"The lens system focusing should not be altered after the first reading (a1).": "photo:travelling microscope",
+"Lifting a coin in a water-filled bucket demonstrates real and apparent depths.": "concept",
+"A colourless slab is invisible in a liquid of the same refractive index.": "concept",
+"Equation E 13.1 states the geometric relationship r + r′ = A.": "optics",
+"Fig. E 13.2 illustrates refraction through a glass prism for various angles of incidence.": "optics",
+"In the graph between R and 1/θ, resistance R is plotted along the x-axis.": "graph",
+"In the graph determining k, θ is on y-axis and E/(R+G) is on x-axis.": "graph",
+"The suggested voltmeter conversion range for the galvanometer is 0 – 30 V.": "photo:voltmeter",
+"The lid of the calorimeter must be replaced immediately to minimize heat loss.": "photo:calorimeter lid",
+"Fig. E 16.2 illustrates vibrations in a resonance tube.": "concept",
+"A pinch cock on the rubber tube keeps the water level or air column fixed.": "photo:pinch cock",
+"A metre scale is fixed along the resonance tube.": "photo:resonance tube scale",
+"Water vapors in the air column may exhibit a higher velocity of sound.": "concept",
+"Two beakers with capacities of 100 mL and 250 mL are required.": "photo:beakers",
+"A piece of strong non-flexible thread used for the solid should be 25-30 cm.": "photo:thread",
+"The solid must be tied tightly with thread at its middle to prevent slipping.": "photo:tied solid",
+"Fig. E 17.1 illustrates the experimental setup for determining specific heat of a solid.": "photo:calorimeter setup",
+"Falling spherical balls may develop air bubbles on their surfaces as they enter liquid.": "concept",
+"A short inlet tube or glass funnel is fixed vertically at the open end.": "photo:glass funnel",
+"Spherical balls of radius r1 are held with forceps and allowed to fall freely.": "photo:forceps",
+"The ball falls along the axis of the liquid column after passing through inlet.": "photo:falling ball",
+"In Table E 13.1, t3 is the time between B and C calculated as t2-t1.": "concept",
+"Mean time t in Table E 13.1 is calculated as (t1 + t3)/2.": "concept",
+"The graph plots r^2 along the x-axis and v along the y-axis.": "graph",
+"Error in viscosity is calculated as: ∆η/η = 2∆r/r + ∆slope/slope.": "concept",
+"Radius of the wide bore tube should be much larger than ball radius.": "concept",
+"Steel balls must fall without touching the sides of the tube.": "concept",
+"Motion of the falling ball must be translational.": "concept",
+"Mustard oil can be used instead of glycerine to determine coefficient of viscosity.": "photo:mustard oil",
+"Purity of milk can be checked using mustard oil and terminal velocity.": "concept",
+"Viscosity of water affects the time of rise of air bubbles.": "concept",
+"Fig. E 13.3 shows a steel ball falling along the axis of the tube.": "photo:viscosity experiment",
+"Wetting the capillary tube is confirmed if moving the beaker doesn't change liquid height.": "photo:capillary rise",
+"A dry capillary tube can cause liquid levels not to fall back, causing error.": "concept",
+"NaCl and sugar are example impurities used to study changes in surface tension.": "photo:salt and sugar",
+"The viscosity measurement tube is approximately 1.25 m long and 4 cm wide.": "photo:glass tube",
+"Steel balls used for terminal velocity experiments have diameters between 1.0 mm to 3 mm.": "photo:steel balls",
+"The coefficient of viscosity unit is N s m^-2, also known as poise.": "concept",
+"The viscosity relation holds if the cylindrical vessel radius R is much larger than r.": "concept",
+"Detergents are substances used to separate grease, dust, and dirt from a surface.": "photo:detergent",
+"For pure water and clean glass, the contact angle theta is approximately 8 degrees.": "concept",
+"For pure water, cos theta ≈ 1, simplifying the formula to S = 1/2 hρgr.": "concept",
+"Detergent solutions in water are colloidal in nature.": "concept",
+"A capillary tube used for the experiment must have a uniform bore.": "photo:capillary tube",
+"The top of the capillary tube must be open and not blocked.": "photo:capillary tube",
+"A plastic scale is used to mount the capillary tube using rubber bands.": "photo:scale with capillary",
+"Position h1 represents the water level outside the capillary tube on the scale.": "concept",
+"High detergent concentration substantially changes the density of the colloidal solution.": "concept",
+"Fig. A 11.2 labels the rubber band used to secure the capillary to scale.": "photo:rubber band",
+"Fig. A 11.2 labels h as the rise between h1 and h2 levels.": "concept",
+"To wet the capillary inside, dip it well down then raise and clamp.": "photo:clamped capillary",
+"Alternatively, the beaker can be lifted up and then down to wet capillary.": "photo:beaker lift",
+"A tube not open at both ends or having one end blocked is error.": "concept"
+}
+}

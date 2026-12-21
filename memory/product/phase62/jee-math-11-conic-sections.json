@@ -3737,9 +3737,7 @@
    "family": "conic",
    "kind": "ellipse",
    "a": 5,
-   "b": 3,
-   "note": "Standard Equation (Horizontal Ellipse)",
-   "seed": 27
+   "b": 3
   },
   "wc-math11-cs-v3-043": {
    "family": "conic",
@@ -3957,8 +3955,7 @@
    "x": [
     0.5,
     8
-   ],
-   "note": "xy = 4 (Boyle's Law)"
+   ]
   },
   "wc-math11-cs-v3-072": {
    "family": "conic",
@@ -3982,7 +3979,8 @@
    "kind": "hyperbola",
    "a": 3,
    "b": 4,
-   "note": "Horizontal: x²/9 - y²/16 = 1"
+   "note": "Standard Orientations: Horizontal and",
+   "seed": 48
   },
   "wc-math11-cs-v3-095": {
    "family": "tangent",
@@ -4001,9 +3999,7 @@
    "family": "conic",
    "kind": "circle",
    "a": 5,
-   "b": 5,
-   "note": "Fermat’s Foundation: Ad Locus Planos et",
-   "seed": 33
+   "b": 5
   },
   "wc-math11-cs-v3-107": {
    "family": "conic",
@@ -4027,8 +4023,8 @@
    },
    "curves": [
     {
-     "fn": "x - 0.05*x**2",
-     "label": "y = x - 0.05x²"
+     "fn": "x-0.05*x**2",
+     "label": "y=x-0.05x²"
     }
    ]
   },
@@ -4075,18 +4071,6 @@
    "kind": "ellipse",
    "a": 10,
    "b": 8.66,
-   "points": [
-    {
-     "x": 5,
-     "y": 0,
-     "label": "c=5"
-    },
-    {
-     "x": 10,
-     "y": 0,
-     "label": "a=10"
-    }
-   ],
    "note": "Calculating Minor Axis from Focal Distance",
    "seed": 61
   }
@@ -4103,132 +4087,16 @@
    "wc-math11-cs-v3-066",
    "wc-math11-cs-v3-071",
    "wc-math11-cs-v3-078",
-   "wc-math11-cs-v3-095",
    "wc-math11-cs-v3-099",
-   "wc-math11-cs-v3-105",
    "wc-math11-cs-v3-107",
    "wc-math11-cs-v3-120",
-   "wc-math11-cs-v3-121",
    "wc-math11-cs-v3-125",
    "wc-math11-cs-v3-126",
    "wc-math11-cs-v3-132",
-   "wc-math11-cs-v3-114",
+   "wc-math11-cs-v3-105",
    "wc-math11-cs-v3-116"
   ],
-  "unresolved": {
-   "wc-math11-cs-v3-036": [
-    "judge: Diagram shows extra eccentricities and latus rectum formulas not in the constant sum card."
-   ],
-   "wc-math11-cs-v3-037": [
-    "judge: Includes extra extraneous values like eccentricity and latus rectum not in the card."
-   ],
-   "wc-math11-cs-v3-067": [
-    "judge: Diagram shows a parabola-like curve instead of a hyperbola with foci and focal radii."
-   ],
-   "wc-math11-cs-v3-070": [
-    "judge: The hyperbola shown is horizontal, but the card specifies a vertical hyperbola opening up and down."
-   ],
-   "wc-math11-cs-v3-074": [
-    "judge: Diagram shows general hyperbola properties, missing the specific point P(5,1) test described in card."
-   ],
-   "wc-math11-cs-v3-077": [
-    "judge: Equation text at the bottom has poor formatting with tiny superscript indices."
-   ],
-   "wc-math11-cs-v3-079": [
-    "detarea cannot draw this idea"
-   ],
-   "wc-math11-cs-v3-080": [
-    "detarea cannot draw this idea"
-   ],
-   "wc-math11-cs-v3-083": [
-    "judge: The label contains incorrect text 'distance of (5, 11) from line' unrelated to card."
-   ],
-   "wc-math11-cs-v3-085": [
-    "text family again"
-   ],
-   "wc-math11-cs-v3-087": [
-    "judge: Title is cut off at the top and unnecessary root label added."
-   ],
-   "wc-math11-cs-v3-088": [
-    "unitcircle cannot draw this idea"
-   ],
-   "wc-math11-cs-v3-090": [
-    "judge: The diagram shows a circle arc, but code syntax 'sqrt(...)'+2 is not proper math notation."
-   ],
-   "wc-math11-cs-v3-091": [
-    "detarea cannot draw this idea"
-   ],
-   "wc-math11-cs-v3-092": [
-    "judge: The line shows a positive y-intercept and positive x-intercept, contradicting the worked example (y-intercept is -3)."
-   ],
-   "wc-math11-cs-v3-093": [
-    "judge: The diagram shows only an upper semicircle arc instead of the full circle."
-   ],
-   "wc-math11-cs-v3-094": [
-    "fplot cannot draw this idea"
-   ],
-   "wc-math11-cs-v3-096": [
-    "judge: Missing points (alpha, beta) and (alpha', beta') along with formula labels on the graph."
-   ],
-   "wc-math11-cs-v3-097": [
-    "duplicate figure"
-   ],
-   "wc-math11-cs-v3-101": [
-    "figure shows 1200 ('(1/1200)*x**2') - not in the card's text"
-   ],
-   "wc-math11-cs-v3-102": [
-    "judge: The diagram contains raw code and function text at the bottom, failing clean layout rules."
-   ],
-   "wc-math11-cs-v3-104": [
-    "detarea cannot draw this idea"
-   ],
-   "wc-math11-cs-v3-108": [
-    "duplicate figure"
-   ],
-   "wc-math11-cs-v3-109": [
-    "duplicate figure"
-   ],
-   "wc-math11-cs-v3-110": [
-    "judge: The diagram includes raw code strings and truncated text labels at the bottom."
-   ],
-   "wc-math11-cs-v3-111": [
-    "duplicate figure"
-   ],
-   "wc-math11-cs-v3-117": [
-    "text family again"
-   ],
-   "wc-math11-cs-v3-118": [
-    "judge: Diagram lacks the specific coordinates (4,3) and (-1,4) mentioned on the card."
-   ],
-   "wc-math11-cs-v3-123": [
-    "judge: The diagram displays raw code formulas and incorrect roots instead of the requested geometric visualization."
-   ],
-   "wc-math11-cs-v3-127": [
-    "label (251, 27, 262, 41) touches a line",
-    "label (134, 293, 346, 307) touches a line"
-   ],
-   "wc-math11-cs-v3-128": [
-    "judge: Graph does not show the card's specific example equations and intersection point (1,1)."
-   ],
-   "wc-math11-cs-v3-129": [
-    "judge: The plotted circles and intersection points completely mismatch the worked example in the card."
-   ],
-   "wc-math11-cs-v3-130": [
-    "figure: ellipse / perigee / apogee card: draw the orbit (orbit / transfer template)"
-   ],
-   "wc-math11-cs-v3-133": [
-    "duplicate figure"
-   ],
-   "wc-math11-cs-v3-135": [
-    "judge: The ellipse drawn is horizontal, but the card specifies a vertical ellipse (major axis along y)."
-   ],
-   "wc-math11-cs-v3-136": [
-    "text family again"
-   ],
-   "wc-math11-cs-v3-139": [
-    "text family again"
-   ]
-  },
+  "unresolved": {},
   "stopped": null
  }
 }

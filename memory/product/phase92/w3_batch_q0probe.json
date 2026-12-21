@@ -1,0 +1,103 @@
+{
+ "since": "2026-12-21T04:13:09",
+ "at": "2026-12-21T04:27:09.047931+00:00",
+ "batch": "q0probe",
+ "run": {
+  "estimate": {
+   "per_card": 0.0068,
+   "chapters": {
+    "jee-phy-11-motion-in-a-plane": {
+     "cards": 63,
+     "usd": 0.4284
+    }
+   },
+   "usd": 0.4284
+  },
+  "chapters": {
+   "jee-phy-11-motion-in-a-plane": {
+    "cards": 63,
+    "clusters": 58,
+    "drafted_sets": 35,
+    "verified_sets": 30,
+    "accepted_sets": 30,
+    "traps": 4,
+    "qa": 1,
+    "spent": 0.4018,
+    "ai_calls": 9,
+    "cached_ai": 5,
+    "reject_top": {
+     "tile_fit": 10,
+     "verifier_teaches": 10,
+     "anchor_glyph": 7,
+     "verifier_this_anchor": 7,
+     "under_2_after_lint": 6,
+     "under_2_after_verify": 5
+    },
+    "imported": [
+     30,
+     []
+    ]
+   }
+  },
+  "bucket_spent": 2.6073
+ },
+ "report": [
+  {
+   "chapter": "jee-phy-11-motion-in-a-plane",
+   "live_cards": 63,
+   "cited_cards": 44,
+   "coverage": 0.698,
+   "sets": 42,
+   "card_sets": 41,
+   "qa": 1,
+   "bands": {
+    "L1-30": 31,
+    "L31-70": 11
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 31,
+    "50": 13,
+    "85": 1
+   },
+   "traps": 4,
+   "rejects": {
+    "tile_fit": 10,
+    "number_not_in_source": 1,
+    "under_2_after_gates": 3,
+    "under_2_after_lint": 6,
+    "quote_not_verbatim": 3,
+    "anchor_glyph": 7,
+    "anchor_fit": 2,
+    "verifier_teaches": 10,
+    "verifier_this_anchor": 7,
+    "under_2_after_verify": 5,
+    "verifier_correct": 3
+   },
+   "spent": 0.4018
+  }
+ ],
+ "booked_since_plan": 0.4813,
+ "card_review": [
+  {
+   "card": "wc-phy11-miap-v3-033",
+   "fact": "Path is parabolic",
+   "quote": "This quadratic dependence on time results in a parabolic path unless 'v₀' and 'a' are collinear",
+   "why": "Lacks the needed condition that v0 and a are not collinear"
+  },
+  {
+   "card": "wc-phy11-miap-v3-040",
+   "fact": "Same ω for all radii",
+   "quote": "near the center and one at the edge, they both have the same ω because they complete one lap in the same time",
+   "why": "Lacks condition: only true for points on a rigid body"
+  },
+  {
+   "card": "wc-phy11-miap-v3-043",
+   "fact": "Unit: hertz (Hz)",
+   "quote": "The SI unit for frequency is the hertz (Hz)",
+   "why": "Ambiguous; implies omega has units of Hz"
+  }
+ ]
+}

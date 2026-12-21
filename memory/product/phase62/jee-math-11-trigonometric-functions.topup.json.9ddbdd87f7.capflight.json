@@ -1,0 +1,113 @@
+{
+"specs": {
+"Reduction identity for Quadrant II: sin (π/2 + x) equals cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Reduction identity: sin(π/2 + x) = cos x"
+},
+"Periodicity of the sine function: sin (2nπ + x) = sin x for integer n.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Periodicity: sin(2nπ + x) = sin x"
+},
+"Co-function property: sin (π/2 – x) equals cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Co-function property: sin(π/2 - x) = cos x"
+},
+"Reflection into Quadrant III: sin (π + x) equals – sin x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": -1,
+"B": 1,
+"C": 0,
+"caption": "Reflection into Q3: sin(π + x) = -sin x"
+},
+"Cosine triple angle formula: cos 3x = 4 cos³ x – 3 cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 3,
+"C": 0,
+"caption": "Cosine triple angle: cos 3x = 4cos³x - 3cosx"
+},
+"Range of basic trigonometric functions: |sin x| ≤ 1 and |cos x| ≤ 1.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Range of sine: -1 ≤ sin x ≤ 1"
+},
+"Exercise 3.1 Q1(iii): The radian measure corresponding to 240° is 4π/3.": {
+"family": "unitcircle",
+"deg": 240,
+"caption": "240° angle (4π/3 radians) on unit circle"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 7,
+"ideas": 14,
+"template_coverage_after": 0.5
+},
+"why": {},
+"figplan": {
+"In the geometric proof of cos(x+y), Figure 3.14 defines angle P4OP3 as negative rotation (-y).": "concept",
+"The co-function identity states that cos (π/2 – x) simplifies to sin x.": "trigplot",
+"The co-function identity states that sin (π/2 – x) simplifies to cos x.": "trigplot",
+"The sine sum identity: sin (x + y) = sin x cos y + cos x sin y.": "concept",
+"The sine difference identity: sin (x – y) = sin x cos y – cos x sin y.": "concept",
+"Reduction identity for Quadrant II: sin (π/2 + x) equals cos x.": "trigplot",
+"Reduction identity for Quadrant III: cos (π + x) equals – cos x.": "trigplot",
+"Reduction identity for Quadrant III: sin (π + x) equals – sin x.": "trigplot",
+"Reduction identity for Quadrant IV: sin (2π – x) equals – sin x.": "trigplot",
+"Double angle cosine alternate form: cos 2x = (1 – tan² x) / (1 + tan² x).": "trigplot",
+"Triple angle sine identity: sin 3x = 3 sin x – 4 sin³ x.": "trigplot",
+"Exact value: sin 15° = (√3 - 1) / (2√2).": "concept",
+"Exact value: sin 75° = (√3 + 1) / (2√2).": "concept",
+"Multiple angle expansion: cos 4x = 1 – 8 sin²(x) cos²(x).": "trigplot",
+"Multiple angle expansion: cos 6x = 32 cos⁶(x) – 48 cos⁴(x) + 18 cos²(x) – 1.": "trigplot",
+"If tan x = 3/4 and x is in Quadrant III, then sin(x/2) = 3/√10.": "unitcircle",
+"The fundamental Pythagorean identity for all real numbers: cos² x + sin² x = 1.": "unitcircle",
+"Periodicity of the sine function: sin (2nπ + x) = sin x for integer n.": "trigplot",
+"Co-function property: sin (π/2 – x) equals cos x.": "trigplot",
+"Quadrant II transformation: sin (π/2 + x) equals cos x.": "trigplot",
+"Reflection into Quadrant III: sin (π + x) equals – sin x.": "trigplot",
+"Reflection into Quadrant IV: sin (2π – x) equals – sin x.": "trigplot",
+"Sine triple angle formula: sin 3x = 3 sin x – 4 sin³ x.": "trigplot",
+"Cosine triple angle formula: cos 3x = 4 cos³ x – 3 cos x.": "trigplot",
+"Tangent triple angle formula: tan 3x = (3 tan x – tan³ x) / (1 – 3 tan² x).": "trigplot",
+"Sum-to-product identity: cos x + cos y = 2 cos ((x+y)/2) cos ((x-y)/2).": "concept",
+"Difference-to-product identity: cos x – cos y = – 2 sin ((x+y)/2) sin ((x-y)/2).": "concept",
+"Product-to-sum identity: 2 cos x cos y = cos (x + y) + cos (x – y).": "concept",
+"Product-to-sum identity: – 2 sin x sin y = cos (x + y) – cos (x – y).": "concept",
+"Exact values at π/6 (30°): sin x = 1/2, cos x = √3/2, tan x = 1/√3.": "concept",
+"Exact values at π/4 (45°): sin x = 1/√2, cos x = 1/√2, tan x = 1.": "unitcircle",
+"Exact values at π/3 (60°): sin x = √3/2, cos x = 1/2, tan x = √3.": "unitcircle",
+"Quadrantal values at π (180°): sin x = 0, cos x = -1, tan x = 0.": "unitcircle",
+"Parity of functions: cos(-x) is even (cos x) while sin(-x) is odd (-sin x).": "concept",
+"Range of basic trigonometric functions: |sin x| ≤ 1 and |cos x| ≤ 1.": "trigplot",
+"In Example 6, if cos x = -3/5 in Quadrant III, then tan x = 4/3.": "unitcircle",
+"In Example 7, if cot x = -5/12 in Quadrant II, then tan x = -12/5.": "unitcircle",
+"In Example 7, for Quadrant II cot x = -5/12, cos x = -5/13.": "unitcircle",
+"In Example 7, for Quadrant II cot x = -5/12, sin x = 12/13.": "unitcircle",
+"Evaluating sin (31π/3) involves reducing it to sin (10π + π/3) using 2π periodicity.": "concept",
+"Exercise 3.1 Q1(iii): The radian measure corresponding to 240° is 4π/3.": "unitcircle",
+"Exercise 3.1 Q1(iv): The radian measure corresponding to 520° is 26π/9.": "unitcircle",
+"A wheel making 360 revolutions per minute turns through 12π radians in one second.": "photo:spinning wheel",
+"For r = 100 cm and arc l = 22 cm, θ ≈ 12° 36'.": "concept",
+"For a 75 cm pendulum, the radian measure θ for any arc l is l/75.": "photo:pendulum"
+}
+}

@@ -1,0 +1,252 @@
+{
+ "plan": {
+  "s03": [
+   "In NCERT Figure 3.14, the angle formed as P4OP3 is defined as (-y)",
+   "The identity cos (π/2 – x) = sin x relates complementary angles in a circle",
+   "Reduction identity for Quadrant II: sin (π/2 + x) = cos x",
+   "Sine periodicity: sin (2nπ + x) = sin x for any integer n",
+   "Quadrant II transformation: sin (π/2 + x) equals cos x",
+   "Identity for cosine of triple angles: cos 3x = 4 cos³ x – 3 cos x"
+  ],
+  "s02": [
+   "Standard values at π/6 (30°): sin=1/2, cos=√3/2, tan=1/√3",
+   "Quadrantal values at π (180°): sin=0, cos=-1, tan=0",
+   "Bounds for sine and cosine: –1 ≤ sin x ≤ 1 and –1 ≤ cos x ≤ 1",
+   "In Example 7 (Quadrant II), the value of cos x is -5/13",
+   "Example 8 evaluation: sin(31π/3) simplifies to sin(10π + π/3) due to periodicity"
+  ],
+  "s01": [
+   "Exercise 3.1 Q1(iv): The radian measure of 520° is 26π/9",
+   "Angular calculation: A wheel making 360 revolutions in one minute",
+   "Circle Problem (Q4): Radius 100 cm, arc 22 cm, angle θ = 12.6°"
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 5
+  },
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 4
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 1
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Identity for Cosine of Triple Angles: cos 3x = 4 cos³ x – 3 cos x",
+   "why": [
+    "title > 60 chars"
+   ]
+  },
+  {
+   "title": "Finding Trig Values in Specific Quadrants",
+   "why": [
+    "copied 12+ words from NCERT: sin x tan x cos x 12 5 5 13 12 13"
+   ]
+  },
+  {
+   "title": "Sine Periodicity: sin(2nπ + x) = sin x",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: periodicity belongs to NCERT section 3.3, not 3.4 as labeled."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "title > 60 chars",
+  "copied 12+ words from NCERT: sin x tan x cos x 12 5 5 13 12 13",
+  "figure shows 8 ('Example 8: Evaluating sin(31π/') - not in the card's text",
+  "figure shows 1.44 ('Rotation of 520 degrees (1.44 ') - not in the card's text"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 10,
+  "agreed": 9,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Sine Periodicity: sin(2nπ + x) = sin x",
+    "issues": [
+     {
+      "field": "other",
+      "issue": "fact: periodicity sin(2nπ + x) = sin x belongs to NCERT section 3.3, not 3.4."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Periodicity is in NCERT section 3.3, not 3.4; examiner's point is valid.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: periodicity belongs to NCERT section 3.3, not 3.4 as labeled."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "The Negative Angle on a Unit Circle: P₄OP₃ = -y",
+  "Complementary Angle Identity: cos(π/2 - x) = sin x",
+  "Reduction Identity for Quadrant II: sin(π/2 + x) = cos x",
+  "Quadrant II Transformation: sin(π/2 + x) = cos x",
+  "Periodicity of Sine and Cosine Functions",
+  "Converting Large Degrees to Radians: 520° case"
+ ],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Standard Trigonometric Values at π/6 (30°)",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Quadrantal Values at π (180°)",
+   "key": "kit/aaba6270f5b960cc.webp",
+   "pass": false,
+   "why": "Contains floating-point precision errors (1.22e-16) instead of exact zero for sin and tan.",
+   "round": 1
+  },
+  {
+   "title": "Bounded Range of Sine and Cosine Functions",
+   "key": "kit/822d25b514a94650.webp",
+   "pass": true,
+   "why": "Accurately shows the bounded sine function with range [-1, 1] matching the card's theory.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 2,
+  "template_planned": 2,
+  "first_pass_ok": 1,
+  "rate": 0.5,
+  "photo_planned": 0,
+  "concept_planned": 0
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 1,
+ "import": {
+  "checked": 2,
+  "imported": 2,
+  "added": 2,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-tf-v3-175",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-trigonometric-functions",
+   "subtopic_id": "jee-math-11-trigonometric-functions-s02",
+   "title": "Quadrantal Values at π (180°)",
+   "gist": "At 180°, the point on the unit circle is (-1, 0), so cos π = -1 and sin π = 0.",
+   "core": "Quadrantal angles are integral multiples of π/2 where the terminal side lies along the axes. For x = π (180°), the point P on the unit circle is exactly on the negative x-axis at (-1, 0). Since we define cos x as the x-coordinate and sin x as the y-coordinate of P, we get cos π = -1 and sin π = 0. The tangent function, being sin/cos, is 0/(-1) = 0. These values are critical when determining the direction of vectors or phase shifts in waves. Because sin π = 0, the cosecant and cotangent functions are undefined at this point. This identity holds for any angle that is an odd multiple of π.",
+   "formula": "\\cos \\pi = -1, \\sin \\pi = 0, \\tan \\pi = 0",
+   "example": "An AC voltage is given by V = V₀ sin(ωt). If the phase ωt reaches π radians, the instantaneous voltage V = V₀ sin(π) = V₀ × 0 = 0 V. If it were a cosine wave, V = V₀ cos(π) = -V₀. Check: units of V are Volts.",
+   "shortcut": "Visualize the unit circle: at 180° you are at the far left, so x = -1, y = 0.",
+   "insight": "A rotation of π radians represents a complete reversal of direction, hence the negative sign in cosine.",
+   "trap": "Thinking tan π is undefined; tan is only undefined when cos x = 0, i.e. at π/2 and 3π/2, not at π.",
+   "ncert": "NCERT Mathematics XI, 3.3 Trigonometric Functions",
+   "figure": {
+    "key": "kit/3522063486fe512a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Quadrantal Values at π (180°)",
+      "cos π = -1, sin π = 0, tan π = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-tf-v3-176",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-trigonometric-functions",
+   "subtopic_id": "jee-math-11-trigonometric-functions-s02",
+   "title": "Bounded Range of Sine and Cosine Functions",
+   "gist": "For all real x, -1 ≤ sin x ≤ 1 and -1 ≤ cos x ≤ 1.",
+   "core": "The functions sin x and cos x are defined by coordinates (a, b) on a unit circle. Since the radius of the unit circle is 1, no point on the circle can have an x or y coordinate with an absolute value greater than 1. Mathematically, a² + b² = 1 implies that |a| ≤ 1 and |b| ≤ 1. This means the range of both functions is the closed interval [-1, 1]. In physics, this represents the maximum possible displacement (amplitude) of a simple harmonic oscillator. Consequently, equations like sin x = 2 have no real solutions. This bound applies strictly to real-valued angles x.",
+   "formula": "-1 \\le \\sin x \\le 1, -1 \\le \\cos x \\le 1",
+   "example": "A wave displacement is y = 5 sin(kx - ωt) meters. Regardless of the values of k, x, ω, or t, the maximum value y can reach is 5 × (1) = 5 m, and the minimum is 5 × (-1) = -5 m. Check: Range is [-5, 5] meters.",
+   "shortcut": "Always check if your calculated sin or cos value exceeds 1; if it does, an error occurred.",
+   "insight": "The unit circle is a finite boundary; the functions simply cycle within its limits forever.",
+   "trap": "Assuming tan x or sec x are also bounded; tan x can reach ∞, and sec x is always ≥ 1 or ≤ -1.",
+   "ncert": "NCERT Mathematics XI, 3.3 Trigonometric Functions",
+   "figure": {
+    "key": "kit/822d25b514a94650.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "trigplot",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "trigplot",
+     "fn": "sin",
+     "A": 1,
+     "B": 1,
+     "C": 0,
+     "caption": "Sine function bounded between -1 and 1"
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-tf-v3-175": {
+   "family": "flow",
+   "steps": [
+    "Quadrantal Values at π (180°)",
+    "cos π = -1, sin π = 0, tan π = 0"
+   ]
+  },
+  "wc-math11-tf-v3-176": {
+   "family": "trigplot",
+   "fn": "sin",
+   "A": 1,
+   "B": 1,
+   "C": 0,
+   "caption": "Sine function bounded between -1 and 1"
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+"specs": {
+"In atmospheric oxidation, ferrous ions form rust: 2Fe2+(aq) + 2H2O(l) + ½O2(g) → Fe2O3(s) + 4H+(aq).": {
+"family": "halfrxn",
+"ox": [
+"Fe²⁺",
+"Fe³⁺",
+1
+],
+"red": [
+"O₂",
+"H₂O",
+4
+],
+"caption": "Half-reactions in atmospheric rusting of iron"
+},
+"During charging of a lead storage battery, PbSO4(s) on the anode is converted back into Pb.": {
+"family": "halfrxn",
+"ox": [
+"PbSO₄",
+"PbO₂",
+2
+],
+"red": [
+"PbSO₄",
+"Pb",
+2
+],
+"caption": "Lead storage battery charging reactions"
+},
+"At a concentration of 0.000309 mol L⁻¹, KCl has a molar conductivity of 148.29 S cm² mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "√c (mol L⁻¹)^{1/2}",
+"min": 0,
+"max": 0.04
+},
+"y": {
+"label": "Λm (S cm² mol⁻¹)",
+"min": 140,
+"max": 152
+},
+"curves": [
+{
+"fn": "150 - 97 * x",
+"label": "KCl"
+}
+],
+"points": [
+{
+"x": 0.01758,
+"y": 148.29,
+"label": "P"
+}
+],
+"caption": "Molar conductivity of KCl vs square root of concentration"
+},
+"In Example 2.1, E(cell) for Mg|Mg2+(0.130M)||Ag+(0.0001M)|Ag with E°=3.17V is 2.96 V.": {
+"family": "nernst",
+"E0": 3.17,
+"n": 2,
+"Q": 13000000,
+"caption": "E(cell) for Mg|Mg²⁺||Ag⁺|Ag at given concentrations"
+},
+"Button cell reaction: Zn(s) + Ag2O(s) + H2O(l) → Zn2+(aq) + 2Ag(s) + 2OH–(aq).": {
+"family": "halfrxn",
+"ox": [
+"Zn",
+"Zn²⁺",
+2
+],
+"red": [
+"Ag₂O",
+"Ag",
+2
+],
+"caption": "Oxidation and reduction half-reactions in a button cell"
+},
+"In the electrolysis of silver nitrate (Cell B), 1.45 g of silver is deposited.": {
+"family": "apparatus",
+"kind": "electrolysis",
+"caption": "Electrolysis setup for silver nitrate solution"
+}
+},
+"report": {
+"template_planned": 11,
+"spec_written": 10,
+"code_ok": 7,
+"judged_ok": 6,
+"ideas": 31,
+"template_coverage_after": 0.194
+},
+"why": {
+"Using silver electrodes, electrolysis of aqueous AgNO3 results in silver dissolution at the anode.": "Shows generic redox equations instead of electrolysis set-up diagram."
+},
+"figplan": {
+"The standard electrode potential (E°) for the reduction of Fe2+ to Fe is –0.44 V.": "concept",
+"The standard electrode potential for the reduction of oxygen (O2|H+|H2O) is +1.23 V.": "concept",
+"Corrosion prevention involves covering surfaces with inert or sacrificial metals like tin (Sn) or zinc (Zn).": "photo:galvanized iron",
+"In atmospheric oxidation, ferrous ions form rust: 2Fe2+(aq) + 2H2O(l) + ½O2(g) → Fe2O3(s) + 4H+(aq).": "halfrxn",
+"During charging of a lead storage battery, PbSO4(s) on the anode is converted back into Pb.": "halfrxn",
+"During charging of a lead storage battery, PbSO4(s) on the cathode is converted back into PbO2.": "halfrxn",
+"The molar conductivity of 0.025 mol L⁻¹ methanoic acid is 46.1 S cm² mol⁻¹.": "concept",
+"The standard electrode potential (E°) for the reduction Na+(aq) + e⁻ → Na(s) is –2.71 V.": "eseries",
+"The cell constant (G*) is defined as the ratio of length l to area A (l/A).": "concept",
+"The conductivity of 0.01 M acetic acid (HAc) at 298 K is 0.016 S m⁻¹.": "concept",
+"Molar conductivity of an electrolytic solution is represented by the Greek symbol Λm (lambda).": "concept",
+"In Example 2.5, the electrical resistance R of the electrolytic column is 5.55 x 10³ Ω.": "concept",
+"Electrolytes like CaCl2 are classified as 2-1 type electrolytes based on ion charges.": "concept",
+"Electrolytes like MgSO4 are classified as 2-2 type electrolytes based on ion charges.": "concept",
+"At a concentration of 0.000309 mol L⁻¹, KCl has a molar conductivity of 148.29 S cm² mol⁻¹.": "graph",
+"At a concentration of 0.000989 mol L⁻¹, KCl has a molar conductivity of 147.09 S cm² mol⁻¹.": "graph",
+"At 298 K, ΔΛ°m(NaBr-NaCl) and ΔΛ°m(KBr-KCl) both approximately equal 1.8 S cm² mol⁻¹.": "concept",
+"The limiting molar conductivity (λ°) of K+ ion in water at 298 K is 73.5 S cm² mol⁻¹.": "concept",
+"The limiting molar conductivity (λ°) of OH⁻ ion in water at 298 K is 199.1 S cm² mol⁻¹.": "concept",
+"The limiting molar conductivity (λ°) of Cl⁻ ion in water at 298 K is 76.3 S cm² mol⁻¹.": "concept",
+"The limiting molar conductivity (λ°) of Br⁻ ion in water at 298 K is 78.1 S cm² mol⁻¹.": "concept",
+"The limiting molar conductivity (λ°) of CH3COO⁻ ion in water at 298 K is 40.9 S cm² mol⁻¹.": "concept",
+"The limiting molar conductivity (λ°) of SO4²⁻ ion in water at 298 K is 160.0 S cm² mol⁻¹.": "concept",
+"Aluminium is industrially produced by the electrolysis of aluminium oxide dissolved in molten cryolite.": "photo:electrolysis cell",
+"The standard electrode potential (E°) for the reduction of fluorine, F2(g) + 2e⁻ → 2F⁻, is 2.87 V.": "eseries",
+"The standard electrode potential (E°) for the reduction of lithium, Li+ + e⁻ → Li(s), is –3.05 V.": "eseries",
+"For a Daniell cell at 298 K, log Kc = 37.288, yielding Kc = 2 × 10³⁷.": "concept",
+"In Example 2.1, E(cell) for Mg|Mg2+(0.130M)||Ag+(0.0001M)|Ag with E°=3.17V is 2.96 V.": "nernst",
+"Ohm centimetre (Ω cm) is a common submultiple unit used for measuring electrical resistivity.": "concept",
+"The conversion between resistivity units is 1 Ω cm = 0.01 Ω m.": "concept",
+"The conversion between conductivity units is 1 S cm⁻¹ = 100 S m⁻¹.": "concept",
+"The standard electrode potential (E°) for the Zn²⁺/Zn half-cell reaction is exactly –0.76 V.": "eseries",
+"A bromine electrode is represented using an inert platinum surface: Pt(s) | Br2(aq) | Br–(aq).": "concept",
+"Galvanic half-cells are connected externally by a metallic wire through a voltmeter and a switch.": "photo:voltmeter circuit",
+"The primary energy sources driving the global economy are fossil fuels: coal, oil, and gas.": "photo:fossil fuels",
+"A nation's development is often measured by its per capita consumption of energy.": "concept",
+"The combustion of fossil fuels produces carbon dioxide, a major contributor to the Greenhouse Effect.": "photo:industrial smoke",
+"The Greenhouse Effect causes global temperature rises, polar ice melting, and rising ocean levels.": "photo:melting ice cap",
+"The Maldives is an island nation at risk of total submergence due to rising sea levels.": "photo:Maldives island",
+"To be renewable, hydrogen must be produced by splitting water using solar energy.": "photo:solar water splitting",
+"The Hydrogen Economy involves producing hydrogen via electrolysis and utilizing it in fuel cells.": "concept",
+"Button cell reaction: Zn(s) + Ag2O(s) + H2O(l) → Zn2+(aq) + 2Ag(s) + 2OH–(aq).": "halfrxn",
+"The standard electrode potential (E°) for the K+/K couple is –2.93 V.": "concept",
+"The standard electrode potential (E°) for the Ag+/Ag couple is 0.80 V.": "eseries",
+"The standard electrode potential (E°) for the Hg2+/Hg couple is 0.79 V.": "eseries",
+"The standard electrode potential (E°) for the Mg2+/Mg couple is –2.37 V.": "eseries",
+"The standard electrode potential (E°) for the Cr3+/Cr couple is –0.74 V.": "eseries",
+"For 0.001 M NaCl at 298 K, the conductivity 10² × κ is 1.237 S m⁻¹.": "concept",
+"For 0.010 M NaCl at 298 K, the conductivity 10² × κ is 11.85 S m⁻¹.": "concept",
+"For 0.020 M NaCl at 298 K, the conductivity 10² × κ is 23.15 S m⁻¹.": "concept",
+"For 0.050 M NaCl at 298 K, the conductivity 10² × κ is 55.53 S m⁻¹.": "concept",
+"For 0.100 M NaCl at 298 K, the conductivity 10² × κ is 106.74 S m⁻¹.": "concept",
+"At 298 K, the conductivity of a 0.20 M KCl solution is 0.0248 S cm⁻¹.": "concept",
+"A conductivity cell containing 0.001 M KCl has a resistance of 1500 Ω at 298 K.": "concept",
+"The conductivity of 0.001 M KCl solution at 298 K is 0.146 × 10⁻³ S cm⁻¹.": "concept",
+"The conductivity of 0.00241 M acetic acid is 7.896 × 10⁻⁵ S cm⁻¹.": "concept",
+"The limiting molar conductivity (Λ°m) for acetic acid is calculated as 390.5 S cm² mol⁻¹.": "concept",
+"In the electrolysis of silver nitrate (Cell B), 1.45 g of silver is deposited.": "apparatus",
+"Using silver electrodes, electrolysis of aqueous AgNO3 results in silver dissolution at the anode.": "concept",
+"Using platinum electrodes, electrolysis of aqueous AgNO3 results in oxygen evolution at the anode.": "halfrxn"
+}
+}

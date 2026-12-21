@@ -1,0 +1,140 @@
+{
+"specs": {
+"In Example 5, the total weighted absolute deviation Σ fi |xi - M| is 149.": {
+"family": "stats",
+"data": [
+10,
+15,
+20,
+15,
+10
+],
+"caption": "Weighted deviations about the median"
+},
+"Table 13.4 results: The sum of products Σ fi xi equals 1800.": {
+"family": "stats",
+"data": [
+20,
+40,
+60,
+40,
+20
+],
+"caption": "Frequency distribution with Σfi xi = 1800"
+},
+"Example 6: The mean (x̄) of the continuous distribution is 1800 / 40 = 45.": {
+"family": "stats",
+"data": [
+35,
+40,
+45,
+50,
+55
+],
+"caption": "Continuous distribution with mean 45"
+},
+"Deviations from an assumed mean correspond to shifting the origin on the number line.": {
+"family": "shiftorigin",
+"h": 45,
+"k": 0,
+"P": [
+55,
+0
+],
+"caption": "Shifting origin to assumed mean A=45"
+},
+"Table 13.5 parameters: The assumed mean 'a' is 45 and common factor 'h' is 10.": {
+"family": "stats",
+"data": [
+25,
+35,
+45,
+55,
+65
+],
+"caption": "Class intervals with step h=10"
+},
+"Example 7 setup: The total frequency (N) is 50.": {
+"family": "stats",
+"data": [
+5,
+12,
+15,
+10,
+8
+],
+"caption": "Bar chart for N=50"
+}
+},
+"report": {
+"template_planned": 17,
+"spec_written": 17,
+"code_ok": 17,
+"judged_ok": 6,
+"ideas": 37,
+"template_coverage_after": 0.162
+},
+"why": {},
+"figplan": {
+"In the comparison set B, the range of deviations from the mean is -15 to 15.": "concept",
+"Example 9 discrete distribution results: Mean x̄ = 14, Variance σ² = 45.8, Standard deviation σ = 6.77.": "stats",
+"Alternative Variance formula: σ² = (1/N) Σ fi xi² - (x̄)².": "concept",
+"Alternative Standard deviation formula: σ = (1/N) sqrt[ N Σ fi xi² - (Σ fi xi)² ].": "concept",
+"In Example 10, the calculated Standard deviation (σ) is approximately 14.18.": "concept",
+"Discrete frequency distribution standard deviation: σ = 1/N √[N Σ fi xi² - (Σ fi xi)²].": "concept",
+"In Example 11, the Standard deviation (σ) for the grouped frequency data is 6.12.": "stats",
+"Standard deviation relationship under scaling: σx = h * σy.": "concept",
+"Example 12 setup: Assumed mean A = 65 and class width h = 10.": "concept",
+"Table 13.11 summary: N = 50, Σ fi yi = -15, Σ fi yi² = 105.": "concept",
+"Example 14: If n=5, x̄=4.4, σ²=8.24, and observations are 1, 2, 6, others are 4, 9.": "concept",
+"Shortcut variance formula: σ² = (h²/N²) [ N Σ fi yi² - (Σ fi yi)² ].": "concept",
+"Abul Fazl's 'Ain-I-Akbari' provided detailed administrative survey accounts during Akbar’s regime.": "photo:Ain-i-Akbari manuscript",
+"Captain John Graunt (1620-1674) is recognized as the father of vital statistics.": "photo:Captain John Graunt",
+"Jacob Bernoulli (1654-1705) introduced the Law of Large numbers in 'Ars Conjectandi' (1713).": "photo:Jacob Bernoulli",
+"Theoretical statistics began in the mid-17th century, stemming from the theory of games and chance.": "photo:antique dice",
+"Francis Galton (1822-1921) was a pioneer in applying statistical methods to the field of Biometry.": "photo:Francis Galton",
+"Karl Pearson (1857-1936) discovered the Chi-square test and founded England's first statistical laboratory (1911).": "photo:Karl Pearson",
+"Sir Ronald A. Fisher (1890-1962) is widely known as the Father of modern statistics.": "photo:Sir Ronald Fisher",
+"Fisher applied statistics extensively to Genetics, Biometry, Education, and Agriculture.": "photo:genetics diagram",
+"In Chapter 13, the symbol M represents the Median unless explicitly stated otherwise.": "concept",
+"Example 1: The mean deviation about mean for {6, 7, 10, 12, 13, 4, 8, 12} is 2.75.": "concept",
+"Example 2: The mean deviation about the mean for the 20 given observations is 6.2.": "stats",
+"Example 3: The mean deviation about the median for the 11 provided observations is 5.27.": "stats",
+"Table 13.1 Row 1: xi=2, fi=2, fixi=4, |xi-x̄|=5.5, fi|xi-x̄|=11.": "concept",
+"Table 13.1 Row 2: xi=5, fi=8, fixi=40, |xi-x̄|=2.5, fi|xi-x̄|=20.": "stats",
+"Table 13.1 Row 3: xi=6, fi=10, fixi=60, |xi-x̄|=1.5, fi|xi-x̄|=15.": "stats",
+"Table 13.1 Row 4: xi=8, fi=7, fixi=56, |xi-x̄|=0.5, fi|xi-x̄|=3.5.": "stats",
+"Table 13.1 Row 5: xi=10, fi=8, fixi=80, |xi-x̄|=2.5, fi|xi-x̄|=20.": "stats",
+"Table 13.1 Row 6: xi=12, fi=5, fixi=60, |xi-x̄|=4.5, fi|xi-x̄|=22.5.": "stats",
+"Example 4 Totals: N=40, Σfixi=300, Σfi|xi-x̄|=92.": "concept",
+"Example 4 Final Results: Arithmetic mean x̄ = 7.5, Mean Deviation M.D.(x̄) = 2.3.": "stats",
+"In Example 5, N = 30, which indicates a data set with an even number of observations.": "concept",
+"Calculation of Median (M) for even N: M = (13 + 13) / 2 = 13.": "numline",
+"Table 13.2 xi (Observations) Row: 3, 6, 9, 12, 13, 15, 21, 22.": "stats",
+"Table 13.2 fi (Frequencies) Row: 3, 4, 5, 2, 4, 5, 4, 3.": "stats",
+"Table 13.2 c.f. (Cumulative Frequencies) Row: 3, 7, 12, 14, 18, 23, 27, 30.": "stats",
+"In Example 5, the total weighted absolute deviation Σ fi |xi - M| is 149.": "stats",
+"Example 5 results: Mean deviation about median (M.D. (M)) is 149/30 = 4.97.": "stats",
+"Continuous frequency distribution: data grouped into continuous class-intervals with no gaps and assigned frequencies.": "graph",
+"Continuous data example: 100 students' marks classified in intervals from 0-10 up to 50-60.": "concept",
+"In continuous distributions, frequencies are theoretically centered at the class mid-points (xi).": "concept",
+"Table 13.4 results: The sum of products Σ fi xi equals 1800.": "stats",
+"Table 13.4 results: The sum of absolute deviations Σ fi |xi - x̄| equals 400.": "stats",
+"Example 6: The mean (x̄) of the continuous distribution is 1800 / 40 = 45.": "stats",
+"Example 6: The Mean deviation about mean (M.D. (x̄)) is 400 / 40 = 10.": "stats",
+"Shortcut method: uses assumed mean (a) near the center to simplify mean deviation calculations.": "concept",
+"Deviations from an assumed mean correspond to shifting the origin on the number line.": "shiftorigin",
+"Step-deviations (di) divide deviations by class width (h), representing a change of scale.": "concept",
+"Step-deviation formula: di = (xi - a) / h.": "shiftorigin",
+"Mean by step-deviation method: x̄ = a + ( (Σ fi di) / N ) * h.": "shiftorigin",
+"Table 13.5 parameters: The assumed mean 'a' is 45 and common factor 'h' is 10.": "stats",
+"Median formula for continuous distributions: l + [ (N/2 - C) / f ] * h.": "concept",
+"Median terms: l=lower limit, f=class frequency, h=width, C=preceding cumulative frequency.": "concept",
+"Example 7 setup: The total frequency (N) is 50.": "stats",
+"Table 13.6 result: The total weighted absolute deviation Σ fi |xi - Median| is 508.": "concept",
+"Example 7 identification: N/2 = 25, so the median class is 20-30.": "concept",
+"Example 7 median variables: l=20, C=13, f=15, h=10.": "concept",
+"Example 7 final Median (M): 20 + 8 = 28.": "concept",
+"Data summary: Frequency of boys for ranges starting 35-145 and 145-155 is 9, 13, 26, 30, 12, 10.": "concept"
+}
+}

@@ -1,0 +1,103 @@
+{
+"specs": {
+"Matrices A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]] are invertible": {
+"family": "matrix",
+"M": [
+[
+2,
+3
+],
+[
+1,
+2
+]
+],
+"caption": "Unit square mapping by invertible matrix A = [[2, 3], [1, 2]]"
+},
+"Example 25 solution for matrix D: a = -191, b = -110, c = 77, d = 44": {
+"family": "matrix",
+"M": [
+[
+-191,
+-110
+],
+[
+77,
+44
+]
+],
+"caption": "Unit square mapping by matrix D = [[-191, -110], [77, 44]]"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 41,
+"template_coverage_after": 0.049
+},
+"why": {},
+"figplan": {
+"The inverse of a square matrix A is denoted by A⁻¹": "concept",
+"Matrices A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]] are invertible": "matrix",
+"Uniqueness of inverse proof step: B = BI = B(AC) = (BA)C = IC = C": "concept",
+"For A = [[cosθ, sinθ], [-sinθ, cosθ]], then Aⁿ = [[cos nθ, sin nθ], [-sin nθ, cos nθ]]": "concept",
+"The result for Aⁿ in Example 23 is proved using mathematical induction": "concept",
+"In CD - AB = O, D must be square order 2 if A, B, C are order 2": "concept",
+"Example 25 solution for matrix D: a = -191, b = -110, c = 77, d = 44": "matrix",
+"If A and B are symmetric matrices, then AB - BA is a skew symmetric matrix": "concept",
+"Matrix B'AB is symmetric if A is symmetric, and skew symmetric if A is skew symmetric": "concept",
+"If a matrix A is both symmetric and skew symmetric, then A is a zero matrix": "matrix",
+"If A is a square matrix such that A² = A, then (I + A)³ - 7A = I": "concept",
+"The property (kA)′ = kA′ states the transpose of scalar multiple equals scalar times transpose": "matrix",
+"Matrix with rows [3, 2, 3], [2, -1.5, -1], [3, -1, 1] is symmetric": "concept",
+"Matrix with rows [0, e, f], [-e, 0, g], [-f, -g, 0] is skew symmetric": "matrix",
+"Theorem 1 proof uses the sum property of transposes: (A + B)′ = A′ + B′": "concept",
+"Theorem 1 proof uses the double transpose property: (A′)′ = A": "concept",
+"Property (kA)′ = kA′ is used to prove that 1/2(A + A′) is symmetric": "concept",
+"Example 22: Matrix B is [2, -2, -4], [-1, 3, 4], [1, -2, -3]": "concept",
+"Matrix A = [[1, -1, 5], [-1, 2, 1], [5, 1, 3]] is symmetric": "matrix",
+"Matrix A = [[0, 1, -1], [-1, 0, 1], [1, -1, 0]] is skew symmetric": "matrix",
+"If A and B are symmetric, then AB - BA is a skew symmetric matrix": "concept",
+"If A = [[cosα, -sinα], [sinα, cosα]] and A + A′ = I, then α = π/3": "concept",
+"The transpose of matrix A is denoted by A′ or (AT)": "concept",
+"If A = [aij]m × n, then its transpose A′ = [aji]n × m": "concept",
+"Double transpose property: For any matrix A, (A′)′ = A": "matrix",
+"Scalar transpose property: For matrix A and constant k, (kA)′ = kA′": "concept",
+"Sum transpose property: For matrices A and B, (A + B)′ = A′ + B′": "concept",
+"Reversal law of transposes: For matrices A and B, (AB)′ = B′ A′": "matrix",
+"Example 20: Matrix A is 2x3 with row one (3,3,2) and row two (4,2,0)": "concept",
+"Example 20: Matrix B is 2x3 with row one (2,-1,2) and row two (1,2,4)": "matrix",
+"Example 21: Matrix A is a column matrix with elements -2, 4, 5": "concept",
+"Example 21: Matrix B is a row matrix with elements 1, 3, -6": "matrix",
+"The product of 3x1 and 1x3 matrices in Example 21 results in 3x3": "concept",
+"Reversal law (AB)′ = B′ A′ verified using column matrix A and row matrix B": "concept",
+"Fatima’s factories produce sport shoes in categories 1, 2, 3 for boys and girls": "photo:sports shoes",
+"Matrix addition A + B is not defined if orders (e.g., 2x2, 2x3) differ": "concept",
+"Matrices X and Y found by solving simultaneous equations (X + Y) and (X - Y)": "concept",
+"Solving matrix equation 2x + 3 = 7 and 2y - 4 = 14 gives x=2, y=9": "concept",
+"Farmers Ramkishan and Gurcharan Singh cultivate Basmati, Permal, and Naura rice varieties": "photo:rice grains",
+"Rice sales for Ramkishan and Gurcharan Singh are recorded for September and October": "concept",
+"Combined sales for two months are calculated using matrix addition A + B": "concept",
+"Decrease in rice sales between months is calculated using matrix subtraction A - B": "matrix",
+"Gross profit matrix for farmers is computed as 0.02 times sales matrix B": "concept",
+"Ramkishan's October profits: ₹100 (Basmati), ₹200 (Permal), and ₹120 (Naura)": "concept",
+"Gurcharan Singh's October profits: ₹400 (Basmati), ₹200 (Permal), and ₹200 (Naura)": "numline",
+"Meera requires 2 pens, 5 books; Nadeem requires 8 pens, 10 books": "photo:stationery",
+"Shop 1 (₹5, ₹50): Meera needs ₹260 and Nadeem needs ₹540 total": "concept",
+"Shop 2 (₹4, ₹40): Meera needs ₹208 and Nadeem needs ₹432 total": "numline",
+"Product element cik is calculated as sum of a(ij)b(jk) for j from 1 to n": "concept",
+"Political group promotion methods: telephone, house calls, and letters": "photo:telephone",
+"Cost per contact: telephone 40p, housecall 100p, letter 50p": "concept",
+"City X contacts: 1000 telephone, 500 housecall, 5000 letter": "concept",
+"City Y contacts: 3000 telephone, 1000 housecall, 10,000 letter": "matrix",
+"Total amount spent in City X: 340,000 paise or Rs 3400": "concept",
+"Total amount spent in City Y: 720,000 paise or Rs 7200": "numline",
+"Example 18: Matrix A = [[1, 2, 3], [3, -2, 1], [4, 2, 1]]": "concept",
+"In Example 18, the matrix polynomial A^3 – 23A – 40I results in zero matrix O": "concept",
+"Matrices A, B, C demonstrate the associative law of multiplication: (AB)C = A(BC)": "concept",
+"Matrices A, B, C demonstrate the distributive law: (A + B)C = AC + BC": "matrix",
+"Exercise 3.2: Trigonometric matrix F(x) satisfies the identity F(x)F(y) = F(x + y)": "concept"
+}
+}

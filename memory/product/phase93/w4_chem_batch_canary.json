@@ -1,0 +1,462 @@
+{
+ "since": "2026-12-21T10:57:00",
+ "at": "2026-12-21T11:28:23.343465+00:00",
+ "subject": "chem",
+ "batch": "canary",
+ "mode": "all_pro",
+ "run": {
+  "estimate": 3.69,
+  "eligible": {
+   "jee-chem-11-thermodynamics": 68,
+   "jee-chem-12-coordination-compounds": 156,
+   "jee-chem-12-haloalkanes-and-haloarenes": 186
+  },
+  "chapters": {
+   "jee-chem-11-thermodynamics": {
+    "live_cards": 68,
+    "eligible": 68,
+    "skipped": 0,
+    "struct_sets": 1,
+    "writer_cards": 67,
+    "drafted_sets": 44,
+    "accepted_sets": 33,
+    "qa": 3,
+    "traps": 3,
+    "facts_checked": 115,
+    "escalated": 115,
+    "calib_sampled": 0,
+    "calib_agree": 0,
+    "spent": 0.3579,
+    "ai_calls": 3,
+    "cached_ai": 7,
+    "imported": [
+     33,
+     0
+    ]
+   },
+   "jee-chem-12-coordination-compounds": {
+    "live_cards": 157,
+    "eligible": 156,
+    "skipped": 1,
+    "struct_sets": 1,
+    "writer_cards": 155,
+    "drafted_sets": 101,
+    "accepted_sets": 76,
+    "qa": 4,
+    "traps": 4,
+    "facts_checked": 263,
+    "escalated": 263,
+    "calib_sampled": 0,
+    "calib_agree": 0,
+    "spent": 0.8434,
+    "ai_calls": 14,
+    "cached_ai": 6,
+    "imported": [
+     75,
+     1
+    ]
+   },
+   "jee-chem-12-haloalkanes-and-haloarenes": {
+    "live_cards": 192,
+    "eligible": 186,
+    "skipped": 6,
+    "struct_sets": 1,
+    "writer_cards": 185,
+    "drafted_sets": 128,
+    "accepted_sets": 103,
+    "qa": 2,
+    "traps": 6,
+    "facts_checked": 338,
+    "escalated": 338,
+    "calib_sampled": 0,
+    "calib_agree": 0,
+    "spent": 1.2478,
+    "ai_calls": 25,
+    "cached_ai": 0,
+    "imported": [
+     99,
+     4
+    ]
+   }
+  },
+  "bucket_spent": 3.4568
+ },
+ "report": [
+  {
+   "chapter": "jee-chem-11-thermodynamics",
+   "live_cards": 68,
+   "eligible": 68,
+   "skipped": 0,
+   "skip_reasons": {},
+   "cited_cards": 33,
+   "coverage_eligible": 0.485,
+   "coverage_all": 0.485,
+   "sets": 36,
+   "card_sets": 33,
+   "qa": 3,
+   "bands": {
+    "L1-30": 18,
+    "L31-70": 18
+   },
+   "content_ceiling": 70,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 18,
+    "50": 20,
+    "85": 1
+   },
+   "traps": 3,
+   "spent": 1.184,
+   "usd_per_eligible": 0.01741,
+   "usd_per_set": 0.0329,
+   "struct_sets": 1,
+   "writer_cards": 67,
+   "facts_checked": 115,
+   "escalation_pct": 100.0,
+   "calib_sampled": 0,
+   "calib_agree": 0,
+   "accepted_by_flash": 0,
+   "accepted_by_pro": 92,
+   "rejects": {
+    "tile_fit": 3,
+    "under_2_after_gates": 6,
+    "quote_not_verbatim": 3,
+    "number_not_in_source": 3,
+    "under_2_after_lint": 17,
+    "verifier_correct": 9,
+    "under_2_after_verify": 9,
+    "verifier_this_anchor": 9,
+    "verifier_teaches": 3,
+    "verifier_entailed": 1,
+    "verifier_anchor": 1,
+    "ambiguous_across_anchors": 2,
+    "under_2_after_ambiguity": 1
+   }
+  },
+  {
+   "chapter": "jee-chem-12-coordination-compounds",
+   "live_cards": 157,
+   "eligible": 156,
+   "skipped": 1,
+   "skip_reasons": {
+    "history_trivia": 1
+   },
+   "cited_cards": 75,
+   "coverage_eligible": 0.481,
+   "coverage_all": 0.478,
+   "sets": 79,
+   "card_sets": 75,
+   "qa": 4,
+   "bands": {
+    "L1-30": 26,
+    "L31-70": 53
+   },
+   "content_ceiling": 85,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 26,
+    "50": 49,
+    "85": 6
+   },
+   "traps": 4,
+   "spent": 1.0251,
+   "usd_per_eligible": 0.00657,
+   "usd_per_set": 0.013,
+   "struct_sets": 1,
+   "writer_cards": 155,
+   "facts_checked": 263,
+   "escalation_pct": 100.0,
+   "calib_sampled": 0,
+   "calib_agree": 0,
+   "accepted_by_flash": 0,
+   "accepted_by_pro": 230,
+   "rejects": {
+    "tile_fit": 33,
+    "quote_not_verbatim": 32,
+    "under_2_after_gates": 26,
+    "anchor_fit": 11,
+    "under_2_after_lint": 10,
+    "number_not_in_source": 4,
+    "no_source_card": 1,
+    "verifier_correct": 6,
+    "verifier_teaches": 7,
+    "verifier_entailed": 1,
+    "verifier_this_anchor": 27,
+    "under_2_after_verify": 17,
+    "ambiguous_across_anchors": 19,
+    "under_2_after_ambiguity": 8
+   }
+  },
+  {
+   "chapter": "jee-chem-12-haloalkanes-and-haloarenes",
+   "live_cards": 192,
+   "eligible": 186,
+   "skipped": 6,
+   "skip_reasons": {
+    "history_trivia": 6
+   },
+   "cited_cards": 99,
+   "coverage_eligible": 0.532,
+   "coverage_all": 0.516,
+   "sets": 101,
+   "card_sets": 99,
+   "qa": 2,
+   "bands": {
+    "L1-30": 30,
+    "L31-70": 68,
+    "L71-100": 3
+   },
+   "content_ceiling": 85,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 30,
+    "50": 66,
+    "85": 5
+   },
+   "traps": 6,
+   "spent": 1.2478,
+   "usd_per_eligible": 0.00671,
+   "usd_per_set": 0.0124,
+   "struct_sets": 1,
+   "writer_cards": 185,
+   "facts_checked": 338,
+   "escalation_pct": 100.0,
+   "calib_sampled": 0,
+   "calib_agree": 0,
+   "accepted_by_flash": 0,
+   "accepted_by_pro": 295,
+   "rejects": {
+    "quote_not_verbatim": 12,
+    "under_2_after_lint": 26,
+    "tile_fit": 5,
+    "under_2_after_gates": 11,
+    "number_not_in_source": 8,
+    "no_source_card": 3,
+    "anchor_glyph": 4,
+    "anchor_fit": 2,
+    "verifier_teaches": 7,
+    "verifier_this_anchor": 25,
+    "under_2_after_verify": 21,
+    "verifier_correct": 13,
+    "verifier_entailed": 6,
+    "ambiguous_across_anchors": 11,
+    "under_2_after_ambiguity": 4
+   }
+  }
+ ],
+ "booked_since_plan": 2.4691,
+ "card_review": [
+  {
+   "card": "wc-chem11-t-v3-002",
+   "fact": "Mass is not conserved",
+   "quote": "Because mass is not conserved within the system, calculations must account for the changing number of moles.",
+   "why": "Missing condition 'within the system' making it strictly false",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-015",
+   "fact": "Ideal gas: ΔU = 0",
+   "quote": "The internal energy change (ΔU) for such a process in an ideal gas is zero",
+   "why": "Missing isothermal condition",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-015",
+   "fact": "Isothermal: q = −w",
+   "quote": "The internal energy change (ΔU) for such a process in an ideal gas is zero, so q = -w",
+   "why": "Missing ideal gas condition",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-034",
+   "fact": "Always endothermic (+ΔH)",
+   "quote": "breaking or weakening intermolecular attractions, they are always endothermic (+ΔH).",
+   "why": "Condensation/freezing are exothermic phase changes",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-069",
+   "fact": "S = 0 at 0 K",
+   "quote": "The entropy of a perfectly crystalline substance approaches zero as the temperature reaches absolute zero (0 K)",
+   "why": "Missing condition: strictly true only for perfect crystals.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-069",
+   "fact": "Pure crystal: 1 microstate",
+   "quote": "At absolute zero (0 K), all such thermal motion ceases in a perfect crystal, leading to a single unique microstate",
+   "why": "Missing condition: 1 microstate only occurs at 0 K.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-071",
+   "fact": "TΔS > ΔH: Non-sponta­neous",
+   "quote": "If TΔS is more negative than ΔH, the reaction can be non-spontaneous.",
+   "why": "Mathematically wrong; requires TΔS < ΔH (more negative) for non-spontaneous.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-072",
+   "fact": "ΔrH° > 0: K is small",
+   "quote": "Strongly endothermic reactions (large positive ΔrH°) usually have very small equilibrium constants, forming minimal products.",
+   "why": "Misleading generalization; K can be large if TΔS is very large.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem11-t-v3-072",
+   "fact": "T up: K increases",
+   "quote": "the extent of the reaction can still be affected by temperature if the entropy change ΔrS° is positive.",
+   "why": "Missing endothermic condition; better placed under van 't Hoff equation.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-cc-v3-018",
+   "fact": "en needs tris prefix",
+   "quote": "three 'en' ligands are named 'tris(ethane-1,2-diamine)'",
+   "why": "en could use bis or tetrakis for 2 or 4 ligands",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-cc-v3-028",
+   "fact": "Coordi­nation: ion exchange",
+   "quote": "Coordination isomerism happens in salts where both cation and anion are complexes, and ligands are interchanged between them",
+   "why": "Coordination isomerism involves ligand exchange, not ion exchange.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-cc-v3-039",
+   "fact": "Requires magnetic data",
+   "quote": "It simply assumes a specific hybridization after the magnetic property is known.",
+   "why": "VBT requires magnetic data, not ligand field strength itself.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-cc-v3-151",
+   "fact": "No isomers in tetrahedral",
+   "quote": "This type of isomerism is not possible in tetrahedral complexes because all four positions are equivalent and adjacent to each other",
+   "why": "Missing 'geometrical'; tetrahedral MABXL has optical isomers",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-cc-v3-154",
+   "fact": "No reaction with BaCl₂",
+   "quote": "Since there are no free SO₄²⁻ ions in the solution, adding barium chloride (BaCl₂) does not produce a white precipitate of BaSO₄",
+   "why": "Missing condition; true only for specific complexes",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-cc-v3-162",
+   "fact": "Anion: no numerical prefix",
+   "quote": "counter ions never get numerical prefixes",
+   "why": "Anionic ligands get prefixes; only counter ions do not",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-014",
+   "fact": "Reagent: Br₂ in CCl₄",
+   "quote": "addition of bromine (Br₂) in a non-polar solvent like CCl₄ results in the formation of vicinal dibromides",
+   "why": "Bromine water uses H2O solvent, not CCl4.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-014",
+   "fact": "Product: Vicinal dibromides",
+   "quote": "results in the formation of vicinal dibromides. This reaction is visually striking",
+   "why": "Bromine water yields bromohydrins, not vicinal dibromides.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-073",
+   "fact": "2C₆H₅Cl + Na → Biphenyl",
+   "quote": "Treating 2 moles of chlorobenzene (C₆H₅Cl) with 2 moles of Na in dry ether yields 1 mole of Biphenyl",
+   "why": "Unbalanced stoichiometry; needs 2Na",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-084",
+   "fact": "Catalyst: SbF₃",
+   "quote": "treated with an inorganic fluoride, such as antimony trifluoride (SbF₃)",
+   "why": "SbF3 is the reagent, SbCl5 is the catalyst",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-095",
+   "fact": "Dry ether prevents hydrolysis",
+   "quote": "Dry ether is essential to prevent the sodium from reacting with moisture",
+   "why": "Dry ether prevents Na reacting with moisture, not hydrolysis",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-096",
+   "fact": "Needs CH₃CH(OH)⁻ group",
+   "quote": "Alcohols with a CH₃CH(OH)- group react with I₂ and NaOH",
+   "why": "Superscript minus implies anion instead of a bond",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-101",
+   "fact": "H₂O forms smaller alkane",
+   "quote": "If water is present, the reagent will simply abstract a proton to form a smaller alkane",
+   "why": "Requires context; 'smaller' only makes sense relative to coupled product",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-101",
+   "fact": "RMgX + R'X → R−R'",
+   "quote": "facilitates the formation of a C-C bond, effectively extending the carbon chain",
+   "why": "Grignards do not couple efficiently with typical alkyl halides",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-106",
+   "fact": "R reactant → S product",
+   "quote": "If the reactant has an 'R' configuration, the product will typically have an 'S' configuration",
+   "why": "Inversion does not always change R to S (priority changes)",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-116",
+   "fact": "Hybrid­ization is sp³",
+   "quote": "The α-carbon's hybridization is usually sp3 in haloalkanes.",
+   "why": "Missing condition: true only for haloalkanes, others can be sp2",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-141",
+   "fact": "Uses anhyd. AlCl₃",
+   "quote": "Friedel-Crafts Alkylation/Acylation (RCl or RCOCl with anhyd. AlCl₃)",
+   "why": "Missing condition; only Friedel-Crafts uses AlCl3, not all substitutions",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-159",
+   "fact": "Depends on molecular weight",
+   "quote": "molecular mass is identical and the overall polarity does not differ enough to significantly alter the energy",
+   "why": "Misleading; isomers have identical molecular weight",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-chem12-hah-v3-194",
+   "fact": "n-propyl fluoride: 1-C chain",
+   "quote": "'n-' indicates a straight chain where the halogen is at the terminal position.",
+   "why": "Propyl group is a 3-carbon chain, not a 1-carbon chain.",
+   "tier": "pro"
+  }
+ ],
+ "calibration": {
+  "subject": "chem",
+  "at": "2026-12-21T10:57:00",
+  "all_pro": true,
+  "decided_by": "root 21 Dec option (c): quality wins - Flash missed a real sign error at 90% agreement; every Chemistry fact on Pro (default/high thinking); lean writer off (MatchLab reads peek)",
+  "tiered_measurement": {
+   "chapter": "jee-chem-11-thermodynamics",
+   "sampled": 10,
+   "agree": 9,
+   "agreement": 0.9,
+   "miss": "Always endothermic (+ΔH)"
+  }
+ }
+}

@@ -1,0 +1,2267 @@
+{
+ "at": "2026-12-21T05:57:08.108520+00:00",
+ "chapter": "jee-phy-11-oscillations",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-oscillations",
+  "cards": 56,
+  "clusters": 56,
+  "skipped_by_model": 2,
+  "traps": 3,
+  "traps_verified": 4,
+  "traps_unresolved": 6,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Net external force is zero [teaches]: Literal translation of anchor symbols",
+   "Potential energy is minimum [correct/teaches]: Lacks required condition of stable equilibrium",
+   "ω = 2π/T [this_anchor/teaches]: Pure substitution of nu = 1/T",
+   "Radius equals A [teaches]: Merely a restatement of the anchor text.",
+   "Total path length = 2A [entailed/this_anchor]: Not entailed by quote; belongs under Amplitude.",
+   "Φ: initial state angle [this_anchor]: Defines the phase constant, better under that specific anchor",
+   "Φ = 0 at positive extreme [this_anchor]: Specific value of phase constant, better under that anchor",
+   "amax = ω²A [this_anchor]: Fact is about amax, not vmax",
+   "ω = √(k/m) [teaches]: Pure algebraic rearrangement of anchor",
+   "Higher k means higher ω [teaches]: Lacks needed condition of constant mass",
+   "T ∝ √m [teaches]: Lacks needed condition of constant k",
+   "U = ½kx² [this_anchor]: Matches existing potential energy anchor",
+   "E repeats every T/2 [correct]: 'E' signifies total energy, which is constant and does not oscillate",
+   "vmax = ωA [this_anchor]: Tile text is exactly another anchor",
+   "Force F = 0 at x = 0 [this_anchor]: Belongs under the force anchor",
+   "Tension exerts zero torque [teaches]: Lacks required condition 'about the pivot'",
+   "T ∝ √L [teaches]: Pure algebraic restatement of the anchor"
+  ],
+  "lint_examples": [
+   "Linear for simple harmonic: label_tile",
+   "Vibrates at driver freq: label_tile",
+   "ANCHOR T = 1/ν: worked_calc",
+   "Returns to state in T: label_tile",
+   "ANCHOR ν = 1/T: worked_calc",
+   "Includes x and direction: label_tile",
+   "eⁱʷᵗ is periodic: unsafe_glyph",
+   "Uses sin or cos: label_tile",
+   "Horizontal projection: label_tile",
+   "Valid for small oscillations: label_tile",
+   "K peaks twice per T: label_tile",
+   "Point mass bob: label_tile",
+   "Inextensible string: label_tile",
+   "L measured to bob center: label_tile",
+   "Valid if L ≪ R_Earth: label_tile",
+   "Independent of amplitude: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 13,
+   "anchor_worked_calc": 2,
+   "fact_unsafe_glyph": 1
+  },
+  "reject": {
+   "tile_fit": 13,
+   "under_2_after_gates": 5,
+   "under_2_after_lint": 5,
+   "quote_not_verbatim": 3,
+   "number_not_in_source": 1,
+   "no_source_card": 2,
+   "anchor_fit": 2,
+   "verifier_teaches": 9,
+   "verifier_correct": 2,
+   "under_2_after_verify": 8,
+   "verifier_this_anchor": 8,
+   "verifier_entailed": 1,
+   "ambiguous_across_anchors": 3,
+   "under_2_after_ambiguity": 3
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-o-v3-003",
+    "fact": "Potential energy is minimum",
+    "quote": "It is the point of minimum potential energy in stable equilibrium.",
+    "why": "Lacks required condition of stable equilibrium"
+   },
+   {
+    "card": "wc-phy11-o-v3-052",
+    "fact": "E repeats every T/2",
+    "quote": "Consequently, the period of energy oscillation is T/2.",
+    "why": "'E' signifies total energy, which is constant and does not oscillate"
+   }
+  ],
+  "notation": {
+   "changed": 1,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 35,
+  "traps_proposed": 6,
+  "verified_sets": 27,
+  "qa": 1,
+  "accepted_sets": 24,
+  "spent": 0.5311,
+  "ai_calls": 13,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-o-v3-002",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Oscillatory motion",
+    "level": 15,
+    "why": "It defines repetitive back-and-forth movement around a central equilibrium point."
+   },
+   "level": 15,
+   "level_reason": "Introductory kinematics concept defining specific types of motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-002.f1",
+     "text": "Requires a mean position",
+     "peek": "Oscillatory motion involves a unique 'to-and-fro' characteristic about a fixed equilibrium or central mean position.",
+     "level": 15,
+     "level_reason": "Basic definition of the motion's characteristic path.",
+     "type": "condition",
+     "source_quote": "The body moves away from a central mean position to an extreme, reverses direction, passes the mean",
+     "source_card_id": "wc-phy11-o-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid requirement taught"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-002.f2",
+     "text": "All are periodic",
+     "peek": "While all oscillations are periodic, they involve a unique 'to-and-fro' characteristic unlike circular motion.",
+     "level": 25,
+     "level_reason": "Defines the hierarchical relationship between periodic and oscillatory motion.",
+     "type": "consequence",
+     "source_quote": "While all oscillations are periodic, they involve a unique 'to-and-fro' characteristic.",
+     "source_card_id": "wc-phy11-o-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States superset relationship clearly"
+     }
+    }
+   ],
+   "lookalike_key": "periodic-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-002"
+   ],
+   "source_quotes": [
+    "The body moves away from a central mean position to an extreme, reverses direction, passes the mean",
+    "While all oscillations are periodic, they involve a unique 'to-and-fro' characteristic."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines repetitive back-and-forth movement around a central equilibrium point."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-006",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Uniform Circular Motion",
+    "level": 30,
+    "why": "Serves as the primary example of periodic motion that is not oscillatory."
+   },
+   "level": 30,
+   "level_reason": "Standard counter-example for clarifying motion definitions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-006.f1",
+     "text": "No equilibrium in path",
+     "peek": "In UCM, there is no equilibrium position within the path where the net force is zero.",
+     "level": 35,
+     "level_reason": "Explains the lack of restoring force in circular motion.",
+     "type": "condition",
+     "source_quote": "There is no equilibrium position within the path where the net force is zero",
+     "source_card_id": "wc-phy11-o-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid distinction from oscillations"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-006.f2",
+     "text": "Projection is SHM",
+     "peek": "While UCM itself isn't oscillatory, its projection on a circle's diameter is Simple Harmonic Motion.",
+     "level": 55,
+     "level_reason": "Advanced link between circular motion and SHM.",
+     "type": "consequence",
+     "source_quote": "While UCM isn't oscillatory, its projection on a diameter is a Simple Harmonic Motion.",
+     "source_card_id": "wc-phy11-o-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States standard correct projection relationship"
+     }
+    }
+   ],
+   "lookalike_key": "periodic-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-006"
+   ],
+   "source_quotes": [
+    "There is no equilibrium position within the path where the net force is zero",
+    "While UCM isn't oscillatory, its projection on a diameter is a Simple Harmonic Motion."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Serves as the primary example of periodic motion that is not oscillatory."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-008",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = −kx",
+    "level": 25,
+    "why": "The governing law for the restoring force in Simple Harmonic Motion."
+   },
+   "level": 25,
+   "level_reason": "Core mathematical law for SHM dynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-008.f1",
+     "text": "F is opposite to x",
+     "peek": "The restoring force is always opposite to the direction of displacement, pulling the body to the center.",
+     "level": 20,
+     "level_reason": "Explains the physical meaning of the negative sign.",
+     "type": "condition",
+     "source_quote": "this force is always opposite to the direction of displacement, attempting to pull the body back to the center.",
+     "source_card_id": "wc-phy11-o-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Physically interprets the minus sign"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-008.f2",
+     "text": "k is the force constant",
+     "peek": "In the formula F = −kx, the constant k represents the stiffness or force constant of the system.",
+     "level": 15,
+     "level_reason": "Identifies the physical parameter of the oscillator.",
+     "type": "symbol",
+     "source_quote": "Mathematically, F = -kx, where k is the force constant. This linear relationship ensures the simplest form",
+     "source_card_id": "wc-phy11-o-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the constant k"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-008.f3",
+     "text": "F = 0 at mean position",
+     "peek": "The restoring force is zero when the object is at the equilibrium (mean) position.",
+     "level": 25,
+     "level_reason": "Describes force variation along the path.",
+     "type": "value",
+     "source_quote": "The force is maximum at the extremes and zero at the mean position.",
+     "source_card_id": "wc-phy11-o-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Evaluates force at the mean position"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-008"
+   ],
+   "source_quotes": [
+    "this force is always opposite to the direction of displacement, attempting to pull the body back to the center.",
+    "Mathematically, F = -kx, where k is the force constant. This linear relationship ensures the simplest form",
+    "The force is maximum at the extremes and zero at the mean position."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The governing law for the restoring force in Simple Harmonic Motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-014",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ω = 2πν",
+    "level": 15,
+    "why": "The rate of change of the phase angle in radians per second, related to frequency by a factor of 2π."
+   },
+   "level": 15,
+   "level_reason": "Fundamental definition of angular frequency in SHM and circular motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-014.f1",
+     "text": "Unit: rad/s",
+     "peek": "The SI unit of angular frequency is radians per second (rad/s).",
+     "level": 10,
+     "level_reason": "Basic SI unit identification.",
+     "type": "unit",
+     "source_quote": "Its SI unit is radians per second (rad/s).",
+     "source_card_id": "wc-phy11-o-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches standard SI unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-014.f2",
+     "text": "ν = 50 Hz → ω ≈ 314 rad/s",
+     "peek": "For a standard AC supply with frequency 50 Hz, the angular frequency is approximately 314 rad/s.",
+     "level": 25,
+     "level_reason": "Standard numerical value for AC circuits in India.",
+     "type": "value",
+     "source_quote": "For a standard AC supply with frequency ν = 50 Hz, the angular frequency ω = 2 × π × 50 = 100π ≈ 314.16 rad/s.",
+     "source_card_id": "wc-phy11-o-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a concrete calculation example"
+     }
+    }
+   ],
+   "lookalike_key": "frequency-angular",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-014"
+   ],
+   "source_quotes": [
+    "Its SI unit is radians per second (rad/s).",
+    "For a standard AC supply with frequency ν = 50 Hz, the angular frequency ω = 2 × π × 50 = 100π ≈ 314.16 rad/s."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The rate of change of the phase angle in radians per second, related to frequency by a factor of 2π."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-015",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "x(t) = A cos(ωt + φ)",
+    "level": 20,
+    "why": "Displacement is any physical quantity that varies periodically, not just position."
+   },
+   "level": 20,
+   "level_reason": "Core kinematic equation for oscillating systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-015.f1",
+     "text": "A is max displacement",
+     "peek": "A represents the amplitude, which is the maximum displacement from equilibrium.",
+     "level": 15,
+     "level_reason": "Identifying components of the SHM equation.",
+     "type": "symbol",
+     "source_quote": "Here, A is the amplitude (max displacement) and (ωt + ϕ) is the phase.",
+     "source_card_id": "wc-phy11-o-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines physical meaning of A"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-015.f2",
+     "text": "Mean position: x = 0",
+     "peek": "Displacement is measured from the equilibrium point, where x equals zero.",
+     "level": 20,
+     "level_reason": "Defining the reference point for displacement.",
+     "type": "condition",
+     "source_quote": "It reaches zero at the equilibrium point.",
+     "source_card_id": "wc-phy11-o-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies standard mean position"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-015.f3",
+     "text": "Sound: ΔP varies periodic",
+     "peek": "In sound waves, the displacement variable is represented by pressure variation ΔP.",
+     "level": 35,
+     "level_reason": "Applying the concept of displacement to different physical phenomena.",
+     "type": "example",
+     "source_quote": "In a sound wave, it is the pressure variation ΔP.",
+     "source_card_id": "wc-phy11-o-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides acoustic example of displacement"
+     }
+    }
+   ],
+   "lookalike_key": "shm-displacement",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-015"
+   ],
+   "source_quotes": [
+    "Here, A is the amplitude (max displacement) and (ωt + ϕ) is the phase.",
+    "It reaches zero at the equilibrium point.",
+    "In a sound wave, it is the pressure variation ΔP."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Displacement is any physical quantity that varies periodically, not just position."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-018",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Amplitude",
+    "level": 15,
+    "why": "Amplitude is the greatest distance the oscillating body moves from its mean position"
+   },
+   "level": 15,
+   "level_reason": "Fundamental parameter of all oscillatory systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-018.f1",
+     "text": "Measured from x = 0",
+     "peek": "Amplitude is the distance from the mean position to either extreme point.",
+     "level": 10,
+     "level_reason": "Definition of reference for amplitude.",
+     "type": "condition",
+     "source_quote": "The distance from the mean position (x = 0) to either extreme point is the amplitude, denoted by A.",
+     "source_card_id": "wc-phy11-o-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines reference point."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-018.f2",
+     "text": "Total path length = 2A",
+     "peek": "The distance from one extreme to the other in a full oscillation cycle is twice the amplitude.",
+     "level": 20,
+     "level_reason": "Calculating total motion from amplitude.",
+     "type": "consequence",
+     "source_quote": "The total path length of the oscillation is 2A.",
+     "source_card_id": "wc-phy11-o-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines geometrical length of oscillation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-018.f3",
+     "text": "A is peak to peak / 2",
+     "peek": "Amplitude is half the distance between the two extreme points of oscillation.",
+     "level": 25,
+     "level_reason": "Practical shortcut for solving problems.",
+     "type": "value",
+     "source_quote": "Amplitude is half the distance between the two extreme points of oscillation (Peak-to-Peak / 2).",
+     "source_card_id": "wc-phy11-o-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides peak-to-peak formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-018"
+   ],
+   "source_quotes": [
+    "The distance from the mean position (x = 0) to either extreme point is the amplitude, denoted by A.",
+    "The total path length of the oscillation is 2A.",
+    "Amplitude is half the distance between the two extreme points of oscillation (Peak-to-Peak / 2)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Amplitude is the greatest distance the oscillating body moves from its mean position"
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-021",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "f(t) = f(t + T)",
+    "level": 40,
+    "why": "A function is periodic if it repeats its values at fixed intervals T, satisfying f(t) = f(t + nT) for any integer n."
+   },
+   "level": 40,
+   "level_reason": "Formal mathematical definition used in advanced physics modeling.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-021.f1",
+     "text": "T is smallest +ve constant",
+     "peek": "The period T is the smallest positive value for which the function repeats its value.",
+     "level": 30,
+     "level_reason": "Technical definition of the fundamental period.",
+     "type": "condition",
+     "source_quote": "where T is the smallest positive constant for which this holds.",
+     "source_card_id": "wc-phy11-o-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines condition for fundamental period."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-021.f2",
+     "text": "log t is not periodic",
+     "peek": "Functions that increase or decrease forever, such as logarithmic functions, cannot be periodic.",
+     "level": 45,
+     "level_reason": "Identifying non-periodic functions.",
+     "type": "example",
+     "source_quote": "If a function decreases or increases forever (like e⁻^t or log t), it cannot be periodic.",
+     "source_card_id": "wc-phy11-o-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides an explicit counterexample."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-021"
+   ],
+   "source_quotes": [
+    "where T is the smallest positive constant for which this holds.",
+    "If a function decreases or increases forever (like e⁻^t or log t), it cannot be periodic."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A function is periodic if it repeats its values at fixed intervals T, satisfying f(t) = f(t + nT) for any integer n."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-025",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Phase constant (φ)",
+    "level": 35,
+    "why": "The phase constant or 'epoch' is the initial phase at t = 0, determined by the particle's starting position and velocity."
+   },
+   "level": 35,
+   "level_reason": "Critical for solving initial condition problems in SHM.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-025.f1",
+     "text": "φ = cos⁻¹(x₀/A)",
+     "peek": "The phase constant can be calculated using the initial displacement x₀ and amplitude A.",
+     "level": 40,
+     "level_reason": "Calculation of epoch from initial conditions.",
+     "type": "symbol",
+     "source_quote": "By knowing the displacement x₀ at t = 0, we find φ = cos⁻¹(x₀/A).",
+     "source_card_id": "wc-phy11-o-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives mathematical formula for initial phase."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-025.f2",
+     "text": "x = +A at t = 0 → φ = 0",
+     "peek": "If a particle starts at the positive extreme at t=0, its phase constant is zero.",
+     "level": 30,
+     "level_reason": "Standard phase values for specific start points.",
+     "type": "condition",
+     "source_quote": "If at t=0, x=+A then φ=0; if x=0 moving left then φ=π/2; if x=-A then φ=π; if x=0 moving right then φ=3π/2.",
+     "source_card_id": "wc-phy11-o-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Demonstrates specific boundary condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-025.f3",
+     "text": "Range: [−π, π] or [0, 2π]",
+     "peek": "The phase constant is usually restricted to a single cycle range for simplicity.",
+     "level": 45,
+     "level_reason": "Mathematical convention for phase angles.",
+     "type": "condition",
+     "source_quote": "It is usually restricted to the range [0, 2π] or [-π, π].",
+     "source_card_id": "wc-phy11-o-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines principal value bounds."
+     }
+    }
+   ],
+   "lookalike_key": "phase-concepts",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-025"
+   ],
+   "source_quotes": [
+    "By knowing the displacement x₀ at t = 0, we find φ = cos⁻¹(x₀/A).",
+    "If at t=0, x=+A then φ=0; if x=0 moving left then φ=π/2; if x=-A then φ=π; if x=0 moving right then φ=3π/2.",
+    "It is usually restricted to the range [0, 2π] or [-π, π]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The phase constant or 'epoch' is the initial phase at t = 0, determined by the particle's starting position and velocity."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-028",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "x = a sin ωt + b cos ωt",
+    "level": 55,
+    "why": "The sum of a sine and a cosine function of the same frequency results in a single SHM with a new amplitude and phase."
+   },
+   "level": 55,
+   "level_reason": "Requires trigonometric manipulation and vector addition logic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-028.f1",
+     "text": "Resultant A = √(a² + b²)",
+     "peek": "The resultant amplitude is the square root of the sum of squares of the individual amplitudes.",
+     "level": 40,
+     "level_reason": "Core calculation for superposition of sine and cosine.",
+     "type": "value",
+     "source_quote": "rewrite this as x(t) = A sin(ωt + α), where the resultant amplitude A = √(a² + b²)",
+     "source_card_id": "wc-phy11-o-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives resulting combined amplitude."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-028.f2",
+     "text": "Phase angle tan α = b/a",
+     "peek": "The initial phase angle alpha of the combined SHM is given by the ratio of the coefficients.",
+     "level": 45,
+     "level_reason": "Calculation of phase shift in resultant motion.",
+     "type": "value",
+     "source_quote": "the phase angle α is given by tan α = b/a.",
+     "source_card_id": "wc-phy11-o-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives resulting phase angle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-028.f3",
+     "text": "Frequency remains same",
+     "peek": "The combination of two SHMs at the same frequency results in a single SHM of that same frequency.",
+     "level": 35,
+     "level_reason": "Important property of linear superposition.",
+     "type": "consequence",
+     "source_quote": "any combination of linear harmonic components at the same frequency remains simple harmonic.",
+     "source_card_id": "wc-phy11-o-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies invariance of frequency."
+     }
+    }
+   ],
+   "lookalike_key": "shm-superposition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-028"
+   ],
+   "source_quotes": [
+    "rewrite this as x(t) = A sin(ωt + α), where the resultant amplitude A = √(a² + b²)",
+    "the phase angle α is given by tan α = b/a.",
+    "any combination of linear harmonic components at the same frequency remains simple harmonic."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The sum of a sine and a cosine function of the same frequency results in a single SHM with a new amplitude and phase."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-031",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "The Reference Particle",
+    "level": 35,
+    "why": "A point moving at constant speed on the reference circle whose shadow represents the SHM."
+   },
+   "level": 35,
+   "level_reason": "Bridge between circular kinematics and linear oscillation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-031.f1",
+     "text": "Particle moves at speed ωA",
+     "peek": "The reference particle moves at a constant speed equal to the maximum speed of the SHM.",
+     "level": 30,
+     "level_reason": "Connects circular speed to linear max velocity.",
+     "type": "value",
+     "source_quote": "The reference particle moves at a speed v = ωA, which corresponds to the maximum speed of the SHM.",
+     "source_card_id": "wc-phy11-o-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies circular velocity matching max SHM speed."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-031.f2",
+     "text": "Vector OP is a phasor",
+     "peek": "The position vector of the reference particle encodes both amplitude and phase of the oscillation.",
+     "level": 50,
+     "level_reason": "Introduction to the concept of phasors used in later chapters.",
+     "type": "other",
+     "source_quote": "The reference particle's position vector is a phasor, a rotating vector that encodes both amplitude and phase.",
+     "source_card_id": "wc-phy11-o-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Introduces phasor representation concept."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-o-v3-006",
+      "correction": "A phasor represents the state of SHM specifically, not the physical motion of the particle."
+     }
+    }
+   ],
+   "lookalike_key": "phasor-model",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-031"
+   ],
+   "source_quotes": [
+    "The reference particle moves at a speed v = ωA, which corresponds to the maximum speed of the SHM.",
+    "The reference particle's position vector is a phasor, a rotating vector that encodes both amplitude and phase."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A point moving at constant speed on the reference circle whose shadow represents the SHM."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-035",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "y(t) = A sin(ωt + φ)",
+    "level": 40,
+    "why": "Projecting circular motion onto the vertical diameter yields SHM with a π/2 phase shift from the x-projection."
+   },
+   "level": 40,
+   "level_reason": "Alternative standard equation for vertical projection or mean-start.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-035.f1",
+     "text": "y = 0 if φ = 0 at t = 0",
+     "peek": "If the initial phase is zero in the sine form, the particle starts at the equilibrium position.",
+     "level": 30,
+     "level_reason": "Relates sine form to mean-position start.",
+     "type": "condition",
+     "source_quote": "sine form is preferred because it yields y = 0 at t = 0 (when ϕ = 0), representing a particle starting at the mean position",
+     "source_card_id": "wc-phy11-o-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition for the sine form"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-035.f2",
+     "text": "Phase shift π/2 from x(t)",
+     "peek": "The y-axis projection is identical to the x-axis but shifted in phase by 90 degrees.",
+     "level": 45,
+     "level_reason": "Key relationship between sine and cosine oscillators.",
+     "type": "consequence",
+     "source_quote": "identical in frequency and amplitude to the x-axis projection but differs in phase by 90° (π/2 radians).",
+     "source_card_id": "wc-phy11-o-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the relationship between x and y projections"
+     }
+    }
+   ],
+   "lookalike_key": "shm-projections",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-035"
+   ],
+   "source_quotes": [
+    "sine form is preferred because it yields y = 0 at t = 0 (when ϕ = 0), representing a particle starting at the mean position",
+    "identical in frequency and amplitude to the x-axis projection but differs in phase by 90° (π/2 radians)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Projecting circular motion onto the vertical diameter yields SHM with a π/2 phase shift from the x-projection."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-036",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "θ(t) = φ ± ωt",
+    "level": 60,
+    "why": "Counter-clockwise rotation is the positive standard; clockwise rotation is modeled with a negative ωt term."
+   },
+   "level": 60,
+   "level_reason": "Crucial for determining the sign of initial velocity and time differences.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-036.f1",
+     "text": "−ωt for CW rotation",
+     "peek": "Clockwise rotation is modeled with a negative angular velocity term in the phase equation.",
+     "level": 55,
+     "level_reason": "Application of convention to non-standard rotation.",
+     "type": "condition",
+     "source_quote": "If the reference particle rotates clockwise (CW), the angle decreases over time, and the phase is written as (ϕ - ωt)",
+     "source_card_id": "wc-phy11-o-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the sign convention for clockwise rotation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-036.f2",
+     "text": "Sign fixes initial velocity",
+     "peek": "The direction of rotation (sign of ωt) determines whether the shadow starts by moving left or right.",
+     "level": 65,
+     "level_reason": "Physical significance of the mathematical sign.",
+     "type": "consequence",
+     "source_quote": "Rotation sense tells you whether the shadow starts by moving left or right from its initial spot.",
+     "source_card_id": "wc-phy11-o-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical meaning of the sign"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-036"
+   ],
+   "source_quotes": [
+    "If the reference particle rotates clockwise (CW), the angle decreases over time, and the phase is written as (ϕ - ωt)",
+    "Rotation sense tells you whether the shadow starts by moving left or right from its initial spot."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Counter-clockwise rotation is the positive standard; clockwise rotation is modeled with a negative ωt term."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-038",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = −mω²x",
+    "level": 25,
+    "why": "This is the restoring force required for a particle to execute linear Simple Harmonic Motion."
+   },
+   "level": 25,
+   "level_reason": "Connects Newton's Second Law to SHM kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-038.f1",
+     "text": "F varies in magnitude",
+     "peek": "The SHM force changes in both magnitude and direction to pull the mass back to center.",
+     "level": 30,
+     "level_reason": "Distinguishes SHM dynamics from uniform circular motion dynamics.",
+     "type": "consequence",
+     "source_quote": "the SHM force changes in both magnitude and direction to pull the mass back to center.",
+     "source_card_id": "wc-phy11-o-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Contrasts SHM force with constant centripetal force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-038.f2",
+     "text": "F = 0 at x = 0",
+     "peek": "The restoring force is zero at the equilibrium point (x = 0).",
+     "level": 10,
+     "level_reason": "Basic property of restoring forces at the equilibrium position.",
+     "type": "value",
+     "source_quote": "restoring force is zero at the equilibrium point (x = 0)",
+     "source_card_id": "wc-phy11-o-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the value of force at equilibrium"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-038"
+   ],
+   "source_quotes": [
+    "the SHM force changes in both magnitude and direction to pull the mass back to center.",
+    "restoring force is zero at the equilibrium point (x = 0)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "This is the restoring force required for a particle to execute linear Simple Harmonic Motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-039",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v(t) = −ωA sin(ωt + φ)",
+    "level": 30,
+    "why": "Describes the instantaneous velocity of a particle in Simple Harmonic Motion."
+   },
+   "level": 30,
+   "level_reason": "Requires understanding of calculus/differentiation applied to SHM.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-039.f1",
+     "text": "v = 0 at extremes",
+     "peek": "Velocity is zero when displacement is at its maximum (the extremes).",
+     "level": 15,
+     "level_reason": "Fundamental observation of motion reversal at turning points.",
+     "type": "condition",
+     "source_quote": "velocity is zero when displacement is at its maximum (the extremes)",
+     "source_card_id": "wc-phy11-o-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches where velocity is zero"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-039.f2",
+     "text": "v is max at x = 0",
+     "peek": "Velocity is maximum when displacement is zero (the mean position).",
+     "level": 15,
+     "level_reason": "Fundamental observation of speed at the equilibrium point.",
+     "type": "condition",
+     "source_quote": "maximum when displacement is zero (the mean position).",
+     "source_card_id": "wc-phy11-o-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches where velocity is maximum"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-039.f3",
+     "text": "v is periodic with ω",
+     "peek": "Velocity is also periodic, sharing the same angular frequency ω as the displacement.",
+     "level": 25,
+     "level_reason": "Relates the periodicity of velocity to the position function.",
+     "type": "consequence",
+     "source_quote": "velocity is also periodic, sharing the same angular frequency ω as the displacement.",
+     "source_card_id": "wc-phy11-o-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the periodicity of velocity"
+     }
+    }
+   ],
+   "lookalike_key": "shm-kinematics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-039"
+   ],
+   "source_quotes": [
+    "velocity is zero when displacement is at its maximum (the extremes)",
+    "maximum when displacement is zero (the mean position).",
+    "velocity is also periodic, sharing the same angular frequency ω as the displacement."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the instantaneous velocity of a particle in Simple Harmonic Motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-043",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Phase in SHM",
+    "level": 50,
+    "why": "Quantifies the timing offsets between position, velocity, and acceleration."
+   },
+   "level": 50,
+   "level_reason": "Abstract phase relationships are a common source of confusion for students.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-043.f1",
+     "text": "v leads x by π/2",
+     "peek": "Velocity leads displacement by a phase of π/2.",
+     "level": 45,
+     "level_reason": "Key phase relationship often tested in JEE phase diagrams.",
+     "type": "consequence",
+     "source_quote": "Velocity leads displacement by a phase of π/2.",
+     "source_card_id": "wc-phy11-o-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives specific phase relation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-043.f2",
+     "text": "a leads x by π",
+     "peek": "Acceleration leads displacement by a phase difference of π.",
+     "level": 45,
+     "level_reason": "Identifies that acceleration and displacement are perfectly out of phase.",
+     "type": "consequence",
+     "source_quote": "Acceleration leads displacement by a phase difference of π.",
+     "source_card_id": "wc-phy11-o-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives specific phase relation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-043.f3",
+     "text": "d/dt shifts phase by +π/2",
+     "peek": "Each time derivative (x to v, v to a) shifts the phase by +π/2.",
+     "level": 60,
+     "level_reason": "Provides a mathematical shortcut for determining phase shifts.",
+     "type": "other",
+     "source_quote": "d/dt shifts phase by +π/2.",
+     "source_card_id": "wc-phy11-o-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains phase shift from derivative"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-043"
+   ],
+   "source_quotes": [
+    "Velocity leads displacement by a phase of π/2.",
+    "Acceleration leads displacement by a phase difference of π.",
+    "d/dt shifts phase by +π/2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the timing offsets between position, velocity, and acceleration."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-044",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vmax = ωA",
+    "level": 25,
+    "why": "Determines the peak speed an oscillator reaches during its cycle."
+   },
+   "level": 25,
+   "level_reason": "Standard maximum value calculations used in basic SHM problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-044.f1",
+     "text": "vmax occurs at x = 0",
+     "peek": "The maximum speed of a particle in SHM occurs at the mean position (x = 0).",
+     "level": 15,
+     "level_reason": "Locates the point of maximum kinetic energy.",
+     "type": "site",
+     "source_quote": "maximum speed of a particle in SHM occurs at the mean position (x = 0)",
+     "source_card_id": "wc-phy11-o-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States location of max velocity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-044.f2",
+     "text": "ω must be in rad/s",
+     "peek": "Always convert frequency f in Hz to angular frequency ω in rad/s before using these formulas.",
+     "level": 30,
+     "level_reason": "Crucial unit conversion step to avoid common calculation errors.",
+     "type": "condition",
+     "source_quote": "Always convert Hz to rad/s first.",
+     "source_card_id": "wc-phy11-o-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States required units for formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-044"
+   ],
+   "source_quotes": [
+    "maximum speed of a particle in SHM occurs at the mean position (x = 0)",
+    "Always convert Hz to rad/s first."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the peak speed an oscillator reaches during its cycle."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-048",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Mass between two springs",
+    "level": 35,
+    "why": "Explains why springs on opposite sides of a mass act in parallel, increasing stiffness."
+   },
+   "level": 35,
+   "level_reason": "Extension of spring SHM to two-spring systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-048.f1",
+     "text": "keq = k₁ + k₂",
+     "peek": "Effective force constant keq = k₁ + k₂ for springs on opposite sides",
+     "level": 35,
+     "level_reason": "Standard parallel spring configuration logic.",
+     "type": "consequence",
+     "source_quote": "Springs on opposite sides of a mass act in parallel. Add their constants: keq = k1 + k2.",
+     "source_card_id": "wc-phy11-o-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides effective constant formula"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-o-v3-008",
+      "correction": "This sum is the effective constant for combined springs, not the basic Hooke's law for one."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-048.f2",
+     "text": "keq = 2k for k₁ = k₂",
+     "peek": "For identical springs k, the effective force constant doubles to 2k",
+     "level": 25,
+     "level_reason": "Basic result for symmetric spring setup.",
+     "type": "value",
+     "source_quote": "This identifies the system as SHM with an effective force constant keq = 2k.",
+     "source_card_id": "wc-phy11-o-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives specific parallel constant"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-048.f3",
+     "text": "T = 2π √(m/(2k))",
+     "peek": "Time period T = 2π √(m/2k) for a mass m between two identical springs k",
+     "level": 30,
+     "level_reason": "Time period formula derived from effective k.",
+     "type": "other",
+     "source_quote": "Consequently, the time period is T = 2π √(m/2k).",
+     "source_card_id": "wc-phy11-o-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives specific period formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-048.f4",
+     "text": "Forces add, not cancel",
+     "peek": "Both springs push or pull in the same direction toward the mean position",
+     "level": 45,
+     "level_reason": "Corrects a common misconception about direction.",
+     "type": "cause",
+     "source_quote": "they both push/pull in the same direction toward the mean.",
+     "source_card_id": "wc-phy11-o-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies force interaction direction"
+     }
+    }
+   ],
+   "lookalike_key": "spring-configs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-048"
+   ],
+   "source_quotes": [
+    "Springs on opposite sides of a mass act in parallel. Add their constants: keq = k1 + k2.",
+    "This identifies the system as SHM with an effective force constant keq = 2k.",
+    "Consequently, the time period is T = 2π √(m/2k).",
+    "they both push/pull in the same direction toward the mean."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why springs on opposite sides of a mass act in parallel, increasing stiffness."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-049",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "K = ½kA² sin²(ωt + φ)",
+    "level": 20,
+    "why": "Defines the time-dependent kinetic energy of a simple harmonic oscillator."
+   },
+   "level": 20,
+   "level_reason": "Introductory SHM energy formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-049.f1",
+     "text": "K = 0 at x = ±A",
+     "peek": "Kinetic energy is zero at maximum displacement amplitudes (x = ±A)",
+     "level": 15,
+     "level_reason": "Basic SHM turning point property.",
+     "type": "condition",
+     "source_quote": "It becomes zero at the maximum displacement (x = ±A) because the particle momentarily stops",
+     "source_card_id": "wc-phy11-o-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid property of kinetic energy in SHM"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-049.f2",
+     "text": "K is always ≥ 0",
+     "peek": "Kinetic energy is always positive or zero as it depends on velocity squared",
+     "level": 20,
+     "level_reason": "Fundamental physical constraint on kinetic energy.",
+     "type": "other",
+     "source_quote": "K depends on v², so it is always ≥ 0.",
+     "source_card_id": "wc-phy11-o-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "K depends on velocity squared, so it is non-negative"
+     }
+    }
+   ],
+   "lookalike_key": "shm-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-049"
+   ],
+   "source_quotes": [
+    "It becomes zero at the maximum displacement (x = ±A) because the particle momentarily stops",
+    "K depends on v², so it is always ≥ 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the time-dependent kinetic energy of a simple harmonic oscillator."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-050",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "U = ½kx²",
+    "level": 20,
+    "why": "Relates the potential energy of an oscillator to its displacement."
+   },
+   "level": 20,
+   "level_reason": "Standard SHM potential energy relationship.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-050.f1",
+     "text": "U ∝ x²",
+     "peek": "Potential energy U is proportional to the square of displacement x",
+     "level": 10,
+     "level_reason": "Basic functional dependence.",
+     "type": "consequence",
+     "source_quote": "This quadratic dependence on x is the hallmark of a linear oscillator.",
+     "source_card_id": "wc-phy11-o-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "U is proportional to the square of displacement"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-050.f2",
+     "text": "U = 0 at x = 0",
+     "peek": "Potential energy is zero at the mean position (x = 0) by convention",
+     "level": 15,
+     "level_reason": "Reference point for SHM potential energy.",
+     "type": "condition",
+     "source_quote": "It is zero at the mean position (x = 0) by convention",
+     "source_card_id": "wc-phy11-o-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard convention for potential energy in SHM"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-050.f3",
+     "text": "U is max at x = ±A",
+     "peek": "Potential energy reaches its peak at the amplitude positions x = ±A",
+     "level": 15,
+     "level_reason": "Maximum energy storage point.",
+     "type": "condition",
+     "source_quote": "and reaches its peak at the amplitude (x = ±A).",
+     "source_card_id": "wc-phy11-o-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Potential energy is maximum at the extreme positions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-050.f4",
+     "text": "U = E at x = ±A",
+     "peek": "Total energy is stored entirely as potential energy at the extreme positions",
+     "level": 25,
+     "level_reason": "Energy conservation at boundaries.",
+     "type": "consequence",
+     "source_quote": "The total available energy is stored entirely as potential energy when the particle is at rest",
+     "source_card_id": "wc-phy11-o-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "At extremes, kinetic energy is zero so U equals E"
+     }
+    }
+   ],
+   "lookalike_key": "shm-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-050"
+   ],
+   "source_quotes": [
+    "This quadratic dependence on x is the hallmark of a linear oscillator.",
+    "It is zero at the mean position (x = 0) by convention",
+    "and reaches its peak at the amplitude (x = ±A).",
+    "The total available energy is stored entirely as potential energy when the particle is at rest"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the potential energy of an oscillator to its displacement."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-053",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "K(x) = ½k(A² − x²)",
+    "level": 50,
+    "why": "Expresses kinetic energy as a function of displacement in SHM."
+   },
+   "level": 50,
+   "level_reason": "Advanced graphical and numerical analysis of SHM energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-053.f1",
+     "text": "K(x) is inverted parabola",
+     "peek": "Kinetic energy vs displacement graph is a parabola opening downwards",
+     "level": 30,
+     "level_reason": "Graphical interpretation of the energy equation.",
+     "type": "other",
+     "source_quote": "Kinetic energy can be written as K = E - U = ½k(A² - x²), which is a parabola opening downwards",
+     "source_card_id": "wc-phy11-o-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "K(x) depends on -x², forming a downward parabola"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-053.f2",
+     "text": "K = U at x = ±A/√2",
+     "peek": "Kinetic and Potential energies are equal at displacement x = ±A/√2",
+     "level": 55,
+     "level_reason": "Highly specific PYQ fact for JEE.",
+     "type": "value",
+     "source_quote": "The curves intersect at x = ±A/√2, where K = U.",
+     "source_card_id": "wc-phy11-o-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Solving 1/2 k x² = 1/2 k (A² - x²) yields x = ±A/√2"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-053.f3",
+     "text": "At x = ±A/√2, K = E/2",
+     "peek": "At the intersection point x = ±A/√2, both energies equal half the total energy",
+     "level": 60,
+     "level_reason": "Numerical application of the intersection property.",
+     "type": "value",
+     "source_quote": "At x = ±A/√2, K = U = E/2. This is a very common JEE question.",
+     "source_card_id": "wc-phy11-o-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Since K = U and E = K + U, K must be E/2"
+     }
+    }
+   ],
+   "lookalike_key": "shm-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-053"
+   ],
+   "source_quotes": [
+    "Kinetic energy can be written as K = E - U = ½k(A² - x²), which is a parabola opening downwards",
+    "The curves intersect at x = ±A/√2, where K = U.",
+    "At x = ±A/√2, K = U = E/2. This is a very common JEE question."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Expresses kinetic energy as a function of displacement in SHM."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-054",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "ΔK = −ΔU",
+    "level": 25,
+    "why": "States the principle of mechanical energy conservation in SHM."
+   },
+   "level": 25,
+   "level_reason": "Fundamental principle governing SHM.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-054.f1",
+     "text": "E is time-independent",
+     "peek": "Total mechanical energy E remains constant over time for conservative forces",
+     "level": 25,
+     "level_reason": "Core definition of energy conservation.",
+     "type": "consequence",
+     "source_quote": "The total mechanical energy E remains independent of time as expected for motion under a conservative force.",
+     "source_card_id": "wc-phy11-o-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Total mechanical energy is conserved and constant over time"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-054.f2",
+     "text": "E = K + U",
+     "peek": "Total energy is the sum of kinetic and potential energy at any point",
+     "level": 15,
+     "level_reason": "Basic energy budget concept.",
+     "type": "other",
+     "source_quote": "If you know E and one form of energy (K or U), the other is simply E minus that value.",
+     "source_card_id": "wc-phy11-o-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Total energy is the sum of kinetic and potential energies"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-054.f3",
+     "text": "Needs conservative force",
+     "peek": "Energy stays constant only when non-conservative forces like friction are absent",
+     "level": 45,
+     "level_reason": "Crucial limitation of the conservation law.",
+     "type": "condition",
+     "source_quote": "with non-conservative forces, E decreases over time.",
+     "source_card_id": "wc-phy11-o-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mechanical energy conservation requires conservative forces"
+     }
+    }
+   ],
+   "lookalike_key": "energy-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-054"
+   ],
+   "source_quotes": [
+    "The total mechanical energy E remains independent of time as expected for motion under a conservative force.",
+    "If you know E and one form of energy (K or U), the other is simply E minus that value.",
+    "with non-conservative forces, E decreases over time."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "States the principle of mechanical energy conservation in SHM."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-059",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Fnet, radial = T − mg cos θ",
+    "level": 20,
+    "why": "Defines the net force towards the pivot required for circular motion of a pendulum bob."
+   },
+   "level": 20,
+   "level_reason": "Introductory mechanics of simple harmonic motion and circular dynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-059.f1",
+     "text": "T acts along the string",
+     "peek": "The tension T acts along the string toward the support point.",
+     "level": 15,
+     "level_reason": "Basic identification of forces in a pendulum system.",
+     "type": "cause",
+     "source_quote": "tension T acts along the string toward the support point",
+     "source_card_id": "wc-phy11-o-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-059.f2",
+     "text": "T is max at mean position",
+     "peek": "The tension T is not constant; it is maximum at the bottom (mean position).",
+     "level": 40,
+     "level_reason": "Understanding tension variation during oscillation.",
+     "type": "value",
+     "source_quote": "tension T is not constant; it is maximum at the bottom",
+     "source_card_id": "wc-phy11-o-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "pendulum-dynamics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-059"
+   ],
+   "source_quotes": [
+    "tension T acts along the string toward the support point",
+    "tension T is not constant; it is maximum at the bottom"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the net force towards the pivot required for circular motion of a pendulum bob."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-060",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ = −L (mg sin θ)",
+    "level": 35,
+    "why": "Determines the restoring torque that drives angular acceleration in a pendulum."
+   },
+   "level": 35,
+   "level_reason": "Requires application of rotational dynamics to oscillations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-060.f1",
+     "text": "τ is zero at θ = 0",
+     "peek": "The torque is zero at the equilibrium position where θ = 0.",
+     "level": 15,
+     "level_reason": "Identifies the equilibrium condition.",
+     "type": "condition",
+     "source_quote": "torque is zero at the equilibrium position where θ = 0",
+     "source_card_id": "wc-phy11-o-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-060.f2",
+     "text": "τ opposes displacement",
+     "peek": "The negative sign indicates that the torque acts to decrease the angular displacement θ.",
+     "level": 30,
+     "level_reason": "Meaning of the negative sign in restoring torque.",
+     "type": "consequence",
+     "source_quote": "torque acts to decrease the angular displacement",
+     "source_card_id": "wc-phy11-o-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "pendulum-dynamics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-060"
+   ],
+   "source_quotes": [
+    "torque is zero at the equilibrium position where θ = 0",
+    "torque acts to decrease the angular displacement"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the restoring torque that drives angular acceleration in a pendulum."
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-061",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "sin θ ≈ θ",
+    "level": 25,
+    "why": "A critical approximation allowing the pendulum to be treated as a linear SHM system."
+   },
+   "level": 25,
+   "level_reason": "Essential mathematical simplification used in high school physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-o-v3-061.f1",
+     "text": "Valid for θ < 20°",
+     "peek": "For small angles (θ < 20°), sin θ ≈ θ, making restoring torque proportional to displacement.",
+     "level": 20,
+     "level_reason": "Defines the physical regime of the approximation.",
+     "type": "condition",
+     "source_quote": "For small angles (θ < 20°), sin θ ≈ θ",
+     "source_card_id": "wc-phy11-o-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-o-v3-061.f2",
+     "text": "θ must be in radians",
+     "peek": "The approximation sin θ ≈ θ only works when the angle is measured in radians.",
+     "level": 50,
+     "level_reason": "Common student error; unit consistency is vital.",
+     "type": "condition",
+     "source_quote": "Using the angle in degrees in the formula sin θ ≈ θ; θ MUST be in radians.",
+     "source_card_id": "wc-phy11-o-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-o-v3-060",
+      "correction": "The approximation sin θ ≈ θ requires radian measure to be mathematically valid."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-o-v3-061"
+   ],
+   "source_quotes": [
+    "For small angles (θ < 20°), sin θ ≈ θ",
+    "Using the angle in degrees in the formula sin θ ≈ θ; θ MUST be in radians."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A critical approximation allowing the pendulum to be treated as a linear SHM system."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-d7d45fea-5e35-",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "X = sin(ωt) + sin(√2 ωt) is:",
+    "level": 25,
+    "why": "The ratio of the two frequencies is irrational, so there is no common period."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-d7d45fea-5e35-.a",
+     "text": "Not periodic",
+     "peek": "x = sin(ωt) + sin(√2 ωt) is:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Not periodic",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "d7d45fea-5e35-445b-9abf-2cd593ca4e9c"
+   ],
+   "source_quotes": [
+    "X = sin(ωt) + sin(√2 ωt) is:",
+    "Not periodic"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "The ratio of the two frequencies is irrational, so there is no common period."
+  }
+ ],
+ "import": {
+  "batch_id": "b-f8064fd70ab7",
+  "at": "2026-12-21T05:57:08.089954+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 24,
+  "imported": 24,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-oscillations",
+    "set_count": 24,
+    "content_ceiling": 65,
+    "content_hash": "sha256:0299c1bfdcbde157cb178ea66799d6e42dbb4f68cf324d3a9f251b7beae97935"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-c64950453935",
+   "at": "2026-12-21T05:57:08.103420+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-11-oscillations",
+     "set_count": 25,
+     "content_ceiling": 65,
+     "content_hash": "sha256:858ad63d3ee53a15d8adcb0a8b57c85b799fcdc832e6d29842b268c553395091"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

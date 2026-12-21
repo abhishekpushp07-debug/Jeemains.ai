@@ -3825,8 +3825,7 @@
   "wc-math12-cad-v3-042": {
    "family": "invtrig",
    "fn": "asin",
-   "x": 0.5,
-   "caption": "Principal value branch of arcsin(x)"
+   "x": 0.707
   },
   "wc-math12-cad-v3-043": {
    "family": "photo"
@@ -3869,12 +3868,12 @@
    ]
   },
   "wc-math12-cad-v3-048": {
-   "family": "flow",
-   "steps": [
-    "Implicit Differentiation of xy",
-    "d/dx(xy) = y + xdy/dx",
-    "Check: The function is y = 1/x"
-   ]
+   "family": "tangent",
+   "f": "1/x",
+   "x0": 1,
+   "normal": false,
+   "note": "Implicit Differentiation of xy",
+   "seed": 30
   },
   "wc-math12-cad-v3-049": {
    "family": "fplot",
@@ -4124,6 +4123,667 @@
     "Implicit Differentiation for Second",
     "(1-x²)y₁² = C ⇒ (1-x²)y₂ - xy₁ = 0"
    ]
+  },
+  "wc-math12-cad-v3-076": {
+   "family": "fplot",
+   "f": "acos(sin(x))",
+   "x": [
+    -3.14,
+    3.14
+   ]
+  },
+  "wc-math12-cad-v3-077": {
+   "family": "fplot",
+   "f": "atan(sin(x)/(1+cos(x)))",
+   "x": [
+    -3,
+    3
+   ]
+  },
+  "wc-math12-cad-v3-083": {
+   "family": "tangent",
+   "f": "16/x",
+   "x0": 8
+  },
+  "wc-math12-cad-v3-088": {
+   "family": "mapping",
+   "A": [
+    0.5,
+    1,
+    4
+   ],
+   "B": [
+    -1,
+    0,
+    2
+   ],
+   "pairs": [
+    [
+     0.5,
+     -1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  "wc-math12-cad-v3-092": {
+   "family": "fplot",
+   "f": [
+    "log(x)/log(2)",
+    "log(x)",
+    "log(x)/log(10)"
+   ],
+   "x": [
+    0.1,
+    5
+   ]
+  },
+  "wc-math12-cad-v3-094": {
+   "family": "fplot",
+   "f": [
+    "exp(x)",
+    "x**2",
+    "log(x)"
+   ],
+   "x": [
+    0.1,
+    4
+   ]
+  },
+  "wc-math12-cad-v3-100": {
+   "family": "invtrig",
+   "fn": "asin",
+   "x": 0.5,
+   "note": "Existence and Proofs of Inverse Trig",
+   "seed": 35
+  },
+  "wc-math12-cad-v3-105": {
+   "family": "fplot",
+   "f": "3*exp(2*x) + 2*exp(3*x)",
+   "x": [
+    -1,
+    1
+   ]
+  },
+  "wc-math12-cad-v3-111": {
+   "family": "tangent",
+   "f": "sin(log(x))",
+   "x0": 2.718,
+   "normal": false
+  },
+  "wc-math12-cad-v3-112": {
+   "family": "fplot",
+   "f": "sqrt(exp(sqrt(x)))",
+   "x": [
+    0,
+    4
+   ]
+  },
+  "wc-math12-cad-v3-113": {
+   "family": "piecewise",
+   "left": "-x",
+   "right": "x",
+   "a": 0,
+   "at": 0
+  },
+  "wc-math12-cad-v3-116": {
+   "family": "invtrig",
+   "fn": "atan",
+   "x": 0.5
+  },
+  "wc-math12-cad-v3-121": {
+   "family": "fplot",
+   "f": "1/x",
+   "x": [
+    -2,
+    2
+   ]
+  },
+  "wc-math12-cad-v3-130": {
+   "family": "fplot",
+   "f": [
+    "log(x)/log(10)",
+    "log(x)/log(2)"
+   ],
+   "x": [
+    0.1,
+    10
+   ]
+  },
+  "wc-math12-cad-v3-131": {
+   "family": "tangent",
+   "f": "exp(x)",
+   "x0": 0
+  },
+  "wc-math12-cad-v3-134": {
+   "family": "piecewise",
+   "left": "1",
+   "right": "2",
+   "a": 0,
+   "at": 1
+  },
+  "wc-math12-cad-v3-135": {
+   "family": "fplot",
+   "f": "1/x",
+   "x": [
+    0.5,
+    5
+   ]
+  },
+  "wc-math12-cad-v3-136": {
+   "family": "fplot",
+   "f": "1/x",
+   "x": [
+    0.05,
+    2
+   ]
+  },
+  "wc-math12-cad-v3-137": {
+   "family": "fplot",
+   "f": "1/x",
+   "x": [
+    -4,
+    4
+   ]
+  },
+  "wc-math12-cad-v3-139": {
+   "family": "piecewise",
+   "left": "3",
+   "right": "-1",
+   "a": 1,
+   "at": 0
+  },
+  "wc-math12-cad-v3-141": {
+   "family": "numline",
+   "intervals": [
+    [
+     "-inf",
+     0,
+     "()"
+    ],
+    [
+     0,
+     "inf",
+     "()"
+    ]
+   ],
+   "inequality": "x < 0 or x > 0"
+  },
+  "wc-math12-cad-v3-143": {
+   "family": "tangent",
+   "f": "-log(x+1)",
+   "x0": 0,
+   "normal": false
+  },
+  "wc-math12-cad-v3-155": {
+   "family": "fplot",
+   "f": [
+    "log(x)/log(10)",
+    "log(x)/log(2)",
+    "log(x)"
+   ],
+   "x": [
+    0.1,
+    10
+   ]
+  },
+  "wc-math12-cad-v3-158": {
+   "family": "fplot",
+   "f": "sqrt(exp(sqrt(x)))",
+   "x": [
+    0,
+    4
+   ],
+   "note": "Domain and Derivatives of Composite Radicals",
+   "seed": 17
+  },
+  "wc-math12-cad-v3-162": {
+   "family": "numline",
+   "intervals": [
+    [
+     1,
+     1,
+     "[]"
+    ],
+    [
+     -1,
+     -1,
+     "[]"
+    ]
+   ],
+   "inequality": "x = 1, x = -1"
+  },
+  "wc-math12-cad-v3-164": {
+   "family": "piecewise",
+   "left": "x+2",
+   "right": "x-2",
+   "a": 1,
+   "at": 3
+  },
+  "wc-math12-cad-v3-182": {
+   "family": "fplot",
+   "f": [
+    "abs(x)",
+    "-abs(x)"
+   ],
+   "x": [
+    -2,
+    2
+   ]
+  },
+  "wc-math12-cad-v3-183": {
+   "family": "piecewise",
+   "left": "(-2/pi)*x + 1",
+   "right": "cos(x)",
+   "a": 3.14159,
+   "at": -1
+  },
+  "wc-math12-cad-v3-189": {
+   "family": "limit",
+   "f": "(3*x)/(pi/2)",
+   "a": 1.570796
+  },
+  "wc-math12-cad-v3-190": {
+   "family": "fplot",
+   "f": "exp(-log(x+1))",
+   "x": [
+    0,
+    5
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "(0,0)"
+    }
+   ]
+  },
+  "wc-math12-cad-v3-080": {
+   "family": "tangent",
+   "f": "2*sqrt(2*x)",
+   "x0": 8,
+   "normal": false
+  },
+  "wc-math12-cad-v3-090": {
+   "family": "fplot",
+   "f": [
+    "x**2",
+    "x**4"
+   ],
+   "x": [
+    0,
+    1.5
+   ]
+  },
+  "wc-math12-cad-v3-096": {
+   "family": "tangent",
+   "f": "x**5",
+   "x0": 1,
+   "normal": false
+  },
+  "wc-math12-cad-v3-104": {
+   "family": "fplot",
+   "f": [
+    "x**3 + tan(x)",
+    "3*x**2 + (1/cos(x))**2",
+    "6*x + 2*tan(x)*(1/cos(x))**2"
+   ],
+   "x": [
+    0,
+    1.2
+   ]
+  },
+  "wc-math12-cad-v3-127": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "1/x",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "1/x",
+     "label": "f(x)=1/x"
+    }
+   ]
+  },
+  "wc-math12-cad-v3-147": {
+   "family": "fplot",
+   "f": "sqrt(exp(sqrt(x)))",
+   "x": [
+    0,
+    10
+   ]
+  },
+  "wc-math12-cad-v3-150": {
+   "family": "piecewise",
+   "left": "x**2",
+   "right": "x",
+   "a": 0,
+   "at": 0,
+   "note": "Combined Quadratic and Linear Piecewise",
+   "seed": 2
+  },
+  "wc-math12-cad-v3-157": {
+   "family": "tangent",
+   "f": "exp(x) + exp(x**2)",
+   "x0": 1,
+   "note": "Differentiating Sums of Exponential Terms",
+   "seed": 25
+  },
+  "wc-math12-cad-v3-166": {
+   "family": "fplot",
+   "f": "(sin(x))**sin(x)",
+   "x": [
+    0.01,
+    3.14
+   ]
+  },
+  "wc-math12-cad-v3-168": {
+   "family": "fplot",
+   "f": "2*atan(x)",
+   "x": [
+    0,
+    1
+   ]
+  },
+  "wc-math12-cad-v3-171": {
+   "family": "piecewise",
+   "left": "x+2",
+   "right": "x-2",
+   "a": 1,
+   "at": 3,
+   "note": "Visualizing Continuity: The Pen-Lift Rule",
+   "seed": 86
+  },
+  "wc-math12-cad-v3-179": {
+   "family": "fplot",
+   "f": "1/x",
+   "x": [
+    0.5,
+    2
+   ]
+  },
+  "wc-math12-cad-v3-196": {
+   "family": "piecewise",
+   "left": "abs(x) - abs(x+1)",
+   "right": "abs(x) - abs(x+1)",
+   "a": 0,
+   "at": -1,
+   "note": "Continuity of the Difference of Modulus",
+   "seed": 62
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math12-cad-v3-036",
+   "wc-math12-cad-v3-037",
+   "wc-math12-cad-v3-042",
+   "wc-math12-cad-v3-076",
+   "wc-math12-cad-v3-077",
+   "wc-math12-cad-v3-083",
+   "wc-math12-cad-v3-088",
+   "wc-math12-cad-v3-092",
+   "wc-math12-cad-v3-094",
+   "wc-math12-cad-v3-100",
+   "wc-math12-cad-v3-105",
+   "wc-math12-cad-v3-111",
+   "wc-math12-cad-v3-112",
+   "wc-math12-cad-v3-113",
+   "wc-math12-cad-v3-116",
+   "wc-math12-cad-v3-121",
+   "wc-math12-cad-v3-130",
+   "wc-math12-cad-v3-131",
+   "wc-math12-cad-v3-134",
+   "wc-math12-cad-v3-135",
+   "wc-math12-cad-v3-136",
+   "wc-math12-cad-v3-137",
+   "wc-math12-cad-v3-139",
+   "wc-math12-cad-v3-141",
+   "wc-math12-cad-v3-143",
+   "wc-math12-cad-v3-155",
+   "wc-math12-cad-v3-158",
+   "wc-math12-cad-v3-162",
+   "wc-math12-cad-v3-164",
+   "wc-math12-cad-v3-182",
+   "wc-math12-cad-v3-183",
+   "wc-math12-cad-v3-189",
+   "wc-math12-cad-v3-190",
+   "wc-math12-cad-v3-048",
+   "wc-math12-cad-v3-080",
+   "wc-math12-cad-v3-090",
+   "wc-math12-cad-v3-096",
+   "wc-math12-cad-v3-104",
+   "wc-math12-cad-v3-127",
+   "wc-math12-cad-v3-147",
+   "wc-math12-cad-v3-150",
+   "wc-math12-cad-v3-157",
+   "wc-math12-cad-v3-166",
+   "wc-math12-cad-v3-168",
+   "wc-math12-cad-v3-171",
+   "wc-math12-cad-v3-179",
+   "wc-math12-cad-v3-196"
+  ],
+  "unresolved": {
+   "wc-math12-cad-v3-009": [
+    "judge: The diagram contains code artifacts like '-1e-05' in text labels."
+   ],
+   "wc-math12-cad-v3-013": [
+    "limit cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-016": [
+    "judge: The diagram incorrectly labels the sets as a bijection instead of showing composite function continuity mappings."
+   ],
+   "wc-math12-cad-v3-030": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-031": [
+    "judge: The worked example values do not match card; slope at x=1 should be 2 cos(1) approx 1.08."
+   ],
+   "wc-math12-cad-v3-045": [
+    "judge: The example is about x^3 sin x, but diagram shows unrelated generic curve and tangent."
+   ],
+   "wc-math12-cad-v3-046": [
+    "judge: The diagram plots an incorrect function and tangent line not matching the worked example."
+   ],
+   "wc-math12-cad-v3-047": [
+    "judge: The diagram has formatting errors with text cutoff and incorrect root representation."
+   ],
+   "wc-math12-cad-v3-053": [
+    "judge: Graph contains a stray caret symbol in 2^x and unnecessary extra curves."
+   ],
+   "wc-math12-cad-v3-055": [
+    "judge: Incorrect curves and incorrect math concepts shown (roots: x = 1, overlapping lines)."
+   ],
+   "wc-math12-cad-v3-056": [
+    "judge: The diagram shows vector multiplication instead of the change of base formula for logarithms."
+   ],
+   "wc-math12-cad-v3-057": [
+    "judge: The diagram shows vector addition instead of logarithm product and quotient rules."
+   ],
+   "wc-math12-cad-v3-058": [
+    "judge: Diagram shows vector multiplication instead of the logarithmic power property."
+   ],
+   "wc-math12-cad-v3-062": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-063": [
+    "judge: The diagram incorrectly plots the functions and displays a wrong root value of x = 0.5."
+   ],
+   "wc-math12-cad-v3-064": [
+    "judge: The graph of y = x^x is incorrectly shown hugging the x-axis near x=0; x^0 = 1."
+   ],
+   "wc-math12-cad-v3-068": [
+    "judge: The card's example uses a circle (x=a cos theta, y=a sin theta), but diagram shows random lines and curves."
+   ],
+   "wc-math12-cad-v3-071": [
+    "judge: The plotted curves and labels do not match the card's exact derivative sequence example."
+   ],
+   "wc-math12-cad-v3-073": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-074": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-075": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-078": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-081": [
+    "judge: The diagram only shows the first quadrant / partial astroid, not the full astroid curve."
+   ],
+   "wc-math12-cad-v3-082": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-084": [
+    "judge: The slope calculation at x=2 is incorrect (25 ln 5 approx 40.2 is wrong, should be ~25 * 1.61 = 40.2? Wait, 5^2 * ln 5 ="
+   ],
+   "wc-math12-cad-v3-085": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-086": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-087": [
+    "judge: Base 10 grows faster than base e, but the curves are incorrectly labeled or swapped."
+   ],
+   "wc-math12-cad-v3-089": [
+    "judge: The diagram plots arbitrary curves instead of the specific sin^-1 x functions and derivatives requested."
+   ],
+   "wc-math12-cad-v3-091": [
+    "judge: The diagram introduces incorrect mathematical statements ('f: A \\u2192 B is not a function')."
+   ],
+   "wc-math12-cad-v3-093": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-095": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-097": [
+    "text family again"
+   ],
+   "wc-math12-cad-v3-098": [
+    "extrema cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-099": [
+    "slopefield cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-101": [
+    "judge: The graph shows incorrect curves and code formatting in labels like 'asin' and 'sqrt'."
+   ],
+   "wc-math12-cad-v3-106": [
+    "judge: Diagram incorrectly shows rectangle area and perimeter rates instead of parametric derivative dy/dx."
+   ],
+   "wc-math12-cad-v3-108": [
+    "judge: Diagram shows wrong values and curve shape; example specifies $x=\\\\sin^3 t, y=\\\\cos^3 t$."
+   ],
+   "wc-math12-cad-v3-109": [
+    "judge: The tractrix curve and tangent values do not match the worked example."
+   ],
+   "wc-math12-cad-v3-110": [
+    "judge: The diagram incorrectly plots functions of x instead of parametric equations in t."
+   ],
+   "wc-math12-cad-v3-115": [
+    "judge: The diagram shows incorrect slope values and equations not matching the worked example."
+   ],
+   "wc-math12-cad-v3-117": [
+    "piecewise cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-119": [
+    "judge: Graph shows 1/x, but card discusses removable discontinuity and f(x)=1/x worked example incorrectly matched."
+   ],
+   "wc-math12-cad-v3-122": [
+    "tangent cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-123": [
+    "no spec"
+   ],
+   "wc-math12-cad-v3-125": [
+    "judge: Diagram shows vector area instead of differentiating functional determinants as stated on card."
+   ],
+   "wc-math12-cad-v3-128": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-129": [
+    "judge: Labels use caret symbol ^ instead of standard mathematical formatting."
+   ],
+   "wc-math12-cad-v3-133": [
+    "duplicate figure"
+   ],
+   "wc-math12-cad-v3-140": [
+    "judge: The function has a gap at x=0, but the diagram shows a solid dot at x=0."
+   ],
+   "wc-math12-cad-v3-142": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-144": [
+    "judge: Graph of f(x) = |x-1| + |x-2| has a flat bottom between 1 and 2, which is incorrect."
+   ],
+   "wc-math12-cad-v3-145": [
+    "duplicate figure"
+   ],
+   "wc-math12-cad-v3-146": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-cad-v3-151": [
+    "judge: Diagram shows a jump discontinuity, but card example demonstrates continuity of -f at x=2."
+   ],
+   "wc-math12-cad-v3-153": [
+    "judge: Domain is [0, 1], but graph extends past x=1 incorrectly showing unbounded growth."
+   ],
+   "wc-math12-cad-v3-154": [
+    "judge: The graph shows incorrect curves and functions not requested by the card."
+   ],
+   "wc-math12-cad-v3-165": [
+    "judge: Diagram shows a generic function mapping instead of composite continuity and limits."
+   ],
+   "wc-math12-cad-v3-167": [
+    "judge: Diagram shows unrelated circle derivatives instead of differentiating u = sin^2 x w.r.t v = e^(cos x)."
+   ],
+   "wc-math12-cad-v3-174": [
+    "judge: The graph shows a straight line for x<0 and a parabola for x>=0, matching the example, but the text mentions 'not differ"
+   ],
+   "wc-math12-cad-v3-175": [
+    "judge: Diagram shows a removable discontinuity, contradicting the continuous function card."
+   ],
+   "wc-math12-cad-v3-176": [
+    "judge: The card describes a continuous function, but the graph shows a discontinuity with a hole."
+   ],
+   "wc-math12-cad-v3-177": [
+    "judge: Diagram incorrectly plots functions of x and includes irrelevant roots label instead of parametric curves."
+   ],
+   "wc-math12-cad-v3-178": [
+    "judge: The diagram incorrectly plots standard cartesian functions instead of parametric curves as specified by the card."
+   ],
+   "wc-math12-cad-v3-180": [
+    "judge: Missing point (0.3, 3.333) and vertical asymptote behavior visualization."
+   ],
+   "wc-math12-cad-v3-186": [
+    "judge: The diagram lacks the specific point (0.2, 5) and coordinate markers mentioned in the card."
+   ],
+   "wc-math12-cad-v3-187": [
+    "judge: The axes and curve are incorrectly positioned; it shows the fourth quadrant instead of the third quadrant."
+   ],
+   "wc-math12-cad-v3-192": [
+    "duplicate figure"
+   ],
+   "wc-math12-cad-v3-193": [
+    "graph cannot draw this idea"
+   ]
+  },
+  "stopped": null
  }
 }

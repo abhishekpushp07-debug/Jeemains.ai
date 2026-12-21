@@ -398,8 +398,8 @@ async def offline_unpaid(db, s) -> Optional[str]:
         played = now
     if played > now + 300 or played < now - 7 * 86400:
         return "played_at"
-    if s["user_id"].startswith("g:") and not await db["guests"].find_one({"guest_id": s["user_id"][2:]}, {"_id": 1}):
-        return "unregistered_guest"  # a made-up guest id plays, but only a registered guest (5 a network a day) or an account is paid
+    if s["user_id"].startswith("g:") and not await db["guests"].find_one({"guest_id": s["user_id"][2:], "over_cap": {"$ne": True}}, {"_id": 1}):
+        return "unregistered_guest"  # a made-up or over-cap guest plays, but only a registered guest (5 a network a day) or an account is paid
     day = datetime.fromtimestamp(now + 19800, tz=timezone.utc).strftime("%Y-%m-%d")  # IST day
     if s.get("ip") and await db["rf_sessions"].count_documents({"offline": True, "ip": s["ip"], "paid_day": day}) >= OFFLINE_PAID_PER_IP:
         return "network_cap"

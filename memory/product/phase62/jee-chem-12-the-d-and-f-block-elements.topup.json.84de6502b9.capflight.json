@@ -1,0 +1,217 @@
+{
+"specs": {
+"Cerium(IV) acts as a strong oxidant with an E° (Ce4+/Ce3+) value of +1.74 V.": {
+"family": "graph",
+"x": {
+"label": "Couple",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "E° (V)",
+"min": 0,
+"max": 2
+},
+"bars": [
+{
+"x": 1,
+"y": 1.74,
+"label": "Ce4+/Ce3+"
+}
+],
+"caption": "Standard electrode potential of the Ce4+/Ce3+ couple"
+},
+"Lutetium (Z=71) has configuration [Xe] 4f14 5d1 6s2; the Lu3+ ion is [Xe] 4f14.": {
+"family": "boxes",
+"Z": 71,
+"caption": "Orbital box diagram of Lutetium (Z=71)"
+},
+"Ionic radii versus atomic number (Figure 4.5) show contraction trends for Ln3+ and other ions.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number (Z)",
+"min": 55,
+"max": 75
+},
+"y": {
+"label": "Ionic Radius (pm)",
+"min": 80,
+"max": 110
+},
+"curves": [
+{
+"fn": "180-1.3*x",
+"label": "Ln3+"
+}
+],
+"caption": "Lanthanoid contraction: Ionic radii of Ln3+ ions"
+},
+"Both Mn2+ and Fe3+ ions possess a stable half-filled d5 electronic configuration.": {
+"family": "dconfig",
+"element": "Mn",
+"charge": 2,
+"caption": "Stable half-filled d5 electronic configuration of Mn2+"
+},
+"Ionic radii order (Fig 4.5): V4+ < V3+ < Mn2+ > Fe3+ > Co2+ > Ni2+ < Cu2+.": {
+"family": "graph",
+"x": {
+"label": "Ion Index",
+"min": 0,
+"max": 8
+},
+"y": {
+"label": "Ionic Radius (pm)",
+"min": 50,
+"max": 90
+},
+"points": [
+{
+"x": 1,
+"y": 58,
+"label": "V4+"
+},
+{
+"x": 2,
+"y": 64,
+"label": "V3+"
+},
+{
+"x": 3,
+"y": 83,
+"label": "Mn2+"
+},
+{
+"x": 4,
+"y": 65,
+"label": "Fe3+"
+},
+{
+"x": 5,
+"y": 75,
+"label": "Co2+"
+},
+{
+"x": 6,
+"y": 69,
+"label": "Ni2+"
+},
+{
+"x": 7,
+"y": 73,
+"label": "Cu2+"
+}
+],
+"caption": "Variation of ionic radii for specific transition ions"
+},
+"Nickel (Ni, Z=28) ground state outer electronic configuration is [Ar] 4s2 3d8.": {
+"family": "dconfig",
+"element": "Ni",
+"charge": 0,
+"caption": "Outer electronic configuration of Nickel (Z=28)"
+},
+"Tungsten (W) possesses the highest melting point among transition elements plotted in Figure 4.1.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number",
+"min": 70,
+"max": 78
+},
+"y": {
+"label": "Melting Point (K)",
+"min": 0,
+"max": 4000
+},
+"points": [
+{
+"x": 72,
+"y": 2500,
+"label": "Hf"
+},
+{
+"x": 73,
+"y": 3269,
+"label": "Ta"
+},
+{
+"x": 74,
+"y": 3695,
+"label": "W"
+},
+{
+"x": 75,
+"y": 3453,
+"label": "Re"
+},
+{
+"x": 76,
+"y": 3306,
+"label": "Os"
+}
+],
+"caption": "Tungsten (W) has the highest melting point in the 5d series"
+}
+},
+"report": {
+"template_planned": 19,
+"spec_written": 8,
+"code_ok": 7,
+"judged_ok": 7,
+"ideas": 26,
+"template_coverage_after": 0.269
+},
+"why": {},
+"figplan": {
+"The standard electrode potential (E°) for the Mn2+/Mn couple is -1.2V.": "graph",
+"The standard electrode potential (E°) for the Fe2+/Fe couple is -0.4V.": "graph",
+"The magnetic moment of K4[Mn(CN)6] is 2.2 BM, indicating low-spin configuration.": "magmoment",
+"The magnetic moment of [Fe(H2O)6]2+ is 5.3 BM, indicating high-spin configuration.": "magmoment",
+"Cerium(IV) acts as a strong oxidant with an E° (Ce4+/Ce3+) value of +1.74 V.": "graph",
+"Lutetium (Z=71) has configuration [Xe] 4f14 5d1 6s2; the Lu3+ ion is [Xe] 4f14.": "boxes",
+"Manganese(VI) undergoes disproportionation in acidic solution: 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "concept",
+"High oxidation state oxides: Mn2O7 yields HMnO4; CrO3 yields H2Cr2O7 and H2CrO4 in water.": "concept",
+"Chromite ore fusion: 4 FeCr2O4 + 8 Na2CO3 + 7 O2 → 8 Na2CrO4 + 2 Fe2O3 + 8 CO2.": "concept",
+"Ionic radii versus atomic number (Figure 4.5) show contraction trends for Ln3+ and other ions.": "graph",
+"Niobium (Nb) exhibits a body-centred cubic (bcc) lattice structure.": "concept",
+"Molybdenum (Mo) exhibits a body-centred cubic (bcc) lattice structure.": "photo:molybdenum metal",
+"Technetium (Tc) exhibits a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Ruthenium (Ru) exhibits a hexagonal close-packed (hcp) lattice structure.": "photo:ruthenium crystals",
+"Rhodium (Rh) exhibits a cubic close-packed (ccp) lattice structure.": "photo:rhodium foil",
+"Palladium (Pd) exhibits a cubic close-packed (ccp) lattice structure.": "photo:palladium bar",
+"Silver (Ag) exhibits a cubic close-packed (ccp) lattice structure.": "photo:silver coin",
+"Lanthanum (La) exhibits a hexagonal close-packed (hcp) lattice structure.": "photo:lanthanum metal",
+"Tantalum (Ta) exhibits a body-centred cubic (bcc) lattice structure.": "photo:tantalum metal",
+"Tungsten (W) exhibits a body-centred cubic (bcc) lattice structure.": "photo:tungsten filament",
+"Rhenium (Re) exhibits a hexagonal close-packed (hcp) lattice structure.": "photo:rhenium metal",
+"Osmium (Os) exhibits a hexagonal close-packed (hcp) lattice structure.": "photo:osmium metal",
+"Iridium (Ir) exhibits a cubic close-packed (ccp) lattice structure.": "photo:iridium metal",
+"Platinum (Pt) exhibits a cubic close-packed (ccp) lattice structure.": "photo:platinum crucible",
+"Gold (Au) exhibits a cubic close-packed (ccp) lattice structure.": "photo:gold ingot",
+"Iron (Fe) has a density of 7.8 g cm-3 and enthalpy of atomisation 416 kJ mol-1.": "graph",
+"Nickel (Ni) has a density of 8.9 g cm-3 and enthalpy of atomisation 430 kJ mol-1.": "graph",
+"Copper (Cu) has a density of 8.9 g cm-3 and enthalpy of atomisation 339 kJ mol-1.": "graph",
+"Both Mn2+ and Fe3+ ions possess a stable half-filled d5 electronic configuration.": "dconfig",
+"Titanium and Vanadium form stable halides in multiple oxidation states (TiX2-4, VX2-5; X=F-I).": "concept",
+"Chromium forms halides ranging from CrX2 to CrF6; higher oxidation states require more electronegative halogens.": "concept",
+"Figure 4.4 displays calculated versus observed E° (M2+/M) values across the 3d transition series.": "concept",
+"The Ni2+ ion (3d8 configuration) typically appears green in aqueous solutions and salts.": "photo:nickel salt",
+"The Cu2+ ion (3d9 configuration) typically appears blue in aqueous solutions and hydrated salts.": "photo:copper solution",
+"Ionic radii order (Fig 4.5): V4+ < V3+ < Mn2+ > Fe3+ > Co2+ > Ni2+ < Cu2+.": "graph",
+"Transition metals form complexes such as [Fe(CN)6]3–, [Fe(CN)6]4–, [Cu(NH3)4]2+, and [PtCl4]2–.": "concept",
+"Transition metals form interstitial compounds like TiC, Mn4N, Fe3H, VH0.56, and TiH1.7.": "concept",
+"Nickel (Ni, Z=28) ground state outer electronic configuration is [Ar] 4s2 3d8.": "dconfig",
+"Yttrium (Y, Z=39) ground state outer electronic configuration is [Kr] 5s2 4d1.": "concept",
+"Zirconium (Zr, Z=40) ground state outer electronic configuration is [Kr] 5s2 4d2.": "dconfig",
+"Niobium (Nb, Z=41) exhibits the anomalous outer configuration [Kr] 5s1 4d4.": "concept",
+"Molybdenum (Mo, Z=42) exhibits the anomalous outer configuration [Kr] 5s1 4d5.": "dconfig",
+"Technetium (Tc, Z=43) outer electronic configuration is [Kr] 5s1 4d6.": "concept",
+"Ruthenium (Ru, Z=44) outer electronic configuration is [Kr] 5s1 4d7.": "concept",
+"Rhodium (Rh, Z=45) outer electronic configuration is [Kr] 5s1 4d8.": "concept",
+"Palladium (Pd, Z=46) exhibits the unique outer configuration [Kr] 5s0 4d10.": "concept",
+"Silver (Ag, Z=47) ground state outer electronic configuration is [Kr] 5s1 4d10.": "concept",
+"Lanthanum (La, Z=57) ground state outer electronic configuration is [Xe] 6s2 5d1.": "concept",
+"Hafnium (Hf, Z=72) ground state outer electronic configuration is [Xe] 6s2 5d2.": "dconfig",
+"Platinum (Pt, Z=78) outer electronic configuration is [Xe] 6s1 5d9.": "concept",
+"Gold (Au, Z=79) ground state outer electronic configuration is [Xe] 6s1 5d10.": "concept",
+"Tungsten (W) possesses the highest melting point among transition elements plotted in Figure 4.1.": "graph"
+}
+}

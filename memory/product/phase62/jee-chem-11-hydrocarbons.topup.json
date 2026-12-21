@@ -1,0 +1,1602 @@
+{
+ "plan": {
+  "s05": [
+   "1,2-Dimethylbenzene is commonly known as o-Xylene.",
+   "Benzene is commercially isolated from coal tar."
+  ],
+  "s04": [
+   "Hydrogen atoms in ethyne are attached to sp hybridised carbon atoms.",
+   "Monosodium ethynide forms by reacting ethyne with one equivalent of sodium metal.",
+   "Benzene serves as the starting molecule for dyes, drugs, and benzene derivatives."
+  ],
+  "s03": [
+   "The IUPAC name for CH3–CH2–CH=CH2 is But-1-ene.",
+   "Structure (i) in Problem 9.7 contains 33 sigma bonds and 2 pi bonds.",
+   "Alkenes with the molecular formula C4H8 have three distinct structural isomers.",
+   "C5H10 structural isomers: Pent-1-ene, Pent-2-ene, 2-Methylbut-2-ene, 3-Methylbut-1-ene, and 2-Methylbut-1-ene.",
+   "Cis-but-2-ene possesses a dipole moment of 0.33 Debye.",
+   "Formation of a pi-bond involves lateral overlapping of two unhybridised p-orbitals.",
+   "Dehydrohalogenation rate: iodine > bromine > chlorine (halogens); tertiary > secondary > primary (alkyl groups).",
+   "Ethene is a colourless gas characterized by a faint sweet smell.",
+   "Alkenes are water-insoluble but dissolve in non-polar solvents like benzene or petroleum ether.",
+   "Alkene boiling points increase by 20–30 K for every additional –CH2 group.",
+   "Alkenes add H2 with Ni, Pd, or Pt catalysts to form corresponding alkanes.",
+   "Iodine does not undergo addition reactions with alkenes under normal conditions.",
+   "Reddish orange bromine in CCl4 is decolorized when added to an unsaturation site.",
+   "The discharge of bromine's reddish-orange colour is a standard test for unsaturation.",
+   "The addition of halogens to alkenes proceeds via a cyclic halonium ion intermediate.",
+   "Order of reactivity for hydrogen halide addition to alkenes: HI > HBr > HCl.",
+   "The addition of hydrogen halides (HX) to alkenes is an electrophilic addition reaction.",
+   "Russian chemist Markovnikov established a rule for unsymmetrical alkene addition in 1869.",
+   "Markovnikov rule: Negative addendum part attaches to carbon with fewer hydrogen atoms.",
+   "Secondary carbocations are more stable and form faster than primary carbocations.",
+   "In the addition of HBr to propene, 2-bromopropane is the major product.",
+   "In the presence of peroxide, HBr adds to unsymmetrical alkenes anti to Markovnikov rule.",
+   "The peroxide effect (Kharash effect) is specific to HBr; HCl and HI exclude it.",
+   "Kharash and Mayo observed the peroxide effect in 1933 at the University of Chicago.",
+   "The peroxide effect operates through a free radical chain mechanism.",
+   "In peroxide-mediated addition, the secondary free radical is more stable than the primary.",
+   "The H–Cl bond possesses a bond strength of 430.5 kJ mol–1.",
+   "Iodine free radicals tend to combine into molecules rather than add to double bonds.",
+   "Alkenes react with cold concentrated sulfuric acid to produce alkyl hydrogen sulphates.",
+   "Sulphuric acid addition follows the Markovnikov rule and is an electrophilic addition.",
+   "Baeyer’s reagent is a cold, dilute, aqueous solution of potassium permanganate.",
+   "Reaction of alkenes with Baeyer’s reagent produces vicinal glycols.",
+   "Decolorisation of purple KMnO4 solution serves as a laboratory test for unsaturation.",
+   "Acidic KMnO4 or K2Cr2O7 oxidises alkenes into ketones and/or carboxylic acids.",
+   "But-2-ene reacts with acidic KMnO4 to produce ethanoic acid (CH3COOH).",
+   "Ozonolysis adds O3 to form an ozonide, followed by cleavage with Zn-H2O.",
+   "Ozonolysis is a key method for locating double bond positions in alkenes."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s05",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 4
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 5,
+   "cards": 1
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Reactivity of Hydrogen Halides: HI > HBr > HCl",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: figure 'alkanebp' relates to alkane boiling points, not relevant to alkene addition reactivity."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "curve '150 + 15*x' uses 150 - not in the card's text (plot the card's own equation)",
+  "formula is not an equation",
+  "formula contains words",
+  "formula is not an equation",
+  "formula contains words",
+  "figure shows 1869 ('1869') - not in the card's text",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 33,
+  "agreed": 29,
+  "disputed": 4,
+  "card_wrong": 3,
+  "verifier_wrong": 1,
+  "changed": 3,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Structural Isomers of Pentene (C5H10)",
+    "issues": [
+     "fact: gist claims three straight-chain and two branched isomers; pentene has two straight-chain and three branched structural isomers."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Gist swaps straight-chain and branched counts; there are two straight-chain and three branched isomers.",
+    "changed": [
+     "gist"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Reactivity of Hydrogen Halides: HI > HBr > HCl",
+    "issues": [
+     {
+      "field": "figure",
+      "value": "alkanebp",
+      "kind": "other",
+      "reason": "other: figure 'alkanebp' represents alkane boiling points, which belongs to NCERT section 9.2, not 9.3."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Figure alkanebp is an alkane boiling point figure from section 9.2, not relevant to 9.3 alkene addition.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: figure 'alkanebp' relates to alkane boiling points, not relevant to alkene addition reactivity."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Radical Stability in Anti-Markovnikov Addition",
+    "issues": [
+     "fact: Propene molecular formula is C3H6, not C3H2."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Propene's molecular formula is C3H6, not C3H2.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Iodine Radical Recombination: Failure of Kharash Effect",
+    "issues": [
+     "fact: The value 296.8 kJ/mol is the H-I bond enthalpy, not the I-I bond strength."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "296.8 kJ/mol is H-I bond enthalpy, not I-I; the I₂ recombination value is wrong.",
+    "changed": [
+     "core",
+     "example",
+     "gist",
+     "trap"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 5,
+  "sample_flagged_cards": 3,
+  "full_check": true,
+  "flags": 23
+ },
+ "dupes": [
+  "Acidic Nature of Terminal Alkynes",
+  "Cyclic Polymerization: Ethyne to Benzene",
+  "IUPAC Nomenclature: But-1-ene",
+  "Dipole Moment in Geometrical Isomers",
+  "Markovnikov Rule: HBr Addition to Propene",
+  "The Peroxide Effect: Free Radical Chain Mechanism"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "1,2-Dimethylbenzene is commonly known as o-Xylene",
+   "key": "kit/ed08a97bf3adc654.webp",
+   "pass": true,
+   "why": "Accurately shows o-xylene (1,2-dimethylbenzene) with adjacent methyl groups on the benzene ring.",
+   "round": 1
+  },
+  {
+   "title": "Triple Bond Structure: sp Hybridisation in Ethyne",
+   "key": "kit/0497b94b7c0bbf16.webp",
+   "pass": true,
+   "why": "Accurately depicts the sp hybridisation, linear geometry, and pi orbitals of ethyne.",
+   "round": 1
+  },
+  {
+   "title": "Sigma and Pi Bonds in Polyenes",
+   "key": "kit/8975cb820617ae5c.webp",
+   "pass": true,
+   "why": "Accurately illustrates sigma and pi bonds in ethene with correct orbital overlap.",
+   "round": 1
+  },
+  {
+   "title": "Structural Isomerism in Butene (C₄H₈)",
+   "key": "kit/d629a9eeed4c2f6c.webp",
+   "pass": false,
+   "why": "The diagram is completely empty and lacks any chemical structures or text.",
+   "round": 1
+  },
+  {
+   "title": "Structural Isomers of Pentene (C₅H₁₀)",
+   "key": "kit/c8d4795d7307eed9.webp",
+   "pass": true,
+   "why": "Accurately shows the chemical structure and label for pent-1-ene (C5H10).",
+   "round": 1
+  },
+  {
+   "title": "Orbital Overlap in Carbon Double Bonds",
+   "key": "kit/db58f4239f82f34f.webp",
+   "pass": false,
+   "why": "Orbital overlap is a visual concept, so a text-box flow diagram is inappropriate.",
+   "round": 1
+  },
+  {
+   "title": "Rate of Dehydrohalogenation Reactions",
+   "key": "kit/b034363d6e045344.webp",
+   "pass": true,
+   "why": "Accurately shows relative dehydrohalogenation rates for I > Br > Cl as stated.",
+   "round": 1
+  },
+  {
+   "title": "Physical Properties and Appearance of Alkenes",
+   "key": "kit/be5ebd8a209e295a.webp",
+   "pass": false,
+   "why": "Diagram mentions density which is not in the card text.",
+   "round": 1
+  },
+  {
+   "title": "Electrophilic Addition: Iodine and Alkenes",
+   "key": "kit/a8440387c933da4f.webp",
+   "pass": true,
+   "why": "Accurately shows the unstable vicinal di-iodide product structure with clean labels.",
+   "round": 1
+  },
+  {
+   "title": "Test for Unsaturation: Bromine in CCl₄",
+   "key": "kit/07a1105d488a8cf8.webp",
+   "pass": false,
+   "why": "LaTeX arrow code '\\\\xrightarrow{CCl_4}' rendered literally as plain text due to formatting error.",
+   "round": 1
+  },
+  {
+   "title": "Electrophilic Addition: The Cyclic Halonium Ion",
+   "key": "kit/3af0670e531e552e.webp",
+   "pass": true,
+   "why": "Accurately depicts the cyclic bromonium ion intermediate for ethene bromination with clear labels.",
+   "round": 1
+  },
+  {
+   "title": "Electrophilic Addition of Hydrogen Halides to Alkenes",
+   "key": "kit/4546783c15790e48.webp",
+   "pass": true,
+   "why": "Accurately depicts the electrophilic addition of HBr to ethene yielding bromoethane as specified in the card.",
+   "round": 1
+  },
+  {
+   "title": "Markovnikov's Rule for Unsymmetrical Alkenes",
+   "key": "kit/e7391a037355350c.webp",
+   "pass": false,
+   "why": "Diagram lacks chemical labels or reaction context for Markovnikov's rule beyond propene skeleton.",
+   "round": 1
+  },
+  {
+   "title": "Markovnikov Rule: The Negative Addendum Attachment",
+   "key": "kit/aa47d495c684c322.webp",
+   "pass": true,
+   "why": "Correctly shows the Markovnikov product (2-bromopropane) for propene and HBr addition.",
+   "round": 1
+  },
+  {
+   "title": "Carbocation Stability in Alkene Addition",
+   "key": "kit/c08f66fa33a1d90d.webp",
+   "pass": true,
+   "why": "Accurately represents secondary carbocation structure and stability concept from the card.",
+   "round": 1
+  },
+  {
+   "title": "Peroxide Effect: Anti-Markovnikov Addition",
+   "key": "kit/a61dd7a493165696.webp",
+   "pass": true,
+   "why": "Accurately depicts the anti-Markovnikov addition of HBr to propene producing 1-bromopropane using peroxide.",
+   "round": 1
+  },
+  {
+   "title": "Specificity of Kharash Effect to HBr",
+   "key": "kit/4eec39dbafbf9739.webp",
+   "pass": false,
+   "why": "The image shows only a title, missing the required diagram and bond enthalpy values.",
+   "round": 1
+  },
+  {
+   "title": "Discovery of the Peroxide Effect",
+   "key": "kit/2ff4822734987675.webp",
+   "pass": true,
+   "why": "Valid text flow diagram accurately summarizing the Peroxide Effect history and discovery.",
+   "round": 1
+  },
+  {
+   "title": "Radical Stability in Anti-Markovnikov Addition",
+   "key": "kit/ed8db7cd3bcf25f7.webp",
+   "pass": true,
+   "why": "Clean text-box flow accurately representing the card's non-visual chemical stability concept.",
+   "round": 1
+  },
+  {
+   "title": "H–Cl Bond Strength and the Peroxide Effect",
+   "key": "kit/9983c008abedd138.webp",
+   "pass": false,
+   "why": "Diagram compares H-Cl and H-Br bond enthalpies, but only H-Cl is shown.",
+   "round": 1
+  },
+  {
+   "title": "Iodine Radical Recombination: Failure of Kharash Effect",
+   "key": "kit/fca6d9652933828e.webp",
+   "pass": true,
+   "why": "Accurately depicts iodine radical recombination into I2 molecules as specified on the card.",
+   "round": 1
+  },
+  {
+   "title": "Preparation of Alkyl Hydrogen Sulphates",
+   "key": "kit/a8c4fe5ebe80c4ce.webp",
+   "pass": true,
+   "why": "Accurately shows the chemical structure of ethyl hydrogen sulphate matching the card example.",
+   "round": 1
+  },
+  {
+   "title": "Markovnikov Electrophilic Addition of H₂SO₄",
+   "key": "kit/4ef3b45a61eb4c55.webp",
+   "pass": true,
+   "why": "Clear text-box flow representing Markovnikov addition steps correctly.",
+   "round": 1
+  },
+  {
+   "title": "Baeyer's Reagent: Cold Alkaline KMnO₄",
+   "key": "kit/734a84fbc4a9b2dd.webp",
+   "pass": false,
+   "why": "The text box cuts off mid-sentence (\\",
+   "round": 1
+  },
+  {
+   "title": "Hydroxylation to Vicinal Glycols",
+   "key": "kit/dfbe4e5e5d24827d.webp",
+   "pass": true,
+   "why": "Accurately shows the chemical structure of ethane-1,2-diol resulting from alkene hydroxylation.",
+   "round": 1
+  },
+  {
+   "title": "Ozonolysis of Alkenes: Detecting Double Bonds",
+   "key": "kit/0f446920085d70f0.webp",
+   "pass": false,
+   "why": "Incorrect chemical structure representation; shows wrong bonding for ozone and cleavage products.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 26,
+  "template_planned": 10,
+  "first_pass_ok": 8,
+  "rate": 0.8,
+  "photo_planned": 3,
+  "concept_planned": 13
+ },
+ "photos": [
+  [
+   "Markovnikov's Rule for Unsymmetrical Alkenes",
+   "Markovnikov's_Rule_1.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Ozonolysis of Alkenes: Detecting Double Bonds",
+   "Ozonolysis_of_Alkenes_and_Alkynes",
+   "LibreTexts"
+  ],
+  [
+   "Sigma and Pi Bonds in Polyenes",
+   "Pi_and_sigma_bonds_in_ethylene_molecule.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Carbocation Stability in Alkene Addition",
+   "Trends_in_reactivity_of_substituted_alkenes_based_on_interme",
+   "Wikimedia Commons"
+  ],
+  [
+   "Peroxide Effect: Anti-Markovnikov Addition",
+   "10.08%3A_Anti-Markovnikov_additions_to_alkenes_and_alkynes",
+   "LibreTexts"
+  ],
+  [
+   "Radical Stability in Anti-Markovnikov Addition",
+   "Relative_stability_of_free_radicals2C_followed_by_secondary%",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 12,
+ "import": {
+  "checked": 26,
+  "imported": 24,
+  "added": 24,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-chem11-h-v3-149",
+    "reasons": [
+     "no PYQ counts or statistics"
+    ]
+   },
+   {
+    "id": "wc-chem11-h-v3-157",
+    "reasons": [
+     "duplicate of existing card wc-chem11-h-v3-118"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-chem11-h-v3-148",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s05",
+   "title": "1,2-Dimethylbenzene is commonly known as o-Xylene",
+   "gist": "Benzene with two methyl groups at adjacent positions (1,2) is called ortho-xylene or o-xylene.",
+   "core": "In aromatic nomenclature, the prefix 'ortho' (o-) signifies substituents at the 1,2 or 1,6 positions of the benzene ring. When benzene is substituted with two methyl groups, it is called xylene. There are three positional isomers of xylene: ortho, meta, and para. In o-xylene, the two methyl groups are on neighboring carbon atoms, creating a specific spatial arrangement. All six hydrogen atoms in a bare benzene ring are equivalent, meaning only one monosubstituted product exists, but disubstitution leads to these three distinct isomers. This isomerism is a consequence of the fixed hexagonal geometry of the benzene ring. The term xylene specifically refers to the dimethyl derivatives of benzene.",
+   "example": "For a benzene ring with two methyl groups at 1 and 2, the IUPAC name is 1,2-dimethylbenzene (o-xylene). Placing them at 1 and 3 gives m-xylene (1,3-dimethylbenzene); at 1 and 4 gives p-xylene. Check: the 1,2 pair is adjacent, so it is ortho.",
+   "shortcut": "Use 'o-' for 1,2-positions, 'm-' for 1,3-positions, and 'p-' for 1,4-positions in disubstituted benzenes.",
+   "insight": "Think of the benzene ring as a clock: 12 and 2 o'clock are ortho, 12 and 4 are meta, and 12 and 6 are para.",
+   "trap": "Assuming o-, m-, p- are used for non-disubstituted or non-adjacent-named compounds, or forgetting that 1,2 and 1,6 are the same ortho pair in a symmetric ring.",
+   "ncert": "NCERT Chemistry XI, 9.5 Aromatic Hydrocarbon",
+   "figure": {
+    "key": "kit/ed08a97bf3adc654.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "skeletal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "skeletal",
+     "smiles": "Cc1ccccc1C",
+     "name": "o-Xylene"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-149",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s04",
+   "title": "Triple Bond Structure: sp Hybridisation in Ethyne",
+   "gist": "Ethyne (C₂H₂) features sp hybridised carbons forming a linear geometry with 180° bond angles and a cylindrically symmetrical electron cloud.",
+   "core": "In ethyne, each carbon undergoes sp hybridisation, using two sp orbitals for sigma (σ) bonding and leaving two unhybridised 2p orbitals for pi (π) bonding. One C-C σ bond is formed by head-on sp-sp overlap, while two C-H σ bonds result from sp-1s overlap. The two unhybridised p-orbitals on each carbon are mutually perpendicular and parallel to their counterparts on the other carbon, forming two π bonds via sideways overlap. This results in a triple bond (C≡C) with a very high bond enthalpy of 823 kJ/mol and a short length of 120 pm. The molecule is strictly linear because the sp orbitals are oriented 180° apart to minimise repulsion.",
+   "example": "Consider the energy required to break the C≡C bond in one mole of acetylene. Given the bond enthalpy is 823 kJ/mol, for 2 moles of ethyne, energy = 2 × 823 = 1646 kJ. The distance between the two carbon nuclei is precisely 120 pm, which is shorter than the 133 pm in ethene. Check: 120 pm < 133 pm < 154 pm.",
+   "shortcut": "More s-character (50% in sp) means electrons are closer to the nucleus, leading to shorter bond lengths (120 pm) and stronger bonds than sp² or sp³.",
+   "insight": "The two pi bonds merge to form a cylinder of electron density around the internuclear axis, making the molecule look like a straight rod with a negative sleeve.",
+   "trap": "Assuming all C-H bonds in any alkyne are identical. Only those on the triply bonded carbon have sp character; others are sp² or sp³.",
+   "ncert": "NCERT Chemistry XI, 9.4 Alkynes",
+   "figure": {
+    "key": "kit/0497b94b7c0bbf16.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "sigmapi",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "sigmapi",
+     "molecule": "C2H2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-150",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Sigma and Pi Bonds in Polyenes",
+   "gist": "Alkenes contain one sigma bond and one pi bond per double bond, while all single bonds are sigma.",
+   "core": "A carbon-carbon double bond is a combination of one strong sigma (σ) bond and one weaker pi (π) bond. Sigma bonds result from head-on overlap of sp² hybrid orbitals, while pi bonds form from lateral overlap of unhybridised 2p orbitals. To calculate the total count in a molecule, count every single bond (C-H or C-C) as one σ. Every double bond counts as one σ plus one π. This distinction is vital because pi electrons are loosely held and mobile, making them reactive sites for electrophiles. Bond enthalpy for C=C is 681 kJ/mol, which is less than twice the C-C bond (348 kJ/mol) because the pi component is weaker.",
+   "example": "In 2,8-Dimethyl-3,6-decadiene (C₁₂H₂₂), there are 11 C-C bonds total, of which 2 are double, so 9 single C-C bonds, plus 22 C-H bonds. Total σ bonds = 9 + 2 + 22 = 33 (each double bond contributes one σ). Total π bonds = 2. Check: 33 σ and 2 π.",
+   "shortcut": "σ bonds = (Total Atoms - 1) for open chains. π bonds = number of double bonds.",
+   "insight": "Think of the sigma bond as a sturdy handshake and the pi bond as a weak magnetic attraction between clouds above and below the hands.",
+   "trap": "Forgetting to count the C-H bonds when totaling sigma bonds. Every hydrogen is attached by a sigma bond.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "hydrocarbons/5d4f52428557bcd0.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Unknown author Unknown author · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "Unknown author Unknown author",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pi_and_sigma_bonds_in_ethylene_molecule.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-151",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Structural Isomerism in Butene (C₄H₈)",
+   "gist": "Alkenes with ≥ 4 carbons show chain and position isomerism by varying the carbon skeleton or double bond location.",
+   "core": "Structural isomers share a molecular formula but differ in their connectivity. For C₄H₈, three isomers exist. But-1-ene and but-2-ene are position isomers because the double bond moves from carbon 1 to carbon 2. 2-Methylprop-1-ene is a chain isomer of but-1-ene because the four-carbon straight chain is branched into a three-carbon parent with a methyl group. Ethene and propene do not have structural isomers because there is only one way to arrange their atoms while maintaining the double bond. These isomers have different physical properties like boiling points due to varying surface areas and shapes. Structural isomerism does not account for spatial arrangements.",
+   "example": "C₄H₈ has three structural isomers: 1) CH₂=CH-CH₂-CH₃, 2) CH₃-CH=CH-CH₃, 3) CH₂=C(CH₃)₂. Check: All have exactly 4 carbons and 8 hydrogens.",
+   "shortcut": "To find isomers, first move the double bond along the chain, then try branching the carbon skeleton.",
+   "insight": "It is like building different shapes using the same set of Legos; the pieces are identical, but the final toy looks and behaves differently.",
+   "trap": "Counting cis and trans forms as structural isomers. They are stereoisomers, not structural isomers.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/d629a9eeed4c2f6c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "nodes": [
+      {
+       "id": "1",
+       "label": "C4H8 Isomers"
+      },
+      {
+       "id": "2",
+       "label": "But-1-ene"
+      },
+      {
+       "id": "3",
+       "label": "But-2-ene"
+      },
+      {
+       "id": "4",
+       "label": "2-Methylpropene"
+      }
+     ],
+     "edges": [
+      {
+       "from": "1",
+       "to": "2"
+      },
+      {
+       "from": "1",
+       "to": "3"
+      },
+      {
+       "from": "1",
+       "to": "4"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-152",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Structural Isomers of Pentene (C₅H₁₀)",
+   "gist": "Pentene exhibits five structural isomers, including two straight-chain position isomers and three branched-chain isomers.",
+   "core": "For the formula C₅H₁₀, the diversity of structures increases. The straight-chain forms are pent-1-ene (bond at C1) and pent-2-ene (bond at C2). Beyond these, we introduce branching: 2-methylbut-1-ene, 3-methylbut-1-ene, and 2-methylbut-2-ene. Note that 3-methylbut-2-ene is identical to 2-methylbut-2-ene due to numbering rules. Each isomer possesses the general formula CnH2n, indicating one degree of unsaturation (the double bond). Chain isomers differ in the parent carbon skeleton, while position isomers differ only in where the double bond is located. These structural variations lead to different chemical reactivity in reactions like ozonolysis.",
+   "example": "The 5 isomers: 1. Pent-1-ene, 2. Pent-2-ene, 3. 2-Methylbut-1-ene, 4. 2-Methylbut-2-ene, 5. 3-Methylbut-1-ene. Check: All represent unique IUPAC names for C₅H₁₀.",
+   "shortcut": "Always check for symmetry! 3-methylbut-2-ene is just 2-methylbut-2-ene flipped around.",
+   "insight": "As the carbon count increases, the number of possible structural 'blueprints' grows exponentially.",
+   "trap": "Mistakenly naming 2-ethylprop-1-ene. If you have an ethyl group on C2 of propene, the longest chain becomes 4 carbons.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/c8d4795d7307eed9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "skeletal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "skeletal",
+     "smiles": "CCCC=C",
+     "name": "Pent-1-ene"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-153",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Orbital Overlap in Carbon Double Bonds",
+   "gist": "The C=C bond comprises a σ-bond from sp²-sp² head-on overlap and a π-bond from sideways 2p-2p overlap.",
+   "core": "In ethene, each carbon is sp² hybridised, creating three sp² orbitals in a trigonal planar geometry (120° angles). One sp² orbital from each carbon overlaps head-on to form a strong σ bond (enthalpy ≈ 397 kJ/mol). The remaining unhybridised 2p orbital on each carbon, positioned perpendicular to the molecular plane, undergoes lateral (sideways) overlap to form a π bond (enthalpy ≈ 284 kJ/mol). This sideways overlap is less effective than head-on overlap, making the π bond weaker and more reactive. The double bond length (134 pm) is shorter than a single bond (154 pm). The pi electron cloud exists above and below the plane of the atoms.",
+   "formula": "ΔH_{σ} > ΔH_{π}",
+   "example": "C=C total bond enthalpy = 681 kJ/mol. If σ bond is 397 kJ/mol, then π bond = 681 - 397 = 284 kJ/mol. Check: 284 < 397, confirming the pi bond is weaker.",
+   "shortcut": "Sigma = head-on (strong); Pi = sideways (weak). Double bond = 1 σ + 1 π.",
+   "insight": "The pi bond restricts rotation; trying to twist the carbons would break the lateral overlap of the p-orbitals.",
+   "trap": "Thinking the pi bond is a separate entity that can exist without the sigma bond. The sigma bond always forms first.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/db58f4239f82f34f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Orbital Overlap in Carbon Double Bonds",
+      "ΔHσ > ΔHπ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-154",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Rate of Dehydrohalogenation Reactions",
+   "gist": "The ease of removing HX from alkyl halides follows the order: I > Br > Cl for halogens and Tertiary > Secondary > Primary for alkyl groups.",
+   "core": "Dehydrohalogenation is a β-elimination reaction where an alkyl halide reacts with alcoholic KOH. The base removes a β-hydrogen while the halogen leaves the α-carbon. The rate depends on the C-X bond strength; since C-I is the weakest, iodides react fastest. For the alkyl group, the stability of the transition state or intermediate (often resembling a carbocation or having alkene character) determines the rate. Tertiary alkyl halides form more stable, substituted alkenes (Saytzeff's rule), making them the most reactive. Primary alkyl halides are the slowest to undergo this elimination. This reaction is a standard method to prepare alkenes from monohaloalkanes.",
+   "formula": "R-I > R-Br > R-Cl",
+   "example": "Comparing CH₃CH₂I, CH₃CH₂Br, and CH₃CH₂Cl: Ethyl iodide reacts fastest with alc. KOH. Comparing tert-butyl bromide and n-butyl bromide: tert-butyl reacts faster. Check: I- is a better leaving group than Cl-.",
+   "shortcut": "Better leaving group (I > Br > Cl) and more substituted carbon (3° > 2° > 1°) = Faster Reaction.",
+   "insight": "The C-I bond is like a loose thread on a sweater; it's much easier to pull off than the tight C-Cl thread.",
+   "trap": "Using aqueous KOH instead of alcoholic KOH. Aqueous KOH favors substitution (alcohol formation) over elimination (alkene formation).",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/b034363d6e045344.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "Halogen",
+      "min": 0,
+      "max": 4
+     },
+     "y": {
+      "label": "Relative Rate",
+      "min": 0,
+      "max": 100
+     },
+     "curves": [],
+     "bars": [
+      {
+       "x": 1,
+       "y": 90,
+       "label": "I"
+      },
+      {
+       "x": 2,
+       "y": 50,
+       "label": "Br"
+      },
+      {
+       "x": 3,
+       "y": 20,
+       "label": "Cl"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-155",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Physical Properties and Appearance of Alkenes",
+   "gist": "Alkenes are non-polar molecules whose state changes from gas to liquid to solid as chain length increases.",
+   "core": "Alkenes share many physical traits with alkanes. They are non-polar and insoluble in water but dissolve in organic solvents like benzene. The first three members (ethene, propene, butene) are gases at room temperature. The next fourteen (C5 to C18) are liquids, and higher alkenes are waxy solids. Ethene is unique for its faint sweet odor; all other alkenes are colorless and odorless. Boiling points increase by 20-30 K for every added -CH₂- group due to increased van der Waals forces. Branching decreases the surface area, resulting in lower boiling points for branched isomers compared to straight-chain ones. Their density is lower than water.",
+   "example": "Ethene (C₂H₄) is a gas. Pent-1-ene (C₅H₁₀) is a liquid. Eicos-1-ene (C₂₀H₄₀) is a solid. Boiling point of Pent-1-ene (303 K) is higher than Ethene (171 K). Check: 303 K > 171 K.",
+   "shortcut": "C2-C4: Gas; C5-C18: Liquid; >C18: Solid. BP increases with mass and decreases with branching.",
+   "insight": "The 'sweet smell' of ethene was historically used as an indicator, but most alkenes are as odorless as the alkanes found in natural gas.",
+   "trap": "Assuming alkenes are soluble in water because they are 'unsaturated'. They remain non-polar hydrocarbons and repel water.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/be5ebd8a209e295a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Physical Properties and Appearance of Alkenes",
+      "Their density is lower than water"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-156",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Electrophilic Addition: Iodine and Alkenes",
+   "gist": "Iodine fails to add to alkenes under normal conditions due to its low reactivity and the reversibility of the reaction.",
+   "core": "Alkenes act as nucleophiles due to the presence of loosely held π-electrons in the double bond. They typically undergo electrophilic addition with halogens. While chlorine and bromine react readily to form vicinal dihalides (e.g., C₂H₄Br₂), iodine is the least reactive halogen in this series. The addition of I₂ is generally slow and thermodynamically unfavorable under standard conditions because the resulting vicinal di-iodides are unstable and tend to eliminate I₂ to regenerate the alkene. This behavior contrasts sharply with Br₂, whose decolorization in CCl₄ is a standard test for unsaturation. The reactivity order for halogen addition is Cl₂ > Br₂ > I₂.",
+   "formula": "CH_2=CH_2 + I_2 \\rightleftharpoons ICH_2-CH_2I",
+   "example": "In a laboratory setting, adding 2.54 g of I₂ (0.01 mol) to 0.28 g of ethene gas (0.01 mol) in CCl₄ at 298 K results in negligible product formation. In contrast, 1.60 g of Br₂ would react completely, discharging its reddish-orange color. Check: Iodine remains as I₂ molecules in solution.",
+   "shortcut": "Remember the Halogen Reactivity Trend: F₂ (explosive) > Cl₂ > Br₂ > I₂ (no reaction/reversible).",
+   "insight": "The C-I bond is quite weak and the large size of iodine atoms leads to significant steric repulsion in a vicinal arrangement, making the di-iodide product unstable.",
+   "trap": "Assuming all halogens react identically; students often forget that iodine requires special conditions or fails completely for addition.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/21aec5e961843f8c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Electrophilic Addition: Iodine and Alkenes",
+      "CH₂=CH₂ + I₂ rightleftharpoons ICH2-CH2I",
+      "The reactivity order for halogen addition is Cl₂ > Br₂ > I₂"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-157",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Test for Unsaturation: Bromine in CCl₄",
+   "gist": "Alkenes decolourise the reddish-orange Br₂ in CCl₄ to form colourless vicinal dihalides, serving as a classic test for C=C bonds.",
+   "core": "Alkenes contain a nucleophilic π-cloud that attracts electrophiles. When mixed with bromine dissolved in carbon tetrachloride (CCl₄), the bromine molecule undergoes electrophilic addition across the double bond. This process proceeds via a cyclic halonium ion intermediate to produce a vicinal dihalide, where two bromine atoms attach to adjacent carbons. The reactant bromine has a distinct reddish-orange colour which disappears as the bromine is consumed. This reaction occurs readily at room temperature. It is a specific qualitative test to distinguish unsaturated hydrocarbons like alkenes and alkynes from saturated alkanes. Note that iodine does not typically undergo this addition under standard conditions.",
+   "formula": "CH_2=CH_2 + Br_2 \\xrightarrow{CCl_4} CH_2Br-CH_2Br",
+   "example": "In a lab, 0.1 mol of ethene (C₂H₄) is bubbled through a solution containing 16 g of Br₂ (molar mass 160 g/mol) in CCl₄. Moles of Br₂ = 16/160 = 0.1 mol. Since they react in a 1:1 ratio, all bromine is consumed. Result: The reddish-orange colour completely vanishes. Check: Molar ratio 1:1 holds.",
+   "shortcut": "Red-orange Br₂/CCl₄ turns colourless = Unsaturation (Alkene/Alkyne) present. No colour change = Saturated (Alkane).",
+   "insight": "Think of the double bond as a reservoir of electrons that 'grabs' the bromine atoms, pulling them out of the coloured solution to form a clear liquid.",
+   "trap": "Mistaking the decolourisation for a substitution reaction; in alkanes, Br₂ requires UV light to react and the colour fades much slower.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/07a1105d488a8cf8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Test for Unsaturation: Bromine in CCl₄",
+      "CH₂=CH₂ + Br₂ xrightarrowCCl₄ CH2Br-CH2Br"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-158",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Electrophilic Addition: The Cyclic Halonium Ion",
+   "gist": "Halogen addition to alkenes occurs via a cyclic halonium ion intermediate, leading to vicinal dihalides without carbocation rearrangement.",
+   "core": "Alkenes act as nucleophiles due to loosely held π-electrons. When a halogen like Br₂ approaches, it gets polarized. The π-cloud attacks the electrophilic halogen atom, displacing the other as a halide ion. Instead of a simple carbocation, a cyclic halonium ion (e.g., bromonium ion) forms because the halogen's lone pair back-bonds to the carbon atoms. This three-membered ring prevents free rotation and rearrangement. Subsequently, the remaining halide ion attacks from the backside (anti-addition) to yield a vicinal dihalide. This mechanism explains why bromine water is decolorized, serving as a test for unsaturation. It applies to Cl₂ and Br₂, but I₂ is generally too unreactive for addition under standard conditions.",
+   "example": "In the addition of Br₂ to ethene (C₂H₄), the cyclic bromonium ion intermediate forms and Br⁻ attacks a carbon to give 1,2-dibromoethane. Check: product is a vicinal dihalide.",
+   "shortcut": "Assume anti-addition. The halogen atoms always end up on adjacent carbons (vicinal), never on the same carbon (geminal).",
+   "insight": "The cyclic ion acts like a 'bridge', holding the carbons in place and forcing the second halogen to attack from the opposite side, ensuring specific stereochemistry.",
+   "trap": "Thinking a simple open carbocation forms; this would incorrectly allow for rearrangements that do not occur in halogenation.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/5544f1777927d0df.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Electrophilic Addition: The Cyclic Halonium Ion",
+      "Alkenes act as nucleophiles due to loosely held π-electrons"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-159",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Electrophilic Addition of Hydrogen Halides to Alkenes",
+   "gist": "Alkenes undergo electrophilic addition with HX (HI > HBr > HCl) to form alkyl halides via a carbocation intermediate.",
+   "core": "The carbon-carbon double bond is a site of high electron density due to loosely held π-electrons, acting as a Lewis base. In the addition of hydrogen halides, the H-X bond is polar, and the H+ acts as an electrophile that attacks the π-bond. This step creates a carbocation intermediate, which is then attacked by the nucleophilic halide ion (X-). The reactivity order HI > HBr > HCl follows the decreasing bond strength and increasing acidity. This mechanism converts an unsaturated alkene into a saturated alkyl halide. The reaction is initiated by the electron-deficient reagent seeking the π-cloud.",
+   "formula": "R_2C=CR_2 + HX \\rightarrow R_2CH-CXR_2",
+   "example": "In the addition of HBr to ethene (C₂H₄), the H+ attacks one carbon to form a CH₃-CH₂+ cation. The Br- then binds to the second carbon. Result: CH₃-CH₂Br (Bromoethane). Bond enthalpies: H-Cl (430.5 kJ/mol) vs H-Br (363.7 kJ/mol). Check: 1 pi bond is replaced by 2 sigma bonds.",
+   "shortcut": "Treat the double bond as a nucleophile; add H+ to one carbon and X- to the other.",
+   "insight": "The π-electrons are mobile and sit above/below the plane of the molecule, making them easily accessible to 'electron-loving' reagents.",
+   "trap": "Mistaking the reaction for nucleophilic addition; remember the π-cloud attracts electrophiles, not nucleophiles.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/4546783c15790e48.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "scheme",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "scheme",
+     "reactants": [
+      "C=C",
+      "Br[H]"
+     ],
+     "products": [
+      "CCBr"
+     ],
+     "conditions": "Electrophilic Addition",
+     "arrows": []
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-160",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Markovnikov's Rule for Unsymmetrical Alkenes",
+   "gist": "Established in 1869, this rule predicts the regioselectivity of adding polar molecules to unsymmetrical alkenes like propene.",
+   "core": "When an unsymmetrical reagent like HBr adds to an unsymmetrical alkene, the reaction could theoretically yield two different isomers. Vladimir Markovnikov studied these reactions and formulated a predictive rule based on experimental observations. In molecules like propene, the two carbon atoms involved in the double bond are not equivalent—one is terminal (CH₂) and one is internal (CH). The rule simplifies the complex electronic interactions into a straightforward observational guide. While originally empirical, it is now fundamentally explained by the stability of the intermediate carbocation formed during the rate-determining step. It applies specifically to electrophilic additions.",
+   "example": "Reaction of propene with HCl. Possible products: 2-chloropropane and 1-chloropropane. According to Markovnikov's 1869 study, the hydrogen adds to the terminal carbon. Major product: 2-chloropropane. Check: Number of H on C1=2, on C2=1; H goes to C1.",
+   "shortcut": "'The rich get richer': The carbon with more hydrogens already gets the new hydrogen.",
+   "insight": "The rule is a macroscopic shortcut for microscopic carbocation stability; the reaction path follows the lowest energy barrier.",
+   "trap": "Assuming H adds to the carbon bearing more substituents, instead of the carbon bearing more hydrogens.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "hydrocarbons/6848edc20cc9625f.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Unknown author Unknown author · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Unknown author Unknown author",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Markovnikov%27s_Rule_1.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-161",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Markovnikov Rule: The Negative Addendum Attachment",
+   "gist": "The negative part of the adding molecule (X-) binds to the doubly bonded carbon with the fewest hydrogen atoms.",
+   "core": "In an unsymmetrical addition reaction (like H-Br to propene), the reagent HX splits into a positive part (H) and a negative part (X). Markovnikov's rule states that the negative part (the addendum) preferentially attaches to the carbon atom of the double bond that has the lower number of hydrogen atoms. This happens because the electrophile (H+) first adds to the carbon with more hydrogens to produce the more stable carbocation. Consequently, the nucleophile (X-) must attack the other carbon. This selectivity is crucial for synthesizing specific isomers in industrial and laboratory organic chemistry. The rule holds for addition of H₂O, H₂SO₄, and HX.",
+   "formula": "R-CH=CH_2 + HX \\rightarrow R-CHX-CH_3",
+   "example": "Propene (CH₃-CH=CH₂) reacts with HBr. C1 has 2 H, C2 has 1 H. The negative part (Br-) attaches to C2. Product: 2-bromopropane. Check: C2 is the carbon with fewer hydrogens (1 < 2).",
+   "shortcut": "Negative part goes to the more substituted carbon (the one with fewer H atoms).",
+   "insight": "Steric hindrance and electronic effects make the more substituted carbon the natural home for the larger negative group.",
+   "trap": "Forgetting that this rule reverses in the presence of peroxides for HBr (Kharash effect).",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/7c59b09d04945275.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Markovnikov Rule: The Negative Addendum Attachment",
+      "R-CH=CH₂ + HX → R-CHX-CH₃",
+      "holds for addition of H₂O, H₂SO₄, and HX"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-162",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Carbocation Stability in Alkene Addition",
+   "gist": "Secondary carbocations are more stable than primary ones, dictating the major product in electrophilic additions.",
+   "core": "The mechanism of HBr addition involves the formation of a carbocation. When H+ attacks propene, it can form either a primary carbocation (CH₃-CH₂-CH₂+) or a secondary carbocation (CH₃-CH+-CH₃). The secondary carbocation is more stable due to greater inductive effect and hyperconjugation from two alkyl groups. Because stable intermediates are formed at a faster rate, the reaction proceeds predominantly through the secondary carbocation path. This electronic preference explains why the Markovnikov product dominates. The stability order is tertiary > secondary > primary > methyl. If a more stable carbocation can form via rearrangement, it will occur.",
+   "formula": "2^\\circ \\text{ carbocation} > 1^\\circ \\text{ carbocation}",
+   "example": "In propene + H+, forming (CH₃)₂CH+ (secondary) requires lower activation energy than CH₃CH₂CH₂+ (primary). If the reaction uses 2-methylpropene, a tertiary carbocation forms, which is even more stable. Check: Stability follows the number of R-groups attached to C+.",
+   "shortcut": "Major product comes from the most stable carbocation intermediate.",
+   "insight": "Think of alkyl groups as electron-donors that 'spread' the positive charge, making the ion less 'stressed' and more stable.",
+   "trap": "Thinking that stability means the ion is 'unreactive'; it actually means it forms more easily and survives longer to react.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "hydrocarbons/66739f81053e3669.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Unknown author Unknown author · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "Unknown author Unknown author",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Trends_in_reactivity_of_substituted_alkenes_based_on_intermediate_carbocation_stability.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-163",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Peroxide Effect: Anti-Markovnikov Addition",
+   "gist": "In the presence of peroxides, HBr adds to unsymmetrical alkenes such that Br attaches to the carbon with more hydrogens.",
+   "core": "In 1933, Kharash and Mayo discovered that peroxides flip the regioselectivity of HBr addition to alkenes. Unlike the ionic Markovnikov mechanism, this proceeds via a free radical chain mechanism. The peroxide undergoes homolysis to generate a phenyl (or alkoxy) radical, which then generates a bromine free radical from HBr. This Br radical attacks the double bond to form the more stable secondary free radical. Subsequently, this radical abstracts a hydrogen from HBr, resulting in 1-bromopropane. This 'anti-Markovnikov' orientation occurs because the Br radical adds first, seeking the less hindered or more stable radical position. It only applies to HBr.",
+   "formula": "R-CH=CH_2 + HBr \\xrightarrow{peroxide} R-CH_2-CH_2Br",
+   "example": "Propene (CH₃CH=CH₂) + HBr in peroxide. The Br radical adds to the terminal CH₂ to form a stable 2° radical. Then H adds to the central carbon. Product: 1-bromopropane. Reacting 0.1 mol propene yields 12.3 g of 1-bromopropane. Check: Major product is 1-bromopropane.",
+   "shortcut": "With peroxide, HBr adds 'backwards': H goes to the C with fewer H atoms, Br goes to the C with more H atoms.",
+   "insight": "The reversal happens because the attacking species changes from a proton (H⁺) in the ionic path to a bromine radical (Br•) in the radical path.",
+   "trap": "Using the peroxide effect for HCl or HI; they always follow Markovnikov's rule regardless of peroxide.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "hydrocarbons/bb5a9f98785881f2.webp",
+    "kind": "owned",
+    "source": "LibreTexts",
+    "credit": "Image: LibreTexts, https://chem.libretexts.org/Courses/SUNY_Potsdam/Book%3A_Organic_Chemistry_I_(Walker)/10%3A_Electrophilic_Addition/10.08%3A_Anti-Markovnikov_additions_to_alkenes_and_alkynes",
+    "licence": "unknown / used with credit",
+    "author": "LibreTexts",
+    "source_url": "https://chem.libretexts.org/Courses/SUNY_Potsdam/Book%3A_Organic_Chemistry_I_(Walker)/10%3A_Electrophilic_Addition/10.08%3A_Anti-Markovnikov_additions_to_alkenes_and_alkynes",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-164",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Specificity of Kharash Effect to HBr",
+   "gist": "The peroxide effect is observed only with HBr. HCl and HI do not show anti-Markovnikov addition even with peroxide.",
+   "core": "The radical mechanism of the peroxide effect requires both propagation steps to be exothermic. For HCl, the H-Cl bond is very strong (430.5 kJ/mol), making the abstraction of hydrogen by the alkyl radical endothermic and slow. For HI, the H-I bond is weak (296.8 kJ/mol), but the iodine atoms formed prefer to combine into I₂ molecules rather than add to the alkene double bond, as the addition step is endothermic. Only HBr (bond strength 363.7 kJ/mol) has the 'Goldilocks' bond energy where both adding the Br radical and subsequent H-abstraction are energetically favorable. Thus, HCl and HI follow Markovnikov's rule under all conditions.",
+   "formula": "\\Delta H_{total} < 0 \\text{ (only for HBr)}",
+   "example": "Consider HBr vs HCl addition to propene with peroxide. HBr yields 1-bromopropane (radical path). HCl yields 2-chloropropane (ionic path) because the radical chain for HCl fails at the H-abstraction step. Check: HCl yields Markovnikov product.",
+   "shortcut": "HBr + Peroxide = Anti-Markovnikov. HCl/HI + Peroxide = Markovnikov.",
+   "insight": "Thermodynamics controls the mechanism; if any step in a chain reaction is significantly endothermic, the chain won't propagate efficiently.",
+   "trap": "Predicting 1-iodopropane when HI is reacted with propene in the presence of benzoyl peroxide.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/4eec39dbafbf9739.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "labels": [
+      "HCl",
+      "HBr",
+      "HI"
+     ],
+     "y_axis": "Bond Energy",
+     "data": [
+      430.5,
+      363.7,
+      296.8
+     ],
+     "caption": "Bond Enthalpies of Hydrogen Halides"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-165",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Discovery of the Peroxide Effect",
+   "gist": "M.S. Kharash and F.R. Mayo described the anti-Markovnikov addition of HBr at the University of Chicago in 1933.",
+   "core": "The history of alkene chemistry was changed in 1933 when Morris Kharash and Frank Mayo at the University of Chicago explained why HBr addition results were often inconsistent in literature. They found that small amounts of organic peroxides, often present as impurities from atmospheric oxidation, triggered a radical mechanism that competed with the standard ionic Markovnikov pathway. Their discovery established the importance of radical chain reactions in organic synthesis. This effect, also called the 'Kharash effect', provided chemists with a method to synthesize primary alkyl bromides from terminal alkenes, which was previously difficult. This discovery highlighted how sensitive organic reactions can be to trace impurities.",
+   "example": "Before 1933, HBr + Allyl bromide sometimes gave 1,2-dibromide and sometimes 1,3-dibromide. Kharash and Mayo proved that 1,3-dibromide (anti-Markovnikov) was due to peroxide impurities. Check: 1933 Chicago.",
+   "shortcut": "Kharash Effect = Peroxide Effect = Radical Addition of HBr.",
+   "insight": "Like many great discoveries, this solved a long-standing mystery of 'unpredictable' experimental results caused by hidden impurities.",
+   "trap": "Attributing the discovery to Markovnikov; he only described the ionic 'rule', not the peroxide 'exception'.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/2ff4822734987675.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Discovery of the Peroxide Effect",
+      "The history of alkene chemistry was changed in 1933"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-166",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Radical Stability in Anti-Markovnikov Addition",
+   "gist": "Secondary free radicals are more stable than primary ones, directing the regioselectivity of peroxide-initiated HBr addition.",
+   "core": "In the free radical mechanism of HBr addition, the bromine radical (Br•) attacks the pi-bond. Two intermediate radicals are possible: a primary radical (radical on the terminal carbon) or a secondary radical (radical on the internal carbon). The secondary radical is more stable due to greater hyperconjugation and inductive effects from the alkyl groups. Consequently, it forms faster and predominates as the intermediate. When this secondary radical subsequently abstracts a hydrogen atom from a second HBr molecule, the bromine ends up on the terminal carbon. This stability hierarchy (3° > 2° > 1°) is the fundamental reason for the observed anti-Markovnikov regiochemistry.",
+   "example": "During HBr addition to propene (C₃H₆), the Br• radical attacks. Path A leads to •CH₂-CHBr-CH₃ (1°), Path B leads to CH₃-•CH-CH₂Br (2°). Path B is preferred because the secondary radical has more hyperconjugative structures than the primary one. Check: Major product is 1-bromopropane.",
+   "shortcut": "The radical always forms on the carbon that can better stabilize it (the more substituted one), pushing the Br to the other side.",
+   "insight": "Intermediate stability is like a valley in an energy landscape; the reaction naturally flows toward the deepest 'secondary' valley rather than the shallow 'primary' one.",
+   "trap": "Confusing the location of the radical with the final location of the Bromine; the Br is already attached when the radical stability is decided.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "hydrocarbons/e3049660a36c3c10.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Unknown author Unknown author · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "Unknown author Unknown author",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Relative_stability_of_free_radicals2C_followed_by_secondary%25_2C_and_then_tertiary_are_the_most_stable.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-167",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "H–Cl Bond Strength and the Peroxide Effect",
+   "gist": "The high bond enthalpy of H–Cl (430.5 kJ/mol) prevents it from participating in the peroxide-initiated free radical chain.",
+   "core": "The peroxide effect is exclusive to HBr because of thermodynamic constraints. The H–Cl bond is significantly stronger than the H–Br bond, possessing a bond enthalpy of 430.5 kJ/mol. This energy is too high for a phenyl or alkoxy radical (derived from peroxide) to homolytically cleave the H–Cl bond efficiently under standard reaction conditions. Therefore, the initiation step for forming chlorine radicals fails to occur at a sufficient rate to sustain a chain reaction. Consequently, HCl always undergoes polar electrophilic addition, following the Markovnikov rule even if peroxides are present. This illustrates how bond dissociation energy dictates reaction mechanisms.",
+   "formula": "ΔH_{H-Cl} = 430.5 \\text{ kJ mol}^{-1}",
+   "example": "Compare bond enthalpies: H–Cl = 430.5 kJ/mol vs H–Br = 363.7 kJ/mol. The 66.8 kJ/mol difference makes the H–Cl cleavage endothermic/unfavorable for radical initiation by typical peroxide radicals. Check: HCl gives only Markovnikov product.",
+   "shortcut": "Strong H-Cl bond = No Radicals = No Peroxide Effect.",
+   "insight": "The H-Cl bond is like a reinforced steel cable; the small 'radical' scissors generated by the peroxide aren't strong enough to cut it.",
+   "trap": "Thinking that peroxide has no effect because Cl radicals are unstable; it fails because the H-Cl bond is too strong to break initially.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/d15373bc4c6036dc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "H–Cl Bond Strength and the Peroxide Effect",
+      "ΔHH-Cl = 430.5 kJ mol⁻¹"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-168",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Iodine Radical Recombination: Failure of Kharash Effect",
+   "gist": "Iodine radicals (I•) tend to recombine into I₂ molecules (I–I bond strength about 151 kJ/mol) rather than adding to alkenes.",
+   "core": "While the H–I bond is weak (about 297 kJ/mol) and easily cleaved by peroxide radicals, the peroxide effect still fails for HI. This is because the addition of an iodine radical to an alkene double bond is an endothermic process. Instead of attacking the pi-bond to form a carbon radical, iodine radicals find it energetically more favorable to collide with each other and recombine into diatomic iodine (I₂). The large size and low electronegativity of iodine result in a very weak C–I bond in the potential intermediate, which cannot compensate for the loss of the pi-bond. Thus, HI only reacts via the ionic Markovnikov pathway, and the peroxide effect is not observed for HI under exam conditions.",
+   "example": "I• + I• → I₂ (ΔH ≈ -151 kJ/mol). The alternative, I• + CH₂=CH₂ → •CH₂-CH₂I, is endothermic and does not proceed. Consequently, no chain reaction is established. Check: the I–I bond enthalpy (about 151 kJ/mol) is smaller than H–I (about 297 kJ/mol).",
+   "shortcut": "HI fails peroxide effect because iodine radicals 'prefer' each other over the alkene (Recombination > Addition).",
+   "insight": "Iodine radicals are like social atoms; they would rather pair up with their own kind (I-I) than settle for a weak relationship with a carbon atom.",
+   "trap": "Assuming HI shows the peroxide effect because its H–I bond is weak; the failure is due to I• radicals recombining into I₂ rather than adding to the alkene.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/fca6d9652933828e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "scheme",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "scheme",
+     "reactants": [
+      "[I]",
+      "[I]"
+     ],
+     "products": [
+      "II"
+     ],
+     "conditions": "Recombination",
+     "arrows": []
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-169",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Preparation of Alkyl Hydrogen Sulphates",
+   "gist": "Alkenes react with cold concentrated sulfuric acid via electrophilic addition to form alkyl hydrogen sulphates (R-OSO₃H).",
+   "core": "When an alkene is treated with cold, concentrated sulfuric acid, it undergoes an addition reaction. The pi-bond acts as a nucleophile, attacking a proton from the acid to form a carbocation intermediate. The resulting bisulphate ion (HSO₄⁻) then acts as a nucleophile, attacking the carbocation to form an alkyl hydrogen sulphate. These compounds are important intermediates because they can be hydrolyzed by boiling with water to produce alcohols. The reaction is an example of the general reactivity of alkenes toward strong protic acids. It specifically requires cold conditions to avoid subsequent dehydration or polymerisation.",
+   "example": "Ethene (CH₂=CH₂) reacts with cold conc. H₂SO₄. Step 1: CH₂=CH₂ + H⁺ → CH₃-CH₂⁺. Step 2: CH₃-CH₂⁺ + OSO₃H⁻ → CH₃-CH₂-OSO₃H. Check: The product is ethyl hydrogen sulphate.",
+   "shortcut": "Alkene + Cold H₂SO₄ → Alkyl Hydrogen Sulphate. This is essentially 'hydration in disguise'.",
+   "insight": "The alkene 'swallows' the acid whole, inserting the H and OSO₃H across the double bond, creating a water-soluble salt-like intermediate.",
+   "trap": "Confusing alkyl hydrogen sulphates with dialkyl sulphates or sulfonates; ensure the HSO₄ group is attached via oxygen.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/a8c4fe5ebe80c4ce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "skeletal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "skeletal",
+     "smiles": "CCOS(=O)(=O)O",
+     "name": "Ethyl hydrogen sulphate"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-170",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Markovnikov Electrophilic Addition of H₂SO₄",
+   "gist": "The addition of H₂SO₄ to unsymmetrical alkenes follows Markovnikov's rule, proceeding through the most stable carbocation.",
+   "core": "The reaction between unsymmetrical alkenes and cold concentrated sulfuric acid is an electrophilic addition. According to Markovnikov's rule, the electrophilic part (H⁺) adds to the carbon with more hydrogen atoms, while the nucleophilic part (HSO₄⁻) attaches to the carbon with fewer hydrogen atoms. This happens because the protonation step leads to the formation of a more stable carbocation (e.g., secondary over primary). The negatively charged bisulphate ion then binds to this stable positive center. This regioselectivity is crucial for synthesizing specific alcohols via subsequent hydrolysis, ensuring the -OH group ends up on the more substituted carbon.",
+   "example": "Propene (CH₃-CH=CH₂) + H₂SO₄. H⁺ adds to C1 to form the secondary carbocation CH₃-CH⁺-CH₃. HSO₄⁻ then adds to C2. Check: Product is isopropyl hydrogen sulphate (2-propyl hydrogen sulphate).",
+   "shortcut": "Rich get richer: The carbon with more hydrogens gets the H⁺, the other gets the OSO₃H.",
+   "insight": "The double bond acts as a 'trap' for protons, but it only springs open in a way that leaves the remaining positive charge in the most comfortable (substituted) spot.",
+   "trap": "Adding the HSO₄ group to the terminal carbon in unsymmetrical alkenes like propene.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/4ef3b45a61eb4c55.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Markovnikov Electrophilic Addition of H₂SO₄",
+      "proceeding through the most stable carbocation"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-171",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Baeyer's Reagent: Cold Alkaline KMnO₄",
+   "gist": "Baeyer's reagent is a cold, dilute, aqueous solution of potassium permanganate used to test for unsaturation.",
+   "core": "In organic chemistry, Baeyer's reagent serves as a classic qualitative test for the presence of double or triple bonds. It consists of a cold, dilute (approx. 1%), aqueous solution of potassium permanganate (KMnO₄), which is typically slightly alkaline. When added to an alkene, the deep purple color of the permanganate ion disappears, and a brown precipitate of manganese dioxide (MnO₂) forms. This decolorization signifies that the KMnO₄ has oxidized the hydrocarbon. Because alkanes do not react with Baeyer's reagent under these mild conditions, it is a definitive way to distinguish saturated from unsaturated compounds in the lab.",
+   "example": "A purple solution of 1% KMnO₄ is added to a test tube containing hex-1-ene. After shaking, the purple color vanishes and brown MnO₂ sludge appears. Check: Positive test for unsaturation.",
+   "shortcut": "Purple KMnO₄ + Alkene → Purple color disappears (Brown ppt). Saturated compounds = Color remains purple.",
+   "insight": "Baeyer's reagent is like a 'color-coded' oxygen delivery system that only dumps its cargo when it hits a high-energy double bond.",
+   "trap": "Using hot or concentrated KMnO₄; this causes oxidative cleavage (breaking the C-C bond) instead of simple hydroxylation.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/734a84fbc4a9b2dd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Baeyer's Reagent: Cold Alkaline KMnO₄",
+      "Baeyer's reagent is a cold"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-172",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Hydroxylation to Vicinal Glycols",
+   "gist": "Alkenes react with Baeyer's reagent to produce vicinal glycols via the addition of two hydroxyl groups across the double bond.",
+   "core": "The reaction of an alkene with cold, dilute KMnO₄ (Baeyer's reagent) results in syn-hydroxylation. Two hydroxyl (-OH) groups are added to the two adjacent carbon atoms of the double bond, converting the alkene into a vicinal glycol (or 1,2-diol). Mechanistically, this involves the formation of a cyclic permanganate ester intermediate, which explains why both oxygens add to the same face of the alkene. This reaction is a mild oxidation; it increases the oxygen content of the molecule without breaking the carbon-carbon sigma bond. The stoichiometry involves the reduction of Mn(+7) in KMnO₄ to Mn(+4) in MnO₂.",
+   "example": "Ethene (CH₂=CH₂) reacts with H₂O and [O] from cold KMnO₄. The pi-bond breaks and an -OH group attaches to each carbon. Check: The product is Ethane-1,2-diol (Ethylene glycol), HO-CH₂-CH₂-OH.",
+   "shortcut": "Alkene + Baeyer's → Diol. Just replace the C=C with C(OH)-C(OH).",
+   "insight": "This is like adding 'moisture' to a double bond; the reagent provides two hydroxyl 'anchors' that turn a water-insoluble gas into a water-soluble glycol.",
+   "trap": "Forgetting that both OH groups add to adjacent carbons; they are 'vicinal' (neighbors), not on the same carbon.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "kit/dfbe4e5e5d24827d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "skeletal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "skeletal",
+     "smiles": "OCCO",
+     "name": "Ethane-1,2-diol"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem11-h-v3-173",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-hydrocarbons",
+   "subtopic_id": "jee-chem-11-hydrocarbons-s03",
+   "title": "Ozonolysis of Alkenes: Detecting Double Bonds",
+   "gist": "Ozone adds to alkenes forming ozonides, which cleave with Zn and water to produce carbonyl compounds (aldehydes or ketones).",
+   "core": "Ozonolysis is a two-step process used to locate the position of unsaturation in a molecule. In the first step, ozone (O₃) adds across the C=C double bond to form a cyclic intermediate called an ozonide. In the second step, the ozonide is reduced using zinc dust and water (reductive cleavage). This breaks the molecule at the original double bond site, replacing the C=C with two C=O groups. If a carbon in the double bond is attached to a hydrogen, an aldehyde forms; otherwise, a ketone is produced. The zinc prevents further oxidation of aldehydes to carboxylic acids by reacting with H₂O₂. The reaction fails for alkanes as they lack pi electrons.",
+   "formula": "R_2C=CR_2 → R_2C=O + O=CR_2",
+   "example": "Propene (CH₃-CH=CH₂) reacts with O₃ then Zn/H₂O. The C=C bond breaks. The CH₃-CH fragment becomes Ethanal (CH₃CHO) and the =CH₂ fragment becomes Methanal (HCHO). \nCheck: Total carbons (3) in products equals carbons in propene.",
+   "shortcut": "Cut the C=C bond completely and place an oxygen atom on each of the two broken ends to get the final carbonyl products.",
+   "insight": "Think of ozone as a molecular pair of scissors that specifically cuts the double bond and caps the 'raw' edges with oxygen atoms.",
+   "trap": "Forgetting the zinc (Zn) in the second step, which would lead to the formation of carboxylic acids instead of aldehydes.",
+   "ncert": "NCERT Chemistry XI, 9.3 Alkenes",
+   "figure": {
+    "key": "hydrocarbons/c4ee339be16f2c46.webp",
+    "kind": "owned",
+    "source": "LibreTexts",
+    "credit": "Image: LibreTexts, https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkenes/Reactivity_of_Alkenes/Ozonolysis_of_Alkenes_and_Alkynes",
+    "licence": "unknown / used with credit",
+    "author": "LibreTexts",
+    "source_url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkenes/Reactivity_of_Alkenes/Ozonolysis_of_Alkenes_and_Alkynes",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-chem11-h-v3-148": {
+   "family": "skeletal",
+   "smiles": "Cc1ccccc1C",
+   "name": "o-Xylene"
+  },
+  "wc-chem11-h-v3-149": {
+   "family": "sigmapi",
+   "molecule": "C2H2"
+  },
+  "wc-chem11-h-v3-150": {
+   "family": "photo"
+  },
+  "wc-chem11-h-v3-151": {
+   "family": "tree",
+   "nodes": [
+    {
+     "id": "1",
+     "label": "C4H8 Isomers"
+    },
+    {
+     "id": "2",
+     "label": "But-1-ene"
+    },
+    {
+     "id": "3",
+     "label": "But-2-ene"
+    },
+    {
+     "id": "4",
+     "label": "2-Methylpropene"
+    }
+   ],
+   "edges": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "1",
+     "to": "3"
+    },
+    {
+     "from": "1",
+     "to": "4"
+    }
+   ]
+  },
+  "wc-chem11-h-v3-152": {
+   "family": "skeletal",
+   "smiles": "CCCC=C",
+   "name": "Pent-1-ene"
+  },
+  "wc-chem11-h-v3-153": {
+   "family": "flow",
+   "steps": [
+    "Orbital Overlap in Carbon Double Bonds",
+    "ΔHσ > ΔHπ"
+   ]
+  },
+  "wc-chem11-h-v3-154": {
+   "family": "graph",
+   "x": {
+    "label": "Halogen",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "Relative Rate",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [],
+   "bars": [
+    {
+     "x": 1,
+     "y": 90,
+     "label": "I"
+    },
+    {
+     "x": 2,
+     "y": 50,
+     "label": "Br"
+    },
+    {
+     "x": 3,
+     "y": 20,
+     "label": "Cl"
+    }
+   ]
+  },
+  "wc-chem11-h-v3-155": {
+   "family": "flow",
+   "steps": [
+    "Physical Properties and Appearance of Alkenes",
+    "Their density is lower than water"
+   ]
+  },
+  "wc-chem11-h-v3-156": {
+   "family": "flow",
+   "steps": [
+    "Electrophilic Addition: Iodine and Alkenes",
+    "CH₂=CH₂ + I₂ rightleftharpoons ICH2-CH2I",
+    "The reactivity order for halogen addition is Cl₂ > Br₂ > I₂"
+   ]
+  },
+  "wc-chem11-h-v3-157": {
+   "family": "flow",
+   "steps": [
+    "Test for Unsaturation: Bromine in CCl₄",
+    "CH₂=CH₂ + Br₂ xrightarrowCCl₄ CH2Br-CH2Br"
+   ]
+  },
+  "wc-chem11-h-v3-158": {
+   "family": "flow",
+   "steps": [
+    "Electrophilic Addition: The Cyclic Halonium Ion",
+    "Alkenes act as nucleophiles due to loosely held π-electrons"
+   ]
+  },
+  "wc-chem11-h-v3-159": {
+   "family": "scheme",
+   "reactants": [
+    "C=C",
+    "Br[H]"
+   ],
+   "products": [
+    "CCBr"
+   ],
+   "conditions": "Electrophilic Addition",
+   "arrows": []
+  },
+  "wc-chem11-h-v3-160": {
+   "family": "photo"
+  },
+  "wc-chem11-h-v3-161": {
+   "family": "flow",
+   "steps": [
+    "Markovnikov Rule: The Negative Addendum Attachment",
+    "R-CH=CH₂ + HX → R-CHX-CH₃",
+    "holds for addition of H₂O, H₂SO₄, and HX"
+   ]
+  },
+  "wc-chem11-h-v3-162": {
+   "family": "photo"
+  },
+  "wc-chem11-h-v3-163": {
+   "family": "photo"
+  },
+  "wc-chem11-h-v3-164": {
+   "family": "compare",
+   "labels": [
+    "HCl",
+    "HBr",
+    "HI"
+   ],
+   "y_axis": "Bond Energy",
+   "data": [
+    430.5,
+    363.7,
+    296.8
+   ],
+   "caption": "Bond Enthalpies of Hydrogen Halides"
+  },
+  "wc-chem11-h-v3-165": {
+   "family": "flow",
+   "steps": [
+    "Discovery of the Peroxide Effect",
+    "The history of alkene chemistry was changed in 1933"
+   ]
+  },
+  "wc-chem11-h-v3-166": {
+   "family": "photo"
+  },
+  "wc-chem11-h-v3-167": {
+   "family": "flow",
+   "steps": [
+    "H–Cl Bond Strength and the Peroxide Effect",
+    "ΔHH-Cl = 430.5 kJ mol⁻¹"
+   ]
+  },
+  "wc-chem11-h-v3-168": {
+   "family": "scheme",
+   "reactants": [
+    "[I]",
+    "[I]"
+   ],
+   "products": [
+    "II"
+   ],
+   "conditions": "Recombination",
+   "arrows": []
+  },
+  "wc-chem11-h-v3-169": {
+   "family": "skeletal",
+   "smiles": "CCOS(=O)(=O)O",
+   "name": "Ethyl hydrogen sulphate"
+  },
+  "wc-chem11-h-v3-170": {
+   "family": "flow",
+   "steps": [
+    "Markovnikov Electrophilic Addition of H₂SO₄",
+    "proceeding through the most stable carbocation"
+   ]
+  },
+  "wc-chem11-h-v3-171": {
+   "family": "flow",
+   "steps": [
+    "Baeyer's Reagent: Cold Alkaline KMnO₄",
+    "Baeyer's reagent is a cold"
+   ]
+  },
+  "wc-chem11-h-v3-172": {
+   "family": "skeletal",
+   "smiles": "OCCO",
+   "name": "Ethane-1,2-diol"
+  },
+  "wc-chem11-h-v3-173": {
+   "family": "photo"
+  }
+ }
+}

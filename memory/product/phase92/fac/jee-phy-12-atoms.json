@@ -1,0 +1,2106 @@
+{
+ "at": "2026-12-21T07:53:13.012779+00:00",
+ "chapter": "jee-phy-12-atoms",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-atoms",
+  "cards": 75,
+  "clusters": 70,
+  "skipped_by_model": 0,
+  "traps": 1,
+  "traps_verified": 2,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Target: thin gold foil [entailed]: The source card mentions 'thin metal foil' but not 'gold'.",
+   "Source: Bis­muth-214 [this_anchor]: Bismuth-214 is the experimental source, not a property of alphas.",
+   "K = 5.5 MeV [this_anchor]: 5.5 MeV is the experimental energy, not a general alpha property.",
+   "θ ≈ 180° for b ≈ 0 [this_anchor]: Defines behavior in terms of impact parameter b.",
+   "e⁻ are too light to scatter [this_anchor]: Specifically describes the alpha-electron interaction.",
+   "Not de­flect­ed by e⁻ [this_anchor]: Better placed under the specific collision anchor.",
+   "cot(θ/2) = 1 → θ = 90° [teaches]: Pure mathematical trigonometric identity, teaches no physics.",
+   "Atom is 10⁴–10⁵ larger [this_anchor]: Specific ratio has its own dedicated anchor",
+   "N(θ) ∝ Z² [teaches]: Pure restatement of part of the anchor",
+   "N(θ) ∝ 1/K² [teaches]: Pure restatement of part of the anchor",
+   "N(θ) ∝ 1/v⁴ [teaches]: Pure substitution step using K proportional to v²",
+   "Atom is mostly empty space [this_anchor]: Better placed under dedicated empty space anchor",
+   "flight = frev­o­lu­tion [correct/teaches]: False in QM; classical prediction only, needs context to teach",
+   "Pre­dict­ed chirp not seen [this_anchor]: Chirp relates to the classical spiral collapse, not just the formula",
+   "1 in 8000 rebound [this_anchor]: Historical experimental stat, better under the experiment anchor",
+   "b = 0 for θ = 180° [this_anchor]: Describes impact parameter b, better under its own anchor",
+   "Atom radius ≈ 10⁻¹⁰ m [this_anchor]: Specific size is better placed under the size comparison anchor",
+   "Nucleus radius ≈ 10⁻¹⁵ m [this_anchor]: Specific nucleus size is better under the dedicated size anchor",
+   "Fails for multi-e⁻ atoms [correct]: Multi-electron atoms DO have stationary states in standard QM",
+   "H ground state: −13.6 eV [this_anchor]: Specific energy value belongs under the energy formula anchor",
+   "n must start from 1 [this_anchor]: Applies generally to principal quantum number",
+   "L = nh/(2π) [this_anchor]: Belongs to angular momentum anchor",
+   "E < 0 means bound state [teaches]: Literal restatement of the anchor",
+   "States n > 1 are excited [this_anchor]: Defines states, better placed under the energy level formula.",
+   "Radius r ∝ n² [this_anchor]: Relates to orbital radius, not the transition energy.",
+   "n=2 is 1st excited state [this_anchor]: Nomenclature of energy levels belongs under energy level formula.",
+   "Distinct lines = n(n−1)/2 [this_anchor]: Counts lines in a spectrum, better under Emission Spectra.",
+   "In­ten­si­ties vary in spectra [this_anchor]: General observation about spectra, not the formula."
+  ],
+  "lint_examples": [
+   "Found via gas dis­charge: label_tile",
+   "Rays in­de­pen­dent of gas type: label_tile",
+   "ANCHOR Σ q = qpos + qneg = 0: worked_calc",
+   "Con­tin­u­ous positive mass: label_tile",
+   "ANCHOR 1/λ = R(1/2² − 1/n²): worked_calc",
+   "Uses helium nuclei: label_tile",
+   "Per­formed in vacuum: label_tile",
+   "Blocks un­want­ed radiation: label_tile",
+   "Ensures single col­li­sions: label_tile",
+   "Assumes point-like nucleus: label_tile",
+   "Fails at strong nuclear range: label_tile",
+   "Due to Coulomb re­pul­sion: label_tile",
+   "ANCHOR mv²/r = 1/(4πε₀) e²/r²: worked_calc",
+   "ANCHOR F = (1/(4πε₀)) 2Ze²/r²: worked_calc",
+   "ANCHOR d = 1/(4πε₀) 2Ze²/K: worked_calc",
+   "Blurs large-an­gle hits: label_tile",
+   "El­e­ments change in decay: label_tile",
+   "ac emits EM radiation: label_tile",
+   "Radiates con­tin­u­ous spec­trum: label_tile",
+   "a triggers EM waves: label_tile",
+   "Bright lines, dark back­ground: label_tile",
+   "Gas at low pressure: label_tile",
+   "Lines show identical position: label_tile",
+   "dE/dt = 0 in stable orbit: ascii_subscript",
+   "ANCHOR mv²/r = 1/(4πε₀) e²/r²: worked_calc",
+   "E₁ = −13.6 eV: ascii_subscript",
+   "Fails for mul­ti­elec­tron atoms: label_tile",
+   "1 eV = 1.6 × 10⁻¹⁹ J: ascii_subscript",
+   "E₁ = −13.6 eV: ascii_subscript",
+   "Gap n=1 to n=2 is 10.2 eV: ascii_subscript",
+   "I.E. = |E(cur­rent)|: abbrev",
+   "Valid for hy­dro­genic atoms: label_tile",
+   "Infinite nucleus mass assumed: label_tile",
+   "Non-rel­a­tivis­tic speed: label_tile",
+   "Res­o­nant waves persist: label_tile",
+   "De­struc­tive in­ter­fer­ence: label_tile",
+   "Fails for neutral Helium: label_tile",
+   "Uses prob­a­bil­i­ty maps: label_tile",
+   "Explains complex atoms: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 27,
+   "anchor_worked_calc": 6,
+   "fact_ascii_subscript": 5,
+   "fact_abbrev": 1
+  },
+  "reject": {
+   "under_2_after_lint": 10,
+   "tile_fit": 4,
+   "under_2_after_gates": 7,
+   "quote_not_verbatim": 8,
+   "verifier_entailed": 1,
+   "under_2_after_verify": 15,
+   "verifier_this_anchor": 20,
+   "verifier_teaches": 6,
+   "verifier_correct": 2
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-a-v3-052",
+    "fact": "flight = frev­o­lu­tion",
+    "quote": "frequency of emitted light should equal the frequency of the electron's revolution",
+    "why": "False in QM; classical prediction only, needs context to teach"
+   },
+   {
+    "card": "wc-phy12-a-v3-062",
+    "fact": "Fails for multi-e⁻ atoms",
+    "quote": "It fails for multi-electron atoms where electron-electron repulsions are significant.",
+    "why": "Multi-electron atoms DO have stationary states in standard QM"
+   }
+  ],
+  "notation": {
+   "changed": 87,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 38,
+  "traps_proposed": 7,
+  "verified_sets": 23,
+  "qa": 0,
+  "accepted_sets": 23,
+  "spent": 0.6088,
+  "ai_calls": 16,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-a-v3-003",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Plum Pudding Model",
+    "level": 20,
+    "why": "First model attempting to explain electron placement and atomic neutrality."
+   },
+   "level": 20,
+   "level_reason": "Standard historical model taught early in atomic physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-003.f1",
+     "text": "Positive charge is uniform",
+     "peek": "Positive charge is distributed uniformly across the entire spherical volume of the atom.",
+     "level": 15,
+     "level_reason": "Key architectural feature of the Thomson model.",
+     "type": "condition",
+     "source_quote": "positive charge of an atom is not concentrated but is distributed uniformly across the entire spherical volume",
+     "source_card_id": "wc-phy12-a-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the positive charge distribution in Thomson's model."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-003.f2",
+     "text": "Elec­trons are em­bed­ded",
+     "peek": "Negatively charged electrons are stuck within this positive 'soup' at specific positions.",
+     "level": 15,
+     "level_reason": "Describes electron arrangement in this model.",
+     "type": "condition",
+     "source_quote": "negatively charged electrons are then stuck within this positive 'soup' at specific positions",
+     "source_card_id": "wc-phy12-a-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states that electrons are embedded in the positive charge."
+     }
+    }
+   ],
+   "lookalike_key": "atomic-models",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-003"
+   ],
+   "source_quotes": [
+    "positive charge of an atom is not concentrated but is distributed uniformly across the entire spherical volume",
+    "negatively charged electrons are then stuck within this positive 'soup' at specific positions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "First model attempting to explain electron placement and atomic neutrality."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-005",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Emission Spectra",
+    "level": 25,
+    "why": "Differentiates between radiation from bulk matter versus isolated atoms."
+   },
+   "level": 25,
+   "level_reason": "Core experimental evidence for quantum theory.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-005.f1",
+     "text": "Solids: con­tin­u­ous spectra",
+     "peek": "Solids, liquids, and high-pressure gases produce a continuous spectrum.",
+     "level": 20,
+     "level_reason": "Identifies conditions for continuous radiation.",
+     "type": "example",
+     "source_quote": "Solids, liquids, and high-pressure gases produce a continuous spectrum where all wavelengths are present",
+     "source_card_id": "wc-phy12-a-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly associates solids with continuous spectra."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-005.f2",
+     "text": "Rarefied gas: discrete lines",
+     "peek": "Low-pressure (rarefied) gases emit light at specific, discrete wavelengths.",
+     "level": 20,
+     "level_reason": "Identifies conditions for line spectra.",
+     "type": "example",
+     "source_quote": "low-pressure (rarefied) gases, when heated or electrically excited, emit light at specific, discrete wavelengths.",
+     "source_card_id": "wc-phy12-a-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly associates rarefied gases with discrete lines."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-005.f3",
+     "text": "Implies quan­tized energy",
+     "peek": "This discreteness is a direct hint that energy levels within an atom are quantized.",
+     "level": 40,
+     "level_reason": "Deducing physical principles from spectral observations.",
+     "type": "consequence",
+     "source_quote": "discreteness is a direct hint that energy levels within an atom are quantized.",
+     "source_card_id": "wc-phy12-a-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Discrete emission lines imply quantized energy levels."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-005"
+   ],
+   "source_quotes": [
+    "Solids, liquids, and high-pressure gases produce a continuous spectrum where all wavelengths are present",
+    "low-pressure (rarefied) gases, when heated or electrically excited, emit light at specific, discrete wavelengths.",
+    "discreteness is a direct hint that energy levels within an atom are quantized."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Differentiates between radiation from bulk matter versus isolated atoms."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-011",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Col­li­ma­tor",
+    "level": 20,
+    "why": "Ensures a well-defined initial direction for particles to accurately measure scattering angles."
+   },
+   "level": 20,
+   "level_reason": "Introductory component of the Geiger-Marsden experiment",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-011.f1",
+     "text": "Lead: high density and Z",
+     "peek": "Lead is used because its high density and high atomic number make it excellent at absorbing alpha radiation",
+     "level": 15,
+     "level_reason": "Basics of experimental setup and material properties",
+     "type": "cause",
+     "source_quote": "Lead is used because its high density and high atomic number make it excellent at absorbing alpha radiation.",
+     "source_card_id": "wc-phy12-a-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical properties that make lead suitable."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-011.f2",
+     "text": "Angular spread α ≈ d/L",
+     "peek": "If a lead collimator has a hole of diameter d and source distance L, the angular spread is α ≈ d/L",
+     "level": 45,
+     "level_reason": "Geometric calculation of beam divergence",
+     "type": "value",
+     "source_quote": "If a lead collimator has a hole of diameter 1 mm and the source is 10 cm away, the angular spread is approximately α ≈ d/L",
+     "source_card_id": "wc-phy12-a-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the angular spread approximation for the collimator."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-011"
+   ],
+   "source_quotes": [
+    "Lead is used because its high density and high atomic number make it excellent at absorbing alpha radiation.",
+    "If a lead collimator has a hole of diameter 1 mm and the source is 10 cm away, the angular spread is approximately α ≈ d/L"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures a well-defined initial direction for particles to accurately measure scattering angles."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-016",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Atomic Empty Space",
+    "level": 15,
+    "why": "Inferred from the fact that most alpha particles suffer no deflection."
+   },
+   "level": 15,
+   "level_reason": "Fundamental concept of the Rutherford model",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-016.f1",
+     "text": "Most α are un­de­flect­ed",
+     "peek": "Most alpha particles pass through the gold foil as if it weren't there, with no measurable deflection",
+     "level": 10,
+     "level_reason": "Primary observation of the experiment",
+     "type": "consequence",
+     "source_quote": "most of alpha particles pass through the gold foil as if it weren't there, suffering no measurable deflection.",
+     "source_card_id": "wc-phy12-a-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the observation that proves empty space."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-016.f2",
+     "text": "Vol Ratio ≈ 10⁻¹⁵",
+     "peek": "The nucleus occupies a tiny fraction of the atomic volume, with a volume ratio of approx 10⁻¹⁵",
+     "level": 55,
+     "level_reason": "Quantitative comparison of atomic and nuclear volumes",
+     "type": "value",
+     "source_quote": "Volume Ratio ≈ (10⁻⁵)³ = 10⁻¹⁵",
+     "source_card_id": "wc-phy12-a-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the volume ratio of nucleus to atom."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-016"
+   ],
+   "source_quotes": [
+    "most of alpha particles pass through the gold foil as if it weren't there, suffering no measurable deflection.",
+    "Volume Ratio ≈ (10⁻⁵)³ = 10⁻¹⁵"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Inferred from the fact that most alpha particles suffer no deflection."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-023",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Ratom ≈ 10⁵ Rnu­cle­us",
+    "level": 20,
+    "why": "Establishes the immense scale difference between atomic and nuclear dimensions."
+   },
+   "level": 20,
+   "level_reason": "Quantitative understanding of atomic empty space is essential for Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-023.f1",
+     "text": "Ratom ≈ 10⁻¹⁰ m",
+     "peek": "The atomic radius is consistently around 10⁻¹⁰ meters (1 Ångström).",
+     "level": 10,
+     "level_reason": "Basic physical constants of the atom.",
+     "type": "value",
+     "source_quote": "the atomic radius is consistently around 10⁻¹⁰ m",
+     "source_card_id": "wc-phy12-a-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the typical atomic radius."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-023.f2",
+     "text": "Rnu­cle­us ≈ 10⁻¹⁵ m",
+     "peek": "Nuclear radii typically measure between 10⁻¹⁵ to 10⁻¹⁴ meters (1 femtometer).",
+     "level": 15,
+     "level_reason": "Basic physical constants of the nucleus.",
+     "type": "value",
+     "source_quote": "General measurements place nuclear radii at 10⁻¹⁵ to 10⁻¹⁴ m",
+     "source_card_id": "wc-phy12-a-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the typical nuclear radius."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-023.f3",
+     "text": "Vatom ≈ 10¹⁵ Vnu­cle­us",
+     "peek": "The volume of the atom is roughly 10¹² to 10¹⁵ times larger than the nuclear volume.",
+     "level": 35,
+     "level_reason": "Application of volume scaling (R³) from linear dimensions.",
+     "type": "consequence",
+     "source_quote": "the volume of the atom is roughly 10¹² to 10¹⁵ times larger than the nuclear volume",
+     "source_card_id": "wc-phy12-a-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the volume ratio implied by the radius ratio."
+     }
+    }
+   ],
+   "lookalike_key": "atomic-scale",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-023",
+    "wc-phy12-a-v3-047"
+   ],
+   "source_quotes": [
+    "the atomic radius is consistently around 10⁻¹⁰ m",
+    "General measurements place nuclear radii at 10⁻¹⁵ to 10⁻¹⁴ m",
+    "the volume of the atom is roughly 10¹² to 10¹⁵ times larger than the nuclear volume"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Establishes the immense scale difference between atomic and nuclear dimensions."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-026",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Alpha Particle (α)",
+    "level": 20,
+    "why": "Defines the properties of the helium nucleus used as a probe in scattering."
+   },
+   "level": 20,
+   "level_reason": "Fundamental characterization of subatomic particles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-026.f1",
+     "text": "m(α) ≈ 4u",
+     "peek": "An alpha particle has the mass of the helium atom, approximately 4 atomic mass units.",
+     "level": 10,
+     "level_reason": "Basic mass property of the alpha particle.",
+     "type": "value",
+     "source_quote": "has the mass of the helium atom",
+     "source_card_id": "wc-phy12-a-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the mass of the alpha particle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-026.f2",
+     "text": "α is Helium nucleus",
+     "peek": "An alpha particle is a nucleus of a helium atom, lacking electrons.",
+     "level": 15,
+     "level_reason": "Identification of the particle species.",
+     "type": "other",
+     "source_quote": "alpha particle is a nucleus of a helium atom",
+     "source_card_id": "wc-phy12-a-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the composition of the alpha particle."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-026"
+   ],
+   "source_quotes": [
+    "has the mass of the helium atom",
+    "alpha particle is a nucleus of a helium atom"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the properties of the helium nucleus used as a probe in scattering."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-029",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Impact Pa­ram­e­ter (b)",
+    "level": 45,
+    "why": "The aiming distance that determines the degree of alpha particle deflection."
+   },
+   "level": 45,
+   "level_reason": "Introduces the spatial geometry of particle scattering.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-029.f1",
+     "text": "b = 0 → θ = 180°",
+     "peek": "For a head-on collision, the impact parameter is zero and the particle rebounds.",
+     "level": 35,
+     "level_reason": "Specific geometric case of backscattering.",
+     "type": "condition",
+     "source_quote": "Small b means the particle is aimed almost directly at the nucleus, leading to strong interaction and large scattering angles.",
+     "source_card_id": "wc-phy12-a-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links impact parameter to scattering angle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-029.f2",
+     "text": "b is initial ⊥ offset",
+     "peek": "b is the perpendicular distance from the nucleus center to the initial velocity vector.",
+     "level": 40,
+     "level_reason": "Precise definition required for scattering calculations.",
+     "type": "other",
+     "source_quote": "perpendicular distance from the nucleus center to the initial velocity vector of the alpha particle",
+     "source_card_id": "wc-phy12-a-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the physical meaning of impact parameter."
+     }
+    }
+   ],
+   "lookalike_key": "scattering-geom",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-029"
+   ],
+   "source_quotes": [
+    "Small b means the particle is aimed almost directly at the nucleus, leading to strong interaction and large scattering angles.",
+    "perpendicular distance from the nucleus center to the initial velocity vector of the alpha particle"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The aiming distance that determines the degree of alpha particle deflection."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-036",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r₀ ∝ Z/K",
+    "level": 40,
+    "why": "Shows how the distance of closest approach scales with the target's atomic number and incident energy."
+   },
+   "level": 40,
+   "level_reason": "Deals with energy conservation and scaling laws in atomic physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-036.f1",
+     "text": "Initially U = 0",
+     "peek": "At large distances, the electrostatic potential energy U is zero.",
+     "level": 20,
+     "level_reason": "Standard reference point for potential energy in scattering.",
+     "type": "condition",
+     "source_quote": "Initially, at large distances, the potential energy U is zero",
+     "source_card_id": "wc-phy12-a-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Initial condition for the energy conservation derivation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-036.f2",
+     "text": "K = 0 at r₀",
+     "peek": "At the distance of closest approach r₀, the particle momentarily stops and kinetic energy is zero.",
+     "level": 25,
+     "level_reason": "Definition of the turning point in a head-on collision.",
+     "type": "condition",
+     "source_quote": "For a head-on collision at the distance of closest approach r₀, the particle stops (K = 0)",
+     "source_card_id": "wc-phy12-a-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Final condition at closest approach."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-036.f3",
+     "text": "Nucleus stays sta­tion­ary",
+     "peek": "In these calculations, the heavy nucleus is assumed to remain at rest.",
+     "level": 55,
+     "level_reason": "Crucial simplification for the JEE level two-body problem.",
+     "type": "condition",
+     "source_quote": "We assume the heavy nucleus remains stationary during the process.",
+     "source_card_id": "wc-phy12-a-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial assumption for the derivation to hold."
+     }
+    }
+   ],
+   "lookalike_key": "closest-approach",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-036"
+   ],
+   "source_quotes": [
+    "Initially, at large distances, the potential energy U is zero",
+    "For a head-on collision at the distance of closest approach r₀, the particle stops (K = 0)",
+    "We assume the heavy nucleus remains stationary during the process."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Shows how the distance of closest approach scales with the target's atomic number and incident energy."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-038",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "r₀ for 5.5 MeV on Au",
+    "level": 50,
+    "why": "Standard numerical value used in JEE to estimate the size of the gold nucleus."
+   },
+   "level": 50,
+   "level_reason": "Focuses on numerical proficiency and real-world atomic dimensions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-038.f1",
+     "text": "r₀ ≈ 4.13 × 10⁻¹⁴ m",
+     "peek": "For a 5.5 MeV alpha particle on gold, the distance of closest approach is ~4.13 × 10⁻¹⁴ m.",
+     "level": 45,
+     "level_reason": "Specific standard value often requested in board exams and JEE Main.",
+     "type": "value",
+     "source_quote": "The calculation yields r₀ ≈ 4.13 × 10⁻¹⁴ m.",
+     "source_card_id": "wc-phy12-a-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific numerical value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-038.f2",
+     "text": "r₀ > actual R(gold)",
+     "peek": "The calculated distance r₀ is significantly larger than the actual gold nuclear radius.",
+     "level": 65,
+     "level_reason": "Requires distinguishing between the theoretical limit and the actual physical size.",
+     "type": "consequence",
+     "source_quote": "These values are significantly larger than the actual gold nuclear radius",
+     "source_card_id": "wc-phy12-a-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches relation to actual radius"
+     }
+    }
+   ],
+   "lookalike_key": "closest-approach",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-038"
+   ],
+   "source_quotes": [
+    "The calculation yields r₀ ≈ 4.13 × 10⁻¹⁴ m.",
+    "These values are significantly larger than the actual gold nuclear radius"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard numerical value used in JEE to estimate the size of the gold nucleus."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-043",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Al­pha-Elec­tron Collision",
+    "level": 60,
+    "why": "Explains why the electron cloud does not contribute to the observed scattering angles."
+   },
+   "level": 60,
+   "level_reason": "Conceptual understanding of relative masses in particle physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-043.f1",
+     "text": "m(e⁻) is 1/7300 of m(α)",
+     "peek": "An electron has approximately 1/7300 the mass of an alpha particle.",
+     "level": 35,
+     "level_reason": "Basic mass ratio critical for collision physics.",
+     "type": "value",
+     "source_quote": "electrons are 1/7300th the mass of an alpha particle",
+     "source_card_id": "wc-phy12-a-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides important mass ratio"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-043.f2",
+     "text": "Max E transfer ≈ 0.05%",
+     "peek": "In a collision with an alpha particle, an electron can only receive ~0.05% of the energy.",
+     "level": 85,
+     "level_reason": "Advanced collision mechanics applied to atomic particles.",
+     "type": "value",
+     "source_quote": "Max energy transfer ≈ 4m₂/m₁ ≈ 4/7300 ≈ 0.05%.",
+     "source_card_id": "wc-phy12-a-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the energy transfer limit"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-043"
+   ],
+   "source_quotes": [
+    "electrons are 1/7300th the mass of an alpha particle",
+    "Max energy transfer ≈ 4m₂/m₁ ≈ 4/7300 ≈ 0.05%."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why the electron cloud does not contribute to the observed scattering angles."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-045",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ruther­ford atomic model",
+    "level": 15,
+    "why": "Rutherford concluded that the mass and positive charge of the atom is concentrated in a small volume called the nucleus."
+   },
+   "level": 15,
+   "level_reason": "Fundamental introduction to nuclear structure in Class 12 physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-045.f1",
+     "text": "Mass is central",
+     "peek": "The mass and positive charge of the atom is concentrated in a small volume called the nucleus",
+     "level": 10,
+     "level_reason": "Core definition of the model",
+     "type": "consequence",
+     "source_quote": "mass and positive charge of the atom is concentrated in a small volume called the nucleus",
+     "source_card_id": "wc-phy12-a-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core conclusion of the model"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-045.f2",
+     "text": "rnucleus ≈ 10⁻¹⁴ to 10⁻¹⁵ m",
+     "peek": "Rutherford estimated the nucleus size at 10⁻¹⁴ to 10⁻¹⁵ m",
+     "level": 20,
+     "level_reason": "Specific empirical scale of the nucleus",
+     "type": "value",
+     "source_quote": "Rutherford estimated the nucleus size at 10⁻¹⁴ to 10⁻¹⁵ m",
+     "source_card_id": "wc-phy12-a-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides numerical estimate for nucleus size"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-045.f3",
+     "text": "Target must be much heavier",
+     "peek": "For a head-on collision to cause a rebound, the target must not move significantly",
+     "level": 35,
+     "level_reason": "Mechanical requirement for rebound observation",
+     "type": "condition",
+     "source_quote": "For a head-on collision to cause a rebound, the target must not move significantly",
+     "source_card_id": "wc-phy12-a-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides condition for reflection"
+     }
+    }
+   ],
+   "lookalike_key": "atomic-models",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-045"
+   ],
+   "source_quotes": [
+    "mass and positive charge of the atom is concentrated in a small volume called the nucleus",
+    "Rutherford estimated the nucleus size at 10⁻¹⁴ to 10⁻¹⁵ m",
+    "For a head-on collision to cause a rebound, the target must not move significantly"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Rutherford concluded that the mass and positive charge of the atom is concentrated in a small volume called the nucleus."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-050",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Spiral collapse",
+    "level": 50,
+    "why": "Continuous energy loss forces the electron to spiral inward, predicting atomic lifespans of mere nanoseconds."
+   },
+   "level": 50,
+   "level_reason": "Nuanced understanding of energy-radius proportionality.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-050.f1",
+     "text": "E = −e²/(8πε₀r)",
+     "peek": "The total mechanical energy E = -e²/(8πε₀r) becomes more negative as radius decreases",
+     "level": 40,
+     "level_reason": "Standard energy formula for hydrogen-like atoms",
+     "type": "symbol",
+     "source_quote": "total mechanical energy E = -e²/(8πε₀r) becomes more negative",
+     "source_card_id": "wc-phy12-a-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the classical energy expression causing collapse"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-050.f2",
+     "text": "r de­creas­es as E falls",
+     "peek": "A more negative energy corresponds to a smaller orbital radius r",
+     "level": 55,
+     "level_reason": "Explains the physical inward movement",
+     "type": "consequence",
+     "source_quote": "more negative energy corresponds to a smaller orbital radius",
+     "source_card_id": "wc-phy12-a-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains mechanism of spiral collapse"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-050"
+   ],
+   "source_quotes": [
+    "total mechanical energy E = -e²/(8πε₀r) becomes more negative",
+    "more negative energy corresponds to a smaller orbital radius"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Continuous energy loss forces the electron to spiral inward, predicting atomic lifespans of mere nanoseconds."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-063",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "mvr = n h/(2π)",
+    "level": 35,
+    "why": "Bohr's quantization condition that restricts electrons to specific allowed orbits."
+   },
+   "level": 35,
+   "level_reason": "Standard JEE formula for angular momentum quantization.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-063.f1",
+     "text": "L is integral multiple of h/(2π)",
+     "peek": "Angular momentum L must be an integer multiple of the reduced Planck constant.",
+     "level": 20,
+     "level_reason": "Statement of the second postulate.",
+     "type": "consequence",
+     "source_quote": "Electrons can only revolve in orbits where their angular momentum (L) is an integral multiple of h/2π.",
+     "source_card_id": "wc-phy12-a-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links mvr formula to angular momentum L concept"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-063.f2",
+     "text": "n must be positive integer",
+     "peek": "The principal quantum number n must be 1, 2, 3... representing the shell number.",
+     "level": 25,
+     "level_reason": "Defines the domain of n.",
+     "type": "condition",
+     "source_quote": "n must be a positive integer (1, 2, 3...) representing the shell number.",
+     "source_card_id": "wc-phy12-a-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives necessary condition for integer n"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-063.f3",
+     "text": "L ∝ n",
+     "peek": "Angular momentum scales linearly with the principal quantum number n.",
+     "level": 35,
+     "level_reason": "Proportionality derived from the formula.",
+     "type": "consequence",
+     "source_quote": "L ∝ n. If n doubles, angular momentum doubles",
+     "source_card_id": "wc-phy12-a-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows dependence of angular momentum on n"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-063.f4",
+     "text": "h = 6.6 × 10⁻³⁴ J·s",
+     "peek": "Planck's constant acts as the fundamental scaling factor for quantization.",
+     "level": 20,
+     "level_reason": "Fundamental constant value.",
+     "type": "value",
+     "source_quote": "Planck's constant h (= 6.6 ×10⁻³⁴ J s) acts as the fundamental scaling factor.",
+     "source_card_id": "wc-phy12-a-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides value of Planck's constant"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-063"
+   ],
+   "source_quotes": [
+    "Electrons can only revolve in orbits where their angular momentum (L) is an integral multiple of h/2π.",
+    "n must be a positive integer (1, 2, 3...) representing the shell number.",
+    "L ∝ n. If n doubles, angular momentum doubles",
+    "Planck's constant h (= 6.6 ×10⁻³⁴ J s) acts as the fundamental scaling factor."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Bohr's quantization condition that restricts electrons to specific allowed orbits."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-067",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vₙ ∝ 1/n",
+    "level": 50,
+    "why": "Describes how the electron's speed decreases as it moves to higher orbits."
+   },
+   "level": 50,
+   "level_reason": "Advanced scaling law often asked in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-067.f1",
+     "text": "vₙ = e² / (2nε₀h)",
+     "peek": "Orbital velocity formula for the nth orbit in the hydrogen atom.",
+     "level": 50,
+     "level_reason": "Explicit velocity formula.",
+     "type": "other",
+     "source_quote": "velocity in the n-th orbit is vₙ = e² / (2nε₀h).",
+     "source_card_id": "wc-phy12-a-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the exact formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-067.f2",
+     "text": "v₁ ≈ c/137",
+     "peek": "Speed in the first orbit is approximately 1/137 of the speed of light.",
+     "level": 65,
+     "level_reason": "Relates atomic speed to fundamental constants.",
+     "type": "value",
+     "source_quote": "Remember v₁ ≈ c/137 (where c is the speed of light).",
+     "source_card_id": "wc-phy12-a-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the practical constant v₁"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-067.f3",
+     "text": "Fastest at n=1",
+     "peek": "The electron moves fastest in the ground state and slows down in outer orbits.",
+     "level": 35,
+     "level_reason": "Conceptual understanding of velocity scaling.",
+     "type": "consequence",
+     "source_quote": "This means the electron moves fastest in the ground state (n=1) and slows down as it moves to higher, outer orbits.",
+     "source_card_id": "wc-phy12-a-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the scaling physical consequence"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-067"
+   ],
+   "source_quotes": [
+    "velocity in the n-th orbit is vₙ = e² / (2nε₀h).",
+    "Remember v₁ ≈ c/137 (where c is the speed of light).",
+    "This means the electron moves fastest in the ground state (n=1) and slows down as it moves to higher, outer orbits."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how the electron's speed decreases as it moves to higher orbits."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-068",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "K = e²/(8πε₀r)",
+    "level": 45,
+    "why": "Defines the kinetic energy of an electron in a circular orbit under Coulomb force."
+   },
+   "level": 45,
+   "level_reason": "Covers energy relations in the Bohr model.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-068.f1",
+     "text": "|E|:|U|:|K| is 1:2:1",
+     "peek": "Magnitudes of Total Energy, Potential Energy, and Kinetic Energy follow a 1:2:1 ratio.",
+     "level": 50,
+     "level_reason": "Crucial ratio for solving JEE energy problems.",
+     "type": "consequence",
+     "source_quote": "Remember the 1:2:1 ratio for magnitudes of |E|:|U|:|K| is 1:2:1",
+     "source_card_id": "wc-phy12-a-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates K to other energy components"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-068.f2",
+     "text": "K must be positive",
+     "peek": "Kinetic energy must always be positive; a negative value is physically impossible.",
+     "level": 25,
+     "level_reason": "Basic physical constraint.",
+     "type": "condition",
+     "source_quote": "K must always be positive; a negative K is physically impossible for a particle.",
+     "source_card_id": "wc-phy12-a-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important constraint on kinetic energy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-068.f3",
+     "text": "E = −K",
+     "peek": "Total energy is exactly equal to the negative of the kinetic energy.",
+     "level": 40,
+     "level_reason": "Virial theorem application in atoms.",
+     "type": "consequence",
+     "source_quote": "This confirms E = -K and E = U/2.",
+     "source_card_id": "wc-phy12-a-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Simple relation between total and kinetic energy"
+     }
+    }
+   ],
+   "lookalike_key": "bohr-mechanics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-068"
+   ],
+   "source_quotes": [
+    "Remember the 1:2:1 ratio for magnitudes of |E|:|U|:|K| is 1:2:1",
+    "K must always be positive; a negative K is physically impossible for a particle.",
+    "This confirms E = -K and E = U/2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the kinetic energy of an electron in a circular orbit under Coulomb force."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-069",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "U = −e²/(4πε₀r)",
+    "level": 30,
+    "why": "Expresses the attractive electrostatic potential energy between the nucleus and electron."
+   },
+   "level": 30,
+   "level_reason": "Basic electrostatic energy concept in atoms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-069.f1",
+     "text": "U is negative",
+     "peek": "The negative sign signifies the electron is trapped in a potential well (bound state).",
+     "level": 20,
+     "level_reason": "Conceptual meaning of negative potential energy.",
+     "type": "consequence",
+     "source_quote": "The negative sign is crucial; it signifies that the electron is trapped in the potential well of the nucleus.",
+     "source_card_id": "wc-phy12-a-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights the sign constraint"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-069.f2",
+     "text": "U = 0 at infinity",
+     "peek": "Potential energy is defined as zero when the electron is infinitely far from the nucleus.",
+     "level": 35,
+     "level_reason": "Defines the reference point for potential energy.",
+     "type": "condition",
+     "source_quote": "Work must be done against this attractive force to move the electron to infinity, where U becomes zero.",
+     "source_card_id": "wc-phy12-a-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the reference point"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-069.f3",
+     "text": "U ∝ −Z/r",
+     "peek": "For hydrogenic atoms, potential energy scales with Z and inversely with r.",
+     "level": 50,
+     "level_reason": "Scaling law for general hydrogenic systems.",
+     "type": "consequence",
+     "source_quote": "For a hydrogenic atom of atomic number Z, the potential energy scales as U ∝ -Z/r.",
+     "source_card_id": "wc-phy12-a-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows scaling with atomic number"
+     }
+    }
+   ],
+   "lookalike_key": "bohr-mechanics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-069"
+   ],
+   "source_quotes": [
+    "The negative sign is crucial; it signifies that the electron is trapped in the potential well of the nucleus.",
+    "Work must be done against this attractive force to move the electron to infinity, where U becomes zero.",
+    "For a hydrogenic atom of atomic number Z, the potential energy scales as U ∝ -Z/r."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Expresses the attractive electrostatic potential energy between the nucleus and electron."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-071",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Eₙ = −(m e⁴)/(8 ε₀² n² h²)",
+    "level": 30,
+    "why": "Defines the discrete energy levels of an electron in a hydrogenic atom based on the Bohr model."
+   },
+   "level": 30,
+   "level_reason": "Standard Class 12 introduction to atomic energy quantization.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-071.f1",
+     "text": "Energy ∝ −1/n²",
+     "peek": "The energy of atomic levels is restricted to discrete values where Eₙ varies as −1/n².",
+     "level": 15,
+     "level_reason": "Basic proportionality from the Bohr energy formula.",
+     "type": "consequence",
+     "source_quote": "Atomic energy is restricted to discrete levels Eₙ ∝ -1/n²",
+     "source_card_id": "wc-phy12-a-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Useful proportionality extraction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-071.f2",
+     "text": "Large n: levels crowd to zero",
+     "peek": "As the principal quantum number n increases, energy levels get closer and approach zero.",
+     "level": 40,
+     "level_reason": "Describes the limit of the energy spectrum.",
+     "type": "consequence",
+     "source_quote": "For very large n, the energy levels crowd together, approaching zero.",
+     "source_card_id": "wc-phy12-a-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains behavior for large n"
+     }
+    }
+   ],
+   "lookalike_key": "bohr-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-071"
+   ],
+   "source_quotes": [
+    "Atomic energy is restricted to discrete levels Eₙ ∝ -1/n²",
+    "For very large n, the energy levels crowd together, approaching zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the discrete energy levels of an electron in a hydrogenic atom based on the Bohr model."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-074",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "E < 0 ⇒ Bound System",
+    "level": 20,
+    "why": "Indicates that the electron is trapped by the nucleus's attractive potential."
+   },
+   "level": 20,
+   "level_reason": "Conceptual prerequisite for understanding energy wells in atoms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-074.f1",
+     "text": "Energy is a scalar",
+     "peek": "The negative sign in energy indicates a bound state, not a vector direction.",
+     "level": 30,
+     "level_reason": "Clarifies common confusion between scalar signs and vector directions.",
+     "type": "other",
+     "source_quote": "Energy is a scalar; the sign only indicates the state of being bound.",
+     "source_card_id": "wc-phy12-a-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies sign is not a vector direction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-074.f2",
+     "text": "E > 0: electron is free",
+     "peek": "Positive total energy means the electron has escaped and possesses kinetic energy.",
+     "level": 25,
+     "level_reason": "Condition for ionization and escape.",
+     "type": "consequence",
+     "source_quote": "If E > 0, the electron is free and possesses leftover kinetic energy.",
+     "source_card_id": "wc-phy12-a-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides contrast for E > 0"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-074"
+   ],
+   "source_quotes": [
+    "Energy is a scalar; the sign only indicates the state of being bound.",
+    "If E > 0, the electron is free and possesses leftover kinetic energy."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Indicates that the electron is trapped by the nucleus's attractive potential."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-079",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "hν = E(high) − E(low)",
+    "level": 45,
+    "why": "Governs the selective absorption of light by atoms in the ground state."
+   },
+   "level": 45,
+   "level_reason": "Conceptual focus on the absorption process and its constraints.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-079.f1",
+     "text": "Requires EXACT energy gap",
+     "peek": "Atoms only absorb photons whose energy precisely matches the electronic energy difference.",
+     "level": 40,
+     "level_reason": "Explains the discrete nature of absorption lines.",
+     "type": "condition",
+     "source_quote": "For absorption to happen, the photon energy hν must exactly equal E(higher) - E(lower).",
+     "source_card_id": "wc-phy12-a-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies a strict condition for absorption transitions."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-079.f2",
+     "text": "Start from n=1 at room temp",
+     "peek": "In typical conditions, hydrogen absorption spectra are limited to the Lyman series.",
+     "level": 55,
+     "level_reason": "Explains why only Lyman lines are typically seen in absorption.",
+     "type": "condition",
+     "source_quote": "Absorption usually starts from the ground state (n=1) at room temperature.",
+     "source_card_id": "wc-phy12-a-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides typical initial state context for absorption."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-079.f3",
+     "text": "Excess energy: no ab­sorp­tion",
+     "peek": "If a photon has energy between gaps, it passes through the atom without interaction.",
+     "level": 50,
+     "level_reason": "Distinguishes atomic absorption from continuous absorption.",
+     "type": "consequence",
+     "source_quote": "If the photon energy is slightly higher or lower, it will not be absorbed",
+     "source_card_id": "wc-phy12-a-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the consequence of mismatching the energy gap."
+     }
+    }
+   ],
+   "lookalike_key": "photon-trans",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-079"
+   ],
+   "source_quotes": [
+    "For absorption to happen, the photon energy hν must exactly equal E(higher) - E(lower).",
+    "Absorption usually starts from the ground state (n=1) at room temperature.",
+    "If the photon energy is slightly higher or lower, it will not be absorbed"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Governs the selective absorption of light by atoms in the ground state."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-080",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "1/λ = R (1/(nf²) − 1/(ni²))",
+    "level": 40,
+    "why": "The standard form for calculating wavelengths of the hydrogen spectral series."
+   },
+   "level": 40,
+   "level_reason": "Core formula for hydrogen spectroscopy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-080.f1",
+     "text": "R unit is m⁻¹",
+     "peek": "The Rydberg constant is measured in reciprocal metres, representing wave number.",
+     "level": 20,
+     "level_reason": "Basic unit check to avoid reciprocal errors.",
+     "type": "unit",
+     "source_quote": "Confusing R's unit: R is in m⁻¹ (waves per metre)",
+     "source_card_id": "wc-phy12-a-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the physical unit of the constant R in formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-080.f2",
+     "text": "1/R ≈ 911 Å",
+     "peek": "The reciprocal of R provides the Lyman series limit wavelength (~91 nm).",
+     "level": 65,
+     "level_reason": "High-speed calculation shortcut for JEE.",
+     "type": "value",
+     "source_quote": "For quick calculations, 1/R ≈ 911 Å (the Lyman series limit wavelength).",
+     "source_card_id": "wc-phy12-a-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful numerical shortcut for the constant."
+     }
+    }
+   ],
+   "lookalike_key": "rydberg-freq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-080"
+   ],
+   "source_quotes": [
+    "Confusing R's unit: R is in m⁻¹ (waves per metre)",
+    "For quick calculations, 1/R ≈ 911 Å (the Lyman series limit wavelength)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The standard form for calculating wavelengths of the hydrogen spectral series."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-081",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "m vₙ rₙ = n h/(2π)",
+    "level": 50,
+    "why": "Bohr's quantization condition explained by de Broglie's matter waves."
+   },
+   "level": 50,
+   "level_reason": "Bridges Bohr's postulates with de Broglie's wave-particle duality.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-081.f1",
+     "text": "2πr = nλ",
+     "peek": "Orbit circumference must be an integral multiple of the de Broglie wavelength.",
+     "level": 35,
+     "level_reason": "The geometric basis for quantization.",
+     "type": "condition",
+     "source_quote": "orbit's circumference is an integral multiple of the de Broglie wavelength λ, such that 2πr = nλ.",
+     "source_card_id": "wc-phy12-a-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the wave resonance condition underlying this formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-081.f2",
+     "text": "L = mvr",
+     "peek": "Angular momentum L for a circular orbit is the product of mass, velocity, and radius.",
+     "level": 15,
+     "level_reason": "Defines the physical quantity being quantized.",
+     "type": "symbol",
+     "source_quote": "Rearranging this gives mvr = n(h/2π), where L = mvr is the angular momentum.",
+     "source_card_id": "wc-phy12-a-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the left hand side of the equation."
+     }
+    }
+   ],
+   "lookalike_key": "wave-quant",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-081"
+   ],
+   "source_quotes": [
+    "orbit's circumference is an integral multiple of the de Broglie wavelength λ, such that 2πr = nλ.",
+    "Rearranging this gives mvr = n(h/2π), where L = mvr is the angular momentum."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Bohr's quantization condition explained by de Broglie's matter waves."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-084",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Lₙ = n h/(2π)",
+    "level": 25,
+    "why": "Defines Bohr's quantization of angular momentum, later justified by de Broglie's wave hypothesis."
+   },
+   "level": 25,
+   "level_reason": "Core postulate of Bohr's model taught early in Class 12 atoms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-084.f1",
+     "text": "Pro­posed by Bohr in 1913",
+     "peek": "Niels Bohr proposed his landmark model in 1913, relying on the empirical success of the Balmer series.",
+     "level": 15,
+     "level_reason": "Historical context and basic association of Bohr with this formula.",
+     "type": "other",
+     "source_quote": "Niels Bohr proposed his landmark model in 1913, relying on the empirical success of the Balmer series",
+     "source_card_id": "wc-phy12-a-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives historical context for the angular momentum postulate."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-084.f2",
+     "text": "Justified by waves in 1923",
+     "peek": "It took a decade for Louis de Broglie (1923) to suggest that particles have wave properties.",
+     "level": 40,
+     "level_reason": "Relates the empirical postulate to its theoretical wave-based foundation.",
+     "type": "cause",
+     "source_quote": "took a decade for Louis de Broglie (1923) to suggest that particles have wave properties",
+     "source_card_id": "wc-phy12-a-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains how the postulate was later physically justified."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-084.f3",
+     "text": "Implies 2πr = nλ",
+     "peek": "Bohr knew it worked for Hydrogen energy levels, but de Broglie showed it meant 2πr = 1λ.",
+     "level": 55,
+     "level_reason": "Connects angular momentum quantization to the requirement for stationary waves.",
+     "type": "consequence",
+     "source_quote": "Bohr knew it worked for Hydrogen energy levels, but de Broglie showed it meant 2πr = 1λ",
+     "source_card_id": "wc-phy12-a-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links the angular momentum rule to its wave equivalent."
+     }
+    }
+   ],
+   "lookalike_key": "bohr-postulates",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-084"
+   ],
+   "source_quotes": [
+    "Niels Bohr proposed his landmark model in 1913, relying on the empirical success of the Balmer series",
+    "took a decade for Louis de Broglie (1923) to suggest that particles have wave properties",
+    "Bohr knew it worked for Hydrogen energy levels, but de Broglie showed it meant 2πr = 1λ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines Bohr's quantization of angular momentum, later justified by de Broglie's wave hypothesis."
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-086",
+   "chapter_id": "jee-phy-12-atoms",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Eₙ = −13.6 Z²/n² eV",
+    "level": 35,
+    "why": "Calculates energy levels for hydrogen-like atoms but has strict limitations."
+   },
+   "level": 35,
+   "level_reason": "Formula application with essential chemical constraints.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-a-v3-086.f1",
+     "text": "Valid for one electron only",
+     "peek": "The Bohr model is restricted to hydrogenic atoms, which possess only one electron.",
+     "level": 25,
+     "level_reason": "Primary constraint students must know before applying the formula.",
+     "type": "condition",
+     "source_quote": "The Bohr model is restricted to hydrogenic atoms, which possess only one electron",
+     "source_card_id": "wc-phy12-a-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a key condition for the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-a-v3-086.f2",
+     "text": "Applies to He⁺ and Li²⁺",
+     "peek": "Bohr model is restricted to hydrogenic atoms, which possess only one electron (e.g., H, He⁺, Li²⁺).",
+     "level": 35,
+     "level_reason": "Specifies valid species beyond just neutral hydrogen.",
+     "type": "example",
+     "source_quote": "restricted to hydrogenic atoms, which possess only one electron (e.g., H, He⁺, Li²⁺)",
+     "source_card_id": "wc-phy12-a-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides standard examples of valid ions."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-a-v3-045",
+      "correction": "Bohr's specific energy formula applies to hydrogenic ions, not the general Rutherford model."
+     }
+    }
+   ],
+   "lookalike_key": "bohr-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-a-v3-086"
+   ],
+   "source_quotes": [
+    "The Bohr model is restricted to hydrogenic atoms, which possess only one electron",
+    "restricted to hydrogenic atoms, which possess only one electron (e.g., H, He⁺, Li²⁺)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates energy levels for hydrogen-like atoms but has strict limitations."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-6b63884f99f6",
+  "at": "2026-12-21T07:53:12.997333+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 23,
+  "imported": 23,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-atoms",
+    "set_count": 23,
+    "content_ceiling": 65,
+    "content_hash": "sha256:0d9a15e33c73611901bde0f0aacc023f6c6d42a75c6e8e42c35b180f4eb721ae"
+   }
+  ],
+  "status": "ok"
+ }
+}

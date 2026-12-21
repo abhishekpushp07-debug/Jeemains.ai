@@ -1,0 +1,258 @@
+{
+"specs": {
+"Example 20: Relations R1 (divisible by 3) and R2 (partition subsets) are equal sets.": {
+"family": "venn",
+"a_title": "R1",
+"b_title": "R2",
+"a": "",
+"both": "(3,3), (3,6), (6,3), (6,6)",
+"b": ""
+},
+"P(X), the power set, is defined as the set containing all possible subsets of X.": {
+"family": "venn",
+"a_title": "Subsets of X",
+"b_title": "Power Set P(X)",
+"a": "",
+"both": "∅, {1}, {2}, {1,2}",
+"b": ""
+},
+"In power set P(X), the subset relation ARB if and only if A⊂B is reflexive.": {
+"family": "venn",
+"a_title": "Set A",
+"b_title": "Set B",
+"a": "",
+"both": "{1}, {2}",
+"b": ""
+},
+"In NCERT Figure 1.2, mapping diagrams f1 and f4 represent one-one (injective) functions.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b",
+"c",
+"d"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+]
+]
+},
+"f:R→R, f(x)=2x is a bijective function, being both one-one and onto.": {
+"family": "fplot",
+"f": "2*x",
+"x": [
+-5,
+5
+]
+},
+"f:N→N defined by f(x)=x+1 (odd x) and f(x)=x-1 (even x) is bijective.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3,
+4
+],
+"B": [
+1,
+2,
+3,
+4
+],
+"pairs": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+3,
+4
+],
+[
+4,
+3
+]
+]
+},
+"For the function f(x)=(x-2)/(x-3), domain A is the set of real numbers excluding 3.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+3,
+"()"
+],
+[
+3,
+"inf",
+"()"
+]
+],
+"inequality": "x ≠ 3"
+},
+"Function f:A→B defined by f(x)=(x-2)/(x-3) maps from domain set A to codomain set B.": {
+"family": "mapping",
+"A": [
+1,
+2,
+4,
+5
+],
+"B": [
+0.5,
+0,
+2,
+1.5
+],
+"pairs": [
+[
+1,
+0.5
+],
+[
+2,
+0
+],
+[
+4,
+2
+],
+[
+5,
+1.5
+]
+]
+},
+"The set of even integers E is the equivalence class containing zero, denoted [0].": {
+"family": "numline",
+"intervals": [
+[
+-4,
+-4,
+"[]"
+],
+[
+-2,
+-2,
+"[]"
+],
+[
+0,
+0,
+"[]"
+],
+[
+2,
+2,
+"[]"
+],
+[
+4,
+4,
+"[]"
+]
+],
+"inequality": "x ∈ [0]"
+},
+"In R={(a,b): a=b-2, b>6} on N, the ordered pair (6,8) belongs to the relation.": {
+"family": "numline",
+"intervals": [
+[
+6,
+"inf",
+"()"
+]
+],
+"inequality": "b > 6"
+}
+},
+"report": {
+"template_planned": 12,
+"spec_written": 12,
+"code_ok": 11,
+"judged_ok": 10,
+"ideas": 36,
+"template_coverage_after": 0.278
+},
+"why": {
+"Subsets {1,3,5,7} (odds) and {2,4,6} (evens) contain elements only related to their own subset.": "Odds and evens are disjoint, should not overlap."
+},
+"figplan": {
+"Example 15: f maps {2..5} to {3..9}, g to {7..15}; gof(2)=7, gof(3)=7, gof(4)=11, gof(5)=11.": "concept",
+"Relation R on ordered pairs (x,y)R(u,v) defined by xv=yu is an equivalence relation.": "concept",
+"Example 20: Relations R1 (divisible by 3) and R2 (partition subsets) are equal sets.": "venn",
+"On {1,2,3}, three relations containing (1,2),(2,3) are reflexive and transitive but not symmetric.": "concept",
+"The sum (f+g) of two one-one functions f and g is not always one-one.": "concept",
+"Functions f:A→B and g:A→B are equal if f(a)=g(a) for every element a in A.": "concept",
+"P(X), the power set, is defined as the set containing all possible subsets of X.": "venn",
+"In power set P(X), the subset relation ARB if and only if A⊂B is reflexive.": "venn",
+"On {1,2,3}, only one relation containing (1,2),(1,3) is reflexive and symmetric but not transitive.": "concept",
+"James Gregory (1636-1675) published the mathematical work 'Vera Circuli et Hyperbolae Quadratura' in 1667.": "photo:antique book",
+"James Gregory defined a function as a quantity obtained through algebraic or other operations.": "concept",
+"G.W. Leibnitz used 'function' in 1673 for quantities varying between points on a curve.": "photo:Leibnitz portrait",
+"In NCERT Figure 1.2, mapping diagrams f1 and f4 represent one-one (injective) functions.": "mapping",
+"In NCERT Figure 1.2, mapping diagrams f3 and f4 represent onto (surjective) functions.": "mapping",
+"f:N→N, f(x)=2x is injective (one-one) but not surjective (onto) as odds lack pre-images.": "fplot",
+"f:R→R, f(x)=2x is a bijective function, being both one-one and onto.": "fplot",
+"f:N→N with f(1)=f(2)=1 and f(x)=x-1 for x>2 is onto but not one-one.": "concept",
+"f:N→N defined by f(x)=x+1 (odd x) and f(x)=x-1 (even x) is bijective.": "mapping",
+"Any onto function mapping a finite set {1,2,3} to itself must also be one-one.": "mapping",
+"For the function f(x)=(x-2)/(x-3), domain A is the set of real numbers excluding 3.": "numline",
+"For f(x)=(x-2)/(x-3), the range (codomain B for onto) is R excluding 1.": "numline",
+"The function f(x)=x^4 is defined with the set of real numbers R as domain/codomain.": "fplot",
+"The linear function f(x)=3x is defined with the set of real numbers R as domain/codomain.": "fplot",
+"Function f:A→B defined by f(x)=(x-2)/(x-3) maps from domain set A to codomain set B.": "mapping",
+"Two objects are related if there exists a recognisable connection or link between them.": "concept",
+"In a boys school, R={(a,b): a is sister of b} is an empty relation.": "concept",
+"Relation of height difference <3m between any two students in school is a universal relation.": "concept",
+"Relations can be represented using the roster method (listing pairs) or the set builder method.": "concept",
+"If L1⊥L2 and L2⊥L3, then L1||L3; perpendicularity is symmetric but not transitive.": "line2d",
+"R={(1,1),(2,2),(3,3),(1,2),(2,3)} on {1,2,3} is reflexive but not symmetric or transitive.": "concept",
+"In the relation '2 divides a-b', all even integers are related to the integer zero.": "concept",
+"In the relation '2 divides a-b', no odd integer is ever related to zero.": "numline",
+"Sets of even integers E and odd integers O are disjoint; Z = E∪O.": "concept",
+"The set of even integers E is the equivalence class containing zero, denoted [0].": "numline",
+"The set of odd integers O is the equivalence class containing one, denoted [1].": "numline",
+"In a partition, all elements within a single subset Ai are related to each other.": "venn",
+"In partitions, no element of Ai is related to any element of Aj if i≠j.": "concept",
+"The intersection of two distinct partitions (equivalence classes) Ai and Aj is always empty.": "venn",
+"Set Z is partitioned into A1 = {x ∈ Z : x is a multiple of 3}.": "concept",
+"Set Z is partitioned into A2 = {x ∈ Z : x - 1 is a multiple of 3}.": "numline",
+"Set Z is partitioned into A3 = {x ∈ Z : x - 2 is a multiple of 3}.": "numline",
+"In {1..7}, R={(a,b): both odd or both even} defines an equivalence relation.": "concept",
+"Subsets {1,3,5,7} (odds) and {2,4,6} (evens) contain elements only related to their own subset.": "concept",
+"No odd integer from {1,3,5,7} is related to any even integer in {2,4,6}.": "venn",
+"R={(x,y): 3x-y=0} on A={1..14} is a specific relation used to test reflexivity and transitivity.": "concept",
+"R={(x,y): y=x+5, x<4} on set N provides a restricted set of pairs for analysis.": "concept",
+"R={(x,y): x-y is an integer} on set Z is an equivalence relation.": "concept",
+"Relation R={(a,b): a≤b²} on real numbers is neither reflexive, symmetric, nor transitive.": "concept",
+"Relation R={(a,b): a≤b} on real numbers is reflexive and transitive but not symmetric.": "numline",
+"Relation R in library books where x,y have same page count is an equivalence relation.": "concept",
+"On {1..5}, R={(a,b): |a-b| is even} is an equivalence relation with two classes.": "concept",
+"Points related to P≠(0,0) by equal distance from origin form a circle centered at origin.": "concept",
+"The relation 'triangle T1 is similar to T2' is an equivalence relation on triangles.": "concept",
+"Triangle T1(3,4,5) and T3(6,8,10) are related because their sides are proportional (similar).": "concept",
+"Polygons P1 and P2 having the same number of sides forms an equivalence relation.": "concept",
+"The set of all elements related to a right triangle T is the set of triangles.": "concept",
+"In R={(a,b): a=b-2, b>6} on N, the ordered pair (6,8) belongs to the relation.": "numline"
+}
+}

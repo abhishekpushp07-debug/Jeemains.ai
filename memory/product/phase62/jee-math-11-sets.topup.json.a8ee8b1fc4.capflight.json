@@ -1,0 +1,144 @@
+{
+"specs": {
+"Set Identity: Any set A can be expressed as (A ∩ B) ∪ (A – B).": {
+"family": "venn2",
+"op": "union",
+"nA": 10,
+"nB": 4,
+"nAB": 4,
+"nU": 15,
+"caption": "Identity: A is the union of (A ∩ B) and (A - B)"
+},
+"Union Example: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, A ∪ B = {2, 4, 6, 8, 10, 12}.": {
+"family": "venn2",
+"op": "union",
+"nA": 4,
+"nB": 4,
+"nAB": 2,
+"nU": 10,
+"caption": "Union of A={2,4,6,8} and B={6,8,10,12}"
+},
+"Subset Union Property: If B ⊂ A, then A ∪ B = A.": {
+"family": "venn2",
+"op": "union",
+"nA": 12,
+"nB": 5,
+"nAB": 5,
+"nU": 20,
+"caption": "Union property: A ∪ B = A when B is a subset of A"
+},
+"Example 13: For A = {vowels} and B = {a, i, u}, A ∪ B = A because B ⊂ A.": {
+"family": "venn2",
+"op": "union",
+"nA": 5,
+"nB": 3,
+"nAB": 3,
+"nU": 10,
+"caption": "Union of A={vowels} and B={a, i, u}"
+},
+"Intersection Definition: A ∩ B = {x : x ∈ A and x ∈ B}.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 12,
+"nB": 12,
+"nAB": 4,
+"nU": 25,
+"caption": "Intersection of sets A and B (A ∩ B)"
+},
+"Example 16: For X = {Ram, Geeta, Akbar}, Y = {Geeta, David, Ashok}, X ∩ Y = {Geeta}.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 3,
+"nB": 3,
+"nAB": 1,
+"nU": 10,
+"caption": "Intersection of X={Ram,Geeta,Akbar} and Y={Geeta,David,Ashok}"
+},
+"Integer Set: A = {n : n ∈ Z and n^2 ≤ 4} contains {–2, –1, 0, 1, 2}.": {
+"family": "numline",
+"intervals": [
+[
+-2,
+2,
+"[]"
+]
+],
+"inequality": "-2 ≤ n ≤ 2",
+"caption": "Integers n satisfying n^2 ≤ 4"
+}
+},
+"report": {
+"template_planned": 10,
+"spec_written": 9,
+"code_ok": 9,
+"judged_ok": 7,
+"ideas": 26,
+"template_coverage_after": 0.269
+},
+"why": {
+"Intersection result: X ∩ Y = {b, d}.": "Shows counts/cardinality instead of elements {b, d}.",
+"Subset Example: { a, e } ⊂ { x : x is a vowel in English alphabet }.": "Shows Venn diagram with numbers instead of subset elements."
+},
+"figplan": {
+"Venn diagram Figure 1.10: Shaded portion outside circle A represents the complement A'.": "concept",
+"Law of universal set: The complement of the universal set is the empty set (U' = φ).": "concept",
+"If U = {1...10} and A = {1, 3, 5, 7, 9}, then A' = {2, 4, 6, 8, 10}.": "concept",
+"Set Identity: Any set A can be expressed as (A ∩ B) ∪ (A – B).": "venn2",
+"Set Identity: The union A ∪ (B – A) is equivalent to (A ∪ B).": "venn2",
+"Union Example: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, A ∪ B = {2, 4, 6, 8, 10, 12}.": "venn2",
+"Subset Union Property: If B ⊂ A, then A ∪ B = A.": "venn2",
+"Example 13: For A = {vowels} and B = {a, i, u}, A ∪ B = A because B ⊂ A.": "venn2",
+"Law of U: The union of the universal set U and set A is U.": "venn",
+"Intersection Definition: A ∩ B = {x : x ∈ A and x ∈ B}.": "venn2",
+"Intersection Example: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, A ∩ B = {6, 8}.": "venn2",
+"Example 16: For X = {Ram, Geeta, Akbar}, Y = {Geeta, David, Ashok}, X ∩ Y = {Geeta}.": "venn2",
+"Subset Intersection Property: If B ⊂ A, then A ∩ B = B.": "venn2",
+"Difference Example: If A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8}, A – B = {1, 3, 5}.": "venn2",
+"Difference Example: If A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8}, B – A = {8}.": "venn2",
+"Example 19: For V = {a, e, i, o, u}, B = {a, i, k, u}, V – B = {e, o}.": "venn2",
+"Let set A = {3, 6, 9, 12, 15, 18, 21} (Multiples of 3).": "concept",
+"Let set B = {4, 8, 12, 16, 20} (Multiples of 4).": "concept",
+"Let set C = {2, 4, 6, 8, 10, 12, 14, 16} (Even numbers).": "concept",
+"Let set D = {5, 10, 15, 20} (Multiples of 5).": "concept",
+"Set Difference: A – B = {3, 6, 9, 15, 18, 21}.": "concept",
+"Set Difference: A – C = {3, 9, 15, 18, 21}.": "venn2",
+"Set Difference: A – D = {3, 6, 9, 12, 18, 21}.": "venn2",
+"Set Difference: B – A = {4, 8, 16, 20}.": "venn2",
+"Set Difference: C – A = {2, 4, 8, 10, 14, 16}.": "venn2",
+"Set Difference: D – A = {5, 10, 20}.": "venn2",
+"Set Difference: B – C = {20}.": "venn2",
+"Set Difference: B – D = {4, 8, 12, 16}.": "venn2",
+"Set Difference: C – B = {2, 6, 10, 14}.": "venn2",
+"Set Difference: D – B = {5, 10, 15}.": "venn2",
+"Set Difference: C – D = {2, 4, 6, 8, 12, 14, 16}.": "venn2",
+"Set Difference: D – C = {5, 15, 20}.": "venn2",
+"Let set X = {a, b, c, d}.": "concept",
+"Let set Y = {f, b, d, g}.": "concept",
+"Difference result: X – Y = {a, c}.": "venn2",
+"Difference result: Y – X = {f, g}.": "venn2",
+"Intersection result: X ∩ Y = {b, d}.": "concept",
+"Historical Note: English logician John Venn (1834-1883) developed set relationship diagrams.": "photo:John Venn",
+"Subset Example: { a, e } ⊂ { x : x is a vowel in English alphabet }.": "concept",
+"Set Equality via Subsets: A = B if and only if A ⊂ B and B ⊂ A.": "concept",
+"Interval Notation: ( – ∞, 0 ) represents the set of all negative real numbers.": "numline",
+"Equal Sets: {primes < 6} and {prime factors of 30} both equal {2, 3, 5}.": "mapping",
+"Equation Set: C = {x : x – 5 = 0} is a singleton set containing {5}.": "concept",
+"Quadratic Solution Set: D = {x: x^2 = 25} contains two elements: {–5, 5}.": "concept",
+"Integer Set: A = {n : n ∈ Z and n^2 ≤ 4} contains {–2, –1, 0, 1, 2}.": "numline",
+"Real Solution Set: B = {x : x ∈ R and x^2 – 3x + 2 = 0} contains {1, 2}.": "graph",
+"Finite Set A: {1, 2, 3, 4, 5} has exactly 5 elements.": "concept",
+"Finite Set B: {a, b, c, d, e, g} has exactly 6 elements.": "concept",
+"Infinite Set G: The collection of all points on a geometric line is infinite.": "concept",
+"Infinite Set: The set {x : x ∈ N and x is prime} never ends.": "concept",
+"Infinite Set: The set {x : x ∈ N and x is odd} contains infinitely many elements.": "concept",
+"Empty Set Example: Set of students studying in both Class X and XI is empty.": "concept",
+"Notation: The empty set is represented by φ or empty braces { }.": "concept",
+"Empty Set (Rational): x^2 – 2 = 0 has no solution in rational numbers Q.": "concept",
+"Empty Set (Prime): Even prime numbers greater than 2 do not exist.": "concept",
+"Even Primes: The number 2 is the unique even prime number.": "concept",
+"Empty Set (Odd): D = { x : x^2 = 4, x is odd } contains no elements.": "concept",
+"Property: No odd number satisfies the equation x^2 = 4.": "concept",
+"Applications: Set theory forms the fundamental basis for defining relations and functions.": "concept",
+"Membership: The symbol ∉ indicates that an object is not an element of a set.": "concept"
+}
+}

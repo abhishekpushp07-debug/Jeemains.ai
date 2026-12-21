@@ -1,0 +1,270 @@
+{
+ "plan": {
+  "s01": [
+   "Augustin-Louis Cauchy, a foundational figure in modern mathematical analysis, lived from 1789 to 1857.",
+   "NCERT Figure 8.4 displays a curve with distinct portions situated both above and below the x-axis.",
+   "The total geometric area bounded by y=cos(x) between x=0 and x=2π is exactly 4 units.",
+   "Figure 8.10 shows the y=cos(x) graph from 0 to 2π, partitioned into three distinct integration regions.",
+   "Leibnitz first clearly appreciated the essential tie-up between the antiderivative and the definite integral.",
+   "Cauchy developed the rigorous justification of Calculus using the concept of limits in the early 1800s."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 6
+  }
+ ],
+ "dropped": [],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 6,
+  "agreed": 6,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 2
+ },
+ "dupes": [
+  "Total Area for Curves Crossing the x-axis",
+  "Total Area of y = cos(x) from 0 to 2π"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Augustin-Louis Cauchy: Father of Analysis",
+   "key": "kit/cf5baf66ac4b7906.webp",
+   "pass": false,
+   "why": "The text in the lower box is cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Partitioning Regions for Trigonometric Integrals",
+   "key": "kit/1cae50cafee61c0b.webp",
+   "pass": false,
+   "why": "The diagram should plot y=cos(x) with partition regions, not just show a text flow.",
+   "round": 1
+  },
+  {
+   "title": "Leibnitz and the Fundamental Link of Calculus",
+   "key": "kit/54fbb78dd2d4e578.webp",
+   "pass": false,
+   "why": "The diagram lacks the curve integration and example visual required by the card.",
+   "round": 1
+  },
+  {
+   "title": "Rigorous Limits in Area Calculations",
+   "key": "kit/ac82f8554013b35f.webp",
+   "pass": true,
+   "why": "Accurately illustrates the limit example with a removable discontinuity (hole) at x=1.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 4,
+  "template_planned": 1,
+  "first_pass_ok": 1,
+  "rate": 1.0,
+  "photo_planned": 2,
+  "concept_planned": 1
+ },
+ "photos": [
+  [
+   "Augustin-Louis Cauchy: Father of Analysis",
+   "Augustin-Louis Cauchy: French_School_-_Portrait_of_Augustin-",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 2,
+ "import": {
+  "checked": 4,
+  "imported": 4,
+  "added": 4,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-aoi-v3-096",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subtopic_id": "jee-math-12-application-of-integrals-s01",
+   "title": "Augustin-Louis Cauchy: Father of Analysis",
+   "gist": "Cauchy (1789–1857) transformed calculus into a rigorous science by formalizing the concepts of limits, continuity, and the definite integral.",
+   "core": "Augustin-Louis Cauchy was a French mathematician whose work in the early 19th century provided the logical foundation for calculus. Before him, calculus relied on intuitive but vague notions of 'infinitesimals'. Cauchy introduced the epsilon-delta style rigor to define limits, which allowed for a precise definition of the definite integral. He proved that for a continuous function, the limit of the Riemann sum exists. This transition from intuition to formal proof is why he is credited with pioneering modern mathematical analysis. His work ensures that the area under a curve is not just a geometric idea but a well-defined numerical limit.",
+   "example": "Cauchy's rigorous approach defines the integral of f(x) = 2x from 0 to 3. Instead of just guessing the area of the triangle, we evaluate the limit of Σ f(xᵢ)Δx as n → ∞. Area = ∫₀³ 2x dx = [x²]₀³ = 9 - 0 = 9 units². Check: Area of triangle = ½ × base × height = ½ × 3 × 6 = 9 units.",
+   "shortcut": "Remember Cauchy as the one who replaced 'infinitely small' hand-waving with the rigorous 'limit' definition used in class.",
+   "insight": "Cauchy brought the 'law and order' of logic to the wild, intuitive world of early calculus, making it a reliable tool for physics.",
+   "trap": "Thinking Cauchy invented calculus; he actually formalized it long after Newton and Leibnitz's initial discoveries.",
+   "ncert": "NCERT Mathematics XII, 8.2 Area under Simple Curves",
+   "figure": {
+    "key": "application-/3cfc631b722ef930.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Jean Roller (1798–1866) · Public domain",
+    "licence": "Public domain",
+    "author": "Jean Roller (1798–1866)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:French_School_-_Portrait_of_Augustin-Louis_Cauchy_%281789-1857%29.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-aoi-v3-097",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subtopic_id": "jee-math-12-application-of-integrals-s01",
+   "title": "Partitioning Regions for Trigonometric Integrals",
+   "gist": "Integrating y = cos(x) requires splitting the domain at π/2 and 3π/2, where the curve crosses the x-axis, to handle sign changes.",
+   "core": "To find the area between a trigonometric curve and the x-axis, one must partition the region at the zeros of the function. For y = cos(x) on [0, 2π], the roots are x = π/2 and x = 3π/2. These points divide the total region into three distinct parts: Region 1 (0 to π/2) is above the axis, Region 2 (π/2 to 3π/2) is below, and Region 3 (3π/2 to 2π) is above. We treat each part as an independent area calculation. In NCERT Figure 8.10, these are labeled to show that the area below the axis must be treated with a negative sign in the integral to yield a positive area value.",
+   "example": "For y = cos(x) on [0, π], roots are at π/2. Area = ∫₀^(π/2) cos(x) dx + |∫_(π/2)^π cos(x) dx|. First part is [sin x]₀^(π/2) = 1. Second part is |[sin x]_(π/2)^π| = |0 - 1| = 1. Total = 2 units. Check: Area of half a cycle (0 to π) is 2.",
+   "shortcut": "For sin(x) or cos(x), each interval of length π/2 between a root and a peak always has an area of 1.",
+   "insight": "Partitioning is the mathematical way of 'folding' the graph upward so that every piece counts as a positive physical space.",
+   "trap": "Forgetting to split the integral at the zeros, which makes the areas cancel each other out.",
+   "ncert": "NCERT Mathematics XII, 8.2 Area under Simple Curves",
+   "figure": {
+    "key": "kit/1cae50cafee61c0b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Partitioning Regions for Trigonometric Integrals",
+      "In NCERT Figure 8.10"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-aoi-v3-098",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subtopic_id": "jee-math-12-application-of-integrals-s01",
+   "title": "Leibnitz and the Fundamental Link of Calculus",
+   "gist": "Gottfried Wilhelm Leibnitz was the first to recognize that finding the area (integration) is the exact inverse of finding the slope (differentiation).",
+   "core": "In the late 17th century, Gottfried Wilhelm Leibnitz developed the 'Calculus summatorius', using the symbol '∫' to represent the summation of infinitely thin strips. His greatest contribution was identifying the 'tie-up' between the antiderivative and the definite integral. He realized that if you want to find the area under a curve, you simply need to find a function whose derivative is the curve's equation. This 'inverse method of tangents' allows us to solve complex area problems without summing infinite series. While Newton developed similar ideas, Leibnitz’s notation (dy/dx and ∫) remains the standard in modern mathematics due to its clarity and utility.",
+   "example": "To find the area under y = x² from 0 to 2, Leibnitz's link says use the antiderivative x³/3. Area = [x³/3] evaluated from 0 to 2 = 8/3 - 0 = 2.67 units². Check: d/dx(x³/3) = x², confirming the inverse relationship.",
+   "shortcut": "Leibnitz's 'S' for 'Summa' (sum) became the ∫ symbol. Use antiderivatives to bypass the limit-of-sum definition.",
+   "insight": "Before this link, area and slope were seen as two unrelated geometric puzzles; Leibnitz proved they are two sides of the same coin.",
+   "trap": "Mistaking the symbol ∫ for just a notation; it literally represents a sum (S) of infinitely many small products y·dx.",
+   "ncert": "NCERT Mathematics XII, 8.2 Area under Simple Curves",
+   "figure": {
+    "key": "kit/54fbb78dd2d4e578.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Leibnitz and the Fundamental Link of Calculus",
+      "He realized that if you want to find the area under a curve"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-aoi-v3-099",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subtopic_id": "jee-math-12-application-of-integrals-s01",
+   "title": "Rigorous Limits in Area Calculations",
+   "gist": "Cauchy formalized the concept of limits in the 19th century, providing the logical foundation for why integration works as a sum of strips.",
+   "core": "The area under a curve is defined as the limit of the sum of the areas of vertical strips as their width dx approaches zero. In the 1800s, Cauchy introduced the rigorous limit definition to avoid the logical traps of 'infinitesimals'. A limit exists at a point 'a' if the function approaches a specific value as x gets arbitrarily close to 'a'. In integration, we calculate the limit of Σ f(xᵢ)Δx. If this limit exists and is finite, the function is 'integrable'. This rigor allows us to handle holes or discontinuities in curves, ensuring that the calculated area is a mathematically sound physical quantity rather than a guess.",
+   "formula": "\\lim_{\\Delta x \\to 0} \\sum f(x_i) \\Delta x = I",
+   "example": "Calculate the limit of f(x) = (x² - 1)/(x - 1) as x → 1. Simplify: f(x) = (x-1)(x+1)/(x-1) = x + 1 for x ≠ 1. As x approaches 1, f(x) approaches 1 + 1 = 2. Check: Even though f(1) is 0/0 (undefined), the limit exists and is exactly 2.",
+   "shortcut": "A limit tells you where a function is 'headed', even if it doesn't actually get there or is undefined at that exact spot.",
+   "insight": "Cauchy's limits are like zooming into a digital map; no matter how much you zoom in (dx → 0), the total picture (the area) stays consistent.",
+   "trap": "Assuming a function must be defined at a point for a limit (or an integral) to exist there.",
+   "ncert": "NCERT Mathematics XII, 8.2 Area under Simple Curves",
+   "figure": {
+    "key": "kit/ac82f8554013b35f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "limit",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "limit",
+     "f": "(x**2 - 1)/(x - 1)",
+     "a": 1,
+     "caption": "Rigorous limit of (x^2-1)/(x-1) at x=1"
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-aoi-v3-096": {
+   "family": "photo"
+  },
+  "wc-math12-aoi-v3-097": {
+   "family": "flow",
+   "steps": [
+    "Partitioning Regions for Trigonometric Integrals",
+    "In NCERT Figure 8.10"
+   ]
+  },
+  "wc-math12-aoi-v3-098": {
+   "family": "flow",
+   "steps": [
+    "Leibnitz and the Fundamental Link of Calculus",
+    "He realized that if you want to find the area under a curve"
+   ]
+  },
+  "wc-math12-aoi-v3-099": {
+   "family": "limit",
+   "f": "(x**2 - 1)/(x - 1)",
+   "a": 1,
+   "caption": "Rigorous limit of (x^2-1)/(x-1) at x=1"
+  }
+ }
+}

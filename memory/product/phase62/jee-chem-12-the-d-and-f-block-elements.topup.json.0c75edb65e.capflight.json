@@ -1,0 +1,142 @@
+{
+"specs": {
+"The d1 electronic configuration is very unstable in transition metal ions.": {
+"family": "dconfig",
+"element": "Ti",
+"charge": 3,
+"caption": "Unstable d1 configuration of Ti3+ ion"
+},
+"Conversion of Cr2+ to Cr3+ involves a d4 to d3 electronic transition.": {
+"family": "dconfig",
+"element": "Cr",
+"charge": 2,
+"caption": "Electronic configuration of Cr2+ (d4)"
+},
+"Erbium (Er): Ln 4f12 6s2, Ln3+ 4f11; Radii: At. 175pm, Ionic 88pm.": {
+"family": "lanthanoid",
+"highlight": [
+"Er"
+],
+"caption": "Lanthanoid contraction: Erbium (Z=68) highlighted"
+},
+"Ytterbium (Yb): Ln 4f14 6s2, Ln2+ 4f14, Ln3+ 4f13; Radii: At. 173pm, Ionic 86pm.": {
+"family": "lanthanoid",
+"highlight": [
+"Yb"
+],
+"caption": "Lanthanoid contraction: Ytterbium (Z=70) highlighted"
+},
+"Dichromate converts to chromate in basic medium: Cr2O7 2– + 2 OH- → 2 CrO4 2– + H2O.": {
+"family": "chromate",
+"caption": "Equilibrium between Chromate and Dichromate ions"
+},
+"Acidified dichromate oxidises I– to I2, H2S to S, Sn2+ to Sn4+, and Fe2+ to Fe3+.": {
+"family": "oxidant",
+"agent": "K2Cr2O7",
+"medium": "acidic",
+"caption": "Oxidising action of acidified Potassium Dichromate"
+},
+"Actinoid chemistry is complex due to multiple oxidation states and radioactivity.": {
+"family": "lnan",
+"caption": "Oxidation states of Lanthanoids and Actinoids"
+},
+"Table 4.9 lists names, symbols, electronic configurations, and radii for Lanthanum and Lanthanoids.": {
+"family": "lanthanoid",
+"caption": "Electronic configurations and radii of Lanthanoids"
+},
+"Ionic radii graph (Fig 4.5) plots pm vs atomic number for Ln3+, Ce4+, and others.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number",
+"min": 57,
+"max": 71
+},
+"y": {
+"label": "Radius (pm)",
+"min": 80,
+"max": 110
+},
+"curves": [
+{
+"fn": "106 - 1.43*(x-57)",
+"label": "Ln3+"
+}
+],
+"caption": "Ionic radii (pm) vs Atomic Number for Ln3+ ions"
+}
+},
+"report": {
+"template_planned": 21,
+"spec_written": 14,
+"code_ok": 14,
+"judged_ok": 9,
+"ideas": 32,
+"template_coverage_after": 0.281
+},
+"why": {
+"The ionic radii graph Y-axis includes values 71, 90, 100, and 110 pm.": "Missing Y-axis values 71, 90, 100, and 110 pm.",
+"The ionic radii graph X-axis atomic number labels include 57, 59, 61, 63, 65, 67, 69, 71.": "Missing X-axis atomic number labels 57, 59, 61, etc."
+},
+"figplan": {
+"In the Wacker process, PdCl2 catalyses the oxidation of ethyne to ethanal.": "photo:ethanal synthesis",
+"The standard electrode potential (E°) for the Mn2+/Mn couple is -1.2 V.": "graph",
+"The standard electrode potential (E°) for the Fe2+/Fe couple is -0.4 V.": "graph",
+"Ions Ti3+, V3+, Mn2+, Fe3+, and Co2+ are colored in aqueous solution.": "photo:colored solutions",
+"The d1 electronic configuration is very unstable in transition metal ions.": "dconfig",
+"Conversion of Cr2+ to Cr3+ involves a d4 to d3 electronic transition.": "dconfig",
+"Conversion of Fe2+ to Fe3+ involves a d6 to d5 electronic transition.": "dconfig",
+"The magnetic moment of K4[Mn(CN)6] is 2.2 BM.": "magmoment",
+"The magnetic moment of the [Fe(H2O)6]2+ ion is 5.3 BM.": "magmoment",
+"The magnetic moment of K2[MnCl4] is 5.9 BM.": "magmoment",
+"Standard electrode potentials for Lanthanoids generally range from –2.2 to –2.4 V.": "graph",
+"Europium (Eu) is an exception with a standard electrode potential of –2.0 V.": "graph",
+"5f electrons are more effectively shielded from nuclear charge than 4f electrons.": "concept",
+"The standard electrode potential (E°) for the Ce4+/Ce3+ couple is +1.74 V.": "graph",
+"Eu2+ formation is accounted for by its stable f7 electronic configuration.": "concept",
+"Erbium (Er): Ln 4f12 6s2, Ln3+ 4f11; Radii: At. 175pm, Ionic 88pm.": "lanthanoid",
+"Ytterbium (Yb): Ln 4f14 6s2, Ln2+ 4f14, Ln3+ 4f13; Radii: At. 173pm, Ionic 86pm.": "lanthanoid",
+"Lutetium (Lu): Ln 4f14 5d1 6s2, Ln3+ 4f14.": "lanthanoid",
+"La3+ and Lu3+ ions are colorless; all other trivalent lanthanoid ions show color.": "photo:lanthanoid salts",
+"Manganese(VI) disproportionates in acidic solution: 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "concept",
+"Mn2O7 produces HMnO4; CrO3 produces H2CrO4 and H2Cr2O7 when reacted with water.": "photo:acidic oxides",
+"Fusion reaction: 4 FeCr2O4 + 8 Na2CO3 + 7 O2 → 8 Na2CrO4 + 2 Fe2O3 + 8 CO2.": "photo:industrial furnace",
+"Dichromate converts to chromate in basic medium: Cr2O7 2– + 2 OH- → 2 CrO4 2– + H2O.": "chromate",
+"Acidified dichromate oxidises I– to I2, H2S to S, Sn2+ to Sn4+, and Fe2+ to Fe3+.": "oxidant",
+"Reduction of MnO4– to Mn2+ in acidic medium has E° = + 1.52 V.": "concept",
+"Permanganate oxidises water slowly unless Mn2+ ions or high temperature are present.": "photo:boiling solution",
+"In acidic medium, 2 moles of permanganate react with 5 moles of sulphide to produce sulphur.": "concept",
+"Permanganate oxidises nitrite to nitrate in the presence of 6 hydrogen ions.": "concept",
+"In neutral or alkaline conditions, 8 moles of permanganate react with 3 moles of thiosulphate.": "oxidant",
+"Manganous salt is oxidised to MnO2 by permanganate in neutral or faintly alkaline solutions.": "concept",
+"Oxidation of manganous salt to MnO2 is catalysed by zinc sulphate or zinc oxide.": "photo:catalyst powder",
+"Permanganate titrations with HCl are unsatisfactory as HCl is oxidised to chlorine.": "photo:chlorine gas",
+"Potassium permanganate is used for bleaching textiles like wool, cotton, and silk.": "photo:bleached wool",
+"Potassium permanganate serves as an organic oxidant and for decolourising oils.": "photo:clear oil",
+"Actinoid chemistry is complex due to multiple oxidation states and radioactivity.": "lnan",
+"Table 4.9 lists names, symbols, electronic configurations, and radii for Lanthanum and Lanthanoids.": "lanthanoid",
+"Ionic radii graph (Fig 4.5) plots pm vs atomic number for Ln3+, Ce4+, and others.": "graph",
+"The ionic radii graph Y-axis includes values 71, 90, 100, and 110 pm.": "concept",
+"The ionic radii graph X-axis atomic number labels include 57, 59, 61, 63, 65, 67, 69, 71.": "concept",
+"Scandium (Sc) possesses an hcp lattice structure.": "boxes",
+"Titanium (Ti) has an hcp lattice, becoming bcc at high temperatures.": "concept",
+"Vanadium (V) crystallises in a bcc lattice structure.": "concept",
+"Chromium (Cr) crystallises in a bcc lattice structure.": "boxes",
+"Manganese (Mn) exhibits a unique, typical metal lattice structure (X).": "boxes",
+"Cobalt (Co) has a ccp lattice, becoming hcp at high temperatures.": "boxes",
+"Nickel (Ni) crystallises in a ccp lattice structure.": "boxes",
+"Copper (Cu) crystallises in a ccp lattice structure.": "boxes",
+"Zinc (Zn) possesses an hcp lattice structure.": "concept",
+"Yttrium (Y) possesses an hcp lattice structure.": "boxes",
+"Zirconium (Zr) has an hcp lattice, becoming bcc at high temperatures.": "boxes",
+"Niobium (Nb) crystallises in a bcc lattice structure.": "boxes",
+"Molybdenum (Mo) crystallises in a bcc lattice structure.": "boxes",
+"Technetium (Tc) possesses an hcp lattice structure.": "boxes",
+"Ruthenium (Ru) possesses an hcp lattice structure.": "boxes",
+"Rhodium (Rh) crystallises in a ccp lattice structure.": "concept",
+"Palladium (Pd) crystallises in a ccp lattice structure.": "boxes",
+"Silver (Ag) crystallises in a ccp lattice structure.": "boxes",
+"Cadmium (Cd) possesses an hcp lattice structure.": "boxes",
+"Lanthanum (La) possesses an hcp lattice structure.": "boxes",
+"Hafnium (Hf) has an hcp lattice, becoming bcc at high temperatures.": "boxes"
+}
+}

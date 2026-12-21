@@ -1,0 +1,118 @@
+"""Phase 94c (owner 21 Dec): rules 2.0.0 timed rounds - server-side deck rotation, round sessions, verified finish, per-player best.
+Rotation is deterministic from (player, chapter, level, round_no) and the player's seen history: sets in the level window the
+player has never seen first, then the least recently seen; a set of a failed round comes back 2 rounds later (within 3)."""
+import asyncio
+import hashlib
+import uuid
+from datetime import datetime, timedelta, timezone
+
+from fastapi.responses import JSONResponse
+
+from features.match.engine.core import cap_for, content_ceiling, level_window
+from features.match.engine.v1 import MatchError
+from features.match.engine.v2 import RULES_V2, make_round_config, replay_round
+from core.db import get_db
+from features.match.store import SESSIONS
+
+SEEN, BEST = "match_v2_seen", "match_v2_best"
+SESSION_TTL = timedelta(hours=24)
+MAX_ENTRIES, FAIL_RETURN, WALL_SLACK_MS = 600, 2, 2000
+
+
+def _err(status: int, code: str, msg: str):
+    return JSONResponse({"error": {"code": code, "message": msg}}, status_code=status)
+
+
+def _h(*parts) -> int:
+    return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:8], 16)
+
+
+def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level: int, round_no: int) -> list:
+    """seen: set_id -> {"last_round", "failed_round"}. Deterministic: due failures (oldest first), unseen, least recently seen."""
+    tie = lambda sid: _h(player, key, level, round_no, sid)  # noqa: E731
+    due = sorted((sid for sid in window_ids if seen.get(sid, {}).get("failed_round") is not None and round_no >= seen[sid]["failed_round"] + FAIL_RETURN),
+                 key=lambda sid: (seen[sid]["failed_round"], tie(sid)))
+    unseen = sorted((sid for sid in window_ids if sid not in seen), key=tie)
+    old = sorted((sid for sid in window_ids if sid in seen and sid not in due), key=lambda sid: (seen[sid].get("last_round", -1), tie(sid)))
+    out = []
+    for sid in due + unseen + old:
+        if sid not in out:
+            out.append(sid)
+    return sorted(out[:cap])
+
+
+async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, level: int):
+    db = get_db()
+    key = ",".join(ids)
+    pid = who["player_id"]
+    round_no = await db[SESSIONS].count_documents({"player_id": pid, "chapter_key": key, "config.rules_version": RULES_V2})
+    cap = cap_for(level)
+    window = sorted(x["set_id"] for x in level_window(content, min(level, content_ceiling(content)), cap)["sets"])
+    seen = {d["set_id"]: d async for d in db[SEEN].find({"player_id": pid, "chapter_key": key}, {"_id": 0})}
+    deck = rotate(window, cap, seen, pid, key, level, round_no)
+    if not deck:
+        return _err(404, "no_deck", "no dealable sets at this level")
+    cfg = make_round_config(_h(pid, key, level, round_no), level, ids[0], deck, round_no, content_hash=cfg1.get("content_hash"),
+                            chapter_ids=cfg1.get("chapter_ids"), excluded_set_ids=cfg1.get("excluded_set_ids"))
+    now = datetime.now(timezone.utc)
+    sid = "mr_" + uuid.uuid4().hex
+    await db[SESSIONS].insert_one({"session_id": sid, "player_id": pid, "player_kind": who["kind"], "chapter_id": ids[0], "chapter_ids": ids, "chapter_key": key,
+                                   "content_hashes": {ch["chapter_id"]: ch["content_hash"] for ch in chs}, "config": cfg, "status": "open",
+                                   "created_at": now, "expires_at": now + SESSION_TTL})
+    best = await db[BEST].find_one({"player_id": pid, "chapter_key": key}, {"_id": 0, "score": 1, "stars": 1, "level": 1})
+    by = {x["set_id"]: x for x in content}
+    return JSONResponse({"session_id": sid, "seed": cfg["seed"], "config": cfg, "rules_version": RULES_V2, "time_limit_s": cfg["time_limit_s"],
+                         "deck_set_ids": cfg["deck_set_ids"], "round_no": round_no, "best": best, "sets": [by[i] for i in cfg["deck_set_ids"]],
+                         "expires_at": (now + SESSION_TTL).isoformat()}, status_code=201)
+
+
+def _verify(log: dict, content: list) -> dict:
+    r, _, tos = replay_round(log, content, keep_events=False)
+    return {"score": r["score"], "stars": r["stars"], "cleared": r["over"] == "cleared", "over": r["over"] or None, "time_bonus": r["timeBonus"],
+            "timeouts": tos, "elapsed_ms": r["elapsedMs"], "limit_ms": r["limitMs"], "lives_left": r["session"]["lives"], "moves": r["session"]["moves"],
+            "undo_used": r["undoLeft"] == 0, "hint_used": r["hintLeft"] == 0, "sets_completed": [c["set"] for c in r["session"]["completed"]],
+            "state_sha256": hashlib.sha256(__import__("json").dumps(r, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()}
+
+
+async def finish(doc: dict, log: dict, who: dict):
+    from features.match import multi
+    from features.match.store import PACKS
+    db = get_db()
+    if log.get("rules_version") != RULES_V2 or (log.get("config") or {}).get("rules_version") != RULES_V2:
+        return _err(409, "rules_version_mismatch", f"log rules {log.get('rules_version')}, this session plays rules {RULES_V2}")
+    if log.get("config") != doc["config"]:
+        return _err(422, "config_mismatch", "the log's config is not this round's (seed, level, deck are server-chosen)")
+    if not isinstance(log.get("moves"), str) or len(log["moves"]) > MAX_ENTRIES:
+        return _err(422, "bad_moves", f"moves must be a string of at most {MAX_ENTRIES} entries (U D L R Z H)")
+    ms, tail = log.get("ms"), log.get("tail_ms")
+    if not isinstance(ms, list) or not isinstance(tail, int) or any(not isinstance(m, int) for m in ms):
+        return _err(422, "bad_timer", "ms must be a list of integer deltas and tail_ms an integer")
+    created = doc["created_at"] if doc["created_at"].tzinfo else doc["created_at"].replace(tzinfo=timezone.utc)
+    wall = (datetime.now(timezone.utc) - created).total_seconds() * 1000
+    if wall < sum(ms) + tail - WALL_SLACK_MS:
+        return _err(422, "bad_timer", f"the round's clock ({sum(ms) + tail} ms) is longer than the wall clock since the start ({int(wall)} ms)")
+    packs = [{"chapter": c, "sets": (await db[PACKS].find_one({"content_hash": h}, {"_id": 0, "sets": 1}))["sets"]} for c, h in doc["content_hashes"].items()]
+    content = multi.merged(packs, doc["config"].get("excluded_set_ids") or [])
+    try:
+        v = await asyncio.to_thread(_verify, log, content)
+    except MatchError as e:
+        return _err(409 if e.code == "rules_version_mismatch" else 422, e.code, str(e))
+    cfg, key, pid = doc["config"], doc["chapter_key"], doc["player_id"]
+    lvl = cfg["level"]
+    next_level = min(100, lvl + 1) if v["cleared"] else lvl
+    res = await db[SESSIONS].update_one({"session_id": doc["session_id"], "status": "open"}, {"$set": {
+        "status": "finished", "finished_at": datetime.now(timezone.utc), "verified": v, "next_level": next_level,
+        "log": {"moves": log["moves"], "ms": ms, "tail_ms": tail, "timeouts": log.get("timeouts")}}})
+    if not res.modified_count:
+        return _err(409, "already_finished", "this session was already finished")
+    for sid in cfg["deck_set_ids"]:  # the rotation's history
+        await db[SEEN].update_one({"player_id": pid, "chapter_key": key, "set_id": sid},
+                                  {"$set": {"last_round": cfg["round_no"], "failed_round": None if v["cleared"] else cfg["round_no"]}, "$inc": {"seen": 1}}, upsert=True)
+    best = await db[BEST].find_one({"player_id": pid, "chapter_key": key}, {"_id": 0})
+    if v["cleared"] and (not best or (v["score"], v["stars"]) > (best.get("score", 0), best.get("stars", 0)) or lvl > best.get("level", 0)):
+        nb = {"score": max(v["score"], (best or {}).get("score", 0)), "stars": max(v["stars"], (best or {}).get("stars", 0)), "level": max(lvl, (best or {}).get("level", 0))}
+        await db[BEST].update_one({"player_id": pid, "chapter_key": key}, {"$set": {**nb, "at": datetime.now(timezone.utc)}}, upsert=True)
+        best = nb
+    best = {k: best[k] for k in ("score", "stars", "level")} if best else None
+    return {"session_id": doc["session_id"], "status": "finished", "verified": True, "score": v["score"], "stars": v["stars"], "cleared": v["cleared"],
+            "next_level": next_level, "best": best, "time_bonus": v["time_bonus"], "timeouts": v["timeouts"], "elapsed_ms": v["elapsed_ms"], "result": v}

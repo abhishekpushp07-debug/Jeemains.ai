@@ -1,0 +1,163 @@
+{
+"specs": {
+"For f(x) = 2x^2 + 3x – 5, the derivative values satisfy f′(0) + 3f′(–1) = 0.": {
+"family": "fplot",
+"f": "2*x**2 + 3*x - 5",
+"x": [
+-3,
+2
+],
+"caption": "f(x) = 2x^2 + 3x - 5 where f'(0) + 3f'(-1) = 0"
+},
+"For the function f(x) = (x + 1) / x, the derivative is -1 / x^2.": {
+"family": "fplot",
+"f": "(x + 1) / x",
+"x": [
+-4,
+4
+],
+"caption": "Graph of f(x) = (x + 1) / x"
+},
+"Applying the first principle to f(x) = 1/x yields the derivative -1 / x^2.": {
+"family": "fplot",
+"f": "1/x",
+"x": [
+-4,
+4
+],
+"caption": "First principle derivation for f(x) = 1/x"
+},
+"In trigonometric limit calculations, the condition x → 0 is mathematically equivalent to x/2 → 0.": {
+"family": "limit",
+"f": "x/2",
+"a": 0,
+"caption": "Equivalent limits: x -> 0 implies x/2 -> 0"
+},
+"The limit of f(x) as x tends to zero is written as lim x→0 f(x) = 0.": {
+"family": "limit",
+"f": "x",
+"a": 0,
+"caption": "Standard limit notation for f(x) as x tends to 0"
+},
+"Figure 12.2 illustrates the graph of the rational function y = h(x) = (x^2 - 4)/(x - 2).": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 8
+},
+"curves": [
+{
+"fn": "(x**2 - 4)/(x - 2)",
+"label": "h(x)"
+}
+],
+"points": [
+{
+"x": 2,
+"y": 4,
+"label": "hole"
+}
+],
+"caption": "Rational function h(x) = (x^2 - 4)/(x - 2)"
+},
+"Figure 12.4 displays the straight-line graph of the function f(x) = 3x.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "y",
+"min": -6,
+"max": 6
+},
+"curves": [
+{
+"fn": "3*x",
+"label": "f(x)=3x"
+}
+],
+"caption": "Straight-line graph of f(x) = 3x"
+}
+},
+"report": {
+"template_planned": 9,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 7,
+"ideas": 32,
+"template_coverage_after": 0.219
+},
+"why": {
+"The limit as x approaches 1 of the identity function x is 1.": "Identity function f(x)=x is shown, but text mentions undefined at 0/0"
+},
+"figplan": {
+"For f(x) = 2x^2 + 3x – 5, the derivative values satisfy f′(0) + 3f′(–1) = 0.": "fplot",
+"In Figure 12.11, P is defined as (a, f(a)) and Q as (a + h, f(a + h)).": "concept",
+"The derivative of the reciprocal function f(x) = 1/x is defined as -1/x^2.": "fplot",
+"For the function f(x) = (x + 1) / x, the derivative is -1 / x^2.": "fplot",
+"The derivative of the rational function f(x) = (x + 3) / (x - 2) is -5 / (x - 2)^2.": "fplot",
+"Applying the first principle to f(x) = 1/x yields the derivative -1 / x^2.": "fplot",
+"The limit of a sum or difference equals the sum or difference of the limits.": "concept",
+"For functions u and v, the derivative of their sum or difference is (u ± v)'.": "concept",
+"John Perry propagated in 1900 that essential calculus methods could be taught in schools.": "photo:John Perry",
+"In the geometric setup for trig limits, line segment BA is perpendicular to OA.": "concept",
+"In Figure 12.10, the line segment CD is drawn perpendicular to the radius OA.": "unitcircle",
+"Dividing the inequality sin x < x < tan x by sin x yields 1 < x/sin x < 1/cos x.": "concept",
+"Theorem 5(ii) states that the limit of (1 - cos x) / x as x → 0 is 0.": "concept",
+"The function (sin x / x) is sandwiched between cos x and the constant function 1.": "trigplot",
+"In trigonometric limit calculations, the condition x → 0 is mathematically equivalent to x/2 → 0.": "limit",
+"The limit of f(x) as x tends to zero is written as lim x→0 f(x) = 0.": "limit",
+"For g(x) = |x| where x ≠ 0, the limit as x approaches 0 equals 0.": "concept",
+"Figure 12.2 illustrates the graph of the rational function y = h(x) = (x^2 - 4)/(x - 2).": "graph",
+"Consider f(x) = 1 if x ≤ 0 and f(x) = 2 if x > 0 for limits.": "concept",
+"For the linear function f(x) = x + 10, the limit at x = 5 is sought.": "concept",
+"For the power function f(x) = x^3, the limit is calculated specifically at x = 1.": "concept",
+"For the function f(x) = 3x, the limit is calculated specifically at x = 2.": "graph",
+"Figure 12.4 displays the straight-line graph of the function f(x) = 3x.": "graph",
+"In Table 12.7, when x is 0.99, the function value f(x) is 1.9701.": "concept",
+"In Table 12.7, when x is 1.01, the function value f(x) is 2.0301.": "concept",
+"In Table 12.7, when x is 1.1, the function value f(x) is 2.31.": "limit",
+"In Table 12.7, when x is 1.2, the function value f(x) is 2.64.": "limit",
+"The limit as x approaches 1 of the identity function x is 1.": "concept",
+"The limit as x approaches 1 of (x^2 + x) is calculated as 1 + 1 = 2.": "limit",
+"For f(x) = sin x in radians, the limit as x approaches π/2 is 1.": "trigplot",
+"In Table 12.8, when x is π/2 - 0.1, f(x) is 0.9950.": "concept",
+"In Table 12.8, when x is π/2 - 0.01, f(x) is 0.9999.": "concept",
+"In Table 12.8, when x is π/2 + 0.01, f(x) is 0.9999.": "trigplot",
+"In Table 12.8, when x is π/2 + 0.1, f(x) is 0.9950.": "trigplot",
+"The graph of the trigonometric function f(x) = sin x is provided in Figure 3.8.": "trigplot",
+"For f(x) = x + cos x, the limit as x approaches 0 is f(0) = 1.": "trigplot",
+"In Table 12.9, when x is -0.1, the function value f(x) is 0.9850.": "concept",
+"In Table 12.9, when x is -0.01, the function value f(x) is 0.98995.": "concept",
+"In Table 12.9, when x is -0.001, the function value f(x) is 0.9989995.": "concept",
+"In Table 12.9, when x is 0.001, the function value f(x) is 1.0009995.": "limit",
+"In Table 12.9, when x is 0.01, the function value f(x) is 1.00995.": "concept",
+"In Table 12.9, when x is 0.1, the function value f(x) is 1.0950.": "concept",
+"In Table 12.10, when x is 10^-n, the function value f(x) is 10^2n.": "limit",
+"For f(x)=(x²+x)/x (x≠1) and f(1)=0, the limit as x approaches 1 is 3.": "graph",
+"Theorem 1: The limit of a sum of functions is the sum of their limits.": "concept",
+"Theorem 1: The limit of a difference of functions is the difference of their limits.": "concept",
+"The limit as x approaches a of x^n is a^n for any natural number n.": "concept",
+"If g(a)=0 and h(a)=0, write g(x) as (x-a)^k g1(x) and h(x) as (x-a)^l h1(x).": "concept",
+"For g(a)=h(a)=0, the limit is 0 if k > l, and not defined if k < l.": "concept",
+"The limit as x approaches 1 of the polynomial [x^3 - x^2 + 1] equals 1.": "limit",
+"The limit as x approaches -1 of [1 + x + x^2 + ... + x^10] equals 1.": "limit",
+"The limit as x approaches 1 of [x^2 + 1] / [x + 100] equals 2/101.": "limit",
+"The limit as x approaches 2 of [x^3 - 4x^2 + 4x] / [x^2 - 4] equals 0.": "limit",
+"The limit as x approaches 2 of [x^2 - 4] / [x^3 - 4x^2 + 4x] is not defined.": "limit",
+"The limit as x approaches 2 of [x^3 - 2x^2] / [x^2 - 5x + 6] equals -4.": "limit",
+"Sir Isaac Newton, a co-inventor of calculus, lived from 1642 to 1727.": "photo:Isaac Newton",
+"In the free-fall formula s = 4.9t^2, s is distance in metres, t in seconds.": "concept",
+"In Table 12.1, at the starting time t = 0 seconds, distance s = 0 metres.": "concept",
+"In Table 12.1, after time t = 1 second, the distance covered is 4.9 metres.": "graph",
+"In Table 12.1, after time t = 1.5 seconds, the distance covered is 11.025 metres.": "graph"
+}
+}

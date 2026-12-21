@@ -3328,22 +3328,21 @@
   "wc-bio12-mihw-v3-026": {
    "family": "graph",
    "x": {
-    "label": "BOD (mg/L)",
+    "label": "BOD",
     "min": 0,
-    "max": 500
+    "max": 100
    },
    "y": {
-    "label": "Pollution",
+    "label": "Polluting Potential",
     "min": 0,
     "max": 100
    },
    "curves": [
     {
-     "fn": "0.2*x",
-     "label": "Polluting Potential"
+     "fn": "x",
+     "label": "Directly Proportional"
     }
-   ],
-   "caption": "Correlation between BOD and water pollution"
+   ]
   },
   "wc-bio12-mihw-v3-027": {
    "family": "flow",
@@ -3589,40 +3588,31 @@
    "caption": "Bacteria fixing N and Fungi absorbing P"
   },
   "wc-bio12-mihw-v3-055": {
-   "family": "tree",
-   "nodes": [
-    {
-     "id": "A",
-     "text": "Microbes"
-    },
-    {
-     "id": "B",
-     "text": "Bacteria (e.g. Rhizobium)"
-    },
-    {
-     "id": "C",
-     "text": "Fungi (e.g. Glomus)"
-    },
-    {
-     "id": "D",
-     "text": "Cyanobacteria (e.g. Nostoc)"
-    }
+   "family": "ctable",
+   "title": "Biofertiliser Composition",
+   "columns": [
+    "Microbe Group",
+    "Genus",
+    "Mass (g)"
    ],
-   "edges": [
-    {
-     "from": "A",
-     "to": "B"
-    },
-    {
-     "from": "A",
-     "to": "C"
-    },
-    {
-     "from": "A",
-     "to": "D"
-    }
+   "rows": [
+    [
+     "Bacteria",
+     "Rhizobium",
+     "200"
+    ],
+    [
+     "Fungi",
+     "Glomus",
+     "200"
+    ],
+    [
+     "Cyanobacteria",
+     "Anabaena",
+     "200"
+    ]
    ],
-   "caption": "Classification of Biofertiliser Organisms"
+   "mark": "max"
   },
   "wc-bio12-mihw-v3-056": {
    "family": "venn",
@@ -3724,59 +3714,101 @@
     "to": 50000,
     "label": "Lives Saved: 2450"
    }
+  },
+  "wc-bio12-mihw-v3-062": {
+   "family": "graph",
+   "x": {
+    "label": "Time",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Plant Growth",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x**1.5",
+     "label": "+Mycorrhiza"
+    },
+    {
+     "fn": "x",
+     "label": "Control"
+    }
+   ]
+  },
+  "wc-bio12-mihw-v3-086": {
+   "family": "graph",
+   "x": {
+    "label": "mass (g)",
+    "min": 0,
+    "max": 2000
+   },
+   "y": {
+    "label": "lipase (g)",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "0.005*x",
+     "label": "Lipase mass (0.5%)"
+    }
+   ],
+   "points": [
+    {
+     "x": 2000,
+     "y": 10,
+     "label": "10g in 2kg"
+    }
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio12-mihw-v3-025",
-   "wc-bio12-mihw-v3-047",
-   "wc-bio12-mihw-v3-048",
-   "wc-bio12-mihw-v3-053",
-   "wc-bio12-mihw-v3-054",
-   "wc-bio12-mihw-v3-083"
+   "wc-bio12-mihw-v3-055",
+   "wc-bio12-mihw-v3-026",
+   "wc-bio12-mihw-v3-062",
+   "wc-bio12-mihw-v3-086"
   ],
   "unresolved": {
    "wc-bio12-mihw-v3-001": [
-    "no spec"
+    "judge: Diagram shows cellular respiration pathways instead of milk curdling by LAB inoculum."
    ],
    "wc-bio12-mihw-v3-002": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-mihw-v3-003": [
-    "no spec"
+    "judge: Diagram includes broad respiration pathways outside the specific baker's yeast bread-making card content."
    ],
    "wc-bio12-mihw-v3-005": [
-    "no spec"
-   ],
-   "wc-bio12-mihw-v3-010": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-mihw-v3-012": [
-    "no spec"
+    "curve '10/(1+exp(5-x))' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10/(1+exp(5-x))' uses 5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-mihw-v3-013": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-mihw-v3-014": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-mihw-v3-015": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-mihw-v3-018": [
-    "no spec"
+    "judge: Diagram shows a synapse instead of streptokinase dissolving a blood clot."
    ],
    "wc-bio12-mihw-v3-020": [
     "text family again"
    ],
    "wc-bio12-mihw-v3-021": [
-    "figure shows 3 ('Density (kg/m³)') - not in the card's text"
+    "judge: Generic floating object diagram, fails to show grit settling at the tank bottom."
    ],
    "wc-bio12-mihw-v3-023": [
     "text family again"
-   ],
-   "wc-bio12-mihw-v3-026": [
-    "curve '0.2*x' uses 0.2 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-mihw-v3-027": [
     "text family again"
@@ -3785,68 +3817,64 @@
     "text family again"
    ],
    "wc-bio12-mihw-v3-031": [
-    "text family again"
+    "curve '100*exp(-0.4*x)' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100*exp(-0.4*x)' uses 0.4 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-mihw-v3-032": [
-    "judge: Diagram shows human digestive system instead of cattle rumen and cellulose digestion by methanogens."
-   ],
-   "wc-bio12-mihw-v3-033": [
-    "label (178.888671875, 15.8, 301.111328125, 28.2) overlaps label (144.6328125, 11.18, 335.3671875, 24.82)"
-   ],
-   "wc-bio12-mihw-v3-034": [
     "text family again"
    ],
-   "wc-bio12-mihw-v3-035": [
+   "wc-bio12-mihw-v3-033": [
+    "text family again"
+   ],
+   "wc-bio12-mihw-v3-034": [
     "text family again"
    ],
    "wc-bio12-mihw-v3-036": [
     "text family again"
    ],
    "wc-bio12-mihw-v3-037": [
-    "text family again"
+    "label (178.888671875, 15.8, 301.111328125, 28.2) overlaps label (134.87890625, 11.18, 345.12109375, 24.82)"
    ],
    "wc-bio12-mihw-v3-038": [
     "text family again"
    ],
    "wc-bio12-mihw-v3-039": [
-    "text family again"
+    "judge: Diagram shows ecological energy pyramid instead of biocontrol and Bacillus thuringiensis pest management example."
    ],
    "wc-bio12-mihw-v3-040": [
-    "judge: Diagram misrepresents pesticide pollution as an ecological energy pyramid with 10% law numbers."
+    "judge: Diagram shows energy flow and 10% law instead of chemical pesticide toxicity and biomagnification."
    ],
    "wc-bio12-mihw-v3-041": [
-    "text family again"
+    "label (104, 63, 196, 77) touches a line"
    ],
    "wc-bio12-mihw-v3-042": [
-    "judge: Diagram illustrates trophic energy flow instead of pest-predator checks and balances in agriculture."
+    "judge: Diagram shows energy pyramid / 10% law, which does not match ecosystem checks and balances."
    ],
    "wc-bio12-mihw-v3-043": [
-    "text family again"
+    "judge: Diagram shows mitosis cell cycle, completely unrelated to the pest eradication and beneficial insects card."
    ],
    "wc-bio12-mihw-v3-044": [
-    "no spec"
+    "judge: Diagram shows ecological energy pyramid and 10% law instead of biocontrol life cycles."
    ],
    "wc-bio12-mihw-v3-046": [
-    "judge: Diagram shows grass and grasshopper pyramid instead of dragonflies and mosquitoes."
+    "text family again"
    ],
    "wc-bio12-mihw-v3-050": [
-    "curve '100-10*x' uses 100 - not in the card's text (plot the card's own equation)",
-    "curve '100-10*x' uses 10 - not in the card's text (plot the card's own equation)"
+    "no spec"
    ],
    "wc-bio12-mihw-v3-051": [
-    "judge: Diagram introduces an ecological pyramid unrelated to baculovirus safety and toxic residues."
+    "text family again"
    ],
    "wc-bio12-mihw-v3-052": [
     "text family again"
    ],
-   "wc-bio12-mihw-v3-055": [
-    "text family again"
-   ],
    "wc-bio12-mihw-v3-056": [
-    "text family again"
+    "label (126, 11, 354, 25) is wider than its box (188, 5, 292, 45)",
+    "label (215.73828125, 13.18, 264.26171875, 26.82) overlaps label (126.091796875, 11.18, 353.908203125, 24.82)"
    ],
    "wc-bio12-mihw-v3-057": [
-    "text family again"
+    "figure shows 8 ('(8, 6.4)') - not in the card's text",
+    "figure shows 6.4 ('(8, 6.4)') - not in the card's text"
    ],
    "wc-bio12-mihw-v3-059": [
     "label (127, 11, 353, 25) is wider than its box (188, 5, 292, 45)",
@@ -3858,11 +3886,9 @@
    "wc-bio12-mihw-v3-061": [
     "text family again"
    ],
-   "wc-bio12-mihw-v3-062": [
-    "text family again"
-   ],
    "wc-bio12-mihw-v3-063": [
-    "text family again"
+    "label (131, 11, 349, 25) is wider than its box (188, 5, 292, 45)",
+    "label (215.73828125, 13.18, 264.26171875, 26.82) overlaps label (130.572265625, 11.18, 349.427734375, 24.82)"
    ],
    "wc-bio12-mihw-v3-065": [
     "text family again"
@@ -3877,9 +3903,6 @@
     "text family again"
    ],
    "wc-bio12-mihw-v3-070": [
-    "text family again"
-   ],
-   "wc-bio12-mihw-v3-071": [
     "text family again"
    ],
    "wc-bio12-mihw-v3-072": [
@@ -3898,10 +3921,10 @@
     "text family again"
    ],
    "wc-bio12-mihw-v3-077": [
-    "text family again"
+    "judge: Diagram shows respiratory tract anatomy instead of whooping cough (Bordetella pertussis / Kali Khansi)."
    ],
    "wc-bio12-mihw-v3-078": [
-    "judge: Diagram shows recombinant DNA technology steps instead of Trichoderma polysporum and Cyclosporin A."
+    "text family again"
    ],
    "wc-bio12-mihw-v3-079": [
     "text family again"
@@ -3912,12 +3935,8 @@
    "wc-bio12-mihw-v3-085": [
     "text family again"
    ],
-   "wc-bio12-mihw-v3-086": [
-    "label (382.0703125, 70.37348837209304, 436.0, 81.53348837209303) overlaps label (340.2578125, 77.75333333333334, 436.0, 88.91333333333334)",
-    "label (340, 78, 436, 89) touches a line"
-   ],
    "wc-bio12-mihw-v3-087": [
-    "judge: The diagram is completely blank and fails to show any content from the card."
+    "label (324.078125, 277.94, 423.921875, 294.06) overlaps label (328.05859375, 282.7, 460.0, 301.3)"
    ]
   },
   "stopped": null

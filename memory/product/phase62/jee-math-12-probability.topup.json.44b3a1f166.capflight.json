@@ -1,0 +1,156 @@
+{
+"specs": {
+"Exercise 9 provides P(A) = 1/4, P(B) = 1/2, and intersection P(A ∩ B) = 1/8": {
+"family": "venn",
+"a_title": "A",
+"b_title": "B",
+"a": "0.125",
+"both": "0.125",
+"b": "0.375",
+"caption": "P(A)=1/4, P(B)=1/2, P(A∩B)=1/8"
+},
+"In Exercise 13, two balls are drawn from a box at random with replacement": {
+"family": "ptree",
+"first": [
+[
+"R",
+0.5
+],
+[
+"B",
+0.5
+]
+],
+"second": [
+[
+[
+"R",
+0.5
+],
+[
+"B",
+0.5
+]
+],
+[
+[
+"R",
+0.5
+],
+[
+"B",
+0.5
+]
+]
+],
+"event": "R",
+"caption": "Drawing two balls from a box with replacement"
+},
+"P(K|K) represents the conditional probability of drawing a second king given one king was already drawn": {
+"family": "ptree",
+"first": [
+[
+"K",
+0.077
+],
+[
+"NK",
+0.923
+]
+],
+"second": [
+[
+[
+"K",
+0.059
+],
+[
+"NK",
+0.941
+]
+],
+[
+[
+"K",
+0.078
+],
+[
+"NK",
+0.922
+]
+]
+],
+"event": "K",
+"caption": "Drawing a second King without replacement"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 8,
+"code_ok": 3,
+"judged_ok": 3,
+"ideas": 40,
+"template_coverage_after": 0.075
+},
+"why": {},
+"figplan": {
+"In Example 16, the prior probability of choosing either Bag I or Bag II is 1/2": "concept",
+"An HIV test correctly identifies 99% of HIV-negative people as being HIV-negative": "concept",
+"Given a positive HIV test, the probability the person actually has HIV is approximately 0.083": "ptree",
+"Given the doctor arrives late, the probability he traveled by train is exactly 1/2": "concept",
+"An insurance company's portfolio consists of 2000 scooter drivers, 4000 car drivers, and 6000 truck drivers": "concept",
+"The accident probabilities for scooter, car, and truck drivers are 0.01, 0.03, and 0.15 respectively": "ptree",
+"In Example 22, Box I is defined containing 3 Black, 4 White, 5 Red, and 6 Blue": "photo:box of balls",
+"In Example 22, Box II is defined containing 2 Black, 2 White, 2 Red, and 2 Blue": "photo:box of balls",
+"In Example 22, Box III is defined containing 1 Black, 2 White, 3 Red, and 1 Blue": "photo:box of balls",
+"In Example 22, Box IV is defined containing 4 Black, 3 White, 1 Red, and 5 Blue": "photo:box of balls",
+"In a die-throwing game where A starts first, the probability P(B wins) is 5/11": "concept",
+"Historical data indicates that 80% of specific machine setups are performed correctly by the operator": "concept",
+"Box B is defined as containing 6 Red marbles, 2 White marbles, and 2 Black marbles": "photo:marbles",
+"Box C is defined as containing 8 Red marbles, 1 White marble, and 1 Black marble": "photo:marbles",
+"Box D is defined as containing 0 Red marbles, 6 White marbles, and 4 Black marbles": "photo:marbles",
+"In an electronic assembly failure analysis, the probability P(B fails alone) is given as 0.15": "venn",
+"In an electronic assembly, the probability P(A and B both fail) is given as 0.15": "venn",
+"If P(A) is non-zero and P(B | A) = 1, then event A is a subset of B": "venn",
+"The mathematical inequality P(A|B) > P(A) logically implies that P(B|A) > P(B) is also true": "concept",
+"If P(A) + P(B) – P(A ∩ B) = P(A), it directly implies P(B|A) = 1": "concept",
+"The additive rule for conditional probability is P((E ∪ F)|G) = P(E|G) + P(F|G) – P((E ∩ F)|G)": "venn",
+"In Example 11, 'odd on first throw' and 'odd on second' of a die are independent": "concept",
+"Exercise 13.2 Q5: A die is marked with red (1,2,3) and green (4,5,6) numbers": "photo:colored die",
+"In Exercise 7, P(A) = 1/2, P(A ∪ B) = 3/5, and P(B) = p apply to events": "concept",
+"Independent events A and B in Exercise 8 have P(A) = 0.3 and P(B) = 0.4": "venn",
+"Exercise 9 provides P(A) = 1/4, P(B) = 1/2, and intersection P(A ∩ B) = 1/8": "venn",
+"In Exercise 10, P(A)=1/2, P(B)=7/12, and P(not A or not B)=1/4 are given": "concept",
+"Independent events A and B in Exercise 11 have P(A) = 0.3 and P(B) = 0.6": "venn",
+"In Exercise 13, two balls are drawn from a box at random with replacement": "ptree",
+"In Exercise 15(iii), event E is 'king or queen' and event F is 'queen or jack'": "photo:playing cards",
+"Rolling a pair of dice, the probability of obtaining an even prime number on both is 1/36": "concept",
+"For three events E, F, and G, P(E ∩ F ∩ G) equals P(E) P(F|E) P(G|EF)": "concept",
+"P(K|K) represents the conditional probability of drawing a second king given one king was already drawn": "ptree",
+"P(A|KK) is the probability the third card is an ace after two kings are drawn": "concept",
+"In Example 9, P(KKA) is calculated as the product (4/52) × (3/51) × (4/50)": "concept",
+"The final probability for drawing the specific sequence King-King-Ace in Example 9 is 2/5525": "concept",
+"Famous mathematician Pierre de Fermat lived during the period from 1601 to 1665": "photo:Pierre de Fermat",
+"Conditional probability P(E|F) is calculated as n(E ∩ F) divided by n(F) for equally likely outcomes": "concept",
+"Example 3 uses a sample space S = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}": "concept",
+"Example 4 identifies a school population of 1000 students, of which 430 are girls": "concept",
+"In Example 4, it is given that 10% of the 430 girls are in Class XII": "concept",
+"When a die is thrown three times, the total sample space contains 216 elementary outcomes": "concept",
+"In Example 5, Event A is defined as obtaining a 4 on the third throw": "concept",
+"In Example 5, Event B is defined as 6 on first and 5 on second throw": "concept",
+"In Example 5, calculated probabilities are P(B) = 6/216 and P(A ∩ B) = 1/216": "concept",
+"In Example 6, a die is thrown twice and the sum of numbers is observed as 6": "concept",
+"Example 6 defines E as '4 appears at least once' and F as 'sum is 6'": "concept",
+"In Example 6, event E contains 11 outcomes and event F contains 5 outcomes": "concept",
+"Example 7: If a coin shows heads, toss again; if tails, throw a die": "concept",
+"The sample space S in Example 7 contains exactly 8 elementary events including (H,H) and (H,T)": "concept",
+"Fig 13.2 assigns probabilities of 1/4 each to outcomes (H,H) and (H,T)": "concept",
+"Fig 13.2 assigns probabilities of 1/12 each to die outcomes (T,1) through (T,6)": "tree",
+"Example 7 defines F as 'at least one tail' and E as 'die number > 4'": "tree",
+"The resulting conditional probability P(E|F) for the coin-die experiment in Example 7 is 2/9": "concept",
+"Q13 bank contains 300 easy T/F, 200 difficult T/F, 500 easy MCQ, 400 difficult MCQ": "concept",
+"If P(A) = 1/2 and P(B) = 0, then the conditional probability P(A|B) is not defined": "concept",
+"If the conditional probabilities P(A|B) and P(B|A) are equal, it implies that P(A) = P(B)": "concept",
+"Fig 13.1 is the specific diagram provided to represent outcomes of three coin tosses": "concept"
+}
+}

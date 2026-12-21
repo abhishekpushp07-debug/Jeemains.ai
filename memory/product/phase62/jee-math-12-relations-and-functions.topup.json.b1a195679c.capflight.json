@@ -1,0 +1,289 @@
+{
+"specs": {
+"P(X) represents the power set, containing all possible subsets of a non-empty set X.": {
+"family": "venn",
+"a_title": "A",
+"b_title": "B",
+"a": "{1}",
+"both": "{1,2}",
+"b": "{2}",
+"caption": "Subsets A and B as members of the power set P(X)"
+},
+"In P(X), the subset relation ARB if A ⊂ B defines a specific relation between sets.": {
+"family": "venn",
+"a_title": "A",
+"b_title": "B",
+"a": " ",
+"both": "A",
+"b": "B-A",
+"caption": "Subset relation A ⊂ B represented in a Venn diagram"
+},
+"Function f4 is bijective because it satisfies both one-one and onto conditions simultaneously.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3,
+4
+],
+"B": [
+"a",
+"b",
+"c",
+"d"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+],
+[
+4,
+"d"
+]
+],
+"caption": "Bijective function f4: both one-one and onto"
+},
+"Mapping students to roll numbers is one-one but not onto for codomain N.": {
+"family": "mapping",
+"A": [
+"S1",
+"S2",
+"S3"
+],
+"B": [
+1,
+2,
+3,
+4,
+5
+],
+"pairs": [
+[
+"S1",
+1
+],
+[
+"S2",
+2
+],
+[
+"S3",
+3
+]
+],
+"caption": "Students to Roll Numbers: one-one but not onto N"
+},
+"Function f: N → N swapping adjacent odd/even integers is both one-one and onto.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3,
+4
+],
+"B": [
+1,
+2,
+3,
+4
+],
+"pairs": [
+[
+1,
+2
+],
+[
+2,
+1
+],
+[
+3,
+4
+],
+[
+4,
+3
+]
+],
+"caption": "Bijective swap of adjacent integers in N"
+},
+"The function f(a, b) = (b, a) mapping A × B to B × A is bijective.": {
+"family": "mapping",
+"A": [
+"(1,a)",
+"(2,a)"
+],
+"B": [
+"(a,1)",
+"(a,2)"
+],
+"pairs": [
+[
+"(1,a)",
+"(a,1)"
+],
+[
+"(2,a)",
+"(a,2)"
+]
+],
+"caption": "Bijective mapping f(a,b) = (b,a) from A×B to B×A"
+},
+"Function f: N → N maps odd n to (n + 1) / 2 as part of its definition.": {
+"family": "mapping",
+"A": [
+1,
+3,
+5,
+7
+],
+"B": [
+1,
+2,
+3,
+4
+],
+"pairs": [
+[
+1,
+1
+],
+[
+3,
+2
+],
+[
+5,
+3
+],
+[
+7,
+4
+]
+],
+"caption": "Function f mapping odd integers n to (n+1)/2"
+},
+"Function f: A → B defined by f(x) = (x - 2) / (x - 3) connects set A to B.": {
+"family": "mapping",
+"A": [
+1,
+2,
+4,
+5
+],
+"B": [
+0.5,
+0,
+2,
+1.5
+],
+"pairs": [
+[
+1,
+0.5
+],
+[
+2,
+0
+],
+[
+4,
+2
+],
+[
+5,
+1.5
+]
+],
+"caption": "Mapping for f(x) = (x-2)/(x-3) from set A to B"
+}
+},
+"report": {
+"template_planned": 17,
+"spec_written": 17,
+"code_ok": 15,
+"judged_ok": 8,
+"ideas": 45,
+"template_coverage_after": 0.178
+},
+"why": {
+"Figure 1.5 visually demonstrates the composition gof mapping set A directly to set C via B.": "Sets labeled A and B, but text says composition gof mapping A to C.",
+"In Example 15, the composite function gof yields gof(2)=7, gof(3)=7, gof(4)=11, and gof(5)=11.": "Arrows from 2,3 to 7 and 4,5 to 11 do not show a composition gof.",
+"The relation R = {(a, b): f(a) = f(b)} is an equivalence relation for any function f.": "Equivalence relation based on f(a)=f(b) incorrectly drawn as direct set mapping without intermediate codomain.",
+"The smallest reflexive, transitive relation on {1, 2, 3} containing (1, 2) and (2, 3) includes (1, 3).": "Relation on set {1,2,3} represented incorrectly using two separate sets A and B.",
+"In the interval [0, π/2], both f(x) = sin x and g(x) = cos x are one-one functions.": "Shows full sine wave covering multiple periods instead of interval [0, pi/2].",
+"Two functions f and g are equal if they share domain A and f(a)=g(a) for all a.": "Equal functions f and g incorrectly shown as a single mapping between sets A and B.",
+"In Figure 1.2, function diagrams f1 and f4 represent one-one (injective) mappings.": "Text overlaps bottom border: 'onto' is cut off."
+},
+"figplan": {
+"Figure 1.5 visually demonstrates the composition gof mapping set A directly to set C via B.": "concept",
+"In Example 15, f maps {2,3,4,5} to {3,4,5,9} and g maps {3,4,5,9} to {7,11,15}.": "concept",
+"In Example 15, the composite function gof yields gof(2)=7, gof(3)=7, gof(4)=11, and gof(5)=11.": "concept",
+"For f(x)=cos x and g(x)=3x², the composition gof(x) equals g(f(x)) = 3 cos² x.": "concept",
+"For f(x)=cos x and g(x)=3x², the composition fog(x) equals f(g(x)) = cos(3x²).": "graph",
+"Function f: N → Y where f(x)=4x+3 is invertible with inverse g(y)=(y-3)/4.": "graph",
+"The relation (x, y) R (u, v) defined by xv = yu on positive integers is an equivalence relation.": "concept",
+"Example 20 defines R1 via divisibility by 3 and R2 via specific subsets of {1,...,9}.": "concept",
+"In Example 20, the relations R1 and R2 are identical sets of ordered pairs (R1 = R2).": "concept",
+"The relation R = {(a, b): f(a) = f(b)} is an equivalence relation for any function f.": "concept",
+"Three reflexive and transitive relations on {1, 2, 3} contain (1, 2), (2, 3) but aren't symmetric.": "concept",
+"The smallest reflexive, transitive relation on {1, 2, 3} containing (1, 2) and (2, 3) includes (1, 3).": "concept",
+"Exactly two equivalence relations exist on {1, 2, 3} containing both (1, 2) and (2, 1).": "concept",
+"Smallest equivalence relation on {1,2,3} containing (1,2) and (2,1) is {(1,1), (2,2), (3,3), (1,2), (2,1)}.": "mapping",
+"Identity function IN is onto, but the sum function (IN + IN)(x) = 2x is not onto.": "mapping",
+"In the interval [0, π/2], both f(x) = sin x and g(x) = cos x are one-one functions.": "concept",
+"The sum of two one-one functions, f + g, is not necessarily a one-one function.": "concept",
+"Two functions f and g are equal if they share domain A and f(a)=g(a) for all a.": "concept",
+"P(X) represents the power set, containing all possible subsets of a non-empty set X.": "venn",
+"In P(X), the subset relation ARB if A ⊂ B defines a specific relation between sets.": "venn",
+"Only one reflexive and symmetric relation on {1, 2, 3} contains (1, 2), (1, 3) without transitivity.": "concept",
+"Exactly two equivalence relations can be formed on A = {1, 2, 3} containing the pair (1, 2).": "concept",
+"Equivalence class [a] is the set of all elements b in X such that b is related to a.": "concept",
+"Rene Descartes first used the word 'function' in his 1637 manuscript 'Geometrie'.": "photo:Rene Descartes",
+"Descartes originally defined a function as a positive integral power x^n of a variable x.": "concept",
+"James Gregory published 'Vera Circuli et Hyperbolae Quadratura', contributing to function theory, in 1667.": "photo:James Gregory",
+"James Gregory defined function as a quantity obtained through algebraic or other mathematical operations.": "concept",
+"Leibnitz used 'function' in 1673 to describe quantities varying along points of a curve.": "photo:G. W. Leibnitz",
+"G. W. Leibnitz was the first scientist to explicitly use the phrase 'function of x'.": "concept",
+"John Bernoulli introduced the notation φx in 1718 to represent a function of x.": "photo:John Bernoulli",
+"Leonhard Euler introduced the functional symbols f, F, φ, and ψ in 1734.": "photo:Leonhard Euler",
+"Euler’s function symbols first appeared in the initial part of his manuscript 'Analysis Infinitorium'.": "photo:Leonhard Euler",
+"Joseph Louis Lagrange published the influential work 'Theorie des functions analytiques' in 1793.": "photo:Joseph Louis Lagrange",
+"Lagrange utilized notations f(x), F(x), and φ(x) to denote distinct functions of x.": "concept",
+"Lejeunne Dirichlet provided a functional definition that preceded the modern set-theoretic definition.": "photo:Lejeunne Dirichlet",
+"Georg Cantor's development of set theory led to the modern set-theoretic definition of a function.": "photo:Georg Cantor",
+"In Figure 1.2, function diagrams f1 and f4 represent one-one (injective) mappings.": "concept",
+"In Figure 1.2, function diagrams f2 and f3 represent many-one mappings.": "mapping",
+"In Figure 1.2, function diagrams f3 and f4 represent onto (surjective) mappings.": "mapping",
+"Function f1 is not onto because elements e and f in codomain X2 lack pre-images.": "concept",
+"Function f4 is bijective because it satisfies both one-one and onto conditions simultaneously.": "mapping",
+"Mapping students to roll numbers is one-one but not onto for codomain N.": "mapping",
+"Function f(x) = 2x from N to N is one-one but fails surjectivity.": "concept",
+"Function f(x) = 2x from R to R is bijective (both one-one and onto).": "graph",
+"Function f: N → N with f(1)=f(2)=1 and f(x)=x-1 is onto but not one-one.": "mapping",
+"Function f: N → N swapping adjacent odd/even integers is both one-one and onto.": "mapping",
+"For finite sets, a function is onto if and only if it is one-one.": "mapping",
+"The linear function f: R → R defined by f(x) = 3 – 4x is bijective.": "graph",
+"The function f(a, b) = (b, a) mapping A × B to B × A is bijective.": "mapping",
+"Function f: N → N maps odd n to (n + 1) / 2 as part of its definition.": "mapping",
+"Function f: N → N maps even n to n / 2 as part of its definition.": "mapping",
+"For f(x) = (x - 2) / (x - 3) to be defined, domain A must be R – {3}.": "concept",
+"For f(x) = (x - 2) / (x - 3) to be onto, codomain B must be R – {1}.": "concept",
+"The function f: R → R defined by f(x) = 3x is one-one and onto.": "graph",
+"The function f(x) = x^4 is analyzed using the set of real numbers R as domain.": "concept",
+"The function f(x) = 3x is analyzed using the set of real numbers R as domain.": "graph",
+"Function f: A → B defined by f(x) = (x - 2) / (x - 3) connects set A to B.": "mapping",
+"Objects are related if a recognisable connection or link exists between them.": "concept",
+"Functions are defined as a special subclass of relations, as established in Class XI.": "concept",
+"Lejeune Dirichlet, a key figure in function theory, lived from 1805 to 1859.": "photo:Lejeune Dirichlet"
+}
+}

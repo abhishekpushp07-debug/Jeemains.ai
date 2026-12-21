@@ -1,0 +1,146 @@
+{
+"specs": {
+"A function can be continuous on R but non-differentiable at exactly two points.": {
+"family": "piecewise",
+"left": "sqrt((x + 1)**2)",
+"right": "sqrt((x - 1)**2)",
+"a": 0,
+"at": null,
+"caption": "Continuous function non-differentiable at x = -1 and 1"
+},
+"Logarithmic function plots for bases 2, e, and 10 all intersect at (1, 0).": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0.1,
+"max": 5
+},
+"y": {
+"label": "y",
+"min": -2,
+"max": 2.5
+},
+"curves": [
+{
+"fn": "log(x)/log(2)",
+"label": "log2(x)"
+},
+{
+"fn": "log(x)",
+"label": "ln(x)"
+},
+{
+"fn": "log(x)/log(10)",
+"label": "log10(x)"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 0,
+"label": "(1,0)"
+}
+],
+"caption": "Log functions for bases 2, e, 10 intersect at (1, 0)"
+},
+"The piecewise function f(x) = 1 (x ≤ 0), 2 (x > 0) is defined everywhere.": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 0,
+"at": null,
+"caption": "Piecewise function f(x) = 1 (x ≤ 0), 2 (x > 0)"
+},
+"Figure 5.4 visually represents the graph and discontinuity of the function in Example 10.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -1,
+"max": 3
+},
+"y": {
+"label": "y",
+"min": -2,
+"max": 4
+},
+"curves": [
+{
+"fn": "x - 2 * ((x - 1)/sqrt((x - 1)**2))",
+"label": "f(x)"
+}
+],
+"caption": "Discontinuity of Example 10 at x = 1"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 4,
+"ideas": 38,
+"template_coverage_after": 0.105
+},
+"why": {},
+"figplan": {
+"The first derivative of y = 3e²ˣ + 2e³ˣ is calculated as dy/dx = 6e²ˣ + 6e³ˣ.": "concept",
+"The derivative of the composite function f(x) = cos⁻¹(sin x) is -1.": "graph",
+"Function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined for every real number x.": "concept",
+"The derivative of sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is (2ˣ⁺¹ log 2) / (1 + 4ˣ).": "concept",
+"The function f(x) = (sin x)^(sin x) is defined only on the interval 0 < x < π.": "concept",
+"Derivative of (sin x)^(sin x) is (sin x)^(sin x) cos x (1 + log(sin x)).": "graph",
+"Parametric functions x = a^(t + 1/t) and y = (t + 1/t)ᵃ require t ≠ 0.": "concept",
+"The derivative of sin² x with respect to e^(cos x) is -2 cos x / e^(cos x).": "concept",
+"If y = 500e⁷ˣ + 600e⁻⁷ˣ, its second derivative satisfies the relation d²y/dx² = 49y.": "concept",
+"Given eʸ(x + 1) = 1, the second derivative d²y/dx² equals the square of dy/dx.": "concept",
+"The inverse trigonometric function sin⁻¹(x√x) is defined for the interval 0 ≤ x ≤ 1.": "graph",
+"The derivative dy/dx for cycloid parametrics y=12(1-cos t), x=10(t-sin t) requires -π/2 < t < π/2.": "concept",
+"For f(x) = |x|³, the second derivative f″(x) exists for all real values of x.": "concept",
+"A function can be continuous on R but non-differentiable at exactly two points.": "piecewise",
+"For x = a(θ + sin θ) and y = a(1 – cos θ), dx/dθ = a(1 + cos θ).": "graph",
+"Parametric differentiation handles complex terms involving sin³ t, cos³ t, and √(cos 2t).": "concept",
+"If x = √(a^sin⁻¹ t) and y = √(a^cos⁻¹ t), then dy/dx = –y/x.": "concept",
+"Derivative of x^(sin x) for x > 0 is x^(sin x) [(sin x / x) + cos x log x].": "concept",
+"The derivative of f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸) utilizes logarithmic differentiation.": "concept",
+"For all x > 10³, the exponential function 10ˣ is greater than the polynomial x¹⁰⁰.": "concept",
+"Graphs of y = xⁿ and y = 10ˣ show exponential growth eventually exceeds polynomial growth.": "graph",
+"Logarithmic function plots for bases 2, e, and 10 all intersect at (1, 0).": "graph",
+"Theorem 5 (1) states the derivative of the natural exponential function eˣ is eˣ.": "concept",
+"Using the chain rule, the derivative of the function e⁻ˣ is -e⁻ˣ.": "concept",
+"The derivative of cos⁻¹ (eˣ) is -eˣ / √(1 - e²ˣ) for its defined domain.": "concept",
+"The derivative of the composite exponential function e^cos x is -sin x * e^cos x.": "concept",
+"NCERT Page 222 provides supplementary material and proofs for exponential and logarithmic derivatives.": "concept",
+"Differentiating the sum eˣ + eˣ² + ... + eˣ⁵ requires applying the chain rule term-wise.": "concept",
+"The function √(e^√x) is defined only for x > 0 to ensure real square roots.": "concept",
+"Table 5.3 defines the power rule: the derivative of f(x) = xⁿ is nxⁿ⁻¹.": "concept",
+"For f(x) = |x| at x = 0, LHL of the derivative is -1, RHL is 1.": "limit",
+"Example 21 calculates the derivative of f(x) = sin (x²) as 2x cos(x²).": "concept",
+"Differentiate y = cos⁻¹((1 – x²)/(1 + x²)) by substituting x = tan θ for 0 < x < 1.": "concept",
+"Derivative of y = sin⁻¹(2x√(1 – x²)) is valid specifically for –1/√2 < x < 1/√2.": "concept",
+"The piecewise function f(x) = 1 (x ≤ 0), 2 (x > 0) is defined everywhere.": "piecewise",
+"Function f(x) = 1 (x ≠ 0), 2 (x = 0) is discontinuous at 0 as f(0) = 2.": "limit",
+"Figure 5.2 illustrates a function that is not continuous at the origin x = 0.": "concept",
+"A function defined on a singleton domain is considered a continuous function.": "concept",
+"For the reciprocal function f(x) = 1/x, f(c) = 1/c for any non-zero c.": "concept",
+"Table 5.1: For the reciprocal function, if x = 1, then f(x) = 1.": "concept",
+"Table 5.1: If x = 0.3, the reciprocal value f(x) is 3.333...": "graph",
+"Table 5.1: In the reciprocal function, if x = 0.2, then f(x) = 5.": "graph",
+"Table 5.1: Setting x = 10⁻¹ results in a function value f(x) = 10.": "concept",
+"Table 5.1: Setting x = 10⁻² results in a function value f(x) = 100.": "graph",
+"Table 5.1 generalized: If x = 10⁻ⁿ, then f(x) = 10ⁿ.": "concept",
+"Table 5.2: In the negative domain, if x = -1, then f(x) = -1.": "concept",
+"Table 5.2: If x = -0.3, the reciprocal value f(x) is -3.333...": "graph",
+"Table 5.2: In the negative domain, if x = -0.2, then f(x) = -5.": "graph",
+"Table 5.2: Setting x = -10⁻¹ results in a function value f(x) = -10.": "graph",
+"Table 5.2: Setting x = -10⁻² results in a function value f(x) = -100.": "graph",
+"Table 5.2: Setting x = -10⁻³ results in a function value f(x) = -1000.": "graph",
+"Table 5.2 generalized: If x = -10⁻ⁿ, then f(x) = -10ⁿ.": "graph",
+"The left hand limit of f(x) = 1/x at 0 is minus infinity (-∞).": "concept",
+"Figure 5.3 shows the geometric representation of the reciprocal function f(x) = 1/x.": "concept",
+"Example 10 identifies x = 1 as the single point of discontinuity for the function.": "concept",
+"Figure 5.4 visually represents the graph and discontinuity of the function in Example 10.": "graph",
+"In Example 11, the function exhibits a point of discontinuity exactly at x = 1.": "concept",
+"Figure 5.5 represents the graph and jump discontinuity of the function in Example 11.": "graph",
+"The function f(x) = x+2 (x<0), -x+2 (x>0) is defined for all x ≠ 0.": "concept",
+"In Example 12, the domain is the union of D1 = {x<0} and D2 = {x>0}.": "concept"
+}
+}

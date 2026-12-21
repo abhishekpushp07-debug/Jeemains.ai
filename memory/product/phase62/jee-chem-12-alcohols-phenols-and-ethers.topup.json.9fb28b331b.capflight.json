@@ -1,0 +1,216 @@
+{
+"specs": {
+"Phenols are prepared by substituting halogen atoms in haloarenes with the –OH group.": {
+"family": "scheme",
+"reactants": [
+"Clc1ccccc1"
+],
+"products": [
+"Oc1ccccc1"
+],
+"conditions": "1. NaOH, 623K, 320atm; 2. H+",
+"caption": "Preparation of Phenol from Chlorobenzene"
+},
+"Intext Question 7.1 identifies items (i), (ii), and (iii) as primary alcohols.": {
+"family": "skeletal",
+"smiles": "CC(C)CO",
+"name": "2-Methylpropan-1-ol",
+"caption": "Structure of 2-Methylpropan-1-ol"
+},
+"IUPAC name for 7.3(i) is 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": {
+"family": "skeletal",
+"smiles": "ClCC(CC)C(C(C)C)CO",
+"name": "4-Chloro-3-ethyl-2-(1-methylethyl)butan-1-ol",
+"caption": "Structure of 4-Chloro-3-ethyl-2-isopropylbutan-1-ol"
+},
+"C2H5ONa reacting with CH3CH2CH(CH3)CH(Br)CH3 yields 2-Ethoxy-3-methylpentane.": {
+"family": "scheme",
+"reactants": [
+"CC(Br)C(C)CC",
+"[Na+].[O-]CC"
+],
+"products": [
+"CCC(C)C(OCC)C"
+],
+"conditions": "Williamson Ether Synthesis",
+"caption": "Synthesis of 2-Ethoxy-3-methylpentane"
+},
+"Reaction of (CH3)3COC2H5 with HI yields (CH3)3CI and C2H5OH.": {
+"family": "scheme",
+"reactants": [
+"CC(C)(C)OCC",
+"I"
+],
+"products": [
+"CC(C)(C)I",
+"CCO"
+],
+"conditions": "HI cleavage",
+"caption": "Reaction of t-Butyl Ethyl Ether with HI"
+},
+"CrO3 in anhydrous medium is the oxidising agent used for isolating aldehydes.": {
+"family": "scheme",
+"reactants": [
+"CCO"
+],
+"products": [
+"CC=O"
+],
+"conditions": "CrO3, anhydrous",
+"caption": "Oxidation of Ethanol to Ethanal by CrO3"
+},
+"Ethanol has the chemical formula C2H5OH.": {
+"family": "skeletal",
+"smiles": "CCO",
+"name": "Ethanol",
+"caption": "Chemical Structure of Ethanol"
+},
+"Zymase action is inhibited once the alcohol concentration exceeds 14 percent.": {
+"family": "graph",
+"x": {
+"label": "Alcohol Conc (%)",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "Activity",
+"min": 0,
+"max": 1.2
+},
+"curves": [
+{
+"fn": "1 / (1 + exp(2*(x-14)))",
+"label": "Zymase Activity"
+}
+],
+"caption": "Zymase Inhibition at 14% Alcohol Concentration"
+},
+"If air enters, oxygen oxidises ethanol into ethanoic acid (vinegar).": {
+"family": "scheme",
+"reactants": [
+"CCO",
+"O=O"
+],
+"products": [
+"CC(=O)O"
+],
+"conditions": "Air Oxidation",
+"caption": "Oxidation of Ethanol into Ethanoic Acid"
+},
+"Currently, large industrial quantities of ethanol are obtained by the hydration of ethene.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"O"
+],
+"products": [
+"CCO"
+],
+"conditions": "H3PO4, Heat",
+"caption": "Industrial Hydration of Ethene to Ethanol"
+},
+"H3O+ is formed by the reaction of water with a proton: H2O + H+.": {
+"family": "scheme",
+"reactants": [
+"O",
+"[H+]"
+],
+"products": [
+"[OH3+]"
+],
+"conditions": "Hydration",
+"caption": "Formation of Hydronium Ion (H3O+)"
+},
+"CH3–OH is called Methyl alcohol (common) and Methanol (IUPAC).": {
+"family": "skeletal",
+"smiles": "CO",
+"name": "Methanol",
+"caption": "Structure of Methanol"
+},
+"CH3–CH2–CH2–CH2–OH is called n-Butyl alcohol (common) and Butan-1-ol (IUPAC).": {
+"family": "skeletal",
+"smiles": "CCCCO",
+"name": "Butan-1-ol",
+"caption": "Structure of n-Butyl Alcohol"
+},
+"o-Cresol, m-Cresol, and p-Cresol are IUPAC-named 2-Methylphenol, 3-Methylphenol, and 4-Methylphenol.": {
+"family": "skeletal",
+"smiles": "Cc1ccccc1O",
+"name": "2-Methylphenol",
+"caption": "Structure of ortho-Cresol"
+}
+},
+"report": {
+"template_planned": 20,
+"spec_written": 20,
+"code_ok": 17,
+"judged_ok": 14,
+"ideas": 41,
+"template_coverage_after": 0.341
+},
+"why": {
+"Reaction of CH3CH2CH2OCH3 with HI yields CH3OH and CH3CH2CH2Br.": "Product formula CH3OH is incorrectly drawn as just OH."
+},
+"figplan": {
+"The miscibility of butan-1-ol in water is 9 g per 100 mL.": "concept",
+"Phenols are prepared by substituting halogen atoms in haloarenes with the –OH group.": "scheme",
+"Intext Question 7.1 identifies items (i), (ii), and (iii) as primary alcohols.": "skeletal",
+"Intext Question 7.1 identifies items (iv) and (v) as secondary alcohols.": "skeletal",
+"Intext Question 7.1 identifies item (vi) as a tertiary alcohol.": "skeletal",
+"IUPAC name for 7.3(i) is 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": "skeletal",
+"C2H5ONa reacting with CH3CH2CH(CH3)CH(Br)CH3 yields 2-Ethoxy-3-methylpentane.": "scheme",
+"Reaction of CH3CH2CH2OCH3 with HI yields CH3OH and CH3CH2CH2Br.": "concept",
+"Reaction of (CH3)3COC2H5 with HI yields (CH3)3CI and C2H5OH.": "scheme",
+"In moderate amounts, ethanol affects judgment and lowers inhibitions.": "photo:alcoholic beverage",
+"Numbered reagents on arrows indicate sequential addition only after the prior reaction completes.": "concept",
+"According to Table 7.3, the pKa value of p-Nitrophenol is 7.1.": "concept",
+"According to Table 7.3, the pKa value of o-Cresol is 10.2.": "concept",
+"According to Table 7.3, the pKa value of m-Cresol is 10.1.": "concept",
+"According to Table 7.3, the pKa value of p-Cresol is 10.2.": "concept",
+"According to Table 7.3, the pKa value of Ethanol is 15.9.": "concept",
+"Acidity: Propan-1-ol < 4-methylphenol < phenol < 3-nitrophenol < 3,5-dinitrophenol < 2,4,6-trinitrophenol.": "concept",
+"CrO3 in anhydrous medium is the oxidising agent used for isolating aldehydes.": "scheme",
+"Methanol is produced industrially by catalytic hydrogenation of carbon monoxide using ZnO-Cr2O3.": "concept",
+"Methanol is a colourless liquid with a boiling point of 337 K.": "concept",
+"Methanol is commonly used as a solvent in paints and varnishes.": "photo:paint cans",
+"Methanol is used chiefly as a starting material for making formaldehyde.": "concept",
+"Ethanol has the chemical formula C2H5OH.": "skeletal",
+"Commercial ethanol is obtained via fermentation, the oldest production method from sugars.": "concept",
+"Sugar from molasses, sugarcane, or grapes is converted into glucose and fructose.": "photo:sugarcane",
+"Glucose and fructose share the same chemical formula, C6H12O6.": "concept",
+"The enzyme invertase catalyzes the conversion of sugar into glucose and fructose.": "concept",
+"Glucose and fructose undergo fermentation in the presence of the enzyme zymase.": "concept",
+"The fermentation enzyme zymase is naturally found in yeast.": "photo:yeast cells",
+"In wine making, grapes provide both the sugar source and the yeast.": "photo:grapes",
+"As grapes ripen, sugar content increases and yeast grows on the skin.": "photo:ripening grapes",
+"Fermentation begins when crushed grapes bring sugar and enzymes into contact.": "photo:crushed grapes",
+"Fermentation must occur under anaerobic conditions, meaning in the absence of air.": "concept",
+"Carbon dioxide is released as a gaseous byproduct during the fermentation process.": "concept",
+"Zymase action is inhibited once the alcohol concentration exceeds 14 percent.": "graph",
+"If air enters, oxygen oxidises ethanol into ethanoic acid (vinegar).": "scheme",
+"The formation of ethanoic acid destroys the taste of alcoholic beverages.": "concept",
+"Ethanol is a colourless liquid with a boiling point of 351 K.": "concept",
+"Ethanol is widely used as a solvent in the paint industry.": "photo:paint solvent",
+"Denaturation is the process of making alcohol unfit for human consumption.": "concept",
+"Currently, large industrial quantities of ethanol are obtained by the hydration of ethene.": "scheme",
+"In Figure 7.1, the O–H bond length in methanol is 96 pm.": "concept",
+"In Figure 7.1, the C–O–H bond angle in methanol is 108.9°.": "concept",
+"In Figure 7.1, the O–H bond length in phenol is 96 pm.": "concept",
+"In Figure 7.1, the C–O–H bond angle in phenol is 109°.": "concept",
+"In Figure 7.1, the C–O bond length in methoxymethane is 141 pm.": "concept",
+"The C–O bond length in ethers is consistently 141 pm.": "concept",
+"The C–O bond length in ethers is almost the same as in alcohols.": "concept",
+"H3O+ is formed by the reaction of water with a proton: H2O + H+.": "scheme",
+"CH3–OH is called Methyl alcohol (common) and Methanol (IUPAC).": "skeletal",
+"CH3–CH2–CH2–OH is called n-Propyl alcohol (common) and Propan-1-ol (IUPAC).": "skeletal",
+"(CH3)2CH–OH is called Isopropyl alcohol (common) and Propan-2-ol (IUPAC).": "skeletal",
+"CH3–CH2–CH2–CH2–OH is called n-Butyl alcohol (common) and Butan-1-ol (IUPAC).": "skeletal",
+"CH3-CH(OH)-CH2-CH3 is named sec-Butyl alcohol (common) and Butan-2-ol (IUPAC).": "skeletal",
+"(CH3)2CH–CH2–OH is named Isobutyl alcohol (common) and 2-Methylpropan-1-ol (IUPAC).": "skeletal",
+"(CH3)3C–OH is named tert-Butyl alcohol (common) and 2-Methylpropan-2-ol (IUPAC).": "skeletal",
+"o-Cresol, m-Cresol, and p-Cresol are IUPAC-named 2-Methylphenol, 3-Methylphenol, and 4-Methylphenol.": "skeletal",
+"Catechol is the common name for the compound Benzene-1,2-diol.": "concept",
+"Resorcinol is the common name for the compound Benzene-1,3-diol.": "skeletal",
+"Hydroquinone or quinol is the common name for Benzene-1,4-diol.": "skeletal"
+}
+}

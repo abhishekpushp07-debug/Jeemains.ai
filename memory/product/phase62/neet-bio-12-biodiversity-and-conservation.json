@@ -4011,11 +4011,23 @@
    "family": "photo"
   },
   "wc-bio12-bac-v3-005": {
-   "family": "flow",
-   "steps": [
-    "Species Diversity: Western vs Eastern Ghats",
-    "Diversity typically peaks in stable"
-   ]
+   "family": "ctable",
+   "title": "Amphibian Diversity",
+   "columns": [
+    "Region",
+    "Diversity Level"
+   ],
+   "rows": [
+    [
+     "Western Ghats",
+     "High"
+    ],
+    [
+     "Eastern Ghats",
+     "Low"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio12-bac-v3-006": {
    "family": "flow",
@@ -4095,40 +4107,50 @@
   "wc-bio12-bac-v3-013": {
    "family": "graph",
    "x": {
-    "label": "Estimate",
+    "label": "Source",
     "min": 0,
-    "max": 2
+    "max": 3
    },
    "y": {
-    "label": "Species (millions)",
+    "label": "Species (Millions)",
     "min": 0,
-    "max": 10
+    "max": 8
    },
    "bars": [
     {
      "x": 1,
+     "y": 1.5,
+     "label": "Recorded"
+    },
+    {
+     "x": 2,
      "y": 7,
-     "label": "Robert May's 7M"
+     "label": "Robert May Estimate"
     }
    ]
   },
   "wc-bio12-bac-v3-014": {
    "family": "graph",
    "x": {
-    "label": "Group",
+    "label": "Metric",
     "min": 0,
     "max": 2
    },
    "y": {
-    "label": "Percentage (%)",
+    "label": "Global Share (%)",
     "min": 0,
-    "max": 100
+    "max": 25
    },
    "bars": [
     {
-     "x": 1,
-     "y": 22,
-     "label": "Plants (incl. Fungi)"
+     "x": 0.6,
+     "y": 2.4,
+     "label": "Land Area"
+    },
+    {
+     "x": 1.4,
+     "y": 8.1,
+     "label": "Global Diversity"
     }
    ]
   },
@@ -5047,24 +5069,30 @@
    "caption": "India's Biodiversity Hotspots"
   },
   "wc-bio12-bac-v3-072": {
-   "family": "compare",
-   "left": {
-    "title": "Biosphere Reserves",
-    "items": [
-     "14 Total",
-     "Largest Area",
-     "Sustainable Use"
+   "family": "ctable",
+   "title": "In Situ Protection",
+   "columns": [
+    "Category",
+    "Number",
+    "Protection Level"
+   ],
+   "rows": [
+    [
+     "Biosphere Reserves",
+     "14",
+     "Ecosystem-wide"
+    ],
+    [
+     "National Parks",
+     "90",
+     "Strictly protected"
+    ],
+    [
+     "Wildlife Sanctuaries",
+     "448",
+     "Species-oriented"
     ]
-   },
-   "right": {
-    "title": "National Parks",
-    "items": [
-     "90 Total",
-     "Strict Protection",
-     "No Human Activity"
-    ]
-   },
-   "caption": "In Situ Conservation Categories"
+   ]
   },
   "wc-bio12-bac-v3-073": {
    "family": "photo"
@@ -5335,46 +5363,106 @@
      "label": "Population Decline"
     }
    ]
+  },
+  "wc-bio12-bac-v3-111": {
+   "family": "graph",
+   "x": {
+    "label": "Taxon",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "% Threatened",
+    "min": 0,
+    "max": 40
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 12,
+     "label": "Birds"
+    },
+    {
+     "x": 2,
+     "y": 23,
+     "label": "Mammals"
+    },
+    {
+     "x": 3,
+     "y": 31,
+     "label": "Gymno"
+    },
+    {
+     "x": 4,
+     "y": 32,
+     "label": "Amphi"
+    }
+   ]
+  },
+  "wc-bio12-bac-v3-113": {
+   "family": "graph",
+   "x": {
+    "label": "Time (intervals)",
+    "min": 0,
+    "max": 48
+   },
+   "y": {
+    "label": "Hectares Lost",
+    "min": 0,
+    "max": 50000
+   },
+   "curves": [
+    {
+     "fn": "1000*x",
+     "label": "Loss rate"
+    }
+   ],
+   "shade": {
+    "fn": "1000*x",
+    "from": 0,
+    "to": 48,
+    "label": "48,000 ha/day"
+   }
+  },
+  "wc-bio12-bac-v3-106": {
+   "family": "ctable",
+   "title": "Bioprospecting Value",
+   "columns": [
+    "Metric",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Species Found",
+     "1,000"
+    ],
+    [
+     "New Drugs",
+     "10"
+    ],
+    [
+     "Value per Drug",
+     "10 Million"
+    ],
+    [
+     "Total Revenue",
+     "100 Million"
+    ]
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio12-bac-v3-003",
-   "wc-bio12-bac-v3-011",
-   "wc-bio12-bac-v3-016",
-   "wc-bio12-bac-v3-017",
-   "wc-bio12-bac-v3-029",
-   "wc-bio12-bac-v3-030",
-   "wc-bio12-bac-v3-034",
-   "wc-bio12-bac-v3-042",
-   "wc-bio12-bac-v3-058",
-   "wc-bio12-bac-v3-097",
-   "wc-bio12-bac-v3-112",
-   "wc-bio12-bac-v3-116",
-   "wc-bio12-bac-v3-009",
-   "wc-bio12-bac-v3-020",
-   "wc-bio12-bac-v3-023",
-   "wc-bio12-bac-v3-024",
-   "wc-bio12-bac-v3-031",
-   "wc-bio12-bac-v3-039",
-   "wc-bio12-bac-v3-040",
-   "wc-bio12-bac-v3-052",
-   "wc-bio12-bac-v3-054",
-   "wc-bio12-bac-v3-064",
-   "wc-bio12-bac-v3-067",
-   "wc-bio12-bac-v3-070",
-   "wc-bio12-bac-v3-083",
-   "wc-bio12-bac-v3-090",
-   "wc-bio12-bac-v3-107",
-   "wc-bio12-bac-v3-109",
-   "wc-bio12-bac-v3-110",
-   "wc-bio12-bac-v3-114"
+   "wc-bio12-bac-v3-005",
+   "wc-bio12-bac-v3-014",
+   "wc-bio12-bac-v3-072",
+   "wc-bio12-bac-v3-111",
+   "wc-bio12-bac-v3-113",
+   "wc-bio12-bac-v3-013",
+   "wc-bio12-bac-v3-106"
   ],
   "unresolved": {
    "wc-bio12-bac-v3-002": [
-    "text family again"
-   ],
-   "wc-bio12-bac-v3-005": [
     "text family again"
    ],
    "wc-bio12-bac-v3-006": [
@@ -5384,19 +5472,13 @@
     "text family again"
    ],
    "wc-bio12-bac-v3-010": [
-    "judge: Incorrectly depicts an ecological pyramid of numbers instead of IUCN species count statistics."
+    "judge: Diagram shows trophic levels and 10% law instead of IUCN 2004 species count."
    ],
    "wc-bio12-bac-v3-012": [
-    "label (304.984375, 277.94, 405.015625, 294.06) overlaps label (382.42578125, 282.7, 460.0, 301.3)"
-   ],
-   "wc-bio12-bac-v3-013": [
     "text family again"
    ],
-   "wc-bio12-bac-v3-014": [
-    "judge: Diagram shows insects and animals, but card is about plant diversity and India's mega-diversity."
-   ],
    "wc-bio12-bac-v3-015": [
-    "no spec"
+    "judge: Diagram shows trophic pyramid of numbers instead of insect biodiversity percentage."
    ],
    "wc-bio12-bac-v3-018": [
     "text family again"
@@ -5405,29 +5487,30 @@
     "text family again"
    ],
    "wc-bio12-bac-v3-025": [
-    "text family again"
+    "judge: The bar chart compares recorded plants with undiscovered animals, mixing categories inconsistently."
    ],
    "wc-bio12-bac-v3-026": [
-    "text family again"
+    "judge: Diagram shows a pyramid of numbers, not the inventory bottleneck or species richness estimation."
    ],
    "wc-bio12-bac-v3-027": [
-    "text family again"
+    "judge: Diagram shows ecology pyramid of numbers, completely unrelated to burning library extinction rate example."
    ],
    "wc-bio12-bac-v3-033": [
-    "judge: Diagram misattributes Amazon biodiversity numbers to trophic levels (e.g. Hawk: 427, Frog: 1300)."
+    "label (358.2779947916667, 277.94, 415.0553385416667, 294.06) overlaps label (412.48828125, 282.7, 460.0, 301.3)"
    ],
    "wc-bio12-bac-v3-035": [
-    "text family again"
+    "curve '25+2*sin(x)' uses 25 - not in the card's text (plot the card's own equation)",
+    "curve '15+15*sin(x)' uses 15 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-bac-v3-036": [
-    "figure shows 3 ('Spec. 3') - not in the card's text",
-    "curve '5*exp(-(x-1)**2/0.05)' uses 0.05 - not in the card's text (plot the card's own equation)"
+    "text family again"
    ],
    "wc-bio12-bac-v3-037": [
-    "judge: Energy values in pyramid are inverted and incorrect (increasing upwards instead of decreasing)."
+    "curve '100*cos(x*pi/180)' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100*cos(x*pi/180)' uses 180 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-bac-v3-038": [
-    "judge: The curve is drawn vertically near the origin, representing the wrong axis behavior for S = CA^Z."
+    "judge: The label says S = CA^Z (linear), but it is a curved hyperbola."
    ],
    "wc-bio12-bac-v3-043": [
     "curve '10/x' uses 10 - not in the card's text (plot the card's own equation)"
@@ -5439,16 +5522,16 @@
     "text family again"
    ],
    "wc-bio12-bac-v3-050": [
-    "text family again"
+    "label (406.54296875, 277.94, 493.45703125, 294.06) overlaps label (366.875, 282.7, 460.0, 301.3)"
    ],
    "wc-bio12-bac-v3-053": [
-    "text family again"
+    "judge: Diagram misrepresents Cichlids as producers and confuses biodiversity loss with an energy flow pyramid."
    ],
    "wc-bio12-bac-v3-055": [
-    "text family again"
+    "label (309.80078125, 277.94, 362.19921875, 294.06) overlaps label (303.890625, 282.7, 460.0, 301.3)"
    ],
    "wc-bio12-bac-v3-056": [
-    "judge: Diagram incorrectly shows ecological pyramid of numbers instead of narrowly utilitarian economic values."
+    "text family again"
    ],
    "wc-bio12-bac-v3-057": [
     "text family again"
@@ -5471,9 +5554,6 @@
    "wc-bio12-bac-v3-071": [
     "text family again"
    ],
-   "wc-bio12-bac-v3-072": [
-    "text family again"
-   ],
    "wc-bio12-bac-v3-074": [
     "text family again"
    ],
@@ -5493,32 +5573,36 @@
     "text family again"
    ],
    "wc-bio12-bac-v3-085": [
-    "text family again"
+    "point (5, 60) is not on its curve",
+    "curve '10*sin(x)+50' uses 50 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-bac-v3-087": [
-    "text family again"
+    "judge: Text cuts off on the left ('Temperate (Midwest U') and formatting glitches present."
    ],
    "wc-bio12-bac-v3-091": [
-    "curve '5 + 0.1*sin(x)' uses 5 - not in the card's text (plot the card's own equation)",
-    "curve '5 + 0.1*sin(x)' uses 0.1 - not in the card's text (plot the card's own equation)"
+    "curve '5*sin(x)+80' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '5*sin(x)+80' uses 80 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-bac-v3-092": [
-    "text family again"
+    "curve '5+0.2*sin(2*x)' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '5+0.2*sin(2*x)' uses 0.2 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-bac-v3-093": [
     "text family again"
    ],
    "wc-bio12-bac-v3-094": [
-    "text family again"
+    "curve '2500 - 400*x' uses 2500 - not in the card's text (plot the card's own equation)",
+    "curve '2500 - 400*x' uses 400 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-bac-v3-096": [
     "text family again"
    ],
    "wc-bio12-bac-v3-098": [
-    "text family again"
+    "label (233.37890625, 277.94, 286.62109375, 294.06) overlaps label (279.60546875, 282.7, 460.0, 301.3)",
+    "label (233.552734375, 277.94, 286.447265625, 294.06) overlaps label (279.60546875, 282.7, 460.0, 301.3)"
    ],
    "wc-bio12-bac-v3-099": [
-    "judge: Diagram shows energy flow and 10% law instead of alien species invasion and Nile perch."
+    "text family again"
    ],
    "wc-bio12-bac-v3-102": [
     "text family again"
@@ -5526,17 +5610,8 @@
    "wc-bio12-bac-v3-105": [
     "text family again"
    ],
-   "wc-bio12-bac-v3-106": [
-    "text family again"
-   ],
    "wc-bio12-bac-v3-108": [
     "figure: the card's graph is a straight line - the figure's curve is not"
-   ],
-   "wc-bio12-bac-v3-111": [
-    "text family again"
-   ],
-   "wc-bio12-bac-v3-113": [
-    "figure shows 10 ('Hectares (×10³)') - not in the card's text"
    ]
   },
   "stopped": null

@@ -1,0 +1,79 @@
+{
+"specs": {
+"Fig 5.4 represents the graph of the piecewise function defined in Example 10": {
+"family": "piecewise",
+"left": "x + 2",
+"right": "x - 2",
+"a": 1,
+"at": null,
+"caption": "Discontinuous function f(x) from NCERT Example 10"
+},
+"The piecewise function f(x) = x² (x≥0) and x (x<0) is continuous everywhere": {
+"family": "piecewise",
+"left": "x",
+"right": "x**2",
+"a": 0,
+"at": null,
+"caption": "Continuity of f(x) = x (x < 0) and x^2 (x >= 0) at x = 0"
+},
+"Function f(x) = kx + 1 (x ≤ π) and cos x (x > π) tests continuity at π": {
+"family": "piecewise",
+"left": "(-2/pi)*x + 1",
+"right": "cos(x)",
+"a": 3.1416,
+"at": null,
+"caption": "Continuity test: f(x) = kx + 1 and cos(x) at x = pi"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 3,
+"code_ok": 3,
+"judged_ok": 3,
+"ideas": 18,
+"template_coverage_after": 0.167
+},
+"why": {},
+"figplan": {
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is 6e²ˣ + 6e³ˣ": "graph",
+"The function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined at every real number": "invtrig",
+"The derivative of f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is (2ˣ⁺¹ log 2) / (1 + 4ˣ)": "invtrig",
+"For x = a^(t + 1/t) and y = (t + 1/t)ᵃ, derivatives are defined for all t ≠ 0": "concept",
+"The derivative of sin² x with respect to e^(cos x) is -2 cos x / e^(cos x)": "graph",
+"If eʸ(x + 1) = 1, the second derivative d²y/dx² equals (dy/dx)²": "concept",
+"The function sin⁻¹(x√x) is defined for the interval 0 ≤ x ≤ 1": "concept",
+"For y = 12(1-cos t) and x = 10(t-sin t), dy/dx exists for -π/2 < t < π/2": "concept",
+"If x = a (θ + sin θ) and y = a (1 – cos θ), then dx/dθ = a(1 + cos θ)": "graph",
+"Parametric functions x and y involve sin³t, cos³t, and √cos 2t in Exercise 7": "concept",
+"Logarithmic differentiation is used to differentiate f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸)": "concept",
+"Fig 5.9 sketches y = x, y = x², y = x³, y = x⁴, and y = 10ˣ": "concept",
+"Table 5.3: The derivative of the power function f(x) = xⁿ is f′(x) = nxⁿ⁻¹": "concept",
+"The function y = cos⁻¹((1 – x²)/(1 + x²)) is defined for 0 < x < 1": "concept",
+"The function y = sin⁻¹(2x√(1 – x²)) is defined for –1/√2 < x < 1/√2": "invtrig",
+"For f(x) = 1/x, the function value f(c) equals 1/c for any c ≠ 0": "concept",
+"Table 5.1: In the reciprocal function f(x) = 1/x, if x = 1, f(x) = 1": "concept",
+"Table 5.1: In the reciprocal function f(x) = 1/x, if x = 0.2, f(x) = 5": "graph",
+"Table 5.1: If x = 0.1 (10⁻¹), the value of f(x) = 1/x is 10": "graph",
+"Table 5.1: If x = 0.01 (10⁻²), the value of f(x) = 1/x is 100": "concept",
+"Table 5.1: For x = 10⁻ⁿ in f(x) = 1/x, the value f(x) is 10ⁿ": "graph",
+"Table 5.2: In the reciprocal function f(x) = 1/x, if x = -1, f(x) = -1": "graph",
+"Table 5.2: In the reciprocal function f(x) = 1/x, if x = -0.2, f(x) = -5": "graph",
+"Table 5.2: If x = -10⁻¹, the value of f(x) = 1/x is -10": "graph",
+"Table 5.2: If x = -10⁻², the value of f(x) = 1/x is -10²": "graph",
+"Table 5.2: If x = -10⁻³, the value of f(x) = 1/x is -10³": "graph",
+"Table 5.2: For x = -10⁻ⁿ in f(x) = 1/x, the value f(x) is -10ⁿ": "graph",
+"Fig 5.4 represents the graph of the piecewise function defined in Example 10": "piecewise",
+"Fig 5.5 represents the graph of the piecewise function defined in Example 11": "piecewise",
+"Fig 5.6 represents the graph of the piecewise function defined in Example 12": "piecewise",
+"Fig 5.7 represents the graph of the piecewise function defined in Example 13": "piecewise",
+"The piecewise function f(x) = x² (x≥0) and x (x<0) is continuous everywhere": "piecewise",
+"If λ = -1, the continuity of f implies the continuity of -f": "concept",
+"The composite function f(x) = sin (x²) is continuous at all real numbers": "graph",
+"The composite function f(x) = cos (x²) is continuous at all real numbers": "graph",
+"The function f(x) = |cos x|, a composite of absolute and cosine, is continuous": "graph",
+"The function f(x) = sin |x|, a composite of sine and absolute, is continuous": "graph",
+"Function f(x) = kx + 1 (x ≤ π) and cos x (x > π) tests continuity at π": "piecewise",
+"The function f(x) = |x| – |x + 1| is evaluated for points of discontinuity": "concept",
+"Source: Reprint 2026-27 MATHEMATICS text, Chapter 5 Continuity and Differentiability, page 118": "photo:textbook page"
+}
+}

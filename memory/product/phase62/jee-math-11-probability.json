@@ -3897,7 +3897,7 @@
   },
   "wc-math11-p-v3-043": {
    "family": "venn2",
-   "op": "union",
+   "op": "complement",
    "nA": 40,
    "nB": 40,
    "nAB": 20,
@@ -4221,6 +4221,91 @@
   },
   "wc-math11-p-v3-072": {
    "family": "photo"
+  },
+  "wc-math11-p-v3-077": {
+   "family": "perm",
+   "n": 4,
+   "r": 2
+  },
+  "wc-math11-p-v3-084": {
+   "family": "venn2",
+   "op": "union",
+   "nA": 50,
+   "nB": 35,
+   "nAB": 15,
+   "nU": 100
+  },
+  "wc-math11-p-v3-085": {
+   "family": "venn2",
+   "op": "union",
+   "nA": 40,
+   "nB": 30,
+   "nAB": 10,
+   "nU": 100
+  },
+  "wc-math11-p-v3-087": {
+   "family": "venn2",
+   "op": "union",
+   "nA": 30,
+   "nB": 32,
+   "nAB": 24,
+   "nU": 60
+  },
+  "wc-math11-p-v3-093": {
+   "family": "stats",
+   "data": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  "wc-math11-p-v3-111": {
+   "family": "stats",
+   "data": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    3
+   ],
+   "note": "Discrete Probabilities: Non-standard",
+   "seed": 21
+  },
+  "wc-math11-p-v3-121": {
+   "family": "venn2",
+   "op": "union",
+   "nA": 3,
+   "nB": 2,
+   "nAB": 1,
+   "nU": 5,
+   "note": "Categorical Probability: Male or Over 35",
+   "seed": 24
+  },
+  "wc-math11-p-v3-082": {
+   "family": "perm",
+   "n": 20,
+   "r": 6,
+   "note": "The Lottery Logic: Choosing 6 from 20",
+   "seed": 1
+  },
+  "wc-math11-p-v3-086": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 40,
+   "nB": 30,
+   "nAB": 10,
+   "nU": 100
+  },
+  "wc-math11-p-v3-092": {
+   "family": "perm",
+   "n": 5,
+   "r": 3,
+   "note": "Probability of Ordered Events: Podium",
+   "seed": 21
   }
  },
  "refigure": {
@@ -4228,122 +4313,112 @@
    "wc-math11-p-v3-037",
    "wc-math11-p-v3-041",
    "wc-math11-p-v3-043",
+   "wc-math11-p-v3-049",
    "wc-math11-p-v3-060",
-   "wc-math11-p-v3-063",
-   "wc-math11-p-v3-027",
-   "wc-math11-p-v3-049"
+   "wc-math11-p-v3-077",
+   "wc-math11-p-v3-084",
+   "wc-math11-p-v3-085",
+   "wc-math11-p-v3-087",
+   "wc-math11-p-v3-093",
+   "wc-math11-p-v3-111",
+   "wc-math11-p-v3-121",
+   "wc-math11-p-v3-082",
+   "wc-math11-p-v3-086",
+   "wc-math11-p-v3-092"
   ],
   "unresolved": {
-   "wc-math11-p-v3-001": [
+   "wc-math11-p-v3-063": [
+    "judge: The upper bound shown (0.7) conflicts with the example's upper bound (0.8), and shows wrong intervals."
+   ],
+   "wc-math11-p-v3-069": [
+    "judge: Card covers 3-set Venn intersection A \\u2229 B \\u2229 C, but diagram shows only 2 sets."
+   ],
+   "wc-math11-p-v3-070": [
+    "judge: Diagram shows two events (A and B), but card is about three events C."
+   ],
+   "wc-math11-p-v3-071": [
+    "judge: Card covers three events (A, B, C), but the diagram shows only two sets."
+   ],
+   "wc-math11-p-v3-073": [
     "ptree cannot draw this idea"
    ],
-   "wc-math11-p-v3-002": [
-    "text family again"
-   ],
-   "wc-math11-p-v3-003": [
-    "judge: Diagram shows sets A and B, but the card is about event E and its complement."
-   ],
-   "wc-math11-p-v3-004": [
-    "judge: Diagram shows a Venn diagram for set union instead of the sure event sample space."
-   ],
-   "wc-math11-p-v3-005": [
-    "judge: Diagram shows unrelated set operations instead of impossible and sure events E = phi and S."
-   ],
-   "wc-math11-p-v3-006": [
+   "wc-math11-p-v3-074": [
     "ptree cannot draw this idea"
    ],
-   "wc-math11-p-v3-007": [
-    "label (73, 134, 102, 148) touches a line"
+   "wc-math11-p-v3-075": [
+    "judge: The diagram displays incorrect element counts and formula mismatch for the given example set."
    ],
-   "wc-math11-p-v3-008": [
+   "wc-math11-p-v3-078": [
+    "judge: Diagram shows general permutations/combinations instead of the specific committee example with men and women."
+   ],
+   "wc-math11-p-v3-079": [
+    "matrix cannot draw this idea"
+   ],
+   "wc-math11-p-v3-081": [
+    "judge: Diagram shows unrelated statistics data instead of the letter probability for 'ASSASSINATION'."
+   ],
+   "wc-math11-p-v3-083": [
+    "judge: Venn diagram uses counts instead of probabilities matching the card's specific example values."
+   ],
+   "wc-math11-p-v3-088": [
     "text family again"
    ],
-   "wc-math11-p-v3-010": [
-    "judge: Diagram shows overlapping sets A and B instead of sample space S and single set A."
-   ],
-   "wc-math11-p-v3-018": [
-    "judge: Diagram shows intersecting sets with non-zero overlap, contradicting mutually exclusive events."
-   ],
-   "wc-math11-p-v3-020": [
-    "judge: Venn diagram incorrectly depicts De Morgan's Law II and the example set sizes."
-   ],
-   "wc-math11-p-v3-022": [
+   "wc-math11-p-v3-089": [
     "text family again"
    ],
-   "wc-math11-p-v3-023": [
-    "judge: Diagram shows generic Venn sets A and B instead of coin toss sample space S."
+   "wc-math11-p-v3-095": [
+    "judge: Diagram shows a Venn diagram for set union, unrelated to partitioning sample space sections."
    ],
-   "wc-math11-p-v3-028": [
-    "graph cannot draw this idea"
-   ],
-   "wc-math11-p-v3-029": [
-    "judge: Diagram shows intersecting sets A and B with overlap, but card is about mutually exclusive disjoint sets E and F."
-   ],
-   "wc-math11-p-v3-030": [
-    "text family again"
-   ],
-   "wc-math11-p-v3-032": [
-    "judge: Bar heights incorrectly equal 1 instead of probabilities 0.1, 0.2, 0.3, 0.4."
-   ],
-   "wc-math11-p-v3-034": [
-    "ptree cannot draw this idea"
-   ],
-   "wc-math11-p-v3-035": [
+   "wc-math11-p-v3-099": [
     "stats cannot draw this idea"
    ],
-   "wc-math11-p-v3-036": [
-    "stats cannot draw this idea"
+   "wc-math11-p-v3-100": [
+    "perm cannot draw this idea"
    ],
-   "wc-math11-p-v3-038": [
-    "judge: The diagram contains placeholder zeros instead of the actual region labels and numbers from the card."
+   "wc-math11-p-v3-104": [
+    "no spec"
    ],
-   "wc-math11-p-v3-039": [
-    "judge: Diagram shows overlapping sets A and B instead of disjoint complement sets A and A'."
+   "wc-math11-p-v3-105": [
+    "no spec"
    ],
-   "wc-math11-p-v3-042": [
-    "judge: The Venn diagram shows incorrect shading and labels instead of illustrating neither A nor B."
+   "wc-math11-p-v3-106": [
+    "no spec"
    ],
-   "wc-math11-p-v3-045": [
-    "ptree cannot draw this idea"
+   "wc-math11-p-v3-107": [
+    "no spec"
    ],
-   "wc-math11-p-v3-046": [
-    "ptree cannot draw this idea"
+   "wc-math11-p-v3-109": [
+    "no spec"
    ],
-   "wc-math11-p-v3-047": [
-    "ptree cannot draw this idea"
+   "wc-math11-p-v3-110": [
+    "no spec"
    ],
-   "wc-math11-p-v3-048": [
-    "judge: Title is cut off, zeros inside regions are incorrect, and notation is messy."
+   "wc-math11-p-v3-113": [
+    "no spec"
    ],
-   "wc-math11-p-v3-050": [
-    "ptree cannot draw this idea"
+   "wc-math11-p-v3-117": [
+    "no spec"
    ],
-   "wc-math11-p-v3-052": [
-    "judge: Venn diagram shows generic sets A and B, not the birthday problem complement concept."
+   "wc-math11-p-v3-118": [
+    "no spec"
    ],
-   "wc-math11-p-v3-053": [
-    "judge: Venn diagram contains placeholder zeros instead of correct probabilities from the example."
+   "wc-math11-p-v3-119": [
+    "no spec"
    ],
-   "wc-math11-p-v3-054": [
-    "judge: Mutually exclusive sets must be disjoint (no overlap), but the Venn diagram shows intersecting circles."
+   "wc-math11-p-v3-120": [
+    "no spec"
    ],
-   "wc-math11-p-v3-055": [
-    "judge: The number line only goes up to 7 instead of 10 as stated in the example."
+   "wc-math11-p-v3-122": [
+    "judge: Venn diagram incorrectly shows sets A and B instead of complement A and A'."
    ],
-   "wc-math11-p-v3-061": [
-    "duplicate figure"
+   "wc-math11-p-v3-123": [
+    "judge: Venn diagram incorrectly shows disjoint/overlapping sets instead of subset relationship A contained in B."
    ],
-   "wc-math11-p-v3-062": [
-    "text family again"
+   "wc-math11-p-v3-124": [
+    "judge: Diagram labels sets as A and B instead of C and D."
    ],
-   "wc-math11-p-v3-064": [
-    "label (141.7421875, 21.939999999999998, 338.2578125, 38.06) overlaps label (123.9609375, 11.18, 356.0390625, 24.82)"
-   ],
-   "wc-math11-p-v3-065": [
-    "text family again"
-   ],
-   "wc-math11-p-v3-067": [
-    "judge: Diagram shows unrelated set theory mapping instead of sample space probability weights."
+   "wc-math11-p-v3-125": [
+    "venn2 cannot draw this idea"
    ]
   },
   "stopped": null

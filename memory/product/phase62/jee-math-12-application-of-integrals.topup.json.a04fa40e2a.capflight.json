@@ -1,0 +1,70 @@
+{
+"specs": {
+"Chapter 8 focuses on area under simple curves: lines, circles, parabolas, and ellipses in standard form.": {
+"family": "conic",
+"kind": "ellipse",
+"a": 4,
+"b": 3,
+"caption": "Standard Ellipse x²/16 + y²/9 = 1"
+},
+"Fig 8.10 shows the graph of y = cos x from 0 to 2π with three distinct regions.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of y = cos x showing regions from 0 to 2π"
+},
+"Newton used fluxions to find the tangent and radius of curvature at any point on a curve.": {
+"family": "tangent",
+"f": "0.5 * x**2",
+"x0": 2,
+"normal": true,
+"caption": "Tangent and Normal to y = 0.5x² at x = 2"
+},
+"Justification of Calculus through the concept of limits was developed by A.L. Cauchy in the early 1800s.": {
+"family": "limit",
+"f": "(x**2 - 4)/(x - 2)",
+"a": 2,
+"caption": "Limit of (x² - 4)/(x - 2) as x approaches 2"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 6,
+"code_ok": 4,
+"judged_ok": 4,
+"ideas": 25,
+"template_coverage_after": 0.16
+},
+"why": {},
+"figplan": {
+"Chapter 8 focuses on area under simple curves: lines, circles, parabolas, and ellipses in standard form.": "conic",
+"A.L. Cauchy, a key figure in the justification of calculus, lived from 1789 to 1857.": "photo:Augustin-Louis Cauchy",
+"For a curve crossing the x-axis, total area A equals the sum of magnitudes |A1| + A2.": "area",
+"Fig 8.4 illustrates a curve where some regions lie above and some below the x-axis.": "concept",
+"The line y = 3x + 2 intersects the x-axis at x = -2/3, splitting the integration interval.": "concept",
+"The total area bounded by y = cos x from x = 0 to x = 2π is 4 units.": "trigplot",
+"Fig 8.10 shows the graph of y = cos x from 0 to 2π with three distinct regions.": "trigplot",
+"The area bounded by y = x|x|, the x-axis, and x = -1 to x = 1 is 2/3.": "concept",
+"Integral Calculus originated from the \"method of exhaustion\" developed by mathematicians of ancient Greece.": "concept",
+"The method of exhaustion was used to calculate plane areas, surface areas, and volumes of solids.": "concept",
+"The method of exhaustion can be regarded as a significant early precursor to modern integration.": "concept",
+"Eudoxus (440 B.C.) obtained the greatest development of the method of exhaustion in the early period.": "photo:Eudoxus bust",
+"Archimedes (300 B.C.) achieved the most significant development of the method of exhaustion in ancient times.": "photo:Archimedes statue",
+"A systematic approach to the theory of Calculus began to emerge in the 17th century.": "concept",
+"In 1665, Isaac Newton began work on Calculus, describing it as the \"theory of fluxions.\"": "photo:Isaac Newton",
+"Newton used fluxions to find the tangent and radius of curvature at any point on a curve.": "tangent",
+"Newton introduced the antiderivative, also known as the indefinite integral or inverse method of tangents.": "concept",
+"Between 1684-86, Leibniz published \"Calculus summatorius,\" connecting integration with the summation of small areas.": "photo:Gottfried Wilhelm Leibniz",
+"Calculus summatorius focused on the summation of a large number of infinitely small areas.": "concept",
+"In 1696, Leibniz changed his article title to \"Calculus integrali\" following a suggestion by J. Bernoulli.": "photo:Johann Bernoulli",
+"Newton and Leibniz adopted independent, different approaches that achieved practically identical results in Calculus.": "concept",
+"Leibniz was the first to clearly appreciate the link between the antiderivative and the definite integral.": "concept",
+"Fermat, Newton, and Leibniz developed the relationships between Integral and Differential Calculus in the late 1600s.": "photo:Pierre de Fermat",
+"Justification of Calculus through the concept of limits was developed by A.L. Cauchy in the early 1800s.": "limit",
+"According to Sophus Lie, the concepts of differential quotients and integrals originate from Archimedes.": "photo:Sophus Lie",
+"Kepler, Descartes, Cavalieri, Fermat, and Wallis introduced differential quotients and integrals into Science.": "concept",
+"The discovery that differentiation and integration are inverse operations belongs to Newton and Leibniz.": "concept"
+}
+}

@@ -1,0 +1,89 @@
+{
+ "declared_budget": 0.15,
+ "bucket_left_before": 1.3636,
+ "canary": {
+  "chapter": "jee-chem-11-chemical-bonding-and-molecular-structure",
+  "cards": 10,
+  "skipped_by_model": 0,
+  "traps": 0,
+  "traps_unresolved": 0,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Diamagnetic: All e⁻ paired [this_anchor]: Standard property, not an anomaly",
+   "σ1s and σ*1s cancel [this_anchor]: Generic MO fact, not an anomaly"
+  ],
+  "lint_examples": [
+   "ψ(MO) = ψ(A) − ψ(B): Antibonding: ascii_subscript",
+   "IE + Δ_eg H > 0 (Gas phase): ascii_subscript",
+   "|Δ_lattice H| > |IE + Δ_eg H|: ascii_subscript",
+   "NaCl: Net energy −641 kJ/mol: ascii_subscript",
+   "lp-bp > bp-bp repulsion: ascii_minus"
+  ],
+  "verdicts": {
+   "wc-chem11-cbams-v3-170": {
+    "anchor": "Chemistry Dipole Notation",
+    "level_ok": false
+   },
+   "wc-chem11-cbams-v3-095": {
+    "anchor": "C₂ Bonding Anomalies",
+    "anchor_recognisable": true,
+    "facts": {
+     "Double bond: 2 π bonds": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the specific bonding anomaly"
+     },
+     "Diamagnetic: All e⁻ paired": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "C₂ Bond Structure",
+      "why": "Standard property, not an anomaly"
+     },
+     "σ1s and σ*1s cancel": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "C₂ Bond Structure",
+      "why": "Generic MO fact, not an anomaly"
+     },
+     "HOMO: π2p_x and π2p_y": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Identifies the cause of the anomaly"
+     }
+    },
+    "lookalike_ok": true
+   }
+  },
+  "lookalikes": [],
+  "lint": {
+   "fact_ascii_subscript": 4,
+   "fact_ascii_minus": 1,
+   "fact_level_below_55": 0
+  },
+  "reject": {
+   "anchor_fit": 2,
+   "under_2_after_lint": 1,
+   "verifier_level_ok": 1,
+   "verifier_this_anchor": 2
+  },
+  "drafted_sets": 2,
+  "verified_sets": 1,
+  "accepted_sets": 1,
+  "spent": 0.049
+ },
+ "accepted": [
+  "C₂ Bonding Anomalies (L88) :: Double bond: 2 π bonds | HOMO: π2p_x and π2p_y"
+ ],
+ "cost_per_card": 0.0049,
+ "estimate_full_run": 0.407,
+ "yield_sets_per_card": 0.1,
+ "bucket_spent": 0.1854,
+ "parent_spent": 3.1909
+}

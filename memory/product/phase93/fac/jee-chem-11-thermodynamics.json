@@ -1,0 +1,4821 @@
+{
+ "at": "2026-12-21T11:01:16.567285+00:00",
+ "chapter": "jee-chem-11-thermodynamics",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-11-thermodynamics",
+  "skipped_by_model": 0,
+  "traps": 3,
+  "traps_verified": 3,
+  "traps_unresolved": 1,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Mass is not conserved [correct] (pro): Missing condition 'within the system' making it strictly false",
+   "ΔU is state function [this_anchor] (pro): Better placed under State functions",
+   "Isolated system: ΔU = 0 [this_anchor] (pro): Describes the property of an isolated system",
+   "Ideal gas: ΔU = 0 [correct] (pro): Missing isothermal condition",
+   "Isothermal: q = −w [correct] (pro): Missing ideal gas condition",
+   "Pex ≈ Pin (reversible) [this_anchor] (pro): Defines general reversible condition",
+   "ΔV = 0: w = 0 [this_anchor] (pro): General property of isochoric processes",
+   "qv = ΔU [this_anchor] (pro): General thermodynamic relation derived from dV=0",
+   "Always endothermic (+ΔH) [correct] (pro): Condensation/freezing are exothermic phase changes",
+   "° symbol: 1 bar pressure [this_anchor] (pro): General standard state definition",
+   "Trend: Sgas ≫ Sliq > Ssol [teaches] (pro): Pure restatement of the anchor",
+   "Equilibrium: ΔStotal = 0 [this_anchor] (pro): Matches another anchor exactly",
+   "ΔG < 0: sponta­neous [teaches] (pro): Pure restatement of anchor",
+   "S = 0 at 0 K [correct] (pro): Missing condition: strictly true only for perfect crystals.",
+   "Pure crystal: 1 microstate [correct] (pro): Missing condition: 1 microstate only occurs at 0 K.",
+   "TΔS > ΔH: Non-sponta­neous [correct/entailed] (pro): Mathematically wrong; requires TΔS < ΔH (more negative) for non-spontaneous.",
+   "ΔrH° > 0: K is small [correct] (pro): Misleading generalization; K can be large if TΔS is very large.",
+   "T up: K increases [correct/this_anchor] (pro): Missing endothermic condition; better placed under van 't Hoff equation.",
+   "Unit: Match R and ΔG° [teaches] (pro): It is a method/calculation tip, not a chemical concept.",
+   "Is a state function [this_anchor] (pro): General property of Gibbs energy better suited for the state functions anchor.",
+   "ANCHOR Industrial Yield Optim­ization: not recognisable"
+  ],
+  "lint_examples": [
+   "Exchanges matter and energy: label_tile",
+   "w = −∫ Pex dV: ascii_subscript",
+   "Pex = Pin ± dP: ascii_subscript",
+   "Pex = Pin ± dP: ascii_subscript",
+   "Irreversible process: label_tile",
+   "Rigid or sealed container: label_tile",
+   "Constant V or P: label_tile",
+   "Steel bomb in water bath: label_tile",
+   "Multiply by coefficients: label_tile",
+   "Any temperature: label_tile",
+   "Occurs at melting point: label_tile",
+   "Solid CO₂: ΔsubH° = 25.2 kJ/mol: ascii_subscript",
+   "Starts from stable elements: label_tile",
+   "2 mol H₂O: ΔrH° = -571.6 kJ: ascii_subscript",
+   "H₂O: ΔfusH° = 6.00 kJ/mol: ascii_subscript",
+   "H₂O: Work = 3.10 kJ/mol: ascii_subscript",
+   "CH₄: ΔcH° = −890 kJ/mol: ascii_subscript",
+   "Defined per mole of fuel: label_tile",
+   "CH₄: ΔaH° = 1665 kJ/mol: ascii_subscript",
+   "Unique for diatomic species: label_tile",
+   "C−H (CH₄): 416.25 kJ/mol: ascii_subscript",
+   "ANCHOR ΔᵢH° = E₀ + 5/(2RT): worked_calc",
+   "ΔG: non-PV work: ascii_subscript, ascii_minus",
+   "Sponta­neous at all T: label_tile",
+   "Non-sponta­neous at all T: label_tile",
+   "Sponta­neous at high T: label_tile",
+   "En­tropy-driven reaction: label_tile",
+   "Sponta­neous at low T: label_tile",
+   "En­thalpy-driven reaction: label_tile",
+   "Convert ΔH kJ → J: ascii_subscript",
+   "CO crystal: S > 0 at 0 K: ascii_subscript",
+   "ΔrG° = −RT ln K: ascii_subscript",
+   "ΔG = RT ln(Q/K): ascii_subscript",
+   "Yields 'useful' work: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 18,
+   "fact_ascii_subscript": 15,
+   "anchor_worked_calc": 1,
+   "fact_ascii_minus": 1
+  },
+  "reject": {
+   "tile_fit": 3,
+   "under_2_after_gates": 6,
+   "quote_not_verbatim": 3,
+   "number_not_in_source": 3,
+   "under_2_after_lint": 17,
+   "verifier_correct": 9,
+   "under_2_after_verify": 9,
+   "verifier_this_anchor": 9,
+   "verifier_teaches": 3,
+   "verifier_entailed": 1,
+   "verifier_anchor": 1,
+   "ambiguous_across_anchors": 2,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-chem11-t-v3-002",
+    "fact": "Mass is not conserved",
+    "quote": "Because mass is not conserved within the system, calculations must account for the changing number of moles.",
+    "why": "Missing condition 'within the system' making it strictly false",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-015",
+    "fact": "Ideal gas: ΔU = 0",
+    "quote": "The internal energy change (ΔU) for such a process in an ideal gas is zero",
+    "why": "Missing isothermal condition",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-015",
+    "fact": "Isothermal: q = −w",
+    "quote": "The internal energy change (ΔU) for such a process in an ideal gas is zero, so q = -w",
+    "why": "Missing ideal gas condition",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-034",
+    "fact": "Always endothermic (+ΔH)",
+    "quote": "breaking or weakening intermolecular attractions, they are always endothermic (+ΔH).",
+    "why": "Condensation/freezing are exothermic phase changes",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-069",
+    "fact": "S = 0 at 0 K",
+    "quote": "The entropy of a perfectly crystalline substance approaches zero as the temperature reaches absolute zero (0 K)",
+    "why": "Missing condition: strictly true only for perfect crystals.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-069",
+    "fact": "Pure crystal: 1 microstate",
+    "quote": "At absolute zero (0 K), all such thermal motion ceases in a perfect crystal, leading to a single unique microstate",
+    "why": "Missing condition: 1 microstate only occurs at 0 K.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-071",
+    "fact": "TΔS > ΔH: Non-sponta­neous",
+    "quote": "If TΔS is more negative than ΔH, the reaction can be non-spontaneous.",
+    "why": "Mathematically wrong; requires TΔS < ΔH (more negative) for non-spontaneous.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-072",
+    "fact": "ΔrH° > 0: K is small",
+    "quote": "Strongly endothermic reactions (large positive ΔrH°) usually have very small equilibrium constants, forming minimal products.",
+    "why": "Misleading generalization; K can be large if TΔS is very large.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-072",
+    "fact": "T up: K increases",
+    "quote": "the extent of the reaction can still be affected by temperature if the entropy change ΔrS° is positive.",
+    "why": "Missing endothermic condition; better placed under van 't Hoff equation.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 45,
+   "canon": 0
+  },
+  "facts_checked": 115,
+  "escalated": 115,
+  "escalate_why": {
+   "all_pro": 115
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 92,
+  "struct_sets": 1,
+  "writer_cards": 67,
+  "writer_skips": [],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem11-t-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-005",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-002",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-004",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-006",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-007",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-008",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-008",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-009",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-009",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-009",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-010",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-011",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-011",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-011",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-013",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-015",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-015",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-015",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-018",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-018",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-018",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-019",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-019",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-019",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-021",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-021",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-022",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-023",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-023",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-024",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-024",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-026",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-026",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-028",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-028",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-034",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-036",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-036",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-036",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-038",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-038",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-056",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-056",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-057",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-057",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-057",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-058",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-059",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-059",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-061",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-062",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-062",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-063",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-063",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-063",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-064",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-069",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-069",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-071",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-072",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-072",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-072",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-073",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-073",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-075",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-075",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-076",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-077",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-077",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "live_cards": 68,
+  "pilot_cards": 0,
+  "eligible": 68,
+  "skipped": 0,
+  "skip_reasons": {},
+  "drafted_sets": 44,
+  "traps_proposed": 5,
+  "qa": 3,
+  "accepted_sets": 33,
+  "spent": 0.3579,
+  "ai_calls": 3,
+  "cached_ai": 7
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem11-t-v3-005",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Thermo­dynamic Boundary",
+    "level": 20,
+    "why": "The boundary is the surface separating the system and surroundings, controlling the flow of energy and matter."
+   },
+   "level": 20,
+   "level_reason": "from the card's own fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-005.f1",
+     "text": "Adiabatic = no heat flow",
+     "peek": "Adiabatic = no heat flow",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Adiabatic = no heat flow",
+     "source_card_id": "wc-chem11-t-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains adiabatic boundary property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-005.f2",
+     "text": "Diathermic = heat flow allowed",
+     "peek": "Diathermic = heat flow allowed",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Diathermic = heat flow allowed",
+     "source_card_id": "wc-chem11-t-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains diathermic boundary property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-005.f3",
+     "text": "Rigid = no P−V work",
+     "peek": "Rigid = no P-V work",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Rigid = no P-V work",
+     "source_card_id": "wc-chem11-t-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains rigid boundary property"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-005"
+   ],
+   "source_quotes": [
+    "Adiabatic = no heat flow",
+    "Diathermic = heat flow allowed",
+    "Rigid = no P-V work"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The boundary is the surface separating the system and surroundings, controlling the flow of energy and matter."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-003",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Closed system",
+    "level": 15,
+    "why": "A closed system allows energy exchange as heat or work but prevents any matter from crossing the boundary."
+   },
+   "level": 15,
+   "level_reason": "Basic classification of systems by exchange capabilities.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-003.f1",
+     "text": "Exchanges energy, not matter",
+     "peek": "Energy can cross the boundary as heat or work, but the transfer of matter is prevented.",
+     "level": 10,
+     "level_reason": "Primary definition of a closed system.",
+     "type": "condition",
+     "source_quote": "A closed system allows energy exchange as heat or work but prevents any matter from crossing the boundary.",
+     "source_card_id": "wc-chem11-t-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines closed system exchange properties"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-003.f2",
+     "text": "Number of atoms is constant",
+     "peek": "In a closed system, the total quantity of matter remains fixed throughout any process.",
+     "level": 20,
+     "level_reason": "Mathematical consequence of sealing the system.",
+     "type": "consequence",
+     "source_quote": "the total number of atoms remains constant. The internal energy U can still change due to heat (q) and work (w).",
+     "source_card_id": "wc-chem11-t-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights that matter is conserved internally"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-003.f3",
+     "text": "Can change volume",
+     "peek": "A closed system can expand or contract as long as no matter leaves the boundary.",
+     "level": 40,
+     "level_reason": "Clarifying a common student misconception (trap).",
+     "type": "condition",
+     "source_quote": "Assuming a closed system cannot change volume; it can, as long as no matter leaves.",
+     "source_card_id": "wc-chem11-t-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies a common misconception about volume"
+     }
+    }
+   ],
+   "lookalike_key": "system-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-003"
+   ],
+   "source_quotes": [
+    "A closed system allows energy exchange as heat or work but prevents any matter from crossing the boundary.",
+    "the total number of atoms remains constant. The internal energy U can still change due to heat (q) and work (w).",
+    "Assuming a closed system cannot change volume; it can, as long as no matter leaves."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A closed system allows energy exchange as heat or work but prevents any matter from crossing the boundary."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-004",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Isolated system",
+    "level": 20,
+    "why": "An isolated system exchanges neither matter nor energy with its surroundings, keeping its total energy constant."
+   },
+   "level": 20,
+   "level_reason": "Highest level of system restriction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-004.f1",
+     "text": "q = 0, w = 0 ⇒ ΔU = 0",
+     "peek": "No heat or work exchange means the internal energy of the system remains constant.",
+     "level": 30,
+     "level_reason": "Mathematical application of the First Law.",
+     "type": "consequence",
+     "source_quote": "Since q = 0 and w = 0, the first law dictates that the internal energy change ΔU must be zero.",
+     "source_card_id": "wc-chem11-t-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the mathematical consequence for isolated system"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-004.f2",
+     "text": "Boundary is adiabatic",
+     "peek": "An isolated system requires a boundary that prevents heat transfer.",
+     "level": 25,
+     "level_reason": "Technical term for heat-proof boundaries.",
+     "type": "condition",
+     "source_quote": "An isolated system is enclosed by a boundary that is both sealed (no mass transfer) and adiabatic (no heat transfer).",
+     "source_card_id": "wc-chem11-t-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States boundary condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-004.f3",
+     "text": "Example: Universe",
+     "peek": "The entire universe is often treated as the ultimate isolated system.",
+     "level": 20,
+     "level_reason": "Cosmological application of the concept.",
+     "type": "example",
+     "source_quote": "The universe itself is often considered the ultimate isolated system.",
+     "source_card_id": "wc-chem11-t-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the ultimate example of isolated system"
+     }
+    }
+   ],
+   "lookalike_key": "system-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-004"
+   ],
+   "source_quotes": [
+    "Since q = 0 and w = 0, the first law dictates that the internal energy change ΔU must be zero.",
+    "An isolated system is enclosed by a boundary that is both sealed (no mass transfer) and adiabatic (no heat transfer).",
+    "The universe itself is often considered the ultimate isolated system."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An isolated system exchanges neither matter nor energy with its surroundings, keeping its total energy constant."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-006",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "State variables",
+    "level": 25,
+    "why": "Macroscopic properties like P, V, T, and n that uniquely define the condition of a system at equilibrium."
+   },
+   "level": 25,
+   "level_reason": "Transitions from descriptive to macroscopic quantitative thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-006.f1",
+     "text": "Properties: P, V, T, n",
+     "peek": "Macroscopic properties like pressure, volume, temperature, and moles define the state.",
+     "level": 15,
+     "level_reason": "Identification of standard variables.",
+     "type": "example",
+     "source_quote": "Macroscopic properties like P, V, T, and n that uniquely define the condition of a system",
+     "source_card_id": "wc-chem11-t-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lists common state variables"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-006.f2",
+     "text": "Fixed: System is in equilibrium",
+     "peek": "Variable values must be uniform and fixed for a definite state to exist.",
+     "level": 35,
+     "level_reason": "Requirement of equilibrium for state definition.",
+     "type": "condition",
+     "source_quote": "A system is in a definite state when these variables have fixed values.",
+     "source_card_id": "wc-chem11-t-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects fixed state variables to equilibrium"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-006.f3",
+     "text": "Are bulk macro­scopic",
+     "peek": "These properties apply to large groups of particles, not individual molecules.",
+     "level": 20,
+     "level_reason": "Clarifying the scale of thermodynamic properties.",
+     "type": "other",
+     "source_quote": "These properties are 'macroscopic' because they apply to large groups of particles, not single atoms.",
+     "source_card_id": "wc-chem11-t-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines scale of the properties"
+     }
+    }
+   ],
+   "lookalike_key": "state-vs-path",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-006"
+   ],
+   "source_quotes": [
+    "Macroscopic properties like P, V, T, and n that uniquely define the condition of a system",
+    "A system is in a definite state when these variables have fixed values.",
+    "These properties are 'macroscopic' because they apply to large groups of particles, not single atoms."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Macroscopic properties like P, V, T, and n that uniquely define the condition of a system at equilibrium."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-007",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "State functions",
+    "level": 30,
+    "why": "A property whose value depends only on the current state of the system, not on the sequence of steps taken to reach it."
+   },
+   "level": 30,
+   "level_reason": "Key conceptual hurdle distinguishing U, H, S from q, w.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-007.f1",
+     "text": "ΔU = U(final) − U(initial)",
+     "peek": "The change in a state function depends only on the end points, not the path.",
+     "level": 25,
+     "level_reason": "Definition of path independence.",
+     "type": "consequence",
+     "source_quote": "the change ΔU is always U(final) - U(initial), regardless of whether the change was achieved through heating, doing work",
+     "source_card_id": "wc-chem11-t-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows mathematical definition of state function"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-007.f2",
+     "text": "U, H, S are state functions",
+     "peek": "Internal Energy, Enthalpy, and Entropy are examples of path-independent properties.",
+     "level": 20,
+     "level_reason": "Standard examples of state functions.",
+     "type": "example",
+     "source_quote": "A state function is a property like Internal Energy (U), Enthalpy (H), or Entropy (S) that is independent of the path.",
+     "source_card_id": "wc-chem11-t-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lists key state functions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-007.f3",
+     "text": "q and w are NOT state functions",
+     "peek": "Heat and work are path functions; their values depend on the specific sequence of steps.",
+     "level": 40,
+     "level_reason": "Distinguishing path functions from state functions.",
+     "type": "condition",
+     "source_quote": "In contrast, work (w) and heat (q) are path functions; their values vary depending on the specific process",
+     "source_card_id": "wc-chem11-t-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explicitly distinguishes path functions"
+     }
+    }
+   ],
+   "lookalike_key": "state-vs-path",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-007"
+   ],
+   "source_quotes": [
+    "the change ΔU is always U(final) - U(initial), regardless of whether the change was achieved through heating, doing work",
+    "A state function is a property like Internal Energy (U), Enthalpy (H), or Entropy (S) that is independent of the path.",
+    "In contrast, work (w) and heat (q) are path functions; their values vary depending on the specific process"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A property whose value depends only on the current state of the system, not on the sequence of steps taken to reach it."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-008",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Heat transfer convention",
+    "level": 15,
+    "why": "Heat entering a system is positive (+q), while heat leaving a system is negative (-q)."
+   },
+   "level": 15,
+   "level_reason": "Essential bookkeeping for the First Law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-008.f1",
+     "text": "Heat entering: +q",
+     "peek": "Heat absorbed by the system from the surroundings is assigned a positive sign.",
+     "level": 10,
+     "level_reason": "Basic sign convention for heat.",
+     "type": "symbol",
+     "source_quote": "If the system absorbs heat from the surroundings, its internal energy increases, and q is assigned a positive sign.",
+     "source_card_id": "wc-chem11-t-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines positive sign convention"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-008.f2",
+     "text": "Heat leaving: −q",
+     "peek": "Heat released by the system to the surroundings is assigned a negative sign.",
+     "level": 10,
+     "level_reason": "Basic sign convention for heat.",
+     "type": "symbol",
+     "source_quote": "If the system releases heat to the surroundings, its internal energy decreases, and q is negative.",
+     "source_card_id": "wc-chem11-t-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines negative sign convention"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-008.f3",
+     "text": "Endo­thermic reactions: +q",
+     "peek": "Chemical reactions that take in heat are endothermic and have a positive q value.",
+     "level": 20,
+     "level_reason": "Application to chemical reactions.",
+     "type": "example",
+     "source_quote": "Endothermic reactions have +q (heat taken in), while exothermic reactions have -q (heat given out).",
+     "source_card_id": "wc-chem11-t-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects sign convention to reaction type"
+     }
+    }
+   ],
+   "lookalike_key": "sign-convention",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-008"
+   ],
+   "source_quotes": [
+    "If the system absorbs heat from the surroundings, its internal energy increases, and q is assigned a positive sign.",
+    "If the system releases heat to the surroundings, its internal energy decreases, and q is negative.",
+    "Endothermic reactions have +q (heat taken in), while exothermic reactions have -q (heat given out)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Heat entering a system is positive (+q), while heat leaving a system is negative (-q)."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-010",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "PV work",
+    "level": 35,
+    "why": "Mechanical work performed by or on a system when its volume changes against an external pressure."
+   },
+   "level": 35,
+   "level_reason": "Introduction of mechanical work in chemical systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-010.f1",
+     "text": "w = −Pex ΔV",
+     "peek": "Work is the negative product of external pressure and the change in volume.",
+     "level": 30,
+     "level_reason": "Primary formula for PV work.",
+     "type": "symbol",
+     "source_quote": "force is pressure times area and the volume change (ΔV) is area times distance, work is Pex ΔV. In chemistry, we use the IUPAC convention",
+     "source_card_id": "wc-chem11-t-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the standard work formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-010.f2",
+     "text": "Expansion: w < 0",
+     "peek": "When a gas expands (ΔV > 0), the system does work on the surroundings, so w is negative.",
+     "level": 35,
+     "level_reason": "Applying sign convention to expansion/compression.",
+     "type": "consequence",
+     "source_quote": "Always check if expansion (w < 0) or compression (w > 0).",
+     "source_card_id": "wc-chem11-t-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects expansion to the sign of work"
+     }
+    }
+   ],
+   "lookalike_key": "thermo-work",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-010"
+   ],
+   "source_quotes": [
+    "force is pressure times area and the volume change (ΔV) is area times distance, work is Pex ΔV. In chemistry, we use the IUPAC convention",
+    "Always check if expansion (w < 0) or compression (w > 0)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mechanical work performed by or on a system when its volume changes against an external pressure."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-011",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Irreversible work",
+    "level": 45,
+    "why": "Work done in a single step against a fixed external pressure, calculated as the product of Pex and volume change."
+   },
+   "level": 45,
+   "level_reason": "Deals with non-equilibrium transitions and constant Pex.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-011.f1",
+     "text": "w = −Pex(Vf − Vi)",
+     "peek": "Work is calculated using the constant external pressure during a sudden change.",
+     "level": 40,
+     "level_reason": "Specific formula for irreversible steps.",
+     "type": "symbol",
+     "source_quote": "the work done on the system is simply the negative product of that pressure and the total change in volume.",
+     "source_card_id": "wc-chem11-t-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides irreversible work formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-011.f2",
+     "text": "Pin is not equal to Pex",
+     "peek": "During an irreversible process, internal and external pressures differ significantly.",
+     "level": 50,
+     "level_reason": "Conceptual trigger for irrev processes.",
+     "type": "condition",
+     "source_quote": "Irreversible processes occur when there is a significant, finite difference between internal and external pressure",
+     "source_card_id": "wc-chem11-t-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains pressure difference condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-011.f3",
+     "text": "Area is a rectangle",
+     "peek": "On a P-V diagram, irreversible work at constant Pex is the area of a rectangle.",
+     "level": 55,
+     "level_reason": "Graphical interpretation of the formula.",
+     "type": "consequence",
+     "source_quote": "On a P-V diagram, this work corresponds to the rectangular area under the Pex line.",
+     "source_card_id": "wc-chem11-t-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes graphical representation"
+     }
+    }
+   ],
+   "lookalike_key": "work-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-011"
+   ],
+   "source_quotes": [
+    "the work done on the system is simply the negative product of that pressure and the total change in volume.",
+    "Irreversible processes occur when there is a significant, finite difference between internal and external pressure",
+    "On a P-V diagram, this work corresponds to the rectangular area under the Pex line."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Work done in a single step against a fixed external pressure, calculated as the product of Pex and volume change."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-013",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Reversible process",
+    "level": 60,
+    "why": "A process that proceeds infinitely slowly such that the system and surroundings remain in near-equilibrium at all times."
+   },
+   "level": 60,
+   "level_reason": "Abstract concept involving infinitesimal changes and maximum work.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-013.f1",
+     "text": "Produces maximum expansion work",
+     "peek": "A system performing work reversibly extracts the maximum possible energy from a change.",
+     "level": 75,
+     "level_reason": "Efficiency limit defined by reversibility.",
+     "type": "consequence",
+     "source_quote": "Reversible expansion produces the maximum possible work from a system",
+     "source_card_id": "wc-chem11-t-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights maximum work feature"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-011",
+      "correction": "Irreversible processes produce less expansion work than reversible ones."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-013.f2",
+     "text": "Requires infinite time",
+     "peek": "True reversibility is only achieved when the process proceeds infinitely slowly.",
+     "level": 60,
+     "level_reason": "Real-world limit of the idealized concept.",
+     "type": "condition",
+     "source_quote": "True reversibility is only approached in the limit of infinite time.",
+     "source_card_id": "wc-chem11-t-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Mentions limiting idealization of time"
+     }
+    }
+   ],
+   "lookalike_key": "work-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-013"
+   ],
+   "source_quotes": [
+    "Reversible expansion produces the maximum possible work from a system",
+    "True reversibility is only approached in the limit of infinite time."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A process that proceeds infinitely slowly such that the system and surroundings remain in near-equilibrium at all times."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-014",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "wrev = −∫ Pin dV",
+    "level": 30,
+    "why": "It calculates work for reversible processes by using system pressure instead of external pressure."
+   },
+   "level": 30,
+   "level_reason": "Foundational calculus-based definition of work in thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-014.f1",
+     "text": "Valid: any reversible path",
+     "peek": "The integral formula is valid for any reversible path, whether isothermal, adiabatic, or otherwise.",
+     "level": 35,
+     "level_reason": "Generalizing the work integral beyond specific processes is a key conceptual step.",
+     "type": "condition",
+     "source_quote": "It is valid for any reversible path, whether isothermal, adiabatic, or otherwise",
+     "source_card_id": "wc-chem11-t-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies valid condition for formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-014.f2",
+     "text": "Area under P−V curve",
+     "peek": "This integral represents the area under the specific path curve on a P-V diagram.",
+     "level": 25,
+     "level_reason": "Relates the mathematical integral to a physical geometric representation.",
+     "type": "consequence",
+     "source_quote": "This integral represents the area under the specific path curve on a P-V diagram",
+     "source_card_id": "wc-chem11-t-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides geometric interpretation"
+     }
+    }
+   ],
+   "lookalike_key": "thermo-work",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-014"
+   ],
+   "source_quotes": [
+    "It is valid for any reversible path, whether isothermal, adiabatic, or otherwise",
+    "This integral represents the area under the specific path curve on a P-V diagram"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It calculates work for reversible processes by using system pressure instead of external pressure."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-016",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Free expansion",
+    "level": 35,
+    "why": "Describes a gas expanding into a vacuum where no resisting force exists."
+   },
+   "level": 35,
+   "level_reason": "Common trap in JEE where students try to apply PΔV using internal pressure.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-016.f1",
+     "text": "Pex = 0: w = 0",
+     "peek": "In free expansion into a vacuum, the external pressure is zero, so no work is performed.",
+     "level": 20,
+     "level_reason": "Fundamental definition of expansion into a vacuum.",
+     "type": "condition",
+     "source_quote": "if the external pressure is zero, the work done is zero regardless of the change in volume",
+     "source_card_id": "wc-chem11-t-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why work is zero"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-016.f2",
+     "text": "Isothermal ideal gas: q = 0",
+     "peek": "For an ideal gas undergoing isothermal free expansion, no heat is absorbed (q = 0).",
+     "level": 50,
+     "level_reason": "Combines free expansion with ideal gas behavior and the First Law.",
+     "type": "consequence",
+     "source_quote": "For an ideal gas undergoing isothermal free expansion, Joule's experiments showed that no heat is absorbed (q = 0)",
+     "source_card_id": "wc-chem11-t-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights heat exchange in free expansion"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-018",
+      "correction": "q=0 here because w=0 and ΔU=0, not because the boundary is adiabatic."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-016"
+   ],
+   "source_quotes": [
+    "if the external pressure is zero, the work done is zero regardless of the change in volume",
+    "For an ideal gas undergoing isothermal free expansion, Joule's experiments showed that no heat is absorbed (q = 0)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes a gas expanding into a vacuum where no resisting force exists."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-018",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Adiabatic process",
+    "level": 35,
+    "why": "A process with no heat exchange, forcing internal energy to change via work."
+   },
+   "level": 35,
+   "level_reason": "Crucial for understanding cycles and atmospheric science.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-018.f1",
+     "text": "ΔU = wad",
+     "peek": "According to the First Law, in an adiabatic process the internal energy change equals work done.",
+     "level": 30,
+     "level_reason": "Relates work directly to state change.",
+     "type": "consequence",
+     "source_quote": "According to the First Law (ΔU = q + w), the internal energy change becomes ΔU = wad",
+     "source_card_id": "wc-chem11-t-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows consequence on First Law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-018.f2",
+     "text": "Expansion: T decreases",
+     "peek": "If an adiabatic system does work (expansion), its internal energy and temperature typically drop.",
+     "level": 45,
+     "level_reason": "Explains the temperature change in adiabatic expansion.",
+     "type": "consequence",
+     "source_quote": "If the system does work (expansion), its internal energy decreases, typically leading to a drop in temperature",
+     "source_card_id": "wc-chem11-t-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates expansion to temperature drop"
+     }
+    }
+   ],
+   "lookalike_key": "process-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-018"
+   ],
+   "source_quotes": [
+    "According to the First Law (ΔU = q + w), the internal energy change becomes ΔU = wad",
+    "If the system does work (expansion), its internal energy decreases, typically leading to a drop in temperature"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A process with no heat exchange, forcing internal energy to change via work."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-019",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "|wrev| > |wirr| (expansion)",
+    "level": 55,
+    "why": "Compares work output between ideal reversible paths and real irreversible ones."
+   },
+   "level": 55,
+   "level_reason": "Advanced comparison of process efficiencies and thermodynamic limits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-019.f1",
+     "text": "Reversible: max expansion work",
+     "peek": "Reversible expansion produces the maximum work possible from a system.",
+     "level": 40,
+     "level_reason": "States the theoretical limit for work production.",
+     "type": "consequence",
+     "source_quote": "Reversible expansion produces the maximum work possible from a system",
+     "source_card_id": "wc-chem11-t-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States maximum work principle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-019.f2",
+     "text": "Com­pression: wrev is minimum",
+     "peek": "For compression, the reversible path requires the minimum work to reach the final state.",
+     "level": 60,
+     "level_reason": "Contrasts expansion limits with compression limits.",
+     "type": "consequence",
+     "source_quote": "In compression, the reversible path requires the least amount of work to reach the same final state",
+     "source_card_id": "wc-chem11-t-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States minimum work principle for compression"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-019"
+   ],
+   "source_quotes": [
+    "Reversible expansion produces the maximum work possible from a system",
+    "In compression, the reversible path requires the least amount of work to reach the same final state"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Compares work output between ideal reversible paths and real irreversible ones."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-022",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔH = ΔU + ΔngRT",
+    "level": 50,
+    "why": "Relates enthalpy and internal energy changes using gas stoichiometry."
+   },
+   "level": 50,
+   "level_reason": "Extremely common numerical problem source in JEE chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-022.f1",
+     "text": "Δng: gas moles only",
+     "peek": "Δng is the change in the number of moles of gaseous products minus gaseous reactants.",
+     "level": 30,
+     "level_reason": "Defines the most common source of error (including solids/liquids).",
+     "type": "condition",
+     "source_quote": "where Δng is the change in the number of moles of gaseous products minus gaseous reactants",
+     "source_card_id": "wc-chem11-t-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the specific nature of terms in formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-022.f2",
+     "text": "Δng = 0: ΔH = ΔU",
+     "peek": "If there is no change in the number of moles of gas, enthalpy equals internal energy change.",
+     "level": 35,
+     "level_reason": "Identifies the condition for equality of ΔH and ΔU.",
+     "type": "consequence",
+     "source_quote": "If Δng is zero, then ΔH = ΔU",
+     "source_card_id": "wc-chem11-t-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a conditional implication"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-022.f3",
+     "text": "PΔV = ΔngRT",
+     "peek": "Assuming ideal gas behavior, the work term PΔV can be replaced by ΔngRT at constant T and P.",
+     "level": 50,
+     "level_reason": "Explains the substitution used to derive the main formula.",
+     "type": "other",
+     "source_quote": "Assuming ideal gas behavior, PV = nRT. At constant temperature and pressure, PΔV = ΔngRT",
+     "source_card_id": "wc-chem11-t-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the underlying ideal gas substitution"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-022"
+   ],
+   "source_quotes": [
+    "where Δng is the change in the number of moles of gaseous products minus gaseous reactants",
+    "If Δng is zero, then ΔH = ΔU",
+    "Assuming ideal gas behavior, PV = nRT. At constant temperature and pressure, PΔV = ΔngRT"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates enthalpy and internal energy changes using gas stoichiometry."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-023",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔrH= Σ aᵢ H(prod) − Σ bᵢ H(react)",
+    "level": 25,
+    "why": "Calculates reaction enthalpy from the molar enthalpies of all substances involved."
+   },
+   "level": 25,
+   "level_reason": "Core calculation method for reaction heat in Chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-023.f1",
+     "text": "Exothermic: ΔrHis negative",
+     "peek": "In exothermic reactions, products have lower enthalpy than reactants, so ΔrH is negative.",
+     "level": 20,
+     "level_reason": "Basic sign convention in thermochemistry.",
+     "type": "consequence",
+     "source_quote": "For an exothermic reaction, the sum of product enthalpies is less than that of reactants, leading to a negative ΔrH",
+     "source_card_id": "wc-chem11-t-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links enthalpy sign to exothermicity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-023.f2",
+     "text": "Depends on physical state",
+     "peek": "The value of reaction enthalpy depends on whether substances are solid, liquid, or gas.",
+     "level": 35,
+     "level_reason": "Crucial detail for correct selection of data from tables.",
+     "type": "condition",
+     "source_quote": "It depends on the physical state of all participants",
+     "source_card_id": "wc-chem11-t-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies dependency on reactant/product states"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-023"
+   ],
+   "source_quotes": [
+    "For an exothermic reaction, the sum of product enthalpies is less than that of reactants, leading to a negative ΔrH",
+    "It depends on the physical state of all participants"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates reaction enthalpy from the molar enthalpies of all substances involved."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-024",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Standard state",
+    "level": 30,
+    "why": "Standardised reference conditions for thermochemical data consistency."
+   },
+   "level": 30,
+   "level_reason": "Essential terminology for understanding thermochemical tables.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-024.f1",
+     "text": "Pressure: exactly 1 bar",
+     "peek": "The standard state of a substance is defined at a pressure of exactly 1 bar.",
+     "level": 25,
+     "level_reason": "Defines the pressure requirement for the standard state.",
+     "type": "condition",
+     "source_quote": "The standard state of a substance at a given temperature is its pure form at a pressure of exactly 1 bar",
+     "source_card_id": "wc-chem11-t-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies exact pressure condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-024.f2",
+     "text": "Symbol: °",
+     "peek": "The plimsoll symbol (°) denotes standard state conditions of 1 bar and pure substances.",
+     "level": 15,
+     "level_reason": "Basic notation recognition.",
+     "type": "symbol",
+     "source_quote": "The symbol ° (plimsoll) always denotes 1 bar pressure and pure substance conditions",
+     "source_card_id": "wc-chem11-t-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains standard notation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-024"
+   ],
+   "source_quotes": [
+    "The standard state of a substance at a given temperature is its pure form at a pressure of exactly 1 bar",
+    "The symbol ° (plimsoll) always denotes 1 bar pressure and pure substance conditions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standardised reference conditions for thermochemical data consistency."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-026",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ΔvapH°",
+    "level": 25,
+    "why": "The heat required to turn one mole of a liquid into a gas at its boiling point and 1 bar pressure."
+   },
+   "level": 25,
+   "level_reason": "Basic thermodynamic definition of phase change enthalpy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-026.f1",
+     "text": "It is always endothermic",
+     "peek": "Vaporization is always endothermic (+ΔH).",
+     "level": 15,
+     "level_reason": "Fundamental sign convention for phase changes.",
+     "type": "consequence",
+     "source_quote": "Like fusion, vaporization is always endothermic.",
+     "source_card_id": "wc-chem11-t-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States thermodynamic sign convention"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-026.f2",
+     "text": "H₂O(l) → H₂O(g): ΔvapH° > 0",
+     "peek": "Vaporization of water: H₂O(l) → H₂O(g); ΔvapH° = +40.79 kJ/mol at 373 K.",
+     "level": 30,
+     "level_reason": "Standard example illustrating the concept.",
+     "type": "example",
+     "source_quote": "H₂O(l) → H₂O(g); ΔvapH° = +40.79 kJ/mol.",
+     "source_card_id": "wc-chem11-t-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a specific example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-026.f3",
+     "text": "Condition: 1 bar pressure",
+     "peek": "Standard enthalpy of vaporization is measured at constant temperature and 1 bar pressure.",
+     "level": 20,
+     "level_reason": "Defines the 'standard' condition.",
+     "type": "condition",
+     "source_quote": "vaporize one mole of liquid at constant temperature and 1 bar pressure.",
+     "source_card_id": "wc-chem11-t-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Reiterates the standard state pressure"
+     }
+    }
+   ],
+   "lookalike_key": "phase-enthalpy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-026"
+   ],
+   "source_quotes": [
+    "Like fusion, vaporization is always endothermic.",
+    "H₂O(l) → H₂O(g); ΔvapH° = +40.79 kJ/mol.",
+    "vaporize one mole of liquid at constant temperature and 1 bar pressure."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The heat required to turn one mole of a liquid into a gas at its boiling point and 1 bar pressure."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-027",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔsubH° = ΔfusH° + ΔvapH°",
+    "level": 45,
+    "why": "The enthalpy change when one mole of a solid directly converts into gas at constant temperature and 1 bar."
+   },
+   "level": 45,
+   "level_reason": "Requires understanding state functions and multi-step phase changes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-027.f1",
+     "text": "ΔsubH° is the largest",
+     "peek": "For one substance at the same temperature, ΔsubH° is the largest of the three phase enthalpies.",
+     "level": 40,
+     "level_reason": "Logical deduction from the additive property.",
+     "type": "consequence",
+     "source_quote": "ΔsubH° = ΔfusH° + ΔvapH°, so ΔsubH° is the largest of the three.",
+     "source_card_id": "wc-chem11-t-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains relative magnitude"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-027.f2",
+     "text": "Must use constant temperature",
+     "peek": "The sum is valid only when all values are measured or calculated at the same specific constant temperature.",
+     "level": 50,
+     "level_reason": "Crucial constraint for applying the additive formula.",
+     "type": "condition",
+     "source_quote": "it must be measured or calculated at a specific constant temperature.",
+     "source_card_id": "wc-chem11-t-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies necessary condition for equation"
+     }
+    }
+   ],
+   "lookalike_key": "phase-enthalpy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-027"
+   ],
+   "source_quotes": [
+    "ΔsubH° = ΔfusH° + ΔvapH°, so ΔsubH° is the largest of the three.",
+    "it must be measured or calculated at a specific constant temperature."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The enthalpy change when one mole of a solid directly converts into gas at constant temperature and 1 bar."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-028",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔfH°",
+    "level": 30,
+    "why": "Enthalpy change to form 1 mole of a compound from its constituent elements in their most stable states."
+   },
+   "level": 30,
+   "level_reason": "Central concept in thermochemistry for competitive exams.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-028.f1",
+     "text": "Produces exactly 1 mole",
+     "peek": "Standard molar enthalpy of formation is for exactly one mole of a compound.",
+     "level": 20,
+     "level_reason": "Core definition of 'molar' enthalpy.",
+     "type": "condition",
+     "source_quote": "heat change when exactly one mole of a compound is synthesized",
+     "source_card_id": "wc-chem11-t-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the stoichiometry requirement"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-028.f2",
+     "text": "HBr: ΔfH° = ΔrH° / 2",
+     "peek": "For H₂(g) + Br₂(l) → 2HBr(g), ΔfH° is half the reaction enthalpy.",
+     "level": 40,
+     "level_reason": "Application of stoichiometry to formation values.",
+     "type": "example",
+     "source_quote": "Since 2 moles are formed, ΔfH° = -72.8 / 2 = -36.4 kJ/mol.",
+     "source_card_id": "wc-chem11-t-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides applied calculation example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-028"
+   ],
+   "source_quotes": [
+    "heat change when exactly one mole of a compound is synthesized",
+    "Since 2 moles are formed, ΔfH° = -72.8 / 2 = -36.4 kJ/mol."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enthalpy change to form 1 mole of a compound from its constituent elements in their most stable states."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-035",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔvapU= ΔvapH° − ΔngRT",
+    "level": 65,
+    "why": "ΔvapU = ΔvapH° - ΔngRT"
+   },
+   "level": 65,
+   "level_reason": "Involves gas work and unit conversions, typical of harder JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-035.f1",
+     "text": "ΔvapU< ΔvapH°",
+     "peek": "Internal energy change is smaller than enthalpy because some energy is used for expansion work.",
+     "level": 55,
+     "level_reason": "Comparison of energy quantities.",
+     "type": "consequence",
+     "source_quote": "ΔvapU is always smaller than ΔvapH because some energy is 'wasted' as expansion work.",
+     "source_card_id": "wc-chem11-t-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Compares magnitudes"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-035.f2",
+     "text": "For 1 mol, Δng = 1",
+     "peek": "For vaporization of 1 mole of liquid, the change in moles of gas is exactly 1.",
+     "level": 45,
+     "level_reason": "Simplification for standard molar calculations.",
+     "type": "condition",
+     "source_quote": "For vaporization of 1 mole of liquid, Δng is always +1",
+     "source_card_id": "wc-chem11-t-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches specific value for standard molar case"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-035"
+   ],
+   "source_quotes": [
+    "ΔvapU is always smaller than ΔvapH because some energy is 'wasted' as expansion work.",
+    "For vaporization of 1 mole of liquid, Δng is always +1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "ΔvapU = ΔvapH° - ΔngRT"
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-036",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Thermo­chemical equation",
+    "level": 25,
+    "why": "A balanced equation including physical states (s, l, g, aq) and the ΔrH° value"
+   },
+   "level": 25,
+   "level_reason": "Basic bookkeeping for chemical reactions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-036.f1",
+     "text": "States (s, l, g) are vital",
+     "peek": "Physical states must be specified because enthalpy depends on whether a substance is solid, liquid, or gas.",
+     "level": 20,
+     "level_reason": "Fundamental requirement for writing these equations.",
+     "type": "condition",
+     "source_quote": "must specify the physical state of every reactant and product because the enthalpy of a substance depends on",
+     "source_card_id": "wc-chem11-t-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights crucial notation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-036.f2",
+     "text": "ΔrH° < 0: Exothermic",
+     "peek": "A negative reaction enthalpy indicates that the process releases heat.",
+     "level": 10,
+     "level_reason": "Standard sign convention.",
+     "type": "symbol",
+     "source_quote": "negative sign indicates an exothermic process",
+     "source_card_id": "wc-chem11-t-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains sign meaning"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-036"
+   ],
+   "source_quotes": [
+    "must specify the physical state of every reactant and product because the enthalpy of a substance depends on",
+    "negative sign indicates an exothermic process"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A balanced equation including physical states (s, l, g, aq) and the ΔrH° value"
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-038",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔaH°",
+    "level": 40,
+    "why": "The enthalpy change required to break one mole of a substance completely into individual atoms in the gas phase."
+   },
+   "level": 40,
+   "level_reason": "Bridges bonding concepts with thermochemical values.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-038.f1",
+     "text": "Forms gaseous atoms",
+     "peek": "Atomization results in individual atoms in the gas phase.",
+     "level": 30,
+     "level_reason": "Defines the final state of the process.",
+     "type": "product",
+     "source_quote": "break one mole of a substance completely into individual atoms in the gas phase.",
+     "source_card_id": "wc-chem11-t-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the product state required"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-038.f2",
+     "text": "Metals: ΔaH° = ΔsubH°",
+     "peek": "For metals, the enthalpy of atomization is the same as the enthalpy of sublimation.",
+     "level": 50,
+     "level_reason": "Specific application for metallic solids.",
+     "type": "other",
+     "source_quote": "For metals, it is equivalent to the enthalpy of sublimation",
+     "source_card_id": "wc-chem11-t-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates atomization to sublimation for metals"
+     }
+    }
+   ],
+   "lookalike_key": "bond-enthalpy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-038"
+   ],
+   "source_quotes": [
+    "break one mole of a substance completely into individual atoms in the gas phase.",
+    "For metals, it is equivalent to the enthalpy of sublimation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The enthalpy change required to break one mole of a substance completely into individual atoms in the gas phase."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-056",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "S(g) ≫ S(l) > S(s)",
+    "level": 10,
+    "why": "Defines the fundamental entropy hierarchy based on physical states of matter."
+   },
+   "level": 10,
+   "level_reason": "Basic introduction to entropy and states of matter",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-056.f1",
+     "text": "Gas: molecules move randomly",
+     "peek": "In a gas, molecules move randomly at high speeds leading to the highest degree of chaotic motion",
+     "level": 15,
+     "level_reason": "Molecular basis for high entropy in gases",
+     "type": "cause",
+     "source_quote": "In a gas, molecules move randomly at high speeds throughout the entire container",
+     "source_card_id": "wc-chem11-t-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains physical reason for high gas entropy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-056.f2",
+     "text": "Solid: particles fixed",
+     "peek": "In a crystalline solid, particles are restricted to fixed positions resulting in high order and low entropy",
+     "level": 15,
+     "level_reason": "Molecular basis for low entropy in solids",
+     "type": "cause",
+     "source_quote": "In a crystalline solid, particles are restricted to fixed positions, resulting in high order and low entropy",
+     "source_card_id": "wc-chem11-t-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains physical reason for low solid entropy"
+     }
+    }
+   ],
+   "lookalike_key": "entropy-trends",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-056"
+   ],
+   "source_quotes": [
+    "In a gas, molecules move randomly at high speeds throughout the entire container",
+    "In a crystalline solid, particles are restricted to fixed positions, resulting in high order and low entropy"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the fundamental entropy hierarchy based on physical states of matter."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-057",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔS Qualitative Prediction",
+    "level": 30,
+    "why": "Allows predicting the sign of entropy change without complex calculations."
+   },
+   "level": 30,
+   "level_reason": "Application of entropy concepts to physical and chemical changes",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-057.f1",
+     "text": "ΔS > 0: solid melts",
+     "peek": "Entropy increases when a solid melts or a liquid vaporizes due to increased molecular mobility",
+     "level": 20,
+     "level_reason": "Basic phase change prediction",
+     "type": "consequence",
+     "source_quote": "Entropy increases when: (1) A solid melts or a liquid vaporizes.",
+     "source_card_id": "wc-chem11-t-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides specific example of entropy increase"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-057.f2",
+     "text": "ΔS > 0: gas moles increase",
+     "peek": "The number of gaseous moles increasing during a reaction leads to a positive entropy change",
+     "level": 35,
+     "level_reason": "Standard chemical reaction entropy prediction",
+     "type": "condition",
+     "source_quote": "The number of gaseous moles increases during a reaction, as in CaCO₃(s) → CaO(s) + CO₂(g).",
+     "source_card_id": "wc-chem11-t-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides specific example of entropy increase"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-057.f3",
+     "text": "ΔS > 0: temperature rises",
+     "peek": "Entropy increases as the temperature of a system rises, increasing vibrations and rotations",
+     "level": 25,
+     "level_reason": "Thermal effect on entropy",
+     "type": "condition",
+     "source_quote": "The temperature of a system rises, as heat increases molecular vibrations and rotations.",
+     "source_card_id": "wc-chem11-t-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides specific example of entropy increase"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-057.f4",
+     "text": "ΔS < 0: gas dissolves",
+     "peek": "Entropy decreases when a gas dissolves in a liquid or during a crystallization process",
+     "level": 40,
+     "level_reason": "Common trap: gas dissolution entropy",
+     "type": "example",
+     "source_quote": "entropy decreases when a gas dissolves in a liquid or during crystallization.",
+     "source_card_id": "wc-chem11-t-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides specific example of entropy decrease"
+     }
+    }
+   ],
+   "lookalike_key": "entropy-trends",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-057"
+   ],
+   "source_quotes": [
+    "Entropy increases when: (1) A solid melts or a liquid vaporizes.",
+    "The number of gaseous moles increases during a reaction, as in CaCO₃(s) → CaO(s) + CO₂(g).",
+    "The temperature of a system rises, as heat increases molecular vibrations and rotations.",
+    "entropy decreases when a gas dissolves in a liquid or during crystallization."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Allows predicting the sign of entropy change without complex calculations."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-058",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔS = qrev / T",
+    "level": 40,
+    "why": "Mathematical definition of entropy change for reversible processes."
+   },
+   "level": 40,
+   "level_reason": "Quantitative definition of entropy",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-058.f1",
+     "text": "Unit: J / (K mol)",
+     "peek": "The standard units for entropy and entropy change are Joules per Kelvin per mole",
+     "level": 15,
+     "level_reason": "Fundamental unit knowledge",
+     "type": "unit",
+     "source_quote": "For a reversible process, the change in entropy is the ratio of heat exchanged to the absolute temperature. Units are J/(K mol).",
+     "source_card_id": "wc-chem11-t-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the units"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-058.f2",
+     "text": "ΔS is inversely ∝ to T",
+     "peek": "Change in entropy is inversely proportional to the absolute temperature at which heat is added",
+     "level": 45,
+     "level_reason": "Conceptual understanding of the temperature dependence",
+     "type": "other",
+     "source_quote": "ΔS is directly proportional to qrev and inversely proportional to T.",
+     "source_card_id": "wc-chem11-t-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights the inverse temperature relation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-058.f3",
+     "text": "Needs reversible qrev",
+     "peek": "Entropy change is mathematically defined using heat from a reversible path (qrev)",
+     "level": 60,
+     "level_reason": "Key restriction on heat path for entropy definition",
+     "type": "condition",
+     "source_quote": "Entropy change is mathematically defined for a reversible path.",
+     "source_card_id": "wc-chem11-t-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies condition for formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-058.f4",
+     "text": "Isothermal: ΔS = ΔH / T",
+     "peek": "In isothermal processes at constant pressure, ΔS can be calculated as ΔH divided by T",
+     "level": 50,
+     "level_reason": "Practical formula for phase transitions",
+     "type": "consequence",
+     "source_quote": "In isothermal processes, ΔS = ΔH / T at constant pressure.",
+     "source_card_id": "wc-chem11-t-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides variant for constant P and T"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-058"
+   ],
+   "source_quotes": [
+    "For a reversible process, the change in entropy is the ratio of heat exchanged to the absolute temperature. Units are J/(K mol).",
+    "ΔS is directly proportional to qrev and inversely proportional to T.",
+    "Entropy change is mathematically defined for a reversible path.",
+    "In isothermal processes, ΔS = ΔH / T at constant pressure."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mathematical definition of entropy change for reversible processes."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-059",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔStotal = ΔSsys + ΔSsurr",
+    "level": 35,
+    "why": "Determines the spontaneity of a process based on the Second Law."
+   },
+   "level": 35,
+   "level_reason": "Introduction to the Second Law of Thermodynamics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-059.f1",
+     "text": "Sponta­neous: ΔStotal > 0",
+     "peek": "For any spontaneous process, the total entropy of the universe (system + surroundings) must increase",
+     "level": 30,
+     "level_reason": "Core criterion of the Second Law",
+     "type": "condition",
+     "source_quote": "for any spontaneous process, the entropy of the universe must increase.",
+     "source_card_id": "wc-chem11-t-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links total entropy to spontaneity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-059.f2",
+     "text": "ΔSsurr = −ΔH / T",
+     "peek": "The entropy change of the surroundings is calculated from the heat released by the system (−ΔH/T)",
+     "level": 55,
+     "level_reason": "Connecting enthalpy to surrounding entropy",
+     "type": "consequence",
+     "source_quote": "heat released (ΔH < 0) increases the entropy of the surroundings (ΔS(surr) = -ΔH/T)",
+     "source_card_id": "wc-chem11-t-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches calculating surroundings entropy"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-058",
+      "correction": "ΔS = q/T is general; ΔSsurr = -ΔH/T specifically links surround. to sys. enthalpy."
+     }
+    }
+   ],
+   "lookalike_key": "total-entropy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-059"
+   ],
+   "source_quotes": [
+    "for any spontaneous process, the entropy of the universe must increase.",
+    "heat released (ΔH < 0) increases the entropy of the surroundings (ΔS(surr) = -ΔH/T)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the spontaneity of a process based on the Second Law."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-061",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔStotal = 0",
+    "level": 45,
+    "why": "The thermodynamic hallmark of a system at equilibrium."
+   },
+   "level": 45,
+   "level_reason": "Thermodynamic definition of the equilibrium state",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-061.f1",
+     "text": "Rate: forward = reverse",
+     "peek": "In the equilibrium state, the rate of the forward process equals the rate of the reverse process",
+     "level": 30,
+     "level_reason": "Linking thermodynamics to kinetics basics",
+     "type": "condition",
+     "source_quote": "In this state, the rate of the forward process equals the rate of the reverse process.",
+     "source_card_id": "wc-chem11-t-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links thermodynamic state to kinetics"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-061.f2",
+     "text": "ΔSsys may be non-zero",
+     "peek": "Only the total entropy change must be zero at equilibrium; the system's entropy change can be non-zero",
+     "level": 75,
+     "level_reason": "Trap: confusing system vs total entropy at equilibrium",
+     "type": "other",
+     "source_quote": "Assuming ΔS(system) must be zero at equilibrium. Only the sum ΔSsys + ΔS(surr) must be zero.",
+     "source_card_id": "wc-chem11-t-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies trap regarding system entropy"
+     }
+    }
+   ],
+   "lookalike_key": "total-entropy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-061"
+   ],
+   "source_quotes": [
+    "In this state, the rate of the forward process equals the rate of the reverse process.",
+    "Assuming ΔS(system) must be zero at equilibrium. Only the sum ΔSsys + ΔS(surr) must be zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The thermodynamic hallmark of a system at equilibrium."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-062",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔG = ΔH − TΔS",
+    "level": 40,
+    "why": "Combines enthalpy and entropy to determine energy available for work."
+   },
+   "level": 40,
+   "level_reason": "Central equation of chemical thermodynamics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-062.f1",
+     "text": "TΔS: energy locked",
+     "peek": "The TΔS term represents energy locked in disordered motion that cannot be used for work",
+     "level": 55,
+     "level_reason": "Physical meaning of the entropy term in Gibbs equation",
+     "type": "other",
+     "source_quote": "TΔS term represents energy 'locked' in disordered motion that cannot be used for work.",
+     "source_card_id": "wc-chem11-t-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains physical meaning of TΔS term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-062.f2",
+     "text": "Is an extensive property",
+     "peek": "Gibbs energy depends on the amount of substance in the system (extensive property)",
+     "level": 40,
+     "level_reason": "Classification of thermodynamic properties",
+     "type": "other",
+     "source_quote": "It is an extensive property and its value depends only on the state of the system",
+     "source_card_id": "wc-chem11-t-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Categorizes the property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-062.f3",
+     "text": "Needs constant T and P",
+     "peek": "The ΔG = ΔH - TΔS formula applies strictly to processes at constant temperature and pressure",
+     "level": 35,
+     "level_reason": "Core condition for Gibbs energy applicability",
+     "type": "condition",
+     "source_quote": "At constant temperature and pressure, the change is ΔG = ΔH - TΔS.",
+     "source_card_id": "wc-chem11-t-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States conditions for validity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-062"
+   ],
+   "source_quotes": [
+    "TΔS term represents energy 'locked' in disordered motion that cannot be used for work.",
+    "It is an extensive property and its value depends only on the state of the system",
+    "At constant temperature and pressure, the change is ΔG = ΔH - TΔS."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Combines enthalpy and entropy to determine energy available for work."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-063",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔG < 0 (sponta­neous)",
+    "level": 30,
+    "why": "The definitive criterion for the spontaneity of a chemical reaction."
+   },
+   "level": 30,
+   "level_reason": "Predicting chemical behavior using Gibbs energy",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-063.f1",
+     "text": "ΔG = 0: equilibrium",
+     "peek": "When the Gibbs energy change is exactly zero, the system is at equilibrium",
+     "level": 30,
+     "level_reason": "Equilibrium condition using Gibbs energy",
+     "type": "condition",
+     "source_quote": "When ΔG is zero, the system is at equilibrium.",
+     "source_card_id": "wc-chem11-t-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States equilibrium condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-063.f2",
+     "text": "ΔG > 0: non-sponta­neous",
+     "peek": "A positive ΔG means the process is endergonic and won't happen without external work",
+     "level": 25,
+     "level_reason": "Non-spontaneity definition",
+     "type": "condition",
+     "source_quote": "If ΔG is positive, the process is endergonic and requires external work to proceed.",
+     "source_card_id": "wc-chem11-t-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States non-spontaneous condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-063.f3",
+     "text": "No prediction of rate",
+     "peek": "A negative ΔG indicates spontaneity but does not say how fast the reaction will occur",
+     "level": 70,
+     "level_reason": "Crucial distinction between thermodynamics and kinetics",
+     "type": "other",
+     "source_quote": "It does not predict the rate of reaction.",
+     "source_card_id": "wc-chem11-t-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies limits of thermodynamics versus kinetics"
+     }
+    }
+   ],
+   "lookalike_key": "spontaneity-cases",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-063"
+   ],
+   "source_quotes": [
+    "When ΔG is zero, the system is at equilibrium.",
+    "If ΔG is positive, the process is endergonic and requires external work to proceed.",
+    "It does not predict the rate of reaction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The definitive criterion for the spontaneity of a chemical reaction."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-064",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔH < 0 and ΔS > 0",
+    "level": 35,
+    "why": "Conditions for a process to be spontaneous regardless of temperature."
+   },
+   "level": 35,
+   "level_reason": "Case study of thermodynamics where both factors favor the products",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-064.f1",
+     "text": "ΔG is always negative",
+     "peek": "In ΔG = ΔH - TΔS, if ΔH is negative and ΔS is positive, ΔG must be negative for all T > 0 K",
+     "level": 45,
+     "level_reason": "Algebraic proof of universal spontaneity",
+     "type": "consequence",
+     "source_quote": "This ensures that ΔG will remain negative regardless of the temperature value.",
+     "source_card_id": "wc-chem11-t-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains consequence regardless of T"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-064.f2",
+     "text": "Example: combustion",
+     "peek": "Combustion reactions where gas moles increase are typically spontaneous at all temperatures",
+     "level": 40,
+     "level_reason": "Common chemical example",
+     "type": "example",
+     "source_quote": "combustion reactions where the number of gaseous moles increases.",
+     "source_card_id": "wc-chem11-t-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a common example"
+     }
+    }
+   ],
+   "lookalike_key": "spontaneity-cases",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-064"
+   ],
+   "source_quotes": [
+    "This ensures that ΔG will remain negative regardless of the temperature value.",
+    "combustion reactions where the number of gaseous moles increases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Conditions for a process to be spontaneous regardless of temperature."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-068",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T = ΔH / ΔS",
+    "level": 60,
+    "why": "Calculates the crossover temperature where spontaneity flips."
+   },
+   "level": 60,
+   "level_reason": "Calculation of the temperature-dependent spontaneity threshold",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-068.f1",
+     "text": "At crossover: ΔG = 0",
+     "peek": "The crossover temperature is the point where Gibbs energy change is zero and the system is at equilibrium",
+     "level": 50,
+     "level_reason": "Definition of the crossover point",
+     "type": "condition",
+     "source_quote": "At this specific crossover point, the system is at equilibrium (ΔG = 0).",
+     "source_card_id": "wc-chem11-t-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the crossover condition clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-068.f2",
+     "text": "Valid for same-sign ΔH, ΔS",
+     "peek": "A crossover temperature only exists when enthalpy and entropy changes have the same sign",
+     "level": 65,
+     "level_reason": "Domain of applicability for the crossover formula",
+     "type": "condition",
+     "source_quote": "marks the transition between spontaneous and non-spontaneous behavior for reactions where ΔH and ΔS have the same sign.",
+     "source_card_id": "wc-chem11-t-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Essential condition for a positive crossover temperature to exist."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-068"
+   ],
+   "source_quotes": [
+    "At this specific crossover point, the system is at equilibrium (ΔG = 0).",
+    "marks the transition between spontaneous and non-spontaneous behavior for reactions where ΔH and ΔS have the same sign."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the crossover temperature where spontaneity flips."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-073",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ln K = −(ΔrH°/(RT)) + (ΔrS°/R)",
+    "level": 55,
+    "why": "The equilibrium constant K varies with temperature; it increases for endothermic reactions and decreases for exothermic ones."
+   },
+   "level": 55,
+   "level_reason": "Requires combining Gibbs energy and equilibrium formulas.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-073.f1",
+     "text": "Exothermic: T up, K down",
+     "peek": "For exothermic reactions, increasing the temperature decreases the equilibrium constant.",
+     "level": 40,
+     "level_reason": "Key Le Chatelier observation.",
+     "type": "consequence",
+     "source_quote": "For an exothermic reaction (ΔrH° < 0), increasing the temperature T makes the term -(ΔrH°/RT) less positive, thereby decreasing ln K and K.",
+     "source_card_id": "wc-chem11-t-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct temperature dependence based on Le Chatelier's principle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-073.f2",
+     "text": "Endo­thermic: T up, K up",
+     "peek": "For endothermic reactions, increasing temperature makes the enthalpy term less negative, increasing K.",
+     "level": 40,
+     "level_reason": "Key Le Chatelier observation.",
+     "type": "consequence",
+     "source_quote": "For an endothermic reaction (ΔrH° > 0), increasing T makes -(ΔrH°/RT) less negative, increasing ln K and K.",
+     "source_card_id": "wc-chem11-t-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct temperature dependence for endothermic reactions."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-073"
+   ],
+   "source_quotes": [
+    "For an exothermic reaction (ΔrH° < 0), increasing the temperature T makes the term -(ΔrH°/RT) less positive, thereby decreasing ln K and K.",
+    "For an endothermic reaction (ΔrH° > 0), increasing T makes -(ΔrH°/RT) less negative, increasing ln K and K."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The equilibrium constant K varies with temperature; it increases for endothermic reactions and decreases for exothermic ones."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-075",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔrG° = −RT ln K",
+    "level": 45,
+    "why": "A negative ΔrG° value means the equilibrium constant K is greater than 1, favoring product formation."
+   },
+   "level": 45,
+   "level_reason": "Core thermodynamic relationship for the equilibrium constant.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-075.f1",
+     "text": "ΔrG° < 0: K > 1",
+     "peek": "A negative standard Gibbs energy change means the equilibrium constant is greater than 1, favoring products.",
+     "level": 35,
+     "level_reason": "Basic sign relationship.",
+     "type": "consequence",
+     "source_quote": "When ΔrG° is negative, the term ln K must be positive, which occurs only if K > 1.",
+     "source_card_id": "wc-chem11-t-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard mathematical implication of the equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-075.f2",
+     "text": "No speed prediction",
+     "peek": "Standard Gibbs energy only concerns the equilibrium position and cannot predict the speed of a reaction.",
+     "level": 50,
+     "level_reason": "Distinguishing thermodynamics from kinetics.",
+     "type": "condition",
+     "source_quote": "It fails to predict speed, as it only concerns the equilibrium position.",
+     "source_card_id": "wc-chem11-t-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Crucial conceptual distinction between thermodynamics and kinetics."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-075"
+   ],
+   "source_quotes": [
+    "When ΔrG° is negative, the term ln K must be positive, which occurs only if K > 1.",
+    "It fails to predict speed, as it only concerns the equilibrium position."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A negative ΔrG° value means the equilibrium constant K is greater than 1, favoring product formation."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-1afe5fb5-17ff-",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "NOT a state function?",
+    "level": 25,
+    "why": "Work and heat are path functions; H, U, S are state functions."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-1afe5fb5-17ff-.a",
+     "text": "Work done",
+     "peek": "Which of the following is NOT a state function?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Work done",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "1afe5fb5-17ff-4f0f-ad60-b5c4e28377a6"
+   ],
+   "source_quotes": [
+    "NOT a state function?",
+    "Work done"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Work and heat are path functions; H, U, S are state functions."
+  },
+  {
+   "set_id": "mq-81df52df-105f-",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "An intensive property?",
+    "level": 25,
+    "why": "Refractive index is independent of amount; H, S, G are extensive."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-81df52df-105f-.a",
+     "text": "Refractive index",
+     "peek": "Which of the following is an intensive property?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Refractive index",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "81df52df-105f-4dc9-8854-af3a47a1a6e7"
+   ],
+   "source_quotes": [
+    "An intensive property?",
+    "Refractive index"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Refractive index is independent of amount; H, S, G are extensive."
+  },
+  {
+   "set_id": "mq-856725f8-f445-",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "An extensive property?",
+    "level": 25,
+    "why": "Heat capacity depends on the amount of substance; the others are intensive."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-856725f8-f445-.a",
+     "text": "Heat capacity",
+     "peek": "Which of the following is an extensive property?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Heat capacity",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "856725f8-f445-4699-b1d4-b395a01a9885"
+   ],
+   "source_quotes": [
+    "An extensive property?",
+    "Heat capacity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Heat capacity depends on the amount of substance; the others are intensive."
+  }
+ ],
+ "skipped": [],
+ "eligible_ids": [
+  "wc-chem11-t-v3-001",
+  "wc-chem11-t-v3-002",
+  "wc-chem11-t-v3-003",
+  "wc-chem11-t-v3-004",
+  "wc-chem11-t-v3-005",
+  "wc-chem11-t-v3-006",
+  "wc-chem11-t-v3-007",
+  "wc-chem11-t-v3-008",
+  "wc-chem11-t-v3-009",
+  "wc-chem11-t-v3-010",
+  "wc-chem11-t-v3-011",
+  "wc-chem11-t-v3-012",
+  "wc-chem11-t-v3-013",
+  "wc-chem11-t-v3-014",
+  "wc-chem11-t-v3-015",
+  "wc-chem11-t-v3-016",
+  "wc-chem11-t-v3-017",
+  "wc-chem11-t-v3-018",
+  "wc-chem11-t-v3-019",
+  "wc-chem11-t-v3-020",
+  "wc-chem11-t-v3-021",
+  "wc-chem11-t-v3-022",
+  "wc-chem11-t-v3-023",
+  "wc-chem11-t-v3-024",
+  "wc-chem11-t-v3-025",
+  "wc-chem11-t-v3-026",
+  "wc-chem11-t-v3-027",
+  "wc-chem11-t-v3-028",
+  "wc-chem11-t-v3-032",
+  "wc-chem11-t-v3-033",
+  "wc-chem11-t-v3-034",
+  "wc-chem11-t-v3-035",
+  "wc-chem11-t-v3-036",
+  "wc-chem11-t-v3-037",
+  "wc-chem11-t-v3-038",
+  "wc-chem11-t-v3-039",
+  "wc-chem11-t-v3-040",
+  "wc-chem11-t-v3-041",
+  "wc-chem11-t-v3-042",
+  "wc-chem11-t-v3-043",
+  "wc-chem11-t-v3-045",
+  "wc-chem11-t-v3-046",
+  "wc-chem11-t-v3-047",
+  "wc-chem11-t-v3-049",
+  "wc-chem11-t-v3-051",
+  "wc-chem11-t-v3-052",
+  "wc-chem11-t-v3-053",
+  "wc-chem11-t-v3-054",
+  "wc-chem11-t-v3-055",
+  "wc-chem11-t-v3-056",
+  "wc-chem11-t-v3-057",
+  "wc-chem11-t-v3-058",
+  "wc-chem11-t-v3-059",
+  "wc-chem11-t-v3-061",
+  "wc-chem11-t-v3-062",
+  "wc-chem11-t-v3-063",
+  "wc-chem11-t-v3-064",
+  "wc-chem11-t-v3-065",
+  "wc-chem11-t-v3-066",
+  "wc-chem11-t-v3-067",
+  "wc-chem11-t-v3-068",
+  "wc-chem11-t-v3-069",
+  "wc-chem11-t-v3-071",
+  "wc-chem11-t-v3-072",
+  "wc-chem11-t-v3-073",
+  "wc-chem11-t-v3-075",
+  "wc-chem11-t-v3-076",
+  "wc-chem11-t-v3-077"
+ ],
+ "import": {
+  "batch_id": "b-668e63474c13",
+  "at": "2026-12-21T11:01:16.539293+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 33,
+  "imported": 33,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-11-thermodynamics",
+    "set_count": 40,
+    "content_ceiling": 70,
+    "content_hash": "sha256:005cf0f51e8faa01ddd13035ec0520614b28ebcd0a8036b8bf19af83463bddff"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-a9080d8fd89a",
+   "at": "2026-12-21T11:01:16.556504+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 3,
+   "imported": 3,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-chem-11-thermodynamics",
+     "set_count": 40,
+     "content_ceiling": 70,
+     "content_hash": "sha256:005cf0f51e8faa01ddd13035ec0520614b28ebcd0a8036b8bf19af83463bddff"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 4
+ }
+}

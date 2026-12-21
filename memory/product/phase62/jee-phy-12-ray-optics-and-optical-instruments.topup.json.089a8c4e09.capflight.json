@@ -1,0 +1,263 @@
+{
+"specs": {
+"A microscope with fo=1cm, fe=2cm, L=20cm, and D=25cm achieves a magnification of 250.": {
+"family": "scope",
+"kind": "microscope",
+"fo": 1,
+"fe": 2,
+"L": 20,
+"D": 25,
+"image": "infinity",
+"caption": "Compound microscope with magnification M = 250"
+},
+"At the first face AB, light enters at angle i and refracts at angle r1.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 45,
+"caption": "Refraction at the first face AB with angles i and r1"
+},
+"Angle of deviation d is between the emergent ray RS and incident ray PQ direction.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 50,
+"caption": "Angle of deviation d between incident and emergent rays"
+},
+"In quadrilateral AQNR, the angles at vertices Q and R are right angles.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 45,
+"caption": "Geometry of the prism: Quadrilateral AQNR"
+},
+"In quadrilateral AQNR, the sum of prism angle A and angle QNR is 180°.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 45,
+"caption": "Sum of prism angle A and angle QNR is 180°"
+},
+"The prism angle A is related to internal refraction angles by A = r1 + r2.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 45,
+"caption": "Prism angle A = r1 + r2"
+},
+"Total deviation d is the sum of deviations at both faces: (i – r1) + (e – r2).": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 40,
+"caption": "Total deviation as the sum of deviations at both faces"
+},
+"The general equation for prism deviation is d = i + e – A.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 45,
+"caption": "General prism deviation formula: d = i + e - A"
+},
+"Except at minimum deviation (i = e), any d corresponds to two incidence values.": {
+"family": "graph",
+"x": {
+"label": "i (deg)",
+"min": 25,
+"max": 80
+},
+"y": {
+"label": "d (deg)",
+"min": 35,
+"max": 60
+},
+"curves": [
+{
+"fn": "0.02 * (x - 49.25)**2 + 37.2",
+"label": "d vs i"
+}
+],
+"points": [
+{
+"x": 40,
+"y": 38.9,
+"label": "i1"
+},
+{
+"x": 58.5,
+"y": 38.9,
+"label": "i2"
+}
+],
+"caption": "Graph of d vs i showing two incidence values for one d"
+},
+"The angle of deviation d remains unchanged if the angles i and e are interchanged.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 40,
+"caption": "Deviation d remains unchanged if i and e are interchanged"
+},
+"The symmetry of i and e relates to the physical principle of light path reversibility.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": 48.6,
+"caption": "Symmetry of incident and emergent angles i and e"
+},
+"Refractive index n21 equals sin[(A + Dm)/2] divided by sin[A/2] at minimum deviation.": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": null,
+"caption": "Prism at minimum deviation Dm"
+},
+"A thin prism is defined as a prism having a very small angle A.": {
+"family": "prism",
+"A": 5,
+"n": 1.5,
+"i": 10,
+"caption": "Ray through a thin prism (A = 5°)"
+},
+"The deviation for a thin prism is calculated using Dm = (n21 – 1)A.": {
+"family": "prism",
+"A": 5,
+"n": 1.5,
+"i": null,
+"caption": "Minimum deviation of a thin prism: Dm = (n - 1)A"
+},
+"Thin prisms are characterized by their inability to deviate light significantly.": {
+"family": "prism",
+"A": 2,
+"n": 1.5,
+"i": 5,
+"caption": "Negligible deviation in a very thin prism"
+},
+"For refraction at a spherical surface, the incident angle i = ∠NOM + ∠NCM.": {
+"family": "sphref",
+"n1": 1,
+"n2": 1.5,
+"R": 20,
+"u": 30,
+"caption": "Refraction at a spherical surface (n1=1, n2=1.5)"
+},
+"A ray directed toward the second focus of a concave lens emerges parallel to axis.": {
+"family": "optics",
+"element": "concave_lens",
+"u": 1.5,
+"h": 1,
+"caption": "Ray path for a concave lens"
+},
+"Magnification m is positive for all erect and virtual images formed by lenses.": {
+"family": "imagerays",
+"element": "convex_lens",
+"f": 10,
+"u": 5,
+"h": 2,
+"caption": "Positive magnification for a virtual and erect image"
+},
+"The refractive index of the air-water interface is approximately 1.33.": {
+"family": "refraction",
+"kind": "snell",
+"n1": 1,
+"n2": 1.33,
+"i": 45,
+"caption": "Refraction at an air-water interface (n = 1.33)"
+},
+"Incident ray AO1 at an interface is partially reflected as O1C and partially refracted as O1B.": {
+"family": "refraction",
+"kind": "snell",
+"n1": 1,
+"n2": 1.5,
+"i": 45,
+"caption": "Partial reflection and refraction at an interface"
+},
+"The formula for the critical angle is sin ic = n21 (rarer w.r.t denser).": {
+"family": "refraction",
+"kind": "tir",
+"n1": 1.5,
+"n2": 1,
+"i": 41.8,
+"caption": "Ray at the critical angle ic (sin ic = n2/n1)"
+},
+"The critical angle for dense flint glass is 37.31°.": {
+"family": "refraction",
+"kind": "tir",
+"n1": 1.65,
+"n2": 1,
+"i": 37.31,
+"caption": "Critical angle for dense flint glass (ic = 37.31°)"
+}
+},
+"report": {
+"template_planned": 28,
+"spec_written": 25,
+"code_ok": 22,
+"judged_ok": 22,
+"ideas": 52,
+"template_coverage_after": 0.423
+},
+"why": {},
+"figplan": {
+"Optical devices like telescopes and microscopes utilize the reflecting and refracting properties of mirrors and lenses.": "concept",
+"To achieve a magnification of six with D = 25 cm, use a lens with f=5cm.": "concept",
+"In practical manufacturing, it is difficult to make lens focal lengths smaller than 1 cm.": "photo:small convex lens",
+"Large lenses are required to make the tube length L large in optical instruments.": "concept",
+"A microscope with fo=1cm, fe=2cm, L=20cm, and D=25cm achieves a magnification of 250.": "scope",
+"Modern microscopes employ multi-component lenses to minimize optical aberrations and defects.": "photo:microscope objective lenses",
+"Terrestrial telescopes include an additional pair of inverting lenses to produce an erect final image.": "concept",
+"Refracting telescopes are designed for both terrestrial observations and astronomical studies.": "photo:refracting telescope",
+"Stars with 1' actual separation appear separated by 1.67° through a telescope with m=100.": "concept",
+"Resolving power describes the ability to distinguish two objects positioned in nearly the same direction.": "concept",
+"The world's largest lens objective currently in use has a diameter of 40 inches (~1.02m).": "photo:Yerkes 40-inch lens",
+"The 40-inch diameter lens objective is located at Yerkes Observatory in Wisconsin, USA.": "photo:Yerkes Observatory",
+"Large lenses are difficult to support because they must be held solely by their edges.": "concept",
+"A mirror can be supported across its entire back surface rather than just the rim.": "concept",
+"A mirror weighs significantly less than a lens of equivalent optical quality.": "concept",
+"At the first face AB, light enters at angle i and refracts at angle r1.": "prism",
+"Angle of deviation d is between the emergent ray RS and incident ray PQ direction.": "prism",
+"In quadrilateral AQNR, the angles at vertices Q and R are right angles.": "prism",
+"In quadrilateral AQNR, the sum of prism angle A and angle QNR is 180°.": "prism",
+"In triangle QNR, the sum of internal angles r1 + r2 + ∠QNR equals 180°.": "prism",
+"The prism angle A is related to internal refraction angles by A = r1 + r2.": "prism",
+"Total deviation d is the sum of deviations at both faces: (i – r1) + (e – r2).": "prism",
+"The general equation for prism deviation is d = i + e – A.": "prism",
+"Except at minimum deviation (i = e), any d corresponds to two incidence values.": "graph",
+"The angle of deviation d remains unchanged if the angles i and e are interchanged.": "prism",
+"The symmetry of i and e relates to the physical principle of light path reversibility.": "prism",
+"Refractive index n21 equals sin[(A + Dm)/2] divided by sin[A/2] at minimum deviation.": "prism",
+"Prism refractive index is determined experimentally by measuring angles A and Dm.": "photo:spectrometer prism",
+"A thin prism is defined as a prism having a very small angle A.": "prism",
+"For a thin prism, the minimum deviation Dm is always very small.": "prism",
+"For thin prisms, n21 is approximately [(A + Dm)/2] divided by [A/2].": "concept",
+"The deviation for a thin prism is calculated using Dm = (n21 – 1)A.": "prism",
+"Thin prisms are characterized by their inability to deviate light significantly.": "prism",
+"A thin lens is a medium bounded by two surfaces, with at least one being spherical.": "photo:thin lenses",
+"For refraction at a spherical surface, the incident angle i = ∠NOM + ∠NCM.": "sphref",
+"The refracted angle r at a spherical surface is given by r = ∠NCM – ∠NIM.": "sphref",
+"In the thin lens approximation, the distances BI1 and DI1 are considered mathematically equal.": "concept",
+"The first focal point F is the focus located on the light source side.": "concept",
+"A ray directed toward the second focus of a concave lens emerges parallel to axis.": "optics",
+"All rays from an object point converge to the same image point after lens refraction.": "concept",
+"Magnification m is positive for all erect and virtual images formed by lenses.": "imagerays",
+"If refractive indices n1 = n2, the focal length f becomes infinite (1/f = 0).": "concept",
+"A lens submerged in liquid with an equal refractive index acts as plane glass.": "photo:disappearing lens",
+"Glycerine, with n = 1.47, can make a glass lens of equal index disappear.": "photo:beaker with glycerine",
+"The refractive index of the air-water interface is approximately 1.33.": "refraction",
+"The refractive index of the air-glass interface is approximately 1.5.": "refraction",
+"In a specific three-lens combination, the final image forms 30 cm right of lens three.": "concept",
+"Incident ray AO1 at an interface is partially reflected as O1C and partially refracted as O1B.": "refraction",
+"Snell's law limits sin i when the refracting medium has a lower refractive index.": "refraction",
+"The formula for the critical angle is sin ic = n21 (rarer w.r.t denser).": "refraction",
+"Refractive index of denser medium 1 relative to rarer medium 2 is n12 = 1/sin ic.": "refraction",
+"The refractive index of water is approximately 1.33.": "photo:glass of water",
+"The critical angle for a water-air interface is 48.75°.": "refraction",
+"Dense flint glass has a refractive index of approximately 1.62.": "photo:dense flint glass",
+"The critical angle for dense flint glass is 37.31°.": "refraction",
+"Turbid water (using milk) and a laser pointer demonstrate the internal light beam path.": "photo:laser in turbid water",
+"Decorative lamps utilize fine plastic optical fibres to produce bright dots at the tips.": "photo:fiber optic lamp",
+"Optical fibre fabrication requires extremely low light absorption over long distances.": "concept",
+"A ray of light is used to geometrically represent a beam of light.": "concept",
+"The refractive index n21 of a medium depends on the wavelength of the light.": "concept"
+}
+}

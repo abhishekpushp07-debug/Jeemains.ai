@@ -1,0 +1,168 @@
+{
+"specs": {
+"Graph of $f(x)=x^2$ shows a turning point at origin and minimum value of 0.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -3,
+"max": 3
+},
+"y": {
+"label": "y",
+"min": -1,
+"max": 9
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "f(x)=x^2"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 0,
+"label": "Min(0,0)"
+}
+],
+"caption": "Turning point of f(x)=x^2 at origin"
+},
+"Identifying intervals of increase $(-\\infty, -2)$ and $(3, \\infty)$ for the given cubic.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-2,
+"()"
+],
+[
+3,
+"inf",
+"()"
+]
+],
+"inequality": "x < -2 or x > 3",
+"caption": "Intervals of increase: x < -2 or x > 3"
+},
+"Geometrical application: derivative $dy/dx$ gives slope of tangent and normal to a curve.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": true,
+"caption": "Tangent and normal to y=x^2 at x=1"
+},
+"Related rates: calculating surface area rate $3.6$ cm²/s from volume rate $9$ cm³/s.": {
+"family": "rates",
+"shape": "cube",
+"x": 10,
+"dxdt": 0.03,
+"caption": "Cube rates: dV/dt=9, dS/dt=3.6 at edge=10"
+},
+"Rectangle perimeter change rate $dP/dt = 2(dx/dt + dy/dt)$ calculation with signed rates.": {
+"family": "rates",
+"shape": "rectangle",
+"x": 5,
+"dxdt": 2,
+"y": 4,
+"dydt": -1,
+"caption": "Rectangle perimeter rate with signed rates"
+},
+"Particle motion on curve $6y = x^3 + 2$: relating coordinate rates of change.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 25
+},
+"curves": [
+{
+"fn": "(x**3+2)/6",
+"label": "6y=x^3+2"
+}
+],
+"caption": "Particle path 6y = x^3 + 2"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 11,
+"code_ok": 11,
+"judged_ok": 6,
+"ideas": 45,
+"template_coverage_after": 0.133
+},
+"why": {
+"Confirming $x=10$ as local minima for distance-sum problem because $S''(10)=4 > 0$.": "Graph shows decreasing line instead of distance-sum local minimum.",
+"Assigning variables: $l$ for distance from post and $s$ for length of shadow.": "Shows a line and point instead of shadow length variables.",
+"Calculating shadow growth rate $ds/dt = 5/2$ km/h when walking speed $dl/dt = 5$.": "Shows a rectangle instead of shadow growth problem setup.",
+"Area expansion rate $dA/dt = 2\\pi r(dr/dt)$ equals $0.320\\pi$ cm²/s at radius 3.2 cm.": "Calculations and values do not match idea prompt numbers.",
+"Maximizing profit function by solving $P'(x)=0$ to find optimal sales quantity 240.": "Shows a straight line instead of profit function curve."
+},
+"figplan": {
+"Graph of $f(x)=x^2$ shows a turning point at origin and minimum value of 0.": "graph",
+"Function $f(x)=|x|$ has minimum value 0 at non-differentiable point $x=0$.": "graph",
+"Function $f(x)=x$ on open interval $(0, 1)$ possesses neither maximum nor minimum values.": "concept",
+"First and second derivatives for $S(x) = 2x^2 - 30x + 1140$ are $4x-30$ and $4$.": "concept",
+"Second Derivative Test: $S''(15/2) = 4 > 0$ confirms a local minimum at $x = 15/2$.": "extrema",
+"First derivative of squared distance $D(k)$ for point $(c, 0)$ on $y^2=x$ is $1+2(k-c)$.": "concept",
+"Optimizing distance sum between two poles of heights 16m and 22m, 20m apart.": "photo:utility poles",
+"Finding critical point $x=10$ by setting $S'(x)=4x-40=0$ for the distance-sum problem.": "concept",
+"Confirming $x=10$ as local minima for distance-sum problem because $S''(10)=4 > 0$.": "concept",
+"Setting $S'(x)=0$ identifies $x=r/2$ as the critical side length for inscribed rectangles.": "concept",
+"Critical points $x=2$ and $x=3$ for cubic function absolute extrema on interval $[1, 5]$.": "concept",
+"Absolute extrema algorithm: evaluate function at endpoints 1, 5 and critical points 2, 3.": "concept",
+"Comparing $f(1)=24, f(2)=29, f(3)=28, f(5)=56$ yields absolute maximum 56 and minimum 24.": "concept",
+"Finding critical point $x=1/8$ for fractional power function $f(x) = 12x^{4/3} - 6x^{1/3}$.": "concept",
+"Absolute extrema comparison for fractional power function: max 18 at $-1$, min $-9/4$ at $1/8$.": "concept",
+"Differentiating distance-squared $D(x)$ from $(0, 5)$ to $x^2=2y$ yields $2(x-1)(2x^2+2x+3)$.": "concept",
+"Theorem: Volume of largest cone inscribed in sphere of radius $R$ is $8/27$ sphere volume.": "photo:inscribed cone",
+"For maximum volume with given surface area, cone's semi-vertical angle must be $\\sin^{-1}(1/3)$.": "photo:conical tent",
+"Rational function $(x^2 - x + 1)/(x^2 + x + 1)$ has a minimum value of $1/3$.": "concept",
+"Absolute maximum value of $[x(x-1)+1]^{1/3}$ on closed interval $[0, 1]$ is 1.": "extrema",
+"Calculating specific displacement $PQ = 32/3$ m from the motion model $x(t)$.": "concept",
+"Modeling constant water inflow $dV/dt = 5$ cubic metres per hour in a tank.": "photo:filling tank",
+"Calculating water level rise $dh/dt = 35/88$ m/h when depth $h=4$ m in cone.": "concept",
+"Setup for man walking from lamp post: heights 2m and 6m, speed 5 km/h.": "photo:street lamp shadow",
+"Geometric model using similar triangles $MSN$ and $ASB$ for the lamp shadow problem.": "concept",
+"Assigning variables: $l$ for distance from post and $s$ for length of shadow.": "concept",
+"Applying triangle similarity ratio $s/2 = (l+s)/6$ to relate total distance and shadow.": "concept",
+"Simplifying similar triangle relation to obtain the direct linear relationship $l = 2s$.": "concept",
+"Calculating shadow growth rate $ds/dt = 5/2$ km/h when walking speed $dl/dt = 5$.": "concept",
+"Factorizing $f'(x)$ to find critical points $1, -2, 3$ for the fourth-degree polynomial.": "concept",
+"Related rates: thermal expansion of a circular disc with $dr/dt = 0.05$ cm/s.": "photo:expanding disc",
+"Area expansion rate $dA/dt = 2\\pi r(dr/dt)$ equals $0.320\\pi$ cm²/s at radius 3.2 cm.": "concept",
+"Maximizing profit function by solving $P'(x)=0$ to find optimal sales quantity 240.": "concept",
+"Calculating area decrease rate for isosceles triangle with variable sides and fixed base.": "concept",
+"Optimal altitude $h = 4r/3$ for a maximum volume cone inscribed in radius $r$.": "concept",
+"Parametric differentiation rule $dy/dx = (dy/dt)/(dx/dt)$ for related rates calculations.": "concept",
+"Parabola $f(x)=x^2$ is decreasing for $x < 0$ and increasing for $x > 0$.": "concept",
+"Analytical definition: $f$ is strictly decreasing on $I$ if $x_1 < x_2 \\implies f(x_1) > f(x_2)$.": "concept",
+"Proving $f(x) = x^3 - 3x^2 + 4x$ is increasing using $f'(x) = 3(x-1)^2 + 1 > 0$.": "concept",
+"Determining critical points $x = -2, 3$ for cubic $4x^3 - 6x^2 - 72x + 30$.": "concept",
+"Identifying intervals of increase $(-\\infty, -2)$ and $(3, \\infty)$ for the given cubic.": "numline",
+"Finding critical points $\\pi/6, \\pi/2$ for $f(x) = \\sin 3x$ on interval $[0, \\pi/2]$.": "concept",
+"Monotonicity of $\\sin 3x$: increasing on $[0, \\pi/6]$, decreasing on $[\\pi/6, \\pi/2]$.": "trigplot",
+"Solving $f'(x)=0$ for $\\sin x + \\cos x$ yields roots $\\pi/4$ and $5\\pi/4$.": "concept",
+"Sine function monotonicity: increasing in $(0, \\pi/2)$ and decreasing in $(\\pi/2, \\pi)$.": "concept",
+"Monotonicity proof for $\\log(1+x)-2x/(2+x)$ and logarithmic sine function $\\log \\sin x$.": "concept",
+"Function $\\log \\sin x$ is strictly decreasing on $(\\pi/2, \\pi)$ as $\\cot x < 0$.": "concept",
+"Confirming $f(x) = x^3 - 3x^2 + 3x - 100$ increases on $R$ via $f'(x) \\geq 0$.": "concept",
+"Solving $f'(x) > 0$ for $x^2 e^{-x}$ identifies increasing interval as $(0, 2)$.": "concept",
+"Geometrical application: derivative $dy/dx$ gives slope of tangent and normal to a curve.": "tangent",
+"Approximation application: using differentials $dy = f'(x)dx$ to estimate quantity changes.": "concept",
+"Related rates: calculating surface area rate $3.6$ cm²/s from volume rate $9$ cm³/s.": "rates",
+"Calculating area rate $80\\pi$ cm²/s from radial growth $4$ cm/s at radius 10 cm.": "concept",
+"Rectangle perimeter change rate $dP/dt = 2(dx/dt + dy/dt)$ calculation with signed rates.": "rates",
+"Rectangle area change rate $dA/dt = x(dy/dt) + y(dx/dt)$ for specific dimensions.": "rates",
+"Marginal Cost (MC): finding $dC/dx \\approx ₹ 30.02$ for a given cost function.": "concept",
+"Marginal Revenue (MR): finding $dR/dx = ₹ 66$ at sales level $x=5$.": "concept",
+"Ladder related rates: modeling 5m leaning ladder with Pythagorean relation $x^2 + y^2 = 25$.": "photo:ladder against wall",
+"Particle motion on curve $6y = x^3 + 2$: relating coordinate rates of change.": "graph",
+"Condition $dy/dt = 8(dx/dt)$ allows finding specific coordinates for moving particles.": "concept"
+}
+}

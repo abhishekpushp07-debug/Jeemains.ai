@@ -1,0 +1,292 @@
+{
+"specs": {
+"FIGURE 2.26 shows the combination of two capacitors in series.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "capacitor",
+"label": "C₁",
+"side": "top"
+},
+{
+"type": "capacitor",
+"label": "C₂",
+"side": "top"
+}
+],
+"caption": "Two capacitors C₁ and C₂ in series combination"
+},
+"Example 2.9 involves four 10 microfarad capacitors connected to a 500 V supply.": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "capacitor",
+"label": "C₁"
+},
+{
+"type": "capacitor",
+"label": "C₂"
+},
+{
+"type": "capacitor",
+"label": "C₃"
+}
+],
+[
+{
+"type": "capacitor",
+"label": "C₄"
+}
+]
+],
+"external": [
+{
+"type": "battery",
+"label": "500 V"
+}
+],
+"labels": [
+"I₁",
+"I₂"
+],
+"caption": "Capacitor network for Example 2.9 with 500 V supply"
+},
+"In Example 2.9, capacitors C1, C2, and C3 are connected in series.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "capacitor",
+"label": "C₁",
+"side": "top"
+},
+{
+"type": "capacitor",
+"label": "C₂",
+"side": "top"
+},
+{
+"type": "capacitor",
+"label": "C₃",
+"side": "top"
+}
+],
+"caption": "Series branch of capacitors C₁, C₂, and C₃"
+},
+"Capacitance with (3/4)d slab increases to C = C0 [4K / (K + 3)].": {
+"family": "graph",
+"x": {
+"label": "K",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "C/C₀",
+"min": 0,
+"max": 4
+},
+"curves": [
+{
+"fn": "4*x/(x+3)",
+"label": "4K/(K+3)"
+}
+],
+"caption": "Capacitance increase vs K for a 3/4 d dielectric slab"
+},
+"The direction of the electric field is from the positive plate to the negative plate.": {
+"family": "field",
+"kind": "charges",
+"charges": [
+{
+"q": 1,
+"x": 0.3,
+"y": 0.5
+},
+{
+"q": -1,
+"x": 0.7,
+"y": 0.5
+}
+],
+"equipotentials": false,
+"caption": "Electric field direction from positive to negative plate"
+},
+"A single conductor acts as a capacitor by assuming the other conductor is at infinity.": {
+"family": "field",
+"kind": "charges",
+"charges": [
+{
+"q": 1,
+"x": 0.5,
+"y": 0.5
+}
+],
+"equipotentials": true,
+"caption": "Field of a single conductor with second plate at infinity"
+},
+"A capacitor with fixed capacitance is symbolically shown as ---||---.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "capacitor",
+"label": "C",
+"side": "top"
+}
+],
+"caption": "Symbol for a fixed capacitor C"
+},
+"n-hat is a unit vector normal to the surface in the outward direction.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 1,
+"label": "n̂",
+"components": false
+}
+],
+"resultant": null,
+"caption": "Outward unit normal vector n̂ to a surface"
+},
+"Displacement parallel to the force for a dipole with length 2a is 2a cos theta.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 30,
+"mag": 5,
+"label": "2a",
+"components": true,
+"x_comp": "2a cos θ",
+"y_comp": "2a sin θ",
+"angle_label": "θ"
+}
+],
+"resultant": null,
+"caption": "Dipole displacement component 2a cos θ parallel to force"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 10,
+"code_ok": 9,
+"judged_ok": 9,
+"ideas": 51,
+"template_coverage_after": 0.176
+},
+"why": {},
+"figplan": {
+"The standard electrode potential (E°) for the Fe2+/Fe redox couple is –0.44 V.": "concept",
+"The standard electrode potential (E°) for the O2|H+|H2O reduction reaction is 1.23 V.": "concept",
+"Atmospheric oxidation of ferrous ions: 2Fe2+(aq) + 2H2O(l) + ½O2(g) → Fe2O3(s) + 4H+(aq).": "concept",
+"The molar conductivity of 0.025 mol L–1 methanoic acid is 46.1 S cm2 mol–1.": "graph",
+"Standard electrode potential (E°) for Na+(aq) + e– → Na(s) is –2.71 V.": "eseries",
+"The quantity l/A is called the cell constant, denoted by the symbol G*.": "photo:conductivity cell",
+"Conductivity of 0.01 M acetic acid (HAc) at 298.15 K is 0.016 S m–1.": "graph",
+"Molar conductivity is denoted by the Greek symbol Λm (lambda).": "concept",
+"In Example 2.5, the electrical resistance R is calculated as 5.55 x 10^3 ohm.": "concept",
+"Calcium chloride (CaCl2) is classified as a 2-1 type electrolyte.": "concept",
+"Magnesium sulfate (MgSO4) is classified as a 2-2 type electrolyte.": "concept",
+"KCl at 0.000989 mol L–1 concentration has a molar conductivity of 147.09 S cm2 mol–1.": "graph",
+"Limiting molar conductivity (λ°) of K+ ion in water at 298 K is 73.5 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of OH– ion in water at 298 K is 199.1 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of Cl– ion in water at 298 K is 76.3 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of Br– ion in water at 298 K is 78.1 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of CH3COO– ion in water at 298 K is 40.9 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of SO4 2- ion in water at 298 K is 160.0 S cm2 mol–1.": "concept",
+"F2(g) + 2e– → 2F– has a standard electrode potential (E°) of 2.87 V.": "eseries",
+"Li+ + e– → Li(s) has a standard electrode potential (E°) of –3.05 V.": "eseries",
+"For the Daniell cell at 298 K, log Kc = 37.288 and Kc = 2 × 10^37.": "concept",
+"Conversion factor: 1 S cm^–1 is equal to 100 S m^–1.": "concept",
+"The standard electrode potential (E°) for the Zn2+/Zn half-cell reaction is –0.76 V.": "halfrxn",
+"The bromine electrode is represented as Pt(s) | Br2(aq) | Br–(aq).": "concept",
+"Two half-cells are connected externally by a metallic wire through a voltmeter and a switch.": "concept",
+"Per capita energy consumption is considered a primary measure of a nation's development.": "concept",
+"Carbon dioxide from fossil fuel combustion traps heat, resulting in the Greenhouse Effect.": "photo:factory emissions",
+"Greenhouse Effect causes global temperature rise, polar ice melting, and rising sea levels.": "concept",
+"The Maldives faces potential total submergence due to rising ocean levels from global warming.": "photo:Maldives island",
+"Renewable hydrogen must be produced by splitting water using solar energy to be non-polluting.": "photo:solar water splitter",
+"The standard electrode potential (E°) for the K+/K couple is –2.93 V.": "eseries",
+"The standard electrode potential (E°) for the Ag+/Ag couple is 0.80 V.": "eseries",
+"The standard electrode potential (E°) for the Hg2+/Hg couple is 0.79 V.": "eseries",
+"The standard electrode potential (E°) for the Mg2+/Mg couple is –2.37 V.": "eseries",
+"The standard electrode potential (E°) for the Cr3+/Cr couple is –0.74 V.": "eseries",
+"At 0.001 M NaCl, the value of 10^2 × κ is 1.237 S m–1.": "graph",
+"At 0.010 M NaCl, the value of 10^2 × κ is 11.85 S m–1.": "graph",
+"At 0.020 M NaCl, the value of 10^2 × κ is 23.15 S m–1.": "graph",
+"At 0.050 M NaCl, the value of 10^2 × κ is 55.53 S m–1.": "graph",
+"At 0.100 M NaCl, the value of 10^2 × κ is 106.74 S m–1.": "graph",
+"The conductivity of a 0.20 M KCl solution at 298 K is 0.0248 S cm–1.": "concept",
+"The resistance of a conductivity cell containing 0.001 M KCl at 298 K is 1500 Ω.": "apparatus",
+"Conductivity of 0.001 M KCl solution at 298 K is 0.146 × 10^–3 S cm–1.": "concept",
+"Conductivity of 0.00241 M acetic acid is measured as 7.896 × 10^–5 S cm–1.": "concept",
+"Limiting molar conductivity (Λ°m) for acetic acid is 390.5 S cm2 mol–1.": "molarcond",
+"Electrolysis of cell B results in 1.45 g of silver deposited at the cathode.": "apparatus",
+"In aqueous AgNO3 electrolysis with silver electrodes, silver dissolves at anode and deposits at cathode.": "halfrxn",
+"In aqueous AgNO3 electrolysis with platinum electrodes, oxygen gas is produced at the anode.": "concept",
+"In aqueous CuCl2 electrolysis with platinum electrodes, chlorine gas is produced at the anode.": "halfrxn",
+"Total work W to charge a capacitor to final charge Q is (1/2) Q^2 / C.": "concept",
+"Total energy W stored in a capacitor is (1/2) CV^2 or (1/2) QV.": "concept",
+"The energy density result u = (1/2) epsilon_0 E^2 is general for any charge configuration.": "concept",
+"Example 2.10(a): The charge on a 900 pF capacitor at 100 V is 9 x 10^-8 C.": "photo:ceramic capacitor",
+"FIGURE 2.26 shows the combination of two capacitors in series.": "circuit",
+"FIGURE 2.27 shows the combination of n capacitors in series.": "circuit",
+"FIGURE 2.28 shows parallel combination of (a) two capacitors and (b) n capacitors.": "circuit",
+"Example 2.9 involves four 10 microfarad capacitors connected to a 500 V supply.": "circuit",
+"In Example 2.9, capacitors C1, C2, and C3 are connected in series.": "circuit",
+"In Example 2.9, the effective capacitance C' of three series capacitors is (10/3) microfarads.": "concept",
+"In Example 2.9, the network has capacitance C' and C4 connected in parallel.": "circuit",
+"The equivalent capacitance C of the full network in Example 2.9 is 13.3 microfarads.": "concept",
+"The charge on a capacitor is defined as the charge on the higher potential plate.": "concept",
+"In Example 2.9, charge on series capacitors C1, C2, and C3 is 1.7 x 10^-3 C.": "concept",
+"In Example 2.9, the charge Q' on capacitor C4 is 5.0 x 10^-3 C.": "concept",
+"Net surface charge density on capacitor plates with dielectric is ±(σ – σp).": "concept",
+"The relation between plate charge density and net density is (σ – σp) = σ / K.": "concept",
+"The relation C = KC0 holds for any capacitor type, not just parallel plate.": "photo:cylindrical capacitor",
+"Example 2.8: A dielectric slab of constant K has thickness (3/4)d.": "concept",
+"Potential difference V with (3/4)d slab is V = E0(1/4)d + (E0/K)(3/4)d.": "concept",
+"Potential difference decreases by the factor (K + 3) / 4K when (3/4)d slab is inserted.": "graph",
+"In Example 2.8, free charge Q0 on the plates remains unchanged during slab insertion.": "concept",
+"Capacitance with (3/4)d slab increases to C = C0 [4K / (K + 3)].": "graph",
+"The infinite plane sheet result for electric field is used when d^2 << A.": "concept",
+"The direction of the electric field is from the positive plate to the negative plate.": "field",
+"For A = 1 square meter and d = 1 millimeter, capacitance C is 8.85 nF.": "concept",
+"Equation 2.44: Calculation using ε0 = 8.85 x 10^-12 C^2 N^-1 m^-2 gives 8.85 nF.": "concept",
+"A plate area of 10^9 square meters corresponds to a plate 30 km wide.": "photo:large square field",
+"A single conductor acts as a capacitor by assuming the other conductor is at infinity.": "field",
+"Proportionality between field and charge follows from Coulomb’s law and superposition.": "concept",
+"A capacitor with fixed capacitance is symbolically shown as ---||---.": "circuit",
+"A capacitor with variable capacitance is shown as a capacitor symbol with an arrow.": "concept",
+"The dielectric strength for air is approximately 3 × 10^6 Vm^-1.": "photo:lightning bolt",
+"One microfarad (1 μF) equals 10^-6 F.": "concept",
+"One nanofarad (1 nF) equals 10^-9 F.": "concept",
+"One picofarad (1 pF) equals 10^-12 F.": "concept",
+"A capacitor is a key element of most AC circuits, described in Chapter 7.": "concept",
+"Oxygen (O2) and hydrogen (H2) molecules are examples of non-polar molecules.": "photo:hydrogen molecule model",
+"HCl and water (H2O) are examples of polar molecules.": "photo:water molecule model",
+"Non-polar charge displacement stops when external force is balanced by internal restoring force.": "concept",
+"Without an external field, permanent dipoles are oriented randomly due to thermal agitation.": "concept",
+"Polarisation extent depends on dipole potential energy versus thermal energy.": "concept",
+"For polar molecules, the alignment effect is generally more important than induced dipole effects.": "concept",
+"Metallic free electrons are free within the metal but cannot leave the metal.": "concept",
+"Electrolytic charge carrier movement is affected by the external field and chemical forces.": "photo:electrolysis cell",
+"A neutral conductor has equal positive and negative charges in every small volume.": "concept",
+"In a charged conductor, potential differs between the surface and points just outside.": "concept",
+"n-hat is a unit vector normal to the surface in the outward direction.": "vectors",
+"The charge enclosed by the Gaussian pill box is sigma times dS.": "concept",
+"Electrostatic shielding protects sensitive instruments from external electrical influence.": "photo:faraday cage",
+"External sources can be ignored if they are strong and far at infinity.": "concept",
+"1 keV equals 10^3 eV or 1.6 x 10^-16 J.": "concept",
+"1 MeV equals 10^6 eV or 1.6 x 10^-13 J.": "concept",
+"1 GeV equals 10^9 eV or 1.6 x 10^-10 J.": "concept",
+"1 TeV equals 10^12 eV or 1.6 x 10^-7 J.": "concept",
+"Potential energy of 7 μC and -2 μC at ±9cm without field is -0.7 J.": "concept",
+"Work required to separate 7 μC and -2 μC infinitely away is 0.7 J.": "concept",
+"In Example 2.5c, net electrostatic energy in field E = A/r^2 is 49.3 J.": "concept",
+"Displacement parallel to the force for a dipole with length 2a is 2a cos theta.": "vectors",
+"Potential difference [V(r1) - V(r2)] for a dipole equals -E * 2a cos theta.": "concept"
+}
+}

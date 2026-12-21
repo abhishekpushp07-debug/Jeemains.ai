@@ -223,6 +223,18 @@ GEOMETRY RULE (code-checked): every number in a spec is the card's own - a vecto
 - {"family":"vsepr","bp":5,"lp":1,"A":"Br","X":"F","formula":"BrF₅"} : interhalogens / xenon fluorides too (ClF₃ T-shaped, BrF₅ square pyramidal, IF₇ pentagonal bipyramidal, XeF₄ square planar)
 - {"family":"onchange","reactants":["Zn","Cu²⁺"],"products":["Zn²⁺","Cu"]} : O.N. above each species, oxidised / reduced / disproportionation / not redox by code
 - {"family":"oxnum","formula":"Cr₂O₇²⁻","charge":-2} : oxidation number of every element by the NCERT rules, arithmetic shown
+- {"family":"ctable","title":"Group 15 hydrides","columns":["Hydride","Bond angle","b.p. / K"],"rows":[["NH₃","107.8°","238.5"],["PH₃","93.6°","185.5"]],"mark":"max"} : a comparison table drawn as a figure (2-5 columns, 2-6 rows, the card's own values; mark max|min outlines that cell per column)
+- {"family":"epyramid","kind":"number","levels":["Grass","Grasshopper","Frog","Snake"],"values":[5842424,354904,708,1],"unit":"individuals"} : pyramid of number / biomass / energy from the card's values, producers first; upright or inverted by the data (energy only upright)
+- {"family":"biocycle","cycle":"carbon","highlight":"photosynthesis"} : the NCERT carbon or phosphorus cycle (fixed reservoirs and processes); highlight one process
+- {"family":"floral","formula":"⊕ ⚥ K(5) C(5) A5 G(2)","symmetry":"actinomorphic","sex":"bisexual","epipetalous":true,"ovary":"superior","placentation":"axile","family_name":"Solanaceae"} : floral diagram + the formula decoded, from the card's OWN formula (whorl counts, fusion, epipetaly, ovary position)
+- {"family":"inflor","type":"racemose|cymose|both"} : inflorescence - racemose (axis grows on, acropetal) vs cymose (axis ends in a flower, basipetal)
+- {"family":"aestiv","type":"valvate|twisted|imbricate|vexillary|all","example":"Calotropis"} : aestivation, petal overlaps drawn by rule, NCERT examples
+- {"family":"placent","type":"marginal|axile|parietal|free central|basal|all"} : placentation sections with NCERT examples
+- {"family":"phyllo","type":"alternate|opposite|whorled|all"} : phyllotaxy schematics ; {"family":"venation","type":"reticulate|parallel|both"} : leaf venation
+- {"family":"pollitree","highlight":"geitonogamy"} : pollination types (autogamy / geitonogamy / xenogamy) and agents
+- {"family":"altgen","pattern":"haplontic|diplontic|haplo-diplontic","example":"Spirogyra"} : life-cycle pattern (alternation of generations), dominant phase marked
+- {"family":"cctime","phases":[["G1",11],["S",8],["G2",4],["M",1]],"highlight":"S"} : cell-cycle timeline, bar lengths = the card's hours, interphase by code
+- {"family":"haxis","axis":"thyroid|adrenal|gonad_male|gonad_female|growth","highlight":"TSH"} : hypothalamus -> pituitary -> gland axis with negative feedback
 - {"family":"eseries","couples":["Zn²⁺/Zn","Cu²⁺/Cu"]} : electrochemical series (NCERT E°), cathode / anode and E°cell by code
 - {"family":"halfrxn","ox":["Zn","Zn²⁺",2],"red":["Cu²⁺","Cu",2]} : oxidation / reduction half-reactions balanced by electrons
 - {"family":"inductive","group":"Cl","effect":"-I"|"+I"} : inductive effect along a chain | {"family":"cstab","kind":"carbocation"|"radical"|"carbanion"} : 1°/2°/3° stability, α-H

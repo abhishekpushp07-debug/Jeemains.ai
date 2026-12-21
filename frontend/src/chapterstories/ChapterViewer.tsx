@@ -27,6 +27,7 @@ import { story, ThemeContext, water } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { useMarks, type WitCard } from "@/src/witcards/data";
 import { WitCardView } from "@/src/witcards/WitCardView";
+import { faceSpec } from "@/src/keyfact/fit";
 import { StreakChip } from "./Flame";
 import type { Pack, Ring } from "./model";
 import { useInviteBusy } from "@/src/account/invite/Invite";
@@ -323,7 +324,8 @@ const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, 
   // Iteration 96: the next 3 cards' figures are fetched ahead, so fast taps never show a grey placeholder.
   useEffect(() => {
     if (!active) return;
-    const urls = ring.cards.slice(i + 1, i + 4).map((c) => c.figure?.url).filter((u): u is string => !!u);
+    // Phase 76 (REQ-7614): a key-fact face is drawn live, so its image is never fetched ahead
+    const urls = ring.cards.slice(i + 1, i + 4).filter((c) => !faceSpec(c.figure)).map((c) => c.figure?.url).filter((u): u is string => !!u);
     if (urls.length) Image.prefetch(urls, "memory-disk").catch(() => {});
   }, [active, ring.cards, i]);
   return (

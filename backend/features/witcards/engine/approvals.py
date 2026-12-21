@@ -96,6 +96,17 @@ APPROVALS = {
     # root (iteration 103): biology-depth +$6.50 from unspent breadth (biology $4.637 then maths $1.863) - see core.BUCKETS  # root: finish the 485 unjudged pairs, canary, ranked by score
     # "Run a grounding check (main fact stated in the source text) on all NEET-plus cards, capped at $0.03 per topic."
     "npground100-*": {"bucket": "neet-plus", "cap": 0.03, "scope": {}},
+    # root (20 Dec): "Family plan: approved, all three parts, hard cap $0.40 from neet-plus" - 9 grounded NMC-family cards (fam80)
+    "neetplus-fam80-*": {"bucket": "neet-plus", "cap": 0.40, "scope": {}},
+    # root (Phase 90, 20 Dec): Match W1 content pilot - 2 JEE chapters, canary first, preview-only
+    "match-pilot-*": {"bucket": "match-pilot", "cap": 1.50, "scope": {}},
+    # root (20 Dec): Match pilot v2 (stricter writer/verifier + $0 lint, physics top-up) - own bucket under the parent match ($100)
+    "match-pilot2-*": {"bucket": "match-pilot2", "cap": 1.50, "scope": {}},
+    # owner decision C (root 20 Dec): advanced L60-100 sets + look-alike pairs above L35 - under the parent match ($100)
+    "match-pilot3-*": {"bucket": "match-pilot3", "cap": 1.50, "scope": {}},
+    "match-jee-phy-*": {"bucket": "match-jee-phy", "cap": 21.0, "scope": {}},  # root 21 Dec: Match W3 factory (canary = phy11a first 3)
+    "match-jee-chem-*": {"bucket": "match-jee-chem", "cap": 44.03, "scope": {}},  # root 21 Dec: Match W4 factory v2, Chemistry ($40 + $4.03 carried)
+    "match-jee-math-*": {"bucket": "match-jee-math", "cap": 25.0, "scope": {}},  # root 21 Dec: Match W4 factory v2, Maths
 }
 
 

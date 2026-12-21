@@ -1,0 +1,176 @@
+{
+"specs": {
+"The general addition rule for any two events is P(A ∪ B) = P(A) + P(B) – P(A ∩ B).": {
+"family": "venn2",
+"op": "union",
+"nA": 60,
+"nB": 50,
+"nAB": 20,
+"nU": 100,
+"caption": "General Addition Rule P(A ∪ B)"
+},
+"The probability of the union of any two sets A and B equals P(A)+P(B)-P(A∩B).": {
+"family": "venn2",
+"op": "union",
+"nA": 40,
+"nB": 30,
+"nAB": 10,
+"nU": 100,
+"caption": "Probability of the Union of Sets A and B"
+},
+"A ∪ B can be decomposed into mutually exclusive sets A and (B – A).": {
+"family": "venn2",
+"op": "union",
+"nA": 35,
+"nB": 25,
+"nAB": 10,
+"nU": 80,
+"caption": "Decomposition of A ∪ B into A and (B – A)"
+},
+"By Axiom (iii), since A and B–A are disjoint, P(A ∪ B) = P(A) + P(B – A).": {
+"family": "venn2",
+"op": "union",
+"nA": 30,
+"nB": 20,
+"nAB": 5,
+"nU": 70,
+"caption": "Addition for Disjoint Sets A and (B – A)"
+},
+"For any event A, the intersection A ∩ A′ = φ and the union A ∪ A′ = S.": {
+"family": "venn2",
+"op": "union",
+"nA": 25,
+"nB": 25,
+"nAB": 0,
+"nU": 50,
+"caption": "Union of Event A and its Complement A' = S"
+},
+"The probability of 'not A', P(A′), is calculated as 1 – P(A).": {
+"family": "venn2",
+"op": "complement",
+"nA": 20,
+"nB": 0,
+"nAB": 0,
+"nU": 100,
+"caption": "Probability of the Complementary Event P(A')"
+},
+"P(only one of E or F) = P(E) + P(F) – 2P(E ∩ F).": {
+"family": "venn2",
+"op": "symmetric",
+"nA": 45,
+"nB": 35,
+"nAB": 15,
+"nU": 100,
+"caption": "Probability of Exactly One Event (E or F)"
+},
+"In a lottery choosing 6 numbers from 1 to 20, total combinations are 20C6.": {
+"family": "perm",
+"n": 20,
+"r": 6,
+"caption": "Total Combinations for a 6/20 Lottery"
+},
+"In 4! arrangements of four cities, A comes before B in exactly 12 cases.": {
+"family": "perm",
+"n": 4,
+"r": 4,
+"caption": "Ordered Arrangements of 4 Cities"
+},
+"Employee data: Harish is a 30-year-old male, used to calculate demographic probabilities.": {
+"family": "stats",
+"data": [
+25,
+30,
+30,
+35,
+40,
+30,
+45
+],
+"caption": "Age Distribution of Employees including Harish (30)"
+},
+"Employee data: Sheetal is a 46-year-old female member of the sample space.": {
+"family": "stats",
+"data": [
+46,
+32,
+46,
+50,
+28,
+46,
+38
+],
+"caption": "Age Sample Data including Sheetal (46)"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 15,
+"code_ok": 15,
+"judged_ok": 11,
+"ideas": 42,
+"template_coverage_after": 0.262
+},
+"why": {},
+"figplan": {
+"A probability assignment is valid if each p(ωi) ≥ 0 and their sum is exactly 1.": "concept",
+"Assigning P(ω1)=1 and P(ωi)=0 for others is valid as the sum remains 1.": "concept",
+"Probabilities cannot be negative; assignments like P(ω5) = -1/4 or P(ω6) = -1/3 are invalid.": "concept",
+"Probability of any single outcome cannot exceed 1; P(ω6) = 3/2 is an invalid assignment.": "concept",
+"If the sum of probabilities for all outcomes exceeds 1 (e.g., 2.1), the assignment is invalid.": "concept",
+"Examining three pens (Good or Bad) results in 2³ = 8 possible outcomes in the sample space.": "concept",
+"The sample space for three pens is {BBB, BBG, BGB, GBB, BGG, GBG, GGB, GGG}.": "concept",
+"With equally likely outcomes, P(exactly one defective pen) = P({BGG, GBG, GGB}) = 3/8.": "ptree",
+"With equally likely outcomes, P(atleast two defective pens) = P({BBG, BGB, GBB, BBB}) = 4/8 = 1/2.": "ptree",
+"Tossing a coin twice generates the sample space S = {HH, HT, TH, TT}.": "concept",
+"For S={HH, HT, TH, TT}, if P(HH)=1/4 and P(TT)=9/28, then P(same result) = 4/7.": "concept",
+"The general addition rule for any two events is P(A ∪ B) = P(A) + P(B) – P(A ∩ B).": "venn2",
+"A ∪ B is the union of three mutually exclusive sets: (A–B), (A ∩ B), and (B–A).": "venn2",
+"The probability of the union of any two sets A and B equals P(A)+P(B)-P(A∩B).": "venn2",
+"A ∪ B can be decomposed into mutually exclusive sets A and (B – A).": "venn2",
+"Event B can be decomposed into mutually exclusive sets (A ∩ B) and (B – A).": "venn2",
+"By Axiom (iii), since A and B–A are disjoint, P(A ∪ B) = P(A) + P(B – A).": "venn2",
+"By Axiom (iii), since A∩B and B–A are disjoint, P(B) = P(A ∩ B) + P(B – A).": "venn2",
+"For any event A, the intersection A ∩ A′ = φ and the union A ∪ A′ = S.": "venn2",
+"The probability of the union of an event and its complement, P(A ∪ A′), equals P(S).": "venn2",
+"The probability of 'not A', P(A′), is calculated as 1 – P(A).": "venn2",
+"A bag with 4 red, 3 blue, and 2 yellow discs has 9 total outcomes.": "photo:discs",
+"P(only one of E or F) = P(E) + P(F) – 2P(E ∩ F).": "venn2",
+"A committee of two selected from four people can be formed in 4C2 = 6 ways.": "concept",
+"Probability of a 2-person committee having no men (2 women) from {2M, 2W} is 1/6.": "concept",
+"Probability of a 2-person committee having one man and one woman from {2M, 2W} is 2/3.": "perm",
+"Probability of a 2-person committee having two men from {2M, 2W} is 1/6.": "perm",
+"A sample space S can contain seven distinct elementary outcomes {ω1, ω2, ω3, ω4, ω5, ω6, ω7}.": "concept",
+"A fair coin can be marked with numbers (e.g., 1 and 6) instead of Heads/Tails.": "photo:coin",
+"A city council consisting of four men and six women has 10 total members.": "concept",
+"In 'ASSASSINATION', P(vowel) is (number of vowels) divided by (total letters in the word).": "photo:word",
+"In a lottery choosing 6 numbers from 1 to 20, total combinations are 20C6.": "perm",
+"P(A) and P(B) are consistent only if P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B).": "concept",
+"If P(A)=1/3, P(B)=1/5, P(A∩B)=1/15, and P(A)=0.35, P(A∩B)=0.25, P(A∪B)=0.6, assignments are consistent.": "stats",
+"Consistent assignment check: If P(A)=0.5, P(B)=0.35, P(A∪B)=0.7, then P(A∩B) = 0.5+0.35-0.7 = 0.15.": "stats",
+"If 40% study Math and 30% study Biology, then P(M)=0.4 and P(B)=0.3.": "concept",
+"If 10% study both Mathematics and Biology, then P(M ∩ B) = 0.10.": "venn2",
+"Probability of passing two independent exams can be given as P(E1)=0.8 and P(E2)=0.7.": "concept",
+"In a class of 60, n(NCC)=30 and n(NSS)=32 are counts for two overlapping groups.": "concept",
+"If 24 students out of 60 opt for both NCC and NSS, P(NCC ∩ NSS) = 24/60.": "venn2",
+"Randomly visiting four cities A, B, C, D produces 4! possible ordered routes.": "concept",
+"The total number of permutations for visiting four distinct cities is 4! = 24.": "concept",
+"In 4! arrangements of four cities, A comes before B in exactly 12 cases.": "perm",
+"In 4! arrangements of four cities, A is before B and B is before C in 4 cases.": "perm",
+"The total number of ways to draw 7 cards from 52 is given by 52C7.": "photo:playing cards",
+"P(at least 3 Kings in 7 cards) = P(3 Kings) + P(4 Kings).": "photo:playing cards",
+"For three events: P(A∪B∪C) = ΣP(A) - ΣP(A∩B) + P(A∩B∩C).": "concept",
+"The intersection distributes over union: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).": "venn",
+"For 5 teams, total orders for 1st, 2nd, and 3rd place is 5P3.": "concept",
+"The value of 5P3 is calculated as 5! / (5-3)! = 5 × 4 × 3 = 60.": "perm",
+"Probability that specific teams A, B, C finish 1st, 2nd, 3rd in that order is 1/60.": "perm",
+"Probability that specific teams A, B, C are the top three finishers (any order) is 3!/60 = 1/10.": "concept",
+"A box containing 10 red, 20 blue, and 30 green marbles has 60 total items.": "photo:marbles",
+"A custom die with faces {1,1,2,2,2,3} has P(1)=2/6, P(2)=3/6, and P(3)=1/6.": "photo:die",
+"Selling 10,000 tickets with 10 prizes gives P(winning with one ticket) = 10/10,000.": "concept",
+"Dividing 100 students into sections of 40 and 60 can be done in 100C40 ways.": "concept",
+"Employee data: Harish is a 30-year-old male, used to calculate demographic probabilities.": "stats",
+"Employee data: Rohan is a 33-year-old male, used for sample space categorization.": "stats",
+"Employee data: Sheetal is a 46-year-old female member of the sample space.": "stats",
+"Employee data: Alis is a 28-year-old female member of the sample space.": "stats"
+}
+}

@@ -1,0 +1,189 @@
+{
+"specs": {
+"The d1 electronic configuration is very unstable in transition metal ions.": {
+"family": "dconfig",
+"element": "Ti",
+"charge": 3,
+"caption": "d1 electronic configuration of Ti3+ ion"
+},
+"The conversion of Cr2+ to Cr3+ involves a d4 to d3 electronic transition.": {
+"family": "dconfig",
+"element": "Cr",
+"charge": 3,
+"caption": "d3 configuration of Cr3+ (stable t2g3 half-filled state)"
+},
+"Eu2+ formation is accounted for by its stable half-filled f7 electronic configuration.": {
+"family": "boxes",
+"Z": 63,
+"caption": "Orbital box diagram of Europium (Z=63)"
+},
+"Promethium (Z=61): [Xe] 4f5 6s2; atomic radius 181 pm, ionic (Ln3+) radius 98 pm.": {
+"family": "ptable",
+"Z": 61,
+"caption": "Location of Promethium (Z=61) in the Periodic Table"
+},
+"Gadolinium (Z=64): [Xe] 4f7 5d1 6s2; atomic radius 180 pm, ionic (Ln3+) radius 94 pm.": {
+"family": "ptable",
+"Z": 64,
+"caption": "Location of Gadolinium (Z=64) in the Periodic Table"
+},
+"Ytterbium (Z=70): [Xe] 4f14 6s2; Ln2+ is 4f14, atomic 173 pm, ionic (Ln3+) 86 pm.": {
+"family": "ptable",
+"Z": 70,
+"caption": "Location of Ytterbium (Z=70) in the Periodic Table"
+},
+"La, Gd, and Lu exhibit abnormally low third ionisation enthalpies due to subshell stability.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 56,
+"max": 72
+},
+"y": {
+"label": "IE3 (kJ/mol)",
+"min": 500,
+"max": 2600
+},
+"points": [
+{
+"x": 57,
+"y": 538,
+"label": "La"
+},
+{
+"x": 58,
+"y": 2020,
+"label": "Ce"
+},
+{
+"x": 63,
+"y": 2404,
+"label": "Eu"
+},
+{
+"x": 64,
+"y": 1990,
+"label": "Gd"
+},
+{
+"x": 70,
+"y": 2395,
+"label": "Yb"
+},
+{
+"x": 71,
+"y": 2090,
+"label": "Lu"
+}
+],
+"caption": "Local IE3 minima for La, Gd, and Lu (f0, f7, f14)"
+},
+"Dichromate converts to chromate in basic medium: Cr2O7 2– + 2 OH- → 2 CrO4 2– + H2O.": {
+"family": "chromate",
+"caption": "Interconversion of chromate and dichromate ions"
+},
+"Figure 4.5 plots ionic radii against atomic number for Ln3+ and other ions like Ce4+.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 56,
+"max": 72
+},
+"y": {
+"label": "Radius (pm)",
+"min": 80,
+"max": 110
+},
+"curves": [
+{
+"fn": "106-1.42*(x-57)",
+"label": "Ln3+ radii"
+}
+],
+"points": [
+{
+"x": 58,
+"y": 94,
+"label": "Ce4+"
+}
+],
+"caption": "Lanthanoid contraction and ionic radius of Ce4+"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 15,
+"code_ok": 15,
+"judged_ok": 9,
+"ideas": 44,
+"template_coverage_after": 0.205
+},
+"why": {
+"Manganese(VI) disproportionates in acid: 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "Shows manganate oxidation state instead of disproportionation reaction.",
+"Chromium maintains the same oxidation state (+6) in both chromate and dichromate ions.": "Shows chromium oxidation state instead of dichromate/chromate relationship.",
+"Acidified dichromate oxidises I– to I2, H2S to S, Sn2+ to Sn4+, and Fe2+ to Fe3+.": "Lists generic properties instead of specific oxidised products for I-, H2S, Sn2+, Fe2+.",
+"Green manganate (MnO4 2-) is paramagnetic (1 unpaired e-), while purple permanganate is diamagnetic.": "Shows neutral Mn atom configuration and 5 unpaired electrons instead of MnO42-."
+},
+"figplan": {
+"In the Wacker process, PdCl2 acts as a catalyst for ethyne oxidation to ethanal.": "photo:acetaldehyde production",
+"The standard electrode potential (E°) for the Mn2+/Mn couple is –1.2 V.": "dtrend",
+"The standard electrode potential (E°) for the Fe2+/Fe couple is –0.4 V.": "dtrend",
+"Ions including Ti3+, V3+, Mn2+, Fe3+, and Co2+ are colored in aqueous solutions.": "photo:colored transition ions",
+"Cobalt(II) is stable in aqueous solution but oxidises easily when complexing reagents are present.": "concept",
+"The d1 electronic configuration is very unstable in transition metal ions.": "dconfig",
+"The conversion of Cr2+ to Cr3+ involves a d4 to d3 electronic transition.": "dconfig",
+"The conversion of Fe2+ to Fe3+ involves a d6 to d5 electronic transition.": "dconfig",
+"In aqueous solution, Cu+ undergoes disproportionation to form Cu2+ and metallic copper.": "concept",
+"The spin-only magnetic moment of the complex K4[Mn(CN)6] is 2.2 BM.": "magmoment",
+"The spin-only magnetic moment of the complex [Fe(H2O)6]2+ is 5.3 BM.": "magmoment",
+"The spin-only magnetic moment of the complex K2[MnCl4] is 5.9 BM.": "magmoment",
+"The standard electrode potential (E°) for Lanthanoids typically ranges from –2.2 to –2.4 V.": "graph",
+"Europium (Eu) is an exception with a standard electrode potential value of –2.0 V.": "graph",
+"Mischmetall is an alloy containing lanthanoids (~95%), iron (~5%), and traces of S, C, Ca, Al.": "photo:lighter flint",
+"5f electrons are more effectively shielded from nuclear charge than 4f electrons.": "concept",
+"Lanthanoids react with acids, halogens, H2O, carbon, nitrogen, sulfur, and oxygen to form various compounds.": "concept",
+"The standard electrode potential (E°) for the Ce4+/Ce3+ couple is +1.74 V.": "concept",
+"Eu2+ formation is accounted for by its stable half-filled f7 electronic configuration.": "boxes",
+"Cerium (Z=58): [Xe] 4f1 5d1 6s2; atomic radius 183 pm, ionic (Ln3+) radius 103 pm.": "ptable",
+"Promethium (Z=61): [Xe] 4f5 6s2; atomic radius 181 pm, ionic (Ln3+) radius 98 pm.": "ptable",
+"Gadolinium (Z=64): [Xe] 4f7 5d1 6s2; atomic radius 180 pm, ionic (Ln3+) radius 94 pm.": "ptable",
+"Erbium (Z=68): [Xe] 4f12 6s2; atomic radius 175 pm, ionic (Ln3+) radius 88 pm.": "ptable",
+"Ytterbium (Z=70): [Xe] 4f14 6s2; Ln2+ is 4f14, atomic 173 pm, ionic (Ln3+) 86 pm.": "ptable",
+"Lutetium (Z=71): [Xe] 4f14 5d1 6s2; its tripositive ion (Ln3+) has a 4f14 configuration.": "ptable",
+"Trivalent lanthanoid ions are colored except for La3+ and Lu3+, which are colorless.": "photo:lanthanoid solutions",
+"The second ionisation enthalpies of lanthanoids are approximately 1200 kJ mol-1.": "concept",
+"La, Gd, and Lu exhibit abnormally low third ionisation enthalpies due to subshell stability.": "graph",
+"Lanthanoids form sulfides of the formula Ln2S3 when heated with elemental sulfur.": "concept",
+"Manganese(VI) disproportionates in acid: 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "concept",
+"Mn2O7 reacts with water to give HMnO4; CrO3 gives H2CrO4 and H2Cr2O7.": "concept",
+"Chromite ore fusion: 4 FeCr2O4 + 8 Na2CO3 + 7 O2 → 8 Na2CrO4 + 2 Fe2O3 + 8 CO2.": "photo:industrial furnace",
+"Chromium maintains the same oxidation state (+6) in both chromate and dichromate ions.": "concept",
+"Dichromate converts to chromate in basic medium: Cr2O7 2– + 2 OH- → 2 CrO4 2– + H2O.": "chromate",
+"Acidified dichromate oxidises I– to I2, H2S to S, Sn2+ to Sn4+, and Fe2+ to Fe3+.": "concept",
+"Commercial KMnO4 preparation involves alkaline oxidative fusion of MnO2 then electrolytic oxidation of manganate(VI).": "concept",
+"In the laboratory, Mn2+ salts are oxidised to permanganate using peroxodisulphate (S2O8 2-).": "concept",
+"Manganate and permanganate are tetrahedral, involving pi-bonding between oxygen p-orbitals and manganese d-orbitals.": "concept",
+"Green manganate (MnO4 2-) is paramagnetic (1 unpaired e-), while purple permanganate is diamagnetic.": "concept",
+"Acidified KMnO4 oxidises oxalates to CO2, Fe(II) to Fe(III), nitrites to nitrates, and iodides to I2.": "concept",
+"The reduction of permanganate (MnO4–) to manganate (MnO4 2–) has E° = +0.56 V.": "concept",
+"The reduction of permanganate to MnO2 in acidic medium has E° = +1.69 V.": "concept",
+"The reduction of permanganate to Mn2+ in acidic medium has E° = +1.52 V.": "concept",
+"Permanganate should oxidise water at [H+] = 1, but the reaction is kinetically slow.": "concept",
+"In acidic solution, KMnO4 changes green Fe2+ ions into yellow Fe3+ ions.": "photo:Fe2+ to Fe3+ color",
+"The oxidation of oxalate by acidified KMnO4 is performed at a temperature of 333 K.": "photo:heating beaker",
+"Stoichiometry: 2 moles of MnO4– react with 5 moles of oxalate and 16 protons.": "concept",
+"Hydrogen sulphide is oxidised to precipitated sulphur by permanganate in acidic medium.": "photo:sulfur precipitate",
+"Stoichiometry: 2 moles of MnO4– react with 5 moles of sulphide in acidic medium.": "concept",
+"Sulphite or sulphurous acid is oxidised to sulphate or sulphuric acid by acidic permanganate.": "concept",
+"Nitrite is oxidised to nitrate by permanganate in the presence of 6 hydrogen ions.": "concept",
+"In neutral/alkaline conditions, 8 moles of MnO4– react with 3 moles of thiosulphate.": "oxidant",
+"Manganous salts are oxidised to MnO2 by permanganate in neutral or faintly alkaline solutions.": "concept",
+"Zinc sulphate or zinc oxide catalyses the oxidation of manganous salts to MnO2.": "concept",
+"KMnO4 titrations with HCl are unsatisfactory as HCl is oxidised to chlorine gas.": "concept",
+"Potassium permanganate is used for bleaching textile fibres like wool, cotton, and silk.": "photo:bleached wool",
+"KMnO4 is a preferred oxidant in organic synthesis and for the decolourisation of oils.": "photo:oil decolourisation",
+"Actinoid chemistry is complex due to multiple oxidation states and widespread radioactivity.": "concept",
+"Table 4.9 details names, symbols, electronic configurations, and radii for lanthanum and lanthanoids.": "concept",
+"Figure 4.5 plots ionic radii against atomic number for Ln3+ and other ions like Ce4+.": "graph"
+}
+}

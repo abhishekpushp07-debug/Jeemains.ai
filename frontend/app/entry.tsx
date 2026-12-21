@@ -59,7 +59,7 @@ export default function Entry() {
   };
 
   return (
-    <AuthShell testID="entry-screen" title={signup ? "Start your next chapter." : "Welcome back."}
+    <AuthShell testID="entry-screen" brand title={signup ? "Start your next chapter." : "Welcome back."}
       subtitle={signup ? "Create your Wit Cards account with your mobile number and a 4-digit PIN." : "Sign in with your mobile number and PIN."}>
       <Segmented testID="entry-tabs" accessibilityLabel="Sign in or create account" options={TABS} value={mode} onChange={switchTo} />
       <View style={styles.form}>

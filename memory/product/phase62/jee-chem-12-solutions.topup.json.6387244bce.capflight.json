@@ -1,0 +1,194 @@
+{
+"specs": {
+"The Henry’s law constant for oxygen at 298 K is 3.30 × 10^7 mm.": {
+"family": "henry",
+"KH": [
+33000000
+],
+"caption": "Henry's law constant for oxygen in water at 298 K"
+},
+"At acetone mole fraction 0.118, p_acetone is 54.9 and p_chloroform is 548.1 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_A",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 0.118,
+"y": 54.9,
+"label": "p_A"
+},
+{
+"x": 0.118,
+"y": 548.1,
+"label": "p_B"
+}
+],
+"caption": "Partial pressures of acetone/chloroform at x_A = 0.118"
+},
+"At acetone mole fraction 0.234, p_acetone is 110.1 and p_chloroform is 469.4 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_A",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 0.234,
+"y": 110.1,
+"label": "p_A"
+},
+{
+"x": 0.234,
+"y": 469.4,
+"label": "p_B"
+}
+],
+"caption": "Partial pressures of acetone/chloroform at x_A = 0.234"
+},
+"At acetone mole fraction 0.360, p_acetone is 202.4 and p_chloroform is 359.7 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_A",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 0.36,
+"y": 202.4,
+"label": "p_A"
+},
+{
+"x": 0.36,
+"y": 359.7,
+"label": "p_B"
+}
+],
+"caption": "Partial pressures of acetone/chloroform at x_A = 0.360"
+},
+"At acetone mole fraction 0.508, p_acetone is 322.7 and p_chloroform is 257.7 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_A",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 0.508,
+"y": 322.7,
+"label": "p_A"
+},
+{
+"x": 0.508,
+"y": 257.7,
+"label": "p_B"
+}
+],
+"caption": "Partial pressures of acetone/chloroform at x_A = 0.508"
+},
+"At acetone mole fraction 0.582, p_acetone is 405.9 and p_chloroform is 193.6 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_A",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"points": [
+{
+"x": 0.582,
+"y": 405.9,
+"label": "p_A"
+},
+{
+"x": 0.582,
+"y": 193.6,
+"label": "p_B"
+}
+],
+"caption": "Partial pressures of acetone/chloroform at x_A = 0.582"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 11,
+"code_ok": 10,
+"judged_ok": 6,
+"ideas": 20,
+"template_coverage_after": 0.3
+},
+"why": {
+"At acetone mole fraction 0.645, p_acetone is 454.1 and p_chloroform is 161.2 mm Hg.": "Missing numerical values for pressures and mole fraction on axes.",
+"At acetone mole fraction 0.721, p_acetone is 521.1 and p_chloroform is 120.7 mm Hg.": "Missing numerical values for pressures and mole fraction on axes.",
+"At 298 K, the Henry’s law constant for CO2 in water is 1.67×10^8 Pa.": "Unit on y-axis says kbar, but constant value is 16700000 Pa.",
+"At 303 K, the Henry's Law Constant (KH) for N2 increases to 88.84 kbar.": "Missing numerical value for KH (88.84 kbar)."
+},
+"figplan": {
+"The degree of association of benzoic acid forming dimers in benzene is 99.2%.": "concept",
+"At 300 K, the vapour pressure of pure benzene is 50.71 mm Hg.": "photo:benzene liquid",
+"At 300 K, the vapour pressure of pure toluene is 32.06 mm Hg.": "photo:toluene liquid",
+"The Henry’s law constant for oxygen at 298 K is 3.30 × 10^7 mm.": "henry",
+"The Henry’s law constant for nitrogen at 298 K is 6.51 × 10^7 mm.": "henry",
+"For CaCl2, the van't Hoff factor (i) is 2.47 in the specified problem conditions.": "graph",
+"At acetone mole fraction 0.118, p_acetone is 54.9 and p_chloroform is 548.1 mm Hg.": "graph",
+"At acetone mole fraction 0.234, p_acetone is 110.1 and p_chloroform is 469.4 mm Hg.": "graph",
+"At acetone mole fraction 0.360, p_acetone is 202.4 and p_chloroform is 359.7 mm Hg.": "graph",
+"At acetone mole fraction 0.508, p_acetone is 322.7 and p_chloroform is 257.7 mm Hg.": "graph",
+"At acetone mole fraction 0.582, p_acetone is 405.9 and p_chloroform is 193.6 mm Hg.": "graph",
+"At acetone mole fraction 0.645, p_acetone is 454.1 and p_chloroform is 161.2 mm Hg.": "concept",
+"At acetone mole fraction 0.721, p_acetone is 521.1 and p_chloroform is 120.7 mm Hg.": "concept",
+"For 20% aqueous KI, the molality is 1.5 mol/kg and molarity is 1.45 mol/L.": "concept",
+"The vapour pressure value calculated in Intext 1.12 is 30.96 Pa.": "concept",
+"Solute molar mass M2 = (w2 * M1) / (M2 * w1) derived from RLVP equation.": "concept",
+"Pure water exerts a vapour pressure of 23.8 mm Hg at 298 K.": "photo:beaker of water",
+"At 298 K, the Henry’s law constant for CO2 in water is 1.67×10^8 Pa.": "concept",
+"Soda water bottles are sealed under 2.5 atm CO2 pressure at 298 K.": "photo:sealed soda bottle",
+"Total pressure ptotal ranges between minimum p1^0 and maximum p2^0 for ideal solutions.": "concept",
+"Henry's Law Constant (KH) for H2 at 293 K is 69.16 kbar.": "henry",
+"Henry's Law Constant (KH) for N2 at 293 K is 76.48 kbar.": "henry",
+"At 303 K, the Henry's Law Constant (KH) for N2 increases to 88.84 kbar.": "concept",
+"Henry's Law Constant (KH) for O2 at 293 K is 34.86 kbar.": "henry",
+"At 303 K, the Henry's Law Constant (KH) for O2 increases to 46.82 kbar.": "graph",
+"The Henry's Law Constant (KH) for Argon at 298 K is 40.3 kbar.": "henry",
+"The Henry's Law Constant (KH) for CO2 at 298 K is 1.67 kbar.": "henry",
+"Methane has a Henry's Law Constant (KH) of 0.413 kbar at 298 K.": "henry",
+"Francois Marte Raoult (1886) defined quantitative relationships between partial pressures and mole fractions.": "photo:Francois Marte Raoult",
+"One litre of sea water contains approximately 6 × 10^–3 g of dissolved oxygen.": "photo:sea water",
+"Dissolved oxygen in sea water is 5.8 ppm (parts per million) by mass.": "concept",
+"Solubility depends on solute/solvent nature, temperature, and pressure.": "concept",
+"Oxygen dissolved in water is a liquid solution containing gas solute and liquid solvent.": "photo:bubbles in water",
+"Ethanol dissolved in water is a liquid solution with liquid solute and liquid solvent.": "photo:ethanol solution",
+"Glucose dissolved in water is a liquid solution with solid solute and liquid solvent.": "photo:sugar solution",
+"Solution composition is described using qualitative terms (dilute/concentrated) or quantitative concentration units.": "concept",
+"Commercial bleaching solution contains 3.62 mass percentage of sodium hypochlorite in water.": "photo:bleach bottle"
+}
+}

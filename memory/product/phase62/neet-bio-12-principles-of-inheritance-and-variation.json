@@ -4049,20 +4049,9 @@
    "family": "photo"
   },
   "wc-bio12-poiav-v3-009": {
-   "family": "compare",
-   "labels": [
-    "Dominant",
-    "Recessive"
-   ],
-   "left": [
-    "Capital (T)",
-    "Expressed in F1"
-   ],
-   "right": [
-    "Small (t)",
-    "Hidden in F1"
-   ],
-   "caption": "Mendelian Symbolism for Alleles"
+   "family": "punnett",
+   "p1": "Gg",
+   "p2": "gg"
   },
   "wc-bio12-poiav-v3-010": {
    "family": "photo"
@@ -4317,11 +4306,22 @@
    ]
   },
   "wc-bio12-poiav-v3-041": {
-   "family": "flow",
-   "steps": [
-    "Linkage: Departure from Independent",
-    "Linkage is complete",
-    "Check: Parental % + Recombinant % = 100%"
+   "family": "graph",
+   "x": {
+    "label": "Recombination Frequency",
+    "min": 0,
+    "max": 50
+   },
+   "y": {
+    "label": "Parental Type Proportion",
+    "min": 0.5,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "1-(x/100)",
+     "label": "Linkage"
+    }
    ]
   },
   "wc-bio12-poiav-v3-042": {
@@ -4400,22 +4400,21 @@
   "wc-bio12-poiav-v3-046": {
    "family": "graph",
    "x": {
-    "label": "Number of Dominant Alleles",
+    "label": "Dominant Alleles (n)",
     "min": 0,
     "max": 6
    },
    "y": {
-    "label": "Phenotypic Value",
+    "label": "Phenotype (Skin Color)",
     "min": 0,
-    "max": 10
+    "max": 6
    },
    "curves": [
     {
-     "fn": "x * 1.5",
+     "fn": "x",
      "label": "Additive Effect"
     }
-   ],
-   "caption": "Additive effect of alleles in polygenic traits"
+   ]
   },
   "wc-bio12-poiav-v3-047": {
    "family": "tree",
@@ -4604,7 +4603,7 @@
    "x": {
     "label": "Sex",
     "min": 0,
-    "max": 3
+    "max": 2
    },
    "y": {
     "label": "Prevalence (%)",
@@ -4613,12 +4612,12 @@
    },
    "bars": [
     {
-     "x": 1,
+     "x": 0.5,
      "y": 8,
      "label": "Male (8%)"
     },
     {
-     "x": 2,
+     "x": 1.5,
      "y": 0.4,
      "label": "Female (0.4%)"
     }
@@ -4846,187 +4845,65 @@
    "family": "punnett",
    "p1": "Rr",
    "p2": "Rr"
+  },
+  "wc-bio12-poiav-v3-081": {
+   "family": "punnett",
+   "p1": "Aa",
+   "p2": "Aa"
+  },
+  "wc-bio12-poiav-v3-094": {
+   "family": "divstrip",
+   "division": "meiosis",
+   "n2": 2
+  },
+  "wc-bio12-poiav-v3-124": {
+   "family": "dogma",
+   "coding": "GTGCACCTGACTCCTGAGGAG",
+   "reverse": false
+  },
+  "wc-bio12-poiav-v3-105": {
+   "family": "sexdet",
+   "kind": "XY",
+   "note": "X-Linked Genes in Drosophila",
+   "seed": 64
+  },
+  "wc-bio12-poiav-v3-106": {
+   "family": "graph",
+   "x": {
+    "label": "Gene Distance (cM)",
+    "min": 0,
+    "max": 50
+   },
+   "y": {
+    "label": "Recombination Frequency (%)",
+    "min": 0,
+    "max": 50
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "RF ∝ Distance"
+    }
+   ],
+   "points": [
+    {
+     "x": 15,
+     "y": 15,
+     "label": "1% RF = 1 cM"
+    }
+   ]
+  },
+  "wc-bio12-poiav-v3-148": {
+   "family": "punnett",
+   "p1": "Tt",
+   "p2": "Tt",
+   "note": "F₂ Genotypic Frequencies: 1/4 TT, 1/2 Tt, 1/4",
+   "seed": 94
   }
  },
  "refigure": {
-  "replaced": [
-   "wc-bio12-poiav-v3-015",
-   "wc-bio12-poiav-v3-095",
-   "wc-bio12-poiav-v3-108",
-   "wc-bio12-poiav-v3-119",
-   "wc-bio12-poiav-v3-043",
-   "wc-bio12-poiav-v3-045",
-   "wc-bio12-poiav-v3-093",
-   "wc-bio12-poiav-v3-109",
-   "wc-bio12-poiav-v3-145",
-   "wc-bio12-poiav-v3-150"
-  ],
-  "unresolved": {
-   "wc-bio12-poiav-v3-002": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-009": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-013": [
-    "judge: Diagram shows codominance instead of law of dominance with violet and white flowers."
-   ],
-   "wc-bio12-poiav-v3-017": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-029": [
-    "judge: Diagram shows a specific cross, not the card's 3-allele 6-genotype population concept."
-   ],
-   "wc-bio12-poiav-v3-031": [
-    "judge: Punnett square crosses Rryy x Rryy instead of standard dihybrid cross RrYy x RrYy."
-   ],
-   "wc-bio12-poiav-v3-035": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-040": [
-    "judge: Diagram shows general meiosis stages and chromosome counts instead of specific metaphase I independent assortment possib"
-   ],
-   "wc-bio12-poiav-v3-041": [
-    "judge: Diagram shows independent assortment Punnett square (9:3:3:1 ratio), contradicting linkage card stating departure from i"
-   ],
-   "wc-bio12-poiav-v3-046": [
-    "figure shows 4 ('4') - not in the card's text",
-    "figure shows 5 ('5') - not in the card's text"
-   ],
-   "wc-bio12-poiav-v3-048": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-049": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-065": [
-    "judge: Diagram shows general sex determination instead of color blindness prevalence statistics and X-linked inheritance."
-   ],
-   "wc-bio12-poiav-v3-066": [
-    "judge: Punnett square labels and genotypes are incorrect for haemophilia (shows hX instead of XhX)."
-   ],
-   "wc-bio12-poiav-v3-070": [
-    "judge: Diagram shows meiosis chromosome stages instead of sickle-cell anaemia molecular basis (GAG to GUG)."
-   ],
-   "wc-bio12-poiav-v3-071": [
-    "judge: Diagram shows central dogma and codon GAG, missing sickle cell hemoglobin polymerization and sickling."
-   ],
-   "wc-bio12-poiav-v3-072": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-073": [
-    "label (425.05859375, 277.94, 474.94140625, 294.06) overlaps label (324.515625, 282.7, 460.0, 301.3)"
-   ],
-   "wc-bio12-poiav-v3-076": [
-    "judge: Diagram shows normal meiosis stages instead of Down's syndrome nondisjunction leading to 2n+1=47."
-   ],
-   "wc-bio12-poiav-v3-080": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-081": [
-    "judge: Punnett square shows generic monohybrid cross instead of specific beta-thalassemia inheritance details."
-   ],
-   "wc-bio12-poiav-v3-082": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-083": [
-    "judge: Biology diagram for a physics review card, incorrect subject matter."
-   ],
-   "wc-bio12-poiav-v3-087": [
-    "judge: Diagram shows normal mitosis phases instead of chromosomal aberrations in cancer cells."
-   ],
-   "wc-bio12-poiav-v3-088": [
-    "judge: Diagram shows normal central dogma instead of the specific frame-shift deletion/insertion example from the card."
-   ],
-   "wc-bio12-poiav-v3-089": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-090": [
-    "curve '8*exp(-(x-5)**2/2)' uses 8 - not in the card's text (plot the card's own equation)",
-    "curve '8*exp(-(x-5)**2/2)' uses 5 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio12-poiav-v3-091": [
-    "judge: Diagram shows meiosis and DNA content graph, which is not mentioned in the card text."
-   ],
-   "wc-bio12-poiav-v3-092": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-094": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-096": [
-    "judge: Punnett square has multiple genotype errors in standard dihybrid cross filling."
-   ],
-   "wc-bio12-poiav-v3-097": [
-    "judge: Diagram incorrectly shows mitosis/ploidy progression instead of independent assortment and recombination mechanisms spec"
-   ],
-   "wc-bio12-poiav-v3-098": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-099": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-100": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-103": [
-    "duplicate figure"
-   ],
-   "wc-bio12-poiav-v3-104": [
-    "judge: Graph shows distance vs recombination frequency instead of Mendelian 9:3:3:1 deviation."
-   ],
-   "wc-bio12-poiav-v3-105": [
-    "duplicate figure"
-   ],
-   "wc-bio12-poiav-v3-106": [
-    "duplicate figure"
-   ],
-   "wc-bio12-poiav-v3-112": [
-    "judge: Typo in label: 'recessive T' instead of 'recessive t' at the bottom."
-   ],
-   "wc-bio12-poiav-v3-115": [
-    "judge: Diagram shows incomplete dominance (red/pink/white flowers) instead of pea starch grain size example."
-   ],
-   "wc-bio12-poiav-v3-116": [
-    "judge: Diagram shows snapdragon flower color instead of pea starch grain pleiotropy."
-   ],
-   "wc-bio12-poiav-v3-118": [
-    "figure shows 3 ('n=3') - not in the card's text"
-   ],
-   "wc-bio12-poiav-v3-122": [
-    "judge: Diagram shows protein synthesis instead of pedigree analysis symbols for unaffected offspring."
-   ],
-   "wc-bio12-poiav-v3-124": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-125": [
-    "no spec"
-   ],
-   "wc-bio12-poiav-v3-126": [
-    "judge: Diagram shows meiosis stages instead of human karyotype and aneuploidy disorders from the card."
-   ],
-   "wc-bio12-poiav-v3-129": [
-    "curve '0.0001' uses 0.0001 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio12-poiav-v3-132": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-133": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-139": [
-    "judge: The diagram shows a Punnett square for simple alleles instead of Morgan's sex-linked linkage cross."
-   ],
-   "wc-bio12-poiav-v3-141": [
-    "judge: The Punnett square uses 'yy \\u00d7 yy' instead of the card's required wild-type example 'y+y'."
-   ],
-   "wc-bio12-poiav-v3-144": [
-    "text family again"
-   ],
-   "wc-bio12-poiav-v3-148": [
-    "judge: Top title text is cut off and incomplete ('1/4 Tt, 1/4')."
-   ]
-  },
+  "replaced": [],
+  "unresolved": {},
   "stopped": null
  }
 }

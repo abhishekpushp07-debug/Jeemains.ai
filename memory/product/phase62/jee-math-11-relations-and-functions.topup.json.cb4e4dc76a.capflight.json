@@ -1,0 +1,135 @@
+{
+"specs": {
+"The graph of f(x) = x³ passes through the origin and increases in both directions.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "f(x)",
+"min": -8,
+"max": 8
+},
+"curves": [
+{
+"fn": "x**3",
+"label": "f(x) = x³"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 0,
+"label": "Origin"
+}
+],
+"caption": "Graph of f(x) = x³ passing through the origin"
+},
+"The graph of f(x) = 1/x consists of two hyperbolic branches in quadrants I and III.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -4,
+"max": 4
+},
+"y": {
+"label": "f(x)",
+"min": -4,
+"max": 4
+},
+"curves": [
+{
+"fn": "1/x",
+"label": "f(x) = 1/x"
+}
+],
+"caption": "Reciprocal function f(x) = 1/x with hyperbolic branches"
+},
+"A function captures the mathematically precise correspondence between one quantity and another.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+"a",
+"b",
+"c"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+]
+],
+"caption": "A function showing correspondence between two quantities"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 6,
+"code_ok": 3,
+"judged_ok": 3,
+"ideas": 27,
+"template_coverage_after": 0.111
+},
+"why": {},
+"figplan": {
+"For relation R = {(x, y) : y = 2x, x, y ∈ N}, the domain is N.": "concept",
+"In the real valued function f(x) = 2x + 1, input x = 1 maps to 3.": "mapping",
+"In the real valued function f(x) = 2x + 1, input x = 2 maps to 5.": "mapping",
+"In the real valued function f(x) = 2x + 1, input x = 3 maps to 7.": "mapping",
+"In the real valued function f(x) = 2x + 1, input x = 4 maps to 9.": "mapping",
+"In the real valued function f(x) = 2x + 1, input x = 5 maps to 11.": "mapping",
+"In the real valued function f(x) = 2x + 1, input x = 6 maps to 13.": "mapping",
+"In the real valued function f(x) = 2x + 1, input x = 7 maps to 15.": "mapping",
+"For f(x) = x², negative inputs -4, -3, -2, -1 map to 16, 9, 4, 1.": "concept",
+"For f(x) = x², non-negative inputs 0, 1, 2, 3, 4 map to 0, 1, 4, 9, 16.": "graph",
+"The graph of f(x) = x³ passes through the origin and increases in both directions.": "graph",
+"For f(x) = 1/x, the values at x = -2, -1, 0.5, 2 are -0.5, -1, 2, 0.5.": "graph",
+"The graph of f(x) = 1/x consists of two hyperbolic branches in quadrants I and III.": "graph",
+"The Greatest Integer Function [x] equals 0 for 0 ≤ x < 1 and 1 for 1 ≤ x < 2.": "piecewise",
+"The sum (f + g) of functions mapping X to R is (f + g)(x) = f(x) + g(x).": "concept",
+"If f(x) = x² and g(x) = 2x + 1, then (f + g)(x) = x² + 2x + 1.": "concept",
+"Relation R on Q defined by a - b ∈ Z is reflexive because a - a = 0 ∈ Z.": "concept",
+"Two ordered pairs (a, b) and (x, y) are equal if a = x and b = y.": "concept",
+"If set A has p elements and B has q elements, n(A × B) equals pq.": "concept",
+"The word 'function' first appeared in Leibniz's 1673 Latin manuscript 'Methodus tangentium inversa'.": "photo:Leibniz manuscript",
+"Chambers’ Cyclopaedia defined function as an analytical expression of a variable quantity and constants.": "concept",
+"Sets P = {a, b, c} and Q = {Ali, Bhanu, Binoy, Chandra, Divya} define potential relations.": "concept",
+"Relation R = {(x, y) : y = x + 1} on A = {1, 2, 3, 4, 5, 6}.": "concept",
+"The domain of relation y = x + 1 on set {1, 2, 3, 4, 5, 6} is {1, 2, 3, 4, 5}.": "mapping",
+"In the square relation (Fig 2.6), the domain of first elements is {4, 9, 25}.": "concept",
+"In Fig 2.6, element 1 in set Q is not related to any element in P.": "concept",
+"For any finite sets A and B, the cardinality n(A × B) is n(A)n(B) = pq.": "concept",
+"The relation R = {(x, y) : 3x – y = 0} on A = {1, 2, ..., 14}.": "mapping",
+"If A = {x, y, z} and B = {1, 2}, then n(A) = 3 and n(B) = 2.": "concept",
+"Relation R on Z defined by a – b is an integer covers every pair in Z.": "concept",
+"Mathematics is about finding patterns and recognizable links between quantities that change.": "concept",
+"A function captures the mathematically precise correspondence between one quantity and another.": "mapping",
+"The Cartesian product P × Q is the null set if either P or Q is empty.": "concept",
+"In a coordinate plane, the point (a1, b2) is distinct from the point (b2, a1).": "concept",
+"The number of elements in the Cartesian product of sets A and B is n(A)n(B).": "concept",
+"The Cartesian product A × A × A represents the set of all ordered triplets (a, b, c).": "concept",
+"If ordered pairs (x + 1, y – 2) and (3, 1) are equal, x=2 and y=3.": "concept",
+"Cartesian products are non-commutative; P × Q ≠ Q × P because (a, r) ≠ (r, a).": "concept",
+"For P = {1, 2}, the product P × P × P contains exactly 8 ordered triplets.": "concept",
+"The Cartesian product distributes over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).": "venn",
+"If A ⊂ B and C ⊂ D, then the Cartesian product A × C ⊂ B × D.": "concept",
+"If n(A) = 3 and (x, 1), (y, 2), (z, 1) ∈ A × B, then A = {x, y, z}.": "concept",
+"If n(B) = 2 and (x, 1), (y, 2), (z, 1) ∈ A × B, then B = {1, 2}.": "concept",
+"In the product A × B, the elements x, y, and z are distinct first components.": "concept",
+"Text regarding Cartesian products is found on page 28 of the 2026-27 Mathematics textbook reprint.": "photo:NCERT page 28"
+}
+}

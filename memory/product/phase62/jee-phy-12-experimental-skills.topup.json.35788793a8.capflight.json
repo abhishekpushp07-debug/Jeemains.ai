@@ -1,0 +1,149 @@
+{
+"specs": {
+"In the half-deflection method graph, resistance R is plotted on the x-axis against 1/θ.": {
+"family": "graph",
+"x": {
+"label": "R (Ω)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "1/θ (div⁻¹)",
+"min": 0,
+"max": 300
+},
+"curves": [
+{
+"fn": "0.5*x+50",
+"label": "1/θ = (R+G)/E"
+}
+],
+"caption": "Graph of 1/θ versus Resistance R"
+},
+"To determine k, plot deflection θ (y-axis) against current E/(R+G) (x-axis).": {
+"family": "graph",
+"x": {
+"label": "I = E/(R+G) (A)",
+"min": 0,
+"max": 0.05
+},
+"y": {
+"label": "θ (div)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "1000*x",
+"label": "θ = (1/k)I"
+}
+],
+"caption": "Deflection θ vs Current I = E/(R+G)"
+},
+"A DC source between terminals A and C ensures a constant potential drop along the wire.": {
+"family": "meter_bridge",
+"R": "R",
+"S": "S",
+"l": 55,
+"caption": "Uniform potential drop across meter bridge wire AC"
+},
+"Fig. E 2.4 illustrates the specific connection of an electric bulb in metre bridge gap E.": {
+"family": "meter_bridge",
+"R": "Bulb",
+"S": "2 Ω",
+"l": 40,
+"caption": "Electric bulb connected in the left gap of metre bridge"
+},
+"Specific heat is evaluated to determine if the material property remains constant during heating.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 300,
+"max": 400
+},
+"y": {
+"label": "c (J/kg·K)",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "500",
+"label": "c = constant"
+}
+],
+"caption": "Specific heat capacity c vs Temperature T"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 6,
+"code_ok": 6,
+"judged_ok": 5,
+"ideas": 56,
+"template_coverage_after": 0.089
+},
+"why": {},
+"figplan": {
+"NCERT Fig A8.1(a) identifies the component as a diode.": "photo:diode",
+"NCERT Fig A8.1(d) identifies the multi-terminal rectangular chip as an IC.": "photo:IC chip",
+"NCERT Fig A8.1(e) identifies the color-banded cylindrical component as a resistor.": "photo:resistor",
+"Diodes exist in various physical shapes as displayed in Fig A8.3.": "photo:diode shapes",
+"Table A 9.5 summarizes resistance values used to identify n-p-n and p-n-p transistors.": "concept",
+"For IN758 ($V_Z=10V$, $15V$ supply), the required protective resistance is exactly 125 Ω.": "concept",
+"Apparatus for p-n junction curves includes a 3Ω, 1/2W resistor.": "photo:resistor",
+"Do not alter lens system focusing after the first reading for subsequent measurements.": "photo:travelling microscope",
+"Lifting a coin from a water bucket demonstrates the difference between real and apparent depths.": "concept",
+"A colourless slab is invisible in liquid having the same refractive index as the glass.": "concept",
+"In a prism, the sum of internal refraction angles equals the prism angle: r + r' = A.": "optics",
+"Fig. E 13.2 shows refraction paths for varying angles of incidence along line XY.": "concept",
+"In the half-deflection method graph, resistance R is plotted on the x-axis against 1/θ.": "graph",
+"To determine k, plot deflection θ (y-axis) against current E/(R+G) (x-axis).": "graph",
+"The suggested voltmeter range for converting the galvanometer is 0 – 30 V.": "photo:voltmeter",
+"A DC source between terminals A and C ensures a constant potential drop along the wire.": "meter_bridge",
+"Assuming ΔR = 0, maximum resistance error ΔS is the sum ΔS1 + ΔS2.": "concept",
+"Use crocodile clips at copper wire ends to connect the bulb in gap E.": "photo:crocodile clips",
+"Fig. E 2.4 illustrates the specific connection of an electric bulb in metre bridge gap E.": "meter_bridge",
+"Replace the calorimeter lid immediately after transferring the solid to minimize heat loss.": "photo:calorimeter",
+"Specific heat capacity is measured in units of J/kg°C or J/kgK.": "concept",
+"Liquid specific heat measurement requires a metallic cylinder with a known specific heat capacity.": "photo:metal cylinder",
+"Ensure the solid does not react chemically with the test liquid or water.": "concept",
+"Keep the calorimeter away from heat sources and sunlight to prevent external heat gain.": "photo:experimental setup",
+"Lower the solid gently using a thread to avoid splashing liquid out of the calorimeter.": "photo:calorimeter",
+"Always hold thermometers vertically while measuring the temperature of the mixture.": "photo:thermometer",
+"Keep the line of sight perpendicular to the mercury level to record temperature accurately.": "photo:thermometer reading",
+"Radiation losses are a source of error that cannot be completely eliminated in calorimetry.": "concept",
+"Thermometer mercury absorbs some heat from the mixture despite its low specific heat.": "photo:thermometer bulb",
+"The calorimeter's insulating cover is not a perfect insulator, allowing minor heat exchange.": "concept",
+"A metal piece in boiling water might not reach the exact temperature of the water.": "photo:boiling beaker",
+"Copper is used for calorimeters due to its low specific heat and high conductivity.": "photo:copper calorimeter",
+"The principle of calorimetry is verified using known specific heat values for both substances.": "concept",
+"Specific heat is evaluated to determine if the material property remains constant during heating.": "graph",
+"Fig. E 16.2 illustrates the formation of standing wave vibrations in a resonance tube.": "concept",
+"A resonance tube is typically a narrow glass tube approximately one metre long.": "photo:glass tube",
+"The glass tube is rigidly secured in a vertical orientation using a wooden stand.": "photo:resonance tube",
+"Use a pinch cock on the rubber tube to fix the air column length.": "photo:pinch cock",
+"A metre scale is fixed alongside the resonance tube to measure air column lengths.": "photo:metre scale",
+"Use a spirit level and levelling screws to ensure the resonance tube is perfectly vertical.": "photo:spirit level",
+"Table E 16.1 records frequency, falling/rising water levels, and mean resonance lengths.": "concept",
+"Presence of water vapors in the air column can lead to higher measured sound velocities.": "concept",
+"The calorimeter lid must provide holes for both the thermometer and the stirrer.": "photo:calorimeter lid",
+"Use two thermometers with ranges of 0 °C to 100 °C (or 110 °C).": "photo:thermometers",
+"The thermometers used in these experiments typically have a least count of 0.5 °C.": "photo:thermometer scale",
+"The solid cylinder should be metallic, commonly brass, copper, steel, or aluminium.": "photo:metal cylinder",
+"The solid cylinder used must be insoluble in both the test liquid and water.": "concept",
+"The experiment requires two beakers with capacities of 100 mL and 250 mL.": "photo:beakers",
+"Use a strong, non-flexible thread approximately 25-30 cm long to suspend the solid.": "photo:thread",
+"The S.I. unit for specific heat capacity is J/kgK.": "concept",
+"Ensure the water quantity in the calorimeter is sufficient to submerge the solid completely.": "photo:calorimeter",
+"Keep the calorimeter inside its insulating cover throughout the duration of the experiment.": "photo:calorimeter",
+"Tie the solid tightly at its middle to prevent it from slipping off the thread.": "photo:tied solid",
+"Place the 250 mL beaker on wire gauze supported by a tripod stand.": "photo:tripod stand",
+"Submerge the solid at least 0.5 cm below the water surface in the beaker.": "photo:boiling beaker",
+"Boil the water containing the solid for 5-10 minutes to ensure thermal equilibrium.": "photo:boiling water",
+"Fig. E 17.1 shows the complete experimental setup for determining a solid's specific heat.": "photo:experimental setup",
+"Falling spherical balls may trap air bubbles on their surfaces upon entering the liquid.": "photo:spherical balls",
+"Fix a short inlet tube or funnel vertically through a rubber stopper at the top.": "photo:viscosity apparatus",
+"Hold spherical balls of radius r1 with forceps and allow them to fall freely.": "photo:forceps"
+}
+}

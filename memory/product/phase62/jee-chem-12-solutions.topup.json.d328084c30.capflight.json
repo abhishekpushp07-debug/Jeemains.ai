@@ -1,0 +1,153 @@
+{
+"specs": {
+"Henry’s law constant (KH) for oxygen at 298 K is 3.30 × 10^7 mm": {
+"family": "henry",
+"KH": [
+33000000
+],
+"caption": "Henry's Law plot for Oxygen in water at 298 K"
+},
+"The van't Hoff factor (i) for CaCl2 is 2.47 in specified 1.40 conditions": {
+"family": "graph",
+"x": {
+"label": "m (mol/kg)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "ΔTb (K)",
+"min": 0,
+"max": 3
+},
+"curves": [
+{
+"fn": "2.47*0.512*x",
+"label": "CaCl2 (i=2.47)"
+},
+{
+"fn": "0.512*x",
+"label": "Ideal"
+}
+],
+"points": [
+{
+"x": 1.4,
+"y": 1.77,
+"label": "i=2.47"
+}
+],
+"caption": "Boiling point elevation for CaCl2 vs ideal solute"
+},
+"Protein solution data: V=0.2L, w2=1.26g, T=300K, P=2.57x10^-3 bar": {
+"family": "osmosis",
+"C": 0.000103,
+"T": 300,
+"caption": "Osmotic pressure measurement for protein solution"
+},
+"Henry’s law constant for CO2 in water at 298 K is 1.67×10^8 Pa": {
+"family": "henry",
+"KH": [
+167000000
+],
+"caption": "Henry's Law plot for CO2 in water at 298 K"
+},
+"Ptotal varies linearly between p1° (minimum) and p2° (maximum), if p1° < p2°": {
+"family": "raoult",
+"pA0": 80,
+"pB0": 40,
+"deviation": "ideal",
+"caption": "Linear variation of total pressure in ideal solution"
+},
+"Table 1.2: Henry's Law Constant (KH) for N2 at 303 K is 88.84 kbar": {
+"family": "henry",
+"KH": [
+88.84
+],
+"caption": "Henry's Law: N2 solubility in water at 303 K"
+},
+"Table 1.2: KH for Formaldehyde at 298 K is 1.83x10^-5 kbar": {
+"family": "henry",
+"KH": [
+1.83e-05
+],
+"caption": "Henry's Law: Formaldehyde solubility in water at 298 K"
+},
+"Table 1.2: KH for Vinyl chloride at 298 K is 0.611 kbar": {
+"family": "henry",
+"KH": [
+0.611
+],
+"caption": "Henry's Law: Vinyl chloride solubility at 298 K"
+}
+},
+"report": {
+"template_planned": 11,
+"spec_written": 11,
+"code_ok": 9,
+"judged_ok": 8,
+"ideas": 31,
+"template_coverage_after": 0.258
+},
+"why": {},
+"figplan": {
+"Modified RLVP for electrolytes: (p1° - p1) / p1° = i (n2 / n1)": "concept",
+"Experimental degree of association of benzoic acid in benzene is 99.2%": "photo:benzoic acid crystals",
+"Henry’s law constant (KH) for methane in benzene at 298 K is 4.27 × 10^5 mm Hg": "henry",
+"The vapour pressure of pure benzene at 300 K is 50.71 mm Hg": "raoult",
+"The vapour pressure of pure toluene at 300 K is 32.06 mm Hg": "raoult",
+"Henry’s law constant (KH) for oxygen at 298 K is 3.30 × 10^7 mm": "henry",
+"Henry’s law constant (KH) for nitrogen at 298 K is 6.51 × 10^7 mm": "henry",
+"The van't Hoff factor (i) for CaCl2 is 2.47 in specified 1.40 conditions": "graph",
+"At x_acetone 11.8: p_acetone is 54.9 and p_chloroform is 548.1 mm Hg": "concept",
+"At x_acetone 23.4: p_acetone is 110.1 and p_chloroform is 469.4 mm Hg": "graph",
+"At x_acetone 36.0: p_acetone is 202.4 and p_chloroform is 359.7 mm Hg": "graph",
+"At x_acetone 50.8: p_acetone is 322.7 and p_chloroform is 257.7 mm Hg": "graph",
+"At x_acetone 58.2: p_acetone is 405.9 and p_chloroform is 193.6 mm Hg": "graph",
+"At x_acetone 64.5: p_acetone is 454.1 and p_chloroform is 161.2 mm Hg": "graph",
+"At x_acetone 72.1: p_acetone is 521.1 and p_chloroform is 120.7 mm Hg": "graph",
+"Intext 1.5 results: molality is 1.5 mol/kg and molarity is 1.45 mol/L": "concept",
+"Intext 1.9 result: The calculated vapour pressure of the solution is 23.4 mm Hg": "concept",
+"Intext 1.12 result: The calculated vapour pressure value is 30.96 Pa": "raoult",
+"Solute molar mass M2 = (w2 * M1 * p1°) / ((p1° - p1) * w1)": "colligative",
+"Protein solution data: V=0.2L, w2=1.26g, T=300K, P=2.57x10^-3 bar": "osmosis",
+"The vapour pressure of pure water at 298 K is 23.8 mm Hg": "photo:water beaker",
+"H2S is a toxic, rotten egg smelling gas used for qualitative analysis": "photo:gas cylinder",
+"Henry’s law constant for CO2 in water at 298 K is 1.67×10^8 Pa": "henry",
+"Soda water is packed under 2.5 atm CO2 pressure at 298 K": "photo:soda bottle",
+"Ptotal varies linearly between p1° (minimum) and p2° (maximum), if p1° < p2°": "raoult",
+"Molality: 2.5 g ethanoic acid in 75 g benzene equals 0.556 mol kg–1": "concept",
+"Scuba tank composition: 11.7% helium, 56.2% nitrogen, and 32.1% oxygen": "photo:scuba tank",
+"Table 1.2: Henry's Law Constant (KH) for H2 at 293 K is 69.16 kbar": "henry",
+"Table 1.2: Henry's Law Constant (KH) for N2 at 293 K is 76.48 kbar": "henry",
+"Table 1.2: Henry's Law Constant (KH) for N2 at 303 K is 88.84 kbar": "henry",
+"Table 1.2: Henry's Law Constant (KH) for O2 at 293 K is 34.86 kbar": "henry",
+"Table 1.2: Henry's Law Constant (KH) for O2 at 303 K is 46.82 kbar": "henry",
+"Table 1.2: Henry's Law Constant (KH) for Argon at 298 K is 40.3 kbar": "henry",
+"Table 1.2: Henry's Law Constant (KH) for CO2 at 298 K is 1.67 kbar": "henry",
+"Table 1.2: KH for Formaldehyde at 298 K is 1.83x10^-5 kbar": "henry",
+"Table 1.2: Henry's Law Constant (KH) for Methane at 298 K is 0.413 kbar": "henry",
+"Table 1.2: KH for Vinyl chloride at 298 K is 0.611 kbar": "henry",
+"Raoult (1886) defined the quantitative relationship between partial pressures and mole fractions": "photo:Francois Raoult",
+"35% v/v ethylene glycol lowers water's freezing point to 255.4 K (-17.6°C)": "photo:antifreeze bottle",
+"A litre of sea water weighs approximately 1030 g": "photo:sea water sample",
+"One litre of sea water contains about 6 × 10^–3 g of dissolved oxygen": "photo:dissolved oxygen",
+"Dissolved oxygen in sea water concentration is 5.8 g per 10^6 g (5.8 ppm)": "concept",
+"Mole fraction is useful for descriptions involving gas mixture calculations": "concept",
+"The molar mass of ethylene glycol (C2H6O2) is 62 g mol^–1": "concept",
+"The molar mass of sodium hydroxide (NaOH) is 40 g mol^–1": "concept",
+"Solubility depends on solute/solvent nature, temperature, and pressure": "photo:solubility test",
+"Solutions are defined as homogeneous mixtures of two or more components": "photo:beaker solution",
+"Homogenous mixtures have uniform composition and properties throughout the mixture": "concept",
+"Gaseous solution (gas solute/gas solvent): Mixture of oxygen and nitrogen gases": "concept",
+"Liquid solution (gas solute/liquid solvent): Oxygen dissolved in water": "photo:water oxygen",
+"Liquid solution (liquid solute/liquid solvent): Ethanol dissolved in water": "photo:alcohol water",
+"Liquid solution (solid solute/liquid solvent): Glucose dissolved in water": "photo:sugar solution",
+"Solid solution (gas solute/solid solvent): Hydrogen dissolved in palladium": "photo:palladium metal",
+"Solid solution (liquid solute/solid solvent): Amalgam of mercury with sodium": "photo:sodium amalgam",
+"Solid solution (solid solute/solid solvent): Copper dissolved in gold": "photo:gold ring",
+"Solution composition is expressed via qualitative or quantitative concentration descriptions": "concept",
+"Qualitatively, concentrated solutions contain a relatively very large quantity of solute": "concept",
+"10% mass glucose solution: 10 g glucose in 90 g of water": "concept",
+"Commercial bleaching solution contains 3.62 mass percentage sodium hypochlorite": "photo:bleach bottle"
+}
+}

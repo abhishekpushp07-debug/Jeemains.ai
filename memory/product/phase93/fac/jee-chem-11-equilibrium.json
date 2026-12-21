@@ -1,0 +1,6693 @@
+{
+ "at": "2026-12-21T12:22:56.015681+00:00",
+ "chapter": "jee-chem-11-equilibrium",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-11-equilibrium",
+  "skipped_by_model": 0,
+  "traps": 1,
+  "traps_verified": 2,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Kc ≈ 10⁻⁴⁸ [this_anchor/teaches] (pro): Refers to no reaction, not Kc > 10³.",
+   "No reaction [this_anchor/teaches] (pro): Applies to very small Kc, not Kc > 10³.",
+   "Kc ≈ 1 to 50 [this_anchor/teaches] (pro): Applies to intermediate Kc, not Kc > 10³.",
+   "Kc ≈ 10⁴⁸ [teaches] (pro): Pure value without the context of completion.",
+   "Rate forward = Rate reverse [teaches] (pro): Purely an algebraic restatement of the anchor.",
+   "H₂(g) + I₂(g) ⇌ 2HI(g) [teaches] (pro): Just a reaction equation without instructional context.",
+   "All species are gaseous [correct/teaches] (pro): Misleading generally; homogeneous equilibria can also be liquid solutions.",
+   "K increases 10x per 5.7 kJ [correct/teaches] (pro): Missing crucial condition: must be a 5.7 kJ decrease.",
+   "K is a pure number [teaches] (pro): Pure linguistic restatement of the dimensionless anchor.",
+   "P ↑: shift to fewer moles [correct/teaches] (pro): Missing condition: fewer GASEOUS moles",
+   "const P: shift to more moles [correct/teaches] (pro): Missing condition: more GASEOUS moles",
+   "Rate forward = Rate backward [this_anchor/teaches] (pro): Defines all equilibrium, not just ionic",
+   "Radius is ~10⁻¹⁵ m [correct/teaches] (pro): This is the radius of H+, not H3O+",
+   "Kₐ₁ >> Kₐ₂ for polyprotic [this_anchor] (pro): Specific to polyprotic acids, better under that anchor",
+   "Qsp > Ksp: precip­itation [this_anchor] (pro): Belongs under the Reaction Quotient anchor",
+   "S = √Ksp [teaches] (pro): Pure algebraic rearrangement of the anchor",
+   "Ksp = (S)(2S)² [teaches] (pro): Pure substitution step of the anchor formula",
+   "S = (Ksp/4)^(1/3) [teaches] (pro): Pure algebraic rearrangement of the anchor",
+   "Ksp = (2S)²(3S)³ [teaches] (pro): Pure substitution step of the anchor formula",
+   "S = (Ksp/108)^(1/5) [teaches] (pro): Pure algebraic rearrangement of the anchor",
+   "Solubility S ∝ [H⁺] [correct] (pro): Relationship is non-linear, not strictly proportional",
+   "[X]req = Ksp/([M]) [correct] (pro): Formula assumes 1:1 stoichiometry, false generally",
+   "1:1 salt: S = √Ksp [this_anchor] (pro): Better placed under specific algebraic case anchor",
+   "1:2 salt: S = (Ksp/4)¹/³ [this_anchor] (pro): Better placed under specific algebraic case anchor",
+   "Ag₂CrO₄: Ksp = 4S³ [this_anchor] (pro): Specific formula belongs to its exact anchor"
+  ],
+  "lint_examples": [
+   "Constant color intensity: label_tile",
+   "Constant T and P needed: label_tile",
+   "Proven by isotopes: label_tile",
+   "Molecular change persists: label_tile",
+   "Independent of direction: label_tile",
+   "Independent of initial conc: label_tile",
+   "ANCHOR Kreverse = 1 / Kforward: worked_calc",
+   "Independent of container V: label_tile",
+   "Two or more different phases: label_tile",
+   "Exchange across boundaries: label_tile",
+   "Omitted from Kc and Kp: label_tile",
+   "Independent of solid mass: label_tile",
+   "Sum of Initial and Change: label_tile",
+   "Use stoichio­metric ratios: label_tile",
+   "Absolute minimum of Gibbs G: label_tile",
+   "Assumes ideal behavior: label_tile",
+   "ΔG° = −2.303 RT log K: ascii_subscript",
+   "2.303RT ≈ 5.7 kJ/mol at 298K: ascii_subscript",
+   "Ea lowered for both ways: label_tile",
+   "HA ⇌ H⁺ + A⁻: ascii_subscript",
+   "Restricted to water solvent: label_tile",
+   "Trigonal pyramidal shape: label_tile",
+   "Equilibrium favors weaker: label_tile",
+   "α = √(Ka/C) for weak HA: ascii_subscript",
+   "pKw = pH + pOH = 14: ascii_subscript",
+   "Neutral pH shifts with T: label_tile",
+   "Acidic: [H₃O⁺] > [OH⁻]: ascii_subscript",
+   "Dimen­sionless quantity: label_tile",
+   "[OH⁻] = √(Kb × C): ascii_subscript",
+   "CH₄ < NH₃ < H₂O < HF: ascii_subscript",
+   "HF < HCl < HBr < HI: ascii_subscript",
+   "NaCl: pH = 7: ascii_subscript",
+   "WA−SB salt: Basic pH > 7: ascii_subscript",
+   "Kh = Kw/(Ka) for WA−SB: ascii_subscript",
+   "pH = 7 − ½(pKb + log C): ascii_subscript",
+   "pH = 7 + ½(pKₐ − pKb): ascii_subscript",
+   "Independent of C: label_tile",
+   "pKa = pKb: pH = 7: ascii_subscript",
+   "pH < pKa: HIn colour: ascii_subscript",
+   "pH > pKa: In⁻ colour: ascii_subscript",
+   "Acidic: WA + salt of SB: ascii_subscript",
+   "Basic: WB + salt of SA: ascii_subscript",
+   "[Salt] = [Acid]: pH = pKₐ: ascii_subscript",
+   "pH = pKₐ + log([Salt]/[Acid]): ascii_subscript",
+   "[Salt] > [Acid] → pH > pKₐ: ascii_subscript",
+   "AB(s) ⇌ A⁺(aq) + B⁻(aq): ascii_subscript",
+   "Ksp = [A]ˣ[B]ʸ: unsafe_glyph",
+   "Uses current [Ion]: label_tile",
+   "Super­saturated state: label_tile",
+   "Equilibrium shifts left: label_tile",
+   "Ions form solid crystals: label_tile",
+   "Equilibrium shifts left: label_tile",
+   "MX salts: s' = Ksp/[X⁻]: ascii_subscript",
+   "Consumes free ions: label_tile",
+   "Needed for larger Ksp: label_tile",
+   "Low Ksp salt drops first: label_tile",
+   "Pass HCl gas into brine: label_tile",
+   "Add NaCl to RCOONa: label_tile",
+   "Ksp = (xS)ˣ(yS)ʸ: ascii_subscript, unsafe_glyph",
+   "Highly temperature dependent: label_tile",
+   "Solve for S to compare: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 34,
+   "anchor_worked_calc": 1,
+   "fact_ascii_subscript": 25,
+   "fact_unsafe_glyph": 2
+  },
+  "reject": {
+   "quote_not_verbatim": 7,
+   "under_2_after_gates": 4,
+   "under_2_after_lint": 16,
+   "tile_fit": 3,
+   "no_source_card": 1,
+   "verifier_this_anchor": 9,
+   "verifier_teaches": 18,
+   "under_2_after_verify": 11,
+   "verifier_correct": 7,
+   "ambiguous_across_anchors": 3,
+   "under_2_after_ambiguity": 2
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-chem11-e-v3-013",
+    "fact": "All species are gaseous",
+    "quote": "In gas-phase reactions, such as the synthesis of ammonia from nitrogen and hydrogen, all species are gaseous.",
+    "why": "Misleading generally; homogeneous equilibria can also be liquid solutions.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-e-v3-026",
+    "fact": "K increases 10x per 5.7 kJ",
+    "quote": "For every 5.7 kJ/mol decrease in ΔG° at 298 K, the equilibrium constant K increases by a factor of 10.",
+    "why": "Missing crucial condition: must be a 5.7 kJ decrease.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-e-v3-032",
+    "fact": "P ↑: shift to fewer moles",
+    "quote": "Increasing pressure by reducing volume shifts the equilibrium toward the side with the smaller number of total gaseous moles",
+    "why": "Missing condition: fewer GASEOUS moles",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-e-v3-034",
+    "fact": "const P: shift to more moles",
+    "quote": "Adding an inert gas at constant pressure increases the total volume, shifting equilibrium toward the side with more gaseous moles",
+    "why": "Missing condition: more GASEOUS moles",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-e-v3-041",
+    "fact": "Radius is ~10⁻¹⁵ m",
+    "quote": "A proton is a bare nucleus with a tiny radius of ~10⁻¹⁵ m",
+    "why": "This is the radius of H+, not H3O+",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-e-v3-073",
+    "fact": "Solubility S ∝ [H⁺]",
+    "quote": "Solubility of 'Weak Acid Salts' ∝ [H⁺]. If the anion can pick up a proton, the salt will dissolve better in acid",
+    "why": "Relationship is non-linear, not strictly proportional",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-e-v3-077",
+    "fact": "[X]req = Ksp/([M])",
+    "quote": "The ion that requires the lowest concentration of the added reagent to reach its Ksp limit will begin to precipitate first.",
+    "why": "Formula assumes 1:1 stoichiometry, false generally",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 33,
+   "canon": 0
+  },
+  "facts_checked": 158,
+  "escalated": 158,
+  "escalate_why": {
+   "all_pro": 158
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 133,
+  "struct_sets": 2,
+  "writer_cards": 78,
+  "writer_skips": [],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem11-e-v3-019",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-019",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-019",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-019",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-042",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-001",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-002",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-006",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-008",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-008",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-009",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-009",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-011",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-011",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-012",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-012",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-012",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-013",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-013",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-023",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-023",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-026",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-026",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-028",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-028",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-028",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-028",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-029",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-029",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-030",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-032",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-032",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-033",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-034",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-035",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-035",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-036",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-036",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-037",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-038",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-038",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-038",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-038",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-039",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-039",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-041",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-043",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-043",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-043",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-044",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-045",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-045",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-047",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-050",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-051",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-051",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-053",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-054",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-057",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-062",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-063",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-063",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-064",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-065",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-065",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-066",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-066",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-066",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-067",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-067",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-067",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-067",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-068",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-071",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-073",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-073",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-073",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-074",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-074",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-077",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-077",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-078",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-078",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-080",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-080",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-081",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-081",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-082",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-e-v3-082",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 13,
+  "live_cards": 80,
+  "pilot_cards": 0,
+  "eligible": 80,
+  "skipped": 0,
+  "skip_reasons": {},
+  "drafted_sets": 59,
+  "traps_proposed": 6,
+  "qa": 3,
+  "accepted_sets": 46,
+  "spent": 0.6023,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem11-e-v3-042",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Brønst­ed-Lowry Theory",
+    "level": 20,
+    "why": "Acids are proton (H⁺) donors and bases are proton acceptors"
+   },
+   "level": 20,
+   "level_reason": "from the card's own fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-042.f1",
+     "text": "Acid = Giver",
+     "peek": "Acid = Giver; Base = Taker",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Acid = Giver; Base = Taker",
+     "source_card_id": "wc-chem11-e-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Compactly teaches acid definition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-042.f2",
+     "text": "Base = Taker",
+     "peek": "Acid = Giver; Base = Taker",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Acid = Giver; Base = Taker",
+     "source_card_id": "wc-chem11-e-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Compactly teaches base definition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-042.f3",
+     "text": "If it loses H⁺, it's an acid",
+     "peek": "If it loses H⁺, it's an acid",
+     "level": 35,
+     "level_reason": "a condition stated on the card",
+     "type": "condition",
+     "source_quote": "If it loses H⁺, it's an acid",
+     "source_card_id": "wc-chem11-e-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains acid behavior simply."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-042.f4",
+     "text": "If it gains H⁺, it's a base",
+     "peek": "If it gains H⁺, it's a base",
+     "level": 35,
+     "level_reason": "a condition stated on the card",
+     "type": "condition",
+     "source_quote": "If it gains H⁺, it's a base",
+     "source_card_id": "wc-chem11-e-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains base behavior simply."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-042"
+   ],
+   "source_quotes": [
+    "Acid = Giver; Base = Taker",
+    "Acid = Giver; Base = Taker",
+    "If it loses H⁺, it's an acid",
+    "If it gains H⁺, it's a base"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Acids are proton (H⁺) donors and bases are proton acceptors"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-001",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ice-Water Equilibrium",
+    "level": 15,
+    "why": "In a closed system at 273 K and 1 atm, the rates of melting and freezing are equal, keeping the mass of ice and water constant."
+   },
+   "level": 15,
+   "level_reason": "Basic definition of phase equilibrium and melting point.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-001.f1",
+     "text": "Exists at 273 K, 1.013 bar",
+     "peek": "The solid-liquid equilibrium of water exists specifically at the normal melting point (273 K at 1.013 bar).",
+     "level": 15,
+     "level_reason": "Specific temperature and pressure for water's normal melting point.",
+     "type": "condition",
+     "source_quote": "solid-liquid equilibrium of water exists specifically at the normal melting point (273 K at 1.013 bar)",
+     "source_card_id": "wc-chem11-e-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies exact conditions for the equilibrium."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-001.f2",
+     "text": "Rate melting = Rate freezing",
+     "peek": "At equilibrium, the rate of melting equals the rate of freezing, keeping the mass of ice and water constant.",
+     "level": 20,
+     "level_reason": "Core definition of dynamic equilibrium in phase change.",
+     "type": "condition",
+     "source_quote": "At equilibrium the rate of melting equals the rate of freezing.",
+     "source_card_id": "wc-chem11-e-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the dynamic equilibrium state."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-001.f3",
+     "text": "Total mass stays fixed",
+     "peek": "While the total mass of ice and water stays fixed in an insulated container, the system is dynamic.",
+     "level": 10,
+     "level_reason": "Observation of conservation of mass in a closed equilibrium system.",
+     "type": "consequence",
+     "source_quote": "total mass of ice and water stays fixed in an insulated container",
+     "source_card_id": "wc-chem11-e-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights macroscopic constancy."
+     }
+    }
+   ],
+   "lookalike_key": "phase-eq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-001"
+   ],
+   "source_quotes": [
+    "solid-liquid equilibrium of water exists specifically at the normal melting point (273 K at 1.013 bar)",
+    "At equilibrium the rate of melting equals the rate of freezing.",
+    "total mass of ice and water stays fixed in an insulated container"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In a closed system at 273 K and 1 atm, the rates of melting and freezing are equal, keeping the mass of ice and water constant."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-002",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vapour Pressure",
+    "level": 25,
+    "why": "In a closed box, the rate of evaporation eventually equals the rate of condensation, maintaining a constant equilibrium vapour pressure."
+   },
+   "level": 25,
+   "level_reason": "Fundamental property of liquids in closed systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-002.f1",
+     "text": "Needs a closed system",
+     "peek": "Equilibrium cannot be reached in an open system because vapour molecules escape to the room.",
+     "level": 20,
+     "level_reason": "Basic requirement for achieving physical equilibrium.",
+     "type": "condition",
+     "source_quote": "Equilibrium cannot be reached in an open system because vapour molecules escape",
+     "source_card_id": "wc-chem11-e-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies required physical condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-002.f2",
+     "text": "Increases with temperature",
+     "peek": "The equilibrium vapour pressure is characteristic of the liquid and increases only with temperature.",
+     "level": 30,
+     "level_reason": "Key dependency of vapour pressure on kinetic energy.",
+     "type": "consequence",
+     "source_quote": "characteristic of the liquid and increases only with temperature",
+     "source_card_id": "wc-chem11-e-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies temperature dependence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-002.f3",
+     "text": "Rate evap = Rate cond",
+     "peek": "Eventually, the rate of molecules escaping the liquid equals the rate of molecules returning to it.",
+     "level": 25,
+     "level_reason": "Microscopic definition of liquid-vapour equilibrium.",
+     "type": "condition",
+     "source_quote": "rate of molecules escaping the liquid equals the rate of molecules returning",
+     "source_card_id": "wc-chem11-e-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the dynamic equilibrium."
+     }
+    }
+   ],
+   "lookalike_key": "phase-eq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-002"
+   ],
+   "source_quotes": [
+    "Equilibrium cannot be reached in an open system because vapour molecules escape",
+    "characteristic of the liquid and increases only with temperature",
+    "rate of molecules escaping the liquid equals the rate of molecules returning"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In a closed box, the rate of evaporation eventually equals the rate of condensation, maintaining a constant equilibrium vapour pressure."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-004",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Normal Boiling Point",
+    "level": 20,
+    "why": "The normal boiling point is the specific temperature where a liquid's equilibrium vapour pressure equals 1 atm (1.013 bar)."
+   },
+   "level": 20,
+   "level_reason": "Defines a standard physical constant.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-004.f1",
+     "text": "P(vapour) = P(external)",
+     "peek": "Boiling occurs when the vapour pressure of a liquid becomes equal to the external atmospheric pressure.",
+     "level": 25,
+     "level_reason": "Thermodynamic condition for boiling.",
+     "type": "condition",
+     "source_quote": "vapour pressure of a liquid becomes equal to the external atmospheric pressure",
+     "source_card_id": "wc-chem11-e-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the condition for boiling."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-004.f2",
+     "text": "Defined at 1.013 bar",
+     "peek": "The 'normal' boiling point is defined strictly at 1.013 bar (1 atm) pressure.",
+     "level": 20,
+     "level_reason": "Distinguishes 'normal' from 'standard' or local boiling points.",
+     "type": "condition",
+     "source_quote": "normal' boiling point is defined strictly at 1.013 bar",
+     "source_card_id": "wc-chem11-e-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the condition for normal boiling point."
+     }
+    }
+   ],
+   "lookalike_key": "phase-eq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-004"
+   ],
+   "source_quotes": [
+    "vapour pressure of a liquid becomes equal to the external atmospheric pressure",
+    "normal' boiling point is defined strictly at 1.013 bar"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The normal boiling point is the specific temperature where a liquid's equilibrium vapour pressure equals 1 atm (1.013 bar)."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-005",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Sublimation",
+    "level": 20,
+    "why": "Solids like iodine sublime in closed vessels until the rate of sublimation equals the rate of condensation at constant vapour intensity."
+   },
+   "level": 20,
+   "level_reason": "Basic phase transition concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-005.f1",
+     "text": "No liquid phase",
+     "peek": "Sublimation is the direct transition of a solid to its vapour phase without passing through the liquid phase.",
+     "level": 10,
+     "level_reason": "Definition of sublimation.",
+     "type": "other",
+     "source_quote": "direct transition of a solid to its vapour phase without passing through the liquid phase",
+     "source_card_id": "wc-chem11-e-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines sublimation process phase change."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-005.f2",
+     "text": "Examples: I₂, NH₄Cl",
+     "peek": "Similar behaviour is seen with camphor and ammonium chloride. Solid iodine releases violet vapours.",
+     "level": 15,
+     "level_reason": "Common substances that undergo sublimation at room pressure.",
+     "type": "example",
+     "source_quote": "Similar behaviour is seen with camphor and ammonium chloride",
+     "source_card_id": "wc-chem11-e-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides key examples of sublimation."
+     }
+    }
+   ],
+   "lookalike_key": "phase-eq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-005"
+   ],
+   "source_quotes": [
+    "direct transition of a solid to its vapour phase without passing through the liquid phase",
+    "Similar behaviour is seen with camphor and ammonium chloride"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Solids like iodine sublime in closed vessels until the rate of sublimation equals the rate of condensation at constant vapour intensity."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-009",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Law of Mass Action",
+    "level": 30,
+    "why": "At a fixed temperature, the ratio of product concentrations to reactant concentrations (each to their stoichiometric power) is a constant."
+   },
+   "level": 30,
+   "level_reason": "Introduction to quantitative equilibrium laws.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-009.f1",
+     "text": "Coefficients become powers",
+     "peek": "Each concentration is raised to the power of its stoichiometric coefficient from the balanced equation.",
+     "level": 25,
+     "level_reason": "Crucial rule for writing Kc expressions.",
+     "type": "consequence",
+     "source_quote": "concentration is raised to the power of its stoichiometric coefficient",
+     "source_card_id": "wc-chem11-e-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to construct the expression."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-009.f2",
+     "text": "Product / Reactant ratio",
+     "peek": "Kc is the product of molar concentrations of products divided by reactants.",
+     "level": 20,
+     "level_reason": "Structural definition of the equilibrium constant.",
+     "type": "other",
+     "source_quote": "product of the molar concentrations of the products divided by the product of the molar concentrations of the reactants",
+     "source_card_id": "wc-chem11-e-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the basic fractional structure of Kc."
+     }
+    }
+   ],
+   "lookalike_key": "Kc-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-009"
+   ],
+   "source_quotes": [
+    "concentration is raised to the power of its stoichiometric coefficient",
+    "product of the molar concentrations of the products divided by the product of the molar concentrations of the reactants"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "At a fixed temperature, the ratio of product concentrations to reactant concentrations (each to their stoichiometric power) is a constant."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-011",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Knew = (Koriginal)ⁿ",
+    "level": 35,
+    "why": "Multiplying the stoichiometric coefficients of a balanced equation by a factor n raises the equilibrium constant Kc to the power n."
+   },
+   "level": 35,
+   "level_reason": "Common algebraic manipulation in JEE equilibrium problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-011.f1",
+     "text": "Halving: Knew = √Kc",
+     "peek": "Halving the coefficients results in the square root of the original Kc.",
+     "level": 35,
+     "level_reason": "Specific case of fractional n.",
+     "type": "example",
+     "source_quote": "halving the coefficients results in the square root of the original Kc",
+     "source_card_id": "wc-chem11-e-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates practical application of the power rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-011.f2",
+     "text": "Equation must be stated",
+     "peek": "An equilibrium constant value is meaningless unless the corresponding balanced equation is explicitly stated.",
+     "level": 25,
+     "level_reason": "Important lab/exam practice.",
+     "type": "condition",
+     "source_quote": "equilibrium constant value is meaningless unless the corresponding balanced equation is explicitly stated",
+     "source_card_id": "wc-chem11-e-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights a critical condition for interpreting K."
+     }
+    }
+   ],
+   "lookalike_key": "Kc-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-011"
+   ],
+   "source_quotes": [
+    "halving the coefficients results in the square root of the original Kc",
+    "equilibrium constant value is meaningless unless the corresponding balanced equation is explicitly stated"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Multiplying the stoichiometric coefficients of a balanced equation by a factor n raises the equilibrium constant Kc to the power n."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-012",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Active Mass",
+    "level": 40,
+    "why": "Active mass, used in the Law of Mass Action, is practically represented by molar concentration (mol/L) for species in solution or gas phase."
+   },
+   "level": 40,
+   "level_reason": "Covers exclusions (solids/liquids) and units.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-012.f1",
+     "text": "Unit: mol/L",
+     "peek": "Active mass is taken as the molar concentration, expressed in moles per litre (mol/L or M).",
+     "level": 15,
+     "level_reason": "Basic unit of concentration in Kc.",
+     "type": "unit",
+     "source_quote": "active mass is taken as the molar concentration, expressed in moles per litre",
+     "source_card_id": "wc-chem11-e-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the standard unit for active mass."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-012.f2",
+     "text": "Pure solid: active mass = 1",
+     "peek": "For pure solids and pure liquids, the active mass is considered constant and conventionally taken as unity (1).",
+     "level": 45,
+     "level_reason": "Crucial rule for heterogeneous equilibrium.",
+     "type": "value",
+     "source_quote": "pure solids and pure liquids, the active mass is considered constant and conventionally taken as unity",
+     "source_card_id": "wc-chem11-e-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the fundamental convention for pure solids."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-012.f3",
+     "text": "Conc = n/V",
+     "peek": "Molar concentration is calculated as moles of solute divided by volume of solution in litres.",
+     "level": 10,
+     "level_reason": "Definition of molarity used as active mass.",
+     "type": "other",
+     "source_quote": "molar concentration, expressed in moles per litre (mol/L or M)",
+     "source_card_id": "wc-chem11-e-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the underlying formula for concentration."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-012"
+   ],
+   "source_quotes": [
+    "active mass is taken as the molar concentration, expressed in moles per litre",
+    "pure solids and pure liquids, the active mass is considered constant and conventionally taken as unity",
+    "molar concentration, expressed in moles per litre (mol/L or M)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Active mass, used in the Law of Mass Action, is practically represented by molar concentration (mol/L) for species in solution or gas phase."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-013",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Homo­geneous equilibrium",
+    "level": 15,
+    "why": "It describes systems where all reactants and products exist in a single uniform phase."
+   },
+   "level": 15,
+   "level_reason": "Fundamental classification of equilibrium types.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-013.f1",
+     "text": "System: single uniform phase",
+     "peek": "Homogeneous equilibria occur when the chemical system forms a single uniform phase",
+     "level": 15,
+     "level_reason": "Basic definition of the term.",
+     "type": "condition",
+     "source_quote": "Homogeneous equilibria occur when the chemical system forms a single uniform phase.",
+     "source_card_id": "wc-chem11-e-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines homogeneous equilibrium properly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-013.f2",
+     "text": "No phase boundaries exist",
+     "peek": "These principles apply strictly to systems where no phase boundaries exist",
+     "level": 40,
+     "level_reason": "Conceptual boundary condition for homogeneity.",
+     "type": "condition",
+     "source_quote": "These principles apply strictly to systems where no phase boundaries exist.",
+     "source_card_id": "wc-chem11-e-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key characteristic of homogeneous systems."
+     }
+    }
+   ],
+   "lookalike_key": "eq-phases",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-013"
+   ],
+   "source_quotes": [
+    "Homogeneous equilibria occur when the chemical system forms a single uniform phase.",
+    "These principles apply strictly to systems where no phase boundaries exist."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It describes systems where all reactants and products exist in a single uniform phase."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-017",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Pure solid/liquid concen­tration",
+    "level": 30,
+    "why": "Explains why these phases are omitted from equilibrium constant expressions."
+   },
+   "level": 30,
+   "level_reason": "Critical for correctly formulating equilibrium expressions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-017.f1",
+     "text": "c = density / molar mass",
+     "peek": "The molar concentration of a pure solid or liquid is its density divided by its molar mass",
+     "level": 40,
+     "level_reason": "Derivation of why concentration is constant.",
+     "type": "other",
+     "source_quote": "The molar concentration of a pure solid or liquid is its density divided by its molar mass.",
+     "source_card_id": "wc-chem11-e-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why concentration remains constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-017.f2",
+     "text": "Replace with 1 in K",
+     "peek": "In any K expression, replace the concentration of pure solids (s) and pure liquids (l) with 1",
+     "level": 30,
+     "level_reason": "Calculation shortcut.",
+     "type": "other",
+     "source_quote": "In any K expression, replace the concentration of pure solids (s) and pure liquids (l) with '1'.",
+     "source_card_id": "wc-chem11-e-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a practical rule for K expressions."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-017"
+   ],
+   "source_quotes": [
+    "The molar concentration of a pure solid or liquid is its density divided by its molar mass.",
+    "In any K expression, replace the concentration of pure solids (s) and pure liquids (l) with '1'."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why these phases are omitted from equilibrium constant expressions."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-021",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Reaction Quotient Qc",
+    "level": 25,
+    "why": "Used to predict the direction of a reaction by comparing it with Kc."
+   },
+   "level": 25,
+   "level_reason": "Essential conceptual logic for equilibrium problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-021.f1",
+     "text": "Qc < Kc: Forward reaction",
+     "peek": "If Qc < Kc, the reaction proceeds in the forward direction to reach equilibrium",
+     "level": 30,
+     "level_reason": "Primary tool for predicting reaction shift.",
+     "type": "consequence",
+     "source_quote": "If Qc < Kc, the ratio of products to reactants is lower than the equilibrium ratio; thus, the reaction proceeds in the forward direction",
+     "source_card_id": "wc-chem11-e-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Predicts forward shift correctly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-021.f2",
+     "text": "Qc = Kc: Equilibrium",
+     "peek": "Only when Qc = Kc does the system stop changing its macroscopic composition",
+     "level": 20,
+     "level_reason": "Definition of the equilibrium state in terms of Q.",
+     "type": "condition",
+     "source_quote": "Only when Qc = Kc does the system stop changing its macroscopic composition.",
+     "source_card_id": "wc-chem11-e-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the equilibrium condition for Qc."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-021"
+   ],
+   "source_quotes": [
+    "If Qc < Kc, the ratio of products to reactants is lower than the equilibrium ratio; thus, the reaction proceeds in the forward direction",
+    "Only when Qc = Kc does the system stop changing its macroscopic composition."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Used to predict the direction of a reaction by comparing it with Kc."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-026",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Prod­uct-favored reaction",
+    "level": 30,
+    "why": "Describes reactions that proceed significantly toward products at equilibrium."
+   },
+   "level": 30,
+   "level_reason": "Qualitative understanding of equilibrium composition.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-026.f1",
+     "text": "Large negative ΔG°",
+     "peek": "A large negative ΔG° value indicates a highly product-favored reaction where K >> 1",
+     "level": 20,
+     "level_reason": "Basic thermodynamic correlation.",
+     "type": "condition",
+     "source_quote": "A large negative ΔG° value indicates a highly product-favored reaction where the equilibrium constant K is much greater than 1.",
+     "source_card_id": "wc-chem11-e-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correlates large K with large negative G."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-026.f2",
+     "text": "Does not account for kinetics",
+     "peek": "The prediction is purely thermodynamic and does not account for catalysts or kinetics",
+     "level": 55,
+     "level_reason": "Important distinction between speed and extent.",
+     "type": "condition",
+     "source_quote": "The prediction is purely thermodynamic and does not account for catalysts or kinetics.",
+     "source_card_id": "wc-chem11-e-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies the limitation of thermodynamic predictions."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-026"
+   ],
+   "source_quotes": [
+    "A large negative ΔG° value indicates a highly product-favored reaction where the equilibrium constant K is much greater than 1.",
+    "The prediction is purely thermodynamic and does not account for catalysts or kinetics."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes reactions that proceed significantly toward products at equilibrium."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-028",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dimen­sionless K",
+    "level": 40,
+    "why": "Ensures mathematical consistency in thermodynamic equations like ΔG° = −RT ln K"
+   },
+   "level": 40,
+   "level_reason": "Advanced thermodynamic convention for equilibrium constants",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-028.f1",
+     "text": "Solute: c is divided by c°",
+     "peek": "For a solute, the concentration c is divided by c° = 1 mol/L to make it dimensionless",
+     "level": 35,
+     "level_reason": "Standard state reference for concentrations",
+     "type": "other",
+     "source_quote": "For a solute, the concentration c is divided by c° = 1 mol/L",
+     "source_card_id": "wc-chem11-e-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how standard state division removes units for solutes."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-028.f2",
+     "text": "Gas: p is divided by p°",
+     "peek": "For a gas, the partial pressure p is divided by p° = 1 bar to remove units",
+     "level": 35,
+     "level_reason": "Standard state reference for pressures",
+     "type": "other",
+     "source_quote": "for a gas, the partial pressure p is divided by p° = 1 bar",
+     "source_card_id": "wc-chem11-e-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains standard state division for gases."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-028.f3",
+     "text": "ln(units) is undefined",
+     "peek": "Logarithms of units like ln[mol/L] are mathematically undefined; units must be removed",
+     "level": 45,
+     "level_reason": "Mathematical basis for dimensionless constants",
+     "type": "cause",
+     "source_quote": "Logarithms of units (like ln[mol/L]) are mathematically undefined",
+     "source_card_id": "wc-chem11-e-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the mathematical necessity of a unitless K."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-028"
+   ],
+   "source_quotes": [
+    "For a solute, the concentration c is divided by c° = 1 mol/L",
+    "for a gas, the partial pressure p is divided by p° = 1 bar",
+    "Logarithms of units (like ln[mol/L]) are mathematically undefined"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures mathematical consistency in thermodynamic equations like ΔG° = −RT ln K"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-029",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "K vs Temper­ature",
+    "level": 45,
+    "why": "Temperature is the only factor that changes the actual value of the equilibrium constant K"
+   },
+   "level": 45,
+   "level_reason": "Explains the thermodynamic basis for Le Chatelier's temperature effect",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-029.f1",
+     "text": "K is specific to a T",
+     "peek": "The equilibrium constant K is not a universal constant; it is specific to a temperature",
+     "level": 15,
+     "level_reason": "Fundamental dependence of K on temperature",
+     "type": "condition",
+     "source_quote": "The equilibrium constant K is not a universal constant; it is specific to a temperature",
+     "source_card_id": "wc-chem11-e-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States T dependence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-029.f2",
+     "text": "ΔH° < 0: T ↑, K ↓",
+     "peek": "For an exothermic reaction (ΔH° < 0), increasing temperature decreases the value of K",
+     "level": 40,
+     "level_reason": "Thermodynamic trend for exothermic reactions",
+     "type": "consequence",
+     "source_quote": "For an exothermic reaction (ΔH° < 0), increasing T makes the term -ΔH°/RT less positive, decreasing K",
+     "source_card_id": "wc-chem11-e-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct condition and effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-029.f3",
+     "text": "ΔH° > 0: T ↑, K ↑",
+     "peek": "For an endothermic reaction (ΔH° > 0), increasing temperature makes the equilibrium constant K larger",
+     "level": 40,
+     "level_reason": "Thermodynamic trend for endothermic reactions",
+     "type": "consequence",
+     "source_quote": "For an endothermic reaction (ΔH° > 0), increasing T makes K larger, favoring products",
+     "source_card_id": "wc-chem11-e-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct condition and effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-029.f4",
+     "text": "T changes K, not just Q",
+     "peek": "Unlike concentration or pressure changes which change Q, temperature changes K itself",
+     "level": 55,
+     "level_reason": "Distinguishing K changes from Q shifts",
+     "type": "other",
+     "source_quote": "a temperature change actually changes the target value K itself",
+     "source_card_id": "wc-chem11-e-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies change is in K itself"
+     }
+    }
+   ],
+   "lookalike_key": "equilibrium-shift",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-029"
+   ],
+   "source_quotes": [
+    "The equilibrium constant K is not a universal constant; it is specific to a temperature",
+    "For an exothermic reaction (ΔH° < 0), increasing T makes the term -ΔH°/RT less positive, decreasing K",
+    "For an endothermic reaction (ΔH° > 0), increasing T makes K larger, favoring products",
+    "a temperature change actually changes the target value K itself"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Temperature is the only factor that changes the actual value of the equilibrium constant K"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-030",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Le Chatelier",
+    "level": 20,
+    "why": "Predicts how a system at equilibrium responds to external stress"
+   },
+   "level": 20,
+   "level_reason": "Fundamental qualitative tool in chemical equilibrium",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-030.f1",
+     "text": "System opposes stress",
+     "peek": "A system at equilibrium responds to any change in conditions by shifting to oppose the stress",
+     "level": 10,
+     "level_reason": "Basic statement of the principle",
+     "type": "consequence",
+     "source_quote": "A system at equilibrium responds to any change in conditions by shifting its composition to oppose and minimize the external stress",
+     "source_card_id": "wc-chem11-e-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core principle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-030.f2",
+     "text": "Shift occurs if Q ≠ K",
+     "peek": "The equilibrium is disturbed because the reaction quotient Q no longer equals the constant K",
+     "level": 30,
+     "level_reason": "Relating shift to reaction quotient Q",
+     "type": "condition",
+     "source_quote": "the equilibrium state is disturbed because the reaction quotient Q no longer equals the equilibrium constant K",
+     "source_card_id": "wc-chem11-e-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains mechanism of shift"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-030.f3",
+     "text": "Stress is not cancelled",
+     "peek": "While the system minimizes the change, it rarely cancels it out completely",
+     "level": 60,
+     "level_reason": "Subtle limit on the extent of the shift",
+     "type": "other",
+     "source_quote": "While the system minimizes the change, it rarely cancels it out completely",
+     "source_card_id": "wc-chem11-e-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important clarification of limits"
+     }
+    }
+   ],
+   "lookalike_key": "equilibrium-shift",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-030"
+   ],
+   "source_quotes": [
+    "A system at equilibrium responds to any change in conditions by shifting its composition to oppose and minimize the external stress",
+    "the equilibrium state is disturbed because the reaction quotient Q no longer equals the equilibrium constant K",
+    "While the system minimizes the change, it rarely cancels it out completely"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Predicts how a system at equilibrium responds to external stress"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-031",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Concen­tration Shift",
+    "level": 25,
+    "why": "Explains how adding or removing species drives the reaction direction"
+   },
+   "level": 25,
+   "level_reason": "Direct application of Le Chatelier to concentration changes",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-031.f1",
+     "text": "Qc < Kc: Forward shift",
+     "peek": "If reactant is added or product removed, Qc < Kc, forcing the reaction forward",
+     "level": 20,
+     "level_reason": "Basic directionality rule",
+     "type": "condition",
+     "source_quote": "adding a reactant increases the denominator of the reaction quotient expression, making Q < K",
+     "source_card_id": "wc-chem11-e-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains direction based on Q"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-031.f2",
+     "text": "Remove product: yield ↑",
+     "peek": "Continuous removal of product ensures Q remains below K, maximizing industrial yield",
+     "level": 35,
+     "level_reason": "Practical application in synthesis",
+     "type": "consequence",
+     "source_quote": "removing a product reduces the numerator, again making Q < K and forcing a forward shift",
+     "source_card_id": "wc-chem11-e-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Practical application of principle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-031.f3",
+     "text": "Solids do not shift",
+     "peek": "Only species in the K expression (aqueous or gas) cause a shift; adding a solid has no effect",
+     "level": 50,
+     "level_reason": "Common trap regarding heterogeneous equilibria",
+     "type": "condition",
+     "source_quote": "Assuming adding a solid reactant shifts the equilibrium; only species in the K expression (aq or g) cause a shift",
+     "source_card_id": "wc-chem11-e-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Essential exception for solids"
+     }
+    }
+   ],
+   "lookalike_key": "equilibrium-shift",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-031"
+   ],
+   "source_quotes": [
+    "adding a reactant increases the denominator of the reaction quotient expression, making Q < K",
+    "removing a product reduces the numerator, again making Q < K and forcing a forward shift",
+    "Assuming adding a solid reactant shifts the equilibrium; only species in the K expression (aq or g) cause a shift"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how adding or removing species drives the reaction direction"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-032",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Pressure Shift",
+    "level": 30,
+    "why": "Determines how gaseous equilibria respond to volume and pressure changes"
+   },
+   "level": 30,
+   "level_reason": "Explains gaseous equilibrium behavior under mechanical stress",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-032.f1",
+     "text": "Δng = 0: no P effect",
+     "peek": "If the number of gaseous moles is equal on both sides, pressure has no effect on composition",
+     "level": 40,
+     "level_reason": "Critical condition for pressure sensitivity",
+     "type": "condition",
+     "source_quote": "If Δng = 0, pressure has no effect on the equilibrium composition",
+     "source_card_id": "wc-chem11-e-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct condition for no effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-032.f2",
+     "text": "V halved: all [C] double",
+     "peek": "If volume is halved, the molar concentration of every gaseous species doubles",
+     "level": 55,
+     "level_reason": "Mathematical mechanism of the pressure shift",
+     "type": "consequence",
+     "source_quote": "If volume is halved, total pressure doubles, and the molar concentration of every species doubles",
+     "source_card_id": "wc-chem11-e-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows mechanism via volume"
+     }
+    }
+   ],
+   "lookalike_key": "equilibrium-shift",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-032"
+   ],
+   "source_quotes": [
+    "If Δng = 0, pressure has no effect on the equilibrium composition",
+    "If volume is halved, total pressure doubles, and the molar concentration of every species doubles"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines how gaseous equilibria respond to volume and pressure changes"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-033",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Inert Gas (const V)",
+    "level": 60,
+    "why": "Explains why total pressure increases don't always shift equilibrium"
+   },
+   "level": 60,
+   "level_reason": "Common trap for students who assume any pressure increase causes a shift",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-033.f1",
+     "text": "V constant: no shift",
+     "peek": "Adding an inert gas at constant volume does not change the equilibrium composition",
+     "level": 45,
+     "level_reason": "Non-intuitive result for total pressure change",
+     "type": "consequence",
+     "source_quote": "Adding an inert gas like Argon to an equilibrium mixture at constant volume does not change the equilibrium composition",
+     "source_card_id": "wc-chem11-e-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the effect clearly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-033.f2",
+     "text": "Partial pressures stay same",
+     "peek": "Partial pressures of reacting gases remain unchanged because moles and volume are constant",
+     "level": 55,
+     "level_reason": "Reasoning based on partial pressures",
+     "type": "cause",
+     "source_quote": "the partial pressures of the reacting gases remain unchanged because the number of moles of each reactant and product and the volume of the container stay the same",
+     "source_card_id": "wc-chem11-e-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the why"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-033.f3",
+     "text": "Q remains equal to K",
+     "peek": "Since concentrations are unchanged, the reaction quotient Q remains equal to K",
+     "level": 50,
+     "level_reason": "Mathematical justification",
+     "type": "condition",
+     "source_quote": "the reaction quotient Q remains equal to K, and no shift occurs",
+     "source_card_id": "wc-chem11-e-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates to Q and K"
+     }
+    }
+   ],
+   "lookalike_key": "inert-gas-effect",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-033"
+   ],
+   "source_quotes": [
+    "Adding an inert gas like Argon to an equilibrium mixture at constant volume does not change the equilibrium composition",
+    "the partial pressures of the reacting gases remain unchanged because the number of moles of each reactant and product and the volume of the container stay the same",
+    "the reaction quotient Q remains equal to K, and no shift occurs"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why total pressure increases don't always shift equilibrium"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-035",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Exothermic Shift",
+    "level": 30,
+    "why": "Relates heat release to temperature-induced equilibrium shifts"
+   },
+   "level": 30,
+   "level_reason": "Specific application of Le Chatelier to heat-releasing reactions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-035.f1",
+     "text": "Heat is a product",
+     "peek": "In an exothermic reaction (ΔH < 0), heat can be treated as a product in the equilibrium",
+     "level": 15,
+     "level_reason": "Helpful conceptual model for exothermic shifts",
+     "type": "symbol",
+     "source_quote": "In an exothermic reaction, heat can be treated as a product",
+     "source_card_id": "wc-chem11-e-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Helpful heuristic"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-035.f2",
+     "text": "T ↑: shift to left",
+     "peek": "Increasing temperature for an exothermic reaction shifts the equilibrium toward reactants",
+     "level": 25,
+     "level_reason": "Basic directional prediction",
+     "type": "consequence",
+     "source_quote": "adding heat (raising temperature) pushes the reaction in the direction that absorbs heat—the endothermic or reverse direction",
+     "source_card_id": "wc-chem11-e-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains left shift"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-035.f3",
+     "text": "N₂ + 3H₂ ⇌ 2NH₃: ΔH < 0",
+     "peek": "Synthesis of ammonia is exothermic; high T leads to lower ammonia yields at equilibrium",
+     "level": 45,
+     "level_reason": "Real-world application in Haber process",
+     "type": "example",
+     "source_quote": "In the synthesis of ammonia (ΔH = -92.38 kJ/mol), higher temperatures favor the reactants N₂ and H₂",
+     "source_card_id": "wc-chem11-e-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Classic industrial example"
+     }
+    }
+   ],
+   "lookalike_key": "equilibrium-shift",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-035"
+   ],
+   "source_quotes": [
+    "In an exothermic reaction, heat can be treated as a product",
+    "adding heat (raising temperature) pushes the reaction in the direction that absorbs heat—the endothermic or reverse direction",
+    "In the synthesis of ammonia (ΔH = -92.38 kJ/mol), higher temperatures favor the reactants N₂ and H₂"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates heat release to temperature-induced equilibrium shifts"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-036",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Catalyst Effect",
+    "level": 35,
+    "why": "Explains how rate is increased without altering equilibrium position"
+   },
+   "level": 35,
+   "level_reason": "Crucial distinction between kinetics (rate) and thermodynamics (equilibrium)",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-036.f1",
+     "text": "K remains unchanged",
+     "peek": "A catalyst increases forward and reverse rates equally, leaving the equilibrium constant K unchanged",
+     "level": 30,
+     "level_reason": "Core fact about catalysts and equilibrium",
+     "type": "consequence",
+     "source_quote": "the ratio of the rate constants (kf/kr), which defines the equilibrium constant K, remains unchanged",
+     "source_card_id": "wc-chem11-e-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key property of catalysts"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-036.f2",
+     "text": "Yield remains the same",
+     "peek": "A catalyst does not increase the maximum possible yield; it only reaches equilibrium faster",
+     "level": 40,
+     "level_reason": "Correction of common student misconception",
+     "type": "consequence",
+     "source_quote": "A catalyst does not appear in the balanced equation or the equilibrium expression",
+     "source_card_id": "wc-chem11-e-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies no shift in equilibrium position"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-036"
+   ],
+   "source_quotes": [
+    "the ratio of the rate constants (kf/kr), which defines the equilibrium constant K, remains unchanged",
+    "A catalyst does not appear in the balanced equation or the equilibrium expression"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how rate is increased without altering equilibrium position"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-037",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Electrolytes",
+    "level": 15,
+    "why": "Substances that enable electrical conduction in solution via ions"
+   },
+   "level": 15,
+   "level_reason": "Introductory concept for ionic equilibrium and electrochemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-037.f1",
+     "text": "Produce ions in water",
+     "peek": "Electrolytes are substances that dissociate into mobile cations and anions in aqueous solution",
+     "level": 10,
+     "level_reason": "Basic definition",
+     "type": "condition",
+     "source_quote": "electrolytes like sodium chloride dissociate into mobile cations and anions",
+     "source_card_id": "wc-chem11-e-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines electrolyte"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-037.f2",
+     "text": "G ∝ [Ions]",
+     "peek": "As the concentration of a salt increases, the number of charge carriers rises, increasing conductance",
+     "level": 25,
+     "level_reason": "Relationship between concentration and conductivity",
+     "type": "consequence",
+     "source_quote": "as the concentration of a salt increases, the number of charge carriers rises, leading to higher conductance",
+     "source_card_id": "wc-chem11-e-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates conductance to ions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-037.f3",
+     "text": "Sugar: non-elec­trolyte",
+     "peek": "Non-electrolytes like sugar do not conduct because they remain as neutral molecules",
+     "level": 15,
+     "level_reason": "Example of non-conducting substance",
+     "type": "example",
+     "source_quote": "Non-electrolytes, like sugar, do not conduct because they remain as neutral molecules",
+     "source_card_id": "wc-chem11-e-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Valid example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-037"
+   ],
+   "source_quotes": [
+    "electrolytes like sodium chloride dissociate into mobile cations and anions",
+    "as the concentration of a salt increases, the number of charge carriers rises, leading to higher conductance",
+    "Non-electrolytes, like sugar, do not conduct because they remain as neutral molecules"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Substances that enable electrical conduction in solution via ions"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-038",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Degree of Ionization α",
+    "level": 40,
+    "why": "Quantifies the extent to which an electrolyte dissociates into ions"
+   },
+   "level": 40,
+   "level_reason": "Quantitative measure of dissociation crucial for pH calculations",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-038.f1",
+     "text": "Strong: α ≈ 1",
+     "peek": "Strong electrolytes like NaCl dissociate almost 100% into ions at moderate concentrations",
+     "level": 20,
+     "level_reason": "Definition for strong species",
+     "type": "value",
+     "source_quote": "Strong electrolytes, such as NaCl or HCl, dissociate almost 100% into ions at all moderate concentrations",
+     "source_card_id": "wc-chem11-e-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines strong electrolyte"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-038.f2",
+     "text": "Weak: α << 1",
+     "peek": "Weak electrolytes exist in a state of partial dissociation, often below 5%",
+     "level": 30,
+     "level_reason": "Definition for weak species",
+     "type": "value",
+     "source_quote": "Weak electrolytes, like acetic acid (CH₃COOH), reach an equilibrium where only a small fraction of molecules ionize",
+     "source_card_id": "wc-chem11-e-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines weak electrolyte"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-038.f3",
+     "text": "Dilution: α increases",
+     "peek": "As the solution is diluted, the degree of ionization for weak electrolytes increases toward 1",
+     "level": 55,
+     "level_reason": "Effect of concentration on α",
+     "type": "consequence",
+     "source_quote": "As the solution is diluted, the degree of ionization for weak electrolytes increases",
+     "source_card_id": "wc-chem11-e-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains dilution effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-038.f4",
+     "text": "α = √(Ka/C)",
+     "peek": "Ostwald's Dilution Law relates α to the dissociation constant and concentration for weak species",
+     "level": 60,
+     "level_reason": "Mathematical approximation for weak electrolytes",
+     "type": "other",
+     "source_quote": "Use Ostwald's Dilution Law (α = sqrt(K/C)) only for weak species",
+     "source_card_id": "wc-chem11-e-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-038"
+   ],
+   "source_quotes": [
+    "Strong electrolytes, such as NaCl or HCl, dissociate almost 100% into ions at all moderate concentrations",
+    "Weak electrolytes, like acetic acid (CH₃COOH), reach an equilibrium where only a small fraction of molecules ionize",
+    "As the solution is diluted, the degree of ionization for weak electrolytes increases",
+    "Use Ostwald's Dilution Law (α = sqrt(K/C)) only for weak species"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the extent to which an electrolyte dissociates into ions"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-040",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Arrhenius Concept",
+    "level": 15,
+    "why": "Acids release H⁺ ions in water; bases release OH⁻ ions"
+   },
+   "level": 15,
+   "level_reason": "Basic introductory definition of acids and bases in class 11 chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-040.f1",
+     "text": "Acid yields H₃O⁺ in water",
+     "peek": "An acid is any compound containing hydrogen that yields hydronium ions (H₃O⁺) in an aqueous medium",
+     "level": 10,
+     "level_reason": "Standard Arrhenius acid definition",
+     "type": "condition",
+     "source_quote": "An acid is any compound containing hydrogen that yields hydronium ions (H₃O⁺) in an aqueous medium",
+     "source_card_id": "wc-chem11-e-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines Arrhenius acid"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-040.f2",
+     "text": "Base dissociates to OH⁻",
+     "peek": "A base contains a hydroxyl group and dissociates to provide OH⁻ ions",
+     "level": 10,
+     "level_reason": "Standard Arrhenius base definition",
+     "type": "condition",
+     "source_quote": "a base contains a hydroxyl group and dissociates to provide OH⁻ ions",
+     "source_card_id": "wc-chem11-e-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines Arrhenius base"
+     }
+    }
+   ],
+   "lookalike_key": "acid-base-theory",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-040"
+   ],
+   "source_quotes": [
+    "An acid is any compound containing hydrogen that yields hydronium ions (H₃O⁺) in an aqueous medium",
+    "a base contains a hydroxyl group and dissociates to provide OH⁻ ions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Acids release H⁺ ions in water; bases release OH⁻ ions"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-043",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Conjugate pairs",
+    "level": 25,
+    "why": "Two species that differ only by the presence or absence of a single proton (H⁺) form a conjugate pair."
+   },
+   "level": 25,
+   "level_reason": "Core Brønsted-Lowry concept used for all equilibrium problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-043.f1",
+     "text": "Differ by single H⁺",
+     "peek": "Two species that differ only by the presence or absence of a single proton (H⁺) form a conjugate pair",
+     "level": 15,
+     "level_reason": "Primary definition of a conjugate pair",
+     "type": "condition",
+     "source_quote": "Two species that differ only by the presence or absence of a single proton (H⁺) form a conjugate pair",
+     "source_card_id": "wc-chem11-e-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines conjugate pair"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-043.f2",
+     "text": "HCO₃⁻ is amphoteric",
+     "peek": "Amphoteric species like HCO₃⁻ can either lose a proton to form CO₃²⁻ or gain one to form H₂CO₃",
+     "level": 40,
+     "level_reason": "Identification of species acting as both acid and base",
+     "type": "example",
+     "source_quote": "Amphoteric species like HCO₃⁻ can either lose a proton to form CO₃²⁻ (acting as an acid) or gain one",
+     "source_card_id": "wc-chem11-e-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Useful example of amphoterism"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-043.f3",
+     "text": "NH₂⁻ conj acid: NH₃",
+     "peek": "The conjugate acid of NH₂⁻ is NH₃ (one H⁺ more)",
+     "level": 35,
+     "level_reason": "Application of the conjugate acid rule",
+     "type": "example",
+     "source_quote": "Acid of NH₂⁻ is NH₃ (one H⁺ more)",
+     "source_card_id": "wc-chem11-e-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct conjugate assignment"
+     }
+    }
+   ],
+   "lookalike_key": "conjugate-pair",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-043"
+   ],
+   "source_quotes": [
+    "Two species that differ only by the presence or absence of a single proton (H⁺) form a conjugate pair",
+    "Amphoteric species like HCO₃⁻ can either lose a proton to form CO₃²⁻ (acting as an acid) or gain one",
+    "Acid of NH₂⁻ is NH₃ (one H⁺ more)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Two species that differ only by the presence or absence of a single proton (H⁺) form a conjugate pair."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-044",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ka · Kb = Kw",
+    "level": 45,
+    "why": "The stronger the Brønsted acid, the weaker its conjugate base, and vice versa"
+   },
+   "level": 45,
+   "level_reason": "Quantitative link between conjugate strengths; crucial for salt hydrolysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-044.f1",
+     "text": "HCl: Cl⁻ is weak base",
+     "peek": "A strong acid like HCl dissociates completely because its conjugate base, Cl⁻, is a very weak base",
+     "level": 30,
+     "level_reason": "Inverse relationship between acid and conjugate base strength",
+     "type": "consequence",
+     "source_quote": "Thus, Cl⁻ is a very weak base",
+     "source_card_id": "wc-chem11-e-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates inverse strength relation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-044.f2",
+     "text": "Cl⁻ is a spectator base",
+     "peek": "Since HCl donates protons nearly 100%, Cl⁻ has almost zero affinity for H⁺ in water",
+     "level": 40,
+     "level_reason": "Behavior of conjugates of strong acids",
+     "type": "example",
+     "source_quote": "Since HCl donates protons nearly 100%, Cl⁻ has almost zero affinity for H⁺ in water. Thus, Cl⁻ is a 'spectator' base",
+     "source_card_id": "wc-chem11-e-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains lack of basicity in water"
+     }
+    }
+   ],
+   "lookalike_key": "conjugate-pair",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-044"
+   ],
+   "source_quotes": [
+    "Thus, Cl⁻ is a very weak base",
+    "Since HCl donates protons nearly 100%, Cl⁻ has almost zero affinity for H⁺ in water. Thus, Cl⁻ is a 'spectator' base"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The stronger the Brønsted acid, the weaker its conjugate base, and vice versa"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-045",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Lewis Concept",
+    "level": 30,
+    "why": "Acids are electron-pair acceptors; bases are electron-pair donors"
+   },
+   "level": 30,
+   "level_reason": "Essential for understanding organic mechanisms and coordination complexes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-045.f1",
+     "text": "Acid: e⁻ pair acceptor",
+     "peek": "An acid is a species that accepts an electron pair",
+     "level": 15,
+     "level_reason": "Core Lewis acid definition",
+     "type": "condition",
+     "source_quote": "an acid is a species that accepts an electron pair",
+     "source_card_id": "wc-chem11-e-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines Lewis acid"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-045.f2",
+     "text": "Base: e⁻ pair donor",
+     "peek": "A base is a species that donates an electron pair",
+     "level": 15,
+     "level_reason": "Core Lewis base definition",
+     "type": "condition",
+     "source_quote": "a base is a species that donates one",
+     "source_card_id": "wc-chem11-e-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines Lewis base"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-045.f3",
+     "text": "BF₃: incomplete octet",
+     "peek": "BF₃ is a Lewis acid because boron has an incomplete octet and can accept a lone pair",
+     "level": 35,
+     "level_reason": "Classic non-protic Lewis acid example",
+     "type": "example",
+     "source_quote": "BF₃ is a Lewis acid because boron has an incomplete octet and can accept a lone pair from NH₃",
+     "source_card_id": "wc-chem11-e-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-045.f4",
+     "text": "Forms coordinate bond",
+     "peek": "The reaction between a Lewis acid and base typically forms a coordinate covalent bond",
+     "level": 40,
+     "level_reason": "Nature of the product in Lewis acid-base reactions",
+     "type": "product",
+     "source_quote": "The reaction typically forms a coordinate covalent bond",
+     "source_card_id": "wc-chem11-e-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the bond type formed"
+     }
+    }
+   ],
+   "lookalike_key": "acid-base-theory",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-045"
+   ],
+   "source_quotes": [
+    "an acid is a species that accepts an electron pair",
+    "a base is a species that donates one",
+    "BF₃ is a Lewis acid because boron has an incomplete octet and can accept a lone pair from NH₃",
+    "The reaction typically forms a coordinate covalent bond"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Acids are electron-pair acceptors; bases are electron-pair donors"
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-046",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Acid Strength",
+    "level": 35,
+    "why": "Acid strength is the tendency to donate protons (H⁺) to a base, usually water, in an aqueous environment."
+   },
+   "level": 35,
+   "level_reason": "Intermediate concept involving ionization constants and degrees of dissociation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-046.f1",
+     "text": "Strong acid: HCl, HClO₄",
+     "peek": "Strong acids like HCl or HClO₄ dissociate completely in water",
+     "level": 20,
+     "level_reason": "Examples of strong electrolytes",
+     "type": "example",
+     "source_quote": "Strong acids like HCl or HClO₄ dissociate completely in water",
+     "source_card_id": "wc-chem11-e-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Good examples of strong acids"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-046.f2",
+     "text": "Weak acid: CH₃COOH",
+     "peek": "Weak acids like acetic acid (CH₃COOH) exist in a dynamic equilibrium with their ions",
+     "level": 20,
+     "level_reason": "Example of a weak electrolyte",
+     "type": "example",
+     "source_quote": "Weak acids like acetic acid (CH₃COOH) exist in a dynamic equilibrium with their ions",
+     "source_card_id": "wc-chem11-e-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard example of weak acid"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-046"
+   ],
+   "source_quotes": [
+    "Strong acids like HCl or HClO₄ dissociate completely in water",
+    "Weak acids like acetic acid (CH₃COOH) exist in a dynamic equilibrium with their ions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Acid strength is the tendency to donate protons (H⁺) to a base, usually water, in an aqueous environment."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-047",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Auto-proto­lysis",
+    "level": 40,
+    "why": "Water is amphoteric and undergoes auto-protolysis, acting as both an acid and a base to form H₃O⁺ and OH⁻."
+   },
+   "level": 40,
+   "level_reason": "Explains why even pure water has a measurable conductivity and pH.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-047.f1",
+     "text": "Water is amphoteric",
+     "peek": "Water possesses a unique ability to act as both a Brønsted acid and a Brønsted base",
+     "level": 20,
+     "level_reason": "Dual nature of water",
+     "type": "condition",
+     "source_quote": "Water possesses a unique ability to act as both a Brønsted acid and a Brønsted base",
+     "source_card_id": "wc-chem11-e-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the dual nature in auto-protolysis"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-047.f2",
+     "text": "Only 2 in a billion ionize",
+     "peek": "The extent of this reaction is extremely small, with only about 2 molecules in a billion being ionized",
+     "level": 50,
+     "level_reason": "Quantitative insignificance of water ionization",
+     "type": "value",
+     "source_quote": "The extent of this reaction is extremely small, with only about 2 molecules in a billion being ionized at room temperature",
+     "source_card_id": "wc-chem11-e-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Quantifies the extent of auto-protolysis"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-047.f3",
+     "text": "Water molarity: 55.55 M",
+     "peek": "In pure water at 298 K, the molarity of H₂O is 55.55 M",
+     "level": 45,
+     "level_reason": "Constant concentration of pure liquid water",
+     "type": "value",
+     "source_quote": "In pure water at 298 K, the molarity of H₂O is 55.55 M",
+     "source_card_id": "wc-chem11-e-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the molarity of water"
+     }
+    }
+   ],
+   "lookalike_key": "water-ionization",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-047"
+   ],
+   "source_quotes": [
+    "Water possesses a unique ability to act as both a Brønsted acid and a Brønsted base",
+    "The extent of this reaction is extremely small, with only about 2 molecules in a billion being ionized at room temperature",
+    "In pure water at 298 K, the molarity of H₂O is 55.55 M"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Water is amphoteric and undergoes auto-protolysis, acting as both an acid and a base to form H₃O⁺ and OH⁻."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-048",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Kw",
+    "level": 30,
+    "why": "Kw is the product of molar concentrations of H+ and OH- ions, constant at a given temperature."
+   },
+   "level": 30,
+   "level_reason": "Fundamental constant for aqueous equilibrium and pH calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-048.f1",
+     "text": "Kw = 1.0 × 10⁻¹⁴ at 298 K",
+     "peek": "At 298 K, its value is exactly 1.0 × 10⁻¹⁴",
+     "level": 15,
+     "level_reason": "Standard value used in most JEE problems",
+     "type": "value",
+     "source_quote": "At 298 K, its value is exactly 1.0 × 10⁻¹⁴",
+     "source_card_id": "wc-chem11-e-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard value at room temp"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-048.f2",
+     "text": "Increases as T rises",
+     "peek": "Because the dissociation of water is an endothermic process, the value of Kw increases as the temperature rises",
+     "level": 55,
+     "level_reason": "Temperature dependence of the equilibrium constant",
+     "type": "consequence",
+     "source_quote": "the value of Kw increases as the temperature rises",
+     "source_card_id": "wc-chem11-e-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains temperature dependence"
+     }
+    }
+   ],
+   "lookalike_key": "water-ionization",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-048"
+   ],
+   "source_quotes": [
+    "At 298 K, its value is exactly 1.0 × 10⁻¹⁴",
+    "the value of Kw increases as the temperature rises"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Kw is the product of molar concentrations of H+ and OH- ions, constant at a given temperature."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-051",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Kb",
+    "level": 35,
+    "why": "Kb measures the strength of a weak base by the extent of its reaction with water to produce OH- ions."
+   },
+   "level": 35,
+   "level_reason": "Parallel concept to Ka for basic solutions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-051.f1",
+     "text": "Lower pKb: stronger base",
+     "peek": "a lower pKb indicates a stronger base",
+     "level": 25,
+     "level_reason": "Logarithmic scale trend",
+     "type": "consequence",
+     "source_quote": "a lower pKb indicates a stronger base",
+     "source_card_id": "wc-chem11-e-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates pKb to base strength"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-051.f2",
+     "text": "NH₃ Kb = 1.77 × 10⁻⁵",
+     "peek": "A 0.1 M solution of a base has Kb = 1.77 × 10⁻⁵",
+     "level": 30,
+     "level_reason": "Standard benchmark value for ammonia",
+     "type": "value",
+     "source_quote": "A 0.1 M solution of a base has Kb = 1.77 × 10⁻⁵",
+     "source_card_id": "wc-chem11-e-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard reference value"
+     }
+    }
+   ],
+   "lookalike_key": "ionization-const",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-051"
+   ],
+   "source_quotes": [
+    "a lower pKb indicates a stronger base",
+    "A 0.1 M solution of a base has Kb = 1.77 × 10⁻⁵"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Kb measures the strength of a weak base by the extent of its reaction with water to produce OH- ions."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-052",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ka × Kb = Kw",
+    "level": 50,
+    "why": "The product of Ka for an acid and Kb for its conjugate base always equals the ionic product of water."
+   },
+   "level": 50,
+   "level_reason": "Required for interconverting constants of conjugate pairs in complex problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-052.f1",
+     "text": "pKa + pKb = 14",
+     "peek": "pKa + pKb = 14. If an acid is very strong (Ka is large), its conjugate base must be very weak",
+     "level": 30,
+     "level_reason": "Logarithmic relation at room temperature",
+     "type": "other",
+     "source_quote": "pKa + pKb = 14",
+     "source_card_id": "wc-chem11-e-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Logarithmic form of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-052.f2",
+     "text": "NH₄⁺ Ka = 5.65 × 10⁻¹⁰",
+     "peek": "Ka(NH₄⁺) = Kw / Kb = 10⁻¹⁴ / (1.77 × 10⁻⁵) = 5.65 × 10⁻¹⁰",
+     "level": 55,
+     "level_reason": "Calculated constant for ammonium ion",
+     "type": "value",
+     "source_quote": "Ka(NH₄⁺) = Kw / Kb = 10⁻¹⁴ / (1.77 × 10⁻⁵) = 5.65 × 10⁻¹⁰",
+     "source_card_id": "wc-chem11-e-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Useful reference value for ammonium"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-052.f3",
+     "text": "Only for conjugate pair",
+     "peek": "Applying Ka × Kb = Kw to any random acid and base is a trap; it only holds for a conjugate pair",
+     "level": 45,
+     "level_reason": "Limitation of the identity",
+     "type": "condition",
+     "source_quote": "it only holds for a conjugate pair (like HF and F⁻)",
+     "source_card_id": "wc-chem11-e-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Crucial condition for the equation"
+     }
+    }
+   ],
+   "lookalike_key": "conjugate-pair",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-052"
+   ],
+   "source_quotes": [
+    "pKa + pKb = 14",
+    "Ka(NH₄⁺) = Kw / Kb = 10⁻¹⁴ / (1.77 × 10⁻⁵) = 5.65 × 10⁻¹⁰",
+    "it only holds for a conjugate pair (like HF and F⁻)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The product of Ka for an acid and Kb for its conjugate base always equals the ionic product of water."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-053",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ostwald’s Dilution Law",
+    "level": 30,
+    "why": "Explains how the ionization of weak electrolytes increases as the solution is diluted."
+   },
+   "level": 30,
+   "level_reason": "Foundational law for ionic equilibrium of weak electrolytes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-053.f1",
+     "text": "α ≈ √(Ka/C)",
+     "peek": "For weak electrolytes, degree of ionization α is inversely proportional to the square root of concentration C",
+     "level": 25,
+     "level_reason": "Basic definition and formula for weak acid ionization.",
+     "type": "consequence",
+     "source_quote": "the degree of ionization α is inversely proportional to the square root of the initial molar concentration C.",
+     "source_card_id": "wc-chem11-e-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formula for the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-053.f2",
+     "text": "Valid for weak species only",
+     "peek": "Ostwald’s law fails for strong electrolytes which are always fully dissociated in solution",
+     "level": 40,
+     "level_reason": "Crucial distinction between weak and strong electrolyte behavior.",
+     "type": "condition",
+     "source_quote": "This relationship holds only for weak species and fails for strong electrolytes which are always fully dissociated.",
+     "source_card_id": "wc-chem11-e-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a crucial applicability condition"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-e-v3-037",
+      "correction": "Strong electrolytes ionize completely, so dilution laws (alpha < 1) only apply to weak species."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-053.f3",
+     "text": "α < 0.05: (1 − α) ≈ 1",
+     "peek": "The approximation (1 − α) ≈ 1 is valid if α is less than 0.05 (5%)",
+     "level": 55,
+     "level_reason": "Numerical threshold for using the simplified formula in JEE.",
+     "type": "condition",
+     "source_quote": "If α < 0.05 (5%), the approximation (1-α) ≈ 1 is valid.",
+     "source_card_id": "wc-chem11-e-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the condition for approximation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-053"
+   ],
+   "source_quotes": [
+    "the degree of ionization α is inversely proportional to the square root of the initial molar concentration C.",
+    "This relationship holds only for weak species and fails for strong electrolytes which are always fully dissociated.",
+    "If α < 0.05 (5%), the approximation (1-α) ≈ 1 is valid."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how the ionization of weak electrolytes increases as the solution is diluted."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-054",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Polyprotic acid dissociation",
+    "level": 45,
+    "why": "Describes the stepwise release of protons from acids with multiple acidic hydrogens."
+   },
+   "level": 45,
+   "level_reason": "Applies equilibrium principles to complex, multi-step acid systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-054.f1",
+     "text": "Kₐ₁ > Kₐ₂ > Kₐ₃",
+     "peek": "Successive dissociation constants decrease as it is harder to remove H⁺ from a negatively charged ion",
+     "level": 35,
+     "level_reason": "Explains the trend in successive ionization constants.",
+     "type": "value",
+     "source_quote": "Ka₁ is always the largest because it is easier to remove a proton from a neutral molecule than from a negatively charged ion",
+     "source_card_id": "wc-chem11-e-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the trend in successive Ka"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-054.f2",
+     "text": "pH depends mostly on Kₐ₁",
+     "peek": "H⁺ concentration is assumed to come almost entirely from the first ionization step",
+     "level": 50,
+     "level_reason": "Practical approximation used in polyprotic acid pH calculations.",
+     "type": "consequence",
+     "source_quote": "the H⁺ concentration is often assumed to come almost entirely from the first ionization step",
+     "source_card_id": "wc-chem11-e-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains approximation in pH calculation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-054.f3",
+     "text": "[X²⁻] ≈ Kₐ₂ for diprotic",
+     "peek": "The concentration of the divalent anion in a diprotic acid is roughly equal to Ka₂",
+     "level": 75,
+     "level_reason": "Specific numerical insight for multi-step equilibrium problems.",
+     "type": "value",
+     "source_quote": "The concentration of the divalent anion [X²⁻] in a diprotic acid is roughly Ka₂.",
+     "source_card_id": "wc-chem11-e-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Useful standard approximation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-054"
+   ],
+   "source_quotes": [
+    "Ka₁ is always the largest because it is easier to remove a proton from a neutral molecule than from a negatively charged ion",
+    "the H⁺ concentration is often assumed to come almost entirely from the first ionization step",
+    "The concentration of the divalent anion [X²⁻] in a diprotic acid is roughly Ka₂."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the stepwise release of protons from acids with multiple acidic hydrogens."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-057",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Cationic Hydrolysis",
+    "level": 50,
+    "why": "Explains why salts of strong acids and weak bases produce acidic solutions."
+   },
+   "level": 50,
+   "level_reason": "Specific case study of hydrolysis for ammonium-type salts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-057.f1",
+     "text": "NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺",
+     "peek": "Cations of weak bases react with water to release hydronium ions",
+     "level": 40,
+     "level_reason": "Chemical reaction showing why cationic hydrolysis is acidic.",
+     "type": "cause",
+     "source_quote": "NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. This release of hydronium ions increases the acidity of the solution.",
+     "source_card_id": "wc-chem11-e-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the active hydrolysis reaction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-057.f2",
+     "text": "Cl⁻: spectator ion",
+     "peek": "Chloride ion, conjugate of a strong acid, does not react with water",
+     "level": 30,
+     "level_reason": "Identifies why only the cation hydrolyzes in SA-WB salts.",
+     "type": "condition",
+     "source_quote": "Cl⁻, being the conjugate of a strong acid (HCl), is a spectator and doesn't react with water.",
+     "source_card_id": "wc-chem11-e-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the anion doesn't react"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-057"
+   ],
+   "source_quotes": [
+    "NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. This release of hydronium ions increases the acidity of the solution.",
+    "Cl⁻, being the conjugate of a strong acid (HCl), is a spectator and doesn't react with water."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why salts of strong acids and weak bases produce acidic solutions."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-063",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Sparingly Soluble Salts",
+    "level": 45,
+    "why": "Salts with very low solubility that are the focus of Ksp calculations."
+   },
+   "level": 45,
+   "level_reason": "Classification relevant for qualitative and gravimetric analysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-063.f1",
+     "text": "S < 0.01 M",
+     "peek": "Category III salts have a molar solubility of less than 0.01 moles per litre",
+     "level": 40,
+     "level_reason": "Defines the specific molar threshold for this category.",
+     "type": "value",
+     "source_quote": "Category III (Sparingly Soluble) includes salts where S < 0.01 M",
+     "source_card_id": "wc-chem11-e-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the concentration threshold"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-063.f2",
+     "text": "AgCl: sparingly soluble",
+     "peek": "Silver chloride is a classic example of a Category III salt with very low solubility",
+     "level": 25,
+     "level_reason": "Standard laboratory example of a precipitate.",
+     "type": "example",
+     "source_quote": "Category III (Sparingly Soluble) includes salts where S < 0.01 M, such as LiF or AgCl.",
+     "source_card_id": "wc-chem11-e-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Classic example of such a salt"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-063.f3",
+     "text": "[Solid] remains constant",
+     "peek": "Amount of dissolved material is so small that solid concentration is effectively constant",
+     "level": 55,
+     "level_reason": "Assumption required to define the Ksp constant.",
+     "type": "condition",
+     "source_quote": "we can assume the concentration of the solid salt remains constant.",
+     "source_card_id": "wc-chem11-e-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a core assumption for Ksp"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-063"
+   ],
+   "source_quotes": [
+    "Category III (Sparingly Soluble) includes salts where S < 0.01 M",
+    "Category III (Sparingly Soluble) includes salts where S < 0.01 M, such as LiF or AgCl.",
+    "we can assume the concentration of the solid salt remains constant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Salts with very low solubility that are the focus of Ksp calculations."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-065",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ksp = S²",
+    "level": 15,
+    "why": "Calculates the solubility product for 1:1 binary salts like AgCl."
+   },
+   "level": 15,
+   "level_reason": "Standard introductory formula for ionic equilibrium.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-065.f1",
+     "text": "Salt type: AB",
+     "peek": "Applies to a binary salt of type AB, such as AgCl or BaSO₄",
+     "level": 10,
+     "level_reason": "Fundamental salt classification for solubility calculations.",
+     "type": "condition",
+     "source_quote": "In a binary salt of type AB, such as AgCl or BaSO₄",
+     "source_card_id": "wc-chem11-e-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies salt stoichiometry for this formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-065.f2",
+     "text": "Ksp = [A⁺][B⁻]",
+     "peek": "The solubility product expression is Ksp = [A⁺][B⁻] = (S)(S) = S²",
+     "level": 15,
+     "level_reason": "Basic definition of the equilibrium constant for a 1:1 salt.",
+     "type": "symbol",
+     "source_quote": "solubility product expression becomes Ksp = [A⁺][B⁻] = (S)(S) = S²",
+     "source_card_id": "wc-chem11-e-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the generic ion product expression"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-065.f3",
+     "text": "Condition: No hydrolysis",
+     "peek": "This formula assumes that the ions do not react further with water",
+     "level": 60,
+     "level_reason": "Advanced constraint often ignored at the basic level.",
+     "type": "condition",
+     "source_quote": "This formula assumes that the ions do not react further with water (no hydrolysis)",
+     "source_card_id": "wc-chem11-e-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a necessary condition"
+     }
+    }
+   ],
+   "lookalike_key": "ksp-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-065"
+   ],
+   "source_quotes": [
+    "In a binary salt of type AB, such as AgCl or BaSO₄",
+    "solubility product expression becomes Ksp = [A⁺][B⁻] = (S)(S) = S²",
+    "This formula assumes that the ions do not react further with water (no hydrolysis)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the solubility product for 1:1 binary salts like AgCl."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-066",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ksp = 4S³",
+    "level": 25,
+    "why": "Relates solubility product to molar solubility for AB₂ or A₂B type salts."
+   },
+   "level": 25,
+   "level_reason": "Requires understanding of stoichiometric exponents.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-066.f1",
+     "text": "Salt type: AB₂ or A₂B",
+     "peek": "Applies to salts like PbCl₂ or CaF₂",
+     "level": 20,
+     "level_reason": "Recognizing stoichiometry is the first step in solubility problems.",
+     "type": "condition",
+     "source_quote": "When a salt of type AB₂ (like PbCl₂ or CaF₂) dissolves",
+     "source_card_id": "wc-chem11-e-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies stoichiometry"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-066.f2",
+     "text": "[Anion] = 2S",
+     "peek": "For AB₂ salt, concentration of the anion [B⁻] is 2S due to stoichiometry",
+     "level": 30,
+     "level_reason": "Crucial stoichiometric step where students often make errors.",
+     "type": "value",
+     "source_quote": "concentration of the anion [B⁻] is 2S due to stoichiometry",
+     "source_card_id": "wc-chem11-e-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains concentration of the anion"
+     }
+    }
+   ],
+   "lookalike_key": "ksp-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-066"
+   ],
+   "source_quotes": [
+    "When a salt of type AB₂ (like PbCl₂ or CaF₂) dissolves",
+    "concentration of the anion [B⁻] is 2S due to stoichiometry"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates solubility product to molar solubility for AB₂ or A₂B type salts."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-067",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ksp = 108S⁵",
+    "level": 50,
+    "why": "Solubility product for complex A₂B₃ salts like As₂S₃."
+   },
+   "level": 50,
+   "level_reason": "High power dependence and complex stoichiometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-067.f1",
+     "text": "Salt type: A₂B₃",
+     "peek": "Applies to salts like As₂S₃ or A₂X₃",
+     "level": 45,
+     "level_reason": "Highest stoichiometry typically encountered in JEE.",
+     "type": "condition",
+     "source_quote": "Complex salts like A₂B₃ (e.g., As₂S₃, A₂X₃) dissociate into two moles of A and three moles of B",
+     "source_card_id": "wc-chem11-e-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies stoichiometry"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-067.f2",
+     "text": "[A] = 2S and [B] = 3S",
+     "peek": "Equilibrium concentrations are 2S for A and 3S for B",
+     "level": 50,
+     "level_reason": "Defines ion concentrations relative to molar solubility.",
+     "type": "value",
+     "source_quote": "equilibrium concentrations are [A] = 2S and [B] = 3S",
+     "source_card_id": "wc-chem11-e-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows component concentrations"
+     }
+    }
+   ],
+   "lookalike_key": "ksp-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-067"
+   ],
+   "source_quotes": [
+    "Complex salts like A₂B₃ (e.g., As₂S₃, A₂X₃) dissociate into two moles of A and three moles of B",
+    "equilibrium concentrations are [A] = 2S and [B] = 3S"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Solubility product for complex A₂B₃ salts like As₂S₃."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-068",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Reaction Quotient Qsp",
+    "level": 30,
+    "why": "Predicts whether a sparingly soluble salt will precipitate."
+   },
+   "level": 30,
+   "level_reason": "Key concept for predicting solubility outcomes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-068.f1",
+     "text": "Qsp < Ksp: Unsaturated",
+     "peek": "If Qsp is less than Ksp, the solution is unsaturated and more solid can dissolve",
+     "level": 30,
+     "level_reason": "Core thermodynamic condition for dissolving.",
+     "type": "consequence",
+     "source_quote": "if Qsp is less than Ksp, the solution is unsaturated and more solid can dissolve",
+     "source_card_id": "wc-chem11-e-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines condition for unsaturated state"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-068.f2",
+     "text": "Qsp = Ksp: Saturated",
+     "peek": "If Qsp equals Ksp, the solution is saturated and at equilibrium",
+     "level": 30,
+     "level_reason": "Definition of the saturated state.",
+     "type": "condition",
+     "source_quote": "If Qsp equals Ksp, the solution is saturated and at equilibrium",
+     "source_card_id": "wc-chem11-e-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines condition for saturated state"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-068.f3",
+     "text": "Qsp > Ksp: Precip­itation",
+     "peek": "If Qsp exceeds Ksp, the system is supersaturated, and precipitation occurs",
+     "level": 35,
+     "level_reason": "Predictive power of Qsp for precipitation.",
+     "type": "consequence",
+     "source_quote": "If Qsp exceeds Ksp, the system is supersaturated, and precipitation occurs until Qsp relaxes to Ksp",
+     "source_card_id": "wc-chem11-e-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines condition for precipitation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-068"
+   ],
+   "source_quotes": [
+    "if Qsp is less than Ksp, the solution is unsaturated and more solid can dissolve",
+    "If Qsp equals Ksp, the solution is saturated and at equilibrium",
+    "If Qsp exceeds Ksp, the system is supersaturated, and precipitation occurs until Qsp relaxes to Ksp"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Predicts whether a sparingly soluble salt will precipitate."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-069",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Qsp < Ksp",
+    "level": 20,
+    "why": "Defines the condition where no precipitate can exist."
+   },
+   "level": 20,
+   "level_reason": "Basic understanding of unsaturated solutions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-069.f1",
+     "text": "No solid at equilibrium",
+     "peek": "Under this condition, no solid can exist at equilibrium",
+     "level": 25,
+     "level_reason": "Explains why no precipitate is observed.",
+     "type": "consequence",
+     "source_quote": "under this condition, the forward dissolution process is effectively faster than any potential reverse process, so no solid can exist at equilibrium",
+     "source_card_id": "wc-chem11-e-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Consequence of unsaturated state"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-069.f2",
+     "text": "More salt can dissolve",
+     "peek": "Ionic product is less than Ksp, meaning more salt can dissolve",
+     "level": 20,
+     "level_reason": "Fundamental definition of an unsaturated state.",
+     "type": "consequence",
+     "source_quote": "ionic product is less than the solubility constant, meaning no precipitate exists and more salt can dissolve",
+     "source_card_id": "wc-chem11-e-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains capacity for more solute"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-069.f3",
+     "text": "Solution: Clear",
+     "peek": "The solution remains clear and homogeneous",
+     "level": 15,
+     "level_reason": "Macroscopic observation of the unsaturated state.",
+     "type": "example",
+     "source_quote": "The solution remains clear and homogeneous",
+     "source_card_id": "wc-chem11-e-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes macroscopic appearance"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-069"
+   ],
+   "source_quotes": [
+    "under this condition, the forward dissolution process is effectively faster than any potential reverse process, so no solid can exist at equilibrium",
+    "ionic product is less than the solubility constant, meaning no precipitate exists and more salt can dissolve",
+    "The solution remains clear and homogeneous"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the condition where no precipitate can exist."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-071",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Common Ion Effect",
+    "level": 45,
+    "why": "Decreases the solubility of a salt by shifting the equilibrium."
+   },
+   "level": 45,
+   "level_reason": "Integrates Le Chatelier's principle with Ksp.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-071.f1",
+     "text": "Solubility reduces",
+     "peek": "Adding a salt that shares an ion significantly reduces the solubility of the sparingly soluble salt",
+     "level": 40,
+     "level_reason": "Major qualitative effect taught in early equilibrium.",
+     "type": "consequence",
+     "source_quote": "Adding a salt that shares an ion with a sparingly soluble salt significantly reduces the solubility of the latter due to equilibrium shift",
+     "source_card_id": "wc-chem11-e-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the main qualitative effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-071.f2",
+     "text": "Ksp is constant",
+     "peek": "Ksp value itself does not change; it is constant at a constant temperature",
+     "level": 50,
+     "level_reason": "Clarifies a very common conceptual trap.",
+     "type": "condition",
+     "source_quote": "Ksp is constant at a constant temperature",
+     "source_card_id": "wc-chem11-e-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that the constant itself is unchanged"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-071"
+   ],
+   "source_quotes": [
+    "Adding a salt that shares an ion with a sparingly soluble salt significantly reduces the solubility of the latter due to equilibrium shift",
+    "Ksp is constant at a constant temperature"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Decreases the solubility of a salt by shifting the equilibrium."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-073",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "pH Effect on Solubility",
+    "level": 75,
+    "why": "Weak acid salts dissolve more at low pH due to anion protonation."
+   },
+   "level": 75,
+   "level_reason": "Involves simultaneous equilibria (Ksp and Ka).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-073.f1",
+     "text": "H⁺ consumes anions",
+     "peek": "In acidic media, H⁺ ions react with anions to form undissociated weak acid",
+     "level": 70,
+     "level_reason": "Complex interaction between acid-base and solubility equilibria.",
+     "type": "cause",
+     "source_quote": "In acidic media (low pH), H⁺ ions react with these anions to form the undissociated weak acid",
+     "source_card_id": "wc-chem11-e-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains mechanism of pH effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-073.f2",
+     "text": "Strong acid salts: No change",
+     "peek": "Salts like AgCl do not show pH dependence because anions do not protonate",
+     "level": 80,
+     "level_reason": "Critical exception that differentiates salt behavior.",
+     "type": "condition",
+     "source_quote": "Salts of strong acids (like AgCl or BaSO₄) do not show this pH dependence because their anions (Cl⁻, SO₄²⁻) do not effectively protonate",
+     "source_card_id": "wc-chem11-e-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important contrast condition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-073"
+   ],
+   "source_quotes": [
+    "In acidic media (low pH), H⁺ ions react with these anions to form the undissociated weak acid",
+    "Salts of strong acids (like AgCl or BaSO₄) do not show this pH dependence because their anions (Cl⁻, SO₄²⁻) do not effectively protonate"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Weak acid salts dissolve more at low pH due to anion protonation."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-074",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Compl­exation Solubility",
+    "level": 70,
+    "why": "Formation of stable complex ions pulls insoluble salts into solution."
+   },
+   "level": 70,
+   "level_reason": "Advanced equilibrium concept combining Ksp and Kf.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-074.f1",
+     "text": "Forms [Ag(NH₃)₂]⁺",
+     "peek": "Adding ammonia to AgCl forms the stable complex ion, consuming free Ag⁺",
+     "level": 70,
+     "level_reason": "Classic qualitative analysis example.",
+     "type": "example",
+     "source_quote": "Adding ammonia to a saturated AgCl solution causes the Ag⁺ ions to react and form the stable complex [Ag(NH₃)₂]⁺",
+     "source_card_id": "wc-chem11-e-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a standard example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-074.f2",
+     "text": "Solubility increases",
+     "peek": "Solubility of a salt increases if its ions can form a stable complex ion",
+     "level": 65,
+     "level_reason": "General rule for complex-forming ligands.",
+     "type": "consequence",
+     "source_quote": "solubility of a salt increases if its ions can form a stable complex ion with a ligand like NH₃ or CN⁻",
+     "source_card_id": "wc-chem11-e-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the direction of the effect"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-074"
+   ],
+   "source_quotes": [
+    "Adding ammonia to a saturated AgCl solution causes the Ag⁺ ions to react and form the stable complex [Ag(NH₃)₂]⁺",
+    "solubility of a salt increases if its ions can form a stable complex ion with a ligand like NH₃ or CN⁻"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formation of stable complex ions pulls insoluble salts into solution."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-075",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Group II Precip­itation",
+    "level": 80,
+    "why": "Selective precipitation of low-Ksp sulphides in acidic medium."
+   },
+   "level": 80,
+   "level_reason": "Practical application of Ksp in lab analysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-075.f1",
+     "text": "Acidic H₂S: Low [S²⁻]",
+     "peek": "High [H⁺] suppresses H₂S ionization, maintaining a very low concentration of S²⁻",
+     "level": 80,
+     "level_reason": "Uses common ion effect to control reagent concentration.",
+     "type": "condition",
+     "source_quote": "high [H⁺] suppresses the ionization of H₂S (H₂S ⇌ 2H⁺ + S²⁻) via the common ion effect. This maintains a very low concentration of S²⁻",
+     "source_card_id": "wc-chem11-e-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the reagent condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-075.f2",
+     "text": "Examples: Cu²⁺, Pb²⁺, Cd²⁺",
+     "peek": "Group II cations include Cu²⁺, Pb²⁺, Cd²⁺",
+     "level": 75,
+     "level_reason": "Required memory for qualitative analysis.",
+     "type": "example",
+     "source_quote": "Group II cations (like Cu²⁺, Pb²⁺, Cd²⁺) have extremely small Ksp values for their sulphides",
+     "source_card_id": "wc-chem11-e-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lists standard Group II cations"
+     }
+    }
+   ],
+   "lookalike_key": "sulphide-precip",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-075"
+   ],
+   "source_quotes": [
+    "high [H⁺] suppresses the ionization of H₂S (H₂S ⇌ 2H⁺ + S²⁻) via the common ion effect. This maintains a very low concentration of S²⁻",
+    "Group II cations (like Cu²⁺, Pb²⁺, Cd²⁺) have extremely small Ksp values for their sulphides"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Selective precipitation of low-Ksp sulphides in acidic medium."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-078",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Purification of NaCl",
+    "level": 35,
+    "why": "Uses the common ion effect to precipitate pure table salt from impure brine."
+   },
+   "level": 35,
+   "level_reason": "Classic industrial application of the common ion effect.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-078.f1",
+     "text": "Qsp = [Na⁺][Cl⁻] > Ksp",
+     "peek": "The ionic product Qsp = [Na⁺][Cl⁻] exceeds the Ksp of NaCl, causing pure sodium chloride to precipitate.",
+     "level": 35,
+     "level_reason": "Mathematical threshold required for salt crystallization.",
+     "type": "condition",
+     "source_quote": "the ionic product Qsp = [Na⁺][Cl⁻] exceeds the Ksp of NaCl, causing pure sodium chloride to precipitate.",
+     "source_card_id": "wc-chem11-e-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core principle of the precipitation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-078.f2",
+     "text": "MgCl₂ remains dissolved",
+     "peek": "Impurities like MgCl₂ remain in solution because their Ksp is not exceeded.",
+     "level": 55,
+     "level_reason": "Explains why this method results in purification, not just precipitation.",
+     "type": "consequence",
+     "source_quote": "impurities like MgCl₂ remain in solution because their Ksp is not exceeded.",
+     "source_card_id": "wc-chem11-e-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the purification aspect"
+     }
+    }
+   ],
+   "lookalike_key": "common-ion-apps",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-078"
+   ],
+   "source_quotes": [
+    "the ionic product Qsp = [Na⁺][Cl⁻] exceeds the Ksp of NaCl, causing pure sodium chloride to precipitate.",
+    "impurities like MgCl₂ remain in solution because their Ksp is not exceeded."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Uses the common ion effect to precipitate pure table salt from impure brine."
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-080",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Solubility of Ionic Solids",
+    "level": 50,
+    "why": "Explains why some salts dissolve easily while others remain solid in water."
+   },
+   "level": 50,
+   "level_reason": "Requires understanding competing thermodynamic energies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-e-v3-080.f1",
+     "text": "|ΔsolvH| > |ΔlatticeH|",
+     "peek": "For dissolution to occur, the negative solvation enthalpy must be large enough to overcome the positive lattice enthalpy",
+     "level": 45,
+     "level_reason": "Thermodynamic requirement for the dissolution of ionic crystals.",
+     "type": "condition",
+     "source_quote": "For dissolution to occur, the negative solvation enthalpy must be large enough to overcome the positive lattice enthalpy.",
+     "source_card_id": "wc-chem11-e-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Thermodynamic condition for dissolution"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-080.f2",
+     "text": "LiF: insoluble in water",
+     "peek": "Lithium fluoride is considered insoluble because its high lattice energy isn't sufficiently compensated by ion-solvent i",
+     "level": 50,
+     "level_reason": "Specific exception based on high lattice energy.",
+     "type": "example",
+     "source_quote": "salts like lithium fluoride are considered insoluble because their high lattice energy isn't sufficiently compensated",
+     "source_card_id": "wc-chem11-e-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Good boundary example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-e-v3-080.f3",
+     "text": "CaCl₂: hygroscopic salt",
+     "peek": "Calcium chloride is so soluble that it is hygroscopic, absorbing water vapor from the air to form a liquid solution.",
+     "level": 40,
+     "level_reason": "Connects high solubility to the phenomenon of moisture absorption.",
+     "type": "example",
+     "source_quote": "salts like calcium chloride are so soluble that they are hygroscopic, absorbing water vapor from the air",
+     "source_card_id": "wc-chem11-e-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Good boundary example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-e-v3-080"
+   ],
+   "source_quotes": [
+    "For dissolution to occur, the negative solvation enthalpy must be large enough to overcome the positive lattice enthalpy.",
+    "salts like lithium fluoride are considered insoluble because their high lattice energy isn't sufficiently compensated",
+    "salts like calcium chloride are so soluble that they are hygroscopic, absorbing water vapor from the air"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why some salts dissolve easily while others remain solid in water."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-a713df9d-a044-",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Which pair is a basic buffer?",
+    "level": 25,
+    "why": "A weak base with its salt (conjugate acid) gives a basic buffer, pH above 7."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-a713df9d-a044-.a",
+     "text": "NH₄OH + NH₄Cl",
+     "peek": "Which pair is a basic buffer?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "NH₄OH + NH₄Cl",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "a713df9d-a044-41d1-99a9-78f15ddd9b07"
+   ],
+   "source_quotes": [
+    "Which pair is a basic buffer?",
+    "NH₄OH + NH₄Cl"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "A weak base with its salt (conjugate acid) gives a basic buffer, pH above 7."
+  },
+  {
+   "set_id": "mq-a9a1e1c9-81cf-",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Conjugate acid of H₂O is?",
+    "level": 25,
+    "why": "Conjugate acid is formed by adding H⁺; H₂O + H⁺ → H₃O⁺, so H₃O⁺ is conjugate acid of H₂O."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-a9a1e1c9-81cf-.a",
+     "text": "H₃O⁺",
+     "peek": "Conjugate acid of H₂O is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "H₃O⁺",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "a9a1e1c9-81cf-4a20-abe6-c69ee3cbdd4e"
+   ],
+   "source_quotes": [
+    "Conjugate acid of H₂O is?",
+    "H₃O⁺"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Conjugate acid is formed by adding H⁺; H₂O + H⁺ → H₃O⁺, so H₃O⁺ is conjugate acid of H₂O."
+  },
+  {
+   "set_id": "mq-b111b1c5-83f9-",
+   "chapter_id": "jee-chem-11-equilibrium",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Which is a Lewis acid?",
+    "level": 25,
+    "why": "BF₃ has empty orbital; accepts electron pair → Lewis acid. NH₃ is Lewis base."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-b111b1c5-83f9-.a",
+     "text": "BF₃",
+     "peek": "Which is a Lewis acid?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "BF₃",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "b111b1c5-83f9-459e-a53c-c4cf275671b7"
+   ],
+   "source_quotes": [
+    "Which is a Lewis acid?",
+    "BF₃"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "BF₃ has empty orbital; accepts electron pair → Lewis acid. NH₃ is Lewis base."
+  }
+ ],
+ "skipped": [],
+ "eligible_ids": [
+  "wc-chem11-e-v3-001",
+  "wc-chem11-e-v3-002",
+  "wc-chem11-e-v3-003",
+  "wc-chem11-e-v3-004",
+  "wc-chem11-e-v3-005",
+  "wc-chem11-e-v3-006",
+  "wc-chem11-e-v3-007",
+  "wc-chem11-e-v3-008",
+  "wc-chem11-e-v3-009",
+  "wc-chem11-e-v3-010",
+  "wc-chem11-e-v3-011",
+  "wc-chem11-e-v3-012",
+  "wc-chem11-e-v3-013",
+  "wc-chem11-e-v3-014",
+  "wc-chem11-e-v3-015",
+  "wc-chem11-e-v3-016",
+  "wc-chem11-e-v3-017",
+  "wc-chem11-e-v3-018",
+  "wc-chem11-e-v3-019",
+  "wc-chem11-e-v3-021",
+  "wc-chem11-e-v3-022",
+  "wc-chem11-e-v3-023",
+  "wc-chem11-e-v3-024",
+  "wc-chem11-e-v3-025",
+  "wc-chem11-e-v3-026",
+  "wc-chem11-e-v3-028",
+  "wc-chem11-e-v3-029",
+  "wc-chem11-e-v3-030",
+  "wc-chem11-e-v3-031",
+  "wc-chem11-e-v3-032",
+  "wc-chem11-e-v3-033",
+  "wc-chem11-e-v3-034",
+  "wc-chem11-e-v3-035",
+  "wc-chem11-e-v3-036",
+  "wc-chem11-e-v3-037",
+  "wc-chem11-e-v3-038",
+  "wc-chem11-e-v3-039",
+  "wc-chem11-e-v3-040",
+  "wc-chem11-e-v3-041",
+  "wc-chem11-e-v3-042",
+  "wc-chem11-e-v3-043",
+  "wc-chem11-e-v3-044",
+  "wc-chem11-e-v3-045",
+  "wc-chem11-e-v3-046",
+  "wc-chem11-e-v3-047",
+  "wc-chem11-e-v3-048",
+  "wc-chem11-e-v3-049",
+  "wc-chem11-e-v3-050",
+  "wc-chem11-e-v3-051",
+  "wc-chem11-e-v3-052",
+  "wc-chem11-e-v3-053",
+  "wc-chem11-e-v3-054",
+  "wc-chem11-e-v3-055",
+  "wc-chem11-e-v3-056",
+  "wc-chem11-e-v3-057",
+  "wc-chem11-e-v3-058",
+  "wc-chem11-e-v3-059",
+  "wc-chem11-e-v3-060",
+  "wc-chem11-e-v3-061",
+  "wc-chem11-e-v3-062",
+  "wc-chem11-e-v3-063",
+  "wc-chem11-e-v3-064",
+  "wc-chem11-e-v3-065",
+  "wc-chem11-e-v3-066",
+  "wc-chem11-e-v3-067",
+  "wc-chem11-e-v3-068",
+  "wc-chem11-e-v3-069",
+  "wc-chem11-e-v3-070",
+  "wc-chem11-e-v3-071",
+  "wc-chem11-e-v3-072",
+  "wc-chem11-e-v3-073",
+  "wc-chem11-e-v3-074",
+  "wc-chem11-e-v3-075",
+  "wc-chem11-e-v3-076",
+  "wc-chem11-e-v3-077",
+  "wc-chem11-e-v3-078",
+  "wc-chem11-e-v3-079",
+  "wc-chem11-e-v3-080",
+  "wc-chem11-e-v3-081",
+  "wc-chem11-e-v3-082"
+ ],
+ "import": {
+  "batch_id": "b-f8087c68bab8",
+  "at": "2026-12-21T12:22:55.984114+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 46,
+  "imported": 46,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-11-equilibrium",
+    "set_count": 46,
+    "content_ceiling": 70,
+    "content_hash": "sha256:052fba1aefbf5902a79aa55353172290442ad386cfbc3326fadc869d890d40ae"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-225f9207f37a",
+   "at": "2026-12-21T12:22:56.007475+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 3,
+   "imported": 3,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-chem-11-equilibrium",
+     "set_count": 49,
+     "content_ceiling": 70,
+     "content_hash": "sha256:ac6b3b6db758e3966572cd2d4aa46f218a2cddada11e951d76984987270b701d"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

@@ -1,0 +1,1652 @@
+{
+ "at": "2026-12-21T08:37:18.421602+00:00",
+ "chapter": "jee-phy-11-work-energy-and-power",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-work-energy-and-power",
+  "cards": 48,
+  "clusters": 46,
+  "skipped_by_model": 0,
+  "traps": 2,
+  "traps_verified": 3,
+  "traps_unresolved": 3,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "θ = 180° gives cos 180° = −1 [teaches]: Pure substitution step of the anchor",
+   "Friction work is negative [correct/teaches]: Friction can do positive work; lacks condition",
+   "K ∝ m [correct/teaches]: Lacks needed condition of constant speed",
+   "K ∝ v² [correct/teaches]: Lacks needed condition of constant mass",
+   "dW: tiny work step [teaches]: Merely a label or definition.",
+   "W = Kf − Ki [this_anchor]: Better placed under Wnet = ΔK.",
+   "W = Area under F−x graph [this_anchor]: Better placed under Work = Area under F-x.",
+   "ΔK + ΔV = 0 [teaches]: Pure algebraic rearrangement of anchor.",
+   "Tension changes direction [teaches]: Lacks necessary condition 'of velocity' to be clear",
+   "k ∝ 1/length [this_anchor]: Better placed under specific anchor for spring constant k",
+   "Unit: W or J/s [this_anchor]: Units belong under the Units of Power anchor",
+   "Unit: Watt (W) [this_anchor]: Units belong under the Units of Power anchor",
+   "Power = Work / Time [this_anchor]: Definition is better placed under general Power anchor",
+   "v₁f ≈ −v₁ᵢ [correct/teaches]: Lacks the needed condition that m2 must be stationary",
+   "v₂f ≈ 0 [correct/teaches]: Lacks the needed condition that m2 must be stationary",
+   "Total Δp = 0 [this_anchor]: Fact is about momentum conservation",
+   "K is non-neg­a­tive [this_anchor]: Property specific to kinetic energy",
+   "V is ref­er­ence de­pen­dent [this_anchor]: Property specific to potential energy",
+   "Power is a scalar [this_anchor]: Has a dedicated anchor",
+   "Unit: J/s or Watt [this_anchor]: Has a dedicated anchor"
+  ],
+  "lint_examples": [
+   "Sym­met­ric in­ter­ac­tion energy: label_tile",
+   "ANCHOR î · î = 1, î · ĵ = 0: worked_calc",
+   "Elim­i­nates time t: label_tile",
+   "Includes internal work: label_tile",
+   "Valid for variable forces: label_tile",
+   "ANCHOR W = 0 if d = 0: worked_calc",
+   "ANCHOR W = F d cos 90° = 0: worked_calc",
+   "Re­moves me­chan­i­cal energy: label_tile",
+   "Assumes constant mass: label_tile",
+   "Assumes constant mass: label_tile",
+   "Reduces to W = Fd if const.: abbrev",
+   "dK/dt is power P: ascii_subscript",
+   "Assumes constant mass: label_tile",
+   "Negative slope of V-x: label_tile",
+   "Pushes toward lower V: label_tile",
+   "In­de­pen­dent of mass: label_tile",
+   "String slacks at top: label_tile",
+   "v(top) = √(gL): ascii_subscript",
+   "Within elastic limit: label_tile",
+   "Area under F vs x: label_tile",
+   "Quasi-stat­ic process: label_tile",
+   "Path-in­de­pen­dent: label_tile",
+   "Slope of W-t curve: label_tile",
+   "Uni­ver­sal for all power: label_tile",
+   "ANCHOR 1 kWh = 3.6 × 10⁶ J: worked_calc",
+   "Distinct from strength: label_tile",
+   "K con­served after impact: label_tile",
+   "Con­ser­va­tive forces act: label_tile",
+   "Sub­atom­ic scale ex­am­ples: label_tile",
+   "Avoids qua­drat­ic equa­tions: label_tile",
+   "Ex­change velocity vectors: label_tile",
+   "Fails if inelastic: label_tile",
+   "Elastic collision required: label_tile",
+   "In­de­pen­dent of energy loss: label_tile",
+   "Valid if h ≪ Rₑ: label_tile",
+   "F(x) = −dV/dx: ascii_subscript",
+   "P = dW/dt: ascii_subscript"
+  ],
+  "lint": {
+   "fact_label_tile": 28,
+   "anchor_worked_calc": 4,
+   "fact_abbrev": 1,
+   "fixed_unicode_minus": 2,
+   "fact_ascii_subscript": 4
+  },
+  "reject": {
+   "number_not_in_source": 1,
+   "under_2_after_lint": 12,
+   "tile_fit": 1,
+   "under_2_after_gates": 1,
+   "verifier_teaches": 9,
+   "verifier_correct": 5,
+   "under_2_after_verify": 12,
+   "verifier_this_anchor": 11
+  },
+  "trap_sources": {
+   "card": 1,
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-weap-v3-015",
+    "fact": "Friction work is negative",
+    "quote": "Friction is the most common example, as it always opposes relative motion.",
+    "why": "Friction can do positive work; lacks condition"
+   },
+   {
+    "card": "wc-phy11-weap-v3-016",
+    "fact": "K ∝ m",
+    "quote": "double the mass of a moving object while keeping its speed constant, the kinetic energy doubles",
+    "why": "Lacks needed condition of constant speed"
+   },
+   {
+    "card": "wc-phy11-weap-v3-016",
+    "fact": "K ∝ v²",
+    "quote": "doubling the speed while keeping the mass constant results in a fourfold increase in kinetic energy",
+    "why": "Lacks needed condition of constant mass"
+   },
+   {
+    "card": "wc-phy11-weap-v3-060",
+    "fact": "v₁f ≈ −v₁ᵢ",
+    "quote": "the light particle must reverse its direction, maintaining almost its entire initial speed",
+    "why": "Lacks the needed condition that m2 must be stationary"
+   },
+   {
+    "card": "wc-phy11-weap-v3-060",
+    "fact": "v₂f ≈ 0",
+    "quote": "The heavy body gains a negligible velocity, roughly 2(m₁/m₂)v₁i",
+    "why": "Lacks the needed condition that m2 must be stationary"
+   }
+  ],
+  "notation": {
+   "changed": 45,
+   "canon": 0
+  },
+  "cards_already_used": 24,
+  "drafted_sets": 29,
+  "traps_proposed": 6,
+  "verified_sets": 17,
+  "qa": 0,
+  "accepted_sets": 17,
+  "spent": 0.4569,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-weap-v3-002",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A⃗ · B⃗ = A(B cos θ)",
+    "level": 20,
+    "why": "Interprets dot product as one vector magnitude times the projection of the second onto it."
+   },
+   "level": 20,
+   "level_reason": "Introduces geometric interpretation of vector products.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-002.f1",
+     "text": "Pro­jec­tion is a scalar",
+     "peek": "The projection is a scalar magnitude that carries the sign of the cosine.",
+     "level": 25,
+     "level_reason": "Basic geometric interpretation of the dot product component.",
+     "type": "consequence",
+     "source_quote": "The projection is a scalar magnitude that carries the sign of the cosine.",
+     "source_card_id": "wc-phy11-weap-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-002.f2",
+     "text": "Proj of B on A: A⃗·B⃗/|A|",
+     "peek": "To find the component of B along A, just calculate (A.B)/|A|.",
+     "level": 30,
+     "level_reason": "Standard formula for calculating projections in JEE.",
+     "type": "value",
+     "source_quote": "To find the component of B along A, just calculate (A.B)/|A|.",
+     "source_card_id": "wc-phy11-weap-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "dot-product-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-002"
+   ],
+   "source_quotes": [
+    "The projection is a scalar magnitude that carries the sign of the cosine.",
+    "To find the component of B along A, just calculate (A.B)/|A|."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Interprets dot product as one vector magnitude times the projection of the second onto it."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-004",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A⃗ · (B⃗ + C⃗) = A⃗·B⃗ + A⃗·C⃗",
+    "level": 25,
+    "why": "Allows distributing a dot product over a vector sum, essential for component-wise work."
+   },
+   "level": 25,
+   "level_reason": "Algebraic foundation for coordinate-based vector physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-004.f1",
+     "text": "Wnet = sum of Wi",
+     "peek": "calculate the work done by a net force by summing the work done by each individual component force.",
+     "level": 20,
+     "level_reason": "Direct application of distributive law to Work.",
+     "type": "consequence",
+     "source_quote": "calculate the work done by a net force by summing the work done by each individual component force.",
+     "source_card_id": "wc-phy11-weap-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-004.f2",
+     "text": "A⃗ · (B⃗ · C⃗) is mean­ing­less",
+     "peek": "A.(B.C) is meaningless because B.C is a scalar and cannot be dotted with a vector.",
+     "level": 45,
+     "level_reason": "Trap regarding types in vector operations.",
+     "type": "condition",
+     "source_quote": "A.(B.C), which is meaningless because B.C is a scalar and cannot be dotted with a vector.",
+     "source_card_id": "wc-phy11-weap-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "vector-properties",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-004"
+   ],
+   "source_quotes": [
+    "calculate the work done by a net force by summing the work done by each individual component force.",
+    "A.(B.C), which is meaningless because B.C is a scalar and cannot be dotted with a vector."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Allows distributing a dot product over a vector sum, essential for component-wise work."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-007",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "A⃗ · B⃗ = 0 ⇔ A⃗ ⊥ B⃗",
+    "level": 25,
+    "why": "The dot product is zero if and only if two non-zero vectors are perpendicular."
+   },
+   "level": 25,
+   "level_reason": "Key test for perpendicularity in JEE mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-007.f1",
+     "text": "AxBx + AyBy + AzBz = 0",
+     "peek": "sum of the products of their corresponding components (Ax Bx + Ay By + Az Bz) equals zero.",
+     "level": 30,
+     "level_reason": "Coordinate test for orthogonality.",
+     "type": "condition",
+     "source_quote": "sum of the products of their corresponding components (Ax Bx + Ay By + Az Bz) equals zero.",
+     "source_card_id": "wc-phy11-weap-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-007.f2",
+     "text": "Does not force A=0 or B=0",
+     "peek": "Assuming A.B = 0 forces one vector to be zero; in fact both can be large and simply perpendicular.",
+     "level": 40,
+     "level_reason": "Addresses a common logical misconception.",
+     "type": "consequence",
+     "source_quote": "Assuming A.B = 0 forces one vector to be zero; in fact both can be large and simply perpendicular.",
+     "source_card_id": "wc-phy11-weap-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-007"
+   ],
+   "source_quotes": [
+    "sum of the products of their corresponding components (Ax Bx + Ay By + Az Bz) equals zero.",
+    "Assuming A.B = 0 forces one vector to be zero; in fact both can be large and simply perpendicular."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The dot product is zero if and only if two non-zero vectors are perpendicular."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-017",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Energy Mag­ni­tudes",
+    "level": 25,
+    "why": "Gives physical intuition for Joules across atomic to galactic scales."
+   },
+   "level": 25,
+   "level_reason": "Building physical intuition for the Joule as a unit.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-017.f1",
+     "text": "Atom: ~10⁻²¹ J",
+     "peek": "The typical kinetic energy order of magnitude for an atom is about 10⁻²¹ Joules.",
+     "level": 30,
+     "level_reason": "Microscopic energy scale comparison.",
+     "type": "value",
+     "source_quote": "Remember typical exponents: atom ~10⁻²¹ J",
+     "source_card_id": "wc-phy11-weap-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-017.f2",
+     "text": "Rain­drop: ~10⁻⁴ J",
+     "peek": "A typical falling raindrop at terminal velocity possesses a tiny energy of about 10⁻⁴ Joules.",
+     "level": 25,
+     "level_reason": "Macroscopic low-energy examples.",
+     "type": "value",
+     "source_quote": "raindrop ~10⁻⁴ J, person running ~10² J, car ~10⁵ J.",
+     "source_card_id": "wc-phy11-weap-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-017.f3",
+     "text": "Moving car: 10⁵ J",
+     "peek": "A car traveling has a kinetic energy magnitude on the order of 10⁵ Joules.",
+     "level": 15,
+     "level_reason": "Everyday macroscopic energy benchmark.",
+     "type": "value",
+     "source_quote": "a car traveling has a kinetic energy of 10⁵ J.",
+     "source_card_id": "wc-phy11-weap-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-017.f4",
+     "text": "Moon orbit: 10²⁸ J",
+     "peek": "Large-scale phenomena like the orbital motion of the moon involve energies on the order of 10²⁸ J.",
+     "level": 35,
+     "level_reason": "Astronomical energy scales.",
+     "type": "value",
+     "source_quote": "orbital motion of the moon involve energies on the order of 10²⁸ J.",
+     "source_card_id": "wc-phy11-weap-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-017"
+   ],
+   "source_quotes": [
+    "Remember typical exponents: atom ~10⁻²¹ J",
+    "raindrop ~10⁻⁴ J, person running ~10² J, car ~10⁵ J.",
+    "a car traveling has a kinetic energy of 10⁵ J.",
+    "orbital motion of the moon involve energies on the order of 10²⁸ J."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Gives physical intuition for Joules across atomic to galactic scales."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-018",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vf = vi √(Kf/(Ki))",
+    "level": 48,
+    "why": "Calculates speed reduction based on energy loss in impacts."
+   },
+   "level": 48,
+   "level_reason": "Explains non-linear speed-energy relationships commonly tested in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-018.f1",
+     "text": "v ∝ √K",
+     "peek": "Speed is proportional to the square root of kinetic energy, leading to non-linear reduction.",
+     "level": 45,
+     "level_reason": "Applying square root dependence to find final velocities.",
+     "type": "consequence",
+     "source_quote": "speed is proportional to the square root of kinetic energy.",
+     "source_card_id": "wc-phy11-weap-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid proportionality takeaway."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-018.f2",
+     "text": "Not a linear re­duc­tion",
+     "peek": "A 90% loss in kinetic energy does not result in a 90% loss in speed.",
+     "level": 50,
+     "level_reason": "Critical understanding for ballistics and stopping distances.",
+     "type": "consequence",
+     "source_quote": "speed reduction is not linear with the energy loss.",
+     "source_card_id": "wc-phy11-weap-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches non-linear nature."
+     }
+    }
+   ],
+   "lookalike_key": "ke-scaling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-018"
+   ],
+   "source_quotes": [
+    "speed is proportional to the square root of kinetic energy.",
+    "speed reduction is not linear with the energy loss."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates speed reduction based on energy loss in impacts."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-021",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Riemann Sum for Work",
+    "level": 50,
+    "why": "Defines integration as the limit of rectangular area summations."
+   },
+   "level": 50,
+   "level_reason": "Conceptual mathematical foundation of work in physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-021.f1",
+     "text": "Approx: ΣF(x)Δx",
+     "peek": "The sum of vertical rectangular areas provides an estimate of work.",
+     "level": 35,
+     "level_reason": "Discrete approximation concept.",
+     "type": "other",
+     "source_quote": "The sum of these rectangular areas, ΣF(x)Δx, gives an estimate of the work.",
+     "source_card_id": "wc-phy11-weap-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the approximation sum."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-021.f2",
+     "text": "Exact as Δx → 0",
+     "peek": "As the rectangle width approaches zero, the approximation becomes the exact integral.",
+     "level": 55,
+     "level_reason": "Formal limit definition of work.",
+     "type": "condition",
+     "source_quote": "approximation of work that becomes exact as Δx → 0.",
+     "source_card_id": "wc-phy11-weap-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the exact limit condition."
+     }
+    }
+   ],
+   "lookalike_key": "variable-work",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-021"
+   ],
+   "source_quotes": [
+    "The sum of these rectangular areas, ΣF(x)Δx, gives an estimate of the work.",
+    "approximation of work that becomes exact as Δx → 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines integration as the limit of rectangular area summations."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-025",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Con­ser­va­tive Force",
+    "level": 45,
+    "why": "Distinguishes forces where work is independent of the path taken."
+   },
+   "level": 45,
+   "level_reason": "Foundational criteria for the Law of Conservation of Energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-025.f1",
+     "text": "W is path in­de­pen­dent",
+     "peek": "Work done between two points depends only on the start and end positions.",
+     "level": 40,
+     "level_reason": "Fundamental definition of conservative systems.",
+     "type": "condition",
+     "source_quote": "work done by it on an object moving between two points is independent of the path taken.",
+     "source_card_id": "wc-phy11-weap-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core property of conservative force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-025.f2",
+     "text": "W = 0 for closed loop",
+     "peek": "The work done by a conservative force over any path returning to the start is zero.",
+     "level": 50,
+     "level_reason": "Testable property of conservative fields.",
+     "type": "consequence",
+     "source_quote": "work done by a conservative force over any closed loop (returning to the start) is exactly zero.",
+     "source_card_id": "wc-phy11-weap-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core property of conservative force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-025.f3",
+     "text": "Friction is non-con­ser­va­tive",
+     "peek": "Friction work depends on total path length, making it non-conservative.",
+     "level": 35,
+     "level_reason": "Common counter-example used in conceptual questions.",
+     "type": "example",
+     "source_quote": "friction work equals force times total path length, so it is path dependent.",
+     "source_card_id": "wc-phy11-weap-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important counter-example."
+     }
+    }
+   ],
+   "lookalike_key": "potential-force",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-025"
+   ],
+   "source_quotes": [
+    "work done by it on an object moving between two points is independent of the path taken.",
+    "work done by a conservative force over any closed loop (returning to the start) is exactly zero.",
+    "friction work equals force times total path length, so it is path dependent."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes forces where work is independent of the path taken."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-026",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ki + Vi = Kf + Vf",
+    "level": 20,
+    "why": "Governs systems where mechanical energy is conserved, relating initial and final states without time."
+   },
+   "level": 20,
+   "level_reason": "Core mechanics principle taught early in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-026.f1",
+     "text": "Needs con­ser­va­tive forces",
+     "peek": "Mechanical energy is conserved only if work is done solely by conservative forces.",
+     "level": 15,
+     "level_reason": "Foundation of energy conservation principles.",
+     "type": "condition",
+     "source_quote": "sum of kinetic and potential energy is invariant over time if work is done solely by conservative forces",
+     "source_card_id": "wc-phy11-weap-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the necessary condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-026.f2",
+     "text": "Friction → heat loss",
+     "peek": "Non-conservative forces like friction convert mechanical energy into heat.",
+     "level": 40,
+     "level_reason": "Identifies the limit where the conservation law fails.",
+     "type": "other",
+     "source_quote": "non-conservative forces like friction or air resistance act, some mechanical energy is converted into heat",
+     "source_card_id": "wc-phy11-weap-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches consequence of friction."
+     }
+    }
+   ],
+   "lookalike_key": "mechanical-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-026"
+   ],
+   "source_quotes": [
+    "sum of kinetic and potential energy is invariant over time if work is done solely by conservative forces",
+    "non-conservative forces like friction or air resistance act, some mechanical energy is converted into heat"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Governs systems where mechanical energy is conserved, relating initial and final states without time."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-028",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vf = √(2gH)",
+    "level": 15,
+    "why": "Calculates impact velocity for an object dropped from height H in a vacuum."
+   },
+   "level": 15,
+   "level_reason": "Standard application of energy conservation in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-028.f1",
+     "text": "E = mgH at release",
+     "peek": "At the starting point (velocity zero), the total energy is purely potential.",
+     "level": 10,
+     "level_reason": "Basic definition of gravitational potential energy.",
+     "type": "value",
+     "source_quote": "At the release point, its velocity is zero, so its energy is purely potential: E = mgH",
+     "source_card_id": "wc-phy11-weap-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-028.f2",
+     "text": "mgΔh = ½mΔv²",
+     "peek": "The loss in potential energy equals the gain in kinetic energy during the fall.",
+     "level": 20,
+     "level_reason": "Applying energy conservation to change in state.",
+     "type": "other",
+     "source_quote": "The loss in potential energy (mgΔh) always equals the gain in kinetic energy (½mΔv²) for any falling object.",
+     "source_card_id": "wc-phy11-weap-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "free-fall",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-028"
+   ],
+   "source_quotes": [
+    "At the release point, its velocity is zero, so its energy is purely potential: E = mgH",
+    "The loss in potential energy (mgΔh) always equals the gain in kinetic energy (½mΔv²) for any falling object."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates impact velocity for an object dropped from height H in a vacuum."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-049",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Pavg = mgh/t",
+    "level": 30,
+    "why": "Calculates the power required for vertical movement against gravity."
+   },
+   "level": 30,
+   "level_reason": "Applied mechanics problem involving work, energy, and time.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-049.f1",
+     "text": "Power ∝ 1/t for fixed work",
+     "peek": "For a constant climb, power is inversely proportional to the time taken.",
+     "level": 30,
+     "level_reason": "Important proportionality for comparing efficiency/fitness.",
+     "type": "consequence",
+     "source_quote": "the ratio of their powers is inversely proportional to their times.",
+     "source_card_id": "wc-phy11-weap-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-049.f2",
+     "text": "Depends on load and time",
+     "peek": "Power output depends on both the work (load) and the time taken.",
+     "level": 25,
+     "level_reason": "Addresses the trap of ignoring mass or time.",
+     "type": "condition",
+     "source_quote": "power depends on both the work (load) and the time taken.",
+     "source_card_id": "wc-phy11-weap-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-049"
+   ],
+   "source_quotes": [
+    "the ratio of their powers is inversely proportional to their times.",
+    "power depends on both the work (load) and the time taken."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the power required for vertical movement against gravity."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-052",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔK = Kf − Ki ≤ 0",
+    "level": 35,
+    "why": "Quantifies the reduction in kinetic energy during real-world collisions."
+   },
+   "level": 35,
+   "level_reason": "Fundamental understanding of energy dissipation in non-ideal systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-052.f1",
+     "text": "Total energy is con­served",
+     "peek": "While K decreases, the total energy of the universe is always conserved.",
+     "level": 15,
+     "level_reason": "Basic conservation law context.",
+     "type": "condition",
+     "source_quote": "While total energy is always conserved in the universe, the kinetic energy of a colliding system often decreases.",
+     "source_card_id": "wc-phy11-weap-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Contrasts kinetic energy loss with total energy conservation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-052.f2",
+     "text": "Lost to heat or sound",
+     "peek": "K is converted into non-mechanical forms like thermal or acoustic energy.",
+     "level": 25,
+     "level_reason": "Explains where 'lost' energy goes.",
+     "type": "consequence",
+     "source_quote": "a portion is converted into non-mechanical forms like thermal energy or acoustic energy.",
+     "source_card_id": "wc-phy11-weap-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains where the lost kinetic energy goes"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-052.f3",
+     "text": "K not constant during impact",
+     "peek": "Even in elastic collisions, K varies during the actual time of contact.",
+     "level": 60,
+     "level_reason": "Subtle point about energy state during the interaction period.",
+     "type": "condition",
+     "source_quote": "Even in an elastic collision, kinetic energy is not constant during the actual time of contact",
+     "source_card_id": "wc-phy11-weap-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains kinetic energy behavior during the collision process"
+     }
+    }
+   ],
+   "lookalike_key": "collision-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-052"
+   ],
+   "source_quotes": [
+    "While total energy is always conserved in the universe, the kinetic energy of a colliding system often decreases.",
+    "a portion is converted into non-mechanical forms like thermal energy or acoustic energy.",
+    "Even in an elastic collision, kinetic energy is not constant during the actual time of contact"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the reduction in kinetic energy during real-world collisions."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-055",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Kf < Ki",
+    "level": 40,
+    "why": "The characteristic inequality for all inelastic collisions."
+   },
+   "level": 40,
+   "level_reason": "Intermediate collision physics involving non-ideal energy states.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-055.f1",
+     "text": "p⃗ is still con­served",
+     "peek": "Total linear momentum is conserved because impulsive forces are internal.",
+     "level": 25,
+     "level_reason": "Key distinction: momentum is safe even if K is lost.",
+     "type": "condition",
+     "source_quote": "The total linear momentum is still conserved because the impulsive forces are internal.",
+     "source_card_id": "wc-phy11-weap-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies momentum holds despite kinetic energy loss"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-055.f2",
+     "text": "Requires e factor",
+     "peek": "Solving needs more info like the coefficient of restitution.",
+     "level": 50,
+     "level_reason": "Addresses the limitation of momentum-only equations.",
+     "type": "condition",
+     "source_quote": "one usually needs more information, such as the coefficient of restitution",
+     "source_card_id": "wc-phy11-weap-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States additional information needed to solve"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-055.f3",
+     "text": "Loss is internal work",
+     "peek": "K is lost to internal work or disordered microscopic motion (heat).",
+     "level": 35,
+     "level_reason": "Explains the physics of the energy loss.",
+     "type": "cause",
+     "source_quote": "where some kinetic energy is lost to internal work, but the bodies do not necessarily stick together.",
+     "source_card_id": "wc-phy11-weap-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides physical mechanism for the energy loss"
+     }
+    }
+   ],
+   "lookalike_key": "collision-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-055"
+   ],
+   "source_quotes": [
+    "The total linear momentum is still conserved because the impulsive forces are internal.",
+    "one usually needs more information, such as the coefficient of restitution",
+    "where some kinetic energy is lost to internal work, but the bodies do not necessarily stick together."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The characteristic inequality for all inelastic collisions."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-056",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vf = m₁/(m₁ + m₂) v₁ᵢ",
+    "level": 35,
+    "why": "Determines the velocity after a perfectly inelastic (sticking) collision."
+   },
+   "level": 35,
+   "level_reason": "Standard formula for completely inelastic collisions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-056.f1",
+     "text": "Sticking → same vf",
+     "peek": "Upon impact, the bodies couple together and move with a common velocity.",
+     "level": 20,
+     "level_reason": "Defines the condition for this specific formula.",
+     "type": "condition",
+     "source_quote": "Upon impact, they couple together. By the principle of conservation of linear momentum",
+     "source_card_id": "wc-phy11-weap-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the condition for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-056.f2",
+     "text": "Mass ↑ implies speed ↓",
+     "peek": "Because the total mass increases, the speed must decrease for constant momentum.",
+     "level": 30,
+     "level_reason": "Qualitative understanding of momentum conservation.",
+     "type": "consequence",
+     "source_quote": "Because the mass increases, the speed must decrease to keep momentum constant.",
+     "source_card_id": "wc-phy11-weap-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides physical intuition for the ratio"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-056.f3",
+     "text": "De­nom­i­na­tor is total mass",
+     "peek": "The total mass is m1 + m2, not just the stationary mass.",
+     "level": 40,
+     "level_reason": "Addresses a common calculation error.",
+     "type": "other",
+     "source_quote": "the initial momentum m1v1i must equal the final momentum (m1 + m2)vf.",
+     "source_card_id": "wc-phy11-weap-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Points out a key structural feature of the equation"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-weap-v3-028",
+      "correction": "The moving object is part of the final mass; use (m1 + m2)."
+     }
+    }
+   ],
+   "lookalike_key": "plastic-collision",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-056"
+   ],
+   "source_quotes": [
+    "Upon impact, they couple together. By the principle of conservation of linear momentum",
+    "Because the mass increases, the speed must decrease to keep momentum constant.",
+    "the initial momentum m1v1i must equal the final momentum (m1 + m2)vf."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the velocity after a perfectly inelastic (sticking) collision."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-057",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔK = [m₁m₂/2(m₁ + m₂)] v₁ᵢ²",
+    "level": 55,
+    "why": "Calculates the exact energy lost when two masses stick after collision."
+   },
+   "level": 55,
+   "level_reason": "Specific derivation for energy loss in sticking collisions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-057.f1",
+     "text": "Loss is always positive",
+     "peek": "The difference Ki - Kf is always positive in a sticking collision.",
+     "level": 25,
+     "level_reason": "Confirms energy is always lost in this case.",
+     "type": "condition",
+     "source_quote": "the loss in kinetic energy ΔK = Ki - Kf is always positive.",
+     "source_card_id": "wc-phy11-weap-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a strict sign rule for the quantity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-057.f2",
+     "text": "Depends on reduced mass",
+     "peek": "The energy loss depends on the reduced mass effect of the system.",
+     "level": 65,
+     "level_reason": "Connects to a higher-level concept (reduced mass).",
+     "type": "cause",
+     "source_quote": "we find that ΔK depends on the reduced mass effect.",
+     "source_card_id": "wc-phy11-weap-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the physical significance of the mass term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-057.f3",
+     "text": "m₁ = m₂ → 50% K lost",
+     "peek": "If masses are equal and one is at rest, exactly half the K is lost.",
+     "level": 45,
+     "level_reason": "Useful and commonly asked numerical shortcut.",
+     "type": "value",
+     "source_quote": "If m1 = m2 in a completely inelastic collision with one at rest, exactly half the kinetic energy is lost.",
+     "source_card_id": "wc-phy11-weap-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful specific case of the formula"
+     }
+    }
+   ],
+   "lookalike_key": "plastic-collision",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-057"
+   ],
+   "source_quotes": [
+    "the loss in kinetic energy ΔK = Ki - Kf is always positive.",
+    "we find that ΔK depends on the reduced mass effect.",
+    "If m1 = m2 in a completely inelastic collision with one at rest, exactly half the kinetic energy is lost."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the exact energy lost when two masses stick after collision."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-058",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v₁ᵢ − v₂ᵢ = v2f − v1f",
+    "level": 45,
+    "why": "Relates the relative speeds before and after an elastic collision."
+   },
+   "level": 45,
+   "level_reason": "Essential problem-solving tool for elastic collisions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-058.f1",
+     "text": "Ap­proach = Sep­a­ra­tion",
+     "peek": "The velocity of approach equals the velocity of separation in 1D.",
+     "level": 30,
+     "level_reason": "Standard 1D elastic collision shortcut.",
+     "type": "other",
+     "source_quote": "the 'velocity of approach' equals the 'velocity of separation'.",
+     "source_card_id": "wc-phy11-weap-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly translates the formula into words"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-058.f2",
+     "text": "Specific to 1D elastic",
+     "peek": "Holds only for perfectly elastic 1D collisions between point masses.",
+     "level": 40,
+     "level_reason": "Defines the strict limits of this useful identity.",
+     "type": "condition",
+     "source_quote": "This holds only for 1D perfectly elastic collisions between point-like masses.",
+     "source_card_id": "wc-phy11-weap-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the strict conditions for the anchor"
+     }
+    }
+   ],
+   "lookalike_key": "elasticity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-058"
+   ],
+   "source_quotes": [
+    "the 'velocity of approach' equals the 'velocity of separation'.",
+    "This holds only for 1D perfectly elastic collisions between point-like masses."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the relative speeds before and after an elastic collision."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-062",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Σ p⃗i = Σ p⃗f",
+    "level": 30,
+    "why": "The fundamental vector requirement for solving collisions in 2D or 3D planes."
+   },
+   "level": 30,
+   "level_reason": "Basic vector physics for 2D problem solving.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-062.f1",
+     "text": "Σ pix = Σ pfx",
+     "peek": "Total initial momentum in the x-direction equals the total final momentum in the x-direction.",
+     "level": 30,
+     "level_reason": "Component-wise application of momentum conservation.",
+     "type": "consequence",
+     "source_quote": "initial momentum components in the x-direction equals the final sum in the x-direction",
+     "source_card_id": "wc-phy11-weap-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Component form of the vector anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-062.f2",
+     "text": "Σ piy = Σ pfy",
+     "peek": "Total initial momentum in the y-direction equals the total final momentum in the y-direction.",
+     "level": 30,
+     "level_reason": "Component-wise application of momentum conservation.",
+     "type": "consequence",
+     "source_quote": "similarly for the y-direction. If a mass m₁ hits a stationary m₂",
+     "source_card_id": "wc-phy11-weap-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Component form of the vector anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-062.f3",
+     "text": "Applies to all col­li­sions",
+     "peek": "Momentum equations apply to all collisions, whether elastic or inelastic.",
+     "level": 25,
+     "level_reason": "Differentiates momentum conservation from energy conservation.",
+     "type": "condition",
+     "source_quote": "These equations apply to all collisions, elastic or inelastic",
+     "source_card_id": "wc-phy11-weap-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies scope of the anchor"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-062"
+   ],
+   "source_quotes": [
+    "initial momentum components in the x-direction equals the final sum in the x-direction",
+    "similarly for the y-direction. If a mass m₁ hits a stationary m₂",
+    "These equations apply to all collisions, elastic or inelastic"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The fundamental vector requirement for solving collisions in 2D or 3D planes."
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-063",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "θ₁ + θ₂ = 90°",
+    "level": 50,
+    "why": "Predicts the scattering geometry of identical particles like billiard balls."
+   },
+   "level": 50,
+   "level_reason": "Specific geometric consequence of conservation laws in 2D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-063.f1",
+     "text": "m₁ = m₂",
+     "peek": "The masses must be equal for the 90° scattering rule to apply.",
+     "level": 40,
+     "level_reason": "Constraint on mass identity.",
+     "type": "condition",
+     "source_quote": "unique to equal masses and perfectly elastic conditions",
+     "source_card_id": "wc-phy11-weap-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Required condition for the 90 degree rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-063.f2",
+     "text": "m₂ must be at rest",
+     "peek": "The target mass must be initially stationary for the perpendicular result.",
+     "level": 45,
+     "level_reason": "Constraint on initial state.",
+     "type": "condition",
+     "source_quote": "where m₂ is initially at rest",
+     "source_card_id": "wc-phy11-weap-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Required condition for the 90 degree rule"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-weap-v3-062",
+      "correction": "The 90° scattering angle specifically requires the target mass to be initially at rest."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-063.f3",
+     "text": "v⃗1f · v⃗2f = 0",
+     "peek": "The dot product of final velocities is zero, implying they are perpendicular.",
+     "level": 55,
+     "level_reason": "Mathematical derivation from energy and momentum squaring.",
+     "type": "consequence",
+     "source_quote": "Comparing these two results, the dot product v₁f · v₂f must be zero",
+     "source_card_id": "wc-phy11-weap-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mathematical equivalent of the angle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-weap-v3-063.f4",
+     "text": "Requires elastic collision",
+     "peek": "The 90° rule fails if the collision is inelastic.",
+     "level": 40,
+     "level_reason": "Dependence on kinetic energy conservation.",
+     "type": "condition",
+     "source_quote": "rule is unique to equal masses and perfectly elastic conditions",
+     "source_card_id": "wc-phy11-weap-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Required condition for the 90 degree rule"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-weap-v3-063"
+   ],
+   "source_quotes": [
+    "unique to equal masses and perfectly elastic conditions",
+    "where m₂ is initially at rest",
+    "Comparing these two results, the dot product v₁f · v₂f must be zero",
+    "rule is unique to equal masses and perfectly elastic conditions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Predicts the scattering geometry of identical particles like billiard balls."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-b26aa798ec5b",
+  "at": "2026-12-21T08:37:18.410999+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 17,
+  "imported": 17,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-work-energy-and-power",
+    "set_count": 41,
+    "content_ceiling": 70,
+    "content_hash": "sha256:f31572c5f488d0deb0847b066a32019caa16b1d7600e7f9694f902ef55fcd8d8"
+   }
+  ],
+  "status": "ok"
+ }
+}

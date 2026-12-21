@@ -1,0 +1,152 @@
+{
+"specs": {
+"The conversion of Fe2+ to Fe3+ involves a transition from d6 to d5 configuration": {
+"family": "boxes",
+"Z": 26,
+"caption": "Fe2+ (d6) to Fe3+ (d5) electronic configuration"
+},
+"Eu2+ is stable because it achieves a half-filled f7 electronic configuration": {
+"family": "boxes",
+"Z": 63,
+"caption": "Half-filled 4f7 configuration of Eu2+"
+},
+"Lutetium (Z=71): [Xe] 4f14 5d1 6s2; Lutetium(III) ion: [Xe] 4f14": {
+"family": "boxes",
+"Z": 71,
+"caption": "Electronic configuration of Lu (Z=71) and Lu3+"
+},
+"The Mn2+ and Fe3+ ions both possess a stable half-filled d5 electronic configuration": {
+"family": "boxes",
+"Z": 25,
+"caption": "Stable d5 configuration in Mn2+ and Fe3+ ions"
+},
+"Chromium: ΔaH° 398, ΔiH1° 653, ΔiH2° 1592, ΔhydH° -1925 kJ/mol, E° -0.90V": {
+"family": "dtrend",
+"property": "e0",
+"highlight": [
+"Cr"
+],
+"caption": "Standard electrode potential E° for Chromium"
+},
+"Iron: ΔaH° 418, ΔiH1° 762, ΔiH2° 1561, ΔhydH° -1998 kJ/mol, E° -0.44V": {
+"family": "dtrend",
+"property": "e0",
+"highlight": [
+"Fe"
+],
+"caption": "Standard electrode potential E° for Iron"
+},
+"Oxidizing power increases in the following order: VO2+ < Cr2O7 2- < MnO4-": {
+"family": "graph",
+"x": {
+"label": "Oxidant",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "E° (V)",
+"min": 0,
+"max": 2
+},
+"bars": [
+{
+"x": 1,
+"y": 1.0,
+"label": "V(V)"
+},
+{
+"x": 2,
+"y": 1.33,
+"label": "Cr(VI)"
+},
+{
+"x": 3,
+"y": 1.51,
+"label": "Mn(VII)"
+}
+],
+"caption": "Relative oxidizing power of transition metal oxo-ions"
+}
+},
+"report": {
+"template_planned": 21,
+"spec_written": 19,
+"code_ok": 17,
+"judged_ok": 7,
+"ideas": 32,
+"template_coverage_after": 0.219
+},
+"why": {
+"Vanadium(V) exists as VF5; other halides hydrolyze to oxohalides like VOX3": "Shows V=+2 instead of V=+5 in VOCl3.",
+"Ferrates(VI) [FeO4]2- form in alkaline media but decompose into Fe2O3 and oxygen": "Fails to show decomposition reaction of ferrate(VI).",
+"Tetrahedral [MO4]n- ions are formed by V(V), Cr(VI), Mn(V), Mn(VI), and Mn(VII)": "Shows only CrO4 instead of all MO4 ions.",
+"Stable halides of Ti and V: TiX4, TiX3, TiX2; VF5, VX4, VX3, VX2": "Shows only TiCl4 instead of all stable Ti/V halides.",
+"Stable halides of Cr include CrF6, CrF5, and CrX4 to CrX2": "Shows Cr=+6 instead of +6 for CrF6 correctly, but lacks other halides.",
+"Stable halides of Mn include MnF4, MnF3, and MnX2 (X=F-I)": "Only shows oxidation state calculation, missing full halide list.",
+"Stable halides of Fe: FeX3 (F, Cl, Br) and FeX2 (F, Cl, Br, I)": "Only shows oxidation state calculation, missing full halide list.",
+"Stable halides of Co and Ni: CoF3, CoX2 (F-I), and NiX2 (F-I)": "Only shows oxidation state calculation, missing full halide list.",
+"Stable halides of Cu and Zn: CuX2 (F, Cl), CuX (Cl, Br, I), ZnX2": "Only shows oxidation state calculation, missing full halide list."
+},
+"figplan": {
+"The standard electrode potential (E°) for the Mn2+/Mn couple is -1.2 V": "graph",
+"The standard electrode potential (E°) for the Fe2+/Fe couple is -0.4 V": "graph",
+"In aqueous solution, Ti3+, V3+, Mn2+, Fe3+, and Co2+ ions are colored": "photo:colored aqueous ions",
+"The conversion of Fe2+ to Fe3+ involves a transition from d6 to d5 configuration": "boxes",
+"The spin-only magnetic moment of K4[Mn(CN)6] is calculated as 2.2 BM": "magmoment",
+"The spin-only magnetic moment of the [Fe(H2O)6]2+ complex is 5.3 BM": "magmoment",
+"The spin-only magnetic moment of the K2[MnCl4] complex is 5.9 BM": "magmoment",
+"5f electrons are more effectively shielded from nuclear charge compared to 4f electrons": "concept",
+"The E° value for the Ce4+/Ce3+ couple is +1.74 V, making it an oxidant": "concept",
+"Eu2+ is stable because it achieves a half-filled f7 electronic configuration": "boxes",
+"Lutetium (Z=71): [Xe] 4f14 5d1 6s2; Lutetium(III) ion: [Xe] 4f14": "boxes",
+"Manganese(VI) disproportionates in acid: 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O": "concept",
+"Mn2O7 produces HMnO4 while CrO3 produces H2Cr4 and H2Cr2O7 when reacted with water": "photo:acidic oxide hydration",
+"Chromite ore fusion: 4 FeCr2O4 + 8 Na2CO3 + 7 O2 → 8 Na2CrO4 + 2 Fe2O3 + 8 CO2": "photo:chromite fusion reaction",
+"Ionic radii vs atomic number graphs for Ln3+ and specific Ln2+/4+ ions show lanthanoid contraction": "graph",
+"Niobium (Nb) metal exists in a body-centered cubic (bcc) lattice structure": "photo:niobium bcc lattice",
+"Molybdenum (Mo) metal exists in a body-centered cubic (bcc) lattice structure": "photo:molybdenum bcc lattice",
+"Technetium (Tc) metal exists in a hexagonal close-packed (hcp) lattice structure": "photo:technetium hcp lattice",
+"Ruthenium (Ru) metal exists in a hexagonal close-packed (hcp) lattice structure": "photo:ruthenium hcp lattice",
+"Rhodium (Rh) metal exists in a cubic close-packed (ccp) lattice structure": "photo:rhodium ccp lattice",
+"Palladium (Pd) metal exists in a cubic close-packed (ccp) lattice structure": "photo:palladium ccp lattice",
+"Silver (Ag) metal exists in a cubic close-packed (ccp) lattice structure": "photo:silver ccp lattice",
+"Lanthanum (La) metal exists in a hexagonal close-packed (hcp) lattice structure": "photo:lanthanum hcp lattice",
+"Tantalum (Ta) metal exists in a body-centered cubic (bcc) lattice structure": "photo:tantalum bcc lattice",
+"Tungsten (W) metal exists in a body-centered cubic (bcc) lattice structure": "photo:tungsten bcc lattice",
+"Rhenium (Re) metal exists in a hexagonal close-packed (hcp) lattice structure": "photo:rhenium hcp lattice",
+"Osmium (Os) metal exists in a hexagonal close-packed (hcp) lattice structure": "photo:osmium hcp lattice",
+"Iridium (Ir) metal exists in a cubic close-packed (ccp) lattice structure": "photo:iridium ccp lattice",
+"Platinum (Pt) metal exists in a cubic close-packed (ccp) lattice structure": "photo:platinum ccp lattice",
+"Gold (Au) metal exists in a cubic close-packed (ccp) lattice structure": "photo:gold ccp lattice",
+"Ti: Density 4.1 g cm-3; Enthalpy of atomisation (ΔaH°) 473 kJ mol-1": "dtrend",
+"V: Density 6.07 g cm-3; Enthalpy of atomisation (ΔaH°) 515 kJ mol-1": "dtrend",
+"Fe: Density 7.8 g cm-3; Enthalpy of atomisation (ΔaH°) 416 kJ mol-1": "dtrend",
+"Ni: Density 8.9 g cm-3; Enthalpy of atomisation (ΔaH°) 430 kJ mol-1": "dtrend",
+"Cu: Density 8.9 g cm-3; Enthalpy of atomisation (ΔaH°) 339 kJ mol-1": "dtrend",
+"Zn: Density 7.1 g cm-3; Enthalpy of atomisation (ΔaH°) 126 kJ mol-1": "dtrend",
+"The Mn2+ and Fe3+ ions both possess a stable half-filled d5 electronic configuration": "boxes",
+"Titanium: ΔaH° 469, ΔiH1° 656, ΔiH2° 1309, ΔhydH° -1866 kJ/mol, E° -1.63V": "concept",
+"Chromium: ΔaH° 398, ΔiH1° 653, ΔiH2° 1592, ΔhydH° -1925 kJ/mol, E° -0.90V": "dtrend",
+"Iron: ΔaH° 418, ΔiH1° 762, ΔiH2° 1561, ΔhydH° -1998 kJ/mol, E° -0.44V": "dtrend",
+"Zinc: ΔaH° 130, ΔiH1° 906, ΔiH2° 1734, ΔhydH° -2059 kJ/mol, E° -0.76V": "concept",
+"The +7 oxidation state of manganese is stabilized in MnO3F, not simple halides": "photo:permangyl fluoride",
+"Beyond Manganese, only FeX3 and CoF3 are found as stable transition metal trihalides": "concept",
+"Vanadium(V) exists as VF5; other halides hydrolyze to oxohalides like VOX3": "concept",
+"Transition metal fluorides in low oxidation states, such as VX2, are generally unstable": "concept",
+"Divalent copper (Cu II) forms all halides except for the iodide": "photo:copper halides",
+"Cu2+ oxidizes I- to I2 via the reaction: 2Cu2+ + 4I- -> Cu2I2(s) + I2": "concept",
+"Ferrates(VI) [FeO4]2- form in alkaline media but decompose into Fe2O3 and oxygen": "concept",
+"In covalent Mn2O7, Mn is tetrahedrally coordinated with oxygen, including a Mn–O–Mn bridge": "photo:manganese heptoxide model",
+"Tetrahedral [MO4]n- ions are formed by V(V), Cr(VI), Mn(V), Mn(VI), and Mn(VII)": "concept",
+"Stable halides of Ti and V: TiX4, TiX3, TiX2; VF5, VX4, VX3, VX2": "concept",
+"Stable halides of Cr include CrF6, CrF5, and CrX4 to CrX2": "concept",
+"Stable halides of Mn include MnF4, MnF3, and MnX2 (X=F-I)": "concept",
+"Stable halides of Fe: FeX3 (F, Cl, Br) and FeX2 (F, Cl, Br, I)": "concept",
+"Stable halides of Co and Ni: CoF3, CoX2 (F-I), and NiX2 (F-I)": "concept",
+"Stable halides of Cu and Zn: CuX2 (F, Cl), CuX (Cl, Br, I), ZnX2": "concept",
+"Oxidizing power increases in the following order: VO2+ < Cr2O7 2- < MnO4-": "graph",
+"Titanium and vanadium are chemically passive towards dilute non-oxidizing acids at room temperature": "photo:metal in acid",
+"Standard electrode potentials (M2+ to M) for 3d elements show specific observed vs calculated trends": "graph",
+"The metals Ti2+, V2+, and Cr2+ are strong enough reductants to liberate hydrogen from dilute acids": "photo:hydrogen gas evolution"
+}
+}

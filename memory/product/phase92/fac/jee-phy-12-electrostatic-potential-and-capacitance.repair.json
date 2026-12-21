@@ -1,0 +1,4471 @@
+{
+ "at": "2026-12-21T08:52:22.185847+00:00",
+ "chapter": "jee-phy-12-electrostatic-potential-and-capacitance",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-electrostatic-potential-and-capacitance",
+  "cards": 111,
+  "clusters": 108,
+  "skipped_by_model": 2,
+  "traps": 5,
+  "traps_verified": 5,
+  "traps_unresolved": 7,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "p⃗ points from −q to +q [this_anchor]: This defines the dipole moment vector itself.",
+   "Point charge: spheres [this_anchor]: Describes surface shape, not gradient",
+   "Uniform E: parallel planes [this_anchor]: Describes surface shape, not gradient",
+   "Work = −ΔU [correct]: External work equals +ΔU; only field work equals -ΔU",
+   "V is constant in bulk [this_anchor]: General property of conductors",
+   "H₂O is polar [this_anchor]: H2O having a permanent dipole does not belong under induced dipole",
+   "Identical C: 50% loss [correct/teaches]: Lacks required condition of one being initially uncharged",
+   "Same Q in series [this_anchor]: Property of series combination, not Q=CV",
+   "K = σ / (σ − σₚ) [teaches]: Pure algebraic rearrangement of anchor",
+   "σₚ = σ(1 − 1/K) [teaches]: Pure algebraic rearrangement of anchor",
+   "K = ε/ε₀ [this_anchor]: Defines K, perfectly matches the existing anchor K = ε/ε₀.",
+   "1 Farad = 1 Coulomb / Volt [this_anchor]: Defines the unit Farad; better suited under the Farad anchor.",
+   "Tiny d → high ca­pac­i­tance [this_anchor]: Describes how to maximize capacitance; better placed under C = ε₀A/d.",
+   "Induced σₚ equals P [this_anchor]: Belongs under the specific formula for induced charge",
+   "Internal field: E = E₀/K [this_anchor]: Belongs under dielectric internal field anchor",
+   "E = σ/ε₀ [this_anchor]: Belongs under the specific formula anchor",
+   "ANCHOR d = 2a cos θ: not recognisable",
+   "ANCHOR ΔV = −E(2a cos θ): not recognisable",
+   "Needs uniform field E [correct]: U = -p·E is valid for point dipoles even in non-uniform fields",
+   "ANCHOR U = (−q² / 4πε₀d)(4 − √2): not recognisable",
+   "ANCHOR V(cen­ter) = 0: not recognisable",
+   "E ⊥ equipo­ten­tial surface [this_anchor]: This is a general rule, better under the specific equipotential anchor.",
+   "W = 0 on same surface [this_anchor]: This is a fundamental property of equipotential surfaces in general.",
+   "E points toward lower V [this_anchor]: Vector direction fits perfectly under the vector gradient anchor.",
+   "W is path in­de­pen­dent [this_anchor]: Path independence is a general property, not specific to point charges"
+  ],
+  "lint_examples": [
+   "Surfaces of rev­o­lu­tion: label_tile",
+   "Simple al­ge­bra­ic sum: label_tile",
+   "dq = ρ dV: ascii_subscript",
+   "ANCHOR W = q(VB − VA) = 0: worked_calc",
+   "Sum of all distinct pairs: label_tile",
+   "Scalar sum of terms: label_tile",
+   "ANCHOR 1 eV = 1.6 × 10⁻¹⁹ J: worked_calc",
+   "Valid for static charges: label_tile",
+   "τ = pE sin θ: ascii_subscript",
+   "τ = pE sin θ: ascii_subscript",
+   "Moved quasi-stat­i­cal­ly: label_tile",
+   "Static con­di­tion needed: label_tile",
+   "Proved by Gauss Law: label_tile",
+   "Ran­dom­ized by heat: label_tile",
+   "Q limited by break­down: label_tile",
+   "Behaves as series ca­pac­i­tors: label_tile",
+   "Simplify from in­ner­most branch: label_tile",
+   "Work done to transfer dq: label_tile",
+   "Fails during break­down: label_tile",
+   "Stored in the electric field: label_tile",
+   "Valid for linear media: label_tile",
+   "Use higher potential plate: label_tile",
+   "Works for any ge­om­e­try: label_tile",
+   "Fails near plate edges: label_tile",
+   "V scales linearly with Q: label_tile",
+   "Used for resonant tuning: label_tile",
+   "1 nF = 10⁻⁹ F: ascii_subscript",
+   "1 nF = 1000 pF: ascii_subscript",
+   "1 cm sphere ≈ 1.1 pF: ascii_subscript",
+   "Drift against E field: label_tile",
+   "q = σ dS: ascii_subscript",
+   "Charge qᵢₙₛᵢ₀ₑ must be 0: broken_subscript",
+   "Fixed back­ground field: label_tile",
+   "ANCHOR 1 TeV = 1.6 × 10⁻⁷ J: worked_calc",
+   "Field E exerts torque: label_tile",
+   "T disrupts align­ment: label_tile",
+   "Chem­i­cal forces matter: label_tile",
+   "Includes mutual energy: label_tile",
+   "Pro­jec­tion along E field: label_tile",
+   "U = −pE cos θ: ascii_subscript",
+   "Energy change as heat: label_tile",
+   "pE >> kT: ascii_subscript",
+   "Main­tains align­ment: label_tile",
+   "U = −pE cos θ: ascii_subscript",
+   "At 60°, U = −0.5 pE: ascii_subscript",
+   "Re­leased as thermal motion: label_tile",
+   "Sum po­ten­tials al­ge­bra­i­cal­ly: label_tile",
+   "Opposite to field lines: label_tile",
+   "W = qV: ascii_subscript",
+   "Fails near speed of light: label_tile",
+   "Con­tin­u­ous current source: label_tile",
+   "Drives charge sep­a­ra­tion: label_tile",
+   "Fails if elec­trolyte dries: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 37,
+   "fact_ascii_subscript": 12,
+   "anchor_worked_calc": 3,
+   "fact_broken_subscript": 1
+  },
+  "reject": {
+   "tile_fit": 6,
+   "under_2_after_gates": 9,
+   "quote_not_verbatim": 7,
+   "under_2_after_lint": 19,
+   "no_source_card": 2,
+   "number_not_in_source": 1,
+   "verifier_this_anchor": 16,
+   "under_2_after_verify": 12,
+   "verifier_correct": 3,
+   "verifier_teaches": 3,
+   "verifier_anchor": 4,
+   "ambiguous_across_anchors": 5,
+   "under_2_after_ambiguity": 2
+  },
+  "trap_sources": {
+   "writer": 4,
+   "card": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-epac-v3-034",
+    "fact": "Work = −ΔU",
+    "quote": "Work = -ΔU. If you go from stable (0°) to any other angle, work is always positive.",
+    "why": "External work equals +ΔU; only field work equals -ΔU"
+   },
+   {
+    "card": "wc-phy12-epac-v3-074",
+    "fact": "Identical C: 50% loss",
+    "quote": "For two identical capacitors (one initially uncharged), the final energy Uf is exactly half of Ui.",
+    "why": "Lacks required condition of one being initially uncharged"
+   },
+   {
+    "card": "wc-phy12-epac-v3-118",
+    "fact": "Needs uniform field E",
+    "quote": "This formula assumes a uniform field.",
+    "why": "U = -p·E is valid for point dipoles even in non-uniform fields"
+   }
+  ],
+  "notation": {
+   "changed": 104,
+   "canon": 1
+  },
+  "cards_already_used": 26,
+  "drafted_sets": 68,
+  "traps_proposed": 8,
+  "verified_sets": 52,
+  "qa": 0,
+  "accepted_sets": 50,
+  "spent": 0.8805,
+  "ai_calls": 25,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-epac-v3-005",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = Q / (4πε₀r)",
+    "level": 15,
+    "why": "Determines the potential sign and magnitude relative to the source charge."
+   },
+   "level": 15,
+   "level_reason": "Initial application of the point charge potential formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-005.f1",
+     "text": "V < 0 if Q is negative",
+     "peek": "Negative potential implies a bound state or attractive field.",
+     "level": 10,
+     "level_reason": "Basic sign convention for point charge potential.",
+     "type": "condition",
+     "source_quote": "For a negative charge, the field naturally attracts the test charge, so the external work is negative.",
+     "source_card_id": "wc-phy12-epac-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the sign convention of the formula's result based on Q."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-005.f2",
+     "text": "V is a scalar quantity",
+     "peek": "Potentials add algebraically with their signs, not as vectors.",
+     "level": 25,
+     "level_reason": "Distinguishes V from the vector electric field E.",
+     "type": "other",
+     "source_quote": "The potential V is a scalar quantity, so we add values algebraically with their signs.",
+     "source_card_id": "wc-phy12-epac-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a fundamental mathematical property of the potential."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-005"
+   ],
+   "source_quotes": [
+    "For a negative charge, the field naturally attracts the test charge, so the external work is negative.",
+    "The potential V is a scalar quantity, so we add values algebraically with their signs."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the potential sign and magnitude relative to the source charge."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-006",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "V vs E Gra­di­ents",
+    "level": 30,
+    "why": "Compares how potential and field strength decay with distance."
+   },
+   "level": 30,
+   "level_reason": "Compares two fundamental radial laws in electrostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-006.f1",
+     "text": "E ∝ 1/r²",
+     "peek": "The electric field obeys an inverse-square law.",
+     "level": 15,
+     "level_reason": "Basic proportionality for electric field.",
+     "type": "value",
+     "source_quote": "The electric field E is a vector representing force per unit charge and obeys an inverse-square law (1/r²).",
+     "source_card_id": "wc-phy12-epac-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Contrasts E gradient with V gradient."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-006.f2",
+     "text": "E-r curve is steeper than V-r",
+     "peek": "Field strength drops faster than potential as distance increases.",
+     "level": 45,
+     "level_reason": "Graphical interpretation of decay rates.",
+     "type": "consequence",
+     "source_quote": "Graphically, the E-r curve is steeper than the V-r curve.",
+     "source_card_id": "wc-phy12-epac-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the visual/graphical consequence of the gradients."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-006"
+   ],
+   "source_quotes": [
+    "The electric field E is a vector representing force per unit charge and obeys an inverse-square law (1/r²).",
+    "Graphically, the E-r curve is steeper than the V-r curve."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Compares how potential and field strength decay with distance."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-007",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Elec­tro­stat­ic Work",
+    "level": 40,
+    "why": "Demonstrates the conservative nature of the electrostatic field."
+   },
+   "level": 40,
+   "level_reason": "Focuses on the energy-work theorem in conservative fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-007.f1",
+     "text": "W is path in­de­pen­dent",
+     "peek": "Work done depends only on the endpoints A and B.",
+     "level": 35,
+     "level_reason": "Defines a conservative field property.",
+     "type": "condition",
+     "source_quote": "Whether the charge follows a straight line, a jagged path, or a complex curve, the total work remains the same.",
+     "source_card_id": "wc-phy12-epac-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a fundamental property of electrostatic work."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-007.f2",
+     "text": "W = 0 for a closed loop",
+     "peek": "Moving a charge back to its starting point results in zero net work.",
+     "level": 50,
+     "level_reason": "Common JEE application of conservative fields.",
+     "type": "consequence",
+     "source_quote": "If a charge is moved in a closed loop (returning to the start), the net work done by the electrostatic field is always zero.",
+     "source_card_id": "wc-phy12-epac-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the consequence of path independence for a closed loop."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-007"
+   ],
+   "source_quotes": [
+    "Whether the charge follows a straight line, a jagged path, or a complex curve, the total work remains the same.",
+    "If a charge is moved in a closed loop (returning to the start), the net work done by the electrostatic field is always zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Demonstrates the conservative nature of the electrostatic field."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-008",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = p⃗ · r̂ / (4πε₀r²)",
+    "level": 50,
+    "why": "Calculates the potential due to an electric dipole at large distances."
+   },
+   "level": 50,
+   "level_reason": "Standard dipole formula including angular and distance dependence.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-008.f1",
+     "text": "V ∝ cos θ",
+     "peek": "Potential depends on the angle between the dipole moment and position vector.",
+     "level": 30,
+     "level_reason": "Angular dependence unique to dipoles.",
+     "type": "value",
+     "source_quote": "The resulting potential is proportional to the dipole moment p = 2qa and cos θ",
+     "source_card_id": "wc-phy12-epac-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the angular dependence of the dipole potential."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-008.f2",
+     "text": "Valid for r >> a",
+     "peek": "The formula is an approximation for large distances compared to dipole size.",
+     "level": 55,
+     "level_reason": "Critical constraint on formula applicability.",
+     "type": "condition",
+     "source_quote": "Using geometry and the binomial expansion for distances r >> a",
+     "source_card_id": "wc-phy12-epac-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the essential validity condition for the approximation."
+     }
+    }
+   ],
+   "lookalike_key": "dipole-v",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-008"
+   ],
+   "source_quotes": [
+    "The resulting potential is proportional to the dipole moment p = 2qa and cos θ",
+    "Using geometry and the binomial expansion for distances r >> a"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the potential due to an electric dipole at large distances."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-014",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Charged Spher­i­cal Shell",
+    "level": 40,
+    "why": "Explains the unique potential behavior inside and outside a shell."
+   },
+   "level": 40,
+   "level_reason": "Classic JEE topic involving shielding and potential plateaus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-014.f1",
+     "text": "V = q / (4πε₀R) for r ≤ R",
+     "peek": "Inside the shell, potential is constant and equals the surface value.",
+     "level": 45,
+     "level_reason": "Crucial distinction from the zero electric field inside.",
+     "type": "value",
+     "source_quote": "the potential at any interior point is exactly equal to the potential at the surface.",
+     "source_card_id": "wc-phy12-epac-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the specific formula for the potential inside."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-014.f2",
+     "text": "Acts as point charge for r ≥ R",
+     "peek": "Outside the shell, the potential follows the 1/r law from the center.",
+     "level": 30,
+     "level_reason": "Standard external behavior.",
+     "type": "consequence",
+     "source_quote": "For any external point (r ≥ R), the electric field is identical to that of a point charge q placed at the shell's center.",
+     "source_card_id": "wc-phy12-epac-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the behaviour of the potential outside."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-014.f3",
+     "text": "E = 0 inside shell",
+     "peek": "Zero electric field implies a constant potential plateau.",
+     "level": 50,
+     "level_reason": "Links field and potential gradient.",
+     "type": "condition",
+     "source_quote": "Since E = -dV/dr, a zero field means the potential does not change with distance.",
+     "source_card_id": "wc-phy12-epac-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the underlying reason for the constant interior potential."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-014"
+   ],
+   "source_quotes": [
+    "the potential at any interior point is exactly equal to the potential at the surface.",
+    "For any external point (r ≥ R), the electric field is identical to that of a point charge q placed at the shell's center.",
+    "Since E = -dV/dr, a zero field means the potential does not change with distance."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains the unique potential behavior inside and outside a shell."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-018",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "E⃗ ⊥ Equipo­ten­tial",
+    "level": 25,
+    "why": "Ensures no work is done moving charges along the surface, maintaining a constant potential."
+   },
+   "level": 25,
+   "level_reason": "Core conceptual property of electric fields in electrostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-018.f1",
+     "text": "E⃗ · dl⃗ = 0",
+     "peek": "The dot product of electric field and displacement along an equipotential surface is zero.",
+     "level": 20,
+     "level_reason": "Fundamental definition of the field-surface relationship.",
+     "type": "consequence",
+     "source_quote": "The electric field E must be normal to the equipotential surface.",
+     "source_card_id": "wc-phy12-epac-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mathematical expression of the orthogonality."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-018.f2",
+     "text": "Tan­gen­tial com­po­nent = 0",
+     "peek": "The electric field has no component along the equipotential surface.",
+     "level": 45,
+     "level_reason": "Explains the physical reason for perpendicularity.",
+     "type": "condition",
+     "source_quote": "the field must lack any tangential component.",
+     "source_card_id": "wc-phy12-epac-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the geometric meaning of the orthogonality."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-018.f3",
+     "text": "Holds for static charges",
+     "peek": "The orthogonality property is strictly valid for static charge distributions.",
+     "level": 60,
+     "level_reason": "Defines the boundary condition for the law's validity.",
+     "type": "condition",
+     "source_quote": "It holds strictly for static charge distributions.",
+     "source_card_id": "wc-phy12-epac-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the required condition for this to be strictly true."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-018"
+   ],
+   "source_quotes": [
+    "The electric field E must be normal to the equipotential surface.",
+    "the field must lack any tangential component.",
+    "It holds strictly for static charge distributions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures no work is done moving charges along the surface, maintaining a constant potential."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-032",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "In­vari­ance of Umutual",
+    "level": 60,
+    "why": "Explains that internal interaction energy is independent of surrounding external fields."
+   },
+   "level": 60,
+   "level_reason": "Refined understanding of system energy components.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-032.f1",
+     "text": "U₁₂ depends only on r₁₂",
+     "peek": "The mutual potential energy between two charges depends only on their separation distance.",
+     "level": 45,
+     "level_reason": "Key independence property.",
+     "type": "condition",
+     "source_quote": "interaction energy between two charges depends only on their separation",
+     "source_card_id": "wc-phy12-epac-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-032.f2",
+     "text": "E field does not alter U₁₂",
+     "peek": "The internal interaction term remains unchanged even in an external electric field.",
+     "level": 65,
+     "level_reason": "Important subtle point for complex energy problems.",
+     "type": "consequence",
+     "source_quote": "the presence of a third-party external field E does not alter this internal term.",
+     "source_card_id": "wc-phy12-epac-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-032"
+   ],
+   "source_quotes": [
+    "interaction energy between two charges depends only on their separation",
+    "the presence of a third-party external field E does not alter this internal term."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains that internal interaction energy is independent of surrounding external fields."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-033",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ⃗ = p⃗ × E⃗",
+    "level": 40,
+    "why": "Calculates the rotational force exerted by a uniform electric field on a dipole."
+   },
+   "level": 40,
+   "level_reason": "Core formula for dipole dynamics in uniform fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-033.f1",
+     "text": "Uniform E: net F = 0",
+     "peek": "In a uniform field, the net force on the dipole is zero, even if torque is not.",
+     "level": 55,
+     "level_reason": "Common JEE trap regarding net force vs torque.",
+     "type": "condition",
+     "source_quote": "In a uniform field E, the net force is zero.",
+     "source_card_id": "wc-phy12-epac-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-033.f2",
+     "text": "Max τ at θ = 90°",
+     "peek": "Torque is at its maximum when the dipole moment is perpendicular to the electric field.",
+     "level": 35,
+     "level_reason": "Standard case analysis.",
+     "type": "consequence",
+     "source_quote": "This torque is maximum when the dipole is perpendicular to the field",
+     "source_card_id": "wc-phy12-epac-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-epac-v3-113",
+      "correction": "Torque is max at 90°, but potential energy U is zero there."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-033"
+   ],
+   "source_quotes": [
+    "In a uniform field E, the net force is zero.",
+    "This torque is maximum when the dipole is perpendicular to the field"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the rotational force exerted by a uniform electric field on a dipole."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-042",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "E = σ/ε₀",
+    "level": 40,
+    "why": "Determines the electric field magnitude exactly at the surface of a conductor."
+   },
+   "level": 40,
+   "level_reason": "Specific boundary condition in electrostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-042.f1",
+     "text": "Depends on local σ",
+     "peek": "The field is determined by the local surface charge density, which varies on irregular shapes.",
+     "level": 30,
+     "level_reason": "Explains the dependency of the field on charge distribution.",
+     "type": "cause",
+     "source_quote": "the magnitude of the electric field at any point on the surface of a conductor is determined by the local surface charge density σ.",
+     "source_card_id": "wc-phy12-epac-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-042.f2",
+     "text": "σ > 0 → Field outward",
+     "peek": "If surface charge density is positive, the electric field points away from the surface.",
+     "level": 10,
+     "level_reason": "Basic directional rule for electric fields.",
+     "type": "consequence",
+     "source_quote": "If σ is positive, the field points outward; if negative, it points inward.",
+     "source_card_id": "wc-phy12-epac-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "sheet_vs_conductor",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-042"
+   ],
+   "source_quotes": [
+    "the magnitude of the electric field at any point on the surface of a conductor is determined by the local surface charge density σ.",
+    "If σ is positive, the field points outward; if negative, it points inward."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the electric field magnitude exactly at the surface of a conductor."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-051",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P⃗ = (Σ p⃗)/(Δ V)",
+    "level": 20,
+    "why": "Defines Polarisation as dipole moment density within a dielectric material."
+   },
+   "level": 20,
+   "level_reason": "Foundational concept in dielectrics and electrostatic fields in matter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-051.f1",
+     "text": "P: net dipole moment / volume",
+     "peek": "Polarisation P is defined as the net dipole moment per unit volume of the dielectric material.",
+     "level": 15,
+     "level_reason": "Basic definition of the physical quantity.",
+     "type": "other",
+     "source_quote": "It is defined as the net dipole moment per unit volume.",
+     "source_card_id": "wc-phy12-epac-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the formula variables conceptually"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-051.f2",
+     "text": "P = σₚ for uniform field",
+     "peek": "The magnitude of polarisation is numerically equal to the induced surface charge density σₚ in a uniform field.",
+     "level": 45,
+     "level_reason": "Relates microscopic dipoles to macroscopic surface charge density.",
+     "type": "value",
+     "source_quote": "magnitude of polarisation is numerically equal to the induced surface charge density for a uniform field.",
+     "source_card_id": "wc-phy12-epac-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific result for uniform fields"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-051.f3",
+     "text": "Unit: C/m²",
+     "peek": "The SI unit of polarisation P is Coulomb per square meter (C/m²).",
+     "level": 10,
+     "level_reason": "Standard SI unit derived from the definition.",
+     "type": "unit",
+     "source_quote": "Polarisation P = p/V = (2 × 10⁻⁷) / 10⁻³ = 2 × 10⁻⁴ C/m².",
+     "source_card_id": "wc-phy12-epac-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Units always teach under formula anchors"
+     }
+    }
+   ],
+   "lookalike_key": "dielectric-params",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-051"
+   ],
+   "source_quotes": [
+    "It is defined as the net dipole moment per unit volume.",
+    "magnitude of polarisation is numerically equal to the induced surface charge density for a uniform field.",
+    "Polarisation P = p/V = (2 × 10⁻⁷) / 10⁻³ = 2 × 10⁻⁴ C/m²."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines Polarisation as dipole moment density within a dielectric material."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-053",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "σₚ = P⃗ · n̂",
+    "level": 40,
+    "why": "Calculates the induced surface charge density from material polarisation."
+   },
+   "level": 40,
+   "level_reason": "Requires understanding of polarisation and boundary effects.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-053.f1",
+     "text": "Interior stays neutral",
+     "peek": "In a polarised dielectric, the interior volume remains electrically neutral as adjacent dipoles cancel out.",
+     "level": 30,
+     "level_reason": "Explains why charges only appear on the surfaces.",
+     "type": "condition",
+     "source_quote": "leading to a net charge of zero within any macroscopic volume element.",
+     "source_card_id": "wc-phy12-epac-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies where the bound charges reside"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-053.f2",
+     "text": "qₚ = q₀(1 − 1/K)",
+     "peek": "The induced bound charge qₚ is always less than the free charge q₀ and is given by q₀(1 − 1/K).",
+     "level": 55,
+     "level_reason": "Quantitative relationship between free and bound charges.",
+     "type": "value",
+     "source_quote": "bound charge on each surface is qₚ = q₀(1 − 1/K); it is always less than q₀.",
+     "source_card_id": "wc-phy12-epac-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates surface polarization charge to free charge"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-053.f3",
+     "text": "Bound charges cannot move",
+     "peek": "Unlike free charges on a conductor, bound charges are attached to specific molecules and cannot flow.",
+     "level": 40,
+     "level_reason": "Distinguishes bound charges from conduction charges.",
+     "type": "consequence",
+     "source_quote": "bound charges because they are attached to specific molecules and cannot be removed like free charges",
+     "source_card_id": "wc-phy12-epac-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Distinguishes bound from free charges"
+     }
+    }
+   ],
+   "lookalike_key": "dielectric-params",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-053"
+   ],
+   "source_quotes": [
+    "leading to a net charge of zero within any macroscopic volume element.",
+    "bound charge on each surface is qₚ = q₀(1 − 1/K); it is always less than q₀.",
+    "bound charges because they are attached to specific molecules and cannot be removed like free charges"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the induced surface charge density from material polarisation."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-057",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Emax = Di­elec­tric Strength",
+    "level": 30,
+    "why": "Sets the safety limit for the electric field to prevent material ionization."
+   },
+   "level": 30,
+   "level_reason": "Focuses on the material limits and breakdown conditions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-057.f1",
+     "text": "Ex­ceed­ing Emax → ion­iza­tion",
+     "peek": "If the electric field exceeds the dielectric strength, the material ionizes and conducts electricity.",
+     "level": 35,
+     "level_reason": "Describes the physical breakdown process.",
+     "type": "consequence",
+     "source_quote": "If the field exceeds this dielectric strength, the material can ionize.",
+     "source_card_id": "wc-phy12-epac-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes consequence of exceeding the limit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-057.f2",
+     "text": "Vbreak­down = Emax × d",
+     "peek": "The breakdown voltage is the product of the material's dielectric strength and the plate separation.",
+     "level": 40,
+     "level_reason": "Practical calculation for capacitor safety limits.",
+     "type": "value",
+     "source_quote": "V(breakdown) = Dielectric Strength × distance.",
+     "source_card_id": "wc-phy12-epac-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates dielectric strength field to breakdown voltage"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-057.f3",
+     "text": "Air Emax ≈ 3 × 10⁶ V/m",
+     "peek": "The dielectric strength of air is approximately 3 million Volts per meter.",
+     "level": 20,
+     "level_reason": "Standard reference value for air breakdown.",
+     "type": "value",
+     "source_quote": "Air has a dielectric strength of 3 × 10⁶ V/m.",
+     "source_card_id": "wc-phy12-epac-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a standard reference value"
+     }
+    }
+   ],
+   "lookalike_key": "dielectric-limits",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-057"
+   ],
+   "source_quotes": [
+    "If the field exceeds this dielectric strength, the material can ionize.",
+    "V(breakdown) = Dielectric Strength × distance.",
+    "Air has a dielectric strength of 3 × 10⁶ V/m."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Sets the safety limit for the electric field to prevent material ionization."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-064",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "V = V₀/K",
+    "level": 55,
+    "why": "Describes the reduction in potential when a dielectric is inserted into an isolated capacitor."
+   },
+   "level": 55,
+   "level_reason": "Involves multiple variables (Q, V, E, C) changing under a specific constraint.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-064.f1",
+     "text": "Needs isolated ca­pac­i­tor",
+     "peek": "The relation V = V₀/K only holds if the capacitor is disconnected from the battery so charge Q is constant.",
+     "level": 50,
+     "level_reason": "Crucial distinction between isolated and battery-connected systems.",
+     "type": "condition",
+     "source_quote": "This specific relation V = V₀/K only holds if the capacitor is isolated.",
+     "source_card_id": "wc-phy12-epac-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides necessary condition for this relation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-064.f2",
+     "text": "E = E₀ − Eₚ = E₀/K",
+     "peek": "The net electric field is reduced by the opposing induced field Eₚ to E₀/K.",
+     "level": 45,
+     "level_reason": "Explains the mechanism of potential drop via field reduction.",
+     "type": "consequence",
+     "source_quote": "creating an induced field Eₚ that opposes the original field E₀. The net field becomes E = E₀ - Eₚ = E₀/K.",
+     "source_card_id": "wc-phy12-epac-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains underlying mechanism for field reduction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-064.f3",
+     "text": "C in­creas­es by factor K",
+     "peek": "Since V decreases while Q is fixed, the capacitance C must increase by the dielectric constant K.",
+     "level": 35,
+     "level_reason": "Logical consequence of the definition of C.",
+     "type": "consequence",
+     "source_quote": "Because V decreases while Q remains fixed, the capacitance C = Q/V must increase by factor K.",
+     "source_card_id": "wc-phy12-epac-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States corresponding effect on capacitance"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-epac-v3-074",
+      "correction": "C increases by K, but energy U usually decreases in an isolated capacitor."
+     }
+    }
+   ],
+   "lookalike_key": "dielectric-insertion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-064"
+   ],
+   "source_quotes": [
+    "This specific relation V = V₀/K only holds if the capacitor is isolated.",
+    "creating an induced field Eₚ that opposes the original field E₀. The net field becomes E = E₀ - Eₚ = E₀/K.",
+    "Because V decreases while Q remains fixed, the capacitance C = Q/V must increase by factor K."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the reduction in potential when a dielectric is inserted into an isolated capacitor."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-065",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = E₀(d − t + t/K)",
+    "level": 70,
+    "why": "Calculates the total potential drop across a capacitor partially filled with a dielectric."
+   },
+   "level": 70,
+   "level_reason": "Advanced JEE topic involving potential summation and effective distance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-065.f1",
+     "text": "E = E₀/K inside slab",
+     "peek": "Inside the dielectric slab of thickness t, the electric field is reduced to E₀/K.",
+     "level": 40,
+     "level_reason": "Standard field reduction within a dielectric medium.",
+     "type": "condition",
+     "source_quote": "Inside the dielectric (width t), the field is reduced to E = E₀/K.",
+     "source_card_id": "wc-phy12-epac-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains specific field inside the dielectric region"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-065.f2",
+     "text": "Ef­Fec­tive gap: (d − t) + t/K",
+     "peek": "A dielectric slab of thickness t behaves like a vacuum gap of thickness t/K.",
+     "level": 65,
+     "level_reason": "Useful problem-solving shortcut for mixed-media capacitors.",
+     "type": "other",
+     "source_quote": "Replace the slab of thickness t with an equivalent vacuum gap of thickness t/K. Total effective gap = (d - t) + t/K.",
+     "source_card_id": "wc-phy12-epac-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a conceptual shortcut for the distance calculation"
+     }
+    }
+   ],
+   "lookalike_key": "dielectric-insertion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-065"
+   ],
+   "source_quotes": [
+    "Inside the dielectric (width t), the field is reduced to E = E₀/K.",
+    "Replace the slab of thickness t with an equivalent vacuum gap of thickness t/K. Total effective gap = (d - t) + t/K."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total potential drop across a capacitor partially filled with a dielectric."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-067",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "C = Σᵢ₌₁ⁿ Cᵢ",
+    "level": 25,
+    "why": "Gives the equivalent capacitance for capacitors connected in parallel."
+   },
+   "level": 25,
+   "level_reason": "Fundamental circuit rule for JEE physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-067.f1",
+     "text": "V is same for all",
+     "peek": "In a parallel connection, every capacitor experiences the exact same potential difference V.",
+     "level": 15,
+     "level_reason": "Primary identifying characteristic of parallel connections.",
+     "type": "condition",
+     "source_quote": "ensuring the potential difference V is identical for all.",
+     "source_card_id": "wc-phy12-epac-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-067.f2",
+     "text": "Qtotal = Σ Qᵢ",
+     "peek": "The total charge supplied is the sum of the charges stored on each individual capacitor.",
+     "level": 20,
+     "level_reason": "Conservation of charge in parallel networks.",
+     "type": "consequence",
+     "source_quote": "The total charge Q supplied by the source is the sum of these individual charges, Q = Q₁ + Q₂ + ... + Qₙ.",
+     "source_card_id": "wc-phy12-epac-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-067.f3",
+     "text": "Ceq > largest Ci",
+     "peek": "The equivalent capacitance in parallel is always greater than the largest individual capacitance.",
+     "level": 30,
+     "level_reason": "Property helpful for quick verification of results.",
+     "type": "value",
+     "source_quote": "The equivalent C is always greater than the largest individual capacitor in the set.",
+     "source_card_id": "wc-phy12-epac-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "cap-combinations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-067"
+   ],
+   "source_quotes": [
+    "ensuring the potential difference V is identical for all.",
+    "The total charge Q supplied by the source is the sum of these individual charges, Q = Q₁ + Q₂ + ... + Qₙ.",
+    "The equivalent C is always greater than the largest individual capacitor in the set."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Gives the equivalent capacitance for capacitors connected in parallel."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-069",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Network re­duc­tion",
+    "level": 50,
+    "why": "The systematic method to simplify complex capacitor circuits."
+   },
+   "level": 50,
+   "level_reason": "Synthesizes series and parallel rules into a problem-solving process.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-069.f1",
+     "text": "Series: same charge path",
+     "peek": "Capacitors in series are identified by having the same charge flow path.",
+     "level": 20,
+     "level_reason": "Basic identification rule for series components.",
+     "type": "condition",
+     "source_quote": "Identify groups of capacitors that are purely in series (same charge path)",
+     "source_card_id": "wc-phy12-epac-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-069.f2",
+     "text": "Parallel: same two nodes",
+     "peek": "Capacitors are in parallel if they are connected between the same two common nodes.",
+     "level": 20,
+     "level_reason": "Basic identification rule for parallel components.",
+     "type": "condition",
+     "source_quote": "purely in parallel (connected between the same two nodes).",
+     "source_card_id": "wc-phy12-epac-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "cap-combinations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-069"
+   ],
+   "source_quotes": [
+    "Identify groups of capacitors that are purely in series (same charge path)",
+    "purely in parallel (connected between the same two nodes)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The systematic method to simplify complex capacitor circuits."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-074",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔU = Ui − Uf > 0",
+    "level": 30,
+    "why": "Total electrostatic energy decreases when capacitors share charge, lost as heat."
+   },
+   "level": 30,
+   "level_reason": "Key application of charge sharing and conservation of charge vs energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-074.f1",
+     "text": "Uf ≤ Ui always",
+     "peek": "When two capacitors are connected, the final energy of the system is always less than or equal to the initial energy.",
+     "level": 25,
+     "level_reason": "Fundamental inequality for energy dissipation.",
+     "type": "consequence",
+     "source_quote": "the final energy of the system is always less than or equal to the initial total energy.",
+     "source_card_id": "wc-phy12-epac-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-074.f2",
+     "text": "Lost as heat and radiation",
+     "peek": "Missing energy is dissipated as heat in wires and as electromagnetic radiation during charge movement.",
+     "level": 35,
+     "level_reason": "Identifies the physical mechanisms of energy loss.",
+     "type": "cause",
+     "source_quote": "energy is lost. This 'missing' energy is dissipated as heat in the wires",
+     "source_card_id": "wc-phy12-epac-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-074"
+   ],
+   "source_quotes": [
+    "the final energy of the system is always less than or equal to the initial total energy.",
+    "energy is lost. This 'missing' energy is dissipated as heat in the wires"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Total electrostatic energy decreases when capacitors share charge, lost as heat."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-077",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "σnet = σ − σₚ",
+    "level": 45,
+    "why": "Polarisation in a dielectric creates induced surface charge densities ±σₚ that oppose the free charge density ±σ on the plates."
+   },
+   "level": 45,
+   "level_reason": "Deepens understanding of polarization and induced bound charges.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-077.f1",
+     "text": "σ: free charge density",
+     "peek": "σ represents the free charge density on the metal plates of the capacitor.",
+     "level": 20,
+     "level_reason": "Definition of free charge density.",
+     "type": "symbol",
+     "source_quote": "free charge density on the metal plates is σ",
+     "source_card_id": "wc-phy12-epac-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-077.f2",
+     "text": "σₚ: induced bound density",
+     "peek": "σₚ is the bound charge density of opposite sign induced on the dielectric surfaces.",
+     "level": 40,
+     "level_reason": "Explains the physical origin of induced charge.",
+     "type": "symbol",
+     "source_quote": "the dielectric surfaces develop a bound charge density σₚ of opposite sign.",
+     "source_card_id": "wc-phy12-epac-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-077.f3",
+     "text": "Field E is weak­ened",
+     "peek": "The reduction in net charge density is the reason the electric field inside the dielectric is weaker.",
+     "level": 35,
+     "level_reason": "Links charge density to field strength reduction.",
+     "type": "consequence",
+     "source_quote": "reduction in net charge density is the fundamental reason the electric field inside the dielectric is weaker",
+     "source_card_id": "wc-phy12-epac-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "dielectric-charge",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-077"
+   ],
+   "source_quotes": [
+    "free charge density on the metal plates is σ",
+    "the dielectric surfaces develop a bound charge density σₚ of opposite sign.",
+    "reduction in net charge density is the fundamental reason the electric field inside the dielectric is weaker"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Polarisation in a dielectric creates induced surface charge densities ±σₚ that oppose the free charge density ±σ on the plates."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-080",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Q = Q₀",
+    "level": 35,
+    "why": "If a capacitor is disconnected from the battery before inserting a dielectric, the free charge Q₀ on the plates remains constant."
+   },
+   "level": 35,
+   "level_reason": "Applying the isolation constraint in capacitor problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-080.f1",
+     "text": "Dis­con­nect­ed: Q is trapped",
+     "peek": "When isolated, charge has no path to leave or enter the plates, so the number of electrons stays same.",
+     "level": 30,
+     "level_reason": "Explains the physical basis for Q conservation.",
+     "type": "consequence",
+     "source_quote": "charge has no path to leave or enter the plates.",
+     "source_card_id": "wc-phy12-epac-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical condition under which charge is constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-080.f2",
+     "text": "V de­creas­es if C rises",
+     "peek": "For a disconnected capacitor, inserting a dielectric reduces V because C increases while Q is constant.",
+     "level": 40,
+     "level_reason": "Logic for solving disconnected capacitor problems.",
+     "type": "consequence",
+     "source_quote": "Inserting a dielectric slab changes the electric field and the potential difference",
+     "source_card_id": "wc-phy12-epac-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the consequence for voltage when Q is held constant."
+     }
+    }
+   ],
+   "lookalike_key": "connected-vs-disconnected",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-080"
+   ],
+   "source_quotes": [
+    "charge has no path to leave or enter the plates.",
+    "Inserting a dielectric slab changes the electric field and the potential difference"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "If a capacitor is disconnected from the battery before inserting a dielectric, the free charge Q₀ on the plates remains constant."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-081",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "C = C₀ [4K / (K + 3)]",
+    "level": 60,
+    "why": "For a (3/4)d slab, the capacitance increases to C = C₀ [4K / (K + 3)], which is less than the increase for a full slab (KC₀)."
+   },
+   "level": 60,
+   "level_reason": "Partial filling requires series combination of air and dielectric.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-081.f1",
+     "text": "Less than full KC₀",
+     "peek": "This result is always strictly less than the full-fill capacitance KC₀.",
+     "level": 55,
+     "level_reason": "Qualitative comparison of partial vs full fill.",
+     "type": "consequence",
+     "source_quote": "This result is always strictly less than the full-fill capacitance KC₀.",
+     "source_card_id": "wc-phy12-epac-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a comparative property of the derived capacitance."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-081.f2",
+     "text": "Metal slab: C → 4C₀",
+     "peek": "As K approaches infinity (a metal slab), the capacitance for a 3/4d slab becomes 4 times the vacuum value.",
+     "level": 65,
+     "level_reason": "Limit case often asked in JEE (conducting slab).",
+     "type": "value",
+     "source_quote": "As K → ∞ (metal slab), C → 4C₀.",
+     "source_card_id": "wc-phy12-epac-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the limiting case behavior for a metal slab."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-081.f3",
+     "text": "C = ε₀A / (d − t + t/K)",
+     "peek": "General master formula for a capacitor with a dielectric slab of thickness t.",
+     "level": 70,
+     "level_reason": "The general formula for partial filling.",
+     "type": "other",
+     "source_quote": "For a slab of thickness t, C = ε₀A / [d - t + t/K].",
+     "source_card_id": "wc-phy12-epac-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the generalized master formula relative to this specific case."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-081"
+   ],
+   "source_quotes": [
+    "This result is always strictly less than the full-fill capacitance KC₀.",
+    "As K → ∞ (metal slab), C → 4C₀.",
+    "For a slab of thickness t, C = ε₀A / [d - t + t/K]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For a (3/4)d slab, the capacitance increases to C = C₀ [4K / (K + 3)], which is less than the increase for a full slab (KC₀)."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-082",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "E = σ/ε₀",
+    "level": 20,
+    "why": "For a parallel plate capacitor, the field is treated as uniform if the plate separation is much smaller than the plate dimensions."
+   },
+   "level": 20,
+   "level_reason": "Basic field calculation for ideal capacitors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-082.f1",
+     "text": "Valid if d² << A",
+     "peek": "The uniform field approximation is valid when the square of the distance is much less than the area.",
+     "level": 40,
+     "level_reason": "Geometric constraint for the approximation.",
+     "type": "condition",
+     "source_quote": "approximation is valid when the square of the distance between the plates, d², is significantly less than the plate area A.",
+     "source_card_id": "wc-phy12-epac-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the geometric validity condition for the uniform field approximation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-082.f2",
+     "text": "Outside field is zero",
+     "peek": "In the ideal infinite sheet model, the electric fields cancel to zero in the regions outside the plates.",
+     "level": 25,
+     "level_reason": "Key property of two oppositely charged plates.",
+     "type": "consequence",
+     "source_quote": "in the region between the plates, these fields add up to σ/ε₀, while outside they cancel to zero.",
+     "source_card_id": "wc-phy12-epac-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the exterior field behavior for this specific configuration."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-082"
+   ],
+   "source_quotes": [
+    "approximation is valid when the square of the distance between the plates, d², is significantly less than the plate area A.",
+    "in the region between the plates, these fields add up to σ/ε₀, while outside they cancel to zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For a parallel plate capacitor, the field is treated as uniform if the plate separation is much smaller than the plate dimensions."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-083",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "C = ε₀A/d",
+    "level": 20,
+    "why": "Defines how the physical dimensions of a parallel plate capacitor determine its ability to store charge."
+   },
+   "level": 20,
+   "level_reason": "Introduces the geometric formula for capacitance and the scale of the Farad.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-083.f1",
+     "text": "ε₀ ≈ 8.85 × 10⁻¹² F/m",
+     "peek": "The vacuum permittivity ε₀ has a very small value, approximately 8.85 × 10⁻¹² F/m.",
+     "level": 15,
+     "level_reason": "Fundamental physical constant for electromagnetism.",
+     "type": "value",
+     "source_quote": "The constant ε₀ (vacuum permittivity) has a very small value, approximately 8.85 × 10⁻¹² F/m.",
+     "source_card_id": "wc-phy12-epac-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the value of the constant used in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-083.f2",
+     "text": "1 F needs enor­mous area",
+     "peek": "Reaching a capacitance of 1 Farad with a standard 1 mm gap would require an enormous area.",
+     "level": 25,
+     "level_reason": "Qualitative understanding of unit scale in physical design.",
+     "type": "consequence",
+     "source_quote": "reaching a capacitance of 1 Farad with a standard 1 mm gap would require an enormous area.",
+     "source_card_id": "wc-phy12-epac-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a practical scaling consequence of the formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-083"
+   ],
+   "source_quotes": [
+    "The constant ε₀ (vacuum permittivity) has a very small value, approximately 8.85 × 10⁻¹² F/m.",
+    "reaching a capacitance of 1 Farad with a standard 1 mm gap would require an enormous area."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how the physical dimensions of a parallel plate capacitor determine its ability to store charge."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-085",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "C = 4πε₀R",
+    "level": 40,
+    "why": "Calculates the capacitance of an isolated spherical conductor relative to infinity."
+   },
+   "level": 40,
+   "level_reason": "Deals with non-obvious two-conductor systems and spherical geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-085.f1",
+     "text": "Second plate is at infinity",
+     "peek": "An isolated conductor functions as a capacitor by treating the second plate as a shell at infinity where V = 0.",
+     "level": 45,
+     "level_reason": "Conceptual leap involving potential at infinity.",
+     "type": "condition",
+     "source_quote": "treating the second 'plate' as a spherical shell at infinity where potential is zero.",
+     "source_card_id": "wc-phy12-epac-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the assumption for isolated sphere capacitance"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-epac-v3-083",
+      "correction": "Parallel plates have a finite d; only a single isolated sphere has the 'second plate' at infinity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-085.f2",
+     "text": "C is pro­por­tion­al to R",
+     "peek": "For a spherical conductor, the capacitance C is directly proportional to its radius R.",
+     "level": 20,
+     "level_reason": "Direct relationship derived from potential formula.",
+     "type": "consequence",
+     "source_quote": "For a spherical conductor of radius R, the potential at its surface is V = Q/(4πε₀R), leading to the capacitance C = 4πε₀R.",
+     "source_card_id": "wc-phy12-epac-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly follows from the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-085.f3",
+     "text": "Earth C ≈ 711 μF",
+     "peek": "Treating the Earth as a conducting sphere with R = 6.4 × 10⁶ m gives a capacitance of approximately 711 μF.",
+     "level": 40,
+     "level_reason": "Famous physics example demonstrating scale.",
+     "type": "value",
+     "source_quote": "C = (6.4 × 10⁶) / (9 × 10⁹) ≈ 0.711 × 10⁻³ F. This equals approximately 711 μF.",
+     "source_card_id": "wc-phy12-epac-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard illustrative value for Earth's capacitance"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-085"
+   ],
+   "source_quotes": [
+    "treating the second 'plate' as a spherical shell at infinity where potential is zero.",
+    "For a spherical conductor of radius R, the potential at its surface is V = Q/(4πε₀R), leading to the capacitance C = 4πε₀R.",
+    "C = (6.4 × 10⁶) / (9 × 10⁹) ≈ 0.711 × 10⁻³ F. This equals approximately 711 μF."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the capacitance of an isolated spherical conductor relative to infinity."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-093",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Free electron model",
+    "level": 20,
+    "why": "Explains how metallic conductors carry current via mobile valence electrons within a lattice."
+   },
+   "level": 20,
+   "level_reason": "Introductory concepts of charge transport in solids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-093.f1",
+     "text": "Valence e⁻ are mobile",
+     "peek": "In metallic solids, valence electrons detach from atoms to become mobile charge carriers.",
+     "level": 15,
+     "level_reason": "Fundamental definition of conductivity in metals.",
+     "type": "cause",
+     "source_quote": "valence electrons detach from atoms to become mobile charge carriers",
+     "source_card_id": "wc-phy12-epac-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core premise of the free electron model"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-093.f2",
+     "text": "Surface barrier binds e⁻",
+     "peek": "Electrons are bound by a surface barrier preventing them from escaping the metal volume.",
+     "level": 40,
+     "level_reason": "Explains why 'free' electrons don't spontaneously leave the metal.",
+     "type": "condition",
+     "source_quote": "bound by a surface barrier preventing them from escaping",
+     "source_card_id": "wc-phy12-epac-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why electrons do not leave the metal"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-093.f3",
+     "text": "Positive ions are fixed",
+     "peek": "Electrons move while positive ions remain stationary in their lattice positions.",
+     "level": 20,
+     "level_reason": "Essential distinction between charge carriers and the lattice.",
+     "type": "condition",
+     "source_quote": "positive ions remain stationary in their lattice positions",
+     "source_card_id": "wc-phy12-epac-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the stationary lattice in the model"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-093"
+   ],
+   "source_quotes": [
+    "valence electrons detach from atoms to become mobile charge carriers",
+    "bound by a surface barrier preventing them from escaping",
+    "positive ions remain stationary in their lattice positions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how metallic conductors carry current via mobile valence electrons within a lattice."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-094",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Unit normal vector n̂",
+    "level": 25,
+    "why": "Defines the direction of the electric field at a conductor surface and flux calculations."
+   },
+   "level": 25,
+   "level_reason": "Essential mathematical tool for Gauss's Law and Electrostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-094.f1",
+     "text": "|n̂| = 1",
+     "peek": "Since it is a unit vector, its magnitude is exactly 1, and it carries no units.",
+     "level": 10,
+     "level_reason": "Basic property of unit vectors.",
+     "type": "value",
+     "source_quote": "its magnitude is exactly 1, and it carries no units",
+     "source_card_id": "wc-phy12-epac-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the magnitude of a unit vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-094.f2",
+     "text": "Points away from interior",
+     "peek": "By convention, for a closed surface or a conductor, n̂ points away from the interior (outward).",
+     "level": 30,
+     "level_reason": "Crucial convention for Gauss's Law.",
+     "type": "condition",
+     "source_quote": "n̂ points away from the interior (outward)",
+     "source_card_id": "wc-phy12-epac-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard convention for normal vector on closed surfaces"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-094.f3",
+     "text": "σ > 0 → E⃗ || n̂",
+     "peek": "If the surface charge density σ is positive, the electric field E points along n̂.",
+     "level": 35,
+     "level_reason": "Relates surface charge to field direction.",
+     "type": "consequence",
+     "source_quote": "If the surface charge density σ is positive, the electric field E points along n̂",
+     "source_card_id": "wc-phy12-epac-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates charge sign to field direction relative to normal"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-094.f4",
+     "text": "n̂ ⊥ con­duc­tor surface",
+     "peek": "The vector n̂ is a unit vector perpendicular to the conductor surface.",
+     "level": 20,
+     "level_reason": "Geometric definition at the surface.",
+     "type": "other",
+     "source_quote": "unit vector perpendicular to the conductor surface",
+     "source_card_id": "wc-phy12-epac-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the direction of the normal vector"
+     }
+    }
+   ],
+   "lookalike_key": "surface_vectors",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-094"
+   ],
+   "source_quotes": [
+    "its magnitude is exactly 1, and it carries no units",
+    "n̂ points away from the interior (outward)",
+    "If the surface charge density σ is positive, the electric field E points along n̂",
+    "unit vector perpendicular to the conductor surface"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the direction of the electric field at a conductor surface and flux calculations."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-096",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Elec­tro­stat­ic shielding",
+    "level": 45,
+    "why": "Protects sensitive components by ensuring E = 0 inside a hollow conductor."
+   },
+   "level": 45,
+   "level_reason": "High-level application of conductor properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-096.f1",
+     "text": "E = 0 inside cavity",
+     "peek": "The electric field inside a hollow cavity of a conductor is always zero.",
+     "level": 30,
+     "level_reason": "Core principle of shielding.",
+     "type": "consequence",
+     "source_quote": "electric field inside a hollow cavity of a conductor is always zero",
+     "source_card_id": "wc-phy12-epac-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core principle of electrostatic shielding"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-096.f2",
+     "text": "Potential V is constant",
+     "peek": "The potential V is constant throughout the conductor and its cavity.",
+     "level": 40,
+     "level_reason": "Requirement for E = 0 in the cavity.",
+     "type": "condition",
+     "source_quote": "potential V is constant throughout",
+     "source_card_id": "wc-phy12-epac-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the constant potential inside the shielded region"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-096"
+   ],
+   "source_quotes": [
+    "electric field inside a hollow cavity of a conductor is always zero",
+    "potential V is constant throughout"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Protects sensitive components by ensuring E = 0 inside a hollow conductor."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-098",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Sub­atom­ic energy units",
+    "level": 20,
+    "why": "Electron volts (eV) and their multiples are standard in atomic and nuclear physics."
+   },
+   "level": 20,
+   "level_reason": "Essential constants for Class 12 Modern Physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-098.f1",
+     "text": "1 keV = 1.6 × 10⁻¹⁶ J",
+     "peek": "One kilo-electron volt (keV) is 10³ eV, representing 1.6 × 10⁻¹⁶ J.",
+     "level": 20,
+     "level_reason": "Basic metric conversion for eV.",
+     "type": "value",
+     "source_quote": "10³ × (1.6 × 10⁻¹⁹ C × 1 V)",
+     "source_card_id": "wc-phy12-epac-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the conversion factor for keV"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-098.f2",
+     "text": "1 GeV = 1.6 × 10⁻¹⁰ J",
+     "peek": "One giga-electron volt (GeV) is 10⁹ eV, equal to 1.6 × 10⁻¹⁰ J.",
+     "level": 25,
+     "level_reason": "Nuclear scale energy unit.",
+     "type": "value",
+     "source_quote": "One GeV is 10⁹ electron volts",
+     "source_card_id": "wc-phy12-epac-v3-099",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the conversion factor for GeV"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-098.f3",
+     "text": "1 eV needs 1 V",
+     "peek": "Energy gained by an electron when it is accelerated through 1 volt.",
+     "level": 15,
+     "level_reason": "Definition of the base unit.",
+     "type": "other",
+     "source_quote": "kinetic energy gained by an electron when it is accelerated through a potential difference of 1 volt",
+     "source_card_id": "wc-phy12-epac-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly defines the condition for 1 eV"
+     }
+    }
+   ],
+   "lookalike_key": "energy_scales",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-098",
+    "wc-phy12-epac-v3-099"
+   ],
+   "source_quotes": [
+    "10³ × (1.6 × 10⁻¹⁹ C × 1 V)",
+    "One GeV is 10⁹ electron volts",
+    "kinetic energy gained by an electron when it is accelerated through a potential difference of 1 volt"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Electron volts (eV) and their multiples are standard in atomic and nuclear physics."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-102",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ca­pac­i­tor Energy",
+    "level": 30,
+    "why": "Different forms of the energy equation suit different circuit constraints (Q or V constant)."
+   },
+   "level": 30,
+   "level_reason": "Standard Class 12 formulas for capacitors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-102.f1",
+     "text": "U = (1/2) CV²",
+     "peek": "Substituting Q = CV gives W = (1/2) CV²; most convenient for parallel circuits.",
+     "level": 25,
+     "level_reason": "Primary formula for energy when voltage is known.",
+     "type": "other",
+     "source_quote": "Substituting Q = CV gives W = (1/2) CV²",
+     "source_card_id": "wc-phy12-epac-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard formula for capacitor energy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-102.f2",
+     "text": "U = Q² / (2C)",
+     "peek": "In a series circuit where charge Q is the same, Q²/(2C) is usually preferred.",
+     "level": 30,
+     "level_reason": "Preferred form for series circuits.",
+     "type": "other",
+     "source_quote": "series circuit where charge Q is the same, Q²/(2C) is usually preferred",
+     "source_card_id": "wc-phy12-epac-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard alternative formula for capacitor energy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-102.f3",
+     "text": "U ∝ V² if C is fixed",
+     "peek": "If V doubles, energy increases 4 times (U ∝ V²).",
+     "level": 35,
+     "level_reason": "Quadratic dependence on voltage.",
+     "type": "consequence",
+     "source_quote": "If V doubles, energy increases 4 times",
+     "source_card_id": "wc-phy12-epac-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct proportionality under constant capacitance"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-102"
+   ],
+   "source_quotes": [
+    "Substituting Q = CV gives W = (1/2) CV²",
+    "series circuit where charge Q is the same, Q²/(2C) is usually preferred",
+    "If V doubles, energy increases 4 times"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Different forms of the energy equation suit different circuit constraints (Q or V constant)."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-104",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P⃗ = ε₀ χₑ E⃗",
+    "level": 30,
+    "why": "Relates the net dipole moment per unit volume to the external field in linear dielectrics."
+   },
+   "level": 30,
+   "level_reason": "Covers basic polarization physics and its temperature dependence.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-104.f1",
+     "text": "Net p is 0 if E is 0",
+     "peek": "Permanent dipoles are randomly oriented due to thermal agitation in the absence of a field, making net moment zero.",
+     "level": 15,
+     "level_reason": "Basic definition of the unpolarized state in polar molecules.",
+     "type": "condition",
+     "source_quote": "permanent dipoles are randomly oriented due to thermal agitation in the absence of a field, making the net dipole moment zero.",
+     "source_card_id": "wc-phy12-epac-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the condition for zero net polarisation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-104.f2",
+     "text": "P depends on E and T",
+     "peek": "The degree of polarisation reflects a balance and depends on both external field strength and absolute temperature.",
+     "level": 40,
+     "level_reason": "Core dependency for JEE thermodynamics-electrostatics cross.",
+     "type": "other",
+     "source_quote": "Consequently, polarisation depends on both the external field strength and the absolute temperature.",
+     "source_card_id": "wc-phy12-epac-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly identifies the dependencies of polarisation"
+     }
+    }
+   ],
+   "lookalike_key": "polarization-mechanisms",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-104"
+   ],
+   "source_quotes": [
+    "permanent dipoles are randomly oriented due to thermal agitation in the absence of a field, making the net dipole moment zero.",
+    "Consequently, polarisation depends on both the external field strength and the absolute temperature."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the net dipole moment per unit volume to the external field in linear dielectrics."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-105",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P⃗total ≈ P⃗align",
+    "level": 40,
+    "why": "In polar substances, alignment of existing moments dominates over induced moments."
+   },
+   "level": 40,
+   "level_reason": "Focuses on the internal mechanisms and field effects of polar dielectrics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-105.f1",
+     "text": "H₂O and HCl are polar",
+     "peek": "Molecules like H₂O or HCl are polar because their charge centers remain separated even without an external field.",
+     "level": 10,
+     "level_reason": "Standard examples of polar dielectrics.",
+     "type": "example",
+     "source_quote": "Molecules like H₂O or HCl are polar because their positive and negative charge centers remain separated even without an external field.",
+     "source_card_id": "wc-phy12-epac-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides standard examples of polar molecules"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-105.f2",
+     "text": "Align­ment is dom­i­nant",
+     "peek": "In polar substances, alignment of permanent dipoles is the dominant contributor to net dipole moment per volume.",
+     "level": 45,
+     "level_reason": "Distinguishes mechanism magnitudes in polar vs non-polar materials.",
+     "type": "consequence",
+     "source_quote": "alignment of these permanent dipoles is generally the far more dominant contributor to the net dipole moment per unit volume.",
+     "source_card_id": "wc-phy12-epac-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the dominant mechanism for polar molecules"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-105.f3",
+     "text": "Internal field opposes E",
+     "peek": "Polarisation creates induced surface charges that produce an internal field opposing the external one.",
+     "level": 40,
+     "level_reason": "Explains internal field reduction in dielectrics.",
+     "type": "consequence",
+     "source_quote": "This resulting polarisation P creates induced surface charges that produce an internal field opposing the external one.",
+     "source_card_id": "wc-phy12-epac-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct physical principle of dielectric polarisation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-105.f4",
+     "text": "E inside never is zero",
+     "peek": "Unlike a conductor, the induced field in a dielectric never cancels the external field out completely.",
+     "level": 55,
+     "level_reason": "Crucial distinction between dielectrics and conductors.",
+     "type": "condition",
+     "source_quote": "While this reduces the net field inside, unlike a conductor, it never cancels it out completely.",
+     "source_card_id": "wc-phy12-epac-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly distinguishes dielectrics from conductors"
+     }
+    }
+   ],
+   "lookalike_key": "polarization-mechanisms",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-105"
+   ],
+   "source_quotes": [
+    "Molecules like H₂O or HCl are polar because their positive and negative charge centers remain separated even without an external field.",
+    "alignment of these permanent dipoles is generally the far more dominant contributor to the net dipole moment per unit volume.",
+    "This resulting polarisation P creates induced surface charges that produce an internal field opposing the external one.",
+    "While this reduces the net field inside, unlike a conductor, it never cancels it out completely."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In polar substances, alignment of existing moments dominates over induced moments."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-106",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Elec­trolyt­ic Con­duc­tion",
+    "level": 25,
+    "why": "Differentiation between metallic and liquid charge carrier dynamics."
+   },
+   "level": 25,
+   "level_reason": "Introductory distinction between physical and chemical conduction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-106.f1",
+     "text": "Uses (+) and (−) ions",
+     "peek": "Electrolytic conductors utilize both positive and negative ions as mobile carriers.",
+     "level": 15,
+     "level_reason": "Basic carrier identification.",
+     "type": "symbol",
+     "source_quote": "electrolytic conductors utilize both positive and negative ions as mobile carriers.",
+     "source_card_id": "wc-phy12-epac-v3-106",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies charge carriers in electrolytes"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-106.f2",
+     "text": "Metals: free e⁻ only",
+     "peek": "In metallic conductors, charge carriers are restricted to free electrons that drift against the applied field.",
+     "level": 15,
+     "level_reason": "Standard contrast for current carriers.",
+     "type": "condition",
+     "source_quote": "In metallic conductors, charge carriers are restricted to free electrons that drift against the applied electric field.",
+     "source_card_id": "wc-phy12-epac-v3-106",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Contrasts with metallic conduction"
+     }
+    }
+   ],
+   "lookalike_key": "conduction-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-106"
+   ],
+   "source_quotes": [
+    "electrolytic conductors utilize both positive and negative ions as mobile carriers.",
+    "In metallic conductors, charge carriers are restricted to free electrons that drift against the applied electric field."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Differentiation between metallic and liquid charge carrier dynamics."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-113",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "U(θ) = −p⃗ · E⃗",
+    "level": 50,
+    "why": "Potential energy of a dipole in an external uniform electric field."
+   },
+   "level": 50,
+   "level_reason": "Requires understanding of potential energy references and dot products.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-113.f1",
+     "text": "U = 0 at θ = π/2",
+     "peek": "For a dipole in a uniform field, we choose θ₀ = π/2 as the zero energy point.",
+     "level": 40,
+     "level_reason": "Standard reference choice for dipole energy.",
+     "type": "condition",
+     "source_quote": "For a dipole in a uniform field, we choose θ₀ = π/2 as the zero energy point.",
+     "source_card_id": "wc-phy12-epac-v3-113",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the chosen zero-energy reference for this formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-113.f2",
+     "text": "Work cancels at π/2",
+     "peek": "When bringing charges to θ = π/2, work on +q exactly cancels work on -q.",
+     "level": 60,
+     "level_reason": "Physical justification for the 90-degree reference.",
+     "type": "cause",
+     "source_quote": "the work done on +q by the external field exactly cancels the work done on -q,",
+     "source_card_id": "wc-phy12-epac-v3-113",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical reason for choosing π/2 as reference"
+     }
+    }
+   ],
+   "lookalike_key": "dipole-energy-deriv",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-113"
+   ],
+   "source_quotes": [
+    "For a dipole in a uniform field, we choose θ₀ = π/2 as the zero energy point.",
+    "the work done on +q by the external field exactly cancels the work done on -q,"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Potential energy of a dipole in an external uniform electric field."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-116",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "U ∝ pE/(kT)",
+    "level": 55,
+    "why": "Governs the competition between field alignment and thermal randomization."
+   },
+   "level": 55,
+   "level_reason": "Statistical mechanics underpinning of dielectric behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-116.f1",
+     "text": "Thermal energy ∝ T",
+     "peek": "Average thermal energy per molecule is proportional to the absolute temperature T.",
+     "level": 20,
+     "level_reason": "Basic kinetic theory link.",
+     "type": "value",
+     "source_quote": "the average thermal energy per molecule is proportional to the absolute temperature T.",
+     "source_card_id": "wc-phy12-epac-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the kT term in the denominator"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-116.f2",
+     "text": "Low T reduces kicks",
+     "peek": "At low temperatures, the randomising kicks from neighboring molecules are weak.",
+     "level": 40,
+     "level_reason": "Qualitative effect of temperature on molecular collisions.",
+     "type": "cause",
+     "source_quote": "At low temperatures, the randomising 'kicks' from neighboring molecules are weak.",
+     "source_card_id": "wc-phy12-epac-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical significance of T in alignment"
+     }
+    }
+   ],
+   "lookalike_key": "polarization-limits",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-116"
+   ],
+   "source_quotes": [
+    "the average thermal energy per molecule is proportional to the absolute temperature T.",
+    "At low temperatures, the randomising 'kicks' from neighboring molecules are weak."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Governs the competition between field alignment and thermal randomization."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-117",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "p(total) = Nₐ × p(mol­e­cule)",
+    "level": 20,
+    "why": "Calculates the macroscopic dipole moment of one mole of a substance when fully polarized."
+   },
+   "level": 20,
+   "level_reason": "Introductory calculation combining molecular properties with molar quantities.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-117.f1",
+     "text": "p is a vector sum",
+     "peek": "Total dipole moment p(total) is the vector sum of individual molecular moments.",
+     "level": 15,
+     "level_reason": "Basics of vector addition for dipole moments.",
+     "type": "consequence",
+     "source_quote": "Total dipole moment p(total) is the vector sum of individual molecular moments",
+     "source_card_id": "wc-phy12-epac-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains how the total moment is constructed"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-117.f2",
+     "text": "Needs 100% align­ment",
+     "peek": "When the substance is 100% polarised, every single molecular dipole points in the same direction.",
+     "level": 35,
+     "level_reason": "Condition for using simple algebraic sum instead of vector sum.",
+     "type": "condition",
+     "source_quote": "When the substance is 100% polarised, every single molecular dipole points in the same direction.",
+     "source_card_id": "wc-phy12-epac-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the necessary condition for simple scalar multiplication"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-117.f3",
+     "text": "1 mol → p = Nₐ × p(mol­e­cule)",
+     "peek": "For 100% alignment, the total dipole moment is simply Nₐ multiplied by the molecular moment.",
+     "level": 25,
+     "level_reason": "Applying Avogadro's number for molar calculations.",
+     "type": "value",
+     "source_quote": "for 100% alignment, it is simply (NA × p(molecule)).",
+     "source_card_id": "wc-phy12-epac-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that Nₐ applies specifically to 1 mole"
+     }
+    }
+   ],
+   "lookalike_key": "dipole_macro",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-117"
+   ],
+   "source_quotes": [
+    "Total dipole moment p(total) is the vector sum of individual molecular moments",
+    "When the substance is 100% polarised, every single molecular dipole points in the same direction.",
+    "for 100% alignment, it is simply (NA × p(molecule))."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the macroscopic dipole moment of one mole of a substance when fully polarized."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-128",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "E = −dV/dl",
+    "level": 25,
+    "why": "The electric field magnitude equals the change in potential per unit displacement normal to the equipotential surface, directed toward decre"
+   },
+   "level": 25,
+   "level_reason": "Fundamental relation between field and potential gradient.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-128.f1",
+     "text": "Points to de­creas­ing V",
+     "peek": "The negative sign indicates E⃗ points in the direction where the potential V decreases most rapidly.",
+     "level": 20,
+     "level_reason": "Basic interpretation of the negative sign in the formula.",
+     "type": "consequence",
+     "source_quote": "negative sign indicates that the electric field vector points in the direction where the potential V decreases most rapidly.",
+     "source_card_id": "wc-phy12-epac-v3-128",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical meaning of the negative sign in the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-128.f2",
+     "text": "dl is normal to surface",
+     "peek": "Distance dl is measured perpendicular to the equipotential surface.",
+     "level": 45,
+     "level_reason": "Important geometric constraint for calculating magnitude.",
+     "type": "condition",
+     "source_quote": "distance measured perpendicular to the equipotential surface.",
+     "source_card_id": "wc-phy12-epac-v3-128",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the specific distance component used in the derivative."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-128.f3",
+     "text": "Crowded sur­faces: strong E",
+     "peek": "In regions where equipotential surfaces are crowded, the field magnitude is strong.",
+     "level": 30,
+     "level_reason": "Visual interpretation of equipotential maps.",
+     "type": "consequence",
+     "source_quote": "In regions where surfaces are crowded, the field is strong; where they are far apart, the field is weak.",
+     "source_card_id": "wc-phy12-epac-v3-128",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a physical interpretation of the potential gradient's magnitude."
+     }
+    }
+   ],
+   "lookalike_key": "field-potential",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-128"
+   ],
+   "source_quotes": [
+    "negative sign indicates that the electric field vector points in the direction where the potential V decreases most rapidly.",
+    "distance measured perpendicular to the equipotential surface.",
+    "In regions where surfaces are crowded, the field is strong; where they are far apart, the field is weak."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The electric field magnitude equals the change in potential per unit displacement normal to the equipotential surface, directed toward decre"
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-130",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "p = q × 2a",
+    "level": 10,
+    "why": "The dipole moment vector p measures the strength of an electric dipole, defined as the product of one charge and the separation distance."
+   },
+   "level": 10,
+   "level_reason": "Basic definition of the dipole moment.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-130.f1",
+     "text": "Unit: C m",
+     "peek": "In the SI system, the unit of electric dipole moment is the coulomb-metre.",
+     "level": 10,
+     "level_reason": "Fundamental SI unit.",
+     "type": "unit",
+     "source_quote": "In the SI system, its unit is the coulomb-metre (C m).",
+     "source_card_id": "wc-phy12-epac-v3-130",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the SI unit for the quantity defined by the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-130.f2",
+     "text": "2a is total sep­a­ra­tion",
+     "peek": "The factor 2a represents the full distance between the charges +q and −q.",
+     "level": 25,
+     "level_reason": "Clarifies common confusion between a and 2a.",
+     "type": "symbol",
+     "source_quote": "multiplying the magnitude of one charge by the total vector separation between them.",
+     "source_card_id": "wc-phy12-epac-v3-130",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the common misconception regarding the 2a term."
+     }
+    }
+   ],
+   "lookalike_key": "dipole-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-130"
+   ],
+   "source_quotes": [
+    "In the SI system, its unit is the coulomb-metre (C m).",
+    "multiplying the magnitude of one charge by the total vector separation between them."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The dipole moment vector p measures the strength of an electric dipole, defined as the product of one charge and the separation distance."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-132",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = p cosθ / (4πε₀r²)",
+    "level": 40,
+    "why": "At large distances, the electric potential of a dipole is V = (1/4πε₀) × (p cosθ / r²), falling off as 1/r²."
+   },
+   "level": 40,
+   "level_reason": "Introduction to 1/r² dependence for multipoles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-132.f1",
+     "text": "V ∝ 1/r²",
+     "peek": "For a dipole at large distances, the electric potential decreases with the square of the distance.",
+     "level": 35,
+     "level_reason": "Key distinction from point charge potential.",
+     "type": "consequence",
+     "source_quote": "dipole potential falls off faster, as 1/r².",
+     "source_card_id": "wc-phy12-epac-v3-132",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains inverse square dependence for dipole potential"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-epac-v3-138",
+      "correction": "1/r is for single point charges; dipoles use 1/r² at large distances."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-132.f2",
+     "text": "Con­di­tion: r >> a",
+     "peek": "The 1/r² formula is an approximation valid only when the distance r is much larger than the dipole separation 2a.",
+     "level": 45,
+     "level_reason": "Specifies the limit of validity for the simplified formula.",
+     "type": "condition",
+     "source_quote": "For a point far from the dipole (r >> a), we apply the binomial expansion",
+     "source_card_id": "wc-phy12-epac-v3-132",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies necessary condition for formula validity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-132.f3",
+     "text": "V = 0 at θ = 90°",
+     "peek": "The potential is zero everywhere on the equatorial plane (perpendicular to the dipole axis).",
+     "level": 30,
+     "level_reason": "Important geometric result for symmetrical points.",
+     "type": "value",
+     "source_quote": "dipole potential is zero everywhere on the equatorial plane (θ = 90°)",
+     "source_card_id": "wc-phy12-epac-v3-132",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific value at the equatorial plane"
+     }
+    }
+   ],
+   "lookalike_key": "dipole-potential",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-132"
+   ],
+   "source_quotes": [
+    "dipole potential falls off faster, as 1/r².",
+    "For a point far from the dipole (r >> a), we apply the binomial expansion",
+    "dipole potential is zero everywhere on the equatorial plane (θ = 90°)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "At large distances, the electric potential of a dipole is V = (1/4πε₀) × (p cosθ / r²), falling off as 1/r²."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-133",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = −p / (4πε₀r²)",
+    "level": 45,
+    "why": "On the dipole axis near the negative charge (θ = π), the potential is negative: V = −p / (4πε₀r²)."
+   },
+   "level": 45,
+   "level_reason": "Specific application of the dipole potential formula for θ = π.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-133.f1",
+     "text": "θ = π at axial −q side",
+     "peek": "When the position vector is opposite to p (θ = 180°), the point is closer to the negative charge.",
+     "level": 40,
+     "level_reason": "Defines the angular position for negative potential.",
+     "type": "condition",
+     "source_quote": "when r is opposite to p (θ = π), we are closer to the negative charge.",
+     "source_card_id": "wc-phy12-epac-v3-133",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the angle mapped to the negative charge side"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-133.f2",
+     "text": "Closer to −q → V < 0",
+     "peek": "The net potential is negative when the point is closer to the negative charge than the positive one.",
+     "level": 35,
+     "level_reason": "Qualitative check for potential sign.",
+     "type": "consequence",
+     "source_quote": "Closer to −q → V < 0.",
+     "source_card_id": "wc-phy12-epac-v3-133",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives practical meaning to the negative sign"
+     }
+    }
+   ],
+   "lookalike_key": "dipole-potential",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-133"
+   ],
+   "source_quotes": [
+    "when r is opposite to p (θ = π), we are closer to the negative charge.",
+    "Closer to −q → V < 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "On the dipole axis near the negative charge (θ = π), the potential is negative: V = −p / (4πε₀r²)."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-134",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F⃗ = Q / (4πε₀r'²) r̂'",
+    "level": 20,
+    "why": "For a point charge Q, the force on a unit test charge at distance r' is given by Coulomb's law using the unit vector r-hat prime."
+   },
+   "level": 20,
+   "level_reason": "Application of Coulomb's law for a unit charge.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-134.f1",
+     "text": "Force is radial",
+     "peek": "The electrostatic force is directed along the line joining the source charge to the test point.",
+     "level": 15,
+     "level_reason": "Geometric property of central forces.",
+     "type": "consequence",
+     "source_quote": "This force is radial, directed along the line joining the origin to P'.",
+     "source_card_id": "wc-phy12-epac-v3-134",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the direction of the vector force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-134.f2",
+     "text": "|F| equals |E| if q = 1",
+     "peek": "For a unit test charge (1 C), the force magnitude is numerically equal to the electric field strength.",
+     "level": 25,
+     "level_reason": "Connects force and field definitions.",
+     "type": "value",
+     "source_quote": "For a unit test charge (q = 1), the magnitude of the electrostatic force is numerically equal to the electric field intensity E",
+     "source_card_id": "wc-phy12-epac-v3-134",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links point force concept to electric field definition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-134"
+   ],
+   "source_quotes": [
+    "This force is radial, directed along the line joining the origin to P'.",
+    "For a unit test charge (q = 1), the magnitude of the electrostatic force is numerically equal to the electric field intensity E"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For a point charge Q, the force on a unit test charge at distance r' is given by Coulomb's law using the unit vector r-hat prime."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-135",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "ΔW = −F Δr'",
+    "level": 30,
+    "why": "Work done ΔW to move a unit charge by Δr' against the field of charge Q is the negative product of force and displacement."
+   },
+   "level": 30,
+   "level_reason": "Foundational step in defining potential via work-energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-135.f1",
+     "text": "Wext = −Wfield",
+     "peek": "The work done by an external agent is the negative of the work done by the electrostatic field.",
+     "level": 30,
+     "level_reason": "Distinguishes between internal and external work.",
+     "type": "consequence",
+     "source_quote": "work ΔW done by this external agent is the negative of the work done by the field.",
+     "source_card_id": "wc-phy12-epac-v3-135",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates field work to external work conceptually"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-135.f2",
+     "text": "Δr' < 0 for inward motion",
+     "peek": "Displacement is negative when moving from infinity toward the source charge.",
+     "level": 40,
+     "level_reason": "Crucial for correct sign in potential integration.",
+     "type": "condition",
+     "source_quote": "displacement Δr' is negative when moving from infinity toward the origin.",
+     "source_card_id": "wc-phy12-epac-v3-135",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Declares sign convention for inward displacement"
+     }
+    }
+   ],
+   "lookalike_key": "work-sign",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-135"
+   ],
+   "source_quotes": [
+    "work ΔW done by this external agent is the negative of the work done by the field.",
+    "displacement Δr' is negative when moving from infinity toward the origin."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Work done ΔW to move a unit charge by Δr' against the field of charge Q is the negative product of force and displacement."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-136",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔW > 0 for Δr' < 0",
+    "level": 40,
+    "why": "In the work formula ΔW, the negative sign ensures work is positive when the displacement Δr' is negative (moving inward)."
+   },
+   "level": 40,
+   "level_reason": "Clarifies sign conventions in electrostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-136.f1",
+     "text": "Re­pul­sion: ΔW is positive",
+     "peek": "Pushing against a repulsive force (like charges) requires positive external work.",
+     "level": 35,
+     "level_reason": "Physical intuition for work signs.",
+     "type": "consequence",
+     "source_quote": "if the source charge Q is positive, the external agent must push against a repulsive force, doing positive work.",
+     "source_card_id": "wc-phy12-epac-v3-136",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Applies work sign to repulsive case"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-136.f2",
+     "text": "Sign fixes V absolute",
+     "peek": "The negative sign in the work formula ensures absolute potential is defined correctly.",
+     "level": 45,
+     "level_reason": "Theoretical importance of the sign convention.",
+     "type": "consequence",
+     "source_quote": "consistent sign convention is vital for correctly defining the absolute potential.",
+     "source_card_id": "wc-phy12-epac-v3-136",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains consequence of adopting this sign convention"
+     }
+    }
+   ],
+   "lookalike_key": "work-sign",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-136"
+   ],
+   "source_quotes": [
+    "if the source charge Q is positive, the external agent must push against a repulsive force, doing positive work.",
+    "consistent sign convention is vital for correctly defining the absolute potential."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In the work formula ΔW, the negative sign ensures work is positive when the displacement Δr' is negative (moving inward)."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-137",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = Q / (4πε₀r)",
+    "level": 15,
+    "why": "Integrating the work done from infinity to distance r yields the electrostatic potential formula V = Q / (4πℋ₀r)."
+   },
+   "level": 15,
+   "level_reason": "Primary formula for potential of a point charge.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-137.f1",
+     "text": "V = 0 at infinity",
+     "peek": "By universal convention, the electrostatic potential is taken to be zero at infinite distance.",
+     "level": 20,
+     "level_reason": "Standard reference point for potential.",
+     "type": "condition",
+     "source_quote": "By convention, the potential at infinity is taken to be zero.",
+     "source_card_id": "wc-phy12-epac-v3-137",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the reference point for zero potential"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-137.f2",
+     "text": "V is scalar",
+     "peek": "Potential is a scalar quantity, representing energy per unit charge.",
+     "level": 10,
+     "level_reason": "Fundamental nature of potential.",
+     "type": "other",
+     "source_quote": "result shows that potential is a scalar quantity",
+     "source_card_id": "wc-phy12-epac-v3-137",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Classifies potential as a scalar quantity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-137"
+   ],
+   "source_quotes": [
+    "By convention, the potential at infinity is taken to be zero.",
+    "result shows that potential is a scalar quantity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Integrating the work done from infinity to distance r yields the electrostatic potential formula V = Q / (4πℋ₀r)."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-138",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = kQ/r",
+    "level": 15,
+    "why": "Defines the electric potential at a distance r from a point charge Q."
+   },
+   "level": 15,
+   "level_reason": "Introductory formula for electric potential from a point charge.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-138.f1",
+     "text": "k = 9 × 10⁹ N·m²/C²",
+     "peek": "The electrostatic constant k equals 9 × 10⁹ in SI units.",
+     "level": 10,
+     "level_reason": "Basic constant required for all potential calculations.",
+     "type": "value",
+     "source_quote": "For rapid calculations, use k = 9 × 10⁹.",
+     "source_card_id": "wc-phy12-epac-v3-138",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the numerical value of the constant in the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-138.f2",
+     "text": "r must be in meters",
+     "peek": "Ensure all distances are in meters for the formula to be valid.",
+     "level": 15,
+     "level_reason": "Common unit conversion trap in numericals.",
+     "type": "condition",
+     "source_quote": "Ensure all distances are in meters (9 cm = 0.09 m).",
+     "source_card_id": "wc-phy12-epac-v3-138",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a necessary unit constraint for calculating with this formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-138"
+   ],
+   "source_quotes": [
+    "For rapid calculations, use k = 9 × 10⁹.",
+    "Ensure all distances are in meters (9 cm = 0.09 m)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the electric potential at a distance r from a point charge Q."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-140",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Wₑₓₜ = ΔU",
+    "level": 30,
+    "why": "Work by external force against conservative forces is stored as potential energy."
+   },
+   "level": 30,
+   "level_reason": "Core energy conservation concept linking work and potential energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-140.f1",
+     "text": "Stored if no friction",
+     "peek": "Energy storage mechanism holds only if no dissipative forces like friction are present.",
+     "level": 35,
+     "level_reason": "Specific condition for pure potential energy storage.",
+     "type": "condition",
+     "source_quote": "This storage mechanism holds only as long as no dissipative forces like friction are present.",
+     "source_card_id": "wc-phy12-epac-v3-140",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition under which external work equals stored energy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-140.f2",
+     "text": "Wfield = −ΔU",
+     "peek": "Work done by the field is the negative of the change in potential energy.",
+     "level": 45,
+     "level_reason": "High-frequency sign trap in JEE problems.",
+     "type": "consequence",
+     "source_quote": "Mistaking work done by the field for work done by the external force; they have opposite signs.",
+     "source_card_id": "wc-phy12-epac-v3-140",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the sign difference for work done by conservative field"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-140.f3",
+     "text": "ΔU = Ufinal − Uinitial",
+     "peek": "External work is the final potential energy minus the initial potential energy.",
+     "level": 20,
+     "level_reason": "Basic definition of change in energy.",
+     "type": "other",
+     "source_quote": "External work is simply the final potential energy minus the initial potential energy.",
+     "source_card_id": "wc-phy12-epac-v3-140",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explicitly defines the delta U term"
+     }
+    }
+   ],
+   "lookalike_key": "work-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-140"
+   ],
+   "source_quotes": [
+    "This storage mechanism holds only as long as no dissipative forces like friction are present.",
+    "Mistaking work done by the field for work done by the external force; they have opposite signs.",
+    "External work is simply the final potential energy minus the initial potential energy."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Work by external force against conservative forces is stored as potential energy."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-141",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ki + Ui = Kf + Uf",
+    "level": 20,
+    "why": "Conserves total mechanical energy in systems with only conservative forces."
+   },
+   "level": 20,
+   "level_reason": "Essential law for solving mechanics and electrostatics without integration.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-141.f1",
+     "text": "Total energy is constant",
+     "peek": "The total mechanical energy, E = K + U, stays constant throughout the process.",
+     "level": 15,
+     "level_reason": "Fundamental statement of mechanical energy conservation.",
+     "type": "consequence",
+     "source_quote": "The total mechanical energy, E = K + U, stays constant throughout the process.",
+     "source_card_id": "wc-phy12-epac-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the core conceptual meaning of the equation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-141.f2",
+     "text": "ΔK = −ΔU",
+     "peek": "Any loss in potential energy (U) results in an equal gain in kinetic energy (K).",
+     "level": 30,
+     "level_reason": "Shorthand for energy transformation.",
+     "type": "other",
+     "source_quote": "any loss in potential energy (U) results in an equal gain in kinetic energy (K).",
+     "source_card_id": "wc-phy12-epac-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the direct consequence and a useful algebraic form"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-141.f3",
+     "text": "Fails if friction acts",
+     "peek": "Mechanical energy is converted to heat if non-conservative forces like friction act.",
+     "level": 50,
+     "level_reason": "Critical check for applying conservation laws.",
+     "type": "condition",
+     "source_quote": "If non-conservative forces like air resistance or friction act, mechanical energy is converted into other forms",
+     "source_card_id": "wc-phy12-epac-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the critical limiting condition for applying the formula"
+     }
+    }
+   ],
+   "lookalike_key": "energy-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-141"
+   ],
+   "source_quotes": [
+    "The total mechanical energy, E = K + U, stays constant throughout the process.",
+    "any loss in potential energy (U) results in an equal gain in kinetic energy (K).",
+    "If non-conservative forces like air resistance or friction act, mechanical energy is converted into other forms"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Conserves total mechanical energy in systems with only conservative forces."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-142",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Fe = k(q₁q₂)/r²",
+    "level": 15,
+    "why": "Coulomb's Law describing the force between two static charges."
+   },
+   "level": 15,
+   "level_reason": "Basic inverse-square law for electrostatic interactions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-142.f1",
+     "text": "Force is ∝ 1/r²",
+     "peek": "The force follows an inverse-square relationship with the distance r.",
+     "level": 10,
+     "level_reason": "Basic mathematical dependence of the force.",
+     "type": "consequence",
+     "source_quote": "Both Coulomb's law and Newton's law of gravitation involve a reciprocal square relationship with the distance r",
+     "source_card_id": "wc-phy12-epac-v3-142",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights the inverse square nature of the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-142.f2",
+     "text": "Acts along line of centers",
+     "peek": "Electrostatic forces act along the line joining the centers of the charges.",
+     "level": 25,
+     "level_reason": "Defines the vector direction of the central force.",
+     "type": "condition",
+     "source_quote": "Both forces are conservative and act along the line joining the centers.",
+     "source_card_id": "wc-phy12-epac-v3-142",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the directional property of the force vector"
+     }
+    }
+   ],
+   "lookalike_key": "inverse-square",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-142"
+   ],
+   "source_quotes": [
+    "Both Coulomb's law and Newton's law of gravitation involve a reciprocal square relationship with the distance r",
+    "Both forces are conservative and act along the line joining the centers."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Coulomb's Law describing the force between two static charges."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-143",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Up − Ur = WRP",
+    "level": 45,
+    "why": "Defines potential energy difference as work done by an external agent."
+   },
+   "level": 45,
+   "level_reason": "Rigorous definition of potential energy in electrostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-143.f1",
+     "text": "Move at constant speed",
+     "peek": "External force must exactly balance the electrostatic force at every point.",
+     "level": 55,
+     "level_reason": "Ensures no change in kinetic energy during the process.",
+     "type": "condition",
+     "source_quote": "This means the external force must exactly balance the electrostatic force at every point.",
+     "source_card_id": "wc-phy12-epac-v3-143",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition needed for W_ext to strictly equal delta U"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-143.f2",
+     "text": "Only ΔU is mea­sur­able",
+     "peek": "Only the difference in potential energy is physically measurable, not absolute values.",
+     "level": 40,
+     "level_reason": "Conceptual understanding of relative potential energy.",
+     "type": "consequence",
+     "source_quote": "only the difference in potential energy is physically measurable, not the absolute value at a single point.",
+     "source_card_id": "wc-phy12-epac-v3-143",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a key conceptual consequence of potential energy differences"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-143"
+   ],
+   "source_quotes": [
+    "This means the external force must exactly balance the electrostatic force at every point.",
+    "only the difference in potential energy is physically measurable, not the absolute value at a single point."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines potential energy difference as work done by an external agent."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-144",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "U(r) + α",
+    "level": 50,
+    "why": "Potential energy is defined only up to an arbitrary additive constant."
+   },
+   "level": 50,
+   "level_reason": "Conceptual depth regarding reference points in potential fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-144.f1",
+     "text": "U = 0 at ∞ is con­ven­tion",
+     "peek": "For localized charges, we set potential to zero at infinity by convention.",
+     "level": 30,
+     "level_reason": "Standard reference point for finite distributions.",
+     "type": "condition",
+     "source_quote": "Typically, for localized charge distributions, we set the potential energy to be zero at infinity.",
+     "source_card_id": "wc-phy12-epac-v3-144",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that the zero point is an arbitrary convention"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-144.f2",
+     "text": "∞ not 0 for infinite wire",
+     "peek": "For infinitely large charge distributions, infinity cannot be used as a zero reference.",
+     "level": 80,
+     "level_reason": "Subtle exception for non-localized charge distributions.",
+     "type": "condition",
+     "source_quote": "for infinitely large charge distributions (like an infinite wire), infinity cannot be used as a zero reference.",
+     "source_card_id": "wc-phy12-epac-v3-144",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a vital exception to the standard convention"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-epac-v3-138",
+      "correction": "For point charges V=0 at ∞; for infinite wires, ∞ cannot be the zero reference."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-144.f3",
+     "text": "Forces depend on gradient",
+     "peek": "Physical forces depend only on the gradient (derivative) of the potential.",
+     "level": 60,
+     "level_reason": "Explains why the additive constant does not change motion.",
+     "type": "cause",
+     "source_quote": "forces depend only on the gradient (derivative) of the potential.",
+     "source_card_id": "wc-phy12-epac-v3-144",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains physically why an additive constant is allowed"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-144"
+   ],
+   "source_quotes": [
+    "Typically, for localized charge distributions, we set the potential energy to be zero at infinity.",
+    "for infinitely large charge distributions (like an infinite wire), infinity cannot be used as a zero reference.",
+    "forces depend only on the gradient (derivative) of the potential."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Potential energy is defined only up to an arbitrary additive constant."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-149",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Elec­tro­chem­i­cal Cell",
+    "level": 30,
+    "why": "Generates potential difference via chemical reactions at interfaces."
+   },
+   "level": 30,
+   "level_reason": "Generalization of Volta's principle to all chemical cells.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-149.f1",
+     "text": "Voltage depends on metals",
+     "peek": "The magnitude of the generated voltage depends on the chemical properties of the metals.",
+     "level": 40,
+     "level_reason": "Relates chemical species to potential output.",
+     "type": "value",
+     "source_quote": "The magnitude of the generated voltage depends on the specific chemical properties of the chosen metals.",
+     "source_card_id": "wc-phy12-epac-v3-149",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Cell voltage depends on the electrode materials"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-149.f2",
+     "text": "Needs moist con­duc­tor",
+     "peek": "Requires two dissimilar metals and a moist conducting medium or electrolyte.",
+     "level": 20,
+     "level_reason": "Basic components of any battery cell.",
+     "type": "condition",
+     "source_quote": "necessary condition for generating a steady electric current is the presence of two dissimilar metals and a moist conducting medium",
+     "source_card_id": "wc-phy12-epac-v3-149",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Cells require an electrolyte to allow ion flow"
+     }
+    }
+   ],
+   "lookalike_key": "electrolysis",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-149"
+   ],
+   "source_quotes": [
+    "The magnitude of the generated voltage depends on the specific chemical properties of the chosen metals.",
+    "necessary condition for generating a steady electric current is the presence of two dissimilar metals and a moist conducting medium"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Generates potential difference via chemical reactions at interfaces."
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-150",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Voltaic Pile",
+    "level": 20,
+    "why": "First device providing a continuous flow of electric current through chemical energy."
+   },
+   "level": 20,
+   "level_reason": "Introductory historical cell structure for Class 12 Electrochemistry/Current Electricity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-150.f1",
+     "text": "Zn is the negative terminal",
+     "peek": "Zinc disks serve as the negative terminal in the pile structure.",
+     "level": 15,
+     "level_reason": "Basic identification of electrodes in a chemical cell.",
+     "type": "site",
+     "source_quote": "the zinc serves as the negative terminal and the copper as the positive.",
+     "source_card_id": "wc-phy12-epac-v3-150",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Zinc acts as the anode (negative terminal)"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-150.f2",
+     "text": "Cu is the positive terminal",
+     "peek": "Copper disks serve as the positive terminal in the pile structure.",
+     "level": 15,
+     "level_reason": "Basic identification of electrodes in a chemical cell.",
+     "type": "site",
+     "source_quote": "the zinc serves as the negative terminal and the copper as the positive.",
+     "source_card_id": "wc-phy12-epac-v3-150",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Copper acts as the cathode (positive terminal)"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-epac-v3-150.f3",
+     "text": "Series in­creas­es total EMF",
+     "peek": "Stacking the cell units in series increases the total electromotive force.",
+     "level": 25,
+     "level_reason": "Understanding the circuit logic of the stack.",
+     "type": "consequence",
+     "source_quote": "This series arrangement increases the total electromotive force.",
+     "source_card_id": "wc-phy12-epac-v3-150",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Series combinations add the EMFs of individual cells"
+     }
+    }
+   ],
+   "lookalike_key": "electrochemical-cells",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-epac-v3-150"
+   ],
+   "source_quotes": [
+    "the zinc serves as the negative terminal and the copper as the positive.",
+    "the zinc serves as the negative terminal and the copper as the positive.",
+    "This series arrangement increases the total electromotive force."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "First device providing a continuous flow of electric current through chemical energy."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-44ba9a7e99c6",
+  "at": "2026-12-21T08:52:22.167963+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 50,
+  "imported": 44,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy12-epac-v3-042",
+    "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-epac-v3-059"
+    ]
+   },
+   {
+    "set_id": "mf-wc-phy12-epac-v3-082",
+    "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-epac-v3-059"
+    ]
+   },
+   {
+    "set_id": "mf-wc-phy12-epac-v3-083",
+    "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-epac-v3-060"
+    ]
+   },
+   {
+    "set_id": "mf-wc-phy12-epac-v3-104",
+    "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-epac-v3-052"
+    ]
+   },
+   {
+    "set_id": "mf-wc-phy12-epac-v3-113",
+    "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-epac-v3-035"
+    ]
+   },
+   {
+    "set_id": "mf-wc-phy12-epac-v3-137",
+    "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-epac-v3-005"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+    "set_count": 72,
+    "content_ceiling": 70,
+    "content_hash": "sha256:ea0436d74071b8245080f6b3b55907f588aace59d387159028246eb6b71f0a53"
+   }
+  ],
+  "status": "ok"
+ }
+}

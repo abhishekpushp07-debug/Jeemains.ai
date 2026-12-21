@@ -1,0 +1,446 @@
+{
+ "plan": {
+  "s05": [
+   "Initial rate r0 is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹ when [A]=0.20 and [B]=0.30 in Exercise 3.10.",
+   "At 318K, the concentration of N₂O₅ at t=3200s is 0.35 × 10² mol L⁻¹."
+  ],
+  "s04": [
+   "The order of a reaction is not fixed and can be altered by changing experimental conditions.",
+   "NE is the number of molecules with energy E; NT represents the total number of molecules.",
+   "MnO₂ catalyses the decomposition of 2KClO₃ into 2KCl and 3O₂."
+  ],
+  "s02": [
+   "The experimental rate expression for CHCl₃ + Cl₂ → CCl₄ + HCl is Rate = k[CHCl₃][Cl₂]¹/².",
+   "Hydrolysis of ethyl acetate experimental rate expression: Rate = k[CH₃COOC₂H₅]¹ [H₂O]⁰.",
+   "KClO₃ + 6FeSO₄ + 3H₂SO₄ → products appears tenth order but is actually second order."
+  ],
+  "s01": [
+   "From 50s to 100s, [C₄H₉Cl] changes 0.0905 to 0.0820 mol L⁻¹, rav = 1.70 × 10⁻⁴ mol L⁻¹s⁻¹.",
+   "From 700s to 800s, [C₄H₉Cl] changes 0.0210 to 0.017 mol L⁻¹, rav = 0.4 × 10⁻⁴ mol L⁻¹s⁻¹.",
+   "At t = 350 s, the instantaneous rate of butyl chloride hydrolysis is 1.0 × 10⁻⁴ mol L⁻¹s⁻¹.",
+   "For Hg(l) + Cl₂(g) → HgCl₂(s), rate = -Δ[Hg]/Δt = -Δ[Cl₂]/Δt = Δ[HgCl₂]/Δt.",
+   "Equation for N₂O₅ gas-phase decomposition: 2 N₂O₅ (g) → 4 NO₂ (g) + O₂ (g).",
+   "The average rate for N₂O₅ decomposition is 4.07 × 10⁻² mol L⁻¹h⁻¹.",
+   "In the stoichiometry of N₂O₅ decomposition, the reaction Rate = 1/4 Δ[NO₂]/Δt."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s05",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s02",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s01",
+   "ideas": 7,
+   "cards": 5
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Average Rate of N₂O₅ Decomposition",
+   "why": [
+    "verify: no verdict"
+   ]
+  },
+  {
+   "title": "Determining Reaction Order from Rate Data",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 3.5 is Temperature Dependence; reaction order belongs in 3.2 and collision theory in 3.6."
+   ]
+  },
+  {
+   "title": "First Order Rate Constant and Half-life at 318 K",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 3.5 is Temperature Dependence; first order kinetics belongs in 3.3 and collision theory in 3.6."
+   ]
+  },
+  {
+   "title": "Maxwell-Boltzmann Distribution and Temperature",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 3.4 is Pseudo First Order Reaction; temperature dependence belongs in section 3.5."
+   ]
+  },
+  {
+   "title": "Effect of Catalyst on Activation Energy",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 3.4 is Pseudo First Order Reaction; catalyst effect belongs in section 3.5."
+   ]
+  },
+  {
+   "title": "Zero-Order Dependence in Ethyl Acetate Hydrolysis",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: pseudo-first order reactions belong to section 3.4, not section 3.2."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula contains words",
+  "formula contains words",
+  "formula contains words",
+  "missing figure",
+  "unknown family None",
+  "formula contains words",
+  "figure: unknown family 'text'",
+  "unknown family 'text'"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 13,
+  "agreed": 7,
+  "disputed": 5,
+  "card_wrong": 2,
+  "verifier_wrong": 3,
+  "changed": 0,
+  "dropped": 6,
+  "unverified": 1,
+  "items": [
+   {
+    "title": "Average Rate of N₂O₅ Decomposition",
+    "verdict": "no verdict after two tries: dropped"
+   },
+   {
+    "title": "Determining Reaction Order from Rate Data",
+    "issues": [
+     {
+      "field": "fact",
+      "issue": "fact: section 3.5 is Collision Theory; reaction order determination belongs in section 3.2"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section: reaction order determination is in 3.2, not 3.5.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 3.5 is Temperature Dependence; reaction order belongs in 3.2 and collision theory in 3.6."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "First Order Rate Constant and Half-life at 318 K",
+    "issues": [
+     {
+      "field": "fact",
+      "issue": "fact: section 3.5 is Collision Theory; first order kinetics belongs in section 3.3"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section: first order integrated kinetics is in 3.3, not 3.5.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 3.5 is Temperature Dependence; first order kinetics belongs in 3.3 and collision theory in 3.6."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Maxwell-Boltzmann Distribution and Temperature",
+    "issues": [
+     {
+      "field": "fact",
+      "issue": "fact: section 3.5 is Temperature Dependence; Maxwell-Boltzmann distribution belongs in section 3.5"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Temperature dependence is section 3.4; the card cites 3.4 but the examiner's stated section conflicts.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 3.4 is Pseudo First Order Reaction; temperature dependence belongs in section 3.5."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Effect of Catalyst on Activation Energy",
+    "issues": [
+     {
+      "field": "numeric",
+      "issue": "numeric: calculated ratio is 1.67e5; card value 1.6e5 exceeds 2% tolerance"
+     },
+     {
+      "field": "fact",
+      "issue": "fact: section 3.5 is Temperature Dependence; catalyst effects belong in section 3.5"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Numeric ratio is 1.67×10^5 not 1.6×10^5; cited NCERT section should be 3.5.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 3.4 is Pseudo First Order Reaction; catalyst effect belongs in section 3.5."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Zero-Order Dependence in Ethyl Acetate Hydrolysis",
+    "issues": [
+     "fact: formula CH₃COOC₂H― is incorrect; it should be CH₃COOC₂H₅ for ethyl acetate."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Chemical formula of ethyl acetate is misprinted as CH₃COOC₂H―.",
+    "changed": [
+     "gist",
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: pseudo-first order reactions belong to section 3.4, not section 3.2."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 0
+ },
+ "dupes": [
+  "Pseudo First Order Reactions",
+  "Average Reaction Rate: C₄H₉Cl Hydrolysis (50-100s)",
+  "Stoichiometry of N₂O₅ Decomposition"
+ ],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Complex Reactions and the Rate Determining Step",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "The Rate Law for Chloroform Chlorination",
+   "key": "kit/66f3baaef306ca5e.webp",
+   "pass": true,
+   "why": "Graph correctly shows square root rate dependence on [Cl2] with proper label.",
+   "round": 1
+  },
+  {
+   "title": "Decreasing Average Rate at Late Intervals (700-800s)",
+   "key": "kit/21e8286257c5a8e5.webp",
+   "pass": false,
+   "why": "Diagram shows general kinetics order 1 curves instead of the specific 700-800s average rate example.",
+   "round": 1
+  },
+  {
+   "title": "Instantaneous Rate of Reaction: r = -d[R]/dt",
+   "key": "kit/566c891496738ca6.webp",
+   "pass": false,
+   "why": "Diagram introduces first-order integrated rate law plots not mentioned in the instantaneous rate card.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 3,
+  "template_planned": 1,
+  "first_pass_ok": 1,
+  "rate": 1.0,
+  "photo_planned": 0,
+  "concept_planned": 2
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 2,
+ "import": {
+  "checked": 3,
+  "imported": 3,
+  "added": 3,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-chem12-ck-v3-149",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subtopic_id": "jee-chem-12-chemical-kinetics-s02",
+   "title": "The Rate Law for Chloroform Chlorination",
+   "gist": "The rate of CHCl₃ + Cl₂ → CCl₄ + HCl is experimentally found to be Rate = k[CHCl₃][Cl₂]¹/², showing the order with respect to Cl₂ is 0.5.",
+   "core": "The rate law is an expression relating reaction rate to reactant concentrations, determined only through experiments. In the chlorination of chloroform, the reaction rate depends on the first power of [CHCl₃] but only on the square root of [Cl₂]. This means doubling the concentration of chlorine only increases the rate by a factor of √2 ≈ 1.41. The exponents in the rate law are not necessarily the stoichiometric coefficients (1 for both here) from the balanced equation. This fractional order indicates a complex mechanism rather than a single-step elementary process. It applies under constant temperature where k remains constant.",
+   "example": "In an experiment, [CHCl₃] = 0.1 mol/L and [Cl₂] = 0.04 mol/L with k = 0.5 L⁰·⁵ mol⁻⁰·⁵ s⁻¹. Rate = 0.5 × 0.1 × (0.04)⁰·⁵ = 0.5 × 0.1 × 0.2 = 0.01 mol L⁻¹ s⁻¹. If [Cl₂] increases to 0.16 mol/L, New Rate = 0.5 × 0.1 × (0.16)⁰·⁵ = 0.02 mol L⁻¹ s⁻¹. Check: (0.16/0.04)⁰·⁵ = 2, so rate doubled.",
+   "shortcut": "Order is the sum of exponents. Here, Total Order = 1 + 0.5 = 1.5. Exponents must be determined experimentally.",
+   "insight": "A fractional order suggests that the reaction involves intermediate steps, such as the dissociation of Cl₂ into atoms before it reacts with CHCl₃.",
+   "trap": "Assuming the power of [Cl₂] must be 1 because its stoichiometric coefficient in the balanced equation is 1.",
+   "ncert": "NCERT Chemistry XII, 3.2 Factors Influencing Rate of a Reaction",
+   "figure": {
+    "key": "kit/66f3baaef306ca5e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "[Cl₂]",
+      "min": 0,
+      "max": 2
+     },
+     "y": {
+      "label": "Rate",
+      "min": 0,
+      "max": 2
+     },
+     "curves": [
+      {
+       "fn": "sqrt(x)",
+       "label": "Rate = k[CHCl₃][Cl₂]^0.5"
+      }
+     ],
+     "caption": "Rate dependence on [Cl₂] for CHCl₃ chlorination"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-ck-v3-150",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subtopic_id": "jee-chem-12-chemical-kinetics-s01",
+   "title": "Decreasing Average Rate at Late Intervals (700-800s)",
+   "gist": "As reactants are consumed, the average rate of reaction significantly drops, reflecting the dependency of rate on reactant concentration.",
+   "core": "Chemical reactions typically slow down as they approach completion. By comparing the interval 700-800s to the initial phase of butyl chloride hydrolysis, we observe a marked decrease in the average rate. This occurs because the number of reactant molecules available to collide and react decreases per unit volume. The average rate is calculated by dividing the concentration drop by the time elapsed. While simple to calculate, rav fails to describe the exact rate at a specific second; for that, we need the instantaneous rate (r(inst)). The stoichiometric coefficients for C₄H₉Cl and its products are 1:1, so the rate of reactant disappearance equals the product appearance rate.",
+   "formula": "r_{av} = -\\frac{[R]_2 - [R]_1}{t_2 - t_1}",
+   "example": "At t₁=700s ([R]₁=0.0210 M) and t₂=800s ([R]₂=0.017 M): Δ[R] = 0.017 - 0.021 = -0.004 M. Δt = 800 - 700 = 100 s. rav = -(-0.004)/100 = 0.00004 mol L⁻¹s⁻¹. Check: 0.4 × 10⁻⁴ mol L⁻¹s⁻¹.",
+   "shortcut": "Rate = |Change in Concentration| / Time. If coefficients aren't 1, divide the change by the coefficient.",
+   "insight": "Just as a fire dies down as the wood is used up, the chemical reaction slows as the 'fuel' (reactants) becomes scarce.",
+   "trap": "Assuming the rate is constant throughout the reaction; it actually changes continuously as concentrations shift.",
+   "ncert": "NCERT Chemistry XII, 3.1 Rate of a Chemical Reaction",
+   "figure": {
+    "key": "kit/3e040b954510667d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Decreasing Average Rate at Late Intervals (700-800s)",
+      "As reactants are consumed"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-ck-v3-151",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subtopic_id": "jee-chem-12-chemical-kinetics-s01",
+   "title": "Instantaneous Rate of Reaction: r = -d[R]/dt",
+   "gist": "The reaction rate at a specific moment is the slope of the concentration-time curve, found by taking the derivative at that instant.",
+   "core": "While the average rate represents the concentration change over a finite interval, the instantaneous rate is the limit of the average rate as the time interval approaches zero. It is calculated by drawing a tangent to the concentration vs. time graph; the negative of the slope of this tangent at time t gives the rate for reactants, while the positive slope gives it for products. For the hydrolysis of butyl chloride, as the reaction proceeds, the reactant concentration drops, and the slope becomes less steep. This reflects that the reaction slows down over time as reactants are consumed. The result is only valid at a constant temperature.",
+   "formula": "r_{inst} = -\\frac{d[R]}{dt} = \\frac{d[P]}{dt}",
+   "example": "At t = 600 s in the hydrolysis of C₄H₉Cl, the tangent slope on the [R] vs t plot is -5.12 × 10⁻⁵ mol L⁻¹s⁻¹. The rate r = -(-5.12 × 10⁻⁵) = 5.12 × 10⁻⁵ mol L⁻¹s⁻¹. Earlier at 350 s, the rate was higher at 1.0 × 10⁻⁴ mol L⁻¹s⁻¹. Check: Unit is concentration/time.",
+   "shortcut": "r(inst) is the magnitude of the slope of the tangent at that point. Average rate equals instantaneous rate only if the rate is constant.",
+   "insight": "Think of it like a car's speedometer: it shows your speed at that exact second, not your average speed over the whole trip.",
+   "trap": "Forgetting the negative sign for reactants. Rates are always positive, but reactant concentration changes are negative.",
+   "ncert": "NCERT Chemistry XII, 3.1 Rate of a Chemical Reaction",
+   "figure": {
+    "key": "kit/fe06fbbc187b2d1e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Instantaneous Rate of Reaction: r = -d[R]/dt",
+      "rinst = -(d[R])/dt = (d[P])/dt",
+      "The result is only valid at a constant temperature"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-chem12-ck-v3-149": {
+   "family": "graph",
+   "x": {
+    "label": "[Cl₂]",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Rate",
+    "min": 0,
+    "max": 2
+   },
+   "curves": [
+    {
+     "fn": "sqrt(x)",
+     "label": "Rate = k[CHCl₃][Cl₂]^0.5"
+    }
+   ],
+   "caption": "Rate dependence on [Cl₂] for CHCl₃ chlorination"
+  },
+  "wc-chem12-ck-v3-150": {
+   "family": "flow",
+   "steps": [
+    "Decreasing Average Rate at Late Intervals (700-800s)",
+    "As reactants are consumed"
+   ]
+  },
+  "wc-chem12-ck-v3-151": {
+   "family": "flow",
+   "steps": [
+    "Instantaneous Rate of Reaction: r = -d[R]/dt",
+    "rinst = -(d[R])/dt = (d[P])/dt",
+    "The result is only valid at a constant temperature"
+   ]
+  }
+ }
+}

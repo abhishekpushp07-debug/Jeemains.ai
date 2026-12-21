@@ -31,6 +31,7 @@ def _cover_prefix() -> str:
     """The coverage run's ledger prefix follows the CURRENT bucket (the JEE fill runner switches bucket per chapter)."""
     return {"biology-depth": "cover", "maths-fill": "mathfill"}.get(BUCKET, f"{BUCKET}-cover")
 PER_CARD = 0.0145
+CHEM_CH_CAP = 6.0  # root (20 Dec): Chemistry hard cap a chapter; stop rule in deepen()
 JEE_FILL = ("chem-fill", "phy-fill", "math-fill2")  # owner-topup-100: full figure ladder, $0.025 / card, batches of 60
 BATCH = 80
 REFILL = ("neet-bio-12-sexual-reproduction-in-flowering-plants", "neet-bio-12-reproductive-health")
@@ -165,10 +166,15 @@ def deepen(ch: str, target: int = 0) -> dict:
     st["facts"] = len(facts)
     print("DEPTH-FACTS", ch, len(facts), "covered now", FP.share(facts), "at depth start", st["coverage_before"], flush=True)
     while FP.share(facts) < DONE_AT:
+        from .watchdog import held_exit
+        held_exit()  # root (20 Dec): a hold file stops the lane here, at a batch boundary with state saved
         if _code_changed():  # a batch boundary (state saved): pick up kit / ladder fixes in a fresh process, nothing re-paid
             print("DEPTH-RELOAD code changed since start", flush=True)
             sys.exit(75)
-        n0, usd_b = live_n(ch), _depth_usd()
+        n0, usd_b, c0 = live_n(ch), _depth_usd(), FP.share(facts)
+        if BUCKET == "chem-fill" and _ch_usd(ch, st["start"] + "+00:00") >= CHEM_CH_CAP:  # root (20 Dec): hard $6 a chapter
+            st["stopped"] = f"chapter cap ${CHEM_CH_CAP}"
+            break
         briefs = FP.groups(facts, BATCH)
         if not briefs:
             break
@@ -202,6 +208,17 @@ def deepen(ch: str, target: int = 0) -> dict:
         st["empty"] = st.get("empty", 0) + 1 if b["added"] < 5 else 0
         if st["empty"] >= 2:
             break  # what is left did not turn into new cards twice: treat the remainder as covered/trivial at card granularity
+        if BUCKET == "chem-fill":  # root (20 Dec) Chemistry stop rule, the Biology spirit: stop when a batch no longer pays
+            pts = (b["coverage"] - c0) * 100
+            st["low"] = st.get("low", 0) + 1 if pts < 1.5 else 0
+            b["points"], b["usd_per_point"] = round(pts, 2), round(b["spent"] / max(0.01, pts), 3)
+            why = ("two batches in a row under +1.5 coverage points" if st["low"] >= 2 else
+                   f"marginal ${b['usd_per_point']} per coverage point > $0.60" if b["usd_per_point"] > 0.60 else
+                   f"chapter cap ${CHEM_CH_CAP}" if _ch_usd(ch, st["start"] + "+00:00") >= CHEM_CH_CAP else "")
+            if why:
+                st["stopped"] = why
+                print("DEPTH-STOP", ch, why, flush=True)
+                break
     start = datetime.fromisoformat(st.get("start") or datetime.now(timezone.utc).replace(tzinfo=None).isoformat())
     fin = {"ch": ch, "since": start.isoformat(), "done": ["topup", "fact"], "final": True}
     _save(fin)

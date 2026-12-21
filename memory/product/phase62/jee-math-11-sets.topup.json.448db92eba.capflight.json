@@ -1,0 +1,118 @@
+{
+"specs": {
+"For any sets A and B, the identity A ∪ (B – A) = (A ∪ B) holds.": {
+"family": "venn2",
+"op": "union",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Venn diagram for identity A ∪ (B – A) = (A ∪ B)"
+},
+"Example 12: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, then A ∪ B = {2, 4, 6, 8, 10, 12}.": {
+"family": "venn2",
+"op": "union",
+"nA": 4,
+"nB": 4,
+"nAB": 2,
+"nU": 10,
+"caption": "Union of A = {2, 4, 6, 8} and B = {6, 8, 10, 12}"
+},
+"Definition 6: Intersection A ∩ B = {x : x ∈ A and x ∈ B}.": {
+"family": "venn2",
+"op": "intersection",
+"nA": 30,
+"nB": 25,
+"nAB": 10,
+"nU": 80,
+"caption": "Intersection A ∩ B = {x : x ∈ A and x ∈ B}"
+},
+"For sets A and B defined previously, A – B is {3, 6, 9, 15, 18, 21}.": {
+"family": "venn2",
+"op": "difference",
+"nA": 7,
+"nB": 5,
+"nAB": 1,
+"nU": 20,
+"caption": "Set difference A – B = {3, 6, 9, 15, 18, 21}"
+},
+"Set C = {x : x is an integer, x^2 ≤ 4} contains {–2, –1, 0, 1, 2}.": {
+"family": "numline",
+"intervals": [
+[
+-2,
+2,
+"[]"
+]
+],
+"inequality": "−2 ≤ x ≤ 2",
+"caption": "Number line for integers x such that x² ≤ 4"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 5,
+"ideas": 18,
+"template_coverage_after": 0.278
+},
+"why": {},
+"figplan": {
+"The shaded region in Figure 1.10 represents the complement of the set A.": "concept",
+"Example 20: If U = {1 to 10} and A = {1, 3, 5, 7, 9}, then A' = {2, 4, 6, 8, 10}.": "concept",
+"For any sets A and B, A can be expressed as (A ∩ B) ∪ (A – B).": "concept",
+"For any sets A and B, the identity A ∪ (B – A) = (A ∪ B) holds.": "venn2",
+"Example 12: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, then A ∪ B = {2, 4, 6, 8, 10, 12}.": "venn2",
+"If B is a subset of A (B ⊂ A), then A ∪ B = A.": "venn2",
+"Example 13: For A = {a, e, i, o, u} and B = {a, i, u}, A ∪ B = A.": "venn2",
+"Law of U: The union of the Universal set U and set A is U.": "venn",
+"Definition 6: Intersection A ∩ B = {x : x ∈ A and x ∈ B}.": "venn2",
+"Example 15: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, then A ∩ B = {6, 8}.": "venn2",
+"If B is a subset of A (B ⊂ A), then A ∩ B = B.": "venn2",
+"Example 18: If A = {1..6} and B = {2, 4, 6, 8}, A – B = {1, 3, 5}.": "venn2",
+"Example 18: If A = {1..6} and B = {2, 4, 6, 8}, B – A = {8}.": "venn2",
+"Example 19: If V = {a, e, i, o, u} and B = {a, i, k, u}, V – B = {e, o}.": "venn2",
+"Set A contains the elements {3, 6, 9, 12, 15, 18, 21}.": "concept",
+"Set B contains the elements {4, 8, 12, 16, 20}.": "concept",
+"Set C contains the elements {2, 4, 6, 8, 10, 12, 14, 16}.": "concept",
+"Set D contains the elements {5, 10, 15, 20}.": "concept",
+"For sets A and B defined previously, A – B is {3, 6, 9, 15, 18, 21}.": "venn2",
+"For sets A and C defined previously, A – C is {3, 9, 15, 18, 21}.": "venn2",
+"For sets A and D defined previously, A – D is {3, 6, 9, 12, 18, 21}.": "venn2",
+"For sets B and A defined previously, B – A is {4, 8, 16, 20}.": "venn2",
+"For sets C and A defined previously, C – A is {2, 4, 8, 10, 14, 16}.": "venn2",
+"For sets D and A defined previously, D – A is {5, 10, 20}.": "venn2",
+"For sets B and C defined previously, B – C is {20}.": "venn2",
+"For sets B and D defined previously, B – D is {4, 8, 12, 16}.": "venn2",
+"For sets C and B defined previously, C – B is {2, 6, 10, 14}.": "venn2",
+"For sets D and B defined previously, D – B is {5, 10, 15}.": "venn2",
+"For sets C and D defined previously, C – D is {2, 4, 6, 8, 12, 14, 16}.": "venn2",
+"For sets D and C defined previously, D – C is {5, 15, 20}.": "venn2",
+"Set X contains the elements {a, b, c, d}.": "concept",
+"Set Y contains the elements {f, b, d, g}.": "concept",
+"For sets X and Y defined previously, X – Y is {a, c}.": "venn2",
+"For sets Y and X defined previously, Y – X is {f, g}.": "venn2",
+"For sets X and Y defined previously, the intersection X ∩ Y is {b, d}.": "venn2",
+"English logician John Venn, namesake of Venn diagrams, lived from 1834-1883.": "photo:John Venn portrait",
+"{ a, e } is a subset of { x : x is a vowel in English }.": "concept",
+"The interval ( – ∞, 0 ) defines the set of negative real numbers.": "numline",
+"The set of primes < 6 and prime factors of 30 are equal: {2, 3, 5}.": "concept",
+"Set C = {x : x – 5 = 0} is a singleton set containing {5}.": "concept",
+"Set D = {x : x^2 = 25} contains the elements {–5, 5}.": "concept",
+"Set A = {n : n ∈ Z and n^2 ≤ 4} contains {–2, –1, 0, 1, 2}.": "numline",
+"Set B = {x : x ∈ R and x^2 – 3x + 2 = 0} contains {1, 2}.": "concept",
+"Set A = {1, 2, 3, 4, 5} is a finite set containing 5 elements.": "concept",
+"Set B = {a, b, c, d, e, g} is a finite set containing 6 elements.": "concept",
+"Sets are fundamental tools used to define concepts of relations and functions.": "concept",
+"The symbol ∉ denotes that an element does not belong to a set.": "concept",
+"Odd natural numbers less than 10 are the set {1, 3, 5, 7, 9}.": "numline",
+"Set-builder form for {1/2, 2/3, 3/4, 4/5, 5/6, 6/7} is {x : x = n/(n+1), n ∈ N, 1 ≤ n ≤ 6}.": "mapping",
+"{0} matches {x : x ∈ Z, x + 1 = 1}; {3, -3} matches {x : x ∈ Z, x^2 - 9 = 0}.": "concept",
+"The word PRINCIPAL contains 9 letters.": "concept",
+"The collection of all questions in NCERT Chapter 1 constitutes a set.": "concept",
+"Set C contains two-digit natural numbers where the sum of digits is 8.": "concept",
+"Set C = {x : x is an integer, x^2 ≤ 4} contains {–2, –1, 0, 1, 2}.": "numline",
+"Set F consists of English consonants that precede the letter k.": "concept"
+}
+}

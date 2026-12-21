@@ -1,0 +1,75 @@
+{
+"specs": {
+"Set C = {x : x is an integer, x^2 ≤ 4} consists of {–2, –1, 0, 1, 2}.": {
+"family": "numline",
+"intervals": [
+[
+-2,
+2,
+"[]"
+]
+],
+"inequality": "-2 ≤ x ≤ 2",
+"caption": "Representation of x² ≤ 4 on a number line"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 3,
+"code_ok": 3,
+"judged_ok": 1,
+"ideas": 13,
+"template_coverage_after": 0.077
+},
+"why": {
+"Union example: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, then A ∪ B = {2, 4, 6, 8, 10, 12}.": "Incorrect cardinalities/element counts inside Venn diagram regions.",
+"If set B is a subset of A, then their union A ∪ B equals A.": "Incorrect cardinalities/element counts inside Venn diagram regions."
+},
+"figplan": {
+"Any set A is the union of disjoint regions (A ∩ B) and (A – B).": "venn2",
+"The union A ∪ (B – A) equals the union of sets A and B.": "venn2",
+"Union example: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, then A ∪ B = {2, 4, 6, 8, 10, 12}.": "concept",
+"If set B is a subset of A, then their union A ∪ B equals A.": "concept",
+"Union example: For A = {a, e, i, o, u} and B = {a, i, u}, A ∪ B = A.": "venn2",
+"Law of U: The union of the universal set U and any set A is U.": "venn",
+"Intersection A ∩ B = {x : x ∈ A and x ∈ B} contains only common elements.": "venn2",
+"Intersection example: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, A ∩ B = {6, 8}.": "venn2",
+"If B is a subset of A, then their intersection A ∩ B equals B.": "venn2",
+"Difference A – B: If A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8}, A – B = {1, 3, 5}.": "concept",
+"Difference B – A: If A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8}, B – A = {8}.": "venn2",
+"Asymmetric difference: V = {a, e, i, o, u}, B = {a, i, k, u} gives V – B = {e, o}, B – V = {k}.": "concept",
+"Define set A as the collection of multiples of 3: {3, 6, 9, 12, 15, 18, 21}.": "concept",
+"Define set B as the collection of multiples of 4: {4, 8, 12, 16, 20}.": "concept",
+"Define set C as even integers from 2 to 16: {2, 4, 6, 8, 10, 12, 14, 16}.": "concept",
+"Define set D as multiples of 5: {5, 10, 15, 20}.": "concept",
+"Set difference A – B results in {3, 6, 9, 15, 18, 21} by removing 12.": "venn2",
+"Set difference A – C results in {3, 9, 15, 18, 21} by removing {6, 12}.": "venn2",
+"Set difference A – D results in {3, 6, 9, 12, 18, 21} by removing 15.": "venn2",
+"Set difference B – A results in {4, 8, 16, 20} by removing 12.": "venn2",
+"Set difference C – A results in {2, 4, 8, 10, 14, 16} by removing {6, 12}.": "venn2",
+"Set difference D – A results in {5, 10, 20} by removing 15.": "venn2",
+"Set difference B – C results in {20} by removing {4, 8, 12, 16}.": "venn2",
+"Set difference B – D results in {4, 8, 12, 16} by removing 20.": "venn2",
+"Set difference C – B results in {2, 6, 10, 14} by removing {4, 8, 12, 16}.": "venn2",
+"Set difference D – B results in {5, 10, 15} by removing 20.": "venn2",
+"Set difference C – D results in {2, 4, 6, 8, 12, 14, 16} by removing 10.": "venn2",
+"Set difference D – C results in {5, 15, 20} by removing 10.": "venn2",
+"Define set X as the collection of letters {a, b, c, d}.": "concept",
+"Define set Y as the collection of letters {f, b, d, g}.": "concept",
+"Difference X – Y contains elements in X not in Y: {a, c}.": "venn2",
+"Difference Y – X contains elements in Y not in X: {f, g}.": "venn2",
+"Intersection X ∩ Y contains common elements: {b, d}.": "venn2",
+"The set { a, e } is a subset of all vowels in the English alphabet.": "concept",
+"The interval ( – ∞, 0 ) represents the set of all negative real numbers.": "numline",
+"Equality: The set of prime numbers < 6 and prime factors of 30 are both {2, 3, 5}.": "concept",
+"Singleton set C = {x : x – 5 = 0} contains only the element {5}.": "concept",
+"The set D = {x : x^2 = 25} contains the two elements {–5, 5}.": "concept",
+"The set of roots for x^2 – 3x + 2 = 0 is {1, 2}.": "concept",
+"The set A = {1, 2, 3, 4, 5} has a cardinal number n(A) = 5.": "concept",
+"The set B = {a, b, c, d, e, g} has a cardinal number n(B) = 6.": "concept",
+"Odd natural numbers less than 10 are represented as the set {1, 3, 5, 7, 9}.": "concept",
+"Well-defined collection: The set of all questions in NCERT Class XI Chapter 1.": "concept",
+"Set C = {x : x is an integer, x^2 ≤ 4} consists of {–2, –1, 0, 1, 2}.": "numline",
+"Set F contains English consonants preceding k: {b, c, d, f, g, h, j}.": "concept"
+}
+}

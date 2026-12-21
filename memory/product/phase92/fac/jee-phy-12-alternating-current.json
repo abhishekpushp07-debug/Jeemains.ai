@@ -1,0 +1,2469 @@
+{
+ "at": "2026-12-21T07:17:26.063183+00:00",
+ "chapter": "jee-phy-12-alternating-current",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-alternating-current",
+  "cards": 78,
+  "clusters": 73,
+  "skipped_by_model": 1,
+  "traps": 4,
+  "traps_verified": 5,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 4,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "v = vₘ sin(ωt) [this_anchor]: Matches another anchor exactly",
+   "iₘ = vₘ/R [this_anchor]: Exists as a dedicated anchor",
+   "Use same format for v, i [teaches]: It is a method tip, not a physical fact",
+   "Xₗ increases linearly [teaches]: Lacks the variable it increases with (frequency)",
+   "V = √(Vr² + (Vc − Vl)²) [teaches]: Pure magnitude restatement of vector anchor",
+   "Reduces i²R line losses [teaches]: Lacks the condition 'lower current', just a fragment"
+  ],
+  "lint_examples": [
+   "Pure R: v = iR: ascii_subscript",
+   "i mirrors v shape: label_tile",
+   "V, I reach peaks together: label_tile",
+   "ANCHOR ⟨ i ⟩_T = 0: underscore",
+   "ANCHOR ⟨ sin²(ωt) ⟩ = 1/2: worked_calc",
+   "For DC: Xₗ = 0: ascii_subscript",
+   "DC: i = 0: ascii_subscript",
+   "Used for AC coupling: label_tile",
+   "Lower C → Higher XC: ascii_subscript",
+   "XC = 1/(ωC): ascii_subscript",
+   "DC: XC = ∞: ascii_subscript",
+   "Conservation of charge: label_tile",
+   "Used as reference phase: label_tile",
+   "Vᵣ in phase with I: label_tile",
+   "Resonance: XL = XC: ascii_subscript",
+   "Z = √(R² + (XL − XC)²): ascii_subscript",
+   "Low ω → XC dominates: ascii_subscript",
+   "High ω → XL dominates: ascii_subscript",
+   "XL = XC: ascii_subscript",
+   "Z reaches minimum R: label_tile",
+   "ANCHOR ω₀ = 1/√(LC): worked_calc",
+   "VL + VC = 0: ascii_subscript",
+   "R limits peak current: label_tile",
+   "|XL − XC| = R: ascii_subscript",
+   "Dimensionless ratio: label_tile",
+   "VR = V at resonance: ascii_subscript",
+   "VL = V × (ω₀L/R): ascii_subscript",
+   "Transients decay over time: label_tile",
+   "Phasors fail at switch-on: label_tile",
+   "ANCHOR ω₀ = 1/√(LC): worked_calc",
+   "Assumes sinusoidal source: label_tile",
+   "Transformers rated in VA: label_tile",
+   "Capacitors neutralize lag: label_tile",
+   "XL = XC at resonance: ascii_subscript",
+   "P = VI cos φ in Watts: ascii_subscript",
+   "Q = VI sin φ in VAR: ascii_subscript",
+   "S = VI in VA: ascii_subscript",
+   "C in parallel to load: label_tile",
+   "High L and low R: label_tile",
+   "Periodic exchange: label_tile",
+   "ANCHOR U = q²/(2C) + 1/(2Li²): worked_calc",
+   "ω₀ = 1/√(LC): ascii_subscript",
+   "Inductance L ↔ mass m: label_tile",
+   "Charge q ↔ displacement x: label_tile",
+   "Current i ↔ velocity v: label_tile",
+   "Resistance R ↔ friction: label_tile",
+   "Charges radiate EM waves: label_tile",
+   "ωd = √(1/(LC) − (R/(2L))²): ascii_subscript",
+   "Coupled by soft-iron core: label_tile",
+   "Infinite core permeability: label_tile",
+   "Laminated core cuts eddy i: label_tile",
+   "Narrow hysteresis loop helps: label_tile"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 21,
+   "fact_label_tile": 26,
+   "anchor_underscore": 1,
+   "anchor_worked_calc": 4
+  },
+  "reject": {
+   "quote_not_verbatim": 2,
+   "under_2_after_gates": 7,
+   "under_2_after_lint": 13,
+   "tile_fit": 5,
+   "verifier_this_anchor": 2,
+   "under_2_after_verify": 5,
+   "verifier_teaches": 4,
+   "ambiguous_across_anchors": 2,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 3,
+   "card": 1
+  },
+  "card_review": [],
+  "notation": {
+   "changed": 14,
+   "canon": 2
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 32,
+  "traps_proposed": 8,
+  "verified_sets": 27,
+  "qa": 1,
+  "accepted_sets": 26,
+  "spent": 0.47,
+  "ai_calls": 15,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-ac-v3-001",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = vₘ sin(ωt)",
+    "level": 15,
+    "why": "Defines the standard time-varying potential difference supplied in AC power systems."
+   },
+   "level": 15,
+   "level_reason": "Introduction to AC waveforms and basic parameters like ω and vₘ.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-001.f1",
+     "text": "vₘ is peak voltage",
+     "peek": "vₘ represents the maximum value or amplitude of the alternating voltage.",
+     "level": 10,
+     "level_reason": "Basic definition of peak amplitude in a wave equation.",
+     "type": "symbol",
+     "source_quote": "vₘ represents the maximum value or amplitude of the voltage.",
+     "source_card_id": "wc-phy12-ac-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a symbol in the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-001.f2",
+     "text": "ω = 2πf",
+     "peek": "The angular frequency ω is related to the frequency f by the relation ω = 2πf.",
+     "level": 15,
+     "level_reason": "Standard relationship between frequency and angular frequency.",
+     "type": "value",
+     "source_quote": "The term ω is the angular frequency, related to the frequency f by ω = 2πf.",
+     "source_card_id": "wc-phy12-ac-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines a term in the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-001.f3",
+     "text": "⟨ v ⟩ over period T is 0",
+     "peek": "The voltage spends half the cycle as positive and the other half as negative, averaging to zero.",
+     "level": 20,
+     "level_reason": "Conceptual understanding of the symmetry of a sine wave over one period.",
+     "type": "consequence",
+     "source_quote": "This periodic variation means the voltage spends half the cycle as positive and the other half as negative.",
+     "source_card_id": "wc-phy12-ac-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important property of the anchor"
+     }
+    }
+   ],
+   "lookalike_key": "ac-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-001"
+   ],
+   "source_quotes": [
+    "vₘ represents the maximum value or amplitude of the voltage.",
+    "The term ω is the angular frequency, related to the frequency f by ω = 2πf.",
+    "This periodic variation means the voltage spends half the cycle as positive and the other half as negative."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the standard time-varying potential difference supplied in AC power systems."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-019",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Reactance: Xl and Xc",
+    "level": 20,
+    "why": "Defines the non-resistive opposition to AC in inductors and capacitors."
+   },
+   "level": 20,
+   "level_reason": "Introduction to AC opposition components in Class 12 physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-019.f1",
+     "text": "Unit: Ω",
+     "peek": "The SI unit for both inductive reactance (Xₗ) and capacitive reactance (X꜀) is the ohm (Ω)",
+     "level": 10,
+     "level_reason": "Basic SI unit identification for AC components.",
+     "type": "unit",
+     "source_quote": "The SI unit is the ohm (Ω).",
+     "source_card_id": "wc-phy12-ac-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the SI unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-019.f2",
+     "text": "Xₗ = ωL",
+     "peek": "Inductive reactance Xₗ is the product of angular frequency ω and self-inductance L",
+     "level": 15,
+     "level_reason": "Fundamental definition of inductive reactance.",
+     "type": "symbol",
+     "source_quote": "Its value is given by the product of the angular frequency (ω = 2πf) and the self-inductance (L).",
+     "source_card_id": "wc-phy12-ac-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the formula for Xl"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-019.f3",
+     "text": "Xc = 1/(ωC)",
+     "peek": "Capacitive reactance X꜀ is inversely proportional to angular frequency ω and capacitance C",
+     "level": 15,
+     "level_reason": "Fundamental definition of capacitive reactance.",
+     "type": "symbol",
+     "source_quote": "we define 1/ωC as the capacitive reactance, denoted by XC.",
+     "source_card_id": "wc-phy12-ac-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the formula for Xc"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-019.f4",
+     "text": "No heat dissipation",
+     "peek": "Unlike resistance, reactances limit current without dissipating energy as heat",
+     "level": 40,
+     "level_reason": "Distinguishing reactance from resistance.",
+     "type": "consequence",
+     "source_quote": "Unlike resistance, XC does not dissipate energy as heat but instead limits current",
+     "source_card_id": "wc-phy12-ac-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a key physical property"
+     }
+    }
+   ],
+   "lookalike_key": "ac-reactance",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-019",
+    "wc-phy12-ac-v3-026"
+   ],
+   "source_quotes": [
+    "The SI unit is the ohm (Ω).",
+    "Its value is given by the product of the angular frequency (ω = 2πf) and the self-inductance (L).",
+    "we define 1/ωC as the capacitive reactance, denoted by XC.",
+    "Unlike resistance, XC does not dissipate energy as heat but instead limits current"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the non-resistive opposition to AC in inductors and capacitors."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-021",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "p = −½ vₘ iₘ sin(2ωt)",
+    "level": 50,
+    "why": "Describes the oscillating energy flow in an ideal inductor."
+   },
+   "level": 50,
+   "level_reason": "Advanced analysis of instantaneous energy flow in AC circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-021.f1",
+     "text": "Pₐᵥₑ = 0",
+     "peek": "The net flow of energy to a pure inductor over a full cycle is zero",
+     "level": 35,
+     "level_reason": "Key outcome of the power oscillation in reactive components.",
+     "type": "value",
+     "source_quote": "The net flow of energy is zero.",
+     "source_card_id": "wc-phy12-ac-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ac-v3-065",
+      "correction": "Average power is zero only for purely reactive (L or C) components, not general LCR circuits."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-021.f2",
+     "text": "Frequency is 2ω",
+     "peek": "Instantaneous power oscillates at double the frequency of the source voltage",
+     "level": 55,
+     "level_reason": "Subtle detail about power frequency vs voltage frequency.",
+     "type": "consequence",
+     "source_quote": "the power oscillates at double the frequency of the voltage.",
+     "source_card_id": "wc-phy12-ac-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "ac-power",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-021"
+   ],
+   "source_quotes": [
+    "The net flow of energy is zero.",
+    "the power oscillates at double the frequency of the voltage."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the oscillating energy flow in an ideal inductor."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-024",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "i = iₘ sin(ωt + π/2)",
+    "level": 40,
+    "why": "Defines the leading phase of current in a capacitive AC circuit."
+   },
+   "level": 40,
+   "level_reason": "Establishing the phase shift and peak values in capacitive AC.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-024.f1",
+     "text": "iₘ = ωC vₘ",
+     "peek": "The peak current amplitude in a pure capacitor is the product ω, C, and peak voltage",
+     "level": 30,
+     "level_reason": "Standard formula for peak current calculation.",
+     "type": "value",
+     "source_quote": "The peak current amplitude is iₘ = ωC vₘ.",
+     "source_card_id": "wc-phy12-ac-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-024.f2",
+     "text": "Current leads by π/2",
+     "peek": "Current reaches its peak one-quarter of a cycle earlier than voltage",
+     "level": 35,
+     "level_reason": "Phase relationship in capacitive circuits.",
+     "type": "consequence",
+     "source_quote": "current waveform has the same frequency as the voltage but reaches its peak one-quarter of a cycle earlier.",
+     "source_card_id": "wc-phy12-ac-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "ac-phase",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-024"
+   ],
+   "source_quotes": [
+    "The peak current amplitude is iₘ = ωC vₘ.",
+    "current waveform has the same frequency as the voltage but reaches its peak one-quarter of a cycle earlier."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the leading phase of current in a capacitive AC circuit."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-027",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Xc ∝ 1/f",
+    "level": 35,
+    "why": "Explains why capacitors block DC and pass high-frequency AC."
+   },
+   "level": 35,
+   "level_reason": "Frequency-dependent behavior is a major JEE topic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-027.f1",
+     "text": "f = 0 → Xc is infinite",
+     "peek": "For Direct Current (f=0), the capacitive reactance becomes infinite",
+     "level": 25,
+     "level_reason": "Mathematical limit for DC frequency.",
+     "type": "value",
+     "source_quote": "For Direct Current (DC), the frequency f is 0, which makes XC approach infinity.",
+     "source_card_id": "wc-phy12-ac-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-027.f2",
+     "text": "f → ∞: Short circuit",
+     "peek": "At very high frequencies, the reactance X꜀ decreases toward zero",
+     "level": 40,
+     "level_reason": "High-frequency behavior of capacitors.",
+     "type": "consequence",
+     "source_quote": "Capacitor = Short circuit for very high frequency AC.",
+     "source_card_id": "wc-phy12-ac-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-027"
+   ],
+   "source_quotes": [
+    "For Direct Current (DC), the frequency f is 0, which makes XC approach infinity.",
+    "Capacitor = Short circuit for very high frequency AC."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why capacitors block DC and pass high-frequency AC."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-028",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Pₐᵥₑ = 0 (Capacitor)",
+    "level": 40,
+    "why": "Ideal capacitors consume no average power in an AC circuit."
+   },
+   "level": 40,
+   "level_reason": "Understanding energy conservation in reactive AC circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-028.f1",
+     "text": "Energy is returned",
+     "peek": "The capacitor absorbs energy to build a field, then returns it as voltage drops",
+     "level": 45,
+     "level_reason": "Explaining why the average power is zero.",
+     "type": "cause",
+     "source_quote": "it returns the stored energy back to the source. The average value of sin(2ωt) over a full cycle is exactly zero.",
+     "source_card_id": "wc-phy12-ac-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-028.f2",
+     "text": "Is wattless component",
+     "peek": "A pure capacitor is called a 'wattless' component because it consumes no net power",
+     "level": 30,
+     "level_reason": "Term used for components with zero average power.",
+     "type": "other",
+     "source_quote": "Therefore, a pure capacitor is a 'wattless' component.",
+     "source_card_id": "wc-phy12-ac-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "ac-power",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-028"
+   ],
+   "source_quotes": [
+    "it returns the stored energy back to the source. The average value of sin(2ωt) over a full cycle is exactly zero.",
+    "Therefore, a pure capacitor is a 'wattless' component."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ideal capacitors consume no average power in an AC circuit."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-030",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Capacitor DC vs AC",
+    "level": 30,
+    "why": "Distinguishes between a capacitor's ability to block steady current and pass oscillating current."
+   },
+   "level": 30,
+   "level_reason": "Covers essential behavior of capacitors across different source types.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-030.f1",
+     "text": "AC: Continuous I flow",
+     "peek": "With an AC source, the capacitor continuously charges and discharges, allowing current flow.",
+     "level": 25,
+     "level_reason": "Explains why capacitors appear to 'conduct' AC.",
+     "type": "other",
+     "source_quote": "With an AC source, the capacitor continuously charges and discharges, allowing an alternating current to pass",
+     "source_card_id": "wc-phy12-ac-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-030.f2",
+     "text": "Smaller C → Dimmer lamp",
+     "peek": "Reducing capacitance in an AC series circuit increases reactance and decreases lamp brightness.",
+     "level": 40,
+     "level_reason": "Practical application of series impedance concepts.",
+     "type": "example",
+     "source_quote": "If the capacitance is reduced, XC increases, the current decreases, and the lamp's glow dims.",
+     "source_card_id": "wc-phy12-ac-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-030"
+   ],
+   "source_quotes": [
+    "With an AC source, the capacitor continuously charges and discharges, allowing an alternating current to pass",
+    "If the capacitance is reduced, XC increases, the current decreases, and the lamp's glow dims."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes between a capacitor's ability to block steady current and pass oscillating current."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-034",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Peak LCR Voltages",
+    "level": 25,
+    "why": "Relates peak current to maximum voltage across R, L, and C using reactances."
+   },
+   "level": 25,
+   "level_reason": "Standard peak voltage calculations for LCR components.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-034.f1",
+     "text": "vRm = iₘ R",
+     "peek": "The peak voltage across a resistor is the product of peak current and resistance.",
+     "level": 15,
+     "level_reason": "Ohm's law application for peak values.",
+     "type": "symbol",
+     "source_quote": "For a resistor, the peak voltage vrm is simply iₘR.",
+     "source_card_id": "wc-phy12-ac-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-034.f2",
+     "text": "vLm = iₘ ω L",
+     "peek": "Peak inductor voltage is the product of peak current and inductive reactance ωL.",
+     "level": 25,
+     "level_reason": "Defines inductive peak voltage using reactance.",
+     "type": "symbol",
+     "source_quote": "For an inductor, the peak voltage vlm is iₘXₗ, where Xₗ = ωL is the inductive reactance.",
+     "source_card_id": "wc-phy12-ac-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-034.f3",
+     "text": "vCm = iₘ / (ω C)",
+     "peek": "Peak capacitor voltage is peak current divided by (ωC).",
+     "level": 25,
+     "level_reason": "Defines capacitive peak voltage using reactance.",
+     "type": "symbol",
+     "source_quote": "For a capacitor, the peak voltage vcm is iₘXc, where Xc = 1/(ωC) is the capacitive reactance.",
+     "source_card_id": "wc-phy12-ac-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-034.f4",
+     "text": "Peaks not simultaneous",
+     "peek": "Individual component peak voltages occur at different times due to phase shifts.",
+     "level": 50,
+     "level_reason": "Crucial distinction between magnitude and timing in AC.",
+     "type": "condition",
+     "source_quote": "These peaks do not occur simultaneously because of phase differences",
+     "source_card_id": "wc-phy12-ac-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "lcr-phasors",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-034"
+   ],
+   "source_quotes": [
+    "For a resistor, the peak voltage vrm is simply iₘR.",
+    "For an inductor, the peak voltage vlm is iₘXₗ, where Xₗ = ωL is the inductive reactance.",
+    "For a capacitor, the peak voltage vcm is iₘXc, where Xc = 1/(ωC) is the capacitive reactance.",
+    "These peaks do not occur simultaneously because of phase differences"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates peak current to maximum voltage across R, L, and C using reactances."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-035",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "LCR Phase Relations",
+    "level": 25,
+    "why": "Describes the 90-degree phase shifts between voltage and current in inductors and capacitors."
+   },
+   "level": 25,
+   "level_reason": "Essential phase shift concepts for AC analysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-035.f1",
+     "text": "Vₗ leads I by π/2",
+     "peek": "Inductor voltage leads current by 90 degrees.",
+     "level": 30,
+     "level_reason": "Fundamental property of inductors in AC.",
+     "type": "condition",
+     "source_quote": "In an inductor, the voltage Vₗ leads the current by π/2 radians",
+     "source_card_id": "wc-phy12-ac-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states phase for inductor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-035.f2",
+     "text": "Vc lags I by π/2",
+     "peek": "Capacitor voltage lags behind current by 90 degrees.",
+     "level": 30,
+     "level_reason": "Fundamental property of capacitors in AC.",
+     "type": "condition",
+     "source_quote": "In a capacitor, the voltage Vc lags the current by π/2 radians",
+     "source_card_id": "wc-phy12-ac-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states phase for capacitor"
+     }
+    }
+   ],
+   "lookalike_key": "ac-phase",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-035"
+   ],
+   "source_quotes": [
+    "In an inductor, the voltage Vₗ leads the current by π/2 radians",
+    "In a capacitor, the voltage Vc lags the current by π/2 radians"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the 90-degree phase shifts between voltage and current in inductors and capacitors."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-036",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "V⃗ = V⃗R + V⃗L + V⃗C",
+    "level": 40,
+    "why": "Calculates total source voltage using the phasor (vector) sum of component voltages."
+   },
+   "level": 40,
+   "level_reason": "Core geometric interpretation of LCR circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-036.f1",
+     "text": "Add as phasors, not scalar",
+     "peek": "Voltages across L, C, R must be added vectorially because they are out of phase.",
+     "level": 40,
+     "level_reason": "Prevents common mistake of algebraic addition.",
+     "type": "condition",
+     "source_quote": "Because the voltages across R, L, and C are not in phase, they cannot be added algebraically.",
+     "source_card_id": "wc-phy12-ac-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains phasor addition method"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ac-v3-081",
+      "correction": "This is only for instantaneous values; for peak/RMS, use vector addition: V = √(VR² + (VL-VC)²)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-036.f2",
+     "text": "Vl and Vc are opposite",
+     "peek": "Inductor and capacitor voltages point in opposite directions on the phasor diagram.",
+     "level": 35,
+     "level_reason": "Fundamental for the 1D reactive axis in phasors.",
+     "type": "condition",
+     "source_quote": "The inductor voltage Vₗ and capacitor voltage V꜀ are in opposite directions",
+     "source_card_id": "wc-phy12-ac-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches relative direction of Vl and Vc"
+     }
+    }
+   ],
+   "lookalike_key": "lcr-phasors",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-036"
+   ],
+   "source_quotes": [
+    "Because the voltages across R, L, and C are not in phase, they cannot be added algebraically.",
+    "The inductor voltage Vₗ and capacitor voltage V꜀ are in opposite directions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates total source voltage using the phasor (vector) sum of component voltages."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-039",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "tan φ = (XC − Xₗ)/R",
+    "level": 55,
+    "why": "Determines the phase angle between voltage and current in a series LCR circuit."
+   },
+   "level": 55,
+   "level_reason": "Intermediate LCR analysis combining reactance, resistance, and phase.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-039.f1",
+     "text": "φ > 0: Current leads V",
+     "peek": "In a capacitive circuit (XC > XL), current peaks before the source voltage.",
+     "level": 55,
+     "level_reason": "Identifies capacitive behavior and leading phase.",
+     "type": "consequence",
+     "source_quote": "the current I leads the voltage V by a positive phase angle φ.",
+     "source_card_id": "wc-phy12-ac-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Maps positive sign to leading current"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-039.f2",
+     "text": "φ < 0: Current lags V",
+     "peek": "In an inductive circuit (XL > XC), current peaks after the source voltage.",
+     "level": 55,
+     "level_reason": "Identifies inductive behavior and lagging phase.",
+     "type": "consequence",
+     "source_quote": "the current lags the voltage by a phase angle φ, which is mathematically negative",
+     "source_card_id": "wc-phy12-ac-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Maps negative sign to lagging current"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-039.f3",
+     "text": "Pure R: φ is zero",
+     "peek": "In a purely resistive circuit, voltage and current are perfectly in phase.",
+     "level": 25,
+     "level_reason": "Baseline case for phase angle.",
+     "type": "value",
+     "source_quote": "For a purely resistive circuit, the angle φ is zero.",
+     "source_card_id": "wc-phy12-ac-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives zero phase condition for pure R"
+     }
+    }
+   ],
+   "lookalike_key": "ac-phase",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-039",
+    "wc-phy12-ac-v3-040",
+    "wc-phy12-ac-v3-041"
+   ],
+   "source_quotes": [
+    "the current I leads the voltage V by a positive phase angle φ.",
+    "the current lags the voltage by a phase angle φ, which is mathematically negative",
+    "For a purely resistive circuit, the angle φ is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the phase angle between voltage and current in a series LCR circuit."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-042",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Z = √(R² + (Xc − Xₗ)²)",
+    "level": 25,
+    "why": "Determines total opposition to current in a series AC circuit by combining resistance and reactance."
+   },
+   "level": 25,
+   "level_reason": "Fundamental AC circuit analysis concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-042.f1",
+     "text": "Unit: Ohm (Ω)",
+     "peek": "The unit of impedance is the Ohm (Ω).",
+     "level": 10,
+     "level_reason": "Basic unit definition for impedance.",
+     "type": "unit",
+     "source_quote": "The unit of impedance is the Ohm (Ω).",
+     "source_card_id": "wc-phy12-ac-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides unit for impedance"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-042.f2",
+     "text": "Valid only for series",
+     "peek": "This diagram is valid only for series circuits.",
+     "level": 35,
+     "level_reason": "Specifies the circuit configuration requirement.",
+     "type": "condition",
+     "source_quote": "This diagram is valid only for series circuits.",
+     "source_card_id": "wc-phy12-ac-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Limits applicability to series circuits"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-042.f3",
+     "text": "im = vm / Z",
+     "peek": "Calculate the current amplitude using Ohm's law for AC: im = vm / Z.",
+     "level": 20,
+     "level_reason": "Application of impedance in Ohm's law for AC.",
+     "type": "consequence",
+     "source_quote": "calculate the current amplitude using Ohm's law for AC: im = vm / Z.",
+     "source_card_id": "wc-phy12-ac-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects Z to peak current and voltage"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-042"
+   ],
+   "source_quotes": [
+    "The unit of impedance is the Ohm (Ω).",
+    "This diagram is valid only for series circuits.",
+    "calculate the current amplitude using Ohm's law for AC: im = vm / Z."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines total opposition to current in a series AC circuit by combining resistance and reactance."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-045",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Resonance: Z = R",
+    "level": 35,
+    "why": "Simplification of the LCR circuit at the resonant frequency."
+   },
+   "level": 35,
+   "level_reason": "Detailed circuit behavior at resonance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-045.f1",
+     "text": "Phase angle φ = 0°",
+     "peek": "The phase angle φ = tan⁻¹[(XC - XL)/R] becomes tan⁻¹(0) = 0°.",
+     "level": 35,
+     "level_reason": "Phase relationship at resonance.",
+     "type": "consequence",
+     "source_quote": "The phase angle φ = tan⁻¹[(XC - XL)/R] becomes tan⁻¹(0) = 0°",
+     "source_card_id": "wc-phy12-ac-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States phase angle at resonance"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-045.f2",
+     "text": "Power Factor cos φ = 1",
+     "peek": "At resonance, the 'Power Factor' cos φ = 1.",
+     "level": 40,
+     "level_reason": "Efficiency property at resonance.",
+     "type": "consequence",
+     "source_quote": "At resonance, the 'Power Factor' cos φ = 1.",
+     "source_card_id": "wc-phy12-ac-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives power factor at resonance"
+     }
+    }
+   ],
+   "lookalike_key": "lcr-resonance",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-045"
+   ],
+   "source_quotes": [
+    "The phase angle φ = tan⁻¹[(XC - XL)/R] becomes tan⁻¹(0) = 0°",
+    "At resonance, the 'Power Factor' cos φ = 1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplification of the LCR circuit at the resonant frequency."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-048",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Half-Power Frequencies",
+    "level": 65,
+    "why": "Points where power dissipation drops to half of the peak resonant value."
+   },
+   "level": 65,
+   "level_reason": "Advanced LCR circuit analysis required for bandwidth.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-048.f1",
+     "text": "i = im,max / √2",
+     "peek": "Frequencies where the current amplitude falls to 1/√2 of its peak value, reducing the power dissipated to exactly half.",
+     "level": 60,
+     "level_reason": "Defining current value for half-power points.",
+     "type": "condition",
+     "source_quote": "Frequencies where the current amplitude falls to 1/√2 of its peak value",
+     "source_card_id": "wc-phy12-ac-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines current at half-power"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-048.f2",
+     "text": "Total impedance Z = √2 R",
+     "peek": "At these specific points, the total impedance Z becomes √2 R.",
+     "level": 70,
+     "level_reason": "Impedance relationship at half-power frequencies.",
+     "type": "consequence",
+     "source_quote": "At these specific points, the total impedance Z becomes √2 R.",
+     "source_card_id": "wc-phy12-ac-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives impedance at half-power points"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-048"
+   ],
+   "source_quotes": [
+    "Frequencies where the current amplitude falls to 1/√2 of its peak value",
+    "At these specific points, the total impedance Z becomes √2 R."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Points where power dissipation drops to half of the peak resonant value."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-049",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Δω = R/L",
+    "level": 50,
+    "why": "Expresses the bandwidth of a series LCR circuit in terms of circuit components."
+   },
+   "level": 50,
+   "level_reason": "Standard bandwidth relationship for resonance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-049.f1",
+     "text": "Δω = ω₂ − ω₁",
+     "peek": "Bandwidth is the difference between the upper and lower half-power frequencies, Δω = ω₂ - ω₁.",
+     "level": 40,
+     "level_reason": "Definition of bandwidth.",
+     "type": "symbol",
+     "source_quote": "Bandwidth is the difference between the upper and lower half-power frequencies, Δω = ω₂ - ω₁.",
+     "source_card_id": "wc-phy12-ac-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines bandwidth in terms of frequencies"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-049.f2",
+     "text": "No C in Δω formula",
+     "peek": "Bandwidth Δω depends only on R and L, not on the capacitance C.",
+     "level": 65,
+     "level_reason": "Insight into factors affecting bandwidth.",
+     "type": "consequence",
+     "source_quote": "Bandwidth Δω depends only on R and L, not on the capacitance C.",
+     "source_card_id": "wc-phy12-ac-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights independence from capacitance"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-049.f3",
+     "text": "Δω = 2πΔf",
+     "peek": "Remember Δω = 2πΔf.",
+     "level": 30,
+     "level_reason": "Unit conversion for frequency bandwidth.",
+     "type": "symbol",
+     "source_quote": "Remember Δω = 2πΔf.",
+     "source_card_id": "wc-phy12-ac-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates angular bandwidth to frequency bandwidth"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-049"
+   ],
+   "source_quotes": [
+    "Bandwidth is the difference between the upper and lower half-power frequencies, Δω = ω₂ - ω₁.",
+    "Bandwidth Δω depends only on R and L, not on the capacitance C.",
+    "Remember Δω = 2πΔf."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Expresses the bandwidth of a series LCR circuit in terms of circuit components."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-051",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Q = (1/R)√(L/C)",
+    "level": 65,
+    "why": "Expresses the sharpness of resonance in terms of L, C, and R."
+   },
+   "level": 65,
+   "level_reason": "Final simplified form of Q-factor used in JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-051.f1",
+     "text": "Increase L/C ratio for Q",
+     "peek": "to increase the sharpness (Q), one should decrease the resistance R or increase the L/C ratio.",
+     "level": 70,
+     "level_reason": "Design principles for high-Q circuits.",
+     "type": "consequence",
+     "source_quote": "to increase the sharpness (Q), one should decrease the resistance R or increase the L/C ratio.",
+     "source_card_id": "wc-phy12-ac-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches design principle for higher Q"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-051.f2",
+     "text": "Halve R to double Q",
+     "peek": "To double Q without changing ω₀, you must reduce R by half.",
+     "level": 60,
+     "level_reason": "Numerical relationship between R and Q.",
+     "type": "consequence",
+     "source_quote": "To double Q without changing ω₀, you must reduce R by half.",
+     "source_card_id": "wc-phy12-ac-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Demonstrates inverse proportionality to R"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ac-v3-049",
+      "correction": "Bandwidth Δω increases with R, but Quality factor Q is inversely proportional to R."
+     }
+    }
+   ],
+   "lookalike_key": "quality-factor",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-051"
+   ],
+   "source_quotes": [
+    "to increase the sharpness (Q), one should decrease the resistance R or increase the L/C ratio.",
+    "To double Q without changing ω₀, you must reduce R by half."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Expresses the sharpness of resonance in terms of L, C, and R."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-058",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "cos φ = R/Z",
+    "level": 45,
+    "why": "Measures the efficiency of power delivery by relating resistance to total impedance."
+   },
+   "level": 45,
+   "level_reason": "Crucial concept for power efficiency in AC circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-058.f1",
+     "text": "cos φ ranges from 0 to 1",
+     "peek": "The power factor cos φ ranges from 0 (purely reactive) to 1 (purely resistive).",
+     "level": 25,
+     "level_reason": "Fundamental range of the power factor.",
+     "type": "value",
+     "source_quote": "The power factor cos φ ranges from 0 to 1.",
+     "source_card_id": "wc-phy12-ac-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines mathematical bounds of power factor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-058.f2",
+     "text": "Low cos φ means higher loss",
+     "peek": "Low power factors require higher currents for the same power, leading to higher I²R transmission losses.",
+     "level": 55,
+     "level_reason": "Application-level reasoning for power engineering.",
+     "type": "consequence",
+     "source_quote": "Low power factors are undesirable in power transmission because they require higher currents",
+     "source_card_id": "wc-phy12-ac-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains practical consequence of low power factor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-058.f3",
+     "text": "cos φ = 1 at resonance",
+     "peek": "In resonance, impedance Z equals resistance R, so the power factor cos φ equals 1.",
+     "level": 40,
+     "level_reason": "Specific case for resonant circuits.",
+     "type": "condition",
+     "source_quote": "In resonance, Z = R, so cos φ = 1.",
+     "source_card_id": "wc-phy12-ac-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific value at resonance condition"
+     }
+    }
+   ],
+   "lookalike_key": "ac-power-factors",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-058"
+   ],
+   "source_quotes": [
+    "The power factor cos φ ranges from 0 to 1.",
+    "Low power factors are undesirable in power transmission because they require higher currents",
+    "In resonance, Z = R, so cos φ = 1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures the efficiency of power delivery by relating resistance to total impedance."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-063",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Iactive = Irms cos φ",
+    "level": 40,
+    "why": "The component of current in phase with voltage (I cos φ) that does actual work, while I sin φ does not."
+   },
+   "level": 40,
+   "level_reason": "Introduction to power factor and phasor resolution in AC circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-063.f1",
+     "text": "I cos φ is along V",
+     "peek": "The component I cos φ is in phase with the voltage V.",
+     "level": 30,
+     "level_reason": "Basics of phasor resolution.",
+     "type": "condition",
+     "source_quote": "Resolving I gives two components: I cos φ along V",
+     "source_card_id": "wc-phy12-ac-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains phasor orientation of active current"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-063.f2",
+     "text": "Pavg = V(I cos φ)",
+     "peek": "Average power dissipation over a cycle is the product of voltage and active current.",
+     "level": 45,
+     "level_reason": "Relates active current to real power dissipation.",
+     "type": "consequence",
+     "source_quote": "average product V(I cos φ) over a cycle is non-zero, resulting in real power dissipation",
+     "source_card_id": "wc-phy12-ac-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows how active current defines average power"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-063.f3",
+     "text": "I sin φ is wattless",
+     "peek": "The perpendicular component I sin φ dissipates zero average power.",
+     "level": 35,
+     "level_reason": "Defines the non-dissipative current component.",
+     "type": "other",
+     "source_quote": "the component I sin φ is wattless, as its average power product is zero",
+     "source_card_id": "wc-phy12-ac-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Contrasts with the wattless component"
+     }
+    }
+   ],
+   "lookalike_key": "ac-power-components",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-063"
+   ],
+   "source_quotes": [
+    "Resolving I gives two components: I cos φ along V",
+    "average product V(I cos φ) over a cycle is non-zero, resulting in real power dissipation",
+    "the component I sin φ is wattless, as its average power product is zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The component of current in phase with voltage (I cos φ) that does actual work, while I sin φ does not."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-065",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Pavg = I²R",
+    "level": 30,
+    "why": "Ideal inductors and capacitors store and release energy without net loss; only resistance turns electrical energy into heat."
+   },
+   "level": 30,
+   "level_reason": "Fundamental concept for energy calculations in LCR circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-065.f1",
+     "text": "L and C: Pavg = 0",
+     "peek": "The average power dissipated by an ideal inductor or capacitor over a cycle is zero.",
+     "level": 25,
+     "level_reason": "Key property of ideal reactive components.",
+     "type": "consequence",
+     "source_quote": "average power dissipated by an ideal inductor or an ideal capacitor over a complete cycle is zero",
+     "source_card_id": "wc-phy12-ac-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Contrasts R with ideal L and C"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-065.f2",
+     "text": "For L or C, φ = π/2",
+     "peek": "Voltage and current are 90 degrees out of phase in ideal inductors and capacitors.",
+     "level": 35,
+     "level_reason": "Phase relationship in pure reactances.",
+     "type": "condition",
+     "source_quote": "For an inductor or capacitor, the phase difference between voltage and current is π/2",
+     "source_card_id": "wc-phy12-ac-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why L and C dissipate zero power"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-065.f3",
+     "text": "Heat loss only in R",
+     "peek": "All real power dissipation in an LCR circuit occurs solely due to resistance.",
+     "level": 20,
+     "level_reason": "Essential rule for power problem solving.",
+     "type": "site",
+     "source_quote": "all real power dissipation in any LCR circuit occurs solely due to the resistance R",
+     "source_card_id": "wc-phy12-ac-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies that only resistance causes energy loss"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-065"
+   ],
+   "source_quotes": [
+    "average power dissipated by an ideal inductor or an ideal capacitor over a complete cycle is zero",
+    "For an inductor or capacitor, the phase difference between voltage and current is π/2",
+    "all real power dissipation in any LCR circuit occurs solely due to the resistance R"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ideal inductors and capacitors store and release energy without net loss; only resistance turns electrical energy into heat."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-067",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ploss ∝ 1/(cos φ)²",
+    "level": 65,
+    "why": "A low cos φ requires higher current to deliver the same power, leading to increased I²R heat losses in wires."
+   },
+   "level": 65,
+   "level_reason": "Combines power factor with I²R loss in transmission contexts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-067.f1",
+     "text": "I = P / (V cos φ)",
+     "peek": "Current required for a fixed power increases as the power factor decreases.",
+     "level": 50,
+     "level_reason": "Inverse relationship between current and power factor.",
+     "type": "consequence",
+     "source_quote": "the current I = P / (V cos φ) must be large to deliver the same power P",
+     "source_card_id": "wc-phy12-ac-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the relation of current to power factor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-067.f2",
+     "text": "Ploss ∝ I²",
+     "peek": "Heating loss in wires is proportional to the square of the current.",
+     "level": 20,
+     "level_reason": "Standard Joule heating law.",
+     "type": "cause",
+     "source_quote": "transmission heating loss is proportional to I²",
+     "source_card_id": "wc-phy12-ac-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects current to transmission loss."
+     }
+    }
+   ],
+   "lookalike_key": "ac-power-loss",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-067"
+   ],
+   "source_quotes": [
+    "the current I = P / (V cos φ) must be large to deliver the same power P",
+    "transmission heating loss is proportional to I²"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A low cos φ requires higher current to deliver the same power, leading to increased I²R heat losses in wires."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-070",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Choke Coil",
+    "level": 45,
+    "why": "An inductor with high L and low R used to limit AC current with negligible power loss compared to a resistor."
+   },
+   "level": 45,
+   "level_reason": "Specific application of inductance and power factor.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-070.f1",
+     "text": "cos φ ≈ 0",
+     "peek": "The phase difference is near π/2, so power dissipation is negligible.",
+     "level": 40,
+     "level_reason": "Explains why power loss is zero.",
+     "type": "value",
+     "source_quote": "phase difference φ is π/2, so the power factor cos φ = 0",
+     "source_card_id": "wc-phy12-ac-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains wattless nature via zero power factor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-070.f2",
+     "text": "Does not work for DC",
+     "peek": "Choke coils cannot limit DC current as XL = 0 for constant current.",
+     "level": 55,
+     "level_reason": "Conceptual trap regarding frequency dependence.",
+     "type": "condition",
+     "source_quote": "A choke coil cannot work in a DC circuit because XL = 0 for DC",
+     "source_card_id": "wc-phy12-ac-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States limitation of choke coils for DC."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ac-v3-030",
+      "correction": "Inductors pass DC, but a choke coil relies on reactance (Xl ∝ f) to limit AC without heat loss."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-070"
+   ],
+   "source_quotes": [
+    "phase difference φ is π/2, so the power factor cos φ = 0",
+    "A choke coil cannot work in a DC circuit because XL = 0 for DC"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An inductor with high L and low R used to limit AC current with negligible power loss compared to a resistor."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-071",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "UE + UB = Utotal",
+    "level": 40,
+    "why": "Energy shifts periodically between the capacitor's electric field and the inductor's magnetic field in an ideal LC circuit."
+   },
+   "level": 40,
+   "level_reason": "Fundamental energy conservation in ideal systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-071.f1",
+     "text": "C: electrical energy",
+     "peek": "Energy is stored in the electric field of the capacitor.",
+     "level": 20,
+     "level_reason": "Basic energy storage location.",
+     "type": "site",
+     "source_quote": "In an LC circuit, a charged capacitor stores electrical energy",
+     "source_card_id": "wc-phy12-ac-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies where electrical energy is stored."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-071.f2",
+     "text": "L: magnetic energy",
+     "peek": "Energy is stored in the magnetic field of the inductor as current flows.",
+     "level": 20,
+     "level_reason": "Basic energy storage location.",
+     "type": "site",
+     "source_quote": "current begins to flow, creating a magnetic field",
+     "source_card_id": "wc-phy12-ac-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies where magnetic energy is stored."
+     }
+    }
+   ],
+   "lookalike_key": "lc-oscillations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-071"
+   ],
+   "source_quotes": [
+    "In an LC circuit, a charged capacitor stores electrical energy",
+    "current begins to flow, creating a magnetic field"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Energy shifts periodically between the capacitor's electric field and the inductor's magnetic field in an ideal LC circuit."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-073",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "d²q/dt² + (1/(LC))q = 0",
+    "level": 80,
+    "why": "Kirchhoff's loop rule for an LC circuit yields a second-order differential equation identical to simple harmonic motion."
+   },
+   "level": 80,
+   "level_reason": "Requires calculus and understanding of SHM analogies in AC.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-073.f1",
+     "text": "i = −dq/dt",
+     "peek": "Current is the negative rate of change of charge for a discharging capacitor.",
+     "level": 75,
+     "level_reason": "Crucial sign convention often missed in derivations.",
+     "type": "other",
+     "source_quote": "i = -dq/dt (as charge on the capacitor decreases when current increases)",
+     "source_card_id": "wc-phy12-ac-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines discharging current convention for derivation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-073.f2",
+     "text": "q = q₀ cos(ω₀t + φ)",
+     "peek": "The sinusoidal solution for the charge in an ideal LC circuit.",
+     "level": 60,
+     "level_reason": "General solution to the differential equation.",
+     "type": "consequence",
+     "source_quote": "The solution for charge is q = q₀ cos(ω₀t + φ)",
+     "source_card_id": "wc-phy12-ac-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the general solution to the LC equation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-073"
+   ],
+   "source_quotes": [
+    "i = -dq/dt (as charge on the capacitor decreases when current increases)",
+    "The solution for charge is q = q₀ cos(ω₀t + φ)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Kirchhoff's loop rule for an LC circuit yields a second-order differential equation identical to simple harmonic motion."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-081",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Vₛ / Vₚ = Nₛ / Nₚ",
+    "level": 30,
+    "why": "Determines the output voltage based on the turns ratio of the coils."
+   },
+   "level": 30,
+   "level_reason": "Fundamental transformer equation for JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-081.f1",
+     "text": "vₚ = −Nₚ(dϕ/dt)",
+     "peek": "Primary voltage depends on primary turns and the rate of change of magnetic flux.",
+     "level": 30,
+     "level_reason": "Specific application of Faraday's law to coils.",
+     "type": "consequence",
+     "source_quote": "For the primary, vₚ = -Nₚ(dϕ/dt), and for the secondary, vₛ = -Nₛ(dϕ/dt).",
+     "source_card_id": "wc-phy12-ac-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States Faraday's law basis for the transformer."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-081.f2",
+     "text": "Relation holds for Vrms",
+     "peek": "The transformation ratio applies to instantaneous, peak, and rms voltage values.",
+     "level": 45,
+     "level_reason": "Clarifies applicability to different AC measurements.",
+     "type": "condition",
+     "source_quote": "This relation holds for instantaneous, peak, and rms values of voltage.",
+     "source_card_id": "wc-phy12-ac-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies applicability to RMS voltage."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-081.f3",
+     "text": "Assumes zero flux leakage",
+     "peek": "The ideal voltage ratio assumes every flux line links both primary and secondary turns.",
+     "level": 50,
+     "level_reason": "Highlighting the idealizations required for the simple ratio.",
+     "type": "condition",
+     "source_quote": "It assumes that the resistance of the windings is negligible and flux leakage is zero.",
+     "source_card_id": "wc-phy12-ac-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary ideal assumption."
+     }
+    }
+   ],
+   "lookalike_key": "transformer-ratios",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-081"
+   ],
+   "source_quotes": [
+    "For the primary, vₚ = -Nₚ(dϕ/dt), and for the secondary, vₛ = -Nₛ(dϕ/dt).",
+    "This relation holds for instantaneous, peak, and rms values of voltage.",
+    "It assumes that the resistance of the windings is negligible and flux leakage is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the output voltage based on the turns ratio of the coils."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-082",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ideal Transformer",
+    "level": 25,
+    "why": "A theoretical model where power input equals power output (100% efficiency)."
+   },
+   "level": 25,
+   "level_reason": "Foundational assumptions for transformer calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-082.f1",
+     "text": "Efficiency η = 100%",
+     "peek": "In an ideal transformer, power input exactly equals power output with no losses.",
+     "level": 15,
+     "level_reason": "Definition of ideal efficiency.",
+     "type": "value",
+     "source_quote": "In this perfect scenario, the power input exactly equals the power output (efficiency η = 100%).",
+     "source_card_id": "wc-phy12-ac-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the efficiency of an ideal transformer."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-082.f2",
+     "text": "Iₚ Vₚ = Iₛ Vₛ",
+     "peek": "Power stays constant: input current and voltage product equals output product.",
+     "level": 25,
+     "level_reason": "Power conservation in ideal systems.",
+     "type": "consequence",
+     "source_quote": "Pin = Pout ⇒ Iₚ Vₚ = Iₛ Vₛ",
+     "source_card_id": "wc-phy12-ac-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States power conservation relation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-082.f3",
+     "text": "Zero winding resistance",
+     "peek": "No i²R heating occurs in the coils of an ideal transformer.",
+     "level": 30,
+     "level_reason": "Core assumption of the ideal model.",
+     "type": "condition",
+     "source_quote": "First, the primary and secondary windings have zero resistance, meaning no i²R heating occurs.",
+     "source_card_id": "wc-phy12-ac-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States condition for zero internal loss."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-082"
+   ],
+   "source_quotes": [
+    "In this perfect scenario, the power input exactly equals the power output (efficiency η = 100%).",
+    "Pin = Pout ⇒ Iₚ Vₚ = Iₛ Vₛ",
+    "First, the primary and secondary windings have zero resistance, meaning no i²R heating occurs."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A theoretical model where power input equals power output (100% efficiency)."
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-084",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Step-up Transformer",
+    "level": 20,
+    "why": "Increases voltage for efficient long-distance power transmission."
+   },
+   "level": 20,
+   "level_reason": "Fundamental classification of transformer types.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-084.f1",
+     "text": "Nₛ > Nₚ",
+     "peek": "A step-up transformer has more turns in the secondary coil than the primary.",
+     "level": 10,
+     "level_reason": "Basic definition of a step-up transformer.",
+     "type": "condition",
+     "source_quote": "A step-up transformer has more turns in the secondary (Nₛ > Nₚ)",
+     "source_card_id": "wc-phy12-ac-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the primary structural condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-084.f2",
+     "text": "Vₛ > Vₚ",
+     "peek": "The secondary output voltage is higher than the primary input voltage.",
+     "level": 15,
+     "level_reason": "Primary function of the device.",
+     "type": "consequence",
+     "source_quote": "resulting in a secondary voltage higher than the primary (Vₛ > Vₚ).",
+     "source_card_id": "wc-phy12-ac-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the defining voltage result"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ac-v3-084.f3",
+     "text": "Does not create power",
+     "peek": "Stepping up voltage does not increase total energy or power.",
+     "level": 40,
+     "level_reason": "Addressing a common student misconception.",
+     "type": "condition",
+     "source_quote": "Note that 'stepping up' voltage does not mean 'stepping up' energy; the total power remains limited by the input.",
+     "source_card_id": "wc-phy12-ac-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Corrects a misconception specific to stepping up"
+     }
+    }
+   ],
+   "lookalike_key": "transformer-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ac-v3-084"
+   ],
+   "source_quotes": [
+    "A step-up transformer has more turns in the secondary (Nₛ > Nₚ)",
+    "resulting in a secondary voltage higher than the primary (Vₛ > Vₚ).",
+    "Note that 'stepping up' voltage does not mean 'stepping up' energy; the total power remains limited by the input."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Increases voltage for efficient long-distance power transmission."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-e9cda273-4d51-",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "SI unit of self-inductance L is:",
+    "level": 25,
+    "why": "Inductance is measured in Henry; 1 H = 1 V·s/A = 1 Ω·s."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-e9cda273-4d51-.a",
+     "text": "Henry (H)",
+     "peek": "SI unit of self-inductance L is:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Henry (H)",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "e9cda273-4d51-443f-868a-4347bb4e7765"
+   ],
+   "source_quotes": [
+    "SI unit of self-inductance L is:",
+    "Henry (H)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Inductance is measured in Henry; 1 H = 1 V·s/A = 1 Ω·s."
+  }
+ ],
+ "import": {
+  "batch_id": "b-8e2fa7d4a361",
+  "at": "2026-12-21T07:17:26.045290+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 26,
+  "imported": 25,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy12-ac-v3-042",
+    "chapter_id": "jee-phy-12-alternating-current",
+    "reasons": [
+     "lint: ['mixed_subscript']"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-alternating-current",
+    "set_count": 25,
+    "content_ceiling": 70,
+    "content_hash": "sha256:c05f45a91d41a336e150ba8c30971cef9d9c44d558eb731c9892fb195f5e6741"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-04816b6c0734",
+   "at": "2026-12-21T07:17:26.058711+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 0,
+   "rejected": [
+    {
+     "set_id": "mq-e9cda273-4d51-",
+     "chapter_id": "jee-phy-12-alternating-current",
+     "reasons": [
+      "lint: ['question_blank']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-alternating-current",
+     "set_count": 25,
+     "content_ceiling": 70,
+     "content_hash": "sha256:c05f45a91d41a336e150ba8c30971cef9d9c44d558eb731c9892fb195f5e6741"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

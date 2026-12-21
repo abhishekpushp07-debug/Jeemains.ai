@@ -1,0 +1,239 @@
+{
+"specs": {
+"Figure E 16.2 shows reverse biasing: the p-side is connected to the battery's negative terminal.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "battery",
+"side": "left",
+"reverse": true,
+"label": "E"
+},
+{
+"type": "ammeter",
+"side": "top",
+"label": "A"
+},
+{
+"type": "resistor",
+"side": "right",
+"label": "p-n"
+},
+{
+"type": "switch",
+"side": "bottom",
+"closed": true
+}
+],
+"caption": "p-n junction diode in reverse bias circuit"
+},
+"In a triangular prism, the refracting angles satisfy the geometric relationship r + r' = A.": {
+"family": "optics",
+"element": "prism",
+"i": 45,
+"n": 1.5,
+"caption": "Refraction through a prism showing r + r' = A"
+},
+"Figure E 13.2 shows ray tracing for various incidence angles along the prism's base XY.": {
+"family": "optics",
+"element": "prism",
+"i": 60,
+"n": 1.5,
+"caption": "Ray tracing along the prism base"
+},
+"Midpoints of horizontal lines cutting the i–δ curve are joined to define the curve's shape.": {
+"family": "graph",
+"x": {
+"label": "i (°)",
+"min": 30,
+"max": 70
+},
+"y": {
+"label": "δ (°)",
+"min": 35,
+"max": 60
+},
+"curves": [
+{
+"fn": "0.05*(x-48)**2 + 38",
+"label": "i-δ curve"
+}
+],
+"caption": "i-δ curve for a prism showing chord midpoints"
+},
+"Figure E 9.5 illustrates ray tracing techniques for image formation in a concave mirror.": {
+"family": "optics",
+"element": "concave_mirror",
+"u": 1.5,
+"h": 1,
+"caption": "Ray tracing for image formation in a concave mirror"
+},
+"A convex mirror consistently forms a virtual and erect image of a real object.": {
+"family": "optics",
+"element": "convex_mirror",
+"u": 2,
+"h": 1,
+"caption": "Virtual and erect image in a convex mirror"
+},
+"A convex mirror produces a highly diminished point image at the focus for infinite objects.": {
+"family": "optics",
+"element": "convex_mirror",
+"u": 10,
+"h": 1,
+"caption": "Point image at focus for object at infinity"
+},
+"Figure E 11.1(a) labels an object at infinity and its focus-situated point image behind mirror.": {
+"family": "optics",
+"element": "convex_mirror",
+"u": 10,
+"h": 1,
+"caption": "Object at infinity and point image behind mirror"
+},
+"For an object before a convex mirror, a diminished virtual image forms between P and F.": {
+"family": "optics",
+"element": "convex_mirror",
+"u": 1.5,
+"h": 1,
+"caption": "Diminished virtual image in a convex mirror"
+},
+"In the experiment, point C represents the center of curvature of the convex mirror.": {
+"family": "optics",
+"element": "convex_mirror",
+"u": 2.0,
+"h": 1,
+"caption": "Centre of curvature C of a convex mirror"
+},
+"Galvanometer resistance G is determined from the slope of RS plotted against (R - S).": {
+"family": "graph",
+"x": {
+"label": "R - S (Ω)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "RS (Ω²)",
+"min": 0,
+"max": 6000
+},
+"curves": [
+{
+"fn": "55*x",
+"label": "RS = G(R-S)"
+}
+],
+"caption": "RS vs (R - S) graph for galvanometer resistance"
+},
+"In the galvanometer resistance graph, RS is on the y-axis and (R - S) on x-axis.": {
+"family": "graph",
+"x": {
+"label": "R - S",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "RS",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "80*x"
+}
+],
+"caption": "Plot of RS vs (R - S) for a galvanometer"
+},
+"In the graph of resistance versus inverse deflection, resistance R is plotted along the x-axis.": {
+"family": "graph",
+"x": {
+"label": "R (Ω)",
+"min": 0,
+"max": 1000
+},
+"y": {
+"label": "1/θ (rad⁻¹)",
+"min": 0,
+"max": 0.05
+},
+"curves": [
+{
+"fn": "0.00003*x + 0.01"
+}
+],
+"caption": "Graph of resistance R vs inverse deflection 1/θ"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 24,
+"code_ok": 14,
+"judged_ok": 13,
+"ideas": 50,
+"template_coverage_after": 0.26
+},
+"why": {
+"A galvanometer can be converted to an ammeter with a suggested range of 0-3 A.": "Range 0-3 A not shown on diagram."
+},
+"figplan": {
+"Figure A 8.1 (a) identifies a standard two-terminal semiconductor diode.": "photo:semiconductor diode",
+"Figure A 8.1 (b) identifies a Light Emitting Diode (LED) which emits light when conducting.": "photo:LED",
+"Figure A 8.1 (d) identifies an Integrated Circuit (IC) chip, a multi-terminal device.": "photo:IC chip",
+"Figure A 8.1 (e) identifies a resistor, a two-terminal device with color bands.": "photo:resistor",
+"Diodes are manufactured in various cylindrical and rectangular shapes as shown in Figure A 8.3.": "photo:diode shapes",
+"Table A 9.5 details resistance values between terminals to distinguish n-p-n and p-n-p transistors.": "concept",
+"Figure A 8.4 illustrates the identification of Emitter (E), Base (B), and Collector (C) terminals.": "photo:transistor terminals",
+"The microammeter used for measuring Zener reverse current has a range of 0-100 µA.": "photo:microammeter",
+"For a 10V Zener with 15V supply, the required protective resistance is calculated as 125 Ω.": "concept",
+"Figure E 17.2 illustrates the reverse bias circuit used to determine the Zener characteristic curve.": "concept",
+"The experiment uses a p-n junction diode, specifically models like OA-79 or 1N4007.": "photo:p-n diode",
+"A resistor of 3Ω, 0.5W is included in the apparatus for the diode experiment.": "photo:resistor",
+"Figure E 16.1 shows forward biasing: the p-side is connected to the battery's positive terminal.": "circuit",
+"Figure E 16.2 shows reverse biasing: the p-side is connected to the battery's negative terminal.": "circuit",
+"Figure E 14.1 shows image formation; the microscope's Main Scale Division equals 1/20 cm.": "concept",
+"The experimental error is reported as the maximum Δn ga obtained from two observation sets.": "concept",
+"Move focusing screws in only one direction to prevent back-lash error in measurements.": "photo:travelling microscope",
+"Do not alter the lens system focus after the first reading (a1) for subsequent readings.": "concept",
+"Lifting a coin in water demonstrates the relationship between real and apparent depths.": "photo:coin in water",
+"A colorless slab becomes invisible when immersed in liquid of the same refractive index.": "concept",
+"Index order: n flint > n crown > n water; flint glass shows the greatest apparent rise.": "concept",
+"In a triangular prism, the refracting angles satisfy the geometric relationship r + r' = A.": "optics",
+"Figure E 13.2 shows ray tracing for various incidence angles along the prism's base XY.": "optics",
+"If adjacent refracting faces have unequal angles, the relationship A + δ = i + e fails.": "concept",
+"Midpoints of horizontal lines cutting the i–δ curve are joined to define the curve's shape.": "graph",
+"If the i–δ curve's midpoints form a straight line, its slope and intercepts are calculated.": "graph",
+"No parallax indicates that the positions of the object and image pins are identical.": "concept",
+"The principal axis is the line joining the centers of curvature of lens surfaces.": "concept",
+"The principal focus is where parallel rays converge (convex) or appear to diverge (concave).": "optics",
+"Rays through the optical centre pass undeviated because the lens acts as a thin slab.": "concept",
+"Figure E 9.1 shows parallel rays reflecting through the focal point of a concave mirror.": "concept",
+"Figure E 9.2 illustrates the determination of index correction for accurate bench distance readings.": "photo:optical bench",
+"Figure E 9.5 illustrates ray tracing techniques for image formation in a concave mirror.": "optics",
+"Figure E 10.1 shows ray tracing for locating images in both convex and concave lenses.": "concept",
+"Apparatus includes an optical bench, uprights, two needles, a convex lens, and a convex mirror.": "photo:optical bench",
+"A convex mirror consistently forms a virtual and erect image of a real object.": "optics",
+"Focal length of a convex mirror is determined indirectly because its image is virtual.": "concept",
+"A convex mirror produces a highly diminished point image at the focus for infinite objects.": "optics",
+"Figure E 11.1(a) labels an object at infinity and its focus-situated point image behind mirror.": "optics",
+"For an object before a convex mirror, a diminished virtual image forms between P and F.": "optics",
+"Figure E 11.2(b) shows a convex lens forming a real, inverted, magnified image at C.": "concept",
+"In the experiment, point C represents the center of curvature of the convex mirror.": "optics",
+"The distance PC corresponds to the radius of curvature R of the convex mirror.": "photo:optical bench",
+"The focal length f of a convex mirror is calculated as R/2 or PC/2.": "concept",
+"Step 2: Level the optical bench horizontally using a spirit level and leveling screws.": "photo:spirit level",
+"In the setup, P1 is the object pin, LL' is the lens, and MM' the mirror.": "concept",
+"The object pin tip, optical centre O, and mirror pole P' must be horizontally aligned.": "concept",
+"Index correction is required between the convex mirror upright and the image pin.": "concept",
+"Place object pin P1 at a distance slightly greater than the lens's focal length.": "concept",
+"Parallax must be removed between the image and object pins during the final adjustment.": "concept",
+"P2 is the image pin fixed to the upright after the convex mirror is removed.": "photo:optical bench",
+"Resistance box RBOX 2, used for shunting, has a range of 0 - 200 Ω.": "photo:resistance box",
+"Galvanometers operate by torque on a coil in a uniform magnetic field carrying electric current.": "concept",
+"Galvanometer resistance G is determined from the slope of RS plotted against (R - S).": "graph",
+"In the galvanometer resistance graph, RS is on the y-axis and (R - S) on x-axis.": "graph",
+"A freshly charged battery or eliminator ensures zero internal resistance for accurate measurements.": "photo:battery eliminator",
+"In the graph of resistance versus inverse deflection, resistance R is plotted along the x-axis.": "graph",
+"To find figure of merit k, plot θ on y-axis against E/(R+G) on x-axis.": "graph",
+"A galvanometer can be converted to an ammeter with a suggested range of 0-3 A.": "concept",
+"A galvanometer can be converted to a voltmeter with a suggested range of 0-30 V.": "circuit"
+}
+}

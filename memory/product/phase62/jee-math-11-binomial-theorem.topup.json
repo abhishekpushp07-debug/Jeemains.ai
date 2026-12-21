@@ -1,0 +1,236 @@
+{
+ "plan": {
+  "s01": [
+   "The binomial expansion of (a + b)ⁿ for the unit index n = 1 is simply a + b.",
+   "The Binomial Theorem: (a + b)ⁿ = nC₀aⁿ + nC₁aⁿ⁻¹b + nC₂aⁿ⁻²b² + ... + nCₙbⁿ for positive integer n.",
+   "Replacing b with -y in the expansion of (a + b)ⁿ results in alternating signs for (x - y)ⁿ.",
+   "Special expansion: (1 - x)ⁿ = nC₀ - nC₁x + nC₂x² - nC₃x³ + ... + (-1)ⁿnCₙxⁿ for positive index n.",
+   "Substituting x = 1 into (1 - x)ⁿ proves that the alternating sum nC₀ - nC₁ + nC₂ - ... equals 0.",
+   "Expanding (1 + 5)ⁿ shows that 6ⁿ - 5n always leaves a remainder of 1 when divided by 25."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 4
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Alternating sum of binomial coefficients equals zero",
+   "why": [
+    "core 126 words",
+    "figure shows 5 ('Alternating sum of the 5th row') - not in the card's text",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Binomial Expansion for Negative b: (x - y)ⁿ",
+   "why": [
+    "core: modifier glyph 'ʳ' outside the whitelist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "core 126 words",
+  "figure shows 5 ('Alternating sum of the 5th row') - not in the card's text",
+  "core 126 words (90-120)"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 4,
+  "agreed": 4,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [],
+ "retagged": [],
+ "latex_dropped": 1,
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Binomial Expansion for Unit Index: (a + b)¹",
+   "key": "kit/96603e67f25d20da.webp",
+   "pass": true,
+   "why": "The text-box flow correctly outlines the binomial expansion concept for unit index.",
+   "round": 1
+  },
+  {
+   "title": "General Binomial Theorem for Positive Integer n",
+   "key": "kit/76676e700f0fc129.webp",
+   "pass": true,
+   "why": "Accurately shows Pascal's triangle highlighting the binomial coefficient 6 for (a + b)^4.",
+   "round": 1
+  },
+  {
+   "title": "Binomial Expansion of (x - y)ⁿ: Alternating Signs",
+   "key": "kit/0a1a0ca409c714a6.webp",
+   "pass": true,
+   "why": "Valid text-box flow illustrating binomial expansion concept with alternating signs.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 3,
+  "template_planned": 1,
+  "first_pass_ok": 1,
+  "rate": 1.0,
+  "photo_planned": 0,
+  "concept_planned": 2
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 2,
+ "import": {
+  "checked": 3,
+  "imported": 3,
+  "added": 3,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-bt-v3-084",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Binomial Expansion for Unit Index: (a + b)¹",
+   "gist": "For the index n = 1, the binomial expansion consists of exactly two terms with coefficients equal to 1.",
+   "core": "The binomial theorem describes the algebraic expansion of powers of a binomial. When we consider the simplest non-zero integer power, n = 1, the expression (a + b)¹ is simply the sum of the two terms a and b. According to the general observation of binomial expansions, the number of terms is always n + 1, which equals 2 in this case. The coefficients are derived from the first row of Pascal's triangle (excluding the apex), which are ¹C₀ and ¹C₁. The power of 'a' starts at 1 and decreases to 0, while the power of 'b' starts at 0 and increases to 1. This linear relationship is the foundation for higher-order expansions. The rule n + 1 terms always holds for positive integral indices.",
+   "example": "Expand (3x + 5y)¹. Here n = 1, so the number of terms is 1 + 1 = 2. The first term is ¹C₀(3x)¹(5y)⁰ = 1 · 3x · 1 = 3x. The second term is ¹C₁(3x)⁰(5y)¹ = 1 · 1 · 5y = 5y. Summing them gives 3x + 5y.\nCheck: The sum of indices in each term is 1 + 0 = 1 and 0 + 1 = 1.",
+   "shortcut": "For index n, there are always n + 1 terms. For n = 1, just remove the parentheses.",
+   "insight": "Every complex binomial expansion is built by repeatedly multiplying this basic linear factor, adding one more term with each increase in the power.",
+   "trap": "Writing (a + b)¹ as a single term, or forgetting that n + 1 counts both terms, giving 1 instead of 2 terms.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/96603e67f25d20da.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Binomial Expansion for Unit Index: (a + b)¹",
+      "n + 1 terms always holds for positive integral indices"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-085",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "General Binomial Theorem for Positive Integer n",
+   "gist": "(a + b)ⁿ expands into a series of terms involving combinations ⁿCᵣ and decreasing/increasing powers of a and b.",
+   "core": "For any positive integer n, the expansion of (a + b)ⁿ follows a specific pattern where the total number of terms is n + 1. The coefficients of these terms are the binomial coefficients ⁿCᵣ = n! / [r!(n-r)!]. In each successive term, the index of the first quantity 'a' decreases by 1 (starting from n), while the index of the second quantity 'b' increases by 1 (starting from 0). Crucially, the sum of the indices of 'a' and 'b' in every single term remains constant and equal to n. This theorem is proved using the Principle of Mathematical Induction for all natural numbers n. It fails if n is not a positive integer.",
+   "formula": "(a + b)^n = \\sum_{k=0}^{n} {}^nC_k a^{n-k} b^k",
+   "example": "Expand (x + 2)⁴. Using coefficients from the 4th row of Pascal's triangle (1, 4, 6, 4, 1): (x + 2)⁴ = 1(x⁴) + 4(x³)(2) + 6(x²)(2²) + 4(x)(2³) + 1(2⁴) = x⁴ + 8x³ + 24x² + 32x + 16. \nCheck: Total terms = 4 + 1 = 5. Sum of powers in 24x² term is 2 + 2 = 4.",
+   "shortcut": "Sum of powers of a and b in every term must equal the total index n. Use this to verify your work quickly.",
+   "insight": "Pascal's triangle is a geometric representation of these coefficients, where each number is the sum of the two numbers directly above it.",
+   "trap": "Forgetting that the first term starts with ⁿC₀ and aⁿb⁰, not ⁿC₁. The first term's 'r' value is always 0.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/76676e700f0fc129.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pascal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pascal",
+     "n": 4,
+     "r": 2,
+     "caption": "Coefficients of (a + b)⁴ in Pascal's Triangle"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-bt-v3-086",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subtopic_id": "jee-math-11-binomial-theorem-s01",
+   "title": "Binomial Expansion of (x - y)ⁿ: Alternating Signs",
+   "gist": "Replacing b with -y in the binomial formula results in terms with alternating signs, starting with positive.",
+   "core": "The expansion of (x - y)ⁿ is a special case of the general binomial theorem where we substitute the second term 'b' with '-y'. When a negative quantity is raised to an even power, the result is positive, and when raised to an odd power, the result is negative. Consequently, terms involving even powers of y (like y⁰, y², y⁴) maintain a positive sign, while terms involving odd powers of y (like y¹, y³, y⁵) become negative. This creates a characteristic alternating sequence of signs: +, -, +, -, and so on. The magnitude of the coefficients and the sum of the powers remain identical to the standard expansion. This alternating pattern is valid for all positive integral n.",
+   "example": "Expand (x - 3)³. Here n = 3, so coefficients are 1, 3, 3, 1. \nTerms: ³C₀x³(-3)⁰ = x³; ³C₁x²(-3)¹ = -9x²; ³C₂x¹(-3)² = +27x; ³C₃x⁰(-3)³ = -27. \nResult: x³ - 9x² + 27x - 27. \nCheck: Signs are +, -, +, -. Total terms = 4.",
+   "shortcut": "In (x - y)ⁿ, terms at odd positions (1st, 3rd, 5th...) are positive, and terms at even positions (2nd, 4th...) are negative.",
+   "insight": "The alternating signs reflect the parity of the index of the second term. Negative signs occur whenever the subtracted term is multiplied an odd number of times.",
+   "trap": "Applying a negative sign to the entire expansion instead of alternating. Only the terms with odd powers of the second variable are negative.",
+   "ncert": "NCERT Mathematics XI, 7.2 Binomial Theorem for Positive Integral Indices",
+   "figure": {
+    "key": "kit/0a1a0ca409c714a6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Binomial Expansion of (x - y)ⁿ: Alternating Signs",
+      "starting with positive"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-bt-v3-084": {
+   "family": "flow",
+   "steps": [
+    "Binomial Expansion for Unit Index: (a + b)¹",
+    "n + 1 terms always holds for positive integral indices"
+   ]
+  },
+  "wc-math11-bt-v3-085": {
+   "family": "pascal",
+   "n": 4,
+   "r": 2,
+   "caption": "Coefficients of (a + b)⁴ in Pascal's Triangle"
+  },
+  "wc-math11-bt-v3-086": {
+   "family": "flow",
+   "steps": [
+    "Binomial Expansion of (x - y)ⁿ: Alternating Signs",
+    "starting with positive"
+   ]
+  }
+ }
+}

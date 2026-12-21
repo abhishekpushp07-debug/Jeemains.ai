@@ -1,0 +1,226 @@
+{
+"specs": {
+"To produce 22 g of CO2 (g) (0.5 mol), 0.5 mol of methane is required.": {
+"family": "molemap",
+"mass": 22.0,
+"M": 44.01,
+"caption": "Molar quantities for 22g of CO2"
+},
+"In Problem 1.5, 50.0 kg of N2 (g) corresponds to 17.86 × 10^2 moles.": {
+"family": "molemap",
+"mass": 50000.0,
+"M": 28.02,
+"caption": "Mole mapping for 50 kg of Nitrogen gas"
+},
+"One mole of N2 (g) stoichiometrically requires 3 moles of H2 (g) for complete reaction.": {
+"family": "limiting",
+"A": [
+"N2",
+1,
+1.0
+],
+"B": [
+"H2",
+3,
+3.0
+],
+"caption": "Stoichiometric proportions of N2 and H2"
+},
+"The amount of NH3 (g) produced from 4.96 × 10^3 mol of H2 is 3.30 × 10^3 mol.": {
+"family": "limiting",
+"A": [
+"N2",
+1,
+2000.0
+],
+"B": [
+"H2",
+3,
+4960.0
+],
+"caption": "Limiting reagent: NH3 yield from 4960 mol H2"
+},
+"A solution containing 2 g of substance A and 18 g of water has 10% mass percent.": {
+"family": "composition",
+"compounds": [
+{
+"name": "Solution A",
+"parts": [
+[
+"Substance A",
+2.0
+],
+[
+"H2O",
+18.0
+]
+]
+}
+],
+"caption": "10% mass percent composition of substance A"
+},
+"A specific iron oxide contains 69.9% iron and 30.1% dioxygen by mass.": {
+"family": "composition",
+"compounds": [
+{
+"name": "Iron Oxide",
+"parts": [
+[
+"Fe",
+69.9
+],
+[
+"O",
+30.1
+]
+]
+}
+],
+"caption": "Mass percent of Iron and Oxygen in Iron Oxide"
+},
+"Isotope 35Cl has a natural abundance of 75.77% and a molar mass of 34.9689.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 34.0,
+"max": 36.0
+},
+"y": {
+"label": "Abundance (%)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 34.97,
+"y": 75.77,
+"label": "35Cl"
+}
+],
+"caption": "Natural abundance of 35Cl isotope"
+},
+"Chloroform (CHCl3) is a substance recognized as being carcinogenic in nature.": {
+"family": "skeletal",
+"smiles": "ClC(Cl)Cl",
+"name": "chloroform",
+"caption": "Skeletal structure of Chloroform (CHCl3)"
+},
+"Nitrogen-Oxygen compound (i) data: 14 g dinitrogen reacts with 16 g dioxygen.": {
+"family": "composition",
+"compounds": [
+{
+"name": "Nitrogen Oxide (i)",
+"parts": [
+[
+"N",
+14.0
+],
+[
+"O",
+16.0
+]
+]
+}
+],
+"caption": "Mass composition of Nitrogen Oxide compound (i)"
+},
+"Isotope 36Ar has an isotopic molar mass of 35.96755 g/mol and 0.337% abundance.": {
+"family": "graph",
+"x": {
+"label": "Mass (u)",
+"min": 35.0,
+"max": 37.0
+},
+"y": {
+"label": "Abundance (%)",
+"min": 0,
+"max": 1.0
+},
+"bars": [
+{
+"x": 35.97,
+"y": 0.337,
+"label": "36Ar"
+}
+],
+"caption": "Natural abundance of 36Ar isotope"
+},
+"A 10.0 L volume of a specific welding gas at STP has a mass of 11.6 g.": {
+"family": "molemap",
+"mass": 11.6,
+"M": 26.33,
+"caption": "Volume-mass relationship for welding gas at STP"
+}
+},
+"report": {
+"template_planned": 19,
+"spec_written": 17,
+"code_ok": 17,
+"judged_ok": 11,
+"ideas": 45,
+"template_coverage_after": 0.244
+},
+"why": {},
+"figplan": {
+"Convert non-integer mole ratios to whole numbers by multiplying all by a suitable common coefficient.": "concept",
+"Empirical formula Step 4: Write element symbols followed by their calculated whole-number ratios as subscripts.": "concept",
+"The empirical formula for a compound with an H:C:Cl atomic ratio of 2:1:1 is CH2Cl.": "skeletal",
+"Empirical formula mass for CH2Cl: 12.01 + (2 × 1.008) + 35.453 = 49.48 g.": "concept",
+"In laboratory practice, the majority of chemical reactions are conducted within solutions.": "photo:beaker with solution",
+"A balanced chemical equation maintains an identical count of atoms for each element on both sides.": "concept",
+"The balancing of chemical equations is fundamentally based on the law of conservation of mass.": "concept",
+"The reaction 4 Fe(s) + 3O2(g) → 2Fe2O3(s) represents a correctly balanced chemical equation.": "concept",
+"The reaction 2 Mg(s) + O2(g) → 2MgO(s) is balanced with equal magnesium and oxygen atoms.": "concept",
+"P4(s) + O2(g) → P4O10(s) is unbalanced because oxygen atom counts differ on reactant and product sides.": "concept",
+"The balanced equation for phosphorus combustion is P4(s) + 5O2(g) → P4O10(s).": "concept",
+"Propane combustion Step 1: Write formulas for reactants (C3H8, O2) and products (CO2, H2O).": "concept",
+"Propane combustion Step 2: Balance carbon atoms by using three CO2 molecules for three reactant carbons.": "concept",
+"Propane combustion Step 3: Balance hydrogen atoms by using four H2O molecules for eight reactant hydrogens.": "concept",
+"Propane combustion Step 4: Balance oxygen atoms using five O2 molecules for ten product oxygen atoms.": "concept",
+"The final balanced propane combustion equation is C3H8 (g) + 5O2 (g) → 3CO2 (g) + 4H2O (l).": "concept",
+"In methane combustion calculations, 16 g of CH4 is equivalent to one mole of the substance.": "concept",
+"According to the balanced equation, one mole of CH4 (g) yields 2 moles of H2O (g).": "concept",
+"The mass of 2 moles of water is calculated as 2 × 18 g/mol = 36 g.": "concept",
+"In a balanced reaction, 16 g of CH4 (g) produces exactly 44 g of CO2 (g).": "concept",
+"To produce 22 g of CO2 (g) (0.5 mol), 0.5 mol of methane is required.": "molemap",
+"In Problem 1.5, 50.0 kg of N2 (g) corresponds to 17.86 × 10^2 moles.": "molemap",
+"In Problem 1.5, 10.0 kg of H2 (g) corresponds to 4.96 × 10^3 moles.": "molemap",
+"One mole of N2 (g) stoichiometrically requires 3 moles of H2 (g) for complete reaction.": "limiting",
+"The amount of NH3 (g) produced from 4.96 × 10^3 mol of H2 is 3.30 × 10^3 mol.": "limiting",
+"The molar mass of NH3 (g) used for stoichiometric conversions is 17.0 g/mol.": "concept",
+"A solution containing 2 g of substance A and 18 g of water has 10% mass percent.": "composition",
+"The concentration term 'molality' is specifically denoted by the lowercase symbol 'm'.": "concept",
+"A 3 M NaCl solution with density 1.25 g/mL has a calculated molality of 2.79 m.": "concept",
+"The molar mass of NaCl used in concentration calculations is 58.5 g/mol.": "concept",
+"Measurements in chemistry span a vast range, typically from 10^–31 to 10^+23 units.": "concept",
+"A specific iron oxide contains 69.9% iron and 30.1% dioxygen by mass.": "composition",
+"The molar mass of sodium acetate (CH3COONa) is precisely 82.0245 g mol–1.": "concept",
+"A nitric acid sample is characterized by a density of 1.41 g/mL and 69% mass percent.": "photo:nitric acid bottle",
+"Isotope 35Cl has a natural abundance of 75.77% and a molar mass of 34.9689.": "graph",
+"Isotope 37Cl has a natural abundance of 24.23% and a molar mass of 36.9659.": "graph",
+"The density of liquid methanol used in volumetric calculations is 0.793 kg L–1.": "photo:methanol flask",
+"Pressure is defined as the force exerted per unit area of a surface.": "concept",
+"The official SI unit for measuring pressure is the pascal (Pa).": "concept",
+"The pascal is defined such that 1 Pa equals 1 N m–2.": "concept",
+"At sea level, the mass of air per unit area is 1034 g cm–2.": "concept",
+"The SI prefix 'micro' signifies a numerical multiple of 10^–6.": "concept",
+"The SI prefix 'deca' signifies a numerical multiple of 10.": "concept",
+"The SI prefix 'mega' signifies a numerical multiple of 10^6.": "concept",
+"The SI prefix 'giga' signifies a numerical multiple of 10^9.": "concept",
+"The SI prefix 'femto' signifies a numerical multiple of 10^–15.": "concept",
+"Chloroform (CHCl3) is a substance recognized as being carcinogenic in nature.": "skeletal",
+"Nitrogen-Oxygen compound (i) data: 14 g dinitrogen reacts with 16 g dioxygen.": "composition",
+"Nitrogen-Oxygen compound (ii) data: 14 g dinitrogen reacts with 32 g dioxygen.": "composition",
+"Nitrogen-Oxygen compound (iii) data: 28 g dinitrogen reacts with 32 g dioxygen.": "composition",
+"Nitrogen-Oxygen compound (iv) data: 28 g dinitrogen reacts with 80 g dioxygen.": "composition",
+"The speed of light used in chemical calculations is 3.0 × 10^8 m s–1.": "concept",
+"General equation for ammonia synthesis from elements: N2 (g) + H2 (g) → 2NH3 (g).": "concept",
+"Isotope 36Ar has an isotopic molar mass of 35.96755 g/mol and 0.337% abundance.": "graph",
+"Isotope 38Ar has an isotopic molar mass of 37.96272 g/mol and 0.063% abundance.": "graph",
+"Isotope 40Ar has an isotopic molar mass of 39.9624 g/mol and 99.600% abundance.": "graph",
+"A specific welding fuel gas is composed exclusively of carbon and hydrogen.": "photo:welding torch",
+"A 10.0 L volume of a specific welding gas at STP has a mass of 11.6 g.": "molemap",
+"Reaction equation: CaCO3 (s) + 2 HCl (aq) → CaCl2 (aq) + CO2(g) + H2O(l).": "concept",
+"Chlorine is prepared by treating manganese dioxide (MnO2) with aqueous hydrochloric acid.": "concept"
+}
+}

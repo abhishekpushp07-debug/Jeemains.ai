@@ -1,0 +1,169 @@
+{
+"specs": {
+"SN2 reactions of chiral alkyl halides are characterised by a complete inversion of configuration.": {
+"family": "snmech",
+"mech": "SN2",
+"caption": "SN2 Energy Profile showing Inversion"
+},
+"p-Dichlorobenzene possesses a higher melting point than its corresponding ortho and meta isomers.": {
+"family": "graph",
+"x": {
+"label": "Isomer",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Melting Point (K)",
+"min": 0,
+"max": 400
+},
+"bars": [
+{
+"x": 1,
+"y": 256,
+"label": "ortho"
+},
+{
+"x": 2,
+"y": 249,
+"label": "meta"
+},
+{
+"x": 3,
+"y": 323,
+"label": "para"
+}
+],
+"caption": "Melting Points of Dichlorobenzene Isomers"
+},
+"Conversion 6.19 (ix): 2-Chlorobutane reacts with sodium to form 3, 4-dimethylhexane via Wurtz reaction.": {
+"family": "skeletal",
+"smiles": "CCC(C)C(C)CC",
+"name": "3,4-dimethylhexane",
+"caption": "Wurtz Product of 2-chlorobutane"
+},
+"Compound (b) reacts with HBr to produce (c), which is an isomer of compound (a).": {
+"family": "skeletal",
+"smiles": "CC(C)(Br)C",
+"name": "2-bromo-2-methylpropane",
+"caption": "Isomer of n-butyl bromide: (tert-butyl bromide)"
+},
+"Compound (a) + sodium yields C8H18, different from the octane formed from n-butyl bromide.": {
+"family": "skeletal",
+"smiles": "CC(C)(C)C(C)(C)C",
+"name": "2,2,3,3-tetramethylbutane",
+"caption": "Wurtz Product of tert-butyl bromide"
+},
+"Linkage of the nitrite ion through the nitrogen atom leads to the formation of nitroalkanes.": {
+"family": "curly",
+"mech": "SN2",
+"nu": "NO2⁻",
+"lg": "Br",
+"groups": [
+"H",
+"H",
+"CH3"
+],
+"caption": "SN2 Attack of Nitrite ion via Nitrogen"
+},
+"The mirror image of propan-2-ol superimposes perfectly with the original after a 180-degree rotation.": {
+"family": "skeletal",
+"smiles": "CC(O)C",
+"name": "propan-2-ol",
+"caption": "Achiral Structure of Propan-2-ol"
+},
+"2-bromopropanoic acid is a chiral molecule because its central carbon has four different substituents.": {
+"family": "skeletal",
+"smiles": "C[C@@H](Br)C(=O)O",
+"name": "2-bromopropanoic acid",
+"caption": "Chiral Center in 2-bromopropanoic acid"
+},
+"The SN2 mechanism in optically active alkyl halides results in a product with inverted configuration.": {
+"family": "snmech",
+"mech": "SN2",
+"caption": "SN2 Mechanism Energy Profile"
+},
+"The alpha-carbon is the specific carbon atom to which the halogen atom is directly attached.": {
+"family": "skeletal",
+"smiles": "CCBr",
+"name": "ethyl bromide",
+"caption": "Alpha-Carbon in Ethyl Bromide"
+},
+"In electrophilic substitution of haloarenes, halogen atoms are ortho- and para- directing.": {
+"family": "arylres",
+"x": "Cl",
+"caption": "Resonance Structures of Chlorobenzene"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 23,
+"code_ok": 11,
+"judged_ok": 11,
+"ideas": 57,
+"template_coverage_after": 0.193
+},
+"why": {},
+"figplan": {
+"By 1974, total annual world production of freon had reached approximately 2 billion pounds.": "photo:freon cylinders",
+"Ozone layer depletion increases human exposure to harmful ultraviolet rays from the sun.": "concept",
+"UV exposure leads to skin cancer, eye diseases, disorders, and disruption of the immune system.": "concept",
+"Paul Muller was awarded the 1948 Nobel Prize in Medicine for DDT's insecticidal properties.": "photo:Paul Muller",
+"The use of DDT was officially banned in the United States in 1973.": "photo:DDT ban sign",
+"SN2 reactions of chiral alkyl halides are characterised by a complete inversion of configuration.": "snmech",
+"p-Dichlorobenzene possesses a higher melting point than its corresponding ortho and meta isomers.": "graph",
+"Conversion 6.19 (viii): Aniline is converted to chlorobenzene via the Sandmeyer reaction.": "concept",
+"Conversion 6.19 (ix): 2-Chlorobutane reacts with sodium to form 3, 4-dimethylhexane via Wurtz reaction.": "skeletal",
+"Conversion 6.19 (xiv): Isopropyl alcohol is converted to iodoform using iodine and sodium hydroxide.": "concept",
+"Conversion 6.19 (xviii): Benzene is converted to diphenyl via halogenation followed by the Fittig reaction.": "concept",
+"Conversion 6.19 (xx): Aniline reacts with chloroform and KOH to yield phenylisocyanide.": "concept",
+"Compound (b) reacts with HBr to produce (c), which is an isomer of compound (a).": "skeletal",
+"Compound (a) + sodium yields C8H18, different from the octane formed from n-butyl bromide.": "skeletal",
+"H2SO4 cannot be used with KI for alcohol-to-iodide conversion; it oxidises HI to I2.": "concept",
+"The density of n–propyl chloride (n–C3H7Cl) is measured at 0.89 g/mL.": "concept",
+"The density of n–propyl bromide (n–C3H7Br) is measured at 1.335 g/mL.": "concept",
+"The density of n–propyl iodide (n–C3H7I) is measured at 1.747 g/mL.": "concept",
+"The density of dichloromethane (CH2Cl2) at room temperature is 1.336 g/mL.": "concept",
+"The density of chloroform (CHCl3) at room temperature is 1.489 g/mL.": "concept",
+"The density of carbon tetrachloride (CCl4) at room temperature is 1.595 g/mL.": "concept",
+"The cyanide group is a hybrid of two contributing structures: [VC”N « :C=NV].": "concept",
+"Linkage of the nitrite ion through the nitrogen atom leads to the formation of nitroalkanes.": "curly",
+"The reaction of an alkyl halide (R-X) with water (H2O) yields an alcohol (ROH).": "concept",
+"The reaction of an alkyl halide (R-X) with AgNO2 yields a nitroalkane (R-NO2).": "concept",
+"Reaction of an alkyl halide (R-X) with R'- M+ (organometallic) yields an alkane (RR').": "concept",
+"In 1937, Edward Davies Hughes and Sir Christopher Ingold proposed the SN2 reaction mechanism.": "photo:Hughes and Ingold",
+"In Figure 6.2, the red ball represents incoming hydroxide and the green ball represents outgoing halide.": "concept",
+"In 3D representations, a solid wedge signifies a bond protruding out of the paper.": "concept",
+"In 3D representations, a dashed line signifies a bond extending down into the paper.": "concept",
+"In 3D representations, a straight line signifies a bond lying in the plane of the paper.": "concept",
+"SN2 reactions result in configuration inversion, resembling an umbrella turning inside out in the wind.": "photo:inverted umbrella",
+"Edward Davies Hughes earned a D.Sc. from the University of London under Ingold's supervision.": "photo:University of London",
+"SN2 reactivity order: Methyl > Primary > Secondary > Tertiary; methyl halides react most rapidly.": "concept",
+"SN1 reactivity for bromobutanes: n-Butyl < Isobutyl < sec-Butyl < tert-Butyl.": "concept",
+"SN2 reactivity for bromobutanes: n-Butyl > Isobutyl > sec-Butyl > tert-Butyl.": "orderbar",
+"(CH3)2CHCH2+ is more stable than CH3CH2+ due to the greater inductive effect of (CH3)2CH-.": "concept",
+"SN1 reactivity order: Triphenylmethyl > Diphenylmethyl > 1-Phenylethyl > Benzyl bromides.": "concept",
+"Louis Pasteur (1848) observed crystals as mirror images, laying the foundation for modern stereochemistry.": "photo:Pasteur’s crystals",
+"Spheres, cubes, and cones are examples of achiral objects identical to their own mirror images.": "photo:geometric shapes",
+"The mirror image of propan-2-ol superimposes perfectly with the original after a 180-degree rotation.": "skeletal",
+"Jacobus Hendricus Van’t Hoff received the first Nobel Prize in Chemistry (1901) for solution work.": "photo:Van’t Hoff",
+"2, 3-dihydroxypropanal (glyceraldehyde) is a chiral molecule containing an asymmetric carbon.": "concept",
+"2-bromopropanoic acid is a chiral molecule because its central carbon has four different substituents.": "skeletal",
+"The SN2 mechanism in optically active alkyl halides results in a product with inverted configuration.": "snmech",
+"Reaction of (-)-2-bromooctane with NaOH forms (+)-octan-2-ol, demonstrating stereochemical inversion.": "concept",
+"The alpha-carbon is the specific carbon atom to which the halogen atom is directly attached.": "skeletal",
+"Organo-metallic compounds are defined as molecules containing direct carbon-metal chemical bonds.": "concept",
+"Before switching to organic chemistry, Victor Grignard completed a degree in mathematics.": "photo:Victor Grignard",
+"Grignard observed Zn in diethyl ether was used for methylation while searching for a catalyst.": "concept",
+"Victor Grignard used his research on Grignard reagents for his doctoral thesis in 1901.": "photo:thesis cover",
+"In 1910, Victor Grignard attained a professorship at the University of Nancy.": "photo:University of Nancy",
+"Victor Grignard shared the 1912 Chemistry Nobel Prize with Paul Sabatier.": "photo:Nobel Prize medal",
+"Paul Sabatier was recognized for his advances in nickel-catalysed hydrogenation of organic compounds.": "photo:Sabatier experiment",
+"In Grignard reagents, the bond between the magnesium and the halogen is essentially ionic.": "concept",
+"The C—Cl bond length in a typical haloalkane is approximately 177 pm.": "concept",
+"The C—Cl bond length in a haloarene is shorter, measuring approximately 169 pm.": "concept",
+"Electron-rich nucleophiles are repelled by the electron-rich pi-cloud of haloarenes.": "concept",
+"Haloarenes undergo electrophilic substitution typical of benzene: halogenation, nitration, sulphonation, and Friedel-Crafts.": "concept",
+"In electrophilic substitution of haloarenes, halogen atoms are ortho- and para- directing.": "arylres"
+}
+}

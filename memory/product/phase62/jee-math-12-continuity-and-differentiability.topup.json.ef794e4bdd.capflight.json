@@ -1,0 +1,134 @@
+{
+"specs": {
+"The function sin⁻¹(x√x) is defined for the interval 0 ≤ x ≤ 1.": {
+"family": "numline",
+"intervals": [
+[
+0,
+1,
+"[]"
+]
+],
+"inequality": "0 ≤ x ≤ 1",
+"caption": "Domain of the function sin⁻¹(x√x)"
+},
+"The logarithmic function log_b maps positive real numbers (R+) to all real numbers (R).": {
+"family": "mapping",
+"A": [
+0.5,
+1,
+2,
+4
+],
+"B": [
+-1,
+0,
+1,
+2
+],
+"pairs": [
+[
+0.5,
+-1
+],
+[
+1,
+0
+],
+[
+2,
+1
+],
+[
+4,
+2
+]
+],
+"caption": "Logarithmic mapping log₂(x) from R+ to R"
+},
+"Fig 5.10 displays the plots of the logarithm function for bases 2, e, and 10.": {
+"family": "fplot",
+"f": [
+"log(x)/log(2)",
+"log(x)",
+"log(x)/log(10)"
+],
+"x": [
+0.1,
+5
+],
+"caption": "Logarithmic functions with bases 2, e, and 10"
+}
+},
+"report": {
+"template_planned": 12,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 3,
+"ideas": 33,
+"template_coverage_after": 0.091
+},
+"why": {},
+"figplan": {
+"The second order derivative of y = f(x) is denoted by d²y/dx², f''(x), D²y, y'', or y₂.": "concept",
+"For y = x³ + tan x, the first derivative dy/dx is 3x² + sec² x.": "concept",
+"For y = x³ + tan x, the second derivative d²y/dx² is 6x + 2 sec² x tan x.": "graph",
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is 6e²ˣ + 6e³ˣ.": "graph",
+"For y = 3e²ˣ + 2e³ˣ, the second derivative d²y/dx² is 12e²ˣ + 18e³ˣ.": "concept",
+"For y = sin⁻¹ x, the first derivative dy/dx is 1/√(1 - x²).": "invtrig",
+"For y = sin⁻¹ x, the second order derivative satisfies (1 - x²)y₂ - xy₁ = 0.": "concept",
+"The derivative of log₇(log x) is 1/(x log 7 log x).": "concept",
+"The function f(x) = cos⁻¹(sin x) simplifies to π/2 - x for all real x.": "concept",
+"The derivative of the function f(x) = cos⁻¹(sin x) is -1.": "fplot",
+"f(x) = tan⁻¹[sin x / (1 + cos x)] is defined for all real x where cos x ≠ -1.": "numline",
+"f(x) = tan⁻¹[sin x / (1 + cos x)] is defined at all values except odd multiples of π.": "concept",
+"The derivative of f(x) = tan⁻¹[sin x / (1 + cos x)] is 1/2.": "concept",
+"The function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined for every real number x.": "concept",
+"For f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)], the substitution 2ˣ = tan θ simplifies it to 2θ.": "concept",
+"The derivative of f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is (2ˣ⁺¹ log 2) / (1 + 4ˣ).": "fplot",
+"The function f(x) = (sin x)^(sin x) is defined specifically for all 0 < x < π.": "concept",
+"The derivative of (sin x)^(sin x) is (sin x)^(sin x) cos x (1 + log(sin x)).": "concept",
+"For x = a^(t + 1/t) and y = (t + 1/t)ᵃ, derivatives exist for all real t ≠ 0.": "concept",
+"For the parametric functions in Example 42, dx/dt ≠ 0 only if t ≠ ±1.": "concept",
+"The derivative of sin² x with respect to e^(cos x) is -2 cos x / e^(cos x).": "concept",
+"If y = 500e⁷ˣ + 600e⁻⁷ˣ, then the second derivative d²y/dx² equals 49y.": "concept",
+"If eʸ(x + 1) = 1, then the second derivative d²y/dx² equals (dy/dx)².": "concept",
+"The function sin⁻¹(x√x) is defined for the interval 0 ≤ x ≤ 1.": "numline",
+"dy/dx for y = 12(1 - cos t) and x = 10(t - sin t) exists for -π/2 < t < π/2.": "fplot",
+"If f = v o u and t = u(x), then df/dx = (dv/dt) * (dt/dx).": "concept",
+"For f(x) = |x|³, the second derivative f″(x) exists for all real numbers x.": "concept",
+"Differentiating a determinant with one functional row and constant rows involves differentiating only the functional row.": "concept",
+"A function can be continuous everywhere but not differentiable at exactly two points.": "concept",
+"If x = a cos θ and y = a sin θ, then dx/dθ = – a sin θ.": "concept",
+"If x = a cos θ and y = a sin θ, then dy/dθ = a cos θ.": "unitcircle",
+"If x = at² and y = 2at, then dx/dt = 2at and dy/dt = 2a.": "concept",
+"For the parabola x = at² and y = 2at, the derivative dy/dx equals 1/t.": "tangent",
+"If x = a (θ + sin θ) and y = a (1 – cos θ), then dx/dθ = a(1 + cos θ).": "fplot",
+"If x = a (θ + sin θ) and y = a (1 – cos θ), then dy/dθ = a sin θ.": "fplot",
+"For x = a (θ + sin θ) and y = a (1 – cos θ), dy/dx equals tan(θ/2).": "tangent",
+"The equation x^(2/3) + y^(2/3) = a^(2/3) has parametric equations x = a cos³ θ and y = a sin³ θ.": "fplot",
+"For x = a cos³ θ, the derivative dx/dθ equals – 3a cos² θ sin θ.": "concept",
+"For y = a sin³ θ, the derivative dy/dθ equals 3a sin² θ cos θ.": "concept",
+"For the curve x^(2/3) + y^(2/3) = a^(2/3), dy/dx equals – tan θ or –∛(y/x).": "concept",
+"Exercise 3 uses x = sin t and y = cos 2t to define x and y parametrically.": "concept",
+"Exercise 4 defines a parametric relation with x = 4t and y = 4/t.": "concept",
+"Exercise 7 defines x and y using sin³ t, cos³ t, and √(cos 2t).": "concept",
+"Exercise 8 defines a parametric form with x = a(cos t + log tan(t/2)) and y = a sin t.": "fplot",
+"If x = √(a^sin⁻¹ t) and y = √(a^cos⁻¹ t), then dy/dx = –y/x.": "concept",
+"The derivative of aˣ with respect to x is aˣ log a, for positive constant a.": "concept",
+"The derivative d/dx(aˣ) can be calculated by rewriting the function as d/dx(eˣ ˡᵒᵍ ᵃ).": "concept",
+"The derivative of x^(sin x) for x > 0 is x^(sin x) * [(sin x / x) + cos x * log x].": "concept",
+"To differentiate yˣ + xʸ + xˣ = aᵇ, set u = yˣ, v = xʸ, and w = xˣ.": "concept",
+"The derivative du/dx for u = yˣ is yˣ * [(x/y)(dy/dx) + log y].": "concept",
+"The derivative dv/dx for v = xʸ is xʸ * [(y/x) + (log x)(dy/dx)].": "concept",
+"The sum of derivatives du/dx + dv/dx + dw/dx equals 0 if u + v + w = aᵇ.": "concept",
+"Exercise 5.5 item 16 finds the derivative of f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸).": "concept",
+"For all x > 10³, the exponential function 10ˣ is greater than the polynomial x¹⁰⁰.": "concept",
+"Fig 5.9 sketches the growth comparison of y = x, x², x³, x⁴, and 10ˣ.": "concept",
+"An exponential function using base 10 is defined as the common exponential function.": "concept",
+"625 = 5⁴ and 625 = 25² imply log₅ 625 = 4 and log₂₅ 625 = 2.": "concept",
+"The logarithmic function log_b maps positive real numbers (R+) to all real numbers (R).": "mapping",
+"Fig 5.10 displays the plots of the logarithm function for bases 2, e, and 10.": "fplot",
+"The range of the logarithmic function is the set of all real numbers.": "concept"
+}
+}

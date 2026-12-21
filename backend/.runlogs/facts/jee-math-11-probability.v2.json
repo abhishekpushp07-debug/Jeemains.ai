@@ -1,0 +1,1058 @@
+[
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Probability theory attempts to quantify the chances of occurrence or non-occurrence of events.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Axiomatic approach is a way of describing the probability of an event using depicted axioms or rules.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Probability P is a real-valued function with domain as the power set of S and range [0, 1].",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Axiom (i): For any event E, P(E) \u2265 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Axiom (ii): The probability of the sample space P(S) = 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Axiom (iii): If E and F are mutually exclusive events, then P(E \u222a F) = P(E) + P(F).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of the empty set P(\u03c6) equals 0.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "For a sample space S = {\u03c91, \u03c92, ..., \u03c9n}, 0 \u2264 P(\u03c9i) \u2264 1 for each outcome.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The sum of probabilities P(\u03c91) + P(\u03c92) + ... + P(\u03c9n) equals 1.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "For any event A, P(A) is the sum of P(\u03c9i) for all \u03c9i belonging to A.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A singleton set {\u03c9i} containing one outcome is called an elementary event.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In a coin tossing experiment, assigning P(H) = 1/2 and P(T) = 1/2 is a valid assignment.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In a coin tossing experiment, assigning P(H) = 1/4 and P(T) = 3/4 is a valid assignment.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "There are infinite ways to assign probabilities to outcomes of an experiment satisfying axiomatic conditions.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Example 4 (a): Sum of six 1/6 probabilities equals 1; the assignment is valid.",
+  "type": "table"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Example 4 (b): P(\u03c91)=1 and all other P(\u03c9i)=0; sum equals 1; assignment is valid.",
+  "type": "table"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Example 4 (c): P(\u03c95) and P(\u03c96) are -1/4 and -1/3; negative probabilities make assignment invalid.",
+  "type": "table"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Example 4 (d): P(\u03c96) = 3/2, which is greater than 1; the assignment is invalid.",
+  "type": "table"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Example 4 (e): Sum of probabilities 0.1 to 0.6 equals 2.1; the assignment is invalid.",
+  "type": "table"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Sample space for examining three pens classified as Good (G) or Bad (B) has 8 outcomes.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Sample space for three pens: {BBB, BBG, BGB, GBB, BGG, GBG, GGB, GGG}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "If each outcome for three pens is 1/8, P(exactly one defective pen) = 3/8.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "If each outcome for three pens is 1/8, P(atleast two defective pens) = 4/8 or 1/2.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Sample space for tossing a coin twice is {HH, HT, TH, TT}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In two coin tosses, if P(HH)=1/4 and P(TT)=9/28, P('same result') = 4/7.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "For equally likely outcomes in S = {\u03c91, ..., \u03c9n}, P(\u03c9i) = 1/n for all i.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "If all outcomes are equally likely, P(E) = n(E) / n(S) = (Number of outcomes favourable to E) / (Total possible outcomes).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "General addition rule: P(A \u222a B) = P(A) + P(B) \u2013 P(A \u2229 B).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In tossing a coin thrice, if A = {HHT, HTH, THH} and B = {HTH, THH, HHH}, P(A \u222a B) = 4/8.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A \u222a B is composed of mutually exclusive sets (A\u2013B), (A \u2229 B), and (B\u2013A).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(A \u222a B) = P(A) + P(B) \u2013 P(A \u2229 B) is the general formula for the probability of the union of two sets.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A \u222a B can be expressed as A \u222a (B \u2013 A) where A and B \u2013 A are mutually exclusive.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "B can be expressed as (A \u2229 B) \u222a (B \u2013 A) where A \u2229 B and B \u2013 A are mutually exclusive.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Using Axiom (iii) of probability, P (A \u222a B) = P (A) + P (B \u2013 A).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Using Axiom (iii) of probability, P(B) = P (A \u2229 B) + P (B \u2013 A).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "If A and B are disjoint sets, they are mutually exclusive events.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "For mutually exclusive events A and B, A \u2229 B = \u03c6.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of an empty set P(\u03c6) is 0.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "For mutually exclusive events A and B, P(A \u222a B) = P(A) + P(B).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Figure 14.1 depicts a Venn Diagram representing sets A and B.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of event \u2018not A\u2019 is denoted as P(A\u2032).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A\u2032 and A are mutually exclusive and exhaustive events.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A \u2229 A\u2032 = \u03c6 and A \u222a A\u2032 = S.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(A \u222a A\u2032) equals P(S).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(A) + P(A\u2032) = 1, based on axioms (ii) and (iii).",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(A\u2032) = P(not A) = 1 \u2013 P(A).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In a deck of 52 cards, the number of possible outcomes for drawing one card is 52.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The number of diamond cards in a deck of 52 cards is 13.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of drawing a diamond from a 52-card deck is 1/4.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The number of black cards (clubs or spades) in a 52-card deck is 26.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of drawing a black card from a 52-card deck is 1/2.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of drawing 'not an ace' from a 52-card deck is 12/13.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A bag contains 9 discs: 4 red, 3 blue, and 2 yellow.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of drawing a red disc from a bag of 9 (4 red, 3 blue, 2 yellow) is 4/9.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of drawing a yellow disc from a bag of 9 (4 red, 3 blue, 2 yellow) is 2/9.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of drawing a blue disc from a bag of 9 (4 red, 3 blue, 2 yellow) is 1/3.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of drawing a disc that is 'either red or blue' is 7/9.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "DeMorgan's Law states E\u2032 \u2229 F\u2032 = (E \u222a F)\u2032.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(only one of E or F qualifies) = P(E) \u2013 P(E \u2229 F) + P(F) \u2013 P(E \u2229 F).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A committee of two persons can be selected from four persons (two men, two women) in 4C2 ways.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of a committee of two having no man (only women) from 2 men and 2 women is 1/6.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of a committee of two having one man and one woman from 2 men and 2 women is 2/3.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The probability of a committee of two having two men from 2 men and 2 women is 1/6.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Sample Space S for exercise 1 is {\u03c91, \u03c92, \u03c93, \u03c94, \u03c95, \u03c96, \u03c97}.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Assignment (a) probabilities: \u03c91=0.1, \u03c92=0.01, \u03c93=0.05, \u03c94=0.03, \u03c95=0.01, \u03c96=0.2, \u03c97=0.6.",
+  "type": "table"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Assignment (b) probability for each \u03c9 is 1/7.",
+  "type": "table"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In a pack of 52 cards, there are 52 sample space points.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A fair coin with 1 marked on one face and 6 on the other exists.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A city council consists of four men and six women.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "If a letter is chosen from 'ASSASSINATION', the probability of it being a vowel can be calculated.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In a lottery, a person chooses six different natural numbers from 1 to 20.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(A) and P(B) are consistently defined only if P(A \u2229 B) is less than or equal to P(A) and P(B).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "For mutually exclusive events A and B, P(A or B) = P(A) + P(B).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In Example 13 table row (i): P(A)=1/3, P(B)=1/5, P(A \u2229 B)=1/15.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In Example 13 table row (ii): P(A)=0.35, P(A \u2229 B)=0.25, P(A \u222a B)=0.6.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In Example 13 table row (iii): P(A)=0.5, P(B)=0.35, P(A \u222a B)=0.7.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In Class XI, 40% students study Mathematics and 30% study Biology.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In Class XI, 10% students study both Mathematics and Biology.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In an entrance test, passing probability is 0.8 for the first exam and 0.7 for the second.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A class of 60 students has 30 in NCC and 32 in NSS.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "24 students in a class of 60 opted for both NCC and NSS.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Veena visits four cities (A, B, C, and D) in a random order.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Total number of arrangements for visiting four cities is 4!, which equals 24.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The number of city visit orders where A is before B is 12.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The number of city visit orders where A is before B and B is before C is 4.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Total possible hands of 7 cards drawn from 52 cards is 52C7.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Number of 7-card hands containing 4 Kings is (4C4 \u00d7 48C3).",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(atleast 3 King) = P(3 Kings) + P(4 Kings).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(A \u222a B \u222a C) = P(A) + P(B) + P(C) - P(A \u2229 B) - P(A \u2229 C) - P(B \u2229 C) + P(A \u2229 B \u2229 C).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Distribution property: A \u2229 (B \u222a C) = (A \u2229 B) \u222a (A \u2229 C).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In a relay race with five teams (A, B, C, D, E), total finishing orders for the first three places is 5P3.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "5P3 equals 5! / (5-3)! which is 5 \u00d7 4 \u00d7 3 = 60.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Probability of A, B and C finishing first, second and third respectively is 1/60.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Probability of A, B and C being the first three to finish is 3!/60 or 1/10.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A box in the miscellaneous exercise contains 10 red marbles, 20 blue marbles and 30 green marbles.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A die exists with two faces numbered '1', three faces numbered '2', and one face numbered '3'.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "In a specific lottery, 10,000 tickets are sold and ten equal prizes are awarded.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Two sections of 40 and 60 students are formed out of a total of 100 students.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Employee 1 Harish is Male and 30 years old.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Employee 2 Rohan is Male and 33 years old.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Employee 3 Sheetal is Female and 46 years old.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Employee 4 Alis is Female and 28 years old.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Employee 5 Salim is Male and 41 years old.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Suitcase number locks have 4 wheels, each labeled with ten digits from 0 to 9.",
+  "type": "structure"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Event is defined as a subset of the sample space.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Impossible event is defined as the empty set.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Sure event is defined as the whole sample space.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Complementary event or 'not event' is the set A\u2032 or S \u2013 A.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Event A or B is represented by the set A \u222a B.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Event A and B is represented by the set A \u2229 B.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Event A and not B is represented by the set A \u2013 B.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A and B are mutually exclusive if A \u2229 B = \u03c6.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Events E1, E2,..., En are exclusive and exhaustive if their union is S and Ei \u2229 Ej = \u03c6 for i \u2260 j.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Probability P(\u03c9i) of a sample point must satisfy 0 \u2264 P(\u03c9i) \u2264 1.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The sum of probabilities P(\u03c9i) for all sample points in S equals 1.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Equally likely outcomes are all outcomes that have equal probability.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "For finite sample spaces with equally likely outcomes, P(A) = n(A) / n(S).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(A or B) = P(A) + P(B) \u2013 P(A and B).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "P(not A) = 1 \u2013 P(A).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Jerome Cardan (1501\u20131576) wrote the first book on probability titled 'Book on Games of Chance'.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "The book 'Biber de Ludo Aleae' was published in 1663 after Jerome Cardan's death.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Chevalier de Metre approached Blaise Pascal in 1654 regarding dice problems.",
+  "type": "experiment"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Blaise Pascal (1623\u20131662) and Pierre de Fermat (1601\u20131665) solved probability problems independently.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "A. N Kolmogorov is credited with the axiomatic theory of probability.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Kolmogorov\u2019s book 'Foundations of Probability' was published in 1933.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Christian Huygenes (1629\u20131665) was a Dutchman who contributed to probability theory.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s02",
+  "section": "14.2",
+  "fact": "Pierre Laplace (1749\u20131827) and A. A Markov (1856\u20131922) made outstanding contributions to probability theory.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "The sample space serves as a universal set for all questions concerned with an experiment.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In the experiment of tossing a coin two times, the sample space is S = {HH, HT, TH, TT}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "An event is defined as any subset E of a sample space S.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Description of events (Tossing 2 coins): Number of tails is exactly 2; Corresponding subset A = {TT}.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Description of events (Tossing 2 coins): Number of tails is atleast one; Corresponding subset B = {HT, TH, TT}.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Description of events (Tossing 2 coins): Number of heads is atmost one; Corresponding subset C = {HT, TH, TT}.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Description of events (Tossing 2 coins): Second toss is not head; Corresponding subset D = {HT, TT}.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Description of events (Tossing 2 coins): Number of tails is atmost two; Corresponding subset S = {HH, HT, TH, TT}.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Description of events (Tossing 2 coins): Number of tails is more than two; Corresponding subset is \u03c6.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "An event E is said to have occurred if the outcome \u03c9 of the experiment is such that \u03c9 \u2208 E.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "If the outcome \u03c9 is such that \u03c9 \u2209 E, the event E has not occurred.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "The empty set \u03c6 is called an impossible event.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "The whole sample space S is called the sure event.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a die roll, the event 'number is a multiple of 7' is an impossible event (E = \u03c6).",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a die roll, the event 'number is odd or even' is a sure event (F = S).",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "A simple (or elementary) event is an event E that has only one sample point of a sample space.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a sample space containing n distinct elements, there are exactly n simple events.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "A compound event is an event that has more than one sample point.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In 'tossing a coin thrice', event E: 'Exactly one head' is E={HTT, THT, TTH}, a compound event.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In 'tossing a coin thrice', event F: 'Atleast one head' is F={HTT, THT, TTH, HHT, HTH, THH, HHH}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In 'tossing a coin thrice', event G: 'Atmost one head' is G={TTT, THT, HTT, TTH}.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "The complementary event to A, denoted as A\u2032, is the event 'not A'.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "A\u2032 = {\u03c9 : \u03c9 \u2208 S and \u03c9 \u2209 A} = S \u2013 A.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "The event 'A or B' is represented by the union A \u222a B = {\u03c9 : \u03c9 \u2208 A or \u03c9 \u2208 B}.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "The event 'A and B' is represented by the intersection A \u2229 B = {\u03c9 : \u03c9 \u2208 A and \u03c9 \u2208 B}.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "The event 'A but not B' is denoted by the set difference A \u2013 B, which equals A \u2229 B\u2032.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Events A and B are mutually exclusive if A \u2229 B = \u03c6 (they are disjoint).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a die roll, 'odd number' A={1,3,5} and 'even number' B={2,4,6} are mutually exclusive events.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Two events A and B are called mutually exclusive events if the occurrence of any one of them excludes the occurrence of the other.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "If events A and B are mutually exclusive, they cannot occur simultaneously and the sets A and B are disjoint.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a die roll, events 'odd number' {1, 3, 5} and 'number less than 4' {1, 2, 3} are not mutually exclusive.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Simple events of a sample space are always mutually exclusive.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Events E1, E2, ..., En are called exhaustive events if their union equals the sample space S.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Events E1, E2, ..., En are exhaustive if at least one of them necessarily occurs whenever the experiment is performed.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Events are mutually exclusive and exhaustive if they are pairwise disjoint and their union equals the sample space S.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "When two dice are thrown, there are 36 elements in the sample space S = {(x, y): x, y = 1, 2, 3, 4, 5, 6}.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a two-dice experiment, the event 'sum is less than 4' is C = {(1, 1), (2, 1), (1, 2)}.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a two-dice experiment, the event 'sum is greater than 11' is D = {(6, 6)}.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a two-dice experiment, event C (sum < 4) and event D (sum > 11) are mutually exclusive because C \u2229 D = \u03c6.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "When a coin is tossed three times, the sample space S contains 8 elements: {HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a three-coin toss, event A 'No head appears' contains the element {TTT}.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a three-coin toss, event B 'Exactly one head appears' contains {HTT, THT, TTH}.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a three-coin toss, event C 'Atleast two heads appear' contains {HHT, HTH, THH, HHH}.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In a three-coin toss, events 'No head', 'Exactly one head', and 'Atleast two heads' form a set of mutually exclusive and exhaustive events.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In Exercise 14.1, event E 'die shows 4' and F 'die shows even number' are not mutually exclusive.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Simple events are defined as events containing only one outcome of the sample space.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "Compound events are defined as events containing more than one outcome of the sample space.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In two-dice experiment, A 'even number on first die' and B 'odd number on first die' are mutually exclusive and exhaustive.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "14.1",
+  "fact": "In the two-dice experiment, the event A 'even number on first die' is equal to the complement of event B 'odd number on first die'.",
+  "type": "comparison"
+ }
+]

@@ -1,0 +1,146 @@
+{
+"specs": {
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is calculated as 6e²ˣ + 6e³ˣ.": {
+"family": "fplot",
+"f": [
+"3*exp(2*x) + 2*exp(3*x)",
+"6*exp(2*x) + 6*exp(3*x)"
+],
+"x": [
+-1.5,
+0
+],
+"caption": "y = 3e²ˣ + 2e³ˣ and its derivative dy/dx"
+},
+"Fig 5.10 displays plots of the logarithm function for bases 2, e, and 10.": {
+"family": "fplot",
+"f": [
+"log(x)/log(2)",
+"log(x)",
+"log(x)/log(10)"
+],
+"x": [
+0.1,
+5
+],
+"caption": "Logarithm functions for bases 2, e, and 10"
+},
+"Theorem 5: The derivative of the natural exponential function eˣ with respect to x is eˣ.": {
+"family": "fplot",
+"f": "exp(x)",
+"x": [
+-2,
+2
+],
+"caption": "The natural exponential function f(x) = eˣ"
+},
+"Table 5.3 states the derivative of the power function f(x) = xⁿ is f′(x) = nxⁿ⁻¹.": {
+"family": "fplot",
+"f": [
+"x**2",
+"2*x"
+],
+"x": [
+-2,
+2
+],
+"caption": "The power function f(x) = x² and its derivative f'(x) = 2x"
+},
+"f(x) = 1 (x ≠ 0), 2 (x = 0) is discontinuous at 0 because f(0) = 2.": {
+"family": "piecewise",
+"left": "1",
+"right": "1",
+"a": 0,
+"at": 2,
+"caption": "f(x) = 1 (x ≠ 0), f(0) = 2"
+},
+"Fig 5.2 provides a visual representation of a function that is not continuous at x=0.": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 0,
+"at": 1,
+"caption": "Function with a jump discontinuity at x = 0"
+},
+"The function f(x) = sin(x²) is a continuous function on the real line.": {
+"family": "fplot",
+"f": "sin(x**2)",
+"x": [
+-3.5,
+3.5
+],
+"caption": "Graph of the continuous function y = sin(x²)"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 7,
+"ideas": 31,
+"template_coverage_after": 0.226
+},
+"why": {},
+"figplan": {
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is calculated as 6e²ˣ + 6e³ˣ.": "fplot",
+"The derivative of f(x) = cos⁻¹(sin x), simplified to π/2 - x, is -1.": "concept",
+"The function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined for every real number x.": "invtrig",
+"The derivative of f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is given by (2ˣ⁺¹ log 2) / (1 + 4ˣ).": "concept",
+"The function f(x) = (sin x)^(sin x) is defined for all values in (0, π).": "concept",
+"The derivative of (sin x)^(sin x) is (sin x)^(sin x) cos x (1 + log(sin x)).": "fplot",
+"For x = a^(t + 1/t) and y = (t + 1/t)ᵃ, derivatives are defined for all t ≠ 0.": "concept",
+"The derivative of sin² x with respect to e^(cos x) is -2 cos x / e^(cos x).": "rates",
+"If eʸ(x + 1) = 1, the second derivative d²y/dx² equals the square of dy/dx.": "concept",
+"The function f(x) = sin⁻¹(x√x) is defined specifically for the interval 0 ≤ x ≤ 1.": "concept",
+"For y = 12(1-cos t) and x = 10(t-sin t), dy/dx is defined for -π/2 < t < π/2.": "fplot",
+"The second derivative f″(x) of f(x) = |x|³ exists and is continuous for all real x.": "concept",
+"If x = a(θ + sin θ) and y = a(1 – cos θ), then dx/dθ is a(1 + cos θ).": "fplot",
+"Functions x and y involve terms with sin³t, cos³t, and the square root of cos 2t.": "concept",
+"The derivative of x^(sin x) for x > 0 is x^(sin x)[(sin x / x) + cos x log x].": "fplot",
+"Logarithmic differentiation is used to find the derivative of f(x) = (1+x)(1+x²)(1+x⁴)(1+x⁸).": "graph",
+"Curves y = xⁿ get steeper as power n increases; exponential 10ˣ grows faster.": "concept",
+"Fig 5.10 displays plots of the logarithm function for bases 2, e, and 10.": "fplot",
+"Theorem 5: The derivative of the natural exponential function eˣ with respect to x is eˣ.": "fplot",
+"The derivative of e⁻ˣ, calculated using the chain rule, results in -e⁻ˣ.": "concept",
+"By the chain rule, the derivative of e^(cos x) is -sin x * e^(cos x).": "fplot",
+"Supplementary material and proofs related to Theorem 5 are provided on Page 222.": "concept",
+"Exercise 5.4 involves differentiating the finite sum of exponentials eˣ + e^x² + ... + e^x⁵.": "concept",
+"The function f(x) = sqrt(e^sqrt(x)) is defined for all values x > 0.": "concept",
+"Table 5.3 states the derivative of the power function f(x) = xⁿ is f′(x) = nxⁿ⁻¹.": "fplot",
+"For f(x) = |x| at x = 0, the LHD is -1 and RHD is 1.": "concept",
+"The derivative of the composite function f(x) = sin(x²) is 2x cos(x²).": "fplot",
+"The expression y = cos⁻¹((1 – x²)/(1 + x²)) holds for the interval 0 < x < 1.": "concept",
+"The identity y = sin⁻¹(2x√(1 – x²)) is valid for –1/√2 < x < 1/√2.": "concept",
+"Function f(x) = 1 (x ≤ 0), 2 (x > 0) is defined for every real number.": "piecewise",
+"f(x) = 1 (x ≠ 0), 2 (x = 0) is discontinuous at 0 because f(0) = 2.": "piecewise",
+"Fig 5.2 provides a visual representation of a function that is not continuous at x=0.": "piecewise",
+"If the domain of a function f consists of a single point, f is continuous.": "concept",
+"For the reciprocal function f(x) = 1/x, if c ≠ 0, then f(c) = 1/c.": "fplot",
+"Table 5.1 data: If x = 1, the function value f(x) is 1.": "concept",
+"Table 5.1 data: If x = 0.3, the function value f(x) is 3.333...": "graph",
+"Table 5.1 data: If x = 0.2, the function value f(x) is 5.": "graph",
+"Table 5.1 data: If x = 0.1 (10⁻¹), the function value f(x) is 10.": "graph",
+"Table 5.1 data: If x = 0.01 (10⁻²), the function value f(x) is 100 (10²).": "graph",
+"Table 5.1 general rule: If x = 10⁻ⁿ, then f(x) = 10ⁿ.": "concept",
+"Table 5.2 data: If x = -1, the function value f(x) is -1.": "graph",
+"Table 5.2 data: If x = -0.3, the function value f(x) is -3.333...": "graph",
+"Table 5.2 data: If x = -0.2, the function value f(x) is -5.": "graph",
+"Table 5.2 data: If x = -10⁻¹, the function value f(x) is -10.": "graph",
+"Table 5.2 data: If x = -10⁻², the function value f(x) is -100 (-10²).": "graph",
+"Table 5.2 data: If x = -10⁻³, the function value f(x) is -1000 (-10³).": "graph",
+"Table 5.2 general rule: If x = -10⁻ⁿ, then f(x) = -10ⁿ.": "graph",
+"Fig 5.4 displays the graph of the function described in Example 10.": "concept",
+"Fig 5.5 displays the graph of the function described in Example 11.": "fplot",
+"f(x) = x+2 (x<0), -x+2 (x>0) is defined everywhere except at x = 0.": "concept",
+"Fig 5.6 displays the graph of the function described in Example 12.": "fplot",
+"Function f(x) = x² (x ≥ 0), x (x < 0) is defined at every real number.": "piecewise",
+"Fig 5.7 represents the graph of the piecewise function in Example 13.": "piecewise",
+"For f(x) in Example 13, f(0), LHL at 0, and RHL at 0 all equal 0.": "limit",
+"The function f(x) = x² (x ≥ 0) and x (x < 0) is continuous on R.": "piecewise",
+"Theorem 1: If f and g are continuous at c, their product f·g is continuous at c.": "concept",
+"For scalar λ = -1, the continuity of f implies the continuity of -f.": "concept",
+"The composition (f ∘ g)(x) exists when Range(g) is a subset of Domain(f).": "concept",
+"The function f(x) = sin(x²) is a continuous function on the real line.": "fplot",
+"The power function f(x) = xⁿ is continuous at x = n for positive integers n.": "concept"
+}
+}

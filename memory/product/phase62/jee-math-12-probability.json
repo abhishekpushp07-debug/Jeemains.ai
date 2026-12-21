@@ -3931,11 +3931,41 @@
  ],
  "specs": {
   "wc-math12-p-v3-001": {
-   "family": "flow",
-   "steps": [
-    "Probability as a Measure of Uncertainty",
-    "0 ≤ P(E) ≤ 1"
-   ]
+   "family": "ptree",
+   "first": [
+    [
+     "H",
+     0.5
+    ],
+    [
+     "T",
+     0.5
+    ]
+   ],
+   "second": [
+    [
+     [
+      "HH",
+      0.5
+     ],
+     [
+      "HT",
+      0.5
+     ]
+    ],
+    [
+     [
+      "TH",
+      0.5
+     ],
+     [
+      "TT",
+      0.5
+     ]
+    ]
+   ],
+   "event": "HH",
+   "caption": "S = {HH, HT, TH, TT}"
   },
   "wc-math12-p-v3-002": {
    "family": "ptree",
@@ -3990,7 +4020,7 @@
    "nB": 30,
    "nAB": 10,
    "nU": 100,
-   "caption": "Definition of conditional probability P(E|F)"
+   "caption": "Conditional Probability P(A|B)"
   },
   "wc-math12-p-v3-005": {
    "family": "flow",
@@ -4160,8 +4190,7 @@
      ]
     ]
    ],
-   "event": "E",
-   "caption": "P(E ∩ F) as path P(F)P(E|F)"
+   "event": "E"
   },
   "wc-math12-p-v3-021": {
    "family": "ptree",
@@ -4189,16 +4218,15 @@
     [
      [
       "F",
-      0.2
+      0.4667
      ],
      [
       "F'",
-      0.8
+      0.5333
      ]
     ]
    ],
-   "event": "F",
-   "caption": "Sequential order symmetry for P(E ∩ F)"
+   "event": "F"
   },
   "wc-math12-p-v3-022": {
    "family": "flow",
@@ -4211,38 +4239,37 @@
    "family": "ptree",
    "first": [
     [
-     "R",
+     "R1",
      0.3
     ],
     [
-     "B",
+     "B1",
      0.7
     ]
    ],
    "second": [
     [
      [
-      "R",
-      0.22
+      "R2",
+      0.2222
      ],
      [
-      "B",
-      0.78
+      "B2",
+      0.7778
      ]
     ],
     [
      [
-      "R",
-      0.33
+      "R2",
+      0.3333
      ],
      [
-      "B",
-      0.67
+      "B2",
+      0.6667
      ]
     ]
    ],
-   "event": "R",
-   "caption": "Urn draw without replacement"
+   "event": "R2"
   },
   "wc-math12-p-v3-024": {
    "family": "flow",
@@ -4286,7 +4313,7 @@
     ]
    ],
    "event": "E",
-   "caption": "Independent events: P(E|F) = P(E)"
+   "caption": "P(E|F) = P(E|F') = 0.3 (Independent)"
   },
   "wc-math12-p-v3-026": {
    "family": "flow",
@@ -4473,8 +4500,7 @@
      ]
     ]
    ],
-   "event": "E",
-   "caption": "Bayes' Theorem: Cause probability from effect"
+   "event": "E"
   },
   "wc-math12-p-v3-039": {
    "family": "flow",
@@ -4521,11 +4547,13 @@
    "caption": "Compound partition formed by two events"
   },
   "wc-math12-p-v3-044": {
-   "family": "flow",
-   "steps": [
-    "Non-uniqueness of Sample Space Partitions",
-    "Different questions lead to different partitions"
-   ]
+   "family": "venn2",
+   "op": "union",
+   "nA": 5,
+   "nB": 5,
+   "nAB": 0,
+   "nU": 10,
+   "caption": "Partition 1: {Even, Odd}"
   },
   "wc-math12-p-v3-045": {
    "family": "venn2",
@@ -4562,11 +4590,40 @@
    ]
   },
   "wc-math12-p-v3-049": {
-   "family": "flow",
-   "steps": [
-    "The Multiplication Rule for Partitioned Events",
-    "P(A cap Eᵢ) = P(Eᵢ) P(A|Eᵢ)"
-   ]
+   "family": "ptree",
+   "first": [
+    [
+     "M1",
+     0.4
+    ],
+    [
+     "M2",
+     0.6
+    ]
+   ],
+   "second": [
+    [
+     [
+      "A",
+      0.8
+     ],
+     [
+      "D",
+      0.2
+     ]
+    ],
+    [
+     [
+      "A",
+      0.75
+     ],
+     [
+      "D",
+      0.25
+     ]
+    ]
+   ],
+   "event": "A"
   },
   "wc-math12-p-v3-050": {
    "family": "flow",
@@ -4673,17 +4730,40 @@
    ]
   },
   "wc-math12-p-v3-057": {
-   "family": "tree",
-   "root": "Experiment",
-   "children": [
-    {
-     "label": "E",
-     "children": [
-      "Observed Event A"
-     ]
-    }
+   "family": "ptree",
+   "first": [
+    [
+     "E1",
+     0.01
+    ],
+    [
+     "E2",
+     0.99
+    ]
    ],
-   "caption": "Identifying the observed outcome A"
+   "second": [
+    [
+     [
+      "A",
+      0.95
+     ],
+     [
+      "A'",
+      0.05
+     ]
+    ],
+    [
+     [
+      "A",
+      0.05
+     ],
+     [
+      "A'",
+      0.95
+     ]
+    ]
+   ],
+   "event": "A"
   },
   "wc-math12-p-v3-058": {
    "family": "flow",
@@ -4703,20 +4783,37 @@
    "family": "ptree",
    "first": [
     [
-     "Ei",
+     "M_A",
      0.4
+    ],
+    [
+     "M_B",
+     0.6
     ]
    ],
    "second": [
     [
      [
-      "A",
-      0.2
+      "Def",
+      0.02
+     ],
+     [
+      "OK",
+      0.98
+     ]
+    ],
+    [
+     [
+      "Def",
+      0.05
+     ],
+     [
+      "OK",
+      0.95
      ]
     ]
    ],
-   "event": "A",
-   "caption": "Bayes' numerator: probability of path Ei and A"
+   "event": "Def"
   },
   "wc-math12-p-v3-061": {
    "family": "ptree",
@@ -4770,11 +4867,13 @@
    ]
   },
   "wc-math12-p-v3-064": {
-   "family": "flow",
-   "steps": [
-    "Definition of False Negative: P",
-    "P(False Negative) = P(A'|E)"
-   ]
+   "family": "venn2",
+   "op": "difference",
+   "nA": 100,
+   "nB": 90,
+   "nAB": 90,
+   "nU": 1000,
+   "caption": "False Negative: E ∩ A' (Diseased but test is negative)"
   },
   "wc-math12-p-v3-065": {
    "family": "photo"
@@ -4824,6 +4923,15 @@
    "caption": "Comparing path numerators for causes"
   },
   "wc-math12-p-v3-068": {
+   "family": "fplot",
+   "f": "(0.9*x)/(0.9*x + 0.01*(1-x))",
+   "x": [
+    0,
+    0.1
+   ],
+   "caption": "Likelihood Shift: Posterior P(E|A) vs Prior P(E)"
+  },
+  "wc-math12-p-v3-069": {
    "family": "ptree",
    "first": [
     [
@@ -4839,25 +4947,25 @@
     [
      [
       "A",
-      0.8
+      0.5
+     ],
+     [
+      "A'",
+      0.5
      ]
     ],
     [
      [
       "A",
-      0.2
+      0.5
+     ],
+     [
+      "A'",
+      0.5
      ]
     ]
    ],
-   "caption": "Likelihood ratio shifting prior belief"
-  },
-  "wc-math12-p-v3-069": {
-   "family": "flow",
-   "steps": [
-    "Independence and the Trivial Posteriori",
-    "P(Eᵢ|A) = P(Eᵢ) ⇔ A, Eᵢ independent",
-    "happens in experimental design"
-   ]
+   "event": "A"
   },
   "wc-math12-p-v3-070": {
    "family": "ptree",
@@ -4958,51 +5066,719 @@
    ]
   },
   "wc-math12-p-v3-076": {
-   "family": "tree",
-   "nodes": [
-    {
-     "id": "S",
-     "label": "Start"
-    },
-    {
-     "id": "E1",
-     "label": "E₁ (0.6)"
-    },
-    {
-     "id": "E2",
-     "label": "E₂ (0.4)"
-    },
-    {
-     "id": "A1",
-     "label": "A|E₁ (0.02)"
-    },
-    {
-     "id": "A2",
-     "label": "A|E₂ (0.01)"
-    }
+   "family": "ptree",
+   "first": [
+    [
+     "A",
+     0.6
+    ],
+    [
+     "B",
+     0.4
+    ]
    ],
-   "edges": [
-    {
-     "from": "S",
-     "to": "E1"
-    },
-    {
-     "from": "S",
-     "to": "E2"
-    },
-    {
-     "from": "E1",
-     "to": "A1"
-    },
-    {
-     "from": "E2",
-     "to": "A2"
-    }
+   "second": [
+    [
+     [
+      "D",
+      0.02
+     ]
+    ],
+    [
+     [
+      "D",
+      0.01
+     ]
+    ]
    ],
-   "caption": "Probability tree showing paths to event A"
+   "event": "D"
   },
   "wc-math12-p-v3-077": {
    "family": "photo"
+  },
+  "wc-math12-p-v3-088": {
+   "family": "ptree",
+   "first": [
+    [
+     "M1",
+     0.4
+    ],
+    [
+     "M2",
+     0.35
+    ],
+    [
+     "M3",
+     0.25
+    ]
+   ],
+   "second": [
+    [
+     [
+      "D",
+      0.02
+     ],
+     [
+      "G",
+      0.98
+     ]
+    ],
+    [
+     [
+      "D",
+      0.04
+     ],
+     [
+      "G",
+      0.96
+     ]
+    ],
+    [
+     [
+      "D",
+      0.05
+     ],
+     [
+      "G",
+      0.95
+     ]
+    ]
+   ],
+   "event": "D"
+  },
+  "wc-math12-p-v3-093": {
+   "family": "ptree",
+   "first": [
+    [
+     "D",
+     0.001
+    ],
+    [
+     "H",
+     0.999
+    ]
+   ],
+   "second": [
+    [
+     [
+      "+",
+      0.99
+     ],
+     [
+      "-",
+      0.01
+     ]
+    ],
+    [
+     [
+      "+",
+      0.005
+     ],
+     [
+      "-",
+      0.995
+     ]
+    ]
+   ],
+   "event": "+"
+  },
+  "wc-math12-p-v3-109": {
+   "family": "seq",
+   "kind": "GP",
+   "a": 1,
+   "d": 0.5,
+   "n": 6
+  },
+  "wc-math12-p-v3-159": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 50,
+   "nB": 40,
+   "nAB": 24,
+   "nU": 100
+  },
+  "wc-math12-p-v3-160": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 18,
+   "nB": 18,
+   "nAB": 9,
+   "nU": 36
+  },
+  "wc-math12-p-v3-161": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 2,
+   "nB": 3,
+   "nAB": 1,
+   "nU": 6
+  },
+  "wc-math12-p-v3-165": {
+   "family": "ptree",
+   "first": [
+    [
+     "B",
+     0.5555
+    ],
+    [
+     "R",
+     0.4444
+    ]
+   ],
+   "second": [
+    [
+     [
+      "B",
+      0.5555
+     ],
+     [
+      "R",
+      0.4444
+     ]
+    ],
+    [
+     [
+      "B",
+      0.5555
+     ],
+     [
+      "R",
+      0.4444
+     ]
+    ]
+   ],
+   "event": "R"
+  },
+  "wc-math12-p-v3-169": {
+   "family": "ptree",
+   "first": [
+    [
+     "R₁",
+     0.4
+    ],
+    [
+     "B₁",
+     0.6
+    ]
+   ],
+   "second": [
+    [
+     [
+      "R₂",
+      0.333
+     ],
+     [
+      "B₂",
+      0.667
+     ]
+    ],
+    [
+     [
+      "R₂",
+      0.444
+     ],
+     [
+      "B₂",
+      0.556
+     ]
+    ]
+   ],
+   "event": "R₂"
+  },
+  "wc-math12-p-v3-177": {
+   "family": "venn2",
+   "op": "intersection",
+   "nA": 800,
+   "nB": 900,
+   "nAB": 500,
+   "nU": 1400
+  },
+  "wc-math12-p-v3-098": {
+   "family": "ptree",
+   "first": [
+    [
+     "A",
+     0.5
+    ],
+    [
+     "B",
+     0.3
+    ],
+    [
+     "C",
+     0.2
+    ]
+   ],
+   "second": [
+    [
+     [
+      "D",
+      0.01
+     ],
+     [
+      "N",
+      0.99
+     ]
+    ],
+    [
+     [
+      "D",
+      0.05
+     ],
+     [
+      "N",
+      0.95
+     ]
+    ],
+    [
+     [
+      "D",
+      0.07
+     ],
+     [
+      "N",
+      0.93
+     ]
+    ]
+   ],
+   "event": "D"
+  },
+  "wc-math12-p-v3-105": {
+   "family": "ptree",
+   "first": [
+    [
+     "H",
+     0.6
+    ],
+    [
+     "D",
+     0.4
+    ]
+   ],
+   "second": [
+    [
+     [
+      "A",
+      0.3
+     ],
+     [
+      "NA",
+      0.7
+     ]
+    ],
+    [
+     [
+      "A",
+      0.2
+     ],
+     [
+      "NA",
+      0.8
+     ]
+    ]
+   ],
+   "event": "A"
+  },
+  "wc-math12-p-v3-111": {
+   "family": "ptree",
+   "first": [
+    [
+     "B1",
+     0.8
+    ],
+    [
+     "B2",
+     0.2
+    ]
+   ],
+   "second": [
+    [
+     [
+      "A",
+      0.81
+     ],
+     [
+      "NA",
+      0.19
+     ]
+    ],
+    [
+     [
+      "A",
+      0.16
+     ],
+     [
+      "NA",
+      0.84
+     ]
+    ]
+   ],
+   "event": "A"
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math12-p-v3-001",
+   "wc-math12-p-v3-004",
+   "wc-math12-p-v3-025",
+   "wc-math12-p-v3-038",
+   "wc-math12-p-v3-044",
+   "wc-math12-p-v3-049",
+   "wc-math12-p-v3-052",
+   "wc-math12-p-v3-054",
+   "wc-math12-p-v3-064",
+   "wc-math12-p-v3-068",
+   "wc-math12-p-v3-069",
+   "wc-math12-p-v3-088",
+   "wc-math12-p-v3-093",
+   "wc-math12-p-v3-109",
+   "wc-math12-p-v3-159",
+   "wc-math12-p-v3-160",
+   "wc-math12-p-v3-161",
+   "wc-math12-p-v3-165",
+   "wc-math12-p-v3-169",
+   "wc-math12-p-v3-177",
+   "wc-math12-p-v3-020",
+   "wc-math12-p-v3-021",
+   "wc-math12-p-v3-023",
+   "wc-math12-p-v3-057",
+   "wc-math12-p-v3-060",
+   "wc-math12-p-v3-076",
+   "wc-math12-p-v3-098",
+   "wc-math12-p-v3-105",
+   "wc-math12-p-v3-111"
+  ],
+  "unresolved": {
+   "wc-math12-p-v3-002": [
+    "judge: Diagram uses sets A and B with numbers not matching the card's family/boy example."
+   ],
+   "wc-math12-p-v3-005": [
+    "judge: Diagram shows general probability tree instead of the specific die example and condition P(F)>0."
+   ],
+   "wc-math12-p-v3-008": [
+    "judge: Diagram shows generic Venn numbers, mismatching card's specific sets A, B, and F."
+   ],
+   "wc-math12-p-v3-009": [
+    "judge: Diagram shows overlapping sets with numbers 16, 0, 16 instead of disjoint die outcomes."
+   ],
+   "wc-math12-p-v3-010": [
+    "judge: Diagram shows generic set numbers instead of conditional probability E, F and complement rule."
+   ],
+   "wc-math12-p-v3-011": [
+    "judge: Diagram uses generic sets A and B instead of the card's specific events E and F."
+   ],
+   "wc-math12-p-v3-013": [
+    "judge: Venn diagram shows intersecting sets, contradicting disjoint events where intersection must be empty."
+   ],
+   "wc-math12-p-v3-014": [
+    "text family again"
+   ],
+   "wc-math12-p-v3-015": [
+    "judge: Diagram uses sets A and B with numbers 0, 33, 17, mismatching card's example E and F."
+   ],
+   "wc-math12-p-v3-016": [
+    "judge: Diagram shows unrelated statistical variance data instead of the card's 1000 trials and 100 defective parts example."
+   ],
+   "wc-math12-p-v3-017": [
+    "judge: Diagram shows unrelated Venn diagram instead of Kolmogorov conditional probability axioms and example."
+   ],
+   "wc-math12-p-v3-022": [
+    "judge: Diagram shows two events with decimals, not the card's three-event King/Ace example."
+   ],
+   "wc-math12-p-v3-024": [
+    "text family again"
+   ],
+   "wc-math12-p-v3-026": [
+    "judge: Venn diagram numbers sum to 100, but set A total 50 and set B total 20 mismatch card."
+   ],
+   "wc-math12-p-v3-028": [
+    "judge: The diagram uses events A and B with numbers, whereas the card specifies events E and F with probabilities."
+   ],
+   "wc-math12-p-v3-029": [
+    "judge: Venn diagram shows mutually exclusive sets, but numbers inside conflict with standard probability examples."
+   ],
+   "wc-math12-p-v3-030": [
+    "judge: Venn diagram shows intersecting sets, contradicting mutually exclusive events which cannot overlap."
+   ],
+   "wc-math12-p-v3-032": [
+    "judge: Diagram uses A and B instead of E and F, and different numbers."
+   ],
+   "wc-math12-p-v3-033": [
+    "judge: Diagram uses sets A and B instead of E and F."
+   ],
+   "wc-math12-p-v3-034": [
+    "judge: The diagram uses arbitrary numbers and does not correctly represent the card's exact example values."
+   ],
+   "wc-math12-p-v3-036": [
+    "judge: Venn diagram shows incorrect numbers 16, 17, 33 instead of die outcomes {1,2,3,4,5,6}."
+   ],
+   "wc-math12-p-v3-039": [
+    "judge: Venn diagram shows intersecting sets with non-empty overlap instead of disjoint events."
+   ],
+   "wc-math12-p-v3-040": [
+    "judge: Diagram shows overlapping sets with numbers, unrelated to partition and exhaustive events sample space S."
+   ],
+   "wc-math12-p-v3-045": [
+    "judge: Diagram shows Bayes/total probability tree, not sample space decomposition A = A \\u2229 S."
+   ],
+   "wc-math12-p-v3-046": [
+    "judge: Diagram shows generic sets A and B instead of partition events E1, E2 for A."
+   ],
+   "wc-math12-p-v3-047": [
+    "judge: Diagram shows generic Venn diagram with numbers, not partition components or disjoint event intersections."
+   ],
+   "wc-math12-p-v3-051": [
+    "no spec"
+   ],
+   "wc-math12-p-v3-055": [
+    "judge: Venn diagram shows overlapping sets with non-empty intersection, contradicting mutually exclusive hypotheses requirement"
+   ],
+   "wc-math12-p-v3-056": [
+    "label (171, 106, 209, 124) touches a line",
+    "label (169, 226, 211, 244) touches a line"
+   ],
+   "wc-math12-p-v3-059": [
+    "label (171, 106, 209, 124) touches a line",
+    "label (169, 226, 211, 244) touches a line"
+   ],
+   "wc-math12-p-v3-061": [
+    "label (170, 106, 210, 124) touches a line",
+    "label (290.09765625, 81.74, 345.90234375, 97.86) overlaps label (338, 82.97999999999999, 416.6015625, 96.62)"
+   ],
+   "wc-math12-p-v3-062": [
+    "label (156, 106, 224, 124) touches a line",
+    "label (303, 132, 333, 148) touches a line"
+   ],
+   "wc-math12-p-v3-063": [
+    "label (303, 132, 333, 148) touches a line",
+    "label (303, 252, 333, 268) touches a line"
+   ],
+   "wc-math12-p-v3-066": [
+    "judge: Diagram shows statistics (mean, variance) instead of the Bayes theorem posteriori sum equal to 1."
+   ],
+   "wc-math12-p-v3-067": [
+    "label (171, 106, 209, 124) touches a line",
+    "label (304, 82, 332, 98) touches a line"
+   ],
+   "wc-math12-p-v3-070": [
+    "label (171, 86, 209, 104) touches a line",
+    "label (302, 87, 334, 103) touches a line"
+   ],
+   "wc-math12-p-v3-071": [
+    "judge: Diagram shows overlapping circles for sets A and B instead of vertical strips partitioning S."
+   ],
+   "wc-math12-p-v3-072": [
+    "label (170, 106, 210, 124) touches a line",
+    "label (294.26171875, 106.94, 341.73828125, 123.06) overlaps label (338, 108.18, 404.02734375, 121.82)"
+   ],
+   "wc-math12-p-v3-073": [
+    "label (166, 106, 214, 124) touches a line",
+    "label (280.5859375, 106.94, 355.4140625, 123.06) overlaps label (338, 108.18, 442.578125, 121.82)"
+   ],
+   "wc-math12-p-v3-075": [
+    "label (152, 86, 228, 104) touches a line",
+    "label (152, 166, 228, 184) touches a line"
+   ],
+   "wc-math12-p-v3-078": [
+    "label (171, 106, 209, 124) touches a line",
+    "label (297, 107, 339, 123) touches a line"
+   ],
+   "wc-math12-p-v3-079": [
+    "label (161, 106, 219, 124) touches a line",
+    "label (162, 226, 218, 244) touches a line"
+   ],
+   "wc-math12-p-v3-081": [
+    "label (167, 106, 213, 124) touches a line",
+    "label (289.890625, 106.94, 346.109375, 123.06) overlaps label (338, 108.18, 445.421875, 121.82)"
+   ],
+   "wc-math12-p-v3-082": [
+    "label (170, 86, 210, 104) touches a line",
+    "label (304, 87, 332, 103) touches a line"
+   ],
+   "wc-math12-p-v3-083": [
+    "label (66, 155, 102, 169) touches a line"
+   ],
+   "wc-math12-p-v3-084": [
+    "label (66, 155, 102, 169) touches a line"
+   ],
+   "wc-math12-p-v3-085": [
+    "label (299, 104, 337, 120) touches a line",
+    "label (66, 155, 102, 169) touches a line"
+   ],
+   "wc-math12-p-v3-087": [
+    "judge: Venn diagram shows intersecting sets A and B instead of disjoint partition E and E'."
+   ],
+   "wc-math12-p-v3-089": [
+    "label (171, 76, 209, 94) touches a line",
+    "label (302, 64, 334, 80) touches a line"
+   ],
+   "wc-math12-p-v3-092": [
+    "label (169, 106, 211, 124) touches a line",
+    "label (291.775390625, 81.74, 344.224609375, 97.86) overlaps label (338, 82.97999999999999, 414.83203125, 96.62)"
+   ],
+   "wc-math12-p-v3-095": [
+    "label (162, 106, 218, 124) touches a line",
+    "label (292.73828125, 81.74, 343.26171875, 97.86) overlaps label (338, 82.97999999999999, 421.3203125, 96.62)"
+   ],
+   "wc-math12-p-v3-097": [
+    "label (295.154296875, 81.74, 340.845703125, 97.86) overlaps label (338, 82.97999999999999, 461.5546875, 96.62)",
+    "label (295, 82, 341, 98) touches a line"
+   ],
+   "wc-math12-p-v3-099": [
+    "label (166, 106, 214, 124) touches a line",
+    "label (298, 132, 338, 148) touches a line"
+   ],
+   "wc-math12-p-v3-100": [
+    "judge: Diagram shows overlapping sets instead of subset A \\u2282 B required by the card."
+   ],
+   "wc-math12-p-v3-101": [
+    "label (73, 134, 102, 148) touches a line"
+   ],
+   "wc-math12-p-v3-104": [
+    "judge: Diagram shows incorrect mapping and irrelevant calculus text instead of sample space random variables."
+   ],
+   "wc-math12-p-v3-106": [
+    "venn2 cannot draw this idea"
+   ],
+   "wc-math12-p-v3-112": [
+    "label (124.626953125, 21.939999999999998, 355.373046875, 38.06) overlaps label (128.134765625, 11.18, 351.865234375, 24.82)"
+   ],
+   "wc-math12-p-v3-113": [
+    "judge: The diagram shows a frequency bar chart for n=10, p=0.9, matching the card's worked example."
+   ],
+   "wc-math12-p-v3-114": [
+    "label (139.576171875, 21.939999999999998, 340.423828125, 38.06) overlaps label (121.30859375, 11.18, 358.69140625, 24.82)"
+   ],
+   "wc-math12-p-v3-116": [
+    "judge: Venn diagram numbers do not match card's decimals (0.2, 0.15, 0.05)."
+   ],
+   "wc-math12-p-v3-117": [
+    "judge: Example values mismatch; card uses P(A)=0.5, P(B)=0.4, P(A|B)=0.6, but diagram shows inconsistent probabilities."
+   ],
+   "wc-math12-p-v3-118": [
+    "judge: Venn diagram shows intersecting sets, contradicting B inside A required for P(B|A)=1."
+   ],
+   "wc-math12-p-v3-119": [
+    "stats cannot draw this idea"
+   ],
+   "wc-math12-p-v3-120": [
+    "stats cannot draw this idea"
+   ],
+   "wc-math12-p-v3-123": [
+    "matrix cannot draw this idea"
+   ],
+   "wc-math12-p-v3-124": [
+    "perm cannot draw this idea"
+   ],
+   "wc-math12-p-v3-126": [
+    "judge: Diagram labels sets A and B instead of E and F, mismatching the card."
+   ],
+   "wc-math12-p-v3-127": [
+    "judge: Diagram labels sets A and B instead of E and F, mismatching card."
+   ],
+   "wc-math12-p-v3-128": [
+    "judge: Diagram shows decimal probabilities instead of fractions for 12 good and 3 bad oranges."
+   ],
+   "wc-math12-p-v3-129": [
+    "judge: Venn diagram shows incorrect zeros and contradicts independent events probability values."
+   ],
+   "wc-math12-p-v3-130": [
+    "label (174, 106, 206, 124) touches a line",
+    "label (303, 82, 333, 98) touches a line"
+   ],
+   "wc-math12-p-v3-132": [
+    "label (121.8515625, 21.939999999999998, 358.1484375, 38.06) overlaps label (119.3828125, 11.18, 360.6171875, 24.82)"
+   ],
+   "wc-math12-p-v3-134": [
+    "judge: The common ratio used is incorrect; it should be (5/6)^2 ≈ 0.694, but terms and sums mismatch card values."
+   ],
+   "wc-math12-p-v3-135": [
+    "label (162, 106, 218, 124) touches a line",
+    "label (304, 82, 332, 98) touches a line"
+   ],
+   "wc-math12-p-v3-137": [
+    "judge: Diagram shows overlapping sets instead of $A \\subset B$, failing the card's exact condition."
+   ],
+   "wc-math12-p-v3-138": [
+    "graph cannot draw this idea"
+   ],
+   "wc-math12-p-v3-140": [
+    "text family again"
+   ],
+   "wc-math12-p-v3-143": [
+    "judge: Venn diagram shows incorrect zeros and does not match card's example values."
+   ],
+   "wc-math12-p-v3-144": [
+    "judge: Venn diagram shows zero values instead of correct probability values for A and B."
+   ],
+   "wc-math12-p-v3-147": [
+    "judge: The diagram incorrectly displays set element counts instead of probability values from the card's example."
+   ],
+   "wc-math12-p-v3-148": [
+    "judge: Sets labeled A and B instead of E and F per card."
+   ],
+   "wc-math12-p-v3-149": [
+    "label (158, 106, 222, 124) touches a line",
+    "label (156, 226, 224, 244) touches a line"
+   ],
+   "wc-math12-p-v3-152": [
+    "judge: Diagram numbers and set-up do not match conditional probability worked example."
+   ],
+   "wc-math12-p-v3-155": [
+    "label (150, 106, 230, 124) touches a line",
+    "label (293.73046875, 81.74, 342.26953125, 97.86) overlaps label (338, 82.97999999999999, 451.84375, 96.62)"
+   ],
+   "wc-math12-p-v3-157": [
+    "label (171, 76, 209, 94) touches a line",
+    "label (298, 77, 338, 93) touches a line"
+   ],
+   "wc-math12-p-v3-158": [
+    "ptree cannot draw this idea"
+   ],
+   "wc-math12-p-v3-162": [
+    "judge: Diagram shows set counts (40, 10, 10) instead of probabilities from the card's worked example."
+   ],
+   "wc-math12-p-v3-163": [
+    "judge: Diagram numbers and example do not match the card's specific worked example values."
+   ],
+   "wc-math12-p-v3-164": [
+    "judge: Diagram shows unrelated set numbers instead of the card's probability example."
+   ],
+   "wc-math12-p-v3-166": [
+    "judge: Venn diagram labels A and B do not match E and F from the card."
+   ],
+   "wc-math12-p-v3-167": [
+    "judge: Venn diagram shows incorrect numbers and does not represent independent dice trials properly."
+   ],
+   "wc-math12-p-v3-168": [
+    "judge: The tree diagram shows incorrect probabilities and does not match the three-card Ace example."
+   ],
+   "wc-math12-p-v3-170": [
+    "judge: Diagram shows a generic probability tree instead of the card's specific bulb/card example."
+   ],
+   "wc-math12-p-v3-171": [
+    "judge: Diagram shows a tree for K1/O1 instead of KKA joint probability sequence."
+   ],
+   "wc-math12-p-v3-173": [
+    "judge: Venn diagram numbers do not match die throw example values (n(B)=6, n(S)=216)."
+   ],
+   "wc-math12-p-v3-174": [
+    "figure shows 5 ('5') - not in the card's text"
+   ],
+   "wc-math12-p-v3-175": [
+    "judge: The tree diagram shows mismatched coin-die probabilities and labels instead of coin-coin / coin-die example."
+   ],
+   "wc-math12-p-v3-176": [
+    "duplicate figure"
+   ],
+   "wc-math12-p-v3-178": [
+    "duplicate figure"
+   ],
+   "wc-math12-p-v3-181": [
+    "label (161, 86, 219, 104) touches a line",
+    "label (304, 70, 332, 86) touches a line"
+   ]
+  },
+  "stopped": null
  }
 }

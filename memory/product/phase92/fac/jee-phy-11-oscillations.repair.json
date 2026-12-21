@@ -1,0 +1,110 @@
+{
+ "at": "2026-12-21T08:53:38.490453+00:00",
+ "chapter": "jee-phy-11-oscillations",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-oscillations",
+  "cards": 34,
+  "clusters": 34,
+  "skipped_by_model": 0,
+  "traps": 0,
+  "traps_verified": 0,
+  "traps_unresolved": 0,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 4,
+  "verifier_why": [],
+  "lint_examples": [],
+  "lint": {},
+  "reject": {},
+  "trap_sources": {},
+  "card_review": [],
+  "notation": {},
+  "cards_already_used": 22,
+  "drafted_sets": 0,
+  "verified_sets": 0,
+  "qa": 1,
+  "accepted_sets": 0,
+  "spent": 0.0,
+  "ai_calls": 0,
+  "cached_ai": 0
+ },
+ "sets": [],
+ "qa": [
+  {
+   "set_id": "mq-d7d45fea-5e35-",
+   "chapter_id": "jee-phy-11-oscillations",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "X = sin(ωt) + sin(√2 ωt) is:",
+    "level": 25,
+    "why": "The ratio of the two frequencies is irrational, so there is no common period."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-d7d45fea-5e35-.a",
+     "text": "Not periodic",
+     "peek": "x = sin(ωt) + sin(√2 ωt) is:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Not periodic",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "d7d45fea-5e35-445b-9abf-2cd593ca4e9c"
+   ],
+   "source_quotes": [
+    "X = sin(ωt) + sin(√2 ωt) is:",
+    "Not periodic"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "The ratio of the two frequencies is irrational, so there is no common period."
+  }
+ ],
+ "import": {
+  "status": "empty",
+  "qa": {
+   "batch_id": "b-c1ac6101e83b",
+   "at": "2026-12-21T08:53:38.485863+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 0,
+   "rejected": [
+    {
+     "set_id": "mq-d7d45fea-5e35-",
+     "chapter_id": "jee-phy-11-oscillations",
+     "reasons": [
+      "lint: ['question_blank']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-11-oscillations",
+     "set_count": 24,
+     "content_ceiling": 65,
+     "content_hash": "sha256:6a04f196ea817972fe0321ba79c46fa924288003e0aa6b7eccf51504b2a07a4f"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

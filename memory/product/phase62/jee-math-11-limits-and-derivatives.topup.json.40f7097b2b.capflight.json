@@ -1,0 +1,111 @@
+{
+"specs": {
+"The ratio [f(a + h) - f(a)] / h equals tan(QPR), the chord PQ's slope": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "Ratio [f(a+h)-f(a)]/h as slope of chord PQ"
+},
+"The limit of (cos h - 1) / h as h approaches 0 equals 0": {
+"family": "limit",
+"f": "(cos(x) - 1) / x",
+"a": 0,
+"caption": "Limit of (cos h - 1) / h as h approaches 0"
+},
+"Theorem 5(ii) states that lim x→0 ((1 - cos x) / x) = 0": {
+"family": "limit",
+"f": "(1 - cos(x)) / x",
+"a": 0,
+"caption": "Limit of (1 - cos x) / x as x approaches 0"
+},
+"The limit of f(x) as x tends to zero is lim x→0 f(x) = 0": {
+"family": "limit",
+"f": "x",
+"a": 0,
+"caption": "Limit of f(x) = x as x tends to 0"
+},
+"Consider piecewise f(x) = 1 for x ≤ 0 and f(x) = 2 for x > 0": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 0,
+"at": 1,
+"caption": "Piecewise function f(x) = 1 (x <= 0), 2 (x > 0)"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 5,
+"ideas": 39,
+"template_coverage_after": 0.128
+},
+"why": {
+"Fig 12.2 displays the graph of y = h(x) = (x² - 4)/(x - 2)": "Missing removable discontinuity (hole) at x = 2.",
+"The limit as x approaches 1 of the identity function x is 1": "Identity function f(x)=x is defined at x=1, but diagram shows 0/0 discontinuity."
+},
+"figplan": {
+"The derivative of function f(x) at point a is denoted by f′(a)": "concept",
+"The derivative of the function f(x) = 3x at x = 2 is 3": "concept",
+"For f(x) = 2x² + 3x – 5, the relation f′(0) + 3f′(–1) = 0 holds": "concept",
+"In Fig 12.11, P is (a, f(a)) and Q is (a + h, f(a + h))": "concept",
+"The ratio [f(a + h) - f(a)] / h equals tan(QPR), the chord PQ's slope": "tangent",
+"Derivative notations at x=a: f′(a), d/dx f(x) at a, or df/dx at a": "concept",
+"The derivative of the reciprocal function f(x) = 1/x is -1/x²": "graph",
+"The derivative of 6x¹⁰⁰ - x⁵⁵ + x is 600x⁹⁹ - 55x⁵⁴ + 1": "concept",
+"The derivative of f(x) = 1 + x + x² + ... + x⁵⁰ at x = 1 is 1275": "concept",
+"The sum of integers 1 + 2 + 3 + ... + 50 is (50 * 51) / 2": "concept",
+"The derivative of f(x) = (x + 1) / x is -1 / x²": "graph",
+"The derivative of sin² x is sin 2x": "trigplot",
+"The derivative of f(x) = (x + 3) / (x - 2) is -5 / (x - 2)²": "graph",
+"The derivative of f(x) = 1/x is -1 / x²": "graph",
+"The limit of (cos h - 1) / h as h approaches 0 equals 0": "limit",
+"The trigonometric identity for sin 2x is 2 sin x cos x": "concept",
+"Limit of (f(x) ± g(x)) equals the limit of f(x) ± limit of g(x)": "concept",
+"The standard trigonometric limit (1 - cos x)/x as x approaches 0 is 0": "limit",
+"For functions u and v, the derivative (u ± v)' equals u' ± v'": "concept",
+"Isaac Newton and G.W. Leibnitz share credit for inventing calculus": "photo:Newton and Leibnitz",
+"Newton and Leibnitz independently invented calculus around the seventeenth century": "concept",
+"Rigorous calculus concepts are attributed to Cauchy, Lagrange, and Weierstrass": "photo:Augustin-Louis Cauchy",
+"A.L. Cauchy provided the foundation of calculus accepted in modern textbooks": "concept",
+"Cauchy used D’ Alembert’s limit concept to define the derivative of a function": "concept",
+"Cauchy defined the derivative using the expression [f(x + i) - f(x)] / i": "concept",
+"Cauchy called the limit for i → 0 the 'function derive’e', y' or f'(x)": "concept",
+"John Perry propagated in 1900 that essential calculus could be taught in schools": "photo:John Perry",
+"F.L. Griffin pioneered the teaching of calculus to first year students": "photo:F.L. Griffin",
+"Calculus is utilized in Physics, Chemistry, Economics, and Biological Sciences": "photo:satellite rocket launch",
+"The identity sin(– x) = – sin x is used in trigonometric limit proofs": "concept",
+"The identity cos(– x) = cos x is used in trigonometric limit proofs": "unitcircle",
+"In Fig 12.10, line segment BA is perpendicular to OA": "concept",
+"In Fig 12.10, line segment CD is perpendicular to OA": "unitcircle",
+"Dividing sin x < x < tan x by sin x yields 1 < x/sin x < 1/cos x": "concept",
+"Theorem 5(ii) states that lim x→0 ((1 - cos x) / x) = 0": "limit",
+"The function (sin x / x) is sandwiched between cos x and 1": "concept",
+"The identity 1 – cos x = 2 sin²(x/2) proves Theorem 5(ii)": "concept",
+"In calculating limits, the condition x → 0 is equivalent to x/2 → 0": "concept",
+"The limit of f(x) as x tends to zero is lim x→0 f(x) = 0": "limit",
+"For g(x) = |x|, x ≠ 0, the limit lim x→0 g(x) equals 0": "concept",
+"Fig 12.2 displays the graph of y = h(x) = (x² - 4)/(x - 2)": "concept",
+"Consider piecewise f(x) = 1 for x ≤ 0 and f(x) = 2 for x > 0": "piecewise",
+"For f(x) = x + 10, the limit at x = 5 is sought": "concept",
+"For f(x) = x³, the limit is calculated at x = 1": "concept",
+"Table 12.5 lists f(x) values for x³ near 1 from 0.729 to 1.331": "concept",
+"For f(x) = 3x, the limit is calculated at x = 2": "graph",
+"Fig 12.4 illustrates the graph of the linear function f(x) = 3x": "graph",
+"In Table 12.7, when x is 0.9, f(x) is 1.71": "concept",
+"In Table 12.7, when x is 0.99, f(x) is 1.9701": "graph",
+"In Table 12.7, when x is 0.999, f(x) is 1.997001": "concept",
+"In Table 12.7, when x is 1.01, f(x) is 2.0301": "graph",
+"In Table 12.7, when x is 1.1, f(x) is 2.31": "graph",
+"In Table 12.7, when x is 1.2, f(x) is 2.64": "graph",
+"The limit as x approaches 1 of the identity function x is 1": "concept",
+"The limit as x approaches 1 of (x² + x) equals 2": "limit",
+"For f(x) = sin x in radians, lim x→π/2 sin x = 1": "trigplot",
+"In Table 12.8, when x is π/2 - 0.1, f(x) is 0.9950": "graph",
+"In Table 12.8, when x is π/2 - 0.01, f(x) is 0.9999": "graph",
+"In Table 12.8, when x is π/2 + 0.01, f(x) is 0.9999": "graph",
+"In Table 12.8, when x is π/2 + 0.1, f(x) is 0.9950": "graph"
+}
+}

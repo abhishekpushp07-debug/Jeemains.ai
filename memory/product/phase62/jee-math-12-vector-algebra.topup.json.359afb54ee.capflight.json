@@ -1,0 +1,78 @@
+{
+"specs": {
+"As θ varies from 0 to 2π, point P(cos θ, sin θ) traces the unit circle x² + y² = 1 counterclockwise.": {
+"family": "unitcircle",
+"deg": 60,
+"caption": "Point P(cos θ, sin θ) on the unit circle"
+},
+"The magnitude of vector (1, 4, -1) is calculated as √(1² + 4² + (-1)²) = 3√2.": {
+"family": "vec3d",
+"kind": "point",
+"p": [
+1,
+4,
+-1
+],
+"caption": "Position vector of point (1, 4, -1)"
+},
+"The sum of vectors a and b is found by adding their corresponding î, ĵ, and k̂ components.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+2,
+3,
+1
+],
+"b": [
+1,
+-2,
+2
+],
+"caption": "Addition of vectors a and b by components"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 5,
+"code_ok": 4,
+"judged_ok": 3,
+"ideas": 24,
+"template_coverage_after": 0.125
+},
+"why": {
+"In square ABCD (Fig 10.6), vectors b and d are equal because they share magnitude and direction.": "Square ABCD and vectors b and d are missing entirely."
+},
+"figplan": {
+"The scalar product of vectors in component form is the sum of products of corresponding components: a·b = Σaᵢbᵢ.": "vecalg",
+"The vector (cross) product a × b of two vectors always results in a vector quantity.": "concept",
+"The vector product of any vector a with itself (a × a) is always the zero vector.": "vec3d",
+"The vector product a × (-a) is zero because the angle θ between them is π.": "vec3d",
+"Unit vector cross products follow a cyclic order: ĵ × î = -k̂, k̂ × ĵ = -î, î × k̂ = -ĵ.": "axes3d",
+"A unit vector in the XY-plane making angle θ with the x-axis is r = cos θ i + sin θ j.": "concept",
+"As θ varies from 0 to 2π, point P(cos θ, sin θ) traces the unit circle x² + y² = 1 counterclockwise.": "unitcircle",
+"The magnitude of vector (1, 4, -1) is calculated as √(1² + 4² + (-1)²) = 3√2.": "vec3d",
+"The sum of vectors a and b is found by adding their corresponding î, ĵ, and k̂ components.": "vecalg",
+"The distributive law (iii) for scalar multiplication states that (km)a = k(ma) for any scalars k, m.": "concept",
+"The magnitude of vector P₁P₂ is the 3D distance √[(x₂-x₁)² + (y₂-y₁)² + (z₂-z₁)²].": "concept",
+"In Example 12, the squared magnitudes of the triangle sides are |AB|²=41, |BC|²=6, and |CA|²=35.": "concept",
+"The vector i + j + k makes equal angles with the coordinate axes OX, OY, and OZ.": "dirangles",
+"Adding the zero vector to any vector a leaves it unchanged: a + 0 = 0 + a = a.": "concept",
+"The zero vector is defined as the additive identity for the operation of vector addition.": "concept",
+"In NCERT vector algebra, all vectors are treated as free vectors, movable via parallel displacement.": "concept",
+"The measure 5 seconds is a scalar quantity as it represents time without direction.": "photo:stopwatch",
+"The measure 1000 cm³ is a scalar quantity as it represents volume.": "photo:measuring cylinder",
+"A measure like 30 km/hr is classified as speed, which is a scalar quantity.": "photo:speedometer",
+"The measure 10 g/cm³ is a scalar quantity representing the physical property of density.": "photo:density block",
+"The quantity 10 kg is a scalar because mass has magnitude but no direction.": "photo:weighing scale",
+"An angle measure like 40° is a scalar quantity.": "photo:protractor",
+"The measure 40 watt is a scalar quantity representing power.": "photo:light bulb",
+"The measure 10⁻¹⁹ coulomb is a scalar quantity representing electric charge.": "concept",
+"The measure 20 m/s² is a vector quantity because it represents acceleration (magnitude and direction).": "concept",
+"Time period is classified as a scalar quantity in physics and mathematics.": "photo:pendulum",
+"Velocity is a vector quantity as it specifies both speed and direction of motion.": "concept",
+"In square ABCD (Fig 10.6), vectors b and d are equal because they share magnitude and direction.": "concept",
+"In square ABCD (Fig 10.6), vectors a and c are collinear but not equal due to opposite directions.": "vectors",
+"Vector magnitude |a| represents length and is never negative; thus |a| < 0 is mathematically meaningless.": "concept",
+"The coordinates of point P on a position vector can be expressed as (lr, mr, nr).": "concept"
+}
+}

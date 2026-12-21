@@ -1,0 +1,186 @@
+{
+"specs": {
+"Reaction of (CH3)3C–Br with CH3ONa yields exclusively 2-methylpropene via elimination.": {
+"family": "skeletal",
+"smiles": "CC(=C)C",
+"name": "2-methylpropene"
+},
+"n-Pentane [CH3(CH2)3CH3] has a boiling point of 309.1 K.": {
+"family": "graph",
+"x": {
+"label": "Compound",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 0,
+"max": 350
+},
+"bars": [
+{
+"x": 1,
+"y": 309.1,
+"label": "n-Pentane"
+}
+],
+"caption": "Boiling Point of n-Pentane"
+},
+"Ethoxyethane (C2H5-O-C2H5) has a boiling point of 307.6 K.": {
+"family": "graph",
+"x": {
+"label": "Compound",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "BP (K)",
+"min": 0,
+"max": 350
+},
+"bars": [
+{
+"x": 1,
+"y": 307.6,
+"label": "Ethoxyethane"
+}
+],
+"caption": "Boiling Point of Ethoxyethane"
+},
+"In mixed ethers with primary/secondary groups, the lower alkyl group forms alkyl iodide.": {
+"family": "skeletal",
+"smiles": "CI",
+"name": "methyl iodide"
+},
+"Phenols are prepared by substituting halogen atoms in haloarenes with the –OH group.": {
+"family": "scheme",
+"reactants": [
+"Clc1ccccc1"
+],
+"products": [
+"Oc1ccccc1"
+],
+"conditions": "1. NaOH, 623K; 2. H+",
+"caption": "Preparation of Phenol from Chlorobenzene"
+},
+"Propan-2-ol is dehydrated to form propene as the main product.": {
+"family": "skeletal",
+"smiles": "CC=C",
+"name": "propene"
+},
+"In 3-methylbutan-2-ol reaction, the hydride shift originates from the 3rd carbon.": {
+"family": "skeletal",
+"smiles": "CC(C)[CH+]C",
+"name": "3-methylbutan-2-yl carbocation"
+},
+"Intext Question 7.1: Items (i), (ii), and (iii) are classified as primary alcohols.": {
+"family": "skeletal",
+"smiles": "CCCCO",
+"name": "butan-1-ol"
+},
+"IUPAC name for 7.3 (i): 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": {
+"family": "skeletal",
+"smiles": "CCC(CCl)C(CO)C(C)C",
+"name": "4-chloro-3-ethyl-2-(1-methylethyl)butan-1-ol"
+},
+"IUPAC name for 7.3 (iii): 3-Bromocyclohexanol.": {
+"family": "skeletal",
+"smiles": "OC1CCCC(Br)C1",
+"name": "3-bromocyclohexanol"
+},
+"IUPAC name for 7.3 (v): 2-Bromo-3-methylbut-2-en-1-ol.": {
+"family": "skeletal",
+"smiles": "CC(C)=C(Br)CO",
+"name": "2-bromo-3-methylbut-2-en-1-ol"
+},
+"Acid catalyzed dehydration of 1-methylcyclohexanol yields 1-methylcyclohexene.": {
+"family": "skeletal",
+"smiles": "CC1=CCCCC1",
+"name": "1-methylcyclohexene"
+},
+"Reaction of C2H5ONa with CH3CH2CH(CH3)CH(Br)CH3 yields 2-Ethoxy-3-methylpentane.": {
+"family": "skeletal",
+"smiles": "CCC(C)C(C)OCC",
+"name": "2-ethoxy-3-methylpentane"
+}
+},
+"report": {
+"template_planned": 29,
+"spec_written": 29,
+"code_ok": 20,
+"judged_ok": 13,
+"ideas": 46,
+"template_coverage_after": 0.283
+},
+"why": {
+"Acid catalyzed dehydration of butan-2-ol produces a mixture of but-1-ene and but-2-ene.": "Only shows but-2-ene, missing but-1-ene and dehydration context.",
+"But-2-ene is the major product due to secondary carbocation rearrangement.": "Carbocation is secondary (C2), but formula/label shows primary or incorrect structure.",
+"Reaction of CH3CH2CH2OCH3 with HI yields CH3OH and CH3CH2CH2Br.": "Shows 1-bromopropane instead of the ether cleavage products.",
+"Reaction of (CH3)3COC2H5 with HI yields (CH3)3CI and C2H5OH.": "Shows 2-iodo-2-methylpropane structure, but misses the C2H5OH product.",
+"Alcohols undergo dehydration when treated with protic acids like H2SO4 or H3PO4.": "Shows only ethanol dehydration to water, missing the alkene product.",
+"Acid strength of alcohols decreases in the order: Primary > Secondary > Tertiary.": "Shows +I inductive effect instead of alcohol acid strength order.",
+"Table 7.3: The pKa value of o-Nitrophenol is 7.2.": "Shows bar chart of pKa but value 7.2 is missing."
+},
+"figplan": {
+"Dehydration of secondary or tertiary alcohols follows the SN1 pathway to produce ethers.": "concept",
+"Diethyl ether was previously used as a common inhalation anaesthetic in medicine.": "photo:diethyl ether bottle",
+"Diethyl ether anaesthetic is replaced due to slow onset and unpleasant recovery symptoms.": "concept",
+"Alexander William Williamson became Professor of Chemistry at University College, London in 1849.": "photo:Alexander Williamson",
+"Reaction of (CH3)3C–Br with CH3ONa yields exclusively 2-methylpropene via elimination.": "skeletal",
+"n-Pentane [CH3(CH2)3CH3] has a boiling point of 309.1 K.": "graph",
+"Ethoxyethane (C2H5-O-C2H5) has a boiling point of 307.6 K.": "graph",
+"Butan-1-ol [CH3(CH2)3-OH] has a boiling point of 390 K.": "graph",
+"Miscibility of ethoxyethane in water is 7.5 g per 100 mL.": "concept",
+"Miscibility of butan-1-ol in water is 9 g per 100 mL.": "concept",
+"n-Pentane is essentially immiscible with water.": "concept",
+"Mechanism Step 2: Nucleophilic iodide attacks the least substituted carbon via SN2.": "concept",
+"In mixed ethers with primary/secondary groups, the lower alkyl group forms alkyl iodide.": "skeletal",
+"Phenols are prepared by substituting halogen atoms in haloarenes with the –OH group.": "scheme",
+"The –OH group activates the aromatic ring towards electrophilic substitution via resonance.": "scheme",
+"The –OH group in phenols directs incoming electrophilic groups to ortho/para positions.": "skeletal",
+"Propan-2-ol is dehydrated to form propene as the main product.": "skeletal",
+"Reaction of 3-methylbutan-2-ol with HBr forms a secondary carbocation in Step II.": "concept",
+"Secondary carbocations rearrange to more stable tertiary carbocations via hydride ion shift.": "concept",
+"In 3-methylbutan-2-ol reaction, the hydride shift originates from the 3rd carbon.": "skeletal",
+"Intext Question 7.1: Items (i), (ii), and (iii) are classified as primary alcohols.": "skeletal",
+"Intext Question 7.1: Items (iv) and (v) are classified as secondary alcohols.": "skeletal",
+"Intext Question 7.1: Item (vi) is classified as a tertiary alcohol.": "skeletal",
+"IUPAC name for 7.3 (i): 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.": "skeletal",
+"IUPAC name for 7.3 (iii): 3-Bromocyclohexanol.": "skeletal",
+"IUPAC name for 7.3 (iv): Hex-1-en-3-ol.": "skeletal",
+"IUPAC name for 7.3 (v): 2-Bromo-3-methylbut-2-en-1-ol.": "skeletal",
+"Acid catalyzed dehydration of 1-methylcyclohexanol yields 1-methylcyclohexene.": "skeletal",
+"Acid catalyzed dehydration of butan-2-ol produces a mixture of but-1-ene and but-2-ene.": "concept",
+"But-2-ene is the major product due to secondary carbocation rearrangement.": "concept",
+"Reaction of C2H5ONa with CH3CH2CH(CH3)CH(Br)CH3 yields 2-Ethoxy-3-methylpentane.": "skeletal",
+"Reaction of CH3CH2CH2OCH3 with HI yields CH3OH and CH3CH2CH2Br.": "concept",
+"Reaction of (CH3)3COC2H5 with HI yields (CH3)3CI and C2H5OH.": "concept",
+"Ingestion of ethanol acts directly on the central nervous system.": "concept",
+"In moderate amounts, ethanol affects judgment and lowers psychological inhibitions.": "photo:ethanol bottle",
+"Higher ethanol concentrations cause nausea and eventual loss of consciousness.": "concept",
+"Higher ethanol concentrations interfere with spontaneous respiration and can be fatal.": "concept",
+"Alcohols undergo dehydration when treated with protic acids like H2SO4 or H3PO4.": "concept",
+"Hydroboration-oxidation was first reported by H.C. Brown in 1959.": "photo:H.C. Brown",
+"H.C. Brown and G. Wittig shared the 1979 Nobel Prize for boron compounds.": "photo:Nobel Prize medal",
+"Reagent numbers (1, 2) indicate the second reagent is added after the first finishes.": "concept",
+"Grignard reagents react with aldehydes (except methanal) to produce secondary alcohols.": "concept",
+"Phenol (carbolic acid) was first isolated from coal tar in the early 1800s.": "photo:coal tar",
+"Alcohol/phenol reactions are grouped by O–H bond cleavage or C–O bond cleavage.": "concept",
+"Acid strength of alcohols decreases in the order: Primary > Secondary > Tertiary.": "concept",
+"Alcohols are weaker acids than water; water is a better proton donor.": "concept",
+"Alkoxides are stronger bases; sodium ethoxide is stronger than sodium hydroxide.": "concept",
+"Phenols are significantly stronger acids than both alcohols and water.": "concept",
+"Table 7.3: The pKa value of o-Nitrophenol is 7.2.": "concept",
+"Table 7.3: The pKa value of m-Nitrophenol is 8.3.": "graph",
+"Table 7.3: The pKa value of p-Nitrophenol is 7.1.": "graph",
+"Table 7.3: The pKa value of Phenol is 10.0.": "graph",
+"Table 7.3: The pKa value of o-Cresol is 10.2.": "graph",
+"Table 7.3: The pKa value of m-Cresol is 10.1.": "graph",
+"Table 7.3: The pKa value of p-Cresol is 10.2.": "graph",
+"Table 7.3: The pKa value of Ethanol is 15.9.": "graph",
+"Phenol is approximately one million times more acidic than ethanol.": "concept",
+"The greater the pKa value, the weaker the acid strength.": "concept",
+"Acid strength: Propan-1-ol < 4-methylphenol < phenol < 3-nitrophenol < 3,5-dinitrophenol < 2,4,6-trinitrophenol.": "concept",
+"Pyridine neutralises HCl in acid chloride reactions, shifting equilibrium to the right.": "concept"
+}
+}

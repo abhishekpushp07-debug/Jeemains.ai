@@ -25,7 +25,7 @@ export default function RecoveryCode() {
   const done = () => { clearPendingCode(); router.dismissAll?.(); router.replace("/home"); };
 
   return (
-    <AuthShell testID="recovery-screen" title="Your recovery code">
+    <AuthShell testID="recovery-screen" brand title="Your recovery code">
       <Card testID="recovery-card">
         <T variant="eyebrow" tone="tertiary">RECOVERY CODE</T>
         <T testID="recovery-code-text" selectable variant="display" style={styles.code} accessibilityLabel={`Recovery code ${code.split("").join(" ")}`}>{code}</T>

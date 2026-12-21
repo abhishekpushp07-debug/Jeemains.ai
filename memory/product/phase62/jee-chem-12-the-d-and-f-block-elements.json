@@ -3825,10 +3825,34 @@
    ]
   },
   "wc-chem12-tdafbe-v3-012": {
-   "family": "flow",
-   "steps": [
-    "M-M Bonding in 4d and 5d Series",
-    "Check: W (5d) > Mo (4d) > Cr (3d)"
+   "family": "graph",
+   "x": {
+    "label": "Period",
+    "min": 3,
+    "max": 6
+   },
+   "y": {
+    "label": "ΔₐH° (kJ/mol)",
+    "min": 300,
+    "max": 900
+   },
+   "curves": [],
+   "bars": [
+    {
+     "x": 3,
+     "y": 397,
+     "label": "Cr (3d)"
+    },
+    {
+     "x": 4,
+     "y": 659,
+     "label": "Mo (4d)"
+    },
+    {
+     "x": 5,
+     "y": 849,
+     "label": "W (5d)"
+    }
    ]
   },
   "wc-chem12-tdafbe-v3-013": {
@@ -4098,11 +4122,10 @@
    "d": 9
   },
   "wc-chem12-tdafbe-v3-034": {
-   "family": "flow",
-   "steps": [
-    "Color in Transition Metal Ions",
-    "Check: Ti3+ has one d electron"
-   ]
+   "family": "cft",
+   "d": 1,
+   "geometry": "octahedral",
+   "strong_field": false
   },
   "wc-chem12-tdafbe-v3-035": {
    "family": "dconfig",
@@ -4116,17 +4139,46 @@
    "family": "photo"
   },
   "wc-chem12-tdafbe-v3-038": {
-   "family": "flow",
-   "steps": [
-    "Acid-Base Trends in Transition",
-    "Beyond iron (Group 8)"
+   "family": "dtrend",
+   "property": "oxstates",
+   "highlight": [
+    "Mn"
    ]
   },
   "wc-chem12-tdafbe-v3-039": {
-   "family": "flow",
-   "steps": [
-    "Physical Properties of High-Valent",
-    "Mn₂O₇ is a covalent green oil"
+   "family": "graph",
+   "x": {
+    "label": "Oxidation State",
+    "min": 2,
+    "max": 8
+   },
+   "y": {
+    "label": "Covalency/Acidity",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "Acidity ∝ OS"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 2,
+     "label": "MnO (Basic)"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "label": "MnO₂ (Amph)"
+    },
+    {
+     "x": 7,
+     "y": 7,
+     "label": "Mn₂O₇ (Acidic)"
+    }
    ]
   },
   "wc-chem12-tdafbe-v3-040": {
@@ -4310,18 +4362,18 @@
    "caption": "Reactivity of Actinoids with acids and non-metals"
   },
   "wc-chem12-tdafbe-v3-070": {
-   "family": "flow",
-   "steps": [
-    "Production and Composition of Iron",
-    "Iron and steel"
+   "family": "ptable",
+   "elements": [
+    "Fe",
+    "Cr",
+    "Mn",
+    "Ni"
    ]
   },
   "wc-chem12-tdafbe-v3-071": {
-   "family": "flow",
-   "steps": [
-    "Manganese Dioxide in Dry Cells",
-    "MnO₂ serves as a critical depolarizer"
-   ]
+   "family": "oxnum",
+   "formula": "MnO₂",
+   "charge": 0
   },
   "wc-chem12-tdafbe-v3-072": {
    "family": "photo"
@@ -4338,6 +4390,1591 @@
     "Haber Process: Iron as a Catalyst",
     "Finely divided iron with molybdenum as"
    ]
+  },
+  "wc-chem12-tdafbe-v3-078": {
+   "family": "ptable",
+   "elements": [
+    "Fe",
+    "C",
+    "Cu",
+    "Ni"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-082": {
+   "family": "graph",
+   "x": {
+    "label": "Reaction time",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "[Benzene]",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "TOF (Ni)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-097": {
+   "family": "graph",
+   "x": {
+    "label": "t (min)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Atoms (N)",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "1000*2**(-x/3)",
+     "label": "N = N₀ 2^{-t/t½}"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1000,
+     "label": "N₀"
+    },
+    {
+     "x": 3,
+     "y": 500,
+     "label": "t½"
+    },
+    {
+     "x": 6,
+     "y": 250,
+     "label": "2t½"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-111": {
+   "family": "dtrend",
+   "property": "e0",
+   "highlight": [
+    "Cr"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-112": {
+   "family": "cft",
+   "d": 1,
+   "geometry": "octahedral",
+   "strong_field": false,
+   "label": "Ti³⁺ (3d¹) [Ti(H₂O)₆]³⁺",
+   "note": "Origin of Color in Transition Metal Ions",
+   "seed": 36
+  },
+  "wc-chem12-tdafbe-v3-115": {
+   "family": "oxnum",
+   "formula": "SmCl₃",
+   "charge": 0
+  },
+  "wc-chem12-tdafbe-v3-122": {
+   "family": "lanthanoid",
+   "highlight": [
+    "Pr"
+   ],
+   "note": "Pr³⁺: 101 pm"
+  },
+  "wc-chem12-tdafbe-v3-136": {
+   "family": "oxnum",
+   "formula": "Mn₂O₇",
+   "charge": 0
+  },
+  "wc-chem12-tdafbe-v3-139": {
+   "family": "chromate"
+  },
+  "wc-chem12-tdafbe-v3-141": {
+   "family": "oxidant",
+   "agent": "K2Cr2O7",
+   "note": "Industrial Utility of Potassium Dichromate",
+   "seed": 72
+  },
+  "wc-chem12-tdafbe-v3-144": {
+   "family": "cft",
+   "d": 6,
+   "geometry": "octahedral",
+   "strong_field": true
+  },
+  "wc-chem12-tdafbe-v3-152": {
+   "family": "graph",
+   "x": {
+    "label": "Atomic Number",
+    "min": 56,
+    "max": 72
+   },
+   "y": {
+    "label": "IE3 (kJ/mol)",
+    "min": 1700,
+    "max": 2500
+   },
+   "points": [
+    {
+     "x": 57,
+     "y": 1850,
+     "label": "La (f⁰)"
+    },
+    {
+     "x": 64,
+     "y": 1990,
+     "label": "Gd (f⁷)"
+    },
+    {
+     "x": 71,
+     "y": 2090,
+     "label": "Lu (f¹⁴)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-156": {
+   "family": "chromate",
+   "note": "Oxidation State Stability in Chromates and",
+   "seed": 51
+  },
+  "wc-chem12-tdafbe-v3-157": {
+   "family": "oxidant",
+   "agent": "K2Cr2O7",
+   "note": "Redox Action of Acidified Potassium Dichromate",
+   "seed": 96
+  },
+  "wc-chem12-tdafbe-v3-160": {
+   "family": "magmoment",
+   "ion": "Mn⁶⁺",
+   "d": 1
+  },
+  "wc-chem12-tdafbe-v3-166": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 290,
+    "max": 360
+   },
+   "y": {
+    "label": "Rate",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "exp((x-333)/10)",
+     "label": "Oxidation Rate"
+    }
+   ],
+   "points": [
+    {
+     "x": 333,
+     "y": 1,
+     "label": "333 K: Sharp Endpoint"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-175": {
+   "family": "oxnum",
+   "formula": "Mn2O7",
+   "charge": 0,
+   "note": "Acidity and Covalency in High Oxidation Oxides",
+   "seed": 36
+  },
+  "wc-chem12-tdafbe-v3-178": {
+   "family": "oxidant",
+   "agent": "K2Cr2O7",
+   "medium": "acidic",
+   "reaction": "6Fe^2+ + Cr2O7^2- -> 6Fe^3+ + 2Cr^3+",
+   "note": "Oxidising properties of acidified Potassium",
+   "seed": 81
+  },
+  "wc-chem12-tdafbe-v3-180": {
+   "family": "graph",
+   "x": {
+    "label": "time",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "[MnO4^-] consumed",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x^2/10",
+     "label": "Autocatalysis by Mn^2+"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 0.4,
+     "label": "Slow start"
+    },
+    {
+     "x": 8,
+     "y": 6.4,
+     "label": "Fast reaction"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-188": {
+   "family": "ptable",
+   "elements": [
+    "Ti"
+   ],
+   "highlight": "d"
+  },
+  "wc-chem12-tdafbe-v3-189": {
+   "family": "graph",
+   "x": {
+    "label": "Reaction Progress",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Mass Ethanal (g)",
+    "min": 0,
+    "max": 50
+   },
+   "curves": [
+    {
+     "fn": "44*x",
+     "label": "PdCl2 catalysis"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 44,
+     "label": "1 mol product"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-204": {
+   "family": "graph",
+   "x": {
+    "label": "V (cm³)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "m (g)",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "8.7*x",
+     "label": "m = ρV (Co)"
+    }
+   ],
+   "points": [
+    {
+     "x": 8,
+     "y": 69.6,
+     "label": "(8, 69.6)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-217": {
+   "family": "magmoment",
+   "ion": "Mn²⁺",
+   "d": 5
+  },
+  "wc-chem12-tdafbe-v3-218": {
+   "family": "graph",
+   "x": {
+    "label": "n (parallel)",
+    "min": 0,
+    "max": 6
+   },
+   "y": {
+    "label": "Exchange Pairs",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "x*(x-1)/2",
+     "label": "n(n-1)/2"
+    }
+   ],
+   "points": [
+    {
+     "x": 5,
+     "y": 10,
+     "label": "d⁵ (10)"
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "label": "d⁴ (6)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-221": {
+   "family": "graph",
+   "x": {
+    "label": "Step",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "ΔH (kJ/mol)",
+    "min": -2500,
+    "max": 3500
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 339,
+     "label": "ΔaH"
+    },
+    {
+     "x": 2,
+     "y": 745,
+     "label": "ΔiH1"
+    },
+    {
+     "x": 3,
+     "y": 1958,
+     "label": "ΔiH2"
+    },
+    {
+     "x": 4,
+     "y": -2121,
+     "label": "ΔhydH"
+    }
+   ],
+   "shade": {
+    "fn": "921",
+    "from": 0,
+    "to": 5,
+    "label": "Net = +921"
+   }
+  },
+  "wc-chem12-tdafbe-v3-231": {
+   "family": "ptable",
+   "elements": [
+    "Cu"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-239": {
+   "family": "oxidant",
+   "agent": "K2Cr2O7",
+   "note": "Stability of Mo(VI) and W(VI) vs Cr(VI)",
+   "seed": 63
+  },
+  "wc-chem12-tdafbe-v3-243": {
+   "family": "dtrend",
+   "property": "e0",
+   "highlight": [
+    "Co"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-247": {
+   "family": "cft",
+   "d": 3,
+   "geometry": "octahedral",
+   "strong_field": false
+  },
+  "wc-chem12-tdafbe-v3-248": {
+   "family": "ptable",
+   "elements": [
+    "Ti",
+    "V",
+    "Cr"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-258": {
+   "family": "oxnum",
+   "formula": "MnO₄⁻",
+   "charge": -1
+  },
+  "wc-chem12-tdafbe-v3-263": {
+   "family": "oxnum",
+   "formula": "K₂FeO₄",
+   "charge": 0
+  },
+  "wc-chem12-tdafbe-v3-265": {
+   "family": "oxnum",
+   "formula": "MnO₄⁻",
+   "charge": -1,
+   "note": "Tetrahedral Oxoanions: [MO₄]ⁿ⁻",
+   "seed": 63
+  },
+  "wc-chem12-tdafbe-v3-268": {
+   "family": "oxnum",
+   "formula": "MnF4",
+   "charge": 0
+  },
+  "wc-chem12-tdafbe-v3-269": {
+   "family": "oxnum",
+   "formula": "FeCl3",
+   "charge": 0,
+   "note": "Iron Halides: The FeX3 and FeX2 Series",
+   "seed": 86
+  },
+  "wc-chem12-tdafbe-v3-270": {
+   "family": "ptable",
+   "elements": [
+    "Co",
+    "Ni",
+    "F"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-274": {
+   "family": "magmoment",
+   "ion": "Fe³⁺",
+   "d": 5
+  },
+  "wc-chem12-tdafbe-v3-278": {
+   "family": "lanthanoid",
+   "note": "Lanthanoid Contraction and Ionic Radii Trends",
+   "seed": 89
+  },
+  "wc-chem12-tdafbe-v3-284": {
+   "family": "graph",
+   "x": {
+    "label": "Reaction Progress",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Volume H₂ (L)",
+    "min": 0,
+    "max": 2
+   },
+   "curves": [
+    {
+     "fn": "0.112*x",
+     "label": "H₂ Evolution"
+    }
+   ],
+   "points": [
+    {
+     "x": 10,
+     "y": 1.12,
+     "label": "0.05 mol H₂"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-287": {
+   "family": "dconfig",
+   "element": "Ti",
+   "charge": 3
+  },
+  "wc-chem12-tdafbe-v3-289": {
+   "family": "cft",
+   "d": 1,
+   "geometry": "octahedral",
+   "strong_field": false,
+   "note": "Origin of Purple Color in Ti³⁺ (3d¹) Ions",
+   "seed": 85
+  },
+  "wc-chem12-tdafbe-v3-290": {
+   "family": "magmoment",
+   "ion": "V²⁺",
+   "d": 3
+  },
+  "wc-chem12-tdafbe-v3-292": {
+   "family": "magmoment",
+   "ion": "Fe²⁺",
+   "d": 6,
+   "note": "Green Fe²⁺ and Blue Co³⁺: 3d⁶ Electronic",
+   "seed": 62
+  },
+  "wc-chem12-tdafbe-v3-293": {
+   "family": "magmoment",
+   "ion": "Zn²⁺",
+   "d": 10
+  },
+  "wc-chem12-tdafbe-v3-300": {
+   "family": "dconfig",
+   "element": "Sc",
+   "charge": 3
+  },
+  "wc-chem12-tdafbe-v3-301": {
+   "family": "magmoment",
+   "ion": "V³⁺",
+   "d": 2
+  },
+  "wc-chem12-tdafbe-v3-307": {
+   "family": "graph",
+   "x": {
+    "label": "Material",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "ρ (μΩ·cm)",
+    "min": 0,
+    "max": 80
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 42,
+     "label": "Pure Ti"
+    },
+    {
+     "x": 2,
+     "y": 60,
+     "label": "TiC (Interstitial)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-308": {
+   "family": "graph",
+   "x": {
+    "label": "Reagent",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Stability",
+    "min": 0,
+    "max": 10
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 2,
+     "label": "Fe + HCl (Reactive)"
+    },
+    {
+     "x": 2,
+     "y": 9,
+     "label": "TiC + HCl (Inert)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-310": {
+   "family": "graph",
+   "x": {
+    "label": "Metal Pair",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "% Radius Diff",
+    "min": 0,
+    "max": 20
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 7.03,
+     "label": "Cu-Zn (Brass)"
+    }
+   ],
+   "curves": [
+    {
+     "fn": "15",
+     "label": "Limit"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-311": {
+   "family": "ptable",
+   "elements": [
+    "Fe",
+    "Mn",
+    "Cr",
+    "V",
+    "W"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-312": {
+   "family": "graph",
+   "x": {
+    "label": "Component",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Mass (kg)",
+    "min": 0,
+    "max": 5
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 3.5,
+     "label": "Copper (70%)"
+    },
+    {
+     "x": 2,
+     "y": 1.5,
+     "label": "Zinc (30%)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-315": {
+   "family": "magmoment",
+   "ion": "Fe²⁺",
+   "d": 6,
+   "note": "Electronic and Magnetic Similarities of dⁿ",
+   "seed": 33
+  },
+  "wc-chem12-tdafbe-v3-328": {
+   "family": "oxnum",
+   "formula": "Mn₂O₇",
+   "charge": 0,
+   "note": "High Oxidation State Oxides and Oxoanions",
+   "seed": 5
+  },
+  "wc-chem12-tdafbe-v3-330": {
+   "family": "dconfig",
+   "element": "Ni",
+   "charge": 0,
+   "note": "Electronic Configuration of Nickel (Z=28)",
+   "seed": 88
+  },
+  "wc-chem12-tdafbe-v3-331": {
+   "family": "ptable",
+   "elements": [
+    "Y"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-332": {
+   "family": "ptable",
+   "elements": [
+    "Nb"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-333": {
+   "family": "ptable",
+   "elements": [
+    "Tc"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-334": {
+   "family": "ptable",
+   "elements": [
+    "Ru"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-335": {
+   "family": "ptable",
+   "elements": [
+    "Rh"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-336": {
+   "family": "ptable",
+   "elements": [
+    "Pd"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-077": {
+   "family": "ptable",
+   "elements": [
+    "Zn",
+    "Ni",
+    "Cd"
+   ]
+  },
+  "wc-chem12-tdafbe-v3-092": {
+   "family": "boxes",
+   "Z": 98
+  },
+  "wc-chem12-tdafbe-v3-096": {
+   "family": "boxes",
+   "Z": 102
+  },
+  "wc-chem12-tdafbe-v3-102": {
+   "family": "graph",
+   "x": {
+    "label": "f-electrons (n)",
+    "min": 0,
+    "max": 14
+   },
+   "y": {
+    "label": "χ (Magnetic Susceptibility)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "0.5*x",
+     "label": "Actinoids (5f)",
+     "color": "red"
+    },
+    {
+     "fn": "x",
+     "label": "Lanthanoids (4f)",
+     "color": "blue"
+    }
+   ],
+   "points": [
+    {
+     "x": 5,
+     "y": 5,
+     "label": "Sm³⁺"
+    },
+    {
+     "x": 5,
+     "y": 2.5,
+     "label": "Pu³⁺"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-145": {
+   "family": "cft",
+   "d": 3,
+   "geometry": "octahedral",
+   "strong_field": true,
+   "note": "Cr³⁺: Stable t₂g³ configuration"
+  },
+  "wc-chem12-tdafbe-v3-147": {
+   "family": "graph",
+   "x": {
+    "label": "Component",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Mass (g)",
+    "min": 0,
+    "max": 500
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 475,
+     "label": "Ln (95%)"
+    },
+    {
+     "x": 2,
+     "y": 25,
+     "label": "Fe (5%)"
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "label": "Traces"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-158": {
+   "family": "graph",
+   "x": {
+    "label": "Step",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Ox State",
+    "min": 4,
+    "max": 7
+   },
+   "points": [
+    {
+     "x": 1,
+     "y": 4,
+     "label": "MnO₂"
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "label": "K₂MnO₄"
+    },
+    {
+     "x": 3,
+     "y": 7,
+     "label": "KMnO₄"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-179": {
+   "family": "oxidant",
+   "agent": "KMnO4",
+   "medium": "acidic",
+   "reactants": [
+    "MnO4^-"
+   ],
+   "products": [
+    "Mn^2+"
+   ],
+   "e_transfer": 5,
+   "note": "E° = +1.52 V"
+  },
+  "wc-chem12-tdafbe-v3-190": {
+   "family": "cft",
+   "d": 4,
+   "geometry": "octahedral",
+   "strong_field": false,
+   "note": "Cr²⁺ (d⁴) → Cr³⁺ (d³) + e⁻"
+  },
+  "wc-chem12-tdafbe-v3-191": {
+   "family": "magmoment",
+   "ion": "Fe³⁺",
+   "d": 5,
+   "note": "Fe²⁺ (d⁶) → Fe³⁺ (d⁵)"
+  },
+  "wc-chem12-tdafbe-v3-193": {
+   "family": "lanthanoid",
+   "highlight": [
+    "Ho",
+    "Er",
+    "Tm"
+   ],
+   "note": "Radius drops ~1 pm per Z"
+  },
+  "wc-chem12-tdafbe-v3-210": {
+   "family": "graph",
+   "x": {
+    "label": "x (pm)",
+    "min": 0,
+    "max": 300
+   },
+   "y": {
+    "label": "y (pm)",
+    "min": 0,
+    "max": 300
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "Cr"
+    },
+    {
+     "x": 288,
+     "y": 0,
+     "label": "Cr"
+    },
+    {
+     "x": 0,
+     "y": 288,
+     "label": "Cr"
+    },
+    {
+     "x": 288,
+     "y": 288,
+     "label": "Cr"
+    },
+    {
+     "x": 144,
+     "y": 144,
+     "label": "Cr (center)"
+    }
+   ],
+   "note": "BCC Unit Cell: a=288pm"
+  },
+  "wc-chem12-tdafbe-v3-249": {
+   "family": "cft",
+   "d": 1,
+   "geometry": "octahedral",
+   "strong_field": false,
+   "note": "Color of Aqueous d-Block Ions",
+   "seed": 17
+  },
+  "wc-chem12-tdafbe-v3-254": {
+   "family": "graph",
+   "x": {
+    "label": "Step",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Energy (kJ/mol)",
+    "min": -2000,
+    "max": 3000
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 469,
+     "label": "ΔaH"
+    },
+    {
+     "x": 2,
+     "y": 656,
+     "label": "ΔiH₁"
+    },
+    {
+     "x": 3,
+     "y": 1309,
+     "label": "ΔiH₂"
+    },
+    {
+     "x": 4,
+     "y": -1866,
+     "label": "ΔhydH"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-255": {
+   "family": "graph",
+   "x": {
+    "label": "Step",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Energy (kJ/mol)",
+    "min": -2000,
+    "max": 3000
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 398,
+     "label": "ΔaH"
+    },
+    {
+     "x": 2,
+     "y": 653,
+     "label": "ΔiH₁"
+    },
+    {
+     "x": 3,
+     "y": 1592,
+     "label": "ΔiH₂"
+    },
+    {
+     "x": 4,
+     "y": -1925,
+     "label": "ΔhydH"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-259": {
+   "family": "graph",
+   "x": {
+    "label": "Atomic Number",
+    "min": 25,
+    "max": 30
+   },
+   "y": {
+    "label": "Max Oxidation State",
+    "min": 2,
+    "max": 7
+   },
+   "points": [
+    {
+     "x": 25,
+     "y": 7,
+     "label": "Mn(VII)"
+    },
+    {
+     "x": 26,
+     "y": 3,
+     "label": "Fe(III)"
+    },
+    {
+     "x": 27,
+     "y": 3,
+     "label": "Co(III)"
+    },
+    {
+     "x": 28,
+     "y": 2,
+     "label": "Ni(II)"
+    },
+    {
+     "x": 29,
+     "y": 2,
+     "label": "Cu(II)"
+    },
+    {
+     "x": 30,
+     "y": 2,
+     "label": "Zn(II)"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-273": {
+   "family": "graph",
+   "x": {
+    "label": "n(M²⁺)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "V(H₂) at STP (L)",
+    "min": 0,
+    "max": 60
+   },
+   "curves": [
+    {
+     "fn": "11.2*x",
+     "label": "H₂ volume"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-280": {
+   "family": "graph",
+   "x": {
+    "label": "Reaction Coord",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "E_red (V)",
+    "min": -1,
+    "max": 1
+   },
+   "points": [
+    {
+     "x": 1,
+     "y": 0.15,
+     "label": "Cu²⁺/Cu⁺"
+    },
+    {
+     "x": 1,
+     "y": 0.54,
+     "label": "I₂/I⁻"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-297": {
+   "family": "ptable",
+   "elements": [
+    "Ti",
+    "V",
+    "F",
+    "Cl",
+    "Br",
+    "I"
+   ],
+   "note": "VF₅ vs VCl₄ limit"
+  },
+  "wc-chem12-tdafbe-v3-306": {
+   "family": "graph",
+   "x": {
+    "label": "Material",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Hardness (GPa)",
+    "min": 0,
+    "max": 120
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 48,
+     "label": "ReB₂"
+    },
+    {
+     "x": 2,
+     "y": 100,
+     "label": "Diamond"
+    }
+   ]
+  },
+  "wc-chem12-tdafbe-v3-324": {
+   "family": "dconfig",
+   "element": "Co",
+   "charge": 0,
+   "note": "Electronic Configuration of Cobalt (Z=27)",
+   "seed": 91
+  },
+  "wc-chem12-tdafbe-v3-338": {
+   "family": "boxes",
+   "Z": 57
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-chem12-tdafbe-v3-012",
+   "wc-chem12-tdafbe-v3-034",
+   "wc-chem12-tdafbe-v3-038",
+   "wc-chem12-tdafbe-v3-039",
+   "wc-chem12-tdafbe-v3-078",
+   "wc-chem12-tdafbe-v3-082",
+   "wc-chem12-tdafbe-v3-097",
+   "wc-chem12-tdafbe-v3-111",
+   "wc-chem12-tdafbe-v3-112",
+   "wc-chem12-tdafbe-v3-115",
+   "wc-chem12-tdafbe-v3-122",
+   "wc-chem12-tdafbe-v3-136",
+   "wc-chem12-tdafbe-v3-139",
+   "wc-chem12-tdafbe-v3-141",
+   "wc-chem12-tdafbe-v3-144",
+   "wc-chem12-tdafbe-v3-152",
+   "wc-chem12-tdafbe-v3-156",
+   "wc-chem12-tdafbe-v3-157",
+   "wc-chem12-tdafbe-v3-160",
+   "wc-chem12-tdafbe-v3-166",
+   "wc-chem12-tdafbe-v3-175",
+   "wc-chem12-tdafbe-v3-178",
+   "wc-chem12-tdafbe-v3-180",
+   "wc-chem12-tdafbe-v3-188",
+   "wc-chem12-tdafbe-v3-189",
+   "wc-chem12-tdafbe-v3-204",
+   "wc-chem12-tdafbe-v3-217",
+   "wc-chem12-tdafbe-v3-218",
+   "wc-chem12-tdafbe-v3-221",
+   "wc-chem12-tdafbe-v3-231",
+   "wc-chem12-tdafbe-v3-239",
+   "wc-chem12-tdafbe-v3-243",
+   "wc-chem12-tdafbe-v3-247",
+   "wc-chem12-tdafbe-v3-248",
+   "wc-chem12-tdafbe-v3-258",
+   "wc-chem12-tdafbe-v3-263",
+   "wc-chem12-tdafbe-v3-265",
+   "wc-chem12-tdafbe-v3-268",
+   "wc-chem12-tdafbe-v3-269",
+   "wc-chem12-tdafbe-v3-270",
+   "wc-chem12-tdafbe-v3-274",
+   "wc-chem12-tdafbe-v3-278",
+   "wc-chem12-tdafbe-v3-284",
+   "wc-chem12-tdafbe-v3-287",
+   "wc-chem12-tdafbe-v3-289",
+   "wc-chem12-tdafbe-v3-290",
+   "wc-chem12-tdafbe-v3-292",
+   "wc-chem12-tdafbe-v3-293",
+   "wc-chem12-tdafbe-v3-300",
+   "wc-chem12-tdafbe-v3-301",
+   "wc-chem12-tdafbe-v3-307",
+   "wc-chem12-tdafbe-v3-308",
+   "wc-chem12-tdafbe-v3-310",
+   "wc-chem12-tdafbe-v3-311",
+   "wc-chem12-tdafbe-v3-312",
+   "wc-chem12-tdafbe-v3-315",
+   "wc-chem12-tdafbe-v3-328",
+   "wc-chem12-tdafbe-v3-330",
+   "wc-chem12-tdafbe-v3-331",
+   "wc-chem12-tdafbe-v3-332",
+   "wc-chem12-tdafbe-v3-333",
+   "wc-chem12-tdafbe-v3-334",
+   "wc-chem12-tdafbe-v3-335",
+   "wc-chem12-tdafbe-v3-336",
+   "wc-chem12-tdafbe-v3-070",
+   "wc-chem12-tdafbe-v3-071",
+   "wc-chem12-tdafbe-v3-077",
+   "wc-chem12-tdafbe-v3-092",
+   "wc-chem12-tdafbe-v3-096",
+   "wc-chem12-tdafbe-v3-102",
+   "wc-chem12-tdafbe-v3-145",
+   "wc-chem12-tdafbe-v3-147",
+   "wc-chem12-tdafbe-v3-158",
+   "wc-chem12-tdafbe-v3-179",
+   "wc-chem12-tdafbe-v3-190",
+   "wc-chem12-tdafbe-v3-191",
+   "wc-chem12-tdafbe-v3-193",
+   "wc-chem12-tdafbe-v3-210",
+   "wc-chem12-tdafbe-v3-249",
+   "wc-chem12-tdafbe-v3-254",
+   "wc-chem12-tdafbe-v3-255",
+   "wc-chem12-tdafbe-v3-259",
+   "wc-chem12-tdafbe-v3-273",
+   "wc-chem12-tdafbe-v3-280",
+   "wc-chem12-tdafbe-v3-297",
+   "wc-chem12-tdafbe-v3-306",
+   "wc-chem12-tdafbe-v3-324",
+   "wc-chem12-tdafbe-v3-338"
+  ],
+  "unresolved": {
+   "wc-chem12-tdafbe-v3-006": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-011": [
+    "label (188, 93, 211, 107) touches a line",
+    "label (225, 139, 248, 152) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-041": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-043": [
+    "curve '0.5*x + 5' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '0.01*x**2 + 5' uses 0.01 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-046": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-047": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-050": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-051": [
+    "judge: Values 103 pm and 86.1 pm in diagram contradict card's 106 pm and 86 pm."
+   ],
+   "wc-chem12-tdafbe-v3-053": [
+    "judge: Diagram shows KMnO4 properties instead of lanthanoid oxidation states."
+   ],
+   "wc-chem12-tdafbe-v3-054": [
+    "judge: Diagram shows d-orbitals (3d7), but card is about f-orbitals (4f7) for Eu2+."
+   ],
+   "wc-chem12-tdafbe-v3-055": [
+    "point (62, 1623) is not on its curve",
+    "curve '1100 + (x-57)*15' uses 1100 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-056": [
+    "judge: Pr3+ has 4f2 configuration, not 3d5. Card example mismatch."
+   ],
+   "wc-chem12-tdafbe-v3-057": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-058": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-059": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-060": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-061": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-062": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-064": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-065": [
+    "judge: Diagram shows lanthanoid contraction (La to Lu) instead of actinoid contraction (Ac to Am)."
+   ],
+   "wc-chem12-tdafbe-v3-067": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-068": [
+    "figure shows 17 ('U-238 (~10¹⁷ s)') - not in the card's text",
+    "figure shows 216 ('Lr-262 (~216 s)') - not in the card's text"
+   ],
+   "wc-chem12-tdafbe-v3-069": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-075": [
+    "figure shows 92 ('ΔH = -92 kJ/mol') - not in the card's text",
+    "curve '6*exp(-(x-5)**2/2)+2' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-079": [
+    "label (325.4453125, 277.94, 384.5546875, 294.06) overlaps label (363.18359375, 282.7, 460.0, 301.3)"
+   ],
+   "wc-chem12-tdafbe-v3-080": [
+    "curve '7*exp(-(x-5)**2/2)+2' uses 7 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-081": [
+    "curve '100/(1+exp(-0.05*(x-423)))' uses 0.05 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-084": [
+    "figure shows 8 ('5 Fe²⁺ + MnO₄⁻ + 8H⁺ → 5 Fe³⁺ ') - not in the card's text",
+    "figure shows 3 ('5 Fe²⁺ + MnO₄⁻ + 8H⁺ → 5 Fe³⁺ ') - not in the card's text"
+   ],
+   "wc-chem12-tdafbe-v3-086": [
+    "judge: The image is extremely small, blurry, and unreadable."
+   ],
+   "wc-chem12-tdafbe-v3-090": [
+    "judge: The diagram is extremely tiny, illegible, and poorly scaled."
+   ],
+   "wc-chem12-tdafbe-v3-098": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-099": [
+    "curve '1/(1+10**(x-4))' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-101": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-104": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-105": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-110": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-113": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-114": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-116": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-120": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-121": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-125": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-126": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-127": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-128": [
+    "point (67, 89) is not on its curve",
+    "point (71, 84) is not on its curve"
+   ],
+   "wc-chem12-tdafbe-v3-130": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-131": [
+    "judge: Diagram shows d-block crystal field splitting instead of lanthanoid f-f transitions."
+   ],
+   "wc-chem12-tdafbe-v3-133": [
+    "point (58, 102) is not on its curve",
+    "point (71, 86) is not on its curve"
+   ],
+   "wc-chem12-tdafbe-v3-134": [
+    "judge: Incorrect oxidation state shown for La, contradicts card stating +3 state."
+   ],
+   "wc-chem12-tdafbe-v3-135": [
+    "judge: Diagram shows KMnO4 as oxidising agent in different media, mismatching manganate(VI) disproportionation card."
+   ],
+   "wc-chem12-tdafbe-v3-137": [
+    "label (349.68359375, 277.94, 398.31640625, 294.06) overlaps label (349.8359375, 282.7, 460.0, 301.3)",
+    "label (428.1953125, 277.94, 471.8046875, 294.06) overlaps label (349.8359375, 282.7, 460.0, 301.3)"
+   ],
+   "wc-chem12-tdafbe-v3-138": [
+    "judge: Title is cut off at the top; equation and oxidation state check present."
+   ],
+   "wc-chem12-tdafbe-v3-140": [
+    "figure: boxes: Z = 23 is not the card's number"
+   ],
+   "wc-chem12-tdafbe-v3-146": [
+    "judge: Diagram shows KMnO4 oxidizing agent instead of copper disproportionation."
+   ],
+   "wc-chem12-tdafbe-v3-148": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-151": [
+    "judge: The x-axis labels 'Ln IE2' and 'Ca IE2' are overlapping/buggy."
+   ],
+   "wc-chem12-tdafbe-v3-153": [
+    "judge: Incorrect oxidation numbers and stoichiometry calculations shown for La2S3 formation."
+   ],
+   "wc-chem12-tdafbe-v3-159": [
+    "judge: Incorrect oxidation number for sulfur in S2O8^2- (should be +6, not +7)."
+   ],
+   "wc-chem12-tdafbe-v3-161": [
+    "judge: Includes neutral and alkaline media which are not covered in this card."
+   ],
+   "wc-chem12-tdafbe-v3-162": [
+    "figure shows 0.059 ('E = 0.56 + 0.059 log Q') - not in the card's text",
+    "curve '0.56 + 0.059*x' uses 0.059 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-164": [
+    "point (0, 5) is not on its curve"
+   ],
+   "wc-chem12-tdafbe-v3-165": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-167": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-168": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-169": [
+    "judge: Diagram includes neutral and alkaline media not mentioned in this card about acidic permanganate."
+   ],
+   "wc-chem12-tdafbe-v3-173": [
+    "judge: Incorrect orbital shown as 3d2 instead of 4f2 for Pr3+."
+   ],
+   "wc-chem12-tdafbe-v3-181": [
+    "judge: Diagram shows general KMnO4 oxidation states instead of the specific nitrite oxidation reaction."
+   ],
+   "wc-chem12-tdafbe-v3-182": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-183": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-184": [
+    "judge: The graph incorrectly plots percentage error against titre volume instead of showing the redox chemistry."
+   ],
+   "wc-chem12-tdafbe-v3-192": [
+    "judge: Diagram shows d-block transition metals (Ti to Zn), but card is about lanthanoids (M3+/M)."
+   ],
+   "wc-chem12-tdafbe-v3-196": [
+    "judge: Diagram shows general KMnO4 oxidising agent pH behaviors, not specifically thiosulphate oxidation stoichiometry."
+   ],
+   "wc-chem12-tdafbe-v3-197": [
+    "judge: Diagram shows oxygen electronic configuration instead of Scandium hcp crystal lattice."
+   ],
+   "wc-chem12-tdafbe-v3-198": [
+    "judge: Diagram shows oxygen electronic configuration instead of Vanadium BCC structure."
+   ],
+   "wc-chem12-tdafbe-v3-199": [
+    "judge: Diagram shows oxygen electron configuration instead of cobalt lattice crystal transition."
+   ],
+   "wc-chem12-tdafbe-v3-201": [
+    "label (76, 121, 101, 135) touches a line",
+    "label (188, 93, 211, 107) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-202": [
+    "label (76, 121, 101, 135) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-203": [
+    "label (188, 93, 211, 107) touches a line",
+    "label (225, 139, 248, 152) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-206": [
+    "judge: The card states La radius is 106 pm, but the diagram says 103 pm."
+   ],
+   "wc-chem12-tdafbe-v3-207": [
+    "judge: Diagram incorrectly shows 3d10 instead of 4f14 for Lutetium."
+   ],
+   "wc-chem12-tdafbe-v3-208": [
+    "judge: Labels overlap illegibly at the axis, and chemistry details lack clear representation."
+   ],
+   "wc-chem12-tdafbe-v3-211": [
+    "judge: Crystal lattice structure is incorrectly represented as a 2D coordinate plot."
+   ],
+   "wc-chem12-tdafbe-v3-213": [
+    "figure shows 4 ('4s (M atom)') - not in the card's text",
+    "figure shows 4 ('4s (M⁺ ion)') - not in the card's text"
+   ],
+   "wc-chem12-tdafbe-v3-214": [
+    "label (74, 16.560000000000002, 270.4921875, 31.439999999999998) overlaps label (156.658203125, 11.18, 323.341796875, 24.82)",
+    "label (187, 188, 212, 201) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-216": [
+    "label (74, 16.560000000000002, 270.4921875, 31.439999999999998) overlaps label (147.837890625, 11.18, 332.162109375, 24.82)"
+   ],
+   "wc-chem12-tdafbe-v3-220": [
+    "no spec"
+   ],
+   "wc-chem12-tdafbe-v3-223": [
+    "label (76, 121, 101, 135) touches a line",
+    "label (188, 93, 211, 107) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-224": [
+    "label (64, 16.560000000000002, 155.82421875, 31.439999999999998) overlaps label (140.353515625, 11.18, 339.646484375, 24.82)"
+   ],
+   "wc-chem12-tdafbe-v3-225": [
+    "curve '-96.5*(x-1.23)' uses 96.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-226": [
+    "judge: The electronic configuration order is incorrect; 4f fills after 6s and has 7 unpaired electrons."
+   ],
+   "wc-chem12-tdafbe-v3-228": [
+    "judge: The diagram incorrectly plots pH against Oxidation State with confusing layout and lacks the worked example data."
+   ],
+   "wc-chem12-tdafbe-v3-230": [
+    "figure shows 6 ('5H₂S + 2MnO₄⁻ + 6H⁺ → 5S + 2Mn') - not in the card's text"
+   ],
+   "wc-chem12-tdafbe-v3-235": [
+    "judge: Diagram shows general transition metal oxidation states, not specific to Titanium states +2, +3, +4."
+   ],
+   "wc-chem12-tdafbe-v3-237": [
+    "judge: Graph axes and points do not clearly show the unit vs binary oxidation state difference concept."
+   ],
+   "wc-chem12-tdafbe-v3-238": [
+    "point (4, 1.33) is not on its curve",
+    "point (5, 0.2) is not on its curve"
+   ],
+   "wc-chem12-tdafbe-v3-241": [
+    "label (149, 165, 176, 179) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-242": [
+    "label (223, 165, 250, 179) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-244": [
+    "label (348.013671875, 176.40153846153845, 399.986328125, 192.52153846153846) overlaps label (352.38671875, 181.16153846153844, 460.0, 199.76153846153846)"
+   ],
+   "wc-chem12-tdafbe-v3-246": [
+    "label (261, 124, 286, 137) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-250": [
+    "judge: Graph lacks meaningful curves or data to compare 5f and 4f binding energies."
+   ],
+   "wc-chem12-tdafbe-v3-252": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-257": [
+    "label (410, 200, 433, 214) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-260": [
+    "judge: Incorrect oxidation number shown for V in VOCl3; it should be +5."
+   ],
+   "wc-chem12-tdafbe-v3-261": [
+    "curve '-0.5*(x-2.5)**2 + 8' uses 2.5 - not in the card's text (plot the card's own equation)",
+    "curve '-0.2*(x-5) + 3' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-262": [
+    "judge: The stoichiometry ratio is fixed (2:4), not a variable continuous graph against ratio."
+   ],
+   "wc-chem12-tdafbe-v3-266": [
+    "judge: Shows a generic periodic table instead of specific Ti and V halide reactions."
+   ],
+   "wc-chem12-tdafbe-v3-267": [
+    "duplicate figure"
+   ],
+   "wc-chem12-tdafbe-v3-271": [
+    "curve '63.5*x' uses 63.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-279": [
+    "label (74, 16.560000000000002, 270.4921875, 31.439999999999998) overlaps label (99.697265625, 11.18, 380.302734375, 24.82)"
+   ],
+   "wc-chem12-tdafbe-v3-281": [
+    "label (178.513671875, 5.18, 189.486328125, 18.82) overlaps label (127.240234375, 11.18, 352.759765625, 24.82)",
+    "label (343.513671875, 5.18, 354.486328125, 18.82) overlaps label (127.240234375, 11.18, 352.759765625, 24.82)"
+   ],
+   "wc-chem12-tdafbe-v3-282": [
+    "judge: Diagram shows KMnO4 reactions instead of the 3d series oxo-ions oxidizing power trend."
+   ],
+   "wc-chem12-tdafbe-v3-283": [
+    "label (74, 16.560000000000002, 160.67578125, 31.439999999999998) overlaps label (99.455078125, 11.18, 380.544921875, 24.82)"
+   ],
+   "wc-chem12-tdafbe-v3-286": [
+    "judge: The exponent in the top formula is cut off (10^6 truncated to 10^6)."
+   ],
+   "wc-chem12-tdafbe-v3-291": [
+    "judge: The magnetic moment calculation has a minor rounding discrepancy from the card's 4.89 BM."
+   ],
+   "wc-chem12-tdafbe-v3-294": [
+    "judge: Nonsensical chemical formula V10+ and 3d^-5 shown; completely contradicts card content."
+   ],
+   "wc-chem12-tdafbe-v3-298": [
+    "label (178.513671875, 5.18, 189.486328125, 18.82) overlaps label (187.263671875, 11.18, 292.736328125, 24.82)"
+   ],
+   "wc-chem12-tdafbe-v3-303": [
+    "label (151, 161, 174, 174) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-304": [
+    "curve '5+3*exp(-(x-3)**2)' uses 5 - not in the card's text (plot the card's own equation)",
+    "curve '5+1.5*exp(-(x-2.5)**2)+1.5*exp(-(x-4)**2)' uses 5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-tdafbe-v3-305": [
+    "unknown family 'points'",
+    "figure shows 30 ('TiC Hardness: 30 GPa') - not in the card's text"
+   ],
+   "wc-chem12-tdafbe-v3-309": [
+    "text family again"
+   ],
+   "wc-chem12-tdafbe-v3-314": [
+    "judge: Diagram shows crystal field splitting, but card is about spatial extension of d-orbitals."
+   ],
+   "wc-chem12-tdafbe-v3-321": [
+    "label (151, 161, 174, 174) touches a line",
+    "label (262, 196, 285, 210) touches a line"
+   ],
+   "wc-chem12-tdafbe-v3-329": [
+    "label (64, 16.560000000000002, 155.82421875, 31.439999999999998) overlaps label (126.61328125, 11.18, 353.38671875, 24.82)"
+   ],
+   "wc-chem12-tdafbe-v3-337": [
+    "judge: The electronic configuration text shows incorrect orbital filling order (4s1 4d10 instead of 4d10 5s1)."
+   ],
+   "wc-chem12-tdafbe-v3-339": [
+    "judge: Incorrect orbital filling order and configuration for Platinum in the diagram."
+   ],
+   "wc-chem12-tdafbe-v3-340": [
+    "judge: Diagram shows wrong configuration and incorrect unpaired electrons count for Gold (Z=79)."
+   ]
+  },
+  "stopped": null
  }
 }

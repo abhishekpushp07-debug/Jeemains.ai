@@ -132,3 +132,22 @@ def card_figure_problems(card: dict) -> list[str]:
 
 
 kit.card_figure_problems = card_figure_problems
+
+
+# root (20 Dec): a comparison table's derived values must be proved by code (kit_p74.ctable_unproved) - every caller of
+# FG.number_problems (drafting, refigure, repass) is gated the same way
+_number_problems_base = number_problems
+
+
+def number_problems(c, spec):  # noqa: F811
+    p = _number_problems_base(c, spec)
+    if isinstance(spec, dict) and spec.get("family") == "ctable":
+        from .kit_p74 import ctable_unproved
+        p = list(p) + ctable_unproved(c, spec)
+    if isinstance(spec, dict) and spec.get("family") == "floral":  # root (20 Dec): only the card's own floral formula
+        from .kit_bio7 import floral_unproved
+        p = list(p) + floral_unproved(c, spec)
+    if isinstance(spec, dict) and spec.get("family") == "cctime":
+        from .kit_bio7 import cctime_unproved
+        p = list(p) + cctime_unproved(c, spec)
+    return p

@@ -3149,7 +3149,7 @@
    "curves": [
     {
      "fn": "x",
-     "label": "Permanent Increase"
+     "label": "Growth"
     }
    ],
    "points": [
@@ -3159,7 +3159,7 @@
      "label": "Irreversible"
     }
    ],
-   "caption": "Growth: Permanent increase in size over time"
+   "caption": "Permanent, irreversible increase in size"
   },
   "wc-bio11-pgad-v3-002": {
    "family": "flow",
@@ -3206,11 +3206,28 @@
    ]
   },
   "wc-bio11-pgad-v3-006": {
-   "family": "flow",
-   "steps": [
-    "Open Form of Growth",
-    "plants are modular"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Time (weeks)",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "Leaves / Height",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "3*x",
+     "label": "3 leaves/week"
+    },
+    {
+     "fn": "2*x",
+     "label": "2 cm stem/week"
+    }
+   ],
+   "caption": "Open form: continuous addition by meristems"
   },
   "wc-bio11-pgad-v3-007": {
    "family": "flow",
@@ -3228,7 +3245,7 @@
   "wc-bio11-pgad-v3-009": {
    "family": "graph",
    "x": {
-    "label": "t (hours)",
+    "label": "Time (hours)",
     "min": 0,
     "max": 2
    },
@@ -3240,7 +3257,7 @@
    "curves": [
     {
      "fn": "17500*x",
-     "label": "Maize Root"
+     "label": "Maize Root Tip"
     }
    ],
    "points": [
@@ -3250,14 +3267,39 @@
      "label": "17,500 cells/hr"
     }
    ],
-   "caption": "Rate of cell division in Maize root"
+   "caption": "Growth measured by cell number"
   },
   "wc-bio11-pgad-v3-010": {
-   "family": "flow",
-   "steps": [
-    "Watermelon: Growth by Cell Expansion",
-    "up to 350"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Growth Stage",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Cell Volume (units)",
+    "min": 1,
+    "max": 400000
+   },
+   "curves": [
+    {
+     "fn": "350000*x**2.5",
+     "label": "Watermelon Cell"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "Primordial"
+    },
+    {
+     "x": 1,
+     "y": 350000,
+     "label": "Maturity"
+    }
+   ],
+   "caption": "Growth measured by cell volume expansion"
   },
   "wc-bio11-pgad-v3-011": {
    "family": "photo"
@@ -3280,8 +3322,7 @@
    "family": "bcell",
    "kind": "plant",
    "highlight": "vacuole",
-   "note": "The Elongation Phase: Mechanics of Stretching",
-   "seed": 44
+   "note": "Increased vacuolation & enlargement"
   },
   "wc-bio11-pgad-v3-015": {
    "family": "flow",
@@ -3362,10 +3403,18 @@
    },
    "curves": [
     {
-     "fn": "x+2",
+     "fn": "1*x+2",
      "label": "L_t = L_0 + rt"
     }
-   ]
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 2,
+     "label": "L_0"
+    }
+   ],
+   "caption": "Linear arithmetic growth curve"
   },
   "wc-bio11-pgad-v3-020": {
    "family": "graph",
@@ -3430,12 +3479,12 @@
    "y": {
     "label": "Divisions/day",
     "min": 0,
-    "max": 5
+    "max": 3
    },
    "curves": [
     {
-     "fn": "2*(x>2)",
-     "label": "Dedifferentiation"
+     "fn": "0*(x<2) + 2*(x>=2)",
+     "label": "Division Capacity"
     }
    ],
    "points": [
@@ -3449,7 +3498,8 @@
      "y": 2,
      "label": "Meristematic"
     }
-   ]
+   ],
+   "caption": "Dedifferentiation: regaining division capacity"
   },
   "wc-bio11-pgad-v3-025": {
    "family": "tree",
@@ -3615,10 +3665,39 @@
    "caption": "Internal regulators of plant development"
   },
   "wc-bio11-pgad-v3-034": {
-   "family": "flow",
-   "steps": [
-    "Nature and Composition of Plant Growth Regulators",
-    "PGRs are small"
+   "family": "ctable",
+   "title": "PGR Chemical Nature",
+   "columns": [
+    "Group",
+    "Chemical Basis",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Auxins",
+     "Indoles",
+     "IAA"
+    ],
+    [
+     "Cytokinins",
+     "Adenine deriv.",
+     "Kinetin"
+    ],
+    [
+     "Gibberellins",
+     "Terpenes",
+     "GA3"
+    ],
+    [
+     "ABA",
+     "Carotenoid deriv.",
+     "Abscisic acid"
+    ],
+    [
+     "Ethylene",
+     "Gases",
+     "C2H4"
+    ]
    ]
   },
   "wc-bio11-pgad-v3-035": {
@@ -3793,40 +3872,30 @@
    "caption": "Selective herbicidal action of 2, 4-D"
   },
   "wc-bio11-pgad-v3-052": {
-   "family": "tree",
-   "nodes": [
-    {
-     "id": "ga",
-     "label": "Gibberellins (>100)"
-    },
-    {
-     "id": "f",
-     "label": "Fungi"
-    },
-    {
-     "id": "p",
-     "label": "Higher Plants"
-    },
-    {
-     "id": "a",
-     "label": "All are Acidic"
-    }
+   "family": "ctable",
+   "title": "Gibberellins (GAs)",
+   "columns": [
+    "Property",
+    "Detail"
    ],
-   "edges": [
-    {
-     "from": "ga",
-     "to": "f"
-    },
-    {
-     "from": "ga",
-     "to": "p"
-    },
-    {
-     "from": "ga",
-     "to": "a"
-    }
-   ],
-   "caption": "Diversity and nature of Gibberellic Acids"
+   "rows": [
+    [
+     "Total Count",
+     ">100"
+    ],
+    [
+     "Nature",
+     "Acidic"
+    ],
+    [
+     "Sources",
+     "Fungi & Plants"
+    ],
+    [
+     "Naming",
+     "GA1, GA2, GA3..."
+    ]
+   ]
   },
   "wc-bio11-pgad-v3-053": {
    "family": "graph",
@@ -3904,259 +3973,88 @@
     "max": 2
    },
    "y": {
-    "label": "Cell Count",
+    "label": "Cell Number",
     "min": 0,
     "max": 40000
    },
    "curves": [
     {
      "fn": "17500*x",
-     "label": "Maize Root Growth"
+     "label": "Maize Root"
     }
-   ]
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 17500,
+     "label": "17,500 cells"
+    }
+   ],
+   "caption": "Permanent, irreversible cell increase"
   },
   "wc-bio11-pgad-v3-084": {
    "family": "enzyme",
    "kind": "temp",
    "km": 35,
-   "vmax": 100,
-   "note": "Tropical Plant: Heat Denaturation"
+   "vmax": 100
+  },
+  "wc-bio11-pgad-v3-078": {
+   "family": "ctable",
+   "title": "Inducing Flowering in Pineapple",
+   "columns": [
+    "Treatment",
+    "Concentration",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Auxin (NAA)",
+     "100 ppm",
+     "Flowering Initiated"
+    ],
+    [
+     "Ethylene (Ethephon)",
+     "Variable",
+     "Flowering Initiated"
+    ]
+   ]
+  },
+  "wc-bio11-pgad-v3-079": {
+   "family": "ctable",
+   "title": "Tobacco Pith Morphogenesis",
+   "columns": [
+    "Auxin : Cytokinin Ratio",
+    "Developmental Outcome"
+   ],
+   "rows": [
+    [
+     "High Auxin : Low Cytokinin",
+     "Root formation"
+    ],
+    [
+     "Low Auxin : High Cytokinin",
+     "Shoot formation"
+    ],
+    [
+     "Intermediate Ratio",
+     "Callus maintained"
+    ]
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-pgad-v3-001",
-   "wc-bio11-pgad-v3-008",
+   "wc-bio11-pgad-v3-084",
+   "wc-bio11-pgad-v3-006",
    "wc-bio11-pgad-v3-009",
+   "wc-bio11-pgad-v3-010",
    "wc-bio11-pgad-v3-019",
    "wc-bio11-pgad-v3-024",
-   "wc-bio11-pgad-v3-053",
-   "wc-bio11-pgad-v3-067",
-   "wc-bio11-pgad-v3-083",
-   "wc-bio11-pgad-v3-094",
-   "wc-bio11-pgad-v3-004",
-   "wc-bio11-pgad-v3-014",
-   "wc-bio11-pgad-v3-084"
+   "wc-bio11-pgad-v3-094"
   ],
   "unresolved": {
-   "wc-bio11-pgad-v3-002": [
+   "wc-bio11-pgad-v3-001": [
     "text family again"
-   ],
-   "wc-bio11-pgad-v3-003": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-005": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-006": [
-    "label (329.09375, 277.94, 380.90625, 294.06) overlaps label (345.265625, 282.7, 460.0, 301.3)",
-    "label (424.0546875, 277.94, 475.9453125, 294.06) overlaps label (345.265625, 282.7, 460.0, 301.3)"
-   ],
-   "wc-bio11-pgad-v3-007": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-010": [
-    "judge: Primordial cell bar is missing or invisible; only mature cell bar is shown."
-   ],
-   "wc-bio11-pgad-v3-012": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-013": [
-    "judge: Meristematic cells lack large vacuoles and chloroplasts; diagram incorrectly labels a large vacuole."
-   ],
-   "wc-bio11-pgad-v3-015": [
-    "judge: Diagram shows a generic plant cell rather than the specific maturation phase and secondary cell wall thickening."
-   ],
-   "wc-bio11-pgad-v3-017": [
-    "curve '1.5*x+2' uses 1.5 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-018": [
-    "curve '2*x+5' uses 5 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-020": [
-    "label (383, 97, 428, 111) touches a line"
-   ],
-   "wc-bio11-pgad-v3-021": [
-    "curve '2*exp(0.4*x)' uses 0.4 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-022": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-023": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-025": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-026": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-027": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-028": [
-    "judge: Diagram shows a generic plant cell structure instead of positional control of cell fate."
-   ],
-   "wc-bio11-pgad-v3-031": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-032": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-033": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-034": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-036": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-038": [
-    "curve '10+80*exp(-(x-5)**2)' uses 10 - not in the card's text (plot the card's own equation)",
-    "curve '10+80*exp(-(x-5)**2)' uses 80 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-039": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-040": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-041": [
-    "label (302.923828125, 277.94, 407.076171875, 294.06) overlaps label (337.82421875, 282.7, 460.0, 301.3)",
-    "label (308.15625, 277.94, 401.84375, 294.06) overlaps label (337.82421875, 282.7, 460.0, 301.3)"
-   ],
-   "wc-bio11-pgad-v3-042": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-043": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-044": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-046": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-047": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-049": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-050": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-051": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-052": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-055": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-057": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-058": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-059": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-060": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-061": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-062": [
-    "curve '2+6*exp(-(x-7)**2/0.8)' uses 6 - not in the card's text (plot the card's own equation)",
-    "curve '2+6*exp(-(x-7)**2/0.8)' uses 7 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-063": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-064": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-065": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-066": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-068": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-069": [
-    "curve '10 + 80/(1+exp(-4*(x-2.5)))' uses 10 - not in the card's text (plot the card's own equation)",
-    "curve '10 + 80/(1+exp(-4*(x-2.5)))' uses 80 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-070": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-071": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-073": [
-    "judge: Diagram shows an energy pyramid (10% law) instead of ethylene plant growth regulator."
-   ],
-   "wc-bio11-pgad-v3-074": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-076": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-077": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-078": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-079": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-080": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-085": [
-    "curve '-2*exp(-0.5*(x-5)**2)' uses 0.5 - not in the card's text (plot the card's own equation)",
-    "curve '-2*exp(-0.5*(x-5)**2)' uses 5 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-086": [
-    "label (431.80859375, 277.94, 468.19140625, 294.06) overlaps label (408.9375, 282.7, 460.0, 301.3)",
-    "label (76.0, 6.699999999999999, 208.796875, 25.3) overlaps label (169.98828125, 11.18, 310.01171875, 24.82)"
-   ],
-   "wc-bio11-pgad-v3-088": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-089": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-092": [
-    "curve '5*exp(-0.2*(x-2)**2)' uses 5 - not in the card's text (plot the card's own equation)",
-    "curve '5*exp(-0.2*(x-2)**2)' uses 0.2 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-093": [
-    "judge: Incorrect biological analogy using a mechanical spring for turgor pressure cell extension."
-   ],
-   "wc-bio11-pgad-pyq-001": [
-    "text family again"
-   ],
-   "wc-bio11-pgad-v3-096": [
-    "curve 'log(x+1)+5' uses 5 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio11-pgad-v3-097": [
-    "unknown family None"
-   ],
-   "wc-bio11-pgad-v3-098": [
-    "unknown family None",
-    "figure shows 55 ('Final: 55 cm²') - not in the card's text"
-   ],
-   "wc-bio11-pgad-v3-099": [
-    "unknown family None"
    ]
   },
   "stopped": null

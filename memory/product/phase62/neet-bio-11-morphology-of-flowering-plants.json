@@ -3593,54 +3593,16 @@
    "caption": "Swollen pulvinus at the leaf base"
   },
   "wc-bio11-mofp-v3-016": {
-   "family": "tree",
-   "nodes": [
-    {
-     "id": "lam",
-     "label": "Lamina"
-    },
-    {
-     "id": "mid",
-     "label": "Midrib"
-    },
-    {
-     "id": "vn",
-     "label": "Veins"
-    },
-    {
-     "id": "vl",
-     "label": "Veinlets"
-    }
-   ],
-   "edges": [
-    {
-     "from": "lam",
-     "to": "mid"
-    },
-    {
-     "from": "mid",
-     "to": "vn"
-    },
-    {
-     "from": "vn",
-     "to": "vl"
-    }
-   ],
-   "caption": "Vascular framework within the leaf lamina"
+   "family": "venation",
+   "type": "reticulate"
   },
   "wc-bio11-mofp-v3-017": {
-   "family": "flow",
-   "steps": [
-    "Reticulate Venation in Dicotyledons",
-    "Veinlets form a complex network within the leaf lamina"
-   ]
+   "family": "venation",
+   "type": "reticulate"
   },
   "wc-bio11-mofp-v3-018": {
-   "family": "flow",
-   "steps": [
-    "Parallel Venation in Monocotyledons",
-    "rule generally applies to the entire Monocotyledonae class"
-   ]
+   "family": "venation",
+   "type": "parallel"
   },
   "wc-bio11-mofp-v3-019": {
    "family": "photo"
@@ -3655,10 +3617,8 @@
    "family": "photo"
   },
   "wc-bio11-mofp-v3-023": {
-   "family": "compare",
-   "left": "Racemose (Acropetal)",
-   "right": "Cymose (Basipetal)",
-   "caption": "Comparison of Racemose and Cymose growth patterns"
+   "family": "inflor",
+   "type": "both"
   },
   "wc-bio11-mofp-v3-024": {
    "family": "photo"
@@ -3834,22 +3794,14 @@
    "caption": "Carpel Fusion States"
   },
   "wc-bio11-mofp-v3-046": {
-   "family": "tree",
-   "root": "Placentation",
-   "children": [
-    "Marginal",
-    "Axile",
-    "Parietal",
-    "Free Central",
-    "Basal"
-   ],
-   "caption": "Classification of Placentation"
+   "family": "placent",
+   "type": "axile"
   },
   "wc-bio11-mofp-v3-047": {
-   "family": "compare",
-   "left": "Axile (Septa present)",
-   "right": "Free Central (No septa)",
-   "caption": "Comparison of Central Placentations"
+   "family": "placent",
+   "type": "all",
+   "note": "Five Key Types of Placentation",
+   "seed": 2
   },
   "wc-bio11-mofp-v3-048": {
    "family": "flow",
@@ -3961,26 +3913,35 @@
    "caption": "Comparison of cotyledon types in flowering plants"
   },
   "wc-bio11-mofp-v3-057": {
-   "family": "compare",
-   "labels": [
+   "family": "ctable",
+   "title": "Floral Symbols",
+   "columns": [
     "Symbol",
-    "Whorl Name"
+    "Meaning"
    ],
-   "left": [
-    "K",
-    "C",
-    "P",
-    "A",
-    "G"
+   "rows": [
+    [
+     "K",
+     "Calyx"
+    ],
+    [
+     "C",
+     "Corolla"
+    ],
+    [
+     "P",
+     "Perianth"
+    ],
+    [
+     "A",
+     "Androecium"
+    ],
+    [
+     "G",
+     "Gynoecium"
+    ]
    ],
-   "right": [
-    "Calyx",
-    "Corolla",
-    "Perianth",
-    "Androecium",
-    "Gynoecium"
-   ],
-   "caption": "Standard symbols for floral whorls"
+   "mark": "min"
   },
   "wc-bio11-mofp-v3-058": {
    "family": "compare",
@@ -4162,30 +4123,35 @@
   "wc-bio11-mofp-v3-184": {
    "family": "graph",
    "x": {
-    "label": "Height (cm)",
-    "min": 0,
-    "max": 30
-   },
-   "y": {
-    "label": "Leaf Number",
+    "label": "Stem Node",
     "min": 0,
     "max": 4
    },
+   "y": {
+    "label": "Height (cm)",
+    "min": 0,
+    "max": 40
+   },
    "points": [
     {
-     "x": 0,
-     "y": 1,
-     "label": "Node 1"
+     "x": 1,
+     "y": 0,
+     "label": "Node 1 (Left)"
     },
     {
-     "x": 10,
-     "y": 2,
-     "label": "Node 2"
+     "x": 2,
+     "y": 10,
+     "label": "Node 2 (Right)"
     },
     {
-     "x": 20,
-     "y": 3,
-     "label": "Node 3"
+     "x": 3,
+     "y": 20,
+     "label": "Node 3 (Left)"
+    },
+    {
+     "x": 4,
+     "y": 30,
+     "label": "Node 4 (Right)"
     }
    ]
   },
@@ -4218,138 +4184,384 @@
   "wc-bio11-mofp-v3-186": {
    "family": "graph",
    "x": {
+    "label": "Shaded side Auxin",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
     "label": "Elongation (%)",
     "min": 0,
     "max": 15
    },
-   "y": {
-    "label": "Side",
-    "min": 0,
-    "max": 2
-   },
-   "bars": [
+   "points": [
     {
-     "x": 5,
-     "y": 1,
-     "label": "Sunny"
+     "x": 1,
+     "y": 5,
+     "label": "Sunny (5%)"
     },
     {
-     "x": 10,
-     "y": 2,
-     "label": "Shaded"
+     "x": 2,
+     "y": 10,
+     "label": "Shaded (10%)"
+    }
+   ],
+   "curves": [
+    {
+     "fn": "5*x",
+     "label": "growth ∝ auxin"
     }
    ]
   },
   "wc-bio11-mofp-v3-187": {
    "family": "graph",
    "x": {
-    "label": "Nodes",
-    "min": 0,
+    "label": "Node Number",
+    "min": 1,
     "max": 10
    },
    "y": {
-    "label": "Height (cm)",
+    "label": "Stem Height (cm)",
     "min": 0,
     "max": 20
    },
-   "curves": [
-    {
-     "fn": "2*(x-1)",
-     "label": "L = 2(n-1)"
-    }
-   ],
    "points": [
+    {
+     "x": 1,
+     "y": 0,
+     "label": "L1"
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "label": "L2"
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "label": "L3"
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "label": "L4"
+    },
+    {
+     "x": 5,
+     "y": 8,
+     "label": "L5"
+    },
+    {
+     "x": 6,
+     "y": 10,
+     "label": "L6"
+    },
+    {
+     "x": 7,
+     "y": 12,
+     "label": "L7"
+    },
+    {
+     "x": 8,
+     "y": 14,
+     "label": "L8"
+    },
+    {
+     "x": 9,
+     "y": 16,
+     "label": "L9"
+    },
     {
      "x": 10,
      "y": 18,
-     "label": "China Rose"
+     "label": "L10"
     }
    ]
+  },
+  "wc-bio11-mofp-v3-097": {
+   "family": "placent",
+   "type": "marginal",
+   "note": "Unilocular ovary: Single internal chamber",
+   "seed": 17
+  },
+  "wc-bio11-mofp-v3-100": {
+   "family": "aestiv",
+   "type": "vexillary",
+   "example": "Pea"
+  },
+  "wc-bio11-mofp-v3-104": {
+   "family": "aestiv",
+   "type": "valvate",
+   "example": "Calotropis"
+  },
+  "wc-bio11-mofp-v3-120": {
+   "family": "ctable",
+   "title": "Pisum sativum Leaf Organs",
+   "columns": [
+    "Organ",
+    "Morphology",
+    "Surface Area"
+   ],
+   "rows": [
+    [
+     "Leaflet",
+     "Ovate",
+     "3 cm²"
+    ],
+    [
+     "Stipule",
+     "Foliaceous",
+     "4 cm²"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-mofp-v3-132": {
+   "family": "floral",
+   "formula": "% ⚥ K(5) C1+2+(2) A(9)+1 G1",
+   "symmetry": "zygomorphic",
+   "sex": "bisexual",
+   "epipetalous": false,
+   "ovary": "superior",
+   "placentation": "marginal",
+   "family_name": "Fabaceae"
+  },
+  "wc-bio11-mofp-v3-134": {
+   "family": "ctable",
+   "title": "Fabaceae Oil Seeds",
+   "columns": [
+    "Crop",
+    "Part Used",
+    "By-product"
+   ],
+   "rows": [
+    [
+     "Soyabean",
+     "Seed (Oil)",
+     "Meal (Protein)"
+    ],
+    [
+     "Groundnut",
+     "Seed (Oil)",
+     "Oil cake"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-mofp-v3-146": {
+   "family": "floral",
+   "formula": "Br ⊕ ⚥ P(3+3) A3+3 G(3)",
+   "symmetry": "actinomorphic",
+   "sex": "bisexual",
+   "epipetalous": true,
+   "ovary": "superior",
+   "placentation": "axile",
+   "family_name": "Liliaceae"
+  },
+  "wc-bio11-mofp-v3-147": {
+   "family": "floral",
+   "formula": "⊕ ⚥ K(5) C(5) A5 G(2)",
+   "symmetry": "actinomorphic",
+   "sex": "bisexual",
+   "epipetalous": true,
+   "ovary": "superior",
+   "placentation": "axile",
+   "family_name": "Solanaceae"
+  },
+  "wc-bio11-mofp-v3-160": {
+   "family": "floral",
+   "formula": "⊕ ⚥ K2+2 C4 A2+4 G(2)",
+   "symmetry": "actinomorphic",
+   "sex": "bisexual",
+   "epipetalous": false,
+   "ovary": "superior",
+   "placentation": "parietal",
+   "family_name": "Brassicaceae"
+  },
+  "wc-bio11-mofp-v3-179": {
+   "family": "phyllo",
+   "type": "opposite",
+   "example": "Calotropis"
+  },
+  "wc-bio11-mofp-v3-099": {
+   "family": "placent",
+   "type": "free central",
+   "note": "Dianthus: unilocular ovary",
+   "seed": 12
+  },
+  "wc-bio11-mofp-v3-102": {
+   "family": "ctable",
+   "title": "Stamen Attachment Types",
+   "columns": [
+    "Type",
+    "Attachment Point",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Basifixed",
+     "Base of anther",
+     "Brassica"
+    ],
+    [
+     "Adnate",
+     "Along the length",
+     "Magnolia"
+    ],
+    [
+     "Dorsifixed",
+     "Back of anther",
+     "Passion flower"
+    ],
+    [
+     "Versatile",
+     "Central pivot",
+     "Grasses"
+    ]
+   ]
+  },
+  "wc-bio11-mofp-v3-130": {
+   "family": "aestiv",
+   "type": "vexillary",
+   "example": "Pea (Fabaceae)"
+  },
+  "wc-bio11-mofp-v3-154": {
+   "family": "ctable",
+   "title": "Solanaceae Economics",
+   "columns": [
+    "Category",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Food",
+     "Potato"
+    ],
+    [
+     "Spice",
+     "Chilli"
+    ],
+    [
+     "Medicine",
+     "Ashwagandha"
+    ],
+    [
+     "Fumigatory",
+     "Tobacco"
+    ],
+    [
+     "Ornamental",
+     "Petunia"
+    ]
+   ]
+  },
+  "wc-bio11-mofp-v3-167": {
+   "family": "ctable",
+   "title": "Floral Appendages",
+   "columns": [
+    "Type",
+    "Multiple",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Trimerous",
+     "3n",
+     "Lily"
+    ],
+    [
+     "Tetramerous",
+     "4n",
+     "Mustard"
+    ],
+    [
+     "Pentamerous",
+     "5n",
+     "Solanum"
+    ]
+   ],
+   "mark": "max"
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-mofp-v3-152",
-   "wc-bio11-mofp-v3-184",
-   "wc-bio11-mofp-v3-185",
+   "wc-bio11-mofp-v3-017",
+   "wc-bio11-mofp-v3-057",
+   "wc-bio11-mofp-v3-102",
+   "wc-bio11-mofp-v3-130",
    "wc-bio11-mofp-v3-186",
-   "wc-bio11-mofp-v3-187"
+   "wc-bio11-mofp-v3-154",
+   "wc-bio11-mofp-v3-167"
   ],
   "unresolved": {
    "wc-bio11-mofp-v3-001": [
-    "judge: Diagram shows a plant cell instead of direct radicle elongation and primary root formation."
+    "no spec"
    ],
    "wc-bio11-mofp-v3-004": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-005": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-007": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-008": [
-    "judge: Diagram shows cell division/mitosis stages, but card is about the root meristematic region."
+    "no spec"
    ],
    "wc-bio11-mofp-v3-009": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-010": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-011": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-014": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-015": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-016": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-017": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-018": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-023": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-mofp-v3-026": [
-    "text family again"
+    "figure shows 4 ('⊕ ⚥ K2+2 C4 A2+4 G(2)') - not in the card's text",
+    "floral: 'K2+2' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-027": [
-    "text family again"
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(1)') - not in the card's text",
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(1)') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-029": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-031": [
-    "text family again"
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(3)') - not in the card's text",
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(3)') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-033": [
-    "text family again"
+    "floral symmetry must be actinomorphic | zygomorphic",
+    "figure shows 3 ('⚥ K3 C3 A1 G(3)') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-034": [
-    "text family again"
+    "figure shows 4 ('⊕ ⚥ K2+2 C4 A2+4 G(2)') - not in the card's text",
+    "floral: 'K2+2' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-035": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-036": [
-    "text family again"
+    "judge: Text on the right is cut off at the edge."
    ],
    "wc-bio11-mofp-v3-039": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-040": [
-    "text family again"
+    "figure shows 5 ('% ⚥ K(5) C1+2+(2) A(9)+1 G1') - not in the card's text",
+    "figure shows 9 ('% ⚥ K(5) C1+2+(2) A(9)+1 G1') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-041": [
-    "text family again"
+    "floral: 'K(5)' is not the card's formula",
+    "floral: 'C(5)' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-042": [
     "text family again"
@@ -4361,12 +4573,6 @@
     "text family again"
    ],
    "wc-bio11-mofp-v3-045": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-046": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-047": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-048": [
@@ -4385,7 +4591,7 @@
     "text family again"
    ],
    "wc-bio11-mofp-v3-054": [
-    "judge: Diagram shows meiosis DNA content graph, which mismatches the card about non-endospermous seeds."
+    "text family again"
    ],
    "wc-bio11-mofp-v3-055": [
     "text family again"
@@ -4393,20 +4599,20 @@
    "wc-bio11-mofp-v3-056": [
     "text family again"
    ],
-   "wc-bio11-mofp-v3-057": [
-    "text family again"
-   ],
    "wc-bio11-mofp-v3-058": [
-    "text family again"
+    "floral: the formula does not parse (K/C/P/A/G with counts; brackets = fused)",
+    "floral symmetry must be actinomorphic | zygomorphic"
    ],
    "wc-bio11-mofp-v3-059": [
-    "text family again"
+    "figure shows 4 ('⊕ ⚥ K2+2 C4 A2+4 G(2)') - not in the card's text",
+    "floral: 'K2+2' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-060": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-061": [
-    "text family again"
+    "floral: 'K(5)' is not the card's formula",
+    "floral: 'C(5)' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-063": [
     "text family again"
@@ -4418,55 +4624,52 @@
     "text family again"
    ],
    "wc-bio11-mofp-v3-066": [
-    "judge: Diagram shows guard cells instead of pneumatophores as specified by the card."
+    "text family again"
    ],
    "wc-bio11-mofp-v3-067": [
-    "judge: Diagram shows stomatal guard cells instead of storage roots."
+    "text family again"
    ],
    "wc-bio11-mofp-v3-068": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-069": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-070": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-074": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-075": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-078": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-079": [
-    "no spec"
-   ],
-   "wc-bio11-mofp-v3-080": [
-    "no spec"
+    "label (203.65234375, 16.7, 276.34765625, 35.3) overlaps label (118.724609375, 11.18, 361.275390625, 24.82)"
    ],
    "wc-bio11-mofp-v3-081": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-083": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-086": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-087": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-089": [
-    "text family again"
+    "label (355.09895833333337, 277.94, 443.56770833333337, 294.06) overlaps label (356.27734375, 282.7, 460.0, 301.3)"
    ],
    "wc-bio11-mofp-v3-092": [
-    "text family again"
+    "judge: The diagram incorrectly plots lobes vs pollen sacs instead of showing anatomical cross-section."
    ],
    "wc-bio11-mofp-v3-093": [
-    "text family again"
+    "judge: Irrelevant generic bar chart; card describes dithecous anther structure and pollen sacs."
    ],
    "wc-bio11-mofp-v3-094": [
     "text family again"
@@ -4474,50 +4677,41 @@
    "wc-bio11-mofp-v3-095": [
     "text family again"
    ],
-   "wc-bio11-mofp-v3-097": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-099": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-100": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-102": [
-    "text family again"
-   ],
    "wc-bio11-mofp-v3-103": [
     "text family again"
    ],
-   "wc-bio11-mofp-v3-104": [
-    "text family again"
-   ],
    "wc-bio11-mofp-v3-105": [
-    "text family again"
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A(∞) G(2)') - not in the card's text",
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A(∞) G(2)') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-106": [
-    "text family again"
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G_(2)') - not in the card's text",
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G_(2)') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-107": [
-    "text family again"
+    "label (208.431640625, 16.7, 271.568359375, 35.3) overlaps label (128.95703125, 11.18, 351.04296875, 24.82)"
    ],
    "wc-bio11-mofp-v3-110": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-111": [
-    "text family again"
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(2)') - not in the card's text",
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(2)') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-112": [
-    "text family again"
+    "figure shows 3 ('⊕ ⚥ K(5) C(5) A(5) G(3)') - not in the card's text",
+    "floral: 'K(5)' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-113": [
-    "text family again"
+    "figure shows 5 ('⊕ ♂ K(5) C(5) A(5) G0') - not in the card's text",
+    "figure shows 5 ('⊕ ♂ K(5) C(5) A(5) G0') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-114": [
-    "text family again"
+    "judge: The diagram is cut off at the bottom and misses Polyadelphous type."
    ],
    "wc-bio11-mofp-v3-115": [
-    "text family again"
+    "figure shows 5 ('% ⚥ K(5) C(5) A(5) G(2)') - not in the card's text",
+    "figure shows 5 ('% ⚥ K(5) C(5) A(5) G(2)') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-117": [
     "text family again"
@@ -4525,80 +4719,62 @@
    "wc-bio11-mofp-v3-119": [
     "text family again"
    ],
-   "wc-bio11-mofp-v3-120": [
-    "text family again"
-   ],
    "wc-bio11-mofp-v3-121": [
-    "text family again"
+    "label (208.431640625, 16.7, 271.568359375, 35.3) overlaps label (137.3828125, 11.18, 342.6171875, 24.82)"
    ],
    "wc-bio11-mofp-v3-122": [
-    "text family again"
+    "floral: 'P(3+3)' is not the card's formula",
+    "floral: 'A3+3' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-124": [
-    "text family again"
+    "floral: 'K(5)' is not the card's formula",
+    "floral: 'C(5)' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-125": [
-    "text family again"
+    "floral: 'K(5)' is not the card's formula",
+    "floral: 'C1+2+(2)' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-126": [
-    "text family again"
+    "judge: Shows generic axile placentation examples instead of Asphodelus specifics."
    ],
    "wc-bio11-mofp-v3-128": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-129": [
-    "no spec"
-   ],
-   "wc-bio11-mofp-v3-130": [
-    "no spec"
-   ],
-   "wc-bio11-mofp-v3-132": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-133": [
-    "no spec"
-   ],
-   "wc-bio11-mofp-v3-134": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-136": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-137": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-mofp-v3-140": [
-    "no spec"
+    "floral: 'A5' is not the card's formula",
+    "floral: 'G(2)' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-145": [
-    "no spec"
-   ],
-   "wc-bio11-mofp-v3-146": [
-    "no spec"
-   ],
-   "wc-bio11-mofp-v3-147": [
-    "text family again"
+    "floral: 'G(3)' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-148": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-154": [
-    "text family again"
+    "judge: Diagram shows trilocular axile placentation instead of bicarpellary with false septum making four chambers."
    ],
    "wc-bio11-mofp-v3-157": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-158": [
-    "text family again"
+    "floral: 'K2+2' is not the card's formula",
+    "floral: 'C4' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-159": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-160": [
-    "text family again"
+    "floral: 'C(5)' is not the card's formula",
+    "floral: 'A5' is not the card's formula"
    ],
    "wc-bio11-mofp-v3-161": [
-    "judge: Diagram shows embryo sac anatomy instead of monocot seed structure with single cotyledon/scutellum."
+    "text family again"
    ],
    "wc-bio11-mofp-v3-162": [
     "text family again"
@@ -4610,17 +4786,13 @@
     "text family again"
    ],
    "wc-bio11-mofp-v3-165": [
-    "judge: Diagram shows embryo sac/female gametophyte instead of monocot embryo and scutellum."
+    "text family again"
    ],
    "wc-bio11-mofp-v3-166": [
     "text family again"
    ],
-   "wc-bio11-mofp-v3-167": [
-    "label (192.154296875, 277.94, 327.845703125, 294.06) overlaps label (281.1966145833333, 277.94, 365.4700520833333, 294.06)",
-    "label (192.154296875, 277.94, 327.845703125, 294.06) overlaps label (299.87109375, 282.7, 460.0, 301.3)"
-   ],
    "wc-bio11-mofp-v3-170": [
-    "text family again"
+    "judge: Diagram shows aestivation types (Twisted), which is a different card topic, and text is cut off."
    ],
    "wc-bio11-mofp-v3-171": [
     "text family again"
@@ -4635,37 +4807,39 @@
     "text family again"
    ],
    "wc-bio11-mofp-v3-175": [
-    "curve '2*exp(-0.277*x)' uses 0.277 - not in the card's text (plot the card's own equation)"
+    "judge: The diagram introduces an arbitrary curve not specified in the card text or example."
    ],
    "wc-bio11-mofp-v3-176": [
-    "text family again"
+    "label (200.087890625, 8.7, 279.912109375, 27.3) overlaps label (114.068359375, 11.18, 365.931640625, 24.82)"
    ],
    "wc-bio11-mofp-v3-177": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-v3-179": [
-    "label (266, 125, 408, 143) touches a line"
+    "label (199.61328125, 16.7, 280.38671875, 35.3) overlaps label (131.990234375, 11.18, 348.009765625, 24.82)"
    ],
    "wc-bio11-mofp-v3-181": [
-    "text family again"
+    "label (200.087890625, 8.7, 279.912109375, 27.3) overlaps label (146.408203125, 11.18, 333.591796875, 24.82)"
    ],
    "wc-bio11-mofp-v3-182": [
-    "text family again"
+    "floral: a bisexual flower has both A and G",
+    "figure shows 5 ('% ⚥ K(5) C(5) A5 G̅') - not in the card's text"
    ],
    "wc-bio11-mofp-v3-183": [
     "text family again"
+   ],
+   "wc-bio11-mofp-v3-185": [
+    "judge: The velocity value 1 m/min conflicts with the card example of 1 to 60 meters per hour."
    ],
    "wc-bio11-mofp-v3-188": [
     "text family again"
    ],
    "wc-bio11-mofp-v3-189": [
-    "text family again"
+    "cctime phases are G1, S, G2, M in that order",
+    "cctime: Maturation = 14 h is not on the card"
    ],
    "wc-bio11-mofp-pyq-001": [
     "text family again"
    ],
    "wc-bio11-mofp-pyq-002": [
-    "text family again"
+    "label (199.61328125, 16.7, 280.38671875, 35.3) overlaps label (125.484375, 11.18, 354.515625, 24.82)"
    ],
    "wc-bio11-mofp-pyq-003": [
     "text family again"
@@ -4680,15 +4854,10 @@
     "text family again"
    ],
    "wc-bio11-mofp-pyq-007": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-pyq-008": [
-    "text family again"
+    "figure shows 5 ('% ⚥ K(5) C(5) A(5) G(2)') - not in the card's text",
+    "figure shows 5 ('% ⚥ K(5) C(5) A(5) G(2)') - not in the card's text"
    ],
    "wc-bio11-mofp-pyq-009": [
-    "text family again"
-   ],
-   "wc-bio11-mofp-pyq-010": [
     "text family again"
    ]
   },

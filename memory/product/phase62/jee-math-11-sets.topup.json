@@ -1,0 +1,323 @@
+{
+ "plan": {
+  "s09": [],
+  "s08": [
+   "Union example: If A = {2, 4, 6, 8} and B = {6, 8, 10, 12}, then A ∪ B = {2, 4, 6, 8, 10, 12}.",
+   "If set B is a subset of A, then their union A ∪ B equals A.",
+   "Difference A – B: If A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8}, A – B = {1, 3, 5}.",
+   "Asymmetric difference: V = {a, e, i, o, u}, B = {a, i, k, u} gives V – B = {e, o}, B – V = {k}.",
+   "Define set A as the collection of multiples of 3: {3, 6, 9, 12, 15, 18, 21}.",
+   "Define set C as even integers from 2 to 16: {2, 4, 6, 8, 10, 12, 14, 16}."
+  ],
+  "s06": [
+   "The set { a, e } is a subset of all vowels in the English alphabet."
+  ],
+  "s05": [],
+  "s04": [
+   "Equality: The set of prime numbers < 6 and prime factors of 30 are both {2, 3, 5}.",
+   "The set D = {x : x^2 = 25} contains the two elements {–5, 5}.",
+   "The set of roots for x^2 – 3x + 2 = 0 is {1, 2}."
+  ],
+  "s03": [],
+  "s01": [
+   "Well-defined collection: The set of all questions in NCERT Class XI Chapter 1.",
+   "Set C = {x : x is an integer, x^2 ≤ 4} consists of {–2, –1, 0, 1, 2}.",
+   "Set F contains English consonants preceding k: {b, c, d, f, g, h, j}."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s08",
+   "ideas": 6,
+   "cards": 3
+  },
+  {
+   "sub": "s06",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 3
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Union of Sets: The Combined Collection A ∪ B",
+   "why": [
+    "copied 12+ words from NCERT: let a 2 4 6 8 and b 6 8 10 12"
+   ]
+  },
+  {
+   "title": "Union of a Set and its Subset: A ∪ B = A",
+   "why": [
+    "copied 12+ words from NCERT: let a a e i o u and b a i u"
+   ]
+  },
+  {
+   "title": "Asymmetry of Set Difference: A – B ≠ B – A",
+   "why": [
+    "formula is not an equation",
+    "copied 12+ words from NCERT: let v a e i o u and b a i k"
+   ]
+  },
+  {
+   "title": "Universal Sets and Subset Relationships",
+   "why": [
+    "core 128 words",
+    "core 128 words (90-120)",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Set Difference A – B: Elements Exclusive to A",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section 1.9 is Venn Diagrams; Operations on Sets (including Difference) is Section 1.10."
+   ]
+  },
+  {
+   "title": "Multiples as Sets: Defining Set A",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Set-builder representation belongs to Section 1.2 (Sets and their Representations), not Section 1.9."
+   ]
+  },
+  {
+   "title": "Even Integer Sets: Defining Set C",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Set-builder representation belongs to Section 1.2 (Sets and their Representations), not Section 1.9."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "copied 12+ words from NCERT: let a 2 4 6 8 and b 6 8 10 12",
+  "copied 12+ words from NCERT: let a a e i o u and b a i u",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: let v a e i o u and b a i k",
+  "core 128 words",
+  "core 128 words (90-120)",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 7,
+  "agreed": 4,
+  "disputed": 3,
+  "card_wrong": 0,
+  "verifier_wrong": 3,
+  "changed": 0,
+  "dropped": 3,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Set Difference A – B: Elements Exclusive to A",
+    "issues": [
+     "fact: Section 1.9 is Venn Diagrams; Operations on Sets is Section 1.10 in NCERT XI."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference for set operations is incorrect; Venn diagrams is 1.9, operations is 1.4 in the Class XI text.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section 1.9 is Venn Diagrams; Operations on Sets (including Difference) is Section 1.10."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Multiples as Sets: Defining Set A",
+    "issues": [
+     "fact: Defining a set belongs to Section 1.2; Section 1.9 is Venn Diagrams.",
+     "fact: Defining a set by property is not an 'Operation on Sets' (Union, Intersection, Difference)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card cites the Operations on Sets section for a topic about defining sets by property, which belongs to Section 1.2 (Methods of representing a set).",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Set-builder representation belongs to Section 1.2 (Sets and their Representations), not Section 1.9."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Even Integer Sets: Defining Set C",
+    "issues": [
+     "fact: Defining a set belongs to Section 1.2; Section 1.9 is Venn Diagrams.",
+     "fact: Defining a set by property is not an 'Operation on Sets' (Union, Intersection, Difference)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card cites the Operations on Sets section for a topic about defining sets by property, which belongs to Section 1.2 (Methods of representing a set).",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Set-builder representation belongs to Section 1.2 (Sets and their Representations), not Section 1.9."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "Definition of Equal Sets: A = B",
+  "Well-defined Collection: The Concept of a Set"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Set-Builder to Roster: Solving x² ≤ 4",
+   "key": "kit/3ea6225c77aa5291.webp",
+   "pass": true,
+   "why": "Accurately represents x^2 <= 4 inequality on a number line with correct interval notation.",
+   "round": 1
+  },
+  {
+   "title": "Finite Sets and Specific Property Listing",
+   "key": "kit/a6a2db02e16ee42d.webp",
+   "pass": false,
+   "why": "Diagram shows a mapping bijection between numbers and letters, not the finite set of consonants.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 2,
+  "template_planned": 1,
+  "first_pass_ok": 1,
+  "rate": 1.0,
+  "photo_planned": 0,
+  "concept_planned": 1
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 1,
+ "import": {
+  "checked": 2,
+  "imported": 2,
+  "added": 2,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-set-v3-121",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Set-Builder to Roster: Solving x² ≤ 4",
+   "gist": "Roster form lists all distinct elements inside braces, while Set-Builder form describes the common property they share.",
+   "core": "Sets can be written in two ways. Roster form lists every member explicitly, separated by commas, such as {1, 2, 3}. Set-builder form uses a variable and a rule, such as {x : x is a natural number less than 4}. In roster form, the order of listing does not matter, and elements are typically not repeated. When converting the set {x : x is an integer, x² ≤ 4} to roster form, we find all integers whose square does not exceed 4. These are -2, -1, 0, 1, and 2. This represents a finite discrete collection mapped onto the integer line.",
+   "formula": "x^2 \\leq 4 \\implies -2 \\leq x \\leq 2",
+   "example": "To write C = {x : x is an integer, x² ≤ 4} in roster form: (-2)²=4, (-1)²=1, 0²=0, 1²=1, 2²=4. Integers like 3 or -3 fail since 9 > 4. Thus, C = {-2, -1, 0, 1, 2}. Check: All 5 elements satisfy the inequality and are integers.",
+   "shortcut": "In roster form, remember: {S, C, H, O, L} is the same as {L, O, H, C, S}. Order is irrelevant.",
+   "insight": "Set-builder form is like a recipe; roster form is the finished meal on the table.",
+   "trap": "Forgetting negative integers when a condition involves x². If x² ≤ 4 and x is an integer, -1 and -2 must be included.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/3ea6225c77aa5291.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "numline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "numline",
+     "intervals": [
+      [
+       -2,
+       2,
+       "[]"
+      ]
+     ],
+     "inequality": "-2 ≤ x ≤ 2",
+     "caption": "Representation of x² ≤ 4 on a number line"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-set-v3-122",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-sets",
+   "subtopic_id": "jee-math-11-sets-s01",
+   "title": "Finite Sets and Specific Property Listing",
+   "gist": "A set is finite if it contains a definite number of elements; roster form is used to list specific members like consonants.",
+   "core": "A set is called finite if it is empty or consists of a definite number of elements that can be counted. For instance, the set of English consonants preceding the letter 'k' is finite. To represent this set F, we list all letters from 'a' to 'j' and exclude the vowels {a, e, i}. This leaves {b, c, d, f, g, h, j}. In roster form, we ensure every element is distinct. If the counting never terminates, such as the set of all natural numbers {1, 2, 3, ...}, the set is infinite. Standard sets like N, Z, and R are always infinite.",
+   "formula": "n(A) = k \\text{ (where } k \\in \\mathbb{W})",
+   "example": "Find set F = {x : x is a consonant preceding k}. Alphabet order: a(v), b(c), c(c), d(c), e(v), f(c), g(c), h(c), i(v), j(c). Elements: {b, c, d, f, g, h, j}. Number of elements n(F) = 7. Check: All are consonants and come before k.",
+   "shortcut": "When listing letters from a word in roster form, skip any letter that has already been written.",
+   "insight": "Infinite sets are often shown in roster form using three dots (...) to indicate the pattern continues forever.",
+   "trap": "Including 'a', 'e', or 'i' in a set of consonants. Always double-check if vowels are excluded by the definition.",
+   "ncert": "NCERT Mathematics XI, 1.2 Sets and their Representations",
+   "figure": {
+    "key": "kit/212d54d12ea869ef.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Finite Sets and Specific Property Listing",
+      "n(A) = k (where k ∈ mathbbW)",
+      "Standard sets like N, Z, and R are always infinite"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-set-v3-121": {
+   "family": "numline",
+   "intervals": [
+    [
+     -2,
+     2,
+     "[]"
+    ]
+   ],
+   "inequality": "-2 ≤ x ≤ 2",
+   "caption": "Representation of x² ≤ 4 on a number line"
+  },
+  "wc-math11-set-v3-122": {
+   "family": "flow",
+   "steps": [
+    "Finite Sets and Specific Property Listing",
+    "n(A) = k (where k ∈ mathbbW)",
+    "Standard sets like N, Z, and R are always infinite"
+   ]
+  }
+ }
+}

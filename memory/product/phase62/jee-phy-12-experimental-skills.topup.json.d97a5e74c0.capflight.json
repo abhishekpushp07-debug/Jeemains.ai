@@ -1,0 +1,169 @@
+{
+"specs": {
+"A 125 Ω protective resistance is required for diode IN 758 (15V supply, 10V VZ).": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "battery",
+"label": "15V",
+"side": "left"
+},
+{
+"type": "resistor",
+"label": "125 Ω",
+"side": "top"
+},
+{
+"type": "resistor",
+"label": "V_Z = 10V",
+"side": "right",
+"reverse": true
+}
+],
+"caption": "Zener diode series protective resistance circuit"
+},
+"The geometric relationship for a prism is given by r + r′ = A.": {
+"family": "optics",
+"element": "prism",
+"i": 45,
+"n": 1.5,
+"caption": "Prism geometric relationship: r + r' = A"
+},
+"Fig. E 13.2 illustrates refraction through a glass prism for various incidence angles.": {
+"family": "optics",
+"element": "prism",
+"i": 50,
+"n": 1.5,
+"caption": "Refraction through glass prism at incidence angle i"
+},
+"If adjacent face refraction angles are unequal, then A + δ ≠ i + e.": {
+"family": "optics",
+"element": "prism",
+"i": 30,
+"n": 1.5,
+"caption": "Prism refraction for unequal angles r and r'"
+},
+"In the R vs 1/θ graph, resistance R is plotted on the x-axis.": {
+"family": "graph",
+"x": {
+"label": "R (Ω)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "1/θ (div⁻¹)",
+"min": 0,
+"max": 0.1
+},
+"curves": [
+{
+"fn": "0.00015*x + 0.02",
+"label": "1/θ vs R"
+}
+],
+"caption": "Graph of inverse deflection 1/θ vs resistance R"
+},
+"Slide the rheostat to the extreme end initially for minimum current.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "cell",
+"label": "V",
+"side": "left"
+},
+{
+"type": "switch",
+"label": "K",
+"side": "bottom",
+"closed": true
+},
+{
+"type": "rheostat",
+"label": "Rh (max)",
+"side": "top"
+},
+{
+"type": "ammeter",
+"label": "A",
+"side": "right"
+}
+],
+"caption": "Rheostat set at extreme end for minimum current"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 12,
+"code_ok": 7,
+"judged_ok": 6,
+"ideas": 53,
+"template_coverage_after": 0.113
+},
+"why": {
+"Fig. E 1.4: Circuit with four resistances R1, R2, R3, R4 and 6V source.": "Source is not 6V, missing voltage value."
+},
+"figplan": {
+"Fig. A 8.1 (a) labels a standard two-terminal p-n junction Diode.": "photo:p-n junction diode",
+"Fig. A 8.1 (b) labels a Light Emitting Diode (LED).": "photo:LED",
+"Fig. A 8.1 (d) labels a multi-terminal Integrated Circuit (IC) chip.": "photo:IC chip",
+"Fig. A 8.1 (e) labels a standard two-terminal Resistor.": "photo:resistor",
+"Fig. A 8.3 displays the various physical shapes of different diodes.": "photo:diode shapes",
+"Table A 9.5 summarizes resistance value characteristics for n-p-n and p-n-p transistors.": "concept",
+"The microammeter used for Zener characteristics has a range of 0-100 µA.": "photo:microammeter",
+"A 125 Ω protective resistance is required for diode IN 758 (15V supply, 10V VZ).": "circuit",
+"Apparatus for p-n junction characteristics includes a 3Ω, 1/2W resistor.": "photo:resistor",
+"Fig. E 14.1 shows image I formation of point O within a glass slab.": "concept",
+"The maximum Δn ga from two observation sets is reported as experimental error.": "concept",
+"Move focusing screws in only one direction to avoid back-lash error.": "photo:microscope screws",
+"Do not alter lens focusing after the first reading (a1) for subsequent readings.": "photo:travelling microscope",
+"Lifting a coin in water demonstrates the difference between real and apparent depths.": "photo:coin in water",
+"A colourless slab becomes invisible when immersed in liquid of the same refractive index.": "photo:slab in liquid",
+"A mark rises most in flint glass as n flint > n crown > n water.": "concept",
+"The geometric relationship for a prism is given by r + r′ = A.": "optics",
+"Fig. E 13.2 illustrates refraction through a glass prism for various incidence angles.": "optics",
+"If adjacent face refraction angles are unequal, then A + δ ≠ i + e.": "optics",
+"In the R vs 1/θ graph, resistance R is plotted on the x-axis.": "graph",
+"To determine k, θ is plotted on y-axis and E/(R+G) on x-axis.": "graph",
+"The suggested range for converting the galvanometer to an ammeter is 0-3 A.": "photo:ammeter",
+"The suggested range for converting the galvanometer to a voltmeter is 0-30 V.": "photo:voltmeter",
+"Apparatus includes a ~10Ω wire and a 0-3V battery or two dry cells.": "photo:resistance wire cells",
+"Zero error is adjusted using the screw near the needle base with a screwdriver.": "photo:meter zero screw",
+"Slide the rheostat to the extreme end initially for minimum current.": "circuit",
+"The relative error in resistance calculation is ΔR/R = ΔV/V + ΔI/I.": "concept",
+"ΔV and ΔI represent the least counts of the voltmeter and milliammeter.": "photo:voltmeter ammeter",
+"Fig. E 1.3: Circuit for studying wire length effects using crocodile clips.": "concept",
+"Fig. E 1.4: Circuit with four resistances R1, R2, R3, R4 and 6V source.": "concept",
+"Wire AC is mounted on a wooden board equipped with a scale.": "photo:wire wooden board",
+"A DC source between A and C provides a constant potential drop.": "concept",
+"If deflection is one-sided, check all junctions for electrical continuity.": "concept",
+"Single position error in unknown resistance: ΔS1 = S1[Δl/l + Δl/(100-l)].": "concept",
+"Maximum error ΔS = ΔS1 + ΔS2, assuming the resistance box error ΔR=0.": "concept",
+"Galvanometer zero is adjusted using the screw driver slot below the scale.": "photo:galvanometer screw",
+"Sensitivity is checked by moving the jockey until a just-perceptible deflection occurs.": "concept",
+"The jockey position length l can be read with 0.1 cm precision.": "concept",
+"Fig. E 2.3 illustrates an example of a defective metre bridge scale.": "photo:defective scale",
+"Crocodile clips connect an electric bulb in gap E of the bridge.": "photo:crocodile clips",
+"Fig. E 2.4 displays the bridge connection of an electric bulb in gap E.": "meter_bridge",
+"Resistance changes with temperature are studied using mustard oil in a beaker.": "photo:oil bath setup",
+"The thermometer for the temperature-resistance study ranges from 0-300°C.": "photo:thermometer",
+"Fig. E 2.5 shows the setup for studying resistance change with temperature.": "photo:experimental setup",
+"Replace the calorimeter lid immediately after solid transfer to minimize heat loss.": "photo:calorimeter lid",
+"Fig. E 17.1 (a): Heating a suspended solid in a 250 mL beaker.": "photo:beaker heating",
+"Fig. E 17.1 (b): Transferring the hot solid and stirring the calorimeter mixture.": "photo:solid transfer",
+"t1 denotes the initial temperature of the water or liquid in the calorimeter.": "photo:thermometer",
+"Specific heat capacity is measured in J kg–1 °C–1 or J kg–1 K–1.": "concept",
+"Ensure the calorimeter is clean and dry before weighing its empty mass m1.": "photo:balance",
+"Take enough liquid to ensure the solid is completely submerged.": "photo:submerged solid",
+"In liquid specific heat experiments, a metallic cylinder of known heat capacity is used.": "photo:metal cylinder",
+"Suspend the solid at least 0.5 cm below the water surface while heating.": "photo:suspended solid",
+"The beaker liquid should boil for 5-10 minutes to properly heat the solid.": "photo:boiling water",
+"The two thermometers must have identical ranges and least counts.": "photo:two thermometers",
+"The solid must not react chemically with the liquid or water.": "concept",
+"Keep the calorimeter away from heat sources and direct sunlight.": "photo:insulated calorimeter",
+"Lower the solid gently using thread to avoid splashing liquid.": "photo:lowering solid",
+"Thermometers must be held vertically while taking temperature measurements.": "photo:vertical thermometer",
+"The line of sight must be perpendicular to the mercury level when reading.": "photo:reading thermometer"
+}
+}

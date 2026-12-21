@@ -1,0 +1,115 @@
+{
+"specs": {
+"In Example 15, the probability of on-time job completion given no strike, P(A|B'), is 0.80.": {
+"family": "ptree",
+"first": [
+[
+"B",
+0.3
+],
+[
+"B'",
+0.7
+]
+],
+"second": [
+[
+[
+"A",
+0.3
+],
+[
+"A'",
+0.7
+]
+],
+[
+[
+"A",
+0.8
+],
+[
+"A'",
+0.2
+]
+]
+],
+"event": "A",
+"caption": "Probability tree for job completion with strike conditions"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 3,
+"code_ok": 3,
+"judged_ok": 1,
+"ideas": 39,
+"template_coverage_after": 0.026
+},
+"why": {
+"A random variable is a real-valued function whose domain is the experiment's sample space.": "Random variable domain is sample space, not a general set A.",
+"If A ⊂ B and P(B) ≠ 0, then the conditional probability P(A|B) ≥ P(A).": "Venn diagram shows intersecting sets, not A subset of B."
+},
+"figplan": {
+"In the initial Bayes' example, Bag I contains 2 white and 3 red balls.": "photo:two bags of balls",
+"In the initial Bayes' example, Bag II contains 4 white and 5 red balls.": "photo:two bags of balls",
+"John Bayes' theorem on reverse probability was published posthumously in the year 1763.": "concept",
+"In Example 15, the probability of a strike occurring, P(B), is 0.65.": "concept",
+"In Example 15, the probability of on-time job completion given no strike, P(A|B'), is 0.80.": "ptree",
+"In Example 15, the probability of on-time job completion given a strike, P(A|B), is 0.32.": "ptree",
+"The final calculated probability that the construction job in Example 15 completes on time is 0.488.": "concept",
+"In Example 16, Bag I contains a total of 3 red and 4 black balls.": "photo:colored balls",
+"In Example 16, Bag II contains a total of 5 red and 6 black balls.": "photo:colored balls",
+"The prior probability of choosing either Bag I or Bag II in Example 16 is 1/2.": "concept",
+"In Example 16, the posterior probability a red ball came from Bag II is 35/68.": "concept",
+"Example 17 involves three identical boxes (I, II, III), each containing two coins.": "photo:three boxes",
+"In Example 17, Box I contains two gold coins (G, G).": "photo:gold coins",
+"In Example 17, Box II contains two silver coins (S, S).": "photo:silver coins",
+"In Example 17, Box III contains one gold coin and one silver coin (G, S).": "photo:mixed coins",
+"The prior probability of choosing any one of the three boxes in Example 17 is 1/3.": "ptree",
+"In Example 17, the conditional probability of drawing gold from Box I, P(A|E1), is 1.": "ptree",
+"In Example 17, the conditional probability of drawing gold from Box II, P(A|E2), is 0.": "ptree",
+"In Example 17, the conditional probability of drawing gold from Box III, P(A|E3), is 1/2.": "ptree",
+"A diagnostic HIV test correctly detects the disease in 90% of those actually having HIV.": "concept",
+"The HIV test correctly judges 99% of HIV-free people as being HIV-negative.": "ptree",
+"In the population study example, exactly 0.1% of the people have HIV.": "concept",
+"The probability a person has HIV given a positive test result is approximately 0.083.": "concept",
+"Machines A, B, and C manufacture 25%, 35%, and 40% of the total bolts respectively.": "concept",
+"Defective bolt output rates for machines A, B, and C are 5%, 4%, and 2% respectively.": "concept",
+"The probability a bolt was made by machine B given it is defective is 28/69.": "concept",
+"Probabilities of a doctor using train, bus, scooter, or other transport are 3/10, 1/5, 1/10, 2/5.": "concept",
+"Probabilities the doctor is late are 1/4 (train), 1/3 (bus), and 1/12 (scooter).": "ptree",
+"If the doctor uses other means of transport, the probability of being late is zero.": "concept",
+"Given the doctor is late, the probability he arrived by train is 1/2.": "concept",
+"A random variable is a real-valued function whose domain is the experiment's sample space.": "concept",
+"The sample space S for tossing a coin twice is {HH, HT, TH, TT}.": "concept",
+"For random variable X (number of heads): X(HH)=2, X(HT)=1, X(TH)=1, X(TT)=0.": "concept",
+"It is possible to define more than one random variable on the same sample space.": "concept",
+"For variable Y (heads minus tails): Y(HH)=2, Y(HT)=0, Y(TH)=0, Y(TT)=-2.": "mapping",
+"In an urn problem setup, the urn initially contains 5 red and 5 black balls.": "photo:urn with balls",
+"In a college, 60% of students are hosteliers and 40% are day scholars.": "concept",
+"A grades are attained by 30% of hosteliers and 20% of day scholars.": "ptree",
+"The specified edition for this Mathematics text is the Reprint 2026-27.": "concept",
+"For an exam, the probability a student knows the answer is 3/4; guessing is 1/4.": "concept",
+"A student who guesses at a multiple-choice answer is correct with probability 1/4.": "concept",
+"A laboratory blood test is 99% effective at detecting a disease when it is present.": "concept",
+"In the blood test study, only 0.1 percent of the population actually has the disease.": "concept",
+"An insurance company covers 2000 scooter drivers, 4000 car drivers, and 6000 truck drivers.": "concept",
+"Accident probabilities for scooter, car, and truck drivers are 0.01, 0.03, and 0.15 respectively.": "ptree",
+"Machine A produces 60% of total output items; machine B produces 40% of items.": "concept",
+"The defective item rate for machine A is 2%, while machine B's rate is 1%.": "concept",
+"Two groups win a board position with prior probabilities of 0.6 and 0.4.": "concept",
+"A new product is introduced with probability 0.7 (Group 1 wins) or 0.3 (Group 2 wins).": "concept",
+"If a girl rolls a 5 or 6 on a die, she tosses a coin 3 times.": "concept",
+"If a girl rolls a 1, 2, 3, or 4 on a die, she tosses a coin once.": "tree",
+"Operator A is on the job 50% of the time and produces 1% defective items.": "concept",
+"Operator B is on the job 30% of the time and produces 5% defective items.": "ptree",
+"Operator C is on the job 20% of the time and produces 7% defective items.": "ptree",
+"A standard pack of playing cards contains exactly 52 cards.": "photo:playing cards",
+"If A ⊂ B and P(B) ≠ 0, then the conditional probability P(A|B) ≥ P(A).": "concept",
+"In Example 22, Box I contains 3 Black, 4 White, 5 Red, and 6 Blue balls.": "photo:box of balls",
+"In Example 22, Box II contains 2 Black, 2 White, 2 Red, and 2 Blue balls.": "photo:box of balls",
+"In Example 22, Box III contains 1 Black, 2 White, 3 Red, and 1 Blue ball.": "photo:box of balls",
+"In Example 22, Box IV contains 4 Black, 3 White, 1 Red, and 5 Blue balls.": "photo:box of balls"
+}
+}

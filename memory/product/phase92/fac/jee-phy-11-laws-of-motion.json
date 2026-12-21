@@ -1,0 +1,2594 @@
+{
+ "at": "2026-12-21T04:49:08.745972+00:00",
+ "chapter": "jee-phy-11-laws-of-motion",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-laws-of-motion",
+  "cards": 77,
+  "clusters": 76,
+  "skipped_by_model": 1,
+  "traps": 3,
+  "traps_verified": 6,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH Fₓ = maₓ, Fy = may, Fz = maz",
+   "ANCHOR-GLYPH Σ Fₓ = 0, Σ Fy = 0, Σ Fz = 0",
+   "ANCHOR-GLYPH Fᵥ = −6πηrv",
+   "ANCHOR-GLYPH vₘₐₓ = √(μₛRg)",
+   "ANCHOR-GLYPH vₘₐₓ = √[Rg(μ+tanθ)/(1−μtanθ)]",
+   "Force ∝ Velocity [correct/entailed]: Aristotle's view is scientifically incorrect in standard physics.",
+   "Rest is the natural state [correct/entailed]: Uniform motion is also a natural state in physics.",
+   "Σ F⃗ext = 0 ⇒ v⃗ is constant [this_anchor]: Better placed under Newton's first law.",
+   "Rest ≡ Uniform Motion [this_anchor]: Better placed under Newton's first law.",
+   "Mass measures inertia [this_anchor]: Fact about inertia is better placed under Inertia.",
+   "R = mg only if ay = 0 [correct/entailed/teaches]: Lacks horizontal surface condition; on incline R = mg cosθ.",
+   "No Third Law pairs [this_anchor]: Conceptual property better placed under Pseudo Force.",
+   "Vanish in inertial frame [this_anchor]: Conceptual property better placed under Pseudo Force.",
+   "It is a vector unit [correct]: Units are scalars; the physical quantity (force) is the vector",
+   "I⃗ = mv⃗f − mv⃗i [teaches]: Pure algebraic substitution step of the anchor",
+   "Force = dp/dt [this_anchor]: Belongs under the Second Law formula anchor",
+   "Fext moves center of mass [this_anchor]: Describes the effect of external forces on the center of mass",
+   "Internal forces only [teaches]: Noun phrase lacking a statement and condition",
+   "Rest: fragments opposite [correct/entailed/teaches]: Lacks needed condition that there must be exactly two pieces",
+   "Vector sum must be zero [teaches]: Pure text restatement of the anchor's meaning",
+   "R₁₂ = −F₃ [teaches]: Pure algebraic rearrangement of the anchor formula",
+   "Always a push, never a pull [this_anchor]: General property of normal force, not specific to inclines",
+   "N = 0 if contact is lost [this_anchor]: General property of normal force, not specific to inclines",
+   "N = mg cos θ [this_anchor]: This is an exact match for another established anchor.",
+   "Light string: uniform T [this_anchor]: Describes a property of tension, better suited under Tension.",
+   "ac = v²/R [this_anchor/teaches]: Matches another specific anchor for centripetal acceleration.",
+   "Speed is constant [correct/teaches]: Lacks the 'In uniform circular motion' condition.",
+   "N sinθ = mv²/R [this_anchor]: This is a radial force equation, better suited there.",
+   "ac = v²/R [this_anchor]: Pure formula better placed under its dedicated anchor",
+   "Σ Fext = mtotal a [this_anchor]: Belongs under the dedicated Newton's 2nd Law for systems anchor",
+   "Internal forces sum to zero [this_anchor]: Matches the specific internal force anchor exactly",
+   "Σ T⃗ · a⃗ = 0 [teaches]: Just restates the anchor formula without adding new information",
+   "a = Fₑₓₜ / Σ mᵢ [teaches]: Pure algebraic rearrangement of the anchor.",
+   "fₖ = μₖ N [this_anchor]: Describes kinetic friction, not the static anchor.",
+   "mg acts on every mass [this_anchor]: Fact about gravity, better under Fg = mg."
+  ],
+  "lint_examples": [
+   "Ignores net force vs. applied: label_tile, abbrev",
+   "ANCHOR F⃗net = F⃗app + f⃗ = 0: worked_calc",
+   "Inertia maintains motion: label_tile",
+   "Height independent of path: label_tile",
+   "Resistance to change: label_tile",
+   "ANCHOR a⃗ = 0 ⇔ Σ F⃗ext = 0: worked_calc",
+   "ANCHOR Σ F⃗ = 0 ⇔ a⃗ = 0: worked_calc",
+   "Assumes inertial frame: label_tile",
+   "Body tends to straight path: label_tile",
+   "Fly off along tangent: label_tile",
+   "Defined with k = 1 in SI: ascii_subscript",
+   "Velocity carries the memory: label_tile",
+   "ANCHOR F⃗ = 0 ⇒ a⃗ = 0: worked_calc",
+   "Independent components: label_tile",
+   "Frictionless surface: label_tile",
+   "Fext = 0, v₀ = 0 → CM fixed: ascii_subscript",
+   "Lines of action meet at point: label_tile",
+   "Max at top of hanging rope: label_tile",
+   "Self-adjusting: fₛ = F_ext: mixed_subscript",
+   "Parallel to contact surface: label_tile",
+   "fₛ is zero if F_ext is zero: mixed_subscript",
+   "Opposite to relative velocity: label_tile",
+   "Independent of speed: label_tile",
+   "Caused by deformation: label_tile",
+   "Independent of mass: label_tile",
+   "Minimizes tire wear: label_tile",
+   "Momentary weightlessness: label_tile",
+   "TB − TT = 6mg: ascii_subscript",
+   "TB − mg = mvB²/R: ascii_subscript",
+   "Valid in rotating frames: label_tile",
+   "Axis x || acceleration: label_tile",
+   "Tension pulls away: label_tile",
+   "Masses share acceleration: label_tile",
+   "Identical normal acceleration: label_tile",
+   "ANCHOR Σ Fx = 0, Σ Fγ = 0: worked_calc"
+  ],
+  "lint": {
+   "fact_label_tile": 24,
+   "fact_abbrev": 1,
+   "anchor_worked_calc": 5,
+   "fact_ascii_subscript": 4,
+   "fact_mixed_subscript": 2
+  },
+  "reject": {
+   "anchor_fit": 3,
+   "tile_fit": 11,
+   "under_2_after_gates": 6,
+   "under_2_after_lint": 9,
+   "quote_not_verbatim": 3,
+   "anchor_glyph": 5,
+   "number_not_in_source": 1,
+   "verifier_correct": 6,
+   "verifier_entailed": 4,
+   "under_2_after_verify": 12,
+   "verifier_this_anchor": 18,
+   "verifier_teaches": 10
+  },
+  "trap_sources": {
+   "card": 1,
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-lom-v3-001",
+    "fact": "Force ∝ Velocity",
+    "quote": "Aristotle's Rule: Force is proportional to Velocity (Physically incorrect but summarizes his view).",
+    "why": "Aristotle's view is scientifically incorrect in standard physics."
+   },
+   {
+    "card": "wc-phy11-lom-v3-001",
+    "fact": "Rest is the natural state",
+    "quote": "He argued that if the external force is removed, the body naturally comes to rest.",
+    "why": "Uniform motion is also a natural state in physics."
+   },
+   {
+    "card": "wc-phy11-lom-v3-018",
+    "fact": "R = mg only if ay = 0",
+    "quote": "This equality holds only when there is no vertical acceleration.",
+    "why": "Lacks horizontal surface condition; on incline R = mg cosθ."
+   },
+   {
+    "card": "wc-phy11-lom-v3-029",
+    "fact": "It is a vector unit",
+    "quote": "It is a vector unit, meaning its direction is as important as its magnitude.",
+    "why": "Units are scalars; the physical quantity (force) is the vector"
+   },
+   {
+    "card": "wc-phy11-lom-v3-051",
+    "fact": "Rest: fragments opposite",
+    "quote": "For a body at rest exploding into two pieces, the pieces must fly in exactly opposite directions with m1v1 = m2v2.",
+    "why": "Lacks needed condition that there must be exactly two pieces"
+   },
+   {
+    "card": "wc-phy11-lom-v3-087",
+    "fact": "Speed is constant",
+    "quote": "In uniform circular motion, the magnitude of velocity (speed) remains constant.",
+    "why": "Lacks the 'In uniform circular motion' condition."
+   }
+  ],
+  "cards_already_used": 27,
+  "drafted_sets": 41,
+  "traps_proposed": 8,
+  "verified_sets": 29,
+  "qa": 2,
+  "accepted_sets": 29,
+  "spent": 0.6212,
+  "ai_calls": 16,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-lom-v3-015",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Newton's first law",
+    "level": 15,
+    "why": "Defines force qualitatively as the cause of changes in motion and identifies mass with inertia."
+   },
+   "level": 15,
+   "level_reason": "Introductory conceptual pillar for all mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-015.f1",
+     "text": "Defines force qualitatively",
+     "peek": "Newton’s First Law defines force qualitatively as the external agency capable of changing a body's state of inertia.",
+     "level": 10,
+     "level_reason": "Fundamental definition taught at the start of dynamics.",
+     "type": "other",
+     "source_quote": "Newton’s First Law defines force as the external agency capable of changing a body's state of inertia.",
+     "source_card_id": "wc-phy11-lom-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states 1st law provides qualitative definition of force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-015.f2",
+     "text": "Identifies cause of a⃗",
+     "peek": "This law identifies force as the cause of acceleration, shifting focus from what keeps things moving.",
+     "level": 20,
+     "level_reason": "Connects force to the kinematic concept of acceleration.",
+     "type": "cause",
+     "source_quote": "This law identifies force as the cause of acceleration.",
+     "source_card_id": "wc-phy11-lom-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "First law identifies force as the cause of acceleration."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-015"
+   ],
+   "source_quotes": [
+    "Newton’s First Law defines force as the external agency capable of changing a body's state of inertia.",
+    "This law identifies force as the cause of acceleration."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines force qualitatively as the cause of changes in motion and identifies mass with inertia."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-018",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Normal Force",
+    "level": 35,
+    "why": "A self-adjusting contact force that prevents objects from accelerating through a surface."
+   },
+   "level": 35,
+   "level_reason": "Essential for drawing Free Body Diagrams correctly.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-018.f1",
+     "text": "R is self-adjusting",
+     "peek": "R only provides the exact amount of force needed to prevent the object from accelerating through the surface.",
+     "level": 40,
+     "level_reason": "Crucial distinction that R's magnitude depends on other applied forces.",
+     "type": "other",
+     "source_quote": "It is important to realize that R is a self-adjusting force; it only provides the exact amount of force needed",
+     "source_card_id": "wc-phy11-lom-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Normal force adjusts itself to prevent surface penetration."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-018.f2",
+     "text": "Origin: Electromagnetic",
+     "peek": "The normal force is electromagnetic in origin, arising from electron cloud repulsion.",
+     "level": 60,
+     "level_reason": "Deep conceptual understanding of contact forces.",
+     "type": "cause",
+     "source_quote": "The normal force is electromagnetic in origin, arising from the repulsion between electron clouds",
+     "source_card_id": "wc-phy11-lom-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Normal force is fundamentally electromagnetic in origin."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-018"
+   ],
+   "source_quotes": [
+    "It is important to realize that R is a self-adjusting force; it only provides the exact amount of force needed",
+    "The normal force is electromagnetic in origin, arising from the repulsion between electron clouds"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A self-adjusting contact force that prevents objects from accelerating through a surface."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-027",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F⃗ = (dp⃗)/dt",
+    "level": 50,
+    "why": "The most general form of the Second Law, accounting for changes in both speed and mass."
+   },
+   "level": 50,
+   "level_reason": "Fundamental calculus-based definition of force.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-027.f1",
+     "text": "Needs v(dm/dt) if m varies",
+     "peek": "If mass m is a function of time, the product rule gives F = m(dv/dt) + v(dm/dt).",
+     "level": 75,
+     "level_reason": "Crucial for variable mass systems like rockets, common in JEE Advanced.",
+     "type": "other",
+     "source_quote": "if mass m is a function of time (like in a rocket), the product rule gives F = m(dv/dt) + v(dm/dt).",
+     "source_card_id": "wc-phy11-lom-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly includes the variable mass term."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-027.f2",
+     "text": "Slope of p vs t is F",
+     "peek": "In a momentum versus time graph, the slope of the tangent at any point gives the instantaneous force.",
+     "level": 50,
+     "level_reason": "Graphical interpretation of the derivative relationship.",
+     "type": "other",
+     "source_quote": "momentum vs time graph is given, the slope of the tangent at any point gives the instantaneous force",
+     "source_card_id": "wc-phy11-lom-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct graphical interpretation of the momentum derivative."
+     }
+    }
+   ],
+   "lookalike_key": "second law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-027"
+   ],
+   "source_quotes": [
+    "if mass m is a function of time (like in a rocket), the product rule gives F = m(dv/dt) + v(dm/dt).",
+    "momentum vs time graph is given, the slope of the tangent at any point gives the instantaneous force"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The most general form of the Second Law, accounting for changes in both speed and mass."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-029",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "The Newton",
+    "level": 15,
+    "why": "Standard SI unit of force derived from base units of mass, length, and time."
+   },
+   "level": 15,
+   "level_reason": "Basic unit literacy for all physics problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-029.f1",
+     "text": "1 N = 1 kg·m/s²",
+     "peek": "One Newton (1 N) is the force that provides an acceleration of 1 m/s² to a mass of 1 kg.",
+     "level": 10,
+     "level_reason": "Fundamental definition of the SI unit.",
+     "type": "value",
+     "source_quote": "One Newton (1 N) is the force that provides an acceleration of 1 m/s² to a mass of 1 kg.",
+     "source_card_id": "wc-phy11-lom-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the Newton in base units"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-029.f2",
+     "text": "1 N ≈ weight of 100g apple",
+     "peek": "Remembering that 1 N is approximately the weight of a 100g apple helps visualize magnitudes.",
+     "level": 20,
+     "level_reason": "Practical heuristic for order-of-magnitude estimation.",
+     "type": "example",
+     "source_quote": "1 N is approximately the weight of a 100g apple. It helps visualize the magnitude",
+     "source_card_id": "wc-phy11-lom-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful physical intuition for the magnitude"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-029"
+   ],
+   "source_quotes": [
+    "One Newton (1 N) is the force that provides an acceleration of 1 m/s² to a mass of 1 kg.",
+    "1 N is approximately the weight of a 100g apple. It helps visualize the magnitude"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard SI unit of force derived from base units of mass, length, and time."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-035",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "I⃗ = Δp⃗",
+    "level": 20,
+    "why": "Relates the net impulse applied to an object to its total change in linear momentum."
+   },
+   "level": 20,
+   "level_reason": "Foundational mechanics theorem linking force, time, and motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-035.f1",
+     "text": "Unit: N·s",
+     "peek": "The SI unit of impulse is Newton-seconds, equivalent to kg·m/s.",
+     "level": 10,
+     "level_reason": "Standard SI unit for impulse.",
+     "type": "unit",
+     "source_quote": "Impulse I = p(final) - p(initial) = -1.8 - 1.8 = -3.6 N s.",
+     "source_card_id": "wc-phy11-lom-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Compact format teaches the SI unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-035.f2",
+     "text": "Rebound: Δp = 2mv",
+     "peek": "A ball bouncing back at the same speed receives twice the impulse of one that just stops.",
+     "level": 45,
+     "level_reason": "Common numerical case involving vector direction changes.",
+     "type": "value",
+     "source_quote": "A ball bouncing off a wall receives twice the impulse (2mv) of a ball that hits the wall and stops (mv)",
+     "source_card_id": "wc-phy11-lom-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the specific result for an elastic rebound"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-035.f3",
+     "text": "Direction of I⃗ matters",
+     "peek": "Since impulse is a vector, its direction determines if speed increases or decreases.",
+     "level": 25,
+     "level_reason": "Fundamental vector property of impulse.",
+     "type": "condition",
+     "source_quote": "Since it is a vector relationship, the direction of impulse matters; an impulse in the direction of motion increases speed",
+     "source_card_id": "wc-phy11-lom-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that impulse is a vector quantity"
+     }
+    }
+   ],
+   "lookalike_key": "momentum-change",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-035"
+   ],
+   "source_quotes": [
+    "Impulse I = p(final) - p(initial) = -1.8 - 1.8 = -3.6 N s.",
+    "A ball bouncing off a wall receives twice the impulse (2mv) of a ball that hits the wall and stops (mv)",
+    "Since it is a vector relationship, the direction of impulse matters; an impulse in the direction of motion increases speed"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the net impulse applied to an object to its total change in linear momentum."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-038",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "F⃗AB = −F⃗BA",
+    "level": 25,
+    "why": "Newton's Third Law: forces exist as equal and opposite mutual interactions."
+   },
+   "level": 25,
+   "level_reason": "Core conceptual law of classical mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-038.f1",
+     "text": "Acts on different bodies",
+     "peek": "Action and reaction forces act on different objects and never cancel each other out.",
+     "level": 40,
+     "level_reason": "Crucial distinction to avoid common student errors in free-body diagrams.",
+     "type": "condition",
+     "source_quote": "Crucially, these forces act on different bodies; thus, they never cancel out when considering the motion of one body.",
+     "source_card_id": "wc-phy11-lom-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial condition for action-reaction pairs"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-lom-v3-018",
+      "correction": "N and mg on a block act on the same body; they are NOT a Third Law pair."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-038.f2",
+     "text": "No cause-effect delay",
+     "peek": "Action and reaction forces appear and disappear at the exact same instant.",
+     "level": 50,
+     "level_reason": "Clarifies temporal nature of interactions.",
+     "type": "condition",
+     "source_quote": "The terms 'action' and 'reaction' do not imply a cause-effect delay; both forces appear and disappear at the exact same instant",
+     "source_card_id": "wc-phy11-lom-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the simultaneous nature of the forces"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-038.f3",
+     "text": "Exists only in pairs",
+     "peek": "Forces always arise from the mutual interaction of two bodies and exist in pairs.",
+     "level": 20,
+     "level_reason": "Fundamental existence property of forces.",
+     "type": "consequence",
+     "source_quote": "These forces arise from the mutual interaction of two bodies and exist only in pairs.",
+     "source_card_id": "wc-phy11-lom-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that isolated single forces do not exist"
+     }
+    }
+   ],
+   "lookalike_key": "interaction-pairs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-038"
+   ],
+   "source_quotes": [
+    "Crucially, these forces act on different bodies; thus, they never cancel out when considering the motion of one body.",
+    "The terms 'action' and 'reaction' do not imply a cause-effect delay; both forces appear and disappear at the exact same instant",
+    "These forces arise from the mutual interaction of two bodies and exist only in pairs."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Newton's Third Law: forces exist as equal and opposite mutual interactions."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-042",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Σ F⃗internal = 0",
+    "level": 40,
+    "why": "Internal forces in a multi-body system cancel out in pairs, simplifying motion analysis."
+   },
+   "level": 40,
+   "level_reason": "Advanced conceptual tool for solving complex system problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-042.f1",
+     "text": "Internal forces cancel",
+     "peek": "When calculating total force on a system, all internal action-reaction pairs sum to zero.",
+     "level": 35,
+     "level_reason": "Key principle for system-level mechanics.",
+     "type": "consequence",
+     "source_quote": "Consequently, when calculating the total force on the entire system, all internal forces cancel out.",
+     "source_card_id": "wc-phy11-lom-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the consequence of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-042.f2",
+     "text": "Can cause deformation",
+     "peek": "Internal forces can change internal energy or cause deformation despite zero net sum.",
+     "level": 75,
+     "level_reason": "Subtle distinction regarding work and internal energy.",
+     "type": "other",
+     "source_quote": "However, internal forces can still cause deformation or change the internal energy of the system.",
+     "source_card_id": "wc-phy11-lom-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a physical effect internal forces can still have"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-042"
+   ],
+   "source_quotes": [
+    "Consequently, when calculating the total force on the entire system, all internal forces cancel out.",
+    "However, internal forces can still cause deformation or change the internal energy of the system."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Internal forces in a multi-body system cancel out in pairs, simplifying motion analysis."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-049",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P⃗total = const",
+    "level": 35,
+    "why": "The total linear momentum of an isolated system remains invariant over time."
+   },
+   "level": 35,
+   "level_reason": "Universal conservation law critical for collision problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-049.f1",
+     "text": "Isolated system only",
+     "peek": "Momentum is conserved only when the net external force on the system is zero.",
+     "level": 30,
+     "level_reason": "Fundamental condition for conservation.",
+     "type": "condition",
+     "source_quote": "The total linear momentum of an isolated system of particles remains constant in magnitude and direction over time.",
+     "source_card_id": "wc-phy11-lom-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the necessary condition for the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-049.f2",
+     "text": "Vector sum: Σ mᵢv⃗ᵢ",
+     "peek": "Total momentum is the vector sum of individual momenta, not just their magnitudes.",
+     "level": 40,
+     "level_reason": "Emphasizes the vector nature of momentum.",
+     "type": "symbol",
+     "source_quote": "Thus, the total vector sum of momentum remains invariant.",
+     "source_card_id": "wc-phy11-lom-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Emphasizes that momentum addition is strictly vectorial"
+     }
+    }
+   ],
+   "lookalike_key": "conservation-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-049"
+   ],
+   "source_quotes": [
+    "The total linear momentum of an isolated system of particles remains constant in magnitude and direction over time.",
+    "Thus, the total vector sum of momentum remains invariant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The total linear momentum of an isolated system remains invariant over time."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-067",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Fg = mg",
+    "level": 10,
+    "why": "Calculation of local weight as a constant downward pull near Earth."
+   },
+   "level": 10,
+   "level_reason": "Fundamental force introduced at the start of physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-067.f1",
+     "text": "Always directed downwards",
+     "peek": "Weight is directed toward the planet's center, always drawn vertically downwards.",
+     "level": 10,
+     "level_reason": "Basic rule for drawing Free Body Diagrams.",
+     "type": "condition",
+     "source_quote": "Always draw mg vertically downwards regardless of the surface orientation or the body's state of motion",
+     "source_card_id": "wc-phy11-lom-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides clear directionality rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-067.f2",
+     "text": "Acts at center of mass",
+     "peek": "In free-body diagrams, gravitational force always originates from the center of mass.",
+     "level": 25,
+     "level_reason": "Critical for rotational equilibrium and rigid body dynamics.",
+     "type": "site",
+     "source_quote": "In free-body diagrams, it always originates from the center of mass",
+     "source_card_id": "wc-phy11-lom-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific application rule for FBDs"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-067.f3",
+     "text": "It is a non-contact force",
+     "peek": "Gravity operates at a distance without requiring a physical medium.",
+     "level": 15,
+     "level_reason": "Fundamental classification of forces.",
+     "type": "other",
+     "source_quote": "Gravity is a non-contact force that operates at a distance",
+     "source_card_id": "wc-phy11-lom-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Classifies the type of force"
+     }
+    }
+   ],
+   "lookalike_key": "weight-vs-mass",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-067"
+   ],
+   "source_quotes": [
+    "Always draw mg vertically downwards regardless of the surface orientation or the body's state of motion",
+    "In free-body diagrams, it always originates from the center of mass",
+    "Gravity is a non-contact force that operates at a distance"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculation of local weight as a constant downward pull near Earth."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-070",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Tension",
+    "level": 20,
+    "why": "The pulling force transmitted through strings, cables, or chains."
+   },
+   "level": 20,
+   "level_reason": "Core concept in multi-body problems and pulleys.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-070.f1",
+     "text": "Always a pulling force",
+     "peek": "Tension is an internal pulling force; you cannot push with a string.",
+     "level": 15,
+     "level_reason": "Basic constraint of string mechanics.",
+     "type": "condition",
+     "source_quote": "It is always a pulling force—you cannot push with a string",
+     "source_card_id": "wc-phy11-lom-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states nature of tension force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-070.f2",
+     "text": "Acts away from the body",
+     "peek": "In a free-body diagram, the tension vector points away from the attached body.",
+     "level": 20,
+     "level_reason": "Vector direction rule for strings.",
+     "type": "condition",
+     "source_quote": "It acts away from the body to which the string is attached",
+     "source_card_id": "wc-phy11-lom-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides clear directionality rule for FBDs"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-070.f3",
+     "text": "T = 0 if string goes slack",
+     "peek": "If a string goes slack, the tension immediately becomes zero.",
+     "level": 35,
+     "level_reason": "Condition for motion termination or slack string problems.",
+     "type": "condition",
+     "source_quote": "If a string goes slack, the tension immediately becomes zero",
+     "source_card_id": "wc-phy11-lom-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides conditional rule for tension value"
+     }
+    }
+   ],
+   "lookalike_key": "tension-cases",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-070"
+   ],
+   "source_quotes": [
+    "It is always a pulling force—you cannot push with a string",
+    "It acts away from the body to which the string is attached",
+    "If a string goes slack, the tension immediately becomes zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The pulling force transmitted through strings, cables, or chains."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-072",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T(x) = Mtrailing · a",
+    "level": 65,
+    "why": "Calculates variable tension in a massive string during acceleration."
+   },
+   "level": 65,
+   "level_reason": "Advanced tension logic required for JEE Main/Advanced.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-072.f1",
+     "text": "T varies along massive string",
+     "peek": "In strings with mass, tension varies along the length because each section accelerates the mass behind it.",
+     "level": 55,
+     "level_reason": "Moving beyond the massless string idealization.",
+     "type": "consequence",
+     "source_quote": "In strings with mass, tension varies along the length because each section must accelerate the mass behind it",
+     "source_card_id": "wc-phy11-lom-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes how tension behaves in this specific formula's context."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-072.f2",
+     "text": "T(x) = F(1 − x/L)",
+     "peek": "Tension at distance x from the pulled end of a massive rope under force F.",
+     "level": 70,
+     "level_reason": "Specific derivation for uniform massive ropes often asked in JEE.",
+     "type": "value",
+     "source_quote": "tension at a distance x from the pulled end is T(x) = F(1 - x/L)",
+     "source_card_id": "wc-phy11-lom-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the explicit formula for a uniform string pulled by F."
+     }
+    }
+   ],
+   "lookalike_key": "tension-cases",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-072"
+   ],
+   "source_quotes": [
+    "In strings with mass, tension varies along the length because each section must accelerate the mass behind it",
+    "tension at a distance x from the pulled end is T(x) = F(1 - x/L)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates variable tension in a massive string during acceleration."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-073",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = −kx",
+    "level": 15,
+    "why": "Defines the restoring force of a spring and Hooke's Law for elastic systems."
+   },
+   "level": 15,
+   "level_reason": "Foundational introduction to Hooke's Law in Class 11 mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-073.f1",
+     "text": "Valid: small deformations",
+     "peek": "Hooke's Law is an empirical rule valid for small deformations",
+     "level": 40,
+     "level_reason": "Identifies the physical limit of the linear relationship.",
+     "type": "condition",
+     "source_quote": "This linear relationship, Hooke's Law, is an empirical rule valid for small deformations.",
+     "source_card_id": "wc-phy11-lom-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition for Hooke's Law to be valid."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-073.f2",
+     "text": "Spring force is internal",
+     "peek": "The spring force is internal; it resists any change to the spring's natural length",
+     "level": 25,
+     "level_reason": "Defines the nature of the force in a system context.",
+     "type": "other",
+     "source_quote": "The spring force is internal; it resists any change to the spring's natural length.",
+     "source_card_id": "wc-phy11-lom-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical nature of the spring force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-073.f3",
+     "text": "Unit of k: N/m",
+     "peek": "The spring constant k is measured in Newtons per meter",
+     "level": 10,
+     "level_reason": "Standard unit for the proportionality constant.",
+     "type": "unit",
+     "source_quote": "The constant k is the spring constant.",
+     "source_card_id": "wc-phy11-lom-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the standard SI unit of the spring constant k."
+     }
+    }
+   ],
+   "lookalike_key": "spring-physics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-073"
+   ],
+   "source_quotes": [
+    "This linear relationship, Hooke's Law, is an empirical rule valid for small deformations.",
+    "The spring force is internal; it resists any change to the spring's natural length.",
+    "The constant k is the spring constant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the restoring force of a spring and Hooke's Law for elastic systems."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-074",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "k ∝ 1/L",
+    "level": 40,
+    "why": "Describes how spring stiffness changes with the natural length of the spring."
+   },
+   "level": 40,
+   "level_reason": "Requires understanding of the geometric dependence of stiffness.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-074.f1",
+     "text": "Cut in half → 2k",
+     "peek": "If you cut a spring into two equal halves, each half has a spring constant of 2k",
+     "level": 45,
+     "level_reason": "Common application of the inverse length relationship.",
+     "type": "consequence",
+     "source_quote": "If you cut a spring into two equal halves, each half has a spring constant of 2k.",
+     "source_card_id": "wc-phy11-lom-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the direct consequence of the inverse length proportionality."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-lom-v3-073",
+      "correction": "Hooke's Law relates F and x; this specific rule describes how k depends on length L."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-074.f2",
+     "text": "Higher k: stiffer spring",
+     "peek": "Stiffer springs have higher spring constant k",
+     "level": 15,
+     "level_reason": "Conceptual definition of the spring constant.",
+     "type": "other",
+     "source_quote": "The force constant k (N/m) measures the force required for unit displacement. Stiffer springs have higher k.",
+     "source_card_id": "wc-phy11-lom-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical meaning of a higher k value."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-074.f3",
+     "text": "Series: 1/keq = Σ(1/ki)",
+     "peek": "For springs in series, the reciprocal of the equivalent constant is the sum of reciprocals",
+     "level": 50,
+     "level_reason": "Standard combination rule for spring systems.",
+     "type": "other",
+     "source_quote": "In series, 1/keq = Σ(1/ki), and in parallel, keq = Σki.",
+     "source_card_id": "wc-phy11-lom-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how k values combine, directly related to k's properties."
+     }
+    }
+   ],
+   "lookalike_key": "spring-physics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-074"
+   ],
+   "source_quotes": [
+    "If you cut a spring into two equal halves, each half has a spring constant of 2k.",
+    "The force constant k (N/m) measures the force required for unit displacement. Stiffer springs have higher k.",
+    "In series, 1/keq = Σ(1/ki), and in parallel, keq = Σki."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how spring stiffness changes with the natural length of the spring."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-080",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "μₛ = tan λ",
+    "level": 60,
+    "why": "Relates the friction coefficient to the angle of the total contact force vector."
+   },
+   "level": 60,
+   "level_reason": "Introduces the 'friction cone' concept used in JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-080.f1",
+     "text": "λ: angle between R and N",
+     "peek": "Angle of friction λ is the angle the resultant contact force R makes with the normal N",
+     "level": 50,
+     "level_reason": "Geometric definition of friction parameters.",
+     "type": "other",
+     "source_quote": "The angle λ that R makes with the normal N is defined as the angle of friction.",
+     "source_card_id": "wc-phy11-lom-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines what the angle lambda represents in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-080.f2",
+     "text": "R: sum of N and fₛ",
+     "peek": "Total contact force R is the vector sum of the normal reaction N and limiting friction fₛ",
+     "level": 30,
+     "level_reason": "Component analysis of contact forces.",
+     "type": "symbol",
+     "source_quote": "The vector sum of these two is the total contact force R.",
+     "source_card_id": "wc-phy11-lom-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the resultant force R that forms the angle lambda."
+     }
+    }
+   ],
+   "lookalike_key": "friction-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-080"
+   ],
+   "source_quotes": [
+    "The angle λ that R makes with the normal N is defined as the angle of friction.",
+    "The vector sum of these two is the total contact force R."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the friction coefficient to the angle of the total contact force vector."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-082",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "a = F_net / Σ m",
+    "level": 45,
+    "why": "Determines acceleration for a system of connected masses on a string."
+   },
+   "level": 45,
+   "level_reason": "Core technique for multi-body constraint problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-082.f1",
+     "text": "Inextensible: same a",
+     "peek": "Connected bodies share identical velocity and acceleration magnitudes along the string length",
+     "level": 40,
+     "level_reason": "Kinematic constraint for rigid system modeling.",
+     "type": "condition",
+     "source_quote": "all connected bodies share identical velocity and acceleration magnitudes along the string's length.",
+     "source_card_id": "wc-phy11-lom-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why bodies share acceleration, justifying the formula's use."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-082.f2",
+     "text": "String must be taut",
+     "peek": "These kinematic constraints fail if the string becomes slack",
+     "level": 60,
+     "level_reason": "Identifies the failure mode of the 'system' approximation.",
+     "type": "condition",
+     "source_quote": "This fails if the string becomes slack or if the pulley has significant mass.",
+     "source_card_id": "wc-phy11-lom-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a necessary condition for applying the system acceleration formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-082"
+   ],
+   "source_quotes": [
+    "all connected bodies share identical velocity and acceleration magnitudes along the string's length.",
+    "This fails if the string becomes slack or if the pulley has significant mass."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines acceleration for a system of connected masses on a string."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-083",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F_B = ρ V g",
+    "level": 30,
+    "why": "Archimedes' Principle calculating the upward force from a displaced fluid."
+   },
+   "level": 30,
+   "level_reason": "Introduces static fluid forces in classical mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-083.f1",
+     "text": "ρ is fluid density",
+     "peek": "In buoyancy calculations, ρ refers to the density of the fluid, not the object",
+     "level": 20,
+     "level_reason": "Fundamental symbol identification.",
+     "type": "symbol",
+     "source_quote": "FB = ρ V g, where ρ is the fluid density and V is the volume of the submerged portion.",
+     "source_card_id": "wc-phy11-lom-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a specific symbol in the anchor formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-083.f2",
+     "text": "V is submerged volume",
+     "peek": "The volume V in the buoyancy formula is specifically the volume of the submerged portion",
+     "level": 25,
+     "level_reason": "Clarifies the meaning of volume for partially floating bodies.",
+     "type": "symbol",
+     "source_quote": "V is the volume of the submerged portion. In a free-body diagram, buoyancy acts upward.",
+     "source_card_id": "wc-phy11-lom-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a specific symbol in the anchor formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-083"
+   ],
+   "source_quotes": [
+    "FB = ρ V g, where ρ is the fluid density and V is the volume of the submerged portion.",
+    "V is the volume of the submerged portion. In a free-body diagram, buoyancy acts upward."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Archimedes' Principle calculating the upward force from a displaced fluid."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-085",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "fc = mv²/R",
+    "level": 20,
+    "why": "Defines the net inward force required for any object to maintain a circular path."
+   },
+   "level": 20,
+   "level_reason": "Foundational requirement for circular motion in mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-085.f1",
+     "text": "Points toward the center",
+     "peek": "The force required for circular motion must always point exactly toward the center of curvature.",
+     "level": 10,
+     "level_reason": "Fundamental definition of 'centripetal'.",
+     "type": "condition",
+     "source_quote": "pointing exactly toward the center of curvature.",
+     "source_card_id": "wc-phy11-lom-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the essential direction of the centripetal force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-085.f2",
+     "text": "Perpendicular to v⃗",
+     "peek": "The centripetal force must always act perpendicular to the velocity vector.",
+     "level": 20,
+     "level_reason": "Explains why speed remains constant in uniform circular motion.",
+     "type": "condition",
+     "source_quote": "This force must always act perpendicular to the velocity",
+     "source_card_id": "wc-phy11-lom-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the geometric relationship between force and velocity."
+     }
+    }
+   ],
+   "lookalike_key": "circular-motion-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-085"
+   ],
+   "source_quotes": [
+    "pointing exactly toward the center of curvature.",
+    "This force must always act perpendicular to the velocity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the net inward force required for any object to maintain a circular path."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-086",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Σ Fradial = mv²/R",
+    "level": 35,
+    "why": "Emphasizes that centripetal force is a net result of real physical forces."
+   },
+   "level": 35,
+   "level_reason": "Focuses on the 'role' of force, a common source of student confusion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-086.f1",
+     "text": "For satellite: gravity",
+     "peek": "In the case of a satellite orbiting a body, gravity provides the required centripetal force.",
+     "level": 25,
+     "level_reason": "Common application of the centripetal role.",
+     "type": "example",
+     "source_quote": "For a satellite, it is gravity;",
+     "source_card_id": "wc-phy11-lom-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a physical example of the radial force sum."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-086.f2",
+     "text": "For car: static friction",
+     "peek": "For a car turning on a flat road, static friction provides the necessary radial force.",
+     "level": 30,
+     "level_reason": "Standard road mechanics application.",
+     "type": "example",
+     "source_quote": "for a car on a flat turn, it is static friction.",
+     "source_card_id": "wc-phy11-lom-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a physical example of the radial force sum."
+     }
+    }
+   ],
+   "lookalike_key": "circular-motion-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-086"
+   ],
+   "source_quotes": [
+    "For a satellite, it is gravity;",
+    "for a car on a flat turn, it is static friction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Emphasizes that centripetal force is a net result of real physical forces."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-087",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ac = v²/R = ω²R",
+    "level": 25,
+    "why": "Calculates the magnitude of radial acceleration in circular motion."
+   },
+   "level": 25,
+   "level_reason": "Intermediate kinematics of rotational motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-087.f1",
+     "text": "v is not constant",
+     "peek": "Because the direction of motion is perpetually changing, the velocity vector is not constant.",
+     "level": 25,
+     "level_reason": "Distinguishes between speed and velocity vectors.",
+     "type": "consequence",
+     "source_quote": "because the direction of motion is perpetually changing, the velocity is not constant.",
+     "source_card_id": "wc-phy11-lom-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States that velocity vector changes due to changing direction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-087.f2",
+     "text": "ac only changes heading",
+     "peek": "In uniform circular motion, the acceleration only changes the heading, not the speed.",
+     "level": 30,
+     "level_reason": "Explains the physical effect of radial acceleration.",
+     "type": "consequence",
+     "source_quote": "The acceleration only changes the heading.",
+     "source_card_id": "wc-phy11-lom-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the role of radial acceleration."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-087"
+   ],
+   "source_quotes": [
+    "because the direction of motion is perpetually changing, the velocity is not constant.",
+    "The acceleration only changes the heading."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the magnitude of radial acceleration in circular motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-092",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "tanθ = v²/Rg",
+    "level": 60,
+    "why": "Relates the necessary lean angle of a cyclist to speed and turn radius."
+   },
+   "level": 60,
+   "level_reason": "Standard rigid body/circular motion problem.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-092.f1",
+     "text": "Prevents toppling torque",
+     "peek": "Leaning aligns the contact force with the center of mass to counteract outward torque.",
+     "level": 65,
+     "level_reason": "Adds the rotational equilibrium perspective.",
+     "type": "cause",
+     "source_quote": "it aligns the total reaction force to prevent a torque that would flip the bike over.",
+     "source_card_id": "wc-phy11-lom-v3-092",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical reason for leaning."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-092.f2",
+     "text": "Slide limit: v² > μₛRg",
+     "peek": "The cyclist will slide outward if the required centripetal force exceeds max static friction.",
+     "level": 55,
+     "level_reason": "Combines lean equilibrium with the friction limit.",
+     "type": "condition",
+     "source_quote": "cyclist will inevitably slide outward if the required centripetal force mv²/R exceeds the maximum static friction μsN.",
+     "source_card_id": "wc-phy11-lom-v3-092",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the friction limit for this specific scenario."
+     }
+    }
+   ],
+   "lookalike_key": "banking-limits",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-092"
+   ],
+   "source_quotes": [
+    "it aligns the total reaction force to prevent a torque that would flip the bike over.",
+    "cyclist will inevitably slide outward if the required centripetal force mv²/R exceeds the maximum static friction μsN."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the necessary lean angle of a cyclist to speed and turn radius."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-093",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vₘᵢₙ = √(gR)",
+    "level": 55,
+    "why": "The minimum speed at the highest point of a vertical circle to maintain the loop."
+   },
+   "level": 55,
+   "level_reason": "Commonly tested vertical circular motion limit.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-093.f1",
+     "text": "String tension T = 0",
+     "peek": "The critical 'just-looping' condition occurs when tension at the top becomes zero.",
+     "level": 40,
+     "level_reason": "Defines the boundary condition for vertical loops.",
+     "type": "condition",
+     "source_quote": "The critical 'just-looping' condition occurs when T = 0",
+     "source_card_id": "wc-phy11-lom-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specific condition correctly associated with this anchor"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-lom-v3-070",
+      "correction": "Tension isn't always zero; this is the specific condition for minimum speed in a vertical loop."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-093.f2",
+     "text": "At top: T + mg = mv²/R",
+     "peek": "At the highest point, both tension and weight act toward the center of the circle.",
+     "level": 30,
+     "level_reason": "Basic force balance for vertical motion.",
+     "type": "cause",
+     "source_quote": "At the highest point (top), both the tension T in the string and the weight mg act towards the center.",
+     "source_card_id": "wc-phy11-lom-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the top force balance giving the anchor formula"
+     }
+    }
+   ],
+   "lookalike_key": "vertical-loop-limits",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-093"
+   ],
+   "source_quotes": [
+    "The critical 'just-looping' condition occurs when T = 0",
+    "At the highest point (top), both the tension T in the string and the weight mg act towards the center."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The minimum speed at the highest point of a vertical circle to maintain the loop."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-096",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Fcf = mω² R",
+    "level": 30,
+    "why": "Calculates the pseudo force acting outward in a rotating reference frame."
+   },
+   "level": 30,
+   "level_reason": "Introduction to non-inertial frames and pseudo forces.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-096.f1",
+     "text": "Fcf is a pseudo force",
+     "peek": "Centrifugal force is not a real interaction but an effect of a rotating frame.",
+     "level": 20,
+     "level_reason": "Basic definition of the force type.",
+     "type": "other",
+     "source_quote": "Centrifugal force is not a real interaction between bodies; it is a pseudo force",
+     "source_card_id": "wc-phy11-lom-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the nature of the anchor force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-096.f2",
+     "text": "Direction: Radially outward",
+     "peek": "In the rotating frame, objects seem to be pushed away from the center.",
+     "level": 15,
+     "level_reason": "Directional property of the pseudo force.",
+     "type": "consequence",
+     "source_quote": "objects seem to be pushed away from the center. By adding this outward force",
+     "source_card_id": "wc-phy11-lom-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the direction of the force"
+     }
+    }
+   ],
+   "lookalike_key": "centripetal-centrifugal",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-096"
+   ],
+   "source_quotes": [
+    "Centrifugal force is not a real interaction between bodies; it is a pseudo force",
+    "objects seem to be pushed away from the center. By adding this outward force"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the pseudo force acting outward in a rotating reference frame."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-097",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Non-uniform circular motion",
+    "level": 40,
+    "why": "Describes motion where both direction and speed of an object change."
+   },
+   "level": 40,
+   "level_reason": "Dynamics of curvilinear motion with varying speed.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-097.f1",
+     "text": "at = dv/dt",
+     "peek": "Tangential acceleration is responsible for changing the speed of the object.",
+     "level": 25,
+     "level_reason": "Standard tangential acceleration formula.",
+     "type": "symbol",
+     "source_quote": "it also has tangential acceleration (aₜ = dv/dt) along the tangent",
+     "source_card_id": "wc-phy11-lom-v3-097",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the tangential component needed for non-uniform motion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-097.f2",
+     "text": "anet = √(ac² + at²)",
+     "peek": "Net acceleration is the vector sum of perpendicular ac and at components.",
+     "level": 40,
+     "level_reason": "Vector addition of perpendicular acceleration components.",
+     "type": "other",
+     "source_quote": "magnitude of total acceleration is a = √(ac² + aₜ²).",
+     "source_card_id": "wc-phy11-lom-v3-097",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to combine components into net acceleration"
+     }
+    }
+   ],
+   "lookalike_key": "circular-dynamics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-097"
+   ],
+   "source_quotes": [
+    "it also has tangential acceleration (aₜ = dv/dt) along the tangent",
+    "magnitude of total acceleration is a = √(ac² + aₜ²)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes motion where both direction and speed of an object change."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-102",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Optimal Coordinate Axes",
+    "level": 30,
+    "why": "Choosing axes to simplify Newton's equations by aligning one with acceleration."
+   },
+   "level": 30,
+   "level_reason": "Problem-solving strategy for multi-dimensional dynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-102.f1",
+     "text": "Incline: x is parallel",
+     "peek": "On slopes, x-axis should be parallel to the surface for easier math.",
+     "level": 35,
+     "level_reason": "Specific application for inclined planes.",
+     "type": "example",
+     "source_quote": "x-axis should be parallel to the slope and the y-axis perpendicular to it",
+     "source_card_id": "wc-phy11-lom-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives concrete advice for optimal axis choice on incline"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-102.f2",
+     "text": "Gravity → mg sinθ, mg cosθ",
+     "peek": "Resolve weight into components when using inclined axes.",
+     "level": 40,
+     "level_reason": "Calculating components for inclined plane motion.",
+     "type": "consequence",
+     "source_quote": "Gravity is then resolved into mg sinθ along the slope and mg cosθ normal to it",
+     "source_card_id": "wc-phy11-lom-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows how gravity resolves in the optimal coordinate system"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-102"
+   ],
+   "source_quotes": [
+    "x-axis should be parallel to the slope and the y-axis perpendicular to it",
+    "Gravity is then resolved into mg sinθ along the slope and mg cosθ normal to it"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Choosing axes to simplify Newton's equations by aligning one with acceleration."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-107",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "a₁ₙ = a₂ₙ",
+    "level": 55,
+    "why": "Ensures two rigid bodies in contact do not separate or penetrate each other."
+   },
+   "level": 55,
+   "level_reason": "Key concept for wedge-block mechanics in JEE Advanced.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-107.f1",
+     "text": "vᵣₑₗ is parallel to surface",
+     "peek": "The acceleration of the block relative to the wedge must be parallel to the contact surface.",
+     "level": 55,
+     "level_reason": "Translates the normal constraint into a relative motion shortcut.",
+     "type": "consequence",
+     "source_quote": "The acceleration of the block relative to the wedge must be parallel to the contact surface.",
+     "source_card_id": "wc-phy11-lom-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Derived from identical normal velocity components."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-107.f2",
+     "text": "Fails if N = 0",
+     "peek": "This constraint fails if the calculated normal force N becomes zero, indicating the bodies have separated.",
+     "level": 65,
+     "level_reason": "Important edge case where contact is lost.",
+     "type": "condition",
+     "source_quote": "It fails if the calculated normal force N becomes zero, indicating the bodies have separated.",
+     "source_card_id": "wc-phy11-lom-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the physical condition for failure."
+     }
+    }
+   ],
+   "lookalike_key": "constraint-equations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-107"
+   ],
+   "source_quotes": [
+    "The acceleration of the block relative to the wedge must be parallel to the contact surface.",
+    "It fails if the calculated normal force N becomes zero, indicating the bodies have separated."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures two rigid bodies in contact do not separate or penetrate each other."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-108",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F⃗ext, net = (Σ mᵢ) a⃗",
+    "level": 20,
+    "why": "Simplifies multi-body problems by treating them as a single moving mass."
+   },
+   "level": 20,
+   "level_reason": "Fundamental technique for solving connected body problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-108.f1",
+     "text": "Internal forces cancel out",
+     "peek": "For bodies sharing acceleration, internal forces cancel out, allowing the assembly to be treated as one mass.",
+     "level": 15,
+     "level_reason": "Basic application of Newton's third law to systems.",
+     "type": "consequence",
+     "source_quote": "For bodies sharing acceleration, internal forces cancel out, allowing the assembly to be treated as one mass driven by external forces.",
+     "source_card_id": "wc-phy11-lom-v3-108",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why only external forces remain."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-108.f2",
+     "text": "Parts must move in unison",
+     "peek": "This method only applies when all parts move in unison with a common acceleration.",
+     "level": 25,
+     "level_reason": "Specifies the critical requirement for using the system approach.",
+     "type": "condition",
+     "source_quote": "This method only applies when all parts move in unison.",
+     "source_card_id": "wc-phy11-lom-v3-108",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial requirement for the system method."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-108"
+   ],
+   "source_quotes": [
+    "For bodies sharing acceleration, internal forces cancel out, allowing the assembly to be treated as one mass driven by external forces.",
+    "This method only applies when all parts move in unison."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies multi-body problems by treating them as a single moving mass."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-109",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "fₛ ≤ μₛ N",
+    "level": 30,
+    "why": "Determines if an object stays at rest or slides under an applied force."
+   },
+   "level": 30,
+   "level_reason": "Core procedure for solving any problem involving friction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-109.f1",
+     "text": "fₛ is self-adjusting",
+     "peek": "Static friction only pushes back exactly as hard as needed to prevent motion, up to its breaking point.",
+     "level": 25,
+     "level_reason": "Clarifies the variable nature of static friction.",
+     "type": "consequence",
+     "source_quote": "Static friction is self-adjusting; it only pushes back exactly as hard as needed to prevent motion, up to its breaking point.",
+     "source_card_id": "wc-phy11-lom-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a key property of static friction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-109.f2",
+     "text": "If f > μₛN, body slides",
+     "peek": "If the required equilibrium friction exceeds maximum static friction, the body slides.",
+     "level": 35,
+     "level_reason": "Decision rule for transitioning from static to kinetic friction.",
+     "type": "consequence",
+     "source_quote": "If the required f exceeds fmax, the body slides, and you must recalculate motion using kinetic friction",
+     "source_card_id": "wc-phy11-lom-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the limit condition for sliding."
+     }
+    }
+   ],
+   "lookalike_key": "friction-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-109"
+   ],
+   "source_quotes": [
+    "Static friction is self-adjusting; it only pushes back exactly as hard as needed to prevent motion, up to its breaking point.",
+    "If the required f exceeds fmax, the body slides, and you must recalculate motion using kinetic friction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if an object stays at rest or slides under an applied force."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-111",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "t_action = t_reac",
+    "level": 35,
+    "why": "Forces exist as pairs that appear and disappear at the same instant."
+   },
+   "level": 35,
+   "level_reason": "Focuses on the simultaneity aspect of interactions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-111.f1",
+     "text": "No time lag exists",
+     "peek": "In Newtonian mechanics, there is no time lag between the two forces. They are born together and vanish together.",
+     "level": 30,
+     "level_reason": "High-level conceptual understanding of Newton's third law.",
+     "type": "condition",
+     "source_quote": "In Newtonian mechanics, there is no time lag between the two forces. They are born together and vanish together.",
+     "source_card_id": "wc-phy11-lom-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the simultaneity of the forces."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-111.f2",
+     "text": "Labels are arbitrary",
+     "peek": "Calling one 'action' and the other 'reaction' is purely arbitrary; labels can be swapped.",
+     "level": 35,
+     "level_reason": "Addresses common misconceptions about cause and effect in force pairs.",
+     "type": "consequence",
+     "source_quote": "calling one 'action' and the other 'reaction' is purely arbitrary; we can swap the labels without changing the physics.",
+     "source_card_id": "wc-phy11-lom-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the symmetry of action-reaction pairs."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-111"
+   ],
+   "source_quotes": [
+    "In Newtonian mechanics, there is no time lag between the two forces. They are born together and vanish together.",
+    "calling one 'action' and the other 'reaction' is purely arbitrary; we can swap the labels without changing the physics."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Forces exist as pairs that appear and disappear at the same instant."
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-112",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Σ F⃗ext = m_sys a⃗",
+    "level": 20,
+    "why": "Defines the boundary for applying Newton's laws to complex assemblies."
+   },
+   "level": 20,
+   "level_reason": "Essential conceptual framework for all Law of Motion problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-112.f1",
+     "text": "Only external forces cause a",
+     "peek": "The motion of a system is governed solely by the external forces acting on it.",
+     "level": 15,
+     "level_reason": "Core logic of system-based mechanical analysis.",
+     "type": "consequence",
+     "source_quote": "its motion is governed solely by the external forces acting on it.",
+     "source_card_id": "wc-phy11-lom-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct conceptual translation of the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-lom-v3-112.f2",
+     "text": "Choice is arbitrary",
+     "peek": "The choice of system is arbitrary but strategic to simplify equations by making internal forces cancel.",
+     "level": 25,
+     "level_reason": "Strategic problem-solving insight for mechanics.",
+     "type": "condition",
+     "source_quote": "The choice of system is arbitrary but strategic; a good choice simplifies the equations by making internal forces cancel out mathematically.",
+     "source_card_id": "wc-phy11-lom-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches about defining the system boundary."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-lom-v3-112"
+   ],
+   "source_quotes": [
+    "its motion is governed solely by the external forces acting on it.",
+    "The choice of system is arbitrary but strategic; a good choice simplifies the equations by making internal forces cancel out mathematically."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the boundary for applying Newton's laws to complex assemblies."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-a066187d-e31a-",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Inertia of a body depends on its",
+    "level": 25,
+    "why": "Inertia is the tendency to resist change in motion; it depends only on mass."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-a066187d-e31a-.a",
+     "text": "Mass",
+     "peek": "Inertia of a body depends on its",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Mass",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "a066187d-e31a-461d-9264-d5bbbaa7f5d3"
+   ],
+   "source_quotes": [
+    "Inertia of a body depends on its",
+    "Mass"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Inertia is the tendency to resist change in motion; it depends only on mass."
+  },
+  {
+   "set_id": "mq-c2a07f22-2f71-",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Action-reaction forces act on",
+    "level": 25,
+    "why": "Newton's 3rd law: action and reaction always act on two DIFFERENT bodies."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-c2a07f22-2f71-.a",
+     "text": "Different bodies",
+     "peek": "Action-reaction forces act on",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Different bodies",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "c2a07f22-2f71-429d-bce7-006976385790"
+   ],
+   "source_quotes": [
+    "Action-reaction forces act on",
+    "Different bodies"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Newton's 3rd law: action and reaction always act on two DIFFERENT bodies."
+  }
+ ],
+ "import": {
+  "batch_id": "b-c14d521c12ea",
+  "at": "2026-12-21T04:49:08.722706+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 29,
+  "imported": 28,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy11-lom-v3-015",
+    "chapter_id": "jee-phy-11-laws-of-motion",
+    "reasons": [
+     "dedup: anchor duplicates md-wc-phy11-lom-v3-013"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-laws-of-motion",
+    "set_count": 57,
+    "content_ceiling": 75,
+    "content_hash": "sha256:55ebcf0ee917f4c004f63783694207da54439ecaa8c7ea4b04f96275a5b52956"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-333a078fe210",
+   "at": "2026-12-21T04:49:08.739418+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 2,
+   "imported": 2,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-11-laws-of-motion",
+     "set_count": 57,
+     "content_ceiling": 75,
+     "content_hash": "sha256:05b0714ab85d512050a370e3e581cd677cd4ae7a8870ea81daa72fae6c70429a"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

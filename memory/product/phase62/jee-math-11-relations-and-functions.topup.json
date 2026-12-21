@@ -1,0 +1,210 @@
+{
+ "plan": {
+  "s03": [
+   "In the function f(x) = 2x + 1 for x = 1, the image y is 3.",
+   "For f(x) = x², inputs x = -4, -3, -2, -1 map to y = 16, 9, 4, 1.",
+   "For f(x) = 1/x, pairs include (-2, -0.5), (-1, -1), (0.5, 2), and (2, 0.5).",
+   "The sum function (f + g)(x) is defined as f(x) + g(x) for all x ∈ X.",
+   "If f(x) = x² and g(x) = 2x + 1, then (f + g)(x) = x² + 2x + 1.",
+   "Relation R on Q where a - b ∈ Z is reflexive because a - a = 0 ∈ Z.",
+   "Ordered pairs (a, b) and (x, y) are equal if and only if a = x and b = y."
+  ],
+  "s02": [
+   "Sets P = {a, b, c} and Q = {Ali, Bhanu, Binoy, Chandra, Divya} illustrate relation mapping.",
+   "Relation R = {(x, y) : y = x + 1} on A = {1, 2, 3, 4, 5, 6}.",
+   "If n(A) = p and n(B) = q, the Cartesian product A × B contains pq elements."
+  ],
+  "s01": [
+   "Functions capture mathematically precise correspondences between quantities.",
+   "The set A × A × A consists of ordered triplets (a, b, c) where all elements belong to A.",
+   "If (x + 1, y – 2) = (3, 1), then x = 2 and y = 3 by equating components.",
+   "P × Q ≠ Q × P because (a, r) is not equal to (r, a) generally.",
+   "If P = {1, 2}, P × P × P results in 8 distinct ordered triplets.",
+   "If n(B) = 2 and contains elements from (x, 1), (y, 2), (z, 1), then B = {1, 2}.",
+   "Context: Cartesian products and Relations begin on page 28 of the Class XI NCERT textbook."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s03",
+   "ideas": 7,
+   "cards": 6
+  },
+  {
+   "sub": "s02",
+   "ideas": 3,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 7,
+   "cards": 2
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Addition of Real Functions: (f + g)(x)",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Ordered Triplets and Cartesian Product A × A × A",
+   "why": [
+    "copied 12+ words from NCERT: 1 1 1 1 1 2 1 2 1 1 2 2"
+   ]
+  },
+  {
+   "title": "Non-Commutative Property: P × Q ≠ Q × P",
+   "why": [
+    "formula is not an equation",
+    "copied 12+ words from NCERT: the cartesian product p q is the set of all ordered pairs"
+   ]
+  },
+  {
+   "title": "The Cartesian Product Triple: A × A × A",
+   "why": [
+    "copied 12+ words from NCERT: p 1 1 1 1 1 2 1 2 1 1 2"
+   ]
+  },
+  {
+   "title": "Identifying Sets from a Cartesian Product",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Reflexive Property in Relations on Q",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section XI 2.4 is wrong; reflexive relations are in Class XII Section 1.2"
+   ]
+  },
+  {
+   "title": "Equality of Ordered Pairs",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section XI 2.4 is wrong; equality of ordered pairs is in Class XI Section 2.2"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: 1 1 1 1 1 2 1 2 1 1 2 2",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: the cartesian product p q is the set of all ordered pairs",
+  "copied 12+ words from NCERT: p 1 1 1 1 1 2 1 2 1 1 2",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 10,
+  "agreed": 8,
+  "disputed": 2,
+  "card_wrong": 0,
+  "verifier_wrong": 2,
+  "changed": 0,
+  "dropped": 2,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Reflexive Property in Relations on Q",
+    "issues": [
+     "fact: reflexive relations belong to NCERT XII Section 1.2, not XI Section 2.4."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section: reflexive relations are in Class XII Section 1.2, not XI 2.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section XI 2.4 is wrong; reflexive relations are in Class XII Section 1.2"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Equality of Ordered Pairs",
+    "issues": [
+     "fact: equality of ordered pairs belongs to NCERT XI Section 2.2, not 2.4."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section: equality of ordered pairs is in Class XI Section 2.2, not 2.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section XI 2.4 is wrong; equality of ordered pairs is in Class XI Section 2.2"
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 0
+ },
+ "dupes": [
+  "The Definition of a Function f: A → B",
+  "The Square Function: f(x) = x²",
+  "The Reciprocal Function: f(x) = 1/x",
+  "Sum of a Power and Linear Function",
+  "Definition of Relation R: Mapping between two sets",
+  "Relation R on a single set A: R = {(x, y) : y = x + 1}",
+  "Equality of Ordered Pairs: (a, b) = (c, d)"
+ ],
+ "retagged": [
+  [
+   "The Foundation of Relations and Functions",
+   "2.2",
+   "2.3"
+  ]
+ ],
+ "dropped_publish": [
+  {
+   "title": "The Foundation of Relations and Functions",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [],
+ "first_pass": {
+  "cards": 0,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 0
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 0,
+ "import": {
+  "checked": 0,
+  "imported": 0,
+  "added": 0,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [],
+ "specs": {}
+}

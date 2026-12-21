@@ -1,0 +1,156 @@
+{
+"specs": {
+"The inverse trig function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined for all real numbers.": {
+"family": "invtrig",
+"fn": "asin",
+"x": 1.0,
+"caption": "f(0) = asin(1) for f(x) = asin(2^(x+1)/(1+4^x))"
+},
+"The derivative of f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is given by (2ˣ⁺¹ log 2) / (1 + 4ˣ).": {
+"family": "invtrig",
+"fn": "asin",
+"x": 0.8,
+"caption": "Slope of asin(u) at u=0.8 for x=1"
+},
+"For f(x) = |x|³, the second derivative f″(x) exists and is continuous for all real x.": {
+"family": "piecewise",
+"left": "-6*x",
+"right": "6*x",
+"a": 0,
+"at": 0,
+"caption": "Continuous second derivative f''(x)=6|x| for f(x)=|x|^3"
+},
+"The piecewise function f(x) = 1 (x ≤ 0) and 2 (x > 0) is defined everywhere.": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 0,
+"at": 1,
+"caption": "Function f(x) with jump discontinuity at x=0"
+},
+"Fig 5.4 displays the graph of the piecewise function described in Example 10.": {
+"family": "piecewise",
+"left": "x+2",
+"right": "x-2",
+"a": 1,
+"at": 3,
+"caption": "NCERT Example 10: Jump discontinuity at x=1"
+},
+"Fig 5.5 illustrates the continuity behavior for the function in Example 11.": {
+"family": "piecewise",
+"left": "x+2",
+"right": "-x+2",
+"a": 0,
+"at": 1,
+"caption": "NCERT Example 11: Removable discontinuity at x=0"
+},
+"Fig 5.6 represents the graphical continuity check for the function in Example 12.": {
+"family": "piecewise",
+"left": "x+2",
+"right": "-x+2",
+"a": 0,
+"at": 2,
+"caption": "NCERT Example 12: Continuity check at x=0"
+},
+"Composition (f o g)(x) is defined only when g's range is within f's domain.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3
+],
+"B": [
+1,
+4,
+9,
+16
+],
+"pairs": [
+[
+1,
+1
+],
+[
+2,
+4
+],
+[
+3,
+9
+]
+],
+"caption": "Composition f(g(x)) requires range of g in domain of f"
+}
+},
+"report": {
+"template_planned": 11,
+"spec_written": 10,
+"code_ok": 10,
+"judged_ok": 8,
+"ideas": 38,
+"template_coverage_after": 0.211
+},
+"why": {},
+"figplan": {
+"For y = 3e²ˣ + 2e³ˣ, the first derivative dy/dx is calculated as 6e²ˣ + 6e³ˣ.": "concept",
+"The derivative of the composite function f(x) = cos⁻¹(sin x) is -1.": "invtrig",
+"The inverse trig function f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is defined for all real numbers.": "invtrig",
+"The derivative of f(x) = sin⁻¹[2ˣ⁺¹ / (1 + 4ˣ)] is given by (2ˣ⁺¹ log 2) / (1 + 4ˣ).": "invtrig",
+"The power function f(x) = (sin x)^(sin x) is defined within the interval 0 < x < π.": "concept",
+"The derivative of (sin x)^(sin x) is (sin x)^(sin x) cos x (1 + log(sin x)).": "graph",
+"For parametric x = a^(t + 1/t) and y = (t + 1/t)ᵃ, derivatives exist for real t ≠ 0.": "graph",
+"The derivative of sin² x with respect to e^(cos x) equals -2 cos x / e^(cos x).": "concept",
+"If y = 500e⁷ˣ + 600e⁻⁷ˣ, the second order derivative d²y/dx² satisfies the relation 49y.": "concept",
+"If eʸ(x + 1) = 1, then the second derivative d²y/dx² equals the square of dy/dx.": "concept",
+"The domain of the function sin⁻¹(x√x) is restricted to the interval 0 ≤ x ≤ 1.": "invtrig",
+"Parametric derivative dy/dx for y = 12(1-cos t), x = 10(t-sin t) is defined for -π/2 < t < π/2.": "graph",
+"For f(x) = |x|³, the second derivative f″(x) exists and is continuous for all real x.": "piecewise",
+"A function can be continuous everywhere while failing to be differentiable at exactly two distinct points.": "concept",
+"For x = a(θ + sin θ) and y = a(1 – cos θ), dx/dθ equals a(1 + cos θ).": "concept",
+"Parametric forms can involve terms like sin³ t, cos³ t, and the square root of cos 2t.": "concept",
+"The derivative of x^(sin x) for x > 0 is x^(sin x) * [(sin x / x) + cos x log x].": "graph",
+"Logarithmic differentiation simplifies finding the derivative of f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸).": "graph",
+"Graphs of y = x, x², x³, x⁴, and 10ˣ show increasing steepness with power and base.": "concept",
+"Logarithm function plots for bases 2, e, and 10 illustrate differing rates of growth.": "concept",
+"Theorem 5 (1): The derivative of the natural exponential function eˣ with respect to x is eˣ.": "concept",
+"Using the chain rule, the derivative of e⁻ˣ is determined to be -e⁻ˣ.": "concept",
+"The derivative of e^(cos x) is calculated as -sin x * e^(cos x).": "graph",
+"Supplementary proofs and material for Theorem 5 are found on NCERT Page 222.": "concept",
+"Exercise 5.4 involves differentiating the sum of exponential terms eˣ + eˣ² + ... + eˣ⁵.": "graph",
+"The function sqrt(e^sqrt(x)) requires x > 0 for both square roots to be defined.": "concept",
+"Table 5.3: The derivative of the power function f(x) = xⁿ is f′(x) = nxⁿ⁻¹.": "concept",
+"For f(x) = |x| at x = 0, the LHL of the difference quotient is -1.": "concept",
+"Example 21: The derivative of the composite function f(x) = sin (x²) is 2x cos(x²).": "concept",
+"Simplifying y = cos–1((1 – x²)/(1 + x²)) using substitution is valid for 0 < x < 1.": "concept",
+"The identity y = sin–1(2x√(1 – x²)) is differentiated within the interval –1/√2 < x < 1/√2.": "concept",
+"The piecewise function f(x) = 1 (x ≤ 0) and 2 (x > 0) is defined everywhere.": "piecewise",
+"Function f(x) = 1 (x ≠ 0), 2 (x = 0) is discontinuous at 0 as f(0)=2.": "piecewise",
+"Fig 5.2 visualizes a function with a jump discontinuity at the origin x = 0.": "piecewise",
+"If the domain of a function f is a singleton set, f is necessarily continuous.": "concept",
+"For f(x) = 1/x, the function value at any non-zero point c is exactly 1/c.": "concept",
+"Table 5.1: As x approaches 0 from the right, f(1) equals 1.": "concept",
+"Table 5.1: For x = 0.3, the reciprocal function f(x) equals approximately 3.333.": "concept",
+"Table 5.1: When x is 0.2, the value of f(x) = 1/x is exactly 5.": "graph",
+"Table 5.1: At x = 0.1 (10⁻¹), the function f(x) = 1/x reaches the value 10.": "concept",
+"Table 5.1: For a small x = 0.01 (10⁻²), the function value f(x) is 100.": "concept",
+"Table 5.1: Generally, if x = 10⁻ⁿ, then f(x) = 1/x results in 10ⁿ.": "concept",
+"Table 5.2: For x = -1, the reciprocal function f(x) yields -1.": "concept",
+"Table 5.2: At x = -0.3, the value of f(x) is approximately -3.333.": "graph",
+"Table 5.2: When x = -0.2, the function f(x) = 1/x evaluates to -5.": "concept",
+"Table 5.2: For x = -10⁻¹, the function value f(x) is -10.": "graph",
+"Table 5.2: At x = -10⁻², the function value f(x) decreases to -100.": "graph",
+"Table 5.2: For x = -10⁻³, the function value f(x) reaches -1000.": "graph",
+"Table 5.2: If x = -10⁻ⁿ, then f(x) = 1/x results in the value -10ⁿ.": "graph",
+"Fig 5.4 displays the graph of the piecewise function described in Example 10.": "piecewise",
+"Fig 5.5 illustrates the continuity behavior for the function in Example 11.": "piecewise",
+"Function f(x) = x+2 (x<0) and -x+2 (x>0) is defined for all real x excluding 0.": "piecewise",
+"Fig 5.6 represents the graphical continuity check for the function in Example 12.": "piecewise",
+"Function f(x) = x² (x≥0) and x (x<0) has a domain of all real numbers.": "piecewise",
+"Fig 5.7 shows the graph of the combined quadratic and linear piecewise function.": "concept",
+"In Example 13, f(0), LHL at 0, and RHL at 0 are all equal to 0.": "piecewise",
+"The piecewise function f(x) = x² (x≥0) and x (x<0) is continuous at x=0.": "piecewise",
+"Theorem 1: The product f · g of two functions continuous at c is also continuous.": "concept",
+"For λ = -1, if f is continuous, then its negative -f is also continuous.": "concept",
+"Composition (f o g)(x) is defined only when g's range is within f's domain.": "mapping"
+}
+}

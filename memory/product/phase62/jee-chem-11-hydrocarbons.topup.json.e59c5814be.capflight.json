@@ -1,0 +1,139 @@
+{
+"specs": {
+"Methylbenzene is commonly known by the name Toluene.": {
+"family": "skeletal",
+"smiles": "Cc1ccccc1",
+"name": "Toluene"
+},
+"1,2-Dimethylbenzene is commonly known as o-Xylene.": {
+"family": "skeletal",
+"smiles": "Cc1c(C)cccc1",
+"name": "o-Xylene"
+},
+"The Kekulé structure suggests the possibility of two distinct isomeric 1,2-dibromobenzenes.": {
+"family": "skeletal",
+"resonance": [
+"Brc1c(Br)cccc1",
+"BrC1=C(Br)C=CC=C1"
+],
+"name": "Isomeric 1,2-dibromobenzenes"
+},
+"Benzene is a resonance hybrid; Kekulé structures A and B are the primary contributors.": {
+"family": "skeletal",
+"resonance": [
+"c1ccccc1",
+"C1=CC=CC=C1"
+],
+"name": "Kekulé structures A and B"
+},
+"The hybrid structure (C) uses a circle to represent six delocalised pi electrons.": {
+"family": "skeletal",
+"smiles": "c1ccccc1",
+"name": "Benzene resonance hybrid"
+},
+"Sulphonation: Hydrogen is replaced by a sulphonic acid group using fuming sulphuric acid.": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1",
+"OS(=O)(=O)O"
+],
+"products": [
+"c1ccccc1S(=O)(=O)O"
+],
+"conditions": "Fuming H2SO4",
+"caption": "Sulphonation of benzene"
+},
+"The formation of alkyne addition products is governed by vinylic cation stability.": {
+"family": "energy",
+"levels": [
+0,
+95,
+-35
+],
+"names": [
+"R",
+"TS",
+"P"
+],
+"caption": "Energy profile of alkyne addition via vinylic cation"
+}
+},
+"report": {
+"template_planned": 25,
+"spec_written": 23,
+"code_ok": 13,
+"judged_ok": 7,
+"ideas": 48,
+"template_coverage_after": 0.146
+},
+"why": {
+"Benzene can be synthesized through the cyclic polymerisation of ethyne.": "Ethyne molecules are incorrectly drawn as three parallel lines.",
+"n=3 Alkyne (C3H4): CH3-C≡CH is named Methylacetylene (common) or Propyne (IUPAC).": "Shows generic parallel lines instead of chemical structure.",
+"Pent-1-yne and pent-2-yne are position isomers; 3-methylbut-1-yne is their chain isomer.": "Shows only Pent-1-yne, missing the other isomers.",
+"C6H10 isomers: hex-1/2/3-yne, methylpent-1/2-ynes, and 3,3-dimethylbut-1-yne.": "Shows only Hex-1-yne, missing other C6H10 isomers.",
+"Hydrogen atoms in ethyne are bonded to carbon atoms that are sp hybridised.": "Chemical structure and orbital representation are extremely poorly drawn.",
+"Monosodium ethynide forms when HC≡CH reacts with one equivalent of sodium metal.": "Incorrect sodium radical representation and product formula."
+},
+"figplan": {
+"In most reactions of aromatic compounds, the benzene ring's unsaturation is retained.": "concept",
+"Methylbenzene is commonly known by the name Toluene.": "skeletal",
+"1,2-Dimethylbenzene is commonly known as o-Xylene.": "skeletal",
+"1,3-Dimethylbenzene is commonly known as m-Xylene.": "skeletal",
+"1,4-Dimethylbenzene is commonly known as p-Xylene.": "skeletal",
+"Benzene forms a triozonide, proving the presence of three double bonds in the ring.": "concept",
+"The Kekulé structure suggests the possibility of two distinct isomeric 1,2-dibromobenzenes.": "skeletal",
+"Friedrich August Kekulé proposed in 1858 that carbon atoms can link to form chains.": "concept",
+"Kekulenes are polybenzenoid compounds named to honor Kekulé’s centenary celebrations.": "photo:Kekulene molecule",
+"Benzene is a resonance hybrid; Kekulé structures A and B are the primary contributors.": "skeletal",
+"The hybrid structure (C) uses a circle to represent six delocalised pi electrons.": "skeletal",
+"In benzene, six C—H sigma bonds result from sp2-s orbital overlap.": "concept",
+"As a reference for comparison, the typical C—C double bond length is 133 pm.": "concept",
+"Benzene is isolated on a commercial scale from coal tar.": "photo:coal tar",
+"Benzene can be synthesized through the cyclic polymerisation of ethyne.": "concept",
+"Decarboxylation: Heating the sodium salt of benzoic acid with sodalime yields benzene.": "scheme",
+"Reduction: Passing phenol vapours over heated zinc dust reduces it to benzene.": "concept",
+"Aromatic hydrocarbons are non-polar and typically exist as colourless liquids or solids.": "concept",
+"Naphthalene balls possess moth-repellent properties and a unique smell; used for clothes preservation.": "photo:naphthalene balls",
+"Arenes are immiscible with water but readily mix with organic solvents.": "concept",
+"Aromatic hydrocarbons are characterized by burning with a sooty flame.": "photo:sooty flame",
+"Arenes undergo addition and oxidation reactions only under special conditions.": "concept",
+"Sulphonation: Hydrogen is replaced by a sulphonic acid group using fuming sulphuric acid.": "scheme",
+"Friedel-Crafts alkylation: Benzene reacts with an alkyl halide using anhydrous aluminium chloride catalyst.": "scheme",
+"Treating benzene with excess chlorine and anhydrous AlCl3 produces hexachlorobenzene (C6Cl6).": "concept",
+"Electrophilic substitution (SE) steps: electrophile generation, carbocation formation, and proton removal.": "concept",
+"The arenium ion (sigma complex) contains one carbon atom that is sp3 hybridised.": "concept",
+"Sigma complexes lose aromaticity because electron delocalisation stops at the sp3 carbon.": "concept",
+"Hydrogenation of benzene using a nickel catalyst at high T/P produces cyclohexane.": "concept",
+"Under UV light, benzene adds three chlorine molecules to form benzene hexachloride (C6H6Cl6).": "concept",
+"Benzene hexachloride (BHC) is commercially known as gammaxane.": "concept",
+"General combustion equation: CxHy + (x + y/4) O2 → x CO2 + y/2 H2O.": "concept",
+"The -OH group's -I effect slightly reduces electron density at ortho/para positions.": "concept",
+"The -NH2 group is an example of an activating substituent on benzene.": "concept",
+"The -NHR group is an example of an activating substituent on benzene.": "concept",
+"The -NHCOCH3 group is an example of an activating substituent on benzene.": "concept",
+"The -OCH3 group is an example of an activating substituent on benzene.": "concept",
+"n=3 Alkyne (C3H4): CH3-C≡CH is named Methylacetylene (common) or Propyne (IUPAC).": "concept",
+"n=4 Alkyne (C4H6): CH3CH2-C≡CH is named Ethylacetylene (common) or But-1-yne (IUPAC).": "skeletal",
+"n=4 Alkyne (C4H6): CH3-C≡C-CH3 is named Dimethylacetylene (common) or But-2-yne (IUPAC).": "skeletal",
+"The homologue following butyne in the series has the formula C5H8.": "concept",
+"Pent-1-yne and pent-2-yne are position isomers; 3-methylbut-1-yne is their chain isomer.": "concept",
+"C6H10 isomers: hex-1/2/3-yne, methylpent-1/2-ynes, and 3,3-dimethylbut-1-yne.": "concept",
+"Calcium carbide reacts with water to yield calcium hydroxide and ethyne (C2H2).": "scheme",
+"All members of the alkyne series are colourless.": "concept",
+"Ethyne has a characteristic smell, whereas all other alkynes are odourless.": "concept",
+"Alkynes dissolve in organic solvents such as ethers, benzene, and carbon tetrachloride.": "concept",
+"Hydrogen atoms in ethyne are bonded to carbon atoms that are sp hybridised.": "concept",
+"Monosodium ethynide forms when HC≡CH reacts with one equivalent of sodium metal.": "concept",
+"Disodium ethynide is produced by reacting monosodium ethynide with an additional equivalent of Na.": "scheme",
+"Sodium propynide is synthesized by the reaction of propyne with sodamide (NaNH2).": "concept",
+"Alkynes add two molecules of H2, X2, or HX across their triple bond.": "concept",
+"The formation of alkyne addition products is governed by vinylic cation stability.": "energy",
+"Addition to unsymmetrical alkynes follows the Markovnikov rule.": "concept",
+"Most chemical reactions of alkynes are categorized as electrophilic addition reactions.": "concept",
+"Ethyne reacts with H2 over Pt, Pd, or Ni to form ethane.": "concept",
+"Propyne adds dihydrogen in the presence of Pt, Pd, or Ni to produce propane.": "concept",
+"Alkynes decolourise the reddish-orange solution of bromine in carbon tetrachloride.": "photo:bromine decolourisation",
+"The decolourisation of bromine in CCl4 serves as a standard test for unsaturation.": "photo:unsaturation test",
+"Adding two molecules of hydrogen halides (HCl, HBr, HI) to alkynes yields gem-dihalides.": "concept"
+}
+}

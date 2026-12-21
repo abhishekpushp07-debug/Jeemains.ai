@@ -1,0 +1,93 @@
+{
+"specs": {
+"NCERT Figure 2.11 illustrates the characteristic curve of the cubic polynomial function f(x) = x³.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -2,
+"max": 2
+},
+"y": {
+"label": "f(x)",
+"min": -8,
+"max": 8
+},
+"curves": [
+{
+"fn": "x**3",
+"label": "f(x) = x³"
+}
+],
+"caption": "Cubic function f(x) = x³"
+},
+"NCERT Figure 2.12 displays the graph of the reciprocal real-valued function f(x) = 1/x.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -4,
+"max": 4
+},
+"y": {
+"label": "f(x)",
+"min": -4,
+"max": 4
+},
+"curves": [
+{
+"fn": "1/x",
+"label": "f(x) = 1/x"
+}
+],
+"caption": "Reciprocal function f(x) = 1/x"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 3,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 18,
+"template_coverage_after": 0.111
+},
+"why": {},
+"figplan": {
+"For f(x) = 2x + 1 where x ∈ N, x = 1 maps to y = 3.": "concept",
+"For f(x) = 2x + 1 where x ∈ N, x = 2 maps to y = 5.": "graph",
+"For f(x) = 2x + 1 where x ∈ N, x = 3 maps to y = 7.": "graph",
+"For f(x) = 2x + 1 where x ∈ N, x = 4 maps to y = 9.": "graph",
+"For f(x) = 2x + 1 where x ∈ N, x = 5 maps to y = 11.": "graph",
+"For f(x) = 2x + 1 where x ∈ N, x = 6 maps to y = 13.": "graph",
+"For f(x) = 2x + 1 where x ∈ N, x = 7 maps to y = 15.": "graph",
+"In f(x) = x², values are (-4,16), (-3,9), (-2,4), and (-1,1).": "graph",
+"In f(x) = x², values are (0,0), (1,1), (2,4), (3,9), and (4,16).": "graph",
+"NCERT Figure 2.11 illustrates the characteristic curve of the cubic polynomial function f(x) = x³.": "graph",
+"In f(x) = 1/x: x=-2 gives -0.5, x=-1 gives -1, x=0.5 gives 2, x=2 gives 0.5.": "concept",
+"NCERT Figure 2.12 displays the graph of the reciprocal real-valued function f(x) = 1/x.": "graph",
+"The greatest integer function [x] is 0 for 0 ≤ x < 1 and 1 for 1 ≤ x < 2.": "piecewise",
+"Sum of real functions: (f + g)(x) = f(x) + g(x) for all x in domain X.": "concept",
+"For f(x) = x² and g(x) = 2x + 1, the sum (f + g)(x) is x² + 2x + 1.": "concept",
+"Relation a - b ∈ Z on Q is reflexive because a - a = 0 is always an integer.": "concept",
+"Equality of ordered pairs: If (a, b) = (x, y), then a = x and b = y.": "concept",
+"Cardinality of Cartesian product: If n(A)=p and n(B)=q, then n(A × B) = pq.": "concept",
+"Chambers’ Cyclopaedia defined 'function' as an analytical expression of variable quantities and constants.": "photo:Chambers Cyclopaedia",
+"Cartesian product defined for sets P = {a, b, c} and Q = {Ali, Bhanu, Binoy, Chandra, Divya}.": "concept",
+"Relation R = {(x, y) : y = x + 1} defined from A = {1, 2, 3, 4, 5, 6}.": "mapping",
+"For R = {(x, y) : y = x + 1} on set A, the domain is {1, 2, 3, 4, 5}.": "concept",
+"In Figure 2.6, the set of first elements (domain) of the relation is {4, 9, 25}.": "mapping",
+"In Figure 2.6, element 1 in set Q is not related to any element in P.": "concept",
+"If n(A) = p and n(B) = q, the number of elements in A × B is pq.": "concept",
+"Relation R = {(x, y) : 3x – y = 0} defined on A = {1, 2, 3, ..., 14}.": "concept",
+"For A = {x, y, z} and B = {1, 2}, n(A) = 3 and n(B) = 2.": "concept",
+"Functions capture the mathematically precise correspondence between one quantity and another.": "concept",
+"The number of elements in a Cartesian product n(A × B) equals n(A) × n(B).": "concept",
+"The triple product A × A × A is the set of all ordered triplets (a, b, c).": "concept",
+"If (x + 1, y – 2) = (3, 1), solving coordinate-wise yields x = 2 and y = 3.": "concept",
+"P × Q ≠ Q × P generally because ordered pairs (a, r) and (r, a) are not equal.": "concept",
+"For P = {1, 2}, the Cartesian product P × P × P results in 8 distinct ordered triplets.": "concept",
+"Distributive property of Cartesian product over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).": "venn",
+"Inclusion property: If A ⊆ B and C ⊆ D, then A × C is a subset of B × D.": "concept",
+"If n(B) = 2 and (x, 1), (y, 2), (z, 1) ∈ A × B, then B = {1, 2}.": "concept",
+"Given pairs (x, 1), (y, 2), (z, 1) in A × B, the elements x, y, z are distinct.": "concept",
+"Contextual location: The textbook material is found on page 28 of the 2026-27 Reprint.": "concept"
+}
+}

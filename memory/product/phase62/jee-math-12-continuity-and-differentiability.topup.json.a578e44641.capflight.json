@@ -1,0 +1,111 @@
+{
+"specs": {
+"Graph Fig 5.9 shows $10^x$ grows significantly faster than power functions $x^n$ as $x$ increases.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "y",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "10**x",
+"label": "10^x"
+},
+{
+"fn": "x**3",
+"label": "x^3"
+}
+],
+"caption": "Comparison of exponential 10^x and power function x^3"
+},
+"Fig 5.4 displays the graph of the piecewise function discussed in NCERT Example 10.": {
+"family": "piecewise",
+"left": "x + 2",
+"right": "x - 2",
+"a": 1,
+"at": null,
+"caption": "Graph of f(x) = x+2 for x<=1 and x-2 for x>1"
+},
+"The piecewise function $f(x) = x^2$ for $x \\geq 0$ and $x$ for $x < 0$ is continuous.": {
+"family": "piecewise",
+"left": "x",
+"right": "x**2",
+"a": 0,
+"at": null,
+"caption": "Continuous piecewise function: x for x<0 and x^2 for x>=0"
+},
+"Function $f(x) = kx + 1$ ($x \\leq \\pi$) and $\\cos x$ ($x > \\pi$) is continuous at $\\pi$.": {
+"family": "piecewise",
+"left": "(-2/3.14159)*x + 1",
+"right": "cos(x)",
+"a": 3.14159,
+"at": null,
+"caption": "Continuous function kx+1 and cos(x) at x = pi"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 6,
+"code_ok": 6,
+"judged_ok": 4,
+"ideas": 24,
+"template_coverage_after": 0.167
+},
+"why": {
+"Table 5.1: As $x = 10^{-n}$ approaches zero, $f(x) = 1/x = 10^n$ grows large.": "Text states limit is 0, but 1/x approaches infinity.",
+"Table 5.2: As $x = -10^{-n}$ approaches zero, $f(x) = 1/x = -10^n$ decreases infinitely.": "Text states limit is 0, but 1/x approaches negative infinity."
+},
+"figplan": {
+"For $y = 3e^{2x} + 2e^{3x}$, the first derivative is $dy/dx = 6e^{2x} + 6e^{3x}$.": "graph",
+"The function $f(x) = \\sin^{-1}[2^{x+1} / (1 + 4^x)]$ is defined for all real numbers $x$.": "concept",
+"The derivative of $\\sin^{-1}[2^{x+1} / (1 + 4^x)]$ is $(2^{x+1} \\log 2) / (1 + 4^x)$.": "invtrig",
+"Functions $x = a^{t + 1/t}$ and $y = (t + 1/t)^a$ are defined for all real $t \\neq 0$.": "concept",
+"The derivative of $\\sin^2 x$ with respect to $e^{\\cos x}$ is $-2 \\cos x / e^{\\cos x}$.": "concept",
+"If $e^y(x + 1) = 1$, second-order differentiation proves that $d^2y/dx^2 = (dy/dx)^2$.": "concept",
+"The function $\\sin^{-1}(x\\sqrt{x})$ is defined only within the domain $0 \\leq x \\leq 1$.": "concept",
+"For $y = 12(1 - \\cos t)$ and $x = 10(t - \\sin t)$, $dy/dx$ exists for $-\\pi/2 < t < \\pi/2$.": "concept",
+"If $x = a(\\theta + \\sin \\theta)$ and $y = a(1 - \\cos \\theta)$, then $dx/d\\theta = a(1 + \\cos \\theta)$.": "concept",
+"Parametric functions $x$ and $y$ involving $\\sin^3 t$, $\\cos^3 t$, and $\\sqrt{\\cos 2t}$ require logarithmic differentiation.": "concept",
+"Differentiate $f(x) = (1+x)(1+x^2)(1+x^4)(1+x^8)$ by taking logarithms to simplify the product of four terms.": "concept",
+"Graph Fig 5.9 shows $10^x$ grows significantly faster than power functions $x^n$ as $x$ increases.": "graph",
+"Theorem 5 (1) establishes that the derivative of $e^x$ with respect to $x$ is $e^x$.": "concept",
+"The derivative of $e^{-x}$ is calculated as $-e^{-x}$ by applying the chain rule correctly.": "concept",
+"Using the chain rule, the derivative of $e^{\\cos x}$ is found to be $-\\sin x \\cdot e^{\\cos x}$.": "concept",
+"Table 5.3 states that the derivative of $f(x) = x^n$ is $f'(x) = nx^{n-1}$.": "concept",
+"For $0 < x < 1$, the function $y = \\cos^{-1}((1 - x^2)/(1 + x^2))$ simplifies differentiation.": "invtrig",
+"For $-1/\\sqrt{2} < x < 1/\\sqrt{2}$, differentiate $y = \\sin^{-1}(2x\\sqrt{1-x^2})$ using trigonometric substitution.": "concept",
+"For the reciprocal function $f(x) = 1/x$, if $c \\neq 0$, the value $f(c) = 1/c$.": "concept",
+"Table 5.1: For function $f(x) = 1/x$, if $x = 1$, then $f(x) = 1$.": "concept",
+"Table 5.1: For function $f(x) = 1/x$, if $x = 0.2$, then $f(x) = 5$.": "graph",
+"Table 5.1: For function $f(x) = 1/x$, if $x = 0.1$, then $f(x) = 10$.": "graph",
+"Table 5.1: For function $f(x) = 1/x$, if $x = 0.01$, then $f(x) = 100$.": "graph",
+"Table 5.1: As $x = 10^{-n}$ approaches zero, $f(x) = 1/x = 10^n$ grows large.": "concept",
+"Table 5.2: For function $f(x) = 1/x$, if $x = -1$, then $f(x) = -1$.": "graph",
+"Table 5.2: For function $f(x) = 1/x$, if $x = -0.3$, then $f(x) \\approx -3.333$.": "concept",
+"Table 5.2: For function $f(x) = 1/x$, if $x = -0.2$, then $f(x) = -5$.": "graph",
+"Table 5.2: For function $f(x) = 1/x$, if $x = -10^{-1}$, then $f(x) = -10$.": "graph",
+"Table 5.2: For function $f(x) = 1/x$, if $x = -10^{-2}$, then $f(x) = -100$.": "graph",
+"Table 5.2: For function $f(x) = 1/x$, if $x = -10^{-3}$, then $f(x) = -1000$.": "graph",
+"Table 5.2: As $x = -10^{-n}$ approaches zero, $f(x) = 1/x = -10^n$ decreases infinitely.": "concept",
+"Fig 5.4 displays the graph of the piecewise function discussed in NCERT Example 10.": "piecewise",
+"Fig 5.5 displays the graph of the function analyzed for continuity in NCERT Example 11.": "graph",
+"Fig 5.6 displays the graph of the function analyzed for continuity in NCERT Example 12.": "graph",
+"Fig 5.7 displays the graph of the function analyzed for continuity in NCERT Example 13.": "graph",
+"The piecewise function $f(x) = x^2$ for $x \\geq 0$ and $x$ for $x < 0$ is continuous.": "piecewise",
+"If $\\lambda = -1$, the continuity of $f$ implies that $-f$ is also continuous.": "concept",
+"The composite function $f(x) = \\sin(x^2)$ is continuous on the entire real line.": "graph",
+"The composite function $f(x) = \\cos(x^2)$ is continuous for all real numbers $x$.": "graph",
+"The function $f(x) = |\\cos x|$ is continuous everywhere as a composition of continuous functions.": "graph",
+"The function $f(x) = \\sin|x|$ is continuous everywhere as a composition of continuous functions.": "graph",
+"For $f(x)$ piecewise defined at $\\pi/2$, continuity requires $(k \\cos x)/(\\pi - 2x)$ to approach $3$.": "limit",
+"Function $f(x) = kx + 1$ ($x \\leq \\pi$) and $\\cos x$ ($x > \\pi$) is continuous at $\\pi$.": "piecewise",
+"Evaluate the function $f(x) = |x| - |x + 1|$ to confirm it has no points of discontinuity.": "concept",
+"Continuity definitions and examples are sourced from NCERT Reprint 2026-27 Mathematics, page 118.": "concept"
+}
+}

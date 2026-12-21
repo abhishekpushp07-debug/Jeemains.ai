@@ -1,0 +1,343 @@
+{
+"specs": {
+"Aldehydes are prepared by dehydrogenation or controlled oxidation of primary alcohols.": {
+"family": "scheme",
+"reactants": [
+"CCO"
+],
+"products": [
+"CC=O"
+],
+"conditions": "Cu, 573 K",
+"caption": "Dehydrogenation of primary alcohol"
+},
+"Aromatic aldehydes are prepared using CrO3 in the presence of acetic anhydride.": {
+"family": "scheme",
+"reactants": [
+"Cc1ccccc1"
+],
+"products": [
+"O=Cc1ccccc1"
+],
+"conditions": "1. CrO3, (CH3CO)2O / 2. H3O+",
+"caption": "Etard-like oxidation using chromic oxide"
+},
+"Arenes undergo formylation with CO and HCl using anhydrous AlCl3 (Gatterman-Koch reaction).": {
+"family": "scheme",
+"reactants": [
+"c1ccccc1"
+],
+"products": [
+"O=Cc1ccccc1"
+],
+"conditions": "CO, HCl, anh. AlCl3",
+"caption": "Gatterman-Koch reaction"
+},
+"Hydrolysis of benzal chloride is used to prepare aromatic aldehydes.": {
+"family": "scheme",
+"reactants": [
+"ClC(Cl)c1ccccc1"
+],
+"products": [
+"O=Cc1ccccc1"
+],
+"conditions": "H2O, 373 K",
+"caption": "Hydrolysis of benzal chloride"
+},
+"Hydration of alkynes in the presence of Hg2+ and H+ yields ketones.": {
+"family": "scheme",
+"reactants": [
+"CC#C"
+],
+"products": [
+"CC(C)=O"
+],
+"conditions": "Hg2+, H2SO4",
+"caption": "Hydration of propyne to acetone"
+},
+"Ozonolysis of alkenes followed by reductive workup produces aldehydes and ketones.": {
+"family": "scheme",
+"reactants": [
+"CC=C(C)C"
+],
+"products": [
+"CC=O",
+"CC(C)=O"
+],
+"conditions": "1. O3 / 2. Zn, H2O",
+"caption": "Ozonolysis of 2-methylbut-2-ene"
+},
+"Carbonyls with at least one alpha-hydrogen undergo Aldol condensation in dilute base.": {
+"family": "scheme",
+"reactants": [
+"CC=O",
+"CC=O"
+],
+"products": [
+"CC(O)CC=O"
+],
+"conditions": "dil. NaOH",
+"caption": "Aldol condensation of ethanal"
+},
+"Aldehydes without alpha-hydrogens undergo the Cannizzaro reaction in concentrated alkali.": {
+"family": "scheme",
+"reactants": [
+"O=Cc1ccccc1"
+],
+"products": [
+"OCc1ccccc1",
+"[O-]C(=O)c1ccccc1"
+],
+"conditions": "conc. NaOH",
+"caption": "Cannizzaro reaction of benzaldehyde"
+},
+"Carboxylic acids are prepared by oxidizing primary alcohols, aldehydes, or alkenes.": {
+"family": "scheme",
+"reactants": [
+"CCCO"
+],
+"products": [
+"CCC(=O)O"
+],
+"conditions": "Alk. KMnO4",
+"caption": "Oxidation of propan-1-ol to propanoic acid"
+},
+"2,2,6-trimethylcyclohexanone shows low cyanohydrin yield due to steric hindrance.": {
+"family": "skeletal",
+"smiles": "CC1(C)CCCC(C)C1=O",
+"name": "2,2,6-trimethylcyclohexanone"
+},
+"Vigorous oxidation of pentan-2-one yields ethanoic acid and propanoic acid.": {
+"family": "scheme",
+"reactants": [
+"CCCC(C)=O"
+],
+"products": [
+"CC(=O)O",
+"CCC(=O)O"
+],
+"conditions": "conc. HNO3",
+"caption": "Vigorous oxidation of pentan-2-one"
+},
+"IUPAC name 8.6(i): 3-Phenylpropanoic acid.": {
+"family": "skeletal",
+"smiles": "OC(=O)CCc1ccccc1",
+"name": "3-Phenylpropanoic acid"
+},
+"Benzoic acid has a pKa value of 4.19.": {
+"family": "skeletal",
+"smiles": "c1ccccc1C(=O)O",
+"name": "Benzoic acid (pKa 4.19)"
+},
+"A smaller pKa value signifies a stronger acid and better proton donor.": {
+"family": "graph",
+"x": {
+"label": "pKa",
+"min": 0,
+"max": 16
+},
+"y": {
+"label": "Strength",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "10 - 0.6*x",
+"label": "Acid Strength"
+}
+],
+"caption": "Acidity vs pKa relationship"
+},
+"Strong acids are defined by pKa values less than 1.": {
+"family": "graph",
+"x": {
+"label": "pKa",
+"min": -10,
+"max": 2
+},
+"y": {
+"label": "Category",
+"min": 0,
+"max": 1
+},
+"shade": {
+"fn": "1",
+"from": -10,
+"to": 1,
+"label": "Strong Acids"
+},
+"caption": "Definition of Strong Acids (pKa < 1)"
+},
+"Weak acids possess pKa values ranging from 5 to 15.": {
+"family": "graph",
+"x": {
+"label": "pKa",
+"min": 0,
+"max": 20
+},
+"y": {
+"label": "Category",
+"min": 0,
+"max": 1
+},
+"shade": {
+"fn": "1",
+"from": 5,
+"to": 15,
+"label": "Weak Acids"
+},
+"caption": "Range of Weak Acids (pKa 5-15)"
+},
+"Carboxylic acids are stronger than alcohols/phenols but weaker than mineral acids.": {
+"family": "graph",
+"x": {
+"label": "Type",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "pKa",
+"min": -10,
+"max": 20
+},
+"bars": [
+{
+"x": 1,
+"y": -7,
+"label": "HCl"
+},
+{
+"x": 2,
+"y": 4.8,
+"label": "RCOOH"
+},
+{
+"x": 3,
+"y": 10,
+"label": "ArOH"
+},
+{
+"x": 4,
+"y": 16,
+"label": "ROH"
+}
+],
+"caption": "pKa Comparison of Acidic Groups"
+},
+"The pKa of ethanol is approximately 16.": {
+"family": "skeletal",
+"smiles": "CCO",
+"name": "Ethanol (pKa 16)"
+},
+"The pKa of phenol is 10.": {
+"family": "skeletal",
+"smiles": "Oc1ccccc1",
+"name": "Phenol (pKa 10)"
+},
+"4-Methoxybenzoic acid has a pKa of 4.46.": {
+"family": "skeletal",
+"smiles": "COc1ccc(cc1)C(=O)O",
+"name": "4-Methoxybenzoic acid"
+},
+"4-Nitrobenzoic acid has a pKa of 3.41.": {
+"family": "skeletal",
+"smiles": "[O-][N+](=O)c1ccc(cc1)C(=O)O",
+"name": "4-Nitrobenzoic acid"
+},
+"Esterification Step 2: Proton transfer converts hydroxyl into a better leaving group (+OH2).": {
+"family": "scheme",
+"reactants": [
+"CCOC(C)(O)O"
+],
+"products": [
+"CCOC(C)(O)[OH2+]"
+],
+"conditions": "H+ transfer",
+"caption": "Esterification: Forming better leaving group"
+}
+},
+"report": {
+"template_planned": 44,
+"spec_written": 43,
+"code_ok": 38,
+"judged_ok": 22,
+"ideas": 50,
+"template_coverage_after": 0.44
+},
+"why": {
+"Carbonyl compounds are highly polar molecules.": "Formula says C2H4O but shows ethanal which is C2H4O.",
+"CH2FCOOH is stronger than CH3COOH and CH2ClCOOH due to fluorine's electronegativity.": "Incorrect inductive effect graphic, identical to #15 and #16.",
+"CH3CHFCH2COOH is a stronger acid than CH2FCH2CH2COOH (EWG distance effect).": "Incorrect inductive effect graphic, doesn't show distance effect properly.",
+"Acidity: CH3CH2CH2COOH < (CH3)2CHCOOH < CH3CH(Br)CH2COOH < CH3CH2CH(Br)COOH.": "Incorrect inductive effect graphic, uses F instead of Br chain.",
+"Ethanal and propanal are distinguished by the iodoform test; only ethanal reacts.": "Missing iodoform test chemical reaction and reagents.",
+"Cannizzaro reaction involves self-oxidation and reduction of aldehydes lacking alpha-hydrogens.": "Incorrect Cannizzaro reaction products and mechanism.",
+"Cross aldol condensation occurs between two different aldehydes or ketones.": "Incorrect cross aldol condensation structure and reactants.",
+"Trifluoroacetic acid is the strongest carboxylic acid with pKa 0.23.": "Shows inductive effect instead of trifluoroacetic acid pKa 0.23",
+"Acidity: CF3COOH > CCl3COOH > CHCl2COOH > NO2CH2COOH > NC-CH2COOH > FCH2COOH > ClCH2COOH > BrCH2COOH.": "Shows inductive effect chain instead of full acidity comparison order.",
+"Acidity: HCOOH > ClCH2CH2COOH > C6H5COOH > C6H5CH2COOH > CH3COOH > CH3CH2COOH.": "Shows inductive effect chain instead of acid strength sequence.",
+"Phenyl/vinyl groups increase acidity because sp2 carbons are more electronegative.": "Shows inductive chain instead of vinyl/phenyl group acidity comparison."
+},
+"figplan": {
+"Carbonyl compounds are highly polar molecules.": "concept",
+"Aldehydes are prepared by dehydrogenation or controlled oxidation of primary alcohols.": "scheme",
+"Aromatic aldehydes are prepared using CrO3 in the presence of acetic anhydride.": "scheme",
+"Arenes undergo formylation with CO and HCl using anhydrous AlCl3 (Gatterman-Koch reaction).": "scheme",
+"Hydrolysis of benzal chloride is used to prepare aromatic aldehydes.": "scheme",
+"Ketones are prepared by the oxidation of secondary alcohols.": "scheme",
+"Hydration of alkynes in the presence of Hg2+ and H+ yields ketones.": "scheme",
+"Ozonolysis of alkenes followed by reductive workup produces aldehydes and ketones.": "scheme",
+"Alpha-hydrogens in aldehydes and ketones are acidic due to resonance in the conjugate base.": "concept",
+"Carbonyls with at least one alpha-hydrogen undergo Aldol condensation in dilute base.": "scheme",
+"Aldol condensation of aldehydes yields alpha-hydroxyaldehydes, known as aldols.": "concept",
+"Aldol condensation of ketones yields alpha-hydroxyketones, known as ketols.": "skeletal",
+"Aldehydes without alpha-hydrogens undergo the Cannizzaro reaction in concentrated alkali.": "scheme",
+"Carboxylic acids are prepared by oxidizing primary alcohols, aldehydes, or alkenes.": "scheme",
+"Hydrolysis of nitriles in acidic or basic media produces carboxylic acids.": "scheme",
+"Aromatic carboxyl groups are deactivating and meta-directing during electrophilic substitution.": "concept",
+"Aromatic carboxylic acids do not undergo Friedel-Crafts reactions.": "concept",
+"Friedel-Crafts fails because AlCl3 bonds to the deactivating carboxyl group.": "concept",
+"CH2FCOOH is stronger than CH3COOH and CH2ClCOOH due to fluorine's electronegativity.": "concept",
+"CH3CHFCH2COOH is a stronger acid than CH2FCH2CH2COOH (EWG distance effect).": "concept",
+"Higher fatty acids are utilized in the manufacture of soaps and detergents.": "photo:soap bar",
+"Acidity: CH3CH2CH2COOH < (CH3)2CHCOOH < CH3CH(Br)CH2COOH < CH3CH2CH(Br)COOH.": "concept",
+"Propanal reduces Tollen’s reagent; acetophenone gives a positive iodoform test.": "photo:silver mirror",
+"Pentan-2-one gives yellow iodoform precipitate; benzaldehyde forms a Tollen’s silver mirror.": "photo:yellow precipitate",
+"Ethanal and propanal are distinguished by the iodoform test; only ethanal reacts.": "concept",
+"Cannizzaro reaction involves self-oxidation and reduction of aldehydes lacking alpha-hydrogens.": "concept",
+"Cross aldol condensation occurs between two different aldehydes or ketones.": "concept",
+"2,2,6-trimethylcyclohexanone shows low cyanohydrin yield due to steric hindrance.": "skeletal",
+"Only one -NH2 in semicarbazide forms semicarbazones; others are resonance-stabilized.": "concept",
+"Removing water or ester during esterification shifts the equilibrium forward.": "concept",
+"Compound with 69.77% C, 11.63% H, and mass 86 has formula C5H10O.": "concept",
+"Vigorous oxidation of pentan-2-one yields ethanoic acid and propanoic acid.": "scheme",
+"Boiling points: CH3CH2CH3 < CH3OCH3 < CH3CHO < CH3CH2OH.": "concept",
+"Nucleophilic reactivity: Acetophenone < p-Tolualdehyde < Benzaldehyde < p-Nitrobenzaldehyde.": "concept",
+"IUPAC name 8.6(i): 3-Phenylpropanoic acid.": "skeletal",
+"IUPAC name 8.6(ii): 3-Methylbut-2-enoic acid.": "skeletal",
+"IUPAC name 8.6(iii): 2-Methylcyclopentanecarboxylic acid.": "skeletal",
+"IUPAC name 8.6(iv): 2,4,6-Trinitrobenzoic acid.": "skeletal",
+"Acid strength is typically indicated by pKa values rather than Ka.": "concept",
+"The relationship between pKa and Ka is pKa = – log Ka.": "concept",
+"Hydrochloric acid (HCl) has a pKa of –7.0.": "concept",
+"Trifluoroacetic acid is the strongest carboxylic acid with pKa 0.23.": "concept",
+"Benzoic acid has a pKa value of 4.19.": "skeletal",
+"Acetic acid has a pKa value of 4.76.": "skeletal",
+"A smaller pKa value signifies a stronger acid and better proton donor.": "graph",
+"Strong acids are defined by pKa values less than 1.": "graph",
+"Moderately strong acids have pKa values between 1 and 5.": "graph",
+"Weak acids possess pKa values ranging from 5 to 15.": "graph",
+"Extremely weak acids have pKa values exceeding 15.": "graph",
+"Carboxylic acids are stronger than alcohols/phenols but weaker than mineral acids.": "graph",
+"The pKa of ethanol is approximately 16.": "skeletal",
+"The pKa of phenol is 10.": "skeletal",
+"Resonance in carboxylate ions is more stabilizing than in phenoxide ions.": "concept",
+"Acidity: CF3COOH > CCl3COOH > CHCl2COOH > NO2CH2COOH > NC-CH2COOH > FCH2COOH > ClCH2COOH > BrCH2COOH.": "concept",
+"Acidity: HCOOH > ClCH2CH2COOH > C6H5COOH > C6H5CH2COOH > CH3COOH > CH3CH2COOH.": "concept",
+"Phenyl/vinyl groups increase acidity because sp2 carbons are more electronegative.": "concept",
+"4-Methoxybenzoic acid has a pKa of 4.46.": "skeletal",
+"4-Nitrobenzoic acid has a pKa of 3.41.": "skeletal",
+"Carboxylic acids form anhydrides when heated with H2SO4 or P2O5.": "concept",
+"Esterification Step 2: Proton transfer converts hydroxyl into a better leaving group (+OH2).": "scheme"
+}
+}

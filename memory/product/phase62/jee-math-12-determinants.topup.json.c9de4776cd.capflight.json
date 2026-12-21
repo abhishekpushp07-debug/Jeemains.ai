@@ -1,0 +1,93 @@
+{
+"specs": {
+"Matrix Property: The inverse of the adjoint (adj A)⁻¹ equals the adjoint of the inverse adj(A⁻¹).": {
+"family": "matrix",
+"M": [
+[
+1,
+2
+],
+[
+3,
+4
+]
+],
+"caption": "Matrix A used to verify (adj A)⁻¹ = adj(A⁻¹)"
+},
+"Matrix Identity: The inverse of the inverse of a matrix (A⁻¹)⁻¹ returns the original matrix A.": {
+"family": "matrix",
+"M": [
+[
+2,
+1
+],
+[
+1,
+3
+]
+],
+"caption": "Matrix A for which the identity (A⁻¹)⁻¹ = A holds"
+},
+"Order n=2: If A = 2B for square matrices of order 2, then |A| = 2²|B| = 4|B|.": {
+"family": "matrix",
+"M": [
+[
+2,
+0
+],
+[
+0,
+2
+]
+],
+"caption": "Matrix A = 2I showing that |A| = 2²|I| = 4"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 3,
+"ideas": 27,
+"template_coverage_after": 0.111
+},
+"why": {
+"The determinant of matrix A = [[a1, b1], [a2, b2]] is the scalar value a1b2 – a2b1.": "Arithmetic mismatch: 3(2) - 1(1) = 5, but text shows 5.",
+"Exercise 4.1 Q3: For matrix A = [[1, 2], [4, 2]], the property |2A| = 4|A| is verified.": "Calculation error: det = 1*2 - 4*2 = -6, but area is 6."
+},
+"figplan": {
+"Derive X = A⁻¹B by premultiplying AX = B by A⁻¹: A⁻¹(AX) = A⁻¹B leads to IX = A⁻¹B.": "concept",
+"Example 16: Solving the 2x2 system 2x + 5y = 1 and 3x + 2y = 7 yields x = 3, y = -1.": "line2d",
+"In Example 17, the determinant |A| of the 3x3 coefficient matrix for the given system is -17.": "concept",
+"Example 17 Solution: Solving the 3x3 system via Matrix Method results in unique values x=1, y=2, z=3.": "concept",
+"Example 18: Algebraic word problem modeling leads to the unique numerical solution x = 1, y = 2, z = 3.": "concept",
+"Exercise 4.5 (1-6): Consistency of linear systems is examined by calculating the determinant |A| of coefficients.": "concept",
+"Matrix Property: The inverse of the adjoint (adj A)⁻¹ equals the adjoint of the inverse adj(A⁻¹).": "matrix",
+"Matrix Identity: The inverse of the inverse of a matrix (A⁻¹)⁻¹ returns the original matrix A.": "matrix",
+"Historical Rods: Ancient Chinese mathematicians used rods on calculating boards to represent coefficients of unknowns.": "photo:counting rods",
+"Lagrange (1773): Joseph-Louis Lagrange utilized second and third-order determinants for applications beyond solving equations.": "photo:Joseph-Louis Lagrange",
+"Gauss (1801): Carl Friedrich Gauss applied determinant theory to problems within his theory of numbers.": "photo:Carl Friedrich Gauss",
+"Binet (1812): Jacques-Philippe-Marie Binet established the fundamental theorem regarding the determinant of a matrix product.": "photo:Jacques Binet",
+"2x2 Adjoint Shortcut: Interchange diagonal elements a11, a22 and change the signs of off-diagonal elements a12, a21.": "matrix",
+"Example 14: Verifies the reversal law for inverses, demonstrating that (AB)⁻¹ = B⁻¹A⁻¹.": "concept",
+"Example 8: The minor M23 of element 6 in the standard 3x3 determinant is calculated as -6.": "concept",
+"Example 7 Line: Points A(1, 3) and B(0, 0) define the line equation y = 3x via determinants.": "line2d",
+"Example 7 Solution: If Area(ABD) = 3 with D(k, 0) and AB known, then k equals ∓ 2.": "concept",
+"Exercise 4.2 Q5: A triangle area of 35 sq units with vertices (2,-6), (5,4), (k,4) implies k=12, -2.": "concept",
+"The determinant of matrix A = [[a1, b1], [a2, b2]] is the scalar value a1b2 – a2b1.": "concept",
+"Scalar Property: For any square matrix of order n, the determinant |kA| equals kⁿ|A|.": "concept",
+"Example 4: A 3x3 determinant involving trigonometric terms sin α, cos α, sin β evaluates exactly to 0.": "concept",
+"Order n=2: If A = 2B for square matrices of order 2, then |A| = 2²|B| = 4|B|.": "matrix",
+"Solving for x: A determinant equation yielding x² = 8 results in the solution x = ±2√2.": "concept",
+"Ex 4.1 Q1: The determinant of the matrix with rows [2, 4] and [-5, -1] evaluates to 18.": "concept",
+"Ex 4.1 Q2(i): The determinant of [[cos θ, -sin θ], [sin θ, cos θ]] simplifies to cos²θ + sin²θ = 1.": "trigplot",
+"Ex 4.1 Q2(ii): The 2x2 determinant with polynomial entries x²-x+1, x-1, x+1, x+1 simplifies to x³-x²+2.": "concept",
+"Exercise 4.1 Q3: For matrix A = [[1, 2], [4, 2]], the property |2A| = 4|A| is verified.": "concept",
+"Exercise 4.1 Q5: Students evaluate determinants of four distinct 3x3 matrices using row or column expansion.": "concept",
+"Exercise 4.1 Q6: The determinant |A| for matrix with rows [1, 1, -2], [2, 1, -3], [5, 4, -9] is evaluated.": "concept",
+"Ex 4.1 Q7: Solve for x by equating determinants: det[[2,4],[5,1]]=det[[2x,4],[6,x]] and det[[2,3],[4,5]]=det[[x,3],[2x,5]].": "concept",
+"Exercise 4.1 Q8: If det[[x, 2], [18, x]] = det[[6, 2], [18, 6]], then x²-36=0, so x = ±6.": "numline",
+"NCERT Reference: Page 82 of the Mathematics textbook contains the complete Exercise 4.1 set.": "photo:textbook page",
+"Publication Note: The reprint year mentioned on page 82 of the Class XII Mathematics textbook is 2026-27.": "concept"
+}
+}

@@ -1,0 +1,1283 @@
+{
+ "at": "2026-12-21T08:40:54.207112+00:00",
+ "chapter": "jee-phy-11-thermodynamics",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-thermodynamics",
+  "cards": 46,
+  "clusters": 45,
+  "skipped_by_model": 0,
+  "traps": 3,
+  "traps_verified": 5,
+  "traps_unresolved": 1,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Depends on bound­ary walls [teaches]: Vague statement lacking necessary context to teach.",
+   "Spec­i­fied by 5 vari­ables [correct/entailed]: Simple systems only require two independent variables.",
+   "T = equation of state [correct/entailed/teaches]: Temperature is a variable, not an equation itself.",
+   "Iso­therm: P versus V [this_anchor]: Isotherms are directly defined by isothermal processes"
+  ],
+  "lint_examples": [
+   "Ignores molec­u­lar velocity: label_tile",
+   "Uniform through­out system: label_tile",
+   "Perfect thermal insulator: label_tile",
+   "Permits heat ex­change: label_tile",
+   "Forces shared T: label_tile",
+   "Like a thin metal sheet: label_tile",
+   "Heat seen as a fluid: label_tile",
+   "Fails at friction: label_tile",
+   "In­de­pen­dent of shavings: label_tile",
+   "Energy in transit: label_tile",
+   "Ends at thermal equi­lib­ri­um: label_tile",
+   "Marker for hotness: label_tile",
+   "T diff drives flow: label_tile",
+   "Relies on Zeroth Law: label_tile",
+   "Mea­sured in CM frame: label_tile",
+   "State­ment of con­ser­va­tion: label_tile",
+   "Stored in lattice vi­bra­tions: label_tile",
+   "Size-in­de­pen­dent: label_tile",
+   "Infinite slow­ness: label_tile",
+   "Se­quence of equi­lib­ria: label_tile",
+   "Fails in free ex­pan­sion: label_tile",
+   "Valid if quasi-stat­ic: label_tile",
+   "Non-uni­form P and T: label_tile",
+   "ANCHOR ηrev = 1 − T₂/T₁: worked_calc",
+   "T char­ac­ter­izes equi­lib­ri­um: label_tile",
+   "Sets heat flow direction: label_tile",
+   "TA = TC, TB = TC ⇒ TA = TB: ascii_subscript",
+   "No net heat flow if TA = TB: ascii_subscript"
+  ],
+  "lint": {
+   "fact_label_tile": 25,
+   "anchor_worked_calc": 1,
+   "fact_ascii_subscript": 2
+  },
+  "reject": {
+   "under_2_after_lint": 7,
+   "anchor_fit": 1,
+   "number_not_in_source": 3,
+   "tile_fit": 3,
+   "under_2_after_gates": 3,
+   "no_source_card": 2,
+   "verifier_teaches": 2,
+   "verifier_correct": 2,
+   "verifier_entailed": 2,
+   "under_2_after_verify": 3,
+   "verifier_this_anchor": 1,
+   "ambiguous_across_anchors": 3
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-t-v3-003",
+    "fact": "Spec­i­fied by 5 vari­ables",
+    "quote": "A state is typically specified by five variables: P, V, T, internal energy, and entropy.",
+    "why": "Simple systems only require two independent variables."
+   },
+   {
+    "card": "wc-phy11-t-v3-010",
+    "fact": "T = equation of state",
+    "quote": "Once P and V are known, the temperature (T) is automatically determined by the equation of state",
+    "why": "Temperature is a variable, not an equation itself."
+   }
+  ],
+  "notation": {
+   "changed": 63,
+   "canon": 0
+  },
+  "cards_already_used": 22,
+  "drafted_sets": 17,
+  "traps_proposed": 5,
+  "verified_sets": 14,
+  "qa": 0,
+  "accepted_sets": 14,
+  "spent": 0.255,
+  "ai_calls": 9,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-t-v3-001",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ther­mo­dy­nam­ics",
+    "level": 10,
+    "why": "It defines the laws governing heat, work, and the conversion between thermal and mechanical energy."
+   },
+   "level": 10,
+   "level_reason": "Introductory definition of the field in Class 11 physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-001.f1",
+     "text": "Focus: Macro­scop­ic systems",
+     "peek": "Thermodynamics applies only to macroscopic systems where bulk properties are measurable.",
+     "level": 15,
+     "level_reason": "Basic definition of the scope of the subject.",
+     "type": "condition",
+     "source_quote": "The laws apply only to macroscopic systems where bulk properties are measurable.",
+     "source_card_id": "wc-phy11-t-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Strictly applies to bulk macroscopic systems."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-001.f2",
+     "text": "Work → heat: Rubbing palms",
+     "peek": "Mechanical work can be converted into heat, like rubbing palms to feel warm.",
+     "level": 10,
+     "level_reason": "Simple qualitative example of energy conversion.",
+     "type": "example",
+     "source_quote": "explores how work can be converted into heat, like rubbing palms to feel warm",
+     "source_card_id": "wc-phy11-t-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Friction converts mechanical work into heat."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-001.f3",
+     "text": "Heat → work: Steam piston",
+     "peek": "Heat energy can perform mechanical work, such as steam pushing a piston in an engine.",
+     "level": 10,
+     "level_reason": "Simple qualitative example of energy conversion.",
+     "type": "example",
+     "source_quote": "how heat can perform work, such as steam pushing a piston in an engine",
+     "source_card_id": "wc-phy11-t-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Heat engines convert heat into mechanical work."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-001"
+   ],
+   "source_quotes": [
+    "The laws apply only to macroscopic systems where bulk properties are measurable.",
+    "explores how work can be converted into heat, like rubbing palms to feel warm",
+    "how heat can perform work, such as steam pushing a piston in an engine"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines the laws governing heat, work, and the conversion between thermal and mechanical energy."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-007",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Q = 0",
+    "level": 35,
+    "why": "This is the defining condition for an adiabatic wall or process where no heat is exchanged."
+   },
+   "level": 35,
+   "level_reason": "Introduces idealized boundary types used in thermodynamics problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-007.f1",
+     "text": "States stay in­de­pen­dent",
+     "peek": "State variables of systems separated by an adiabatic wall remain independent of each other.",
+     "level": 45,
+     "level_reason": "Explains the lack of thermal coupling between systems.",
+     "type": "consequence",
+     "source_quote": "the state variables of systems separated by such a wall are independent",
+     "source_card_id": "wc-phy11-t-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Adiabatic walls prevent thermal interaction between systems."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-007.f2",
+     "text": "Process ΔU = −W",
+     "peek": "In an adiabatic process (Q=0), the change in internal energy equals the negative work done by the system.",
+     "level": 60,
+     "level_reason": "Applies first law specifically to adiabatic conditions.",
+     "type": "consequence",
+     "source_quote": "See 'adiabatic' or 'insulated' → set Q = 0 and use ΔU = −W (W done by the system).",
+     "source_card_id": "wc-phy11-t-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "First law reduces to this for Q=0."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-t-v3-025",
+      "correction": "This formula only applies to adiabatic processes where Q = 0."
+     }
+    }
+   ],
+   "lookalike_key": "therm-walls",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-007"
+   ],
+   "source_quotes": [
+    "the state variables of systems separated by such a wall are independent",
+    "See 'adiabatic' or 'insulated' → set Q = 0 and use ΔU = −W (W done by the system)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "This is the defining condition for an adiabatic wall or process where no heat is exchanged."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-017",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "U = Σ Eₖ + Σ Eₚ",
+    "level": 40,
+    "why": "Defines the internal energy as the sum of all microscopic molecular energies."
+   },
+   "level": 40,
+   "level_reason": "Advanced state variable concept requiring frame-of-reference knowledge",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-017.f1",
+     "text": "Ex­cludes bulk ½Mv²",
+     "peek": "Macroscopic kinetic energy of the whole system is not part of its internal energy",
+     "level": 50,
+     "level_reason": "Prevents common confusion with total energy",
+     "type": "condition",
+     "source_quote": "exclude the macroscopic kinetic energy of the system as a whole",
+     "source_card_id": "wc-phy11-t-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Internal energy is measured in center-of-mass frame."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-017.f2",
+     "text": "Ideal gas: U is molec­u­lar Eₖ",
+     "peek": "For an ideal gas with no intermolecular forces, U consists only of molecular kinetic energies",
+     "level": 35,
+     "level_reason": "Simplified case common in JEE problems",
+     "type": "example",
+     "source_quote": "For an ideal gas, where intermolecular forces are negligible, U consists almost entirely of molecular kinetic energies.",
+     "source_card_id": "wc-phy11-t-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Ideal gases lack intermolecular potential energy."
+     }
+    }
+   ],
+   "lookalike_key": "u-definition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-017"
+   ],
+   "source_quotes": [
+    "exclude the macroscopic kinetic energy of the system as a whole",
+    "For an ideal gas, where intermolecular forces are negligible, U consists almost entirely of molecular kinetic energies."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the internal energy as the sum of all microscopic molecular energies."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-023",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W = ∫ P dV",
+    "level": 35,
+    "why": "Calculates the energy transfer through macroscopic, organized mechanical motion."
+   },
+   "level": 35,
+   "level_reason": "Foundational formula for thermodynamic cycles",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-023.f1",
+     "text": "Rigid bound­ary → W = 0",
+     "peek": "No P-V work occurs if the boundary of the system is rigid (dV = 0)",
+     "level": 40,
+     "level_reason": "Application of formula to isochoric constraints",
+     "type": "condition",
+     "source_quote": "result fails if the boundary is rigid",
+     "source_card_id": "wc-phy11-t-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Rigid boundaries mean dV = 0, zero work."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-023.f2",
+     "text": "Is a path function",
+     "peek": "Work is not a property of the state; it exists only during a process between states",
+     "level": 60,
+     "level_reason": "Distinguishes work from state variables like P and V",
+     "type": "other",
+     "source_quote": "work exists only during a process and cannot be stored.",
+     "source_card_id": "wc-phy11-t-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Work depends on the process path."
+     }
+    }
+   ],
+   "lookalike_key": "path-functions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-023"
+   ],
+   "source_quotes": [
+    "result fails if the boundary is rigid",
+    "work exists only during a process and cannot be stored."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the energy transfer through macroscopic, organized mechanical motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-025",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔQ = ΔU + ΔW",
+    "level": 30,
+    "why": "The First Law accounts for energy supplied as heat being split between U and work."
+   },
+   "level": 30,
+   "level_reason": "Central governing equation of thermodynamics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-025.f1",
+     "text": "Heat in: ΔQ > 0",
+     "peek": "Heat added to the system is taken as positive in the First Law equation",
+     "level": 20,
+     "level_reason": "Sign convention for energy input",
+     "type": "condition",
+     "source_quote": "ΔQ is positive if heat enters the system",
+     "source_card_id": "wc-phy11-t-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the standard sign convention for heat"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-025.f2",
+     "text": "Work by system: ΔW > 0",
+     "peek": "Work done by the system on its environment is taken as positive",
+     "level": 20,
+     "level_reason": "Sign convention for energy output (Physics)",
+     "type": "condition",
+     "source_quote": "ΔW is positive if the system does work on the environment.",
+     "source_card_id": "wc-phy11-t-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the standard sign convention for work"
+     }
+    }
+   ],
+   "lookalike_key": "first-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-025"
+   ],
+   "source_quotes": [
+    "ΔQ is positive if heat enters the system",
+    "ΔW is positive if the system does work on the environment."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The First Law accounts for energy supplied as heat being split between U and work."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-031",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Du­long-Pe­tit law",
+    "level": 30,
+    "why": "It predicts the molar heat capacity of most solid elements at high temperatures."
+   },
+   "level": 30,
+   "level_reason": "Standard thermodynamics concept for solids at room temperature.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-031.f1",
+     "text": "C ≈ 3R for most solids",
+     "peek": "For most solid elements, the molar heat capacity C is approximately equal to 3R.",
+     "level": 25,
+     "level_reason": "Basic definition and numerical value of the law.",
+     "type": "value",
+     "source_quote": "molar heat capacity C is nearly constant and equal to 3R.",
+     "source_card_id": "wc-phy11-t-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the core quantitative rule of the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-031.f2",
+     "text": "Is high-tem­per­a­ture limit",
+     "peek": "This law represents the behavior of solids in the high-temperature limit.",
+     "level": 40,
+     "level_reason": "Specifies the range of validity for the approximation.",
+     "type": "condition",
+     "source_quote": "This law is the high-temperature limit for solids.",
+     "source_card_id": "wc-phy11-t-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the essential condition for the law's validity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-031"
+   ],
+   "source_quotes": [
+    "molar heat capacity C is nearly constant and equal to 3R.",
+    "This law is the high-temperature limit for solids."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It predicts the molar heat capacity of most solid elements at high temperatures."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-039",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "In­ten­sive variable",
+    "level": 20,
+    "why": "Identifies properties that do not scale with the amount of substance."
+   },
+   "level": 20,
+   "level_reason": "Essential classification for state variables in thermal physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-039.f1",
+     "text": "Density is in­ten­sive",
+     "peek": "Density remains constant regardless of system size because mass and volume scale together.",
+     "level": 30,
+     "level_reason": "Classic example involving ratios of extensive variables.",
+     "type": "example",
+     "source_quote": "Density is also intensive because both mass and volume are halved",
+     "source_card_id": "wc-phy11-t-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a key example of an intensive variable"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-039.f2",
+     "text": "P and T are in­ten­sive",
+     "peek": "Pressure and temperature are the most common intensive parameters in thermodynamics.",
+     "level": 10,
+     "level_reason": "Primary examples used in JEE problems.",
+     "type": "example",
+     "source_quote": "Pressure and temperature are the most common intensive parameters",
+     "source_card_id": "wc-phy11-t-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies standard intensive variables used in thermodynamics"
+     }
+    }
+   ],
+   "lookalike_key": "intensive_extensive",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-039"
+   ],
+   "source_quotes": [
+    "Density is also intensive because both mass and volume are halved",
+    "Pressure and temperature are the most common intensive parameters"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies properties that do not scale with the amount of substance."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-046",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W = μR(T₁ − T₂)/(γ − 1)",
+    "level": 55,
+    "why": "Formula for work done in an adiabatic process based on temperature change."
+   },
+   "level": 55,
+   "level_reason": "Calculation-heavy concept involving specific heat ratios (gamma).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-046.f1",
+     "text": "W = −ΔU",
+     "peek": "Since ΔQ = 0, the work done in an adiabatic process equals the negative change in internal energy.",
+     "level": 30,
+     "level_reason": "Direct derivation from the first law of thermodynamics.",
+     "type": "consequence",
+     "source_quote": "the First Law (ΔQ = ΔU + W) simplifies to W = -ΔU.",
+     "source_card_id": "wc-phy11-t-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the first-law origin of the adiabatic work formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-046.f2",
+     "text": "Ex­pan­sion causes cooling",
+     "peek": "When a gas does positive work (expands), its internal energy and temperature decrease.",
+     "level": 40,
+     "level_reason": "Relates mechanical work to thermal outcome.",
+     "type": "consequence",
+     "source_quote": "when a gas does positive work (expansion), its internal energy must decrease, leading to a cooling effect.",
+     "source_card_id": "wc-phy11-t-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a key physical consequence of adiabatic work"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-t-v3-062",
+      "correction": "Expansion is isothermal here; temperature remains constant by definition."
+     }
+    }
+   ],
+   "lookalike_key": "work_formulas",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-046"
+   ],
+   "source_quotes": [
+    "the First Law (ΔQ = ΔU + W) simplifies to W = -ΔU.",
+    "when a gas does positive work (expansion), its internal energy must decrease, leading to a cooling effect."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formula for work done in an adiabatic process based on temperature change."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-049",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Cyclic process",
+    "level": 40,
+    "why": "A process where the system returns to its initial state."
+   },
+   "level": 40,
+   "level_reason": "Fundamental concept for heat engines and refrigeration cycles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-049.f1",
+     "text": "ΔU = 0 for full cycle",
+     "peek": "The net change in internal energy over a complete cycle is identically zero.",
+     "level": 25,
+     "level_reason": "Core property of state variables in cycles.",
+     "type": "consequence",
+     "source_quote": "the net change ΔU over a complete cycle is identically zero.",
+     "source_card_id": "wc-phy11-t-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the defining thermodynamic property of a cycle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-049.f2",
+     "text": "Qnet = Wnet",
+     "peek": "The net heat absorbed by the system equals the net work done by the system in a cycle.",
+     "level": 35,
+     "level_reason": "First law application to cyclic systems.",
+     "type": "consequence",
+     "source_quote": "net heat absorbed by the system during the cycle equals the net work done",
+     "source_card_id": "wc-phy11-t-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the first-law consequence for cyclic processes"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-t-v3-025",
+      "correction": "In general processes, ΔU is not zero, so Qnet does not equal Wnet."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-049.f3",
+     "text": "W is area of P-V loop",
+     "peek": "On a P-V diagram, the area enclosed by the loop represents the net work done.",
+     "level": 45,
+     "level_reason": "Graphical interpretation of work in cycles.",
+     "type": "other",
+     "source_quote": "area enclosed by this loop represents the net work done.",
+     "source_card_id": "wc-phy11-t-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains how to find work graphically for a cycle"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-049"
+   ],
+   "source_quotes": [
+    "the net change ΔU over a complete cycle is identically zero.",
+    "net heat absorbed by the system during the cycle equals the net work done",
+    "area enclosed by this loop represents the net work done."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A process where the system returns to its initial state."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-057",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ir­re­versibil­i­ty",
+    "level": 20,
+    "why": "It defines the 'arrow of time' in natural spontaneous processes."
+   },
+   "level": 20,
+   "level_reason": "Basic conceptual understanding of natural process directions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-057.f1",
+     "text": "Spon­ta­neous = Ir­re­versible",
+     "peek": "Spontaneous natural processes are always irreversible.",
+     "level": 15,
+     "level_reason": "Fundamental definition of spontaneity in thermodynamics.",
+     "type": "consequence",
+     "source_quote": "Spontaneous natural processes, such as heat flow or free expansion, are always irreversible.",
+     "source_card_id": "wc-phy11-t-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines spontaneous processes in thermodynamics"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-057.f2",
+     "text": "Heat flow: Hot → Cold",
+     "peek": "Heat always flows from a hotter body to a colder one spontaneously.",
+     "level": 20,
+     "level_reason": "Classic example of a one-way thermodynamic process.",
+     "type": "example",
+     "source_quote": "heat always flows from a hotter body to a colder one until they reach a common temperature.",
+     "source_card_id": "wc-phy11-t-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the natural direction of heat flow"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-057.f3",
+     "text": "Moves toward equi­lib­ri­um",
+     "peek": "Natural processes are driven by systems moving toward equilibrium.",
+     "level": 35,
+     "level_reason": "Explains the driving force behind irreversibility.",
+     "type": "cause",
+     "source_quote": "These processes are driven by the tendency of systems to move toward equilibrium.",
+     "source_card_id": "wc-phy11-t-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the universal tendency of thermodynamic systems"
+     }
+    }
+   ],
+   "lookalike_key": "thermo-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-057"
+   ],
+   "source_quotes": [
+    "Spontaneous natural processes, such as heat flow or free expansion, are always irreversible.",
+    "heat always flows from a hotter body to a colder one until they reach a common temperature.",
+    "These processes are driven by the tendency of systems to move toward equilibrium."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines the 'arrow of time' in natural spontaneous processes."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-062",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Carnot Isother­mal Step",
+    "level": 50,
+    "why": "Heat exchange in the Carnot cycle happens at constant temperature."
+   },
+   "level": 50,
+   "level_reason": "Requires understanding specific steps of the Carnot cycle.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-062.f1",
+     "text": "Q₁ = μ RT₁ ln(V₂/V₁)",
+     "peek": "In step 1, the gas absorbs heat Q₁ and expands isothermally at T₁.",
+     "level": 55,
+     "level_reason": "Quantitative work/heat calculation for isothermal expansion.",
+     "type": "value",
+     "source_quote": "Q₁ = W₁ → 2 = μ RT₁ ln(V₂/V₁)",
+     "source_card_id": "wc-phy11-t-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the exact formula for isothermal heat/work"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-062.f2",
+     "text": "Com­pres­sion rejects Q₂",
+     "peek": "In step 3, work on gas equals heat rejected to the sink at T₂.",
+     "level": 55,
+     "level_reason": "Quantitative work/heat calculation for isothermal compression.",
+     "type": "other",
+     "source_quote": "the magnitude of work done on the gas equals the heat rejected.",
+     "source_card_id": "wc-phy11-t-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical result of isothermal compression"
+     }
+    }
+   ],
+   "lookalike_key": "carnot-steps",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-062",
+    "wc-phy11-t-v3-063"
+   ],
+   "source_quotes": [
+    "Q₁ = W₁ → 2 = μ RT₁ ln(V₂/V₁)",
+    "the magnitude of work done on the gas equals the heat rejected."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Heat exchange in the Carnot cycle happens at constant temperature."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-066",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ef­fi­cien­cy Limit",
+    "level": 40,
+    "why": "Absolute zero is required for perfect heat conversion."
+   },
+   "level": 40,
+   "level_reason": "Relates engine efficiency to the unattainable absolute zero.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-066.f1",
+     "text": "η = 1 needs T₂ = 0 K",
+     "peek": "Efficiency reaches 100% only if the sink is at absolute zero.",
+     "level": 35,
+     "level_reason": "Mathematical requirement for 100% efficiency.",
+     "type": "condition",
+     "source_quote": "efficiency formula η = 1 - (T₂/T₁) shows that for η to equal 1 (100% conversion of heat to work), T₂ must be 0 K.",
+     "source_card_id": "wc-phy11-t-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the mathematical condition for perfect efficiency"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-066.f2",
+     "text": "0 K is un­at­tain­able",
+     "peek": "Absolute zero cannot be reached in a finite number of steps.",
+     "level": 60,
+     "level_reason": "Incorporates the Third Law of Thermodynamics.",
+     "type": "condition",
+     "source_quote": "According to the Third Law of Thermodynamics, absolute zero cannot be reached in a finite number of steps.",
+     "source_card_id": "wc-phy11-t-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why the theoretical limit cannot be reached"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-066.f3",
+     "text": "Some Q₂ must be rejected",
+     "peek": "No engine can convert all absorbed heat into useful work.",
+     "level": 25,
+     "level_reason": "Fundamental constraint on all heat engines.",
+     "type": "consequence",
+     "source_quote": "no real or even ideal heat engine can ever convert all the heat absorbed from a source into useful work.",
+     "source_card_id": "wc-phy11-t-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the practical consequence of the second law"
+     }
+    }
+   ],
+   "lookalike_key": "efficiency",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-066"
+   ],
+   "source_quotes": [
+    "efficiency formula η = 1 - (T₂/T₁) shows that for η to equal 1 (100% conversion of heat to work), T₂ must be 0 K.",
+    "According to the Third Law of Thermodynamics, absolute zero cannot be reached in a finite number of steps.",
+    "no real or even ideal heat engine can ever convert all the heat absorbed from a source into useful work."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Absolute zero is required for perfect heat conversion."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-071",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Thermal equi­lib­ri­um",
+    "level": 25,
+    "why": "A stable state where no further heat flows and macroscopic properties remain constant."
+   },
+   "level": 25,
+   "level_reason": "Core thermodynamic state concept",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-071.f1",
+     "text": "P, V, T, mass: no change",
+     "peek": "Thermal equilibrium is a state where no further change in macroscopic properties is observed.",
+     "level": 10,
+     "level_reason": "Definition of the equilibrium state",
+     "type": "consequence",
+     "source_quote": "state where no further change in macroscopic properties is observed",
+     "source_card_id": "wc-phy11-t-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Lists the macroscopic observables that become constant"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-071.f2",
+     "text": "Depends on in­ter­face K",
+     "peek": "The time taken to reach thermal equilibrium depends on the thermal conductivity of the interface.",
+     "level": 45,
+     "level_reason": "Relates equilibrium rate to material properties",
+     "type": "cause",
+     "source_quote": "time taken depends on the thermal conductivity of the interface",
+     "source_card_id": "wc-phy11-t-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States what determines the time to reach equilibrium"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-071.f3",
+     "text": "Fails if external flux exists",
+     "peek": "The result fails if the system is subjected to a continuous external energy flux.",
+     "level": 75,
+     "level_reason": "Identifies the boundary where equilibrium definition breaks down",
+     "type": "condition",
+     "source_quote": "result fails if the system is subjected to a continuous external energy flux",
+     "source_card_id": "wc-phy11-t-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the condition where standard equilibrium fails"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-071"
+   ],
+   "source_quotes": [
+    "state where no further change in macroscopic properties is observed",
+    "time taken depends on the thermal conductivity of the interface",
+    "result fails if the system is subjected to a continuous external energy flux"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A stable state where no further heat flows and macroscopic properties remain constant."
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-076",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P ∝ T",
+    "level": 20,
+    "why": "Relates pressure and temperature for a gas in a rigid container."
+   },
+   "level": 20,
+   "level_reason": "Basic gas law application in thermal equilibrium",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-t-v3-076.f1",
+     "text": "Con­di­tion: Con­stant V",
+     "peek": "According to the Ideal Gas Law, if V is constant, the pressure (P) is directly proportional to the temperature (T).",
+     "level": 15,
+     "level_reason": "Fundamental constraint for Amontons's Law",
+     "type": "condition",
+     "source_quote": "if V is constant, the pressure (P) is directly proportional to the temperature (T)",
+     "source_card_id": "wc-phy11-t-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the required macroscopic condition for the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-t-v3-076.f2",
+     "text": "Valid: No wall de­for­ma­tion",
+     "peek": "This proportionality remains valid as long as the container does not deform.",
+     "level": 55,
+     "level_reason": "Real-world physical limit of the rigid wall assumption",
+     "type": "condition",
+     "source_quote": "remains valid as long as the container does not deform",
+     "source_card_id": "wc-phy11-t-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the physical requirement for volume to remain constant"
+     }
+    }
+   ],
+   "lookalike_key": "gas-proportions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-t-v3-076"
+   ],
+   "source_quotes": [
+    "if V is constant, the pressure (P) is directly proportional to the temperature (T)",
+    "remains valid as long as the container does not deform"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates pressure and temperature for a gas in a rigid container."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-953eed40732e",
+  "at": "2026-12-21T08:40:54.197838+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 14,
+  "imported": 14,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-thermodynamics",
+    "set_count": 35,
+    "content_ceiling": 70,
+    "content_hash": "sha256:6f357e29041103dcd4300a7a54f8110fd9cfe8053e947bff2e43cd95dcd07e83"
+   }
+  ],
+  "status": "ok"
+ }
+}

@@ -1,0 +1,156 @@
+{
+"specs": {
+"Heptane and octane mixtures form a near-ideal solution": {
+"family": "raoult",
+"pA0": 105,
+"pB0": 45,
+"deviation": "ideal",
+"caption": "Heptane and octane ideal solution"
+},
+"Oxygen and nitrogen approximate proportion in air is 20% to 79% by volume at 298 K": {
+"family": "graph",
+"x": {
+"label": "Gas",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Volume %",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 20,
+"label": "O2"
+},
+{
+"x": 2,
+"y": 79,
+"label": "N2"
+}
+],
+"caption": "Volume % of O2 and N2 in air at 298 K"
+},
+"At x_acetone 0, p_acetone is 0 and p_chloroform is 632.8 mm Hg": {
+"family": "raoult",
+"pA0": 632.8,
+"pB0": 344.5,
+"deviation": "negative",
+"caption": "Acetone-chloroform negative deviation"
+},
+"Benzene: b.p. 353.3 K, Kb 2.53, f.p. 278.6 K, Kf 5.12": {
+"family": "graph",
+"x": {
+"label": "m (mol/kg)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "ΔT (K)",
+"min": 0,
+"max": 12
+},
+"curves": [
+{
+"fn": "2.53*x",
+"label": "ΔTb"
+},
+{
+"fn": "5.12*x",
+"label": "ΔTf"
+}
+],
+"caption": "Boiling and freezing constants for Benzene"
+},
+"One mole of KCl in one kg of water increases boiling point by 1.04 K": {
+"family": "colligative",
+"Kb": 1.04,
+"m": 1,
+"caption": "Boiling point elevation of 1m KCl solution (i=2)"
+},
+"A mixture of phenol and aniline is an example of negative deviation": {
+"family": "raoult",
+"pA0": 40,
+"pB0": 20,
+"deviation": "negative",
+"caption": "Negative deviation: Phenol and Aniline mixture"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 16,
+"code_ok": 13,
+"judged_ok": 6,
+"ideas": 36,
+"template_coverage_after": 0.167
+},
+"why": {
+"A solution of 1 mol sucrose in 1000 g water boils at 373.52 K (1 atm)": "Label says Delta Tb = 0.52 K, needs exact 373.52 K value.",
+"Depression in freezing point (ΔTf) is calculated as pure solvent Tf0 minus solution Tf": "Freezing point depression graph incorrectly labeled as Delta Tb.",
+"Cyclohexane: b.p. 353.74 K, Kb 2.79, f.p. 279.55 K, Kf 20.00": "Data for cyclohexane constants plotted incorrectly as linear slopes."
+},
+"figplan": {
+"Relative lowering of vapour pressure is modified as (p1° - p1) / p1° = i (n2 / n1)": "colligative",
+"The degree of association of benzoic acid in benzene is 99.2%": "concept",
+"Heptane and octane mixtures form a near-ideal solution": "raoult",
+"The vapour pressure of pure water at 300 K is 12.3 kPa": "photo:water beaker",
+"Henry’s law constant for methane in benzene at 298 K is 4.27 × 10^5 mm Hg": "henry",
+"Vapour pressure of pure benzene at 300 K is 50.71 mm Hg": "photo:benzene bottle",
+"Vapour pressure of pure toluene at 300 K is 32.06 mm Hg": "photo:toluene bottle",
+"Oxygen and nitrogen approximate proportion in air is 20% to 79% by volume at 298 K": "graph",
+"Henry’s law constant for oxygen at 298 K is 3.30 × 10^7 mm": "henry",
+"Henry’s law constant for nitrogen at 298 K is 6.51 × 10^7 mm": "henry",
+"The van't Hoff factor (i) for CaCl2 is 2.47 in the specified 1.40 problem condition": "concept",
+"At x_acetone 0, p_acetone is 0 and p_chloroform is 632.8 mm Hg": "raoult",
+"At x_acetone 11.8, p_acetone is 54.9 and p_chloroform is 548.1 mm Hg": "raoult",
+"At x_acetone 23.4, p_acetone is 110.1 and p_chloroform is 469.4 mm Hg": "raoult",
+"At x_acetone 36.0, p_acetone is 202.4 and p_chloroform is 359.7 mm Hg": "raoult",
+"At x_acetone 50.8, p_acetone is 322.7 and p_chloroform is 257.7 mm Hg": "raoult",
+"At x_acetone 58.2, p_acetone is 405.9 and p_chloroform is 193.6 mm Hg": "raoult",
+"At x_acetone 64.5, p_acetone is 454.1 and p_chloroform is 161.2 mm Hg": "raoult",
+"At x_acetone 72.1, p_acetone is 521.1 and p_chloroform is 120.7 mm Hg": "raoult",
+"Intext 1.5 results: molality is 1.5 mol kg–1 and molarity is 1.45 mol L–1": "concept",
+"Intext 1.9 result: Vapour pressure of the solution is 23.4 mm Hg": "concept",
+"Intext 1.12 result: The resulting vapour pressure value is 30.96 Pa": "raoult",
+"Molar mass of solute (M2) calculation: (p1° - p1) / p1° = (w2 * M1) / (M2 * w1)": "colligative",
+"A solution of 1 mol sucrose in 1000 g water boils at 373.52 K (1 atm)": "concept",
+"Depression in freezing point (ΔTf) is calculated as pure solvent Tf0 minus solution Tf": "concept",
+"The molal elevation constant (Kb) for benzene is 2.53 K kg mol–1": "concept",
+"The relation for Kf is Kf = (R × M1 × Tf^2) / (1000 × ΔfusH)": "concept",
+"Cyclohexane: b.p. 353.74 K, Kb 2.79, f.p. 279.55 K, Kf 20.00": "concept",
+"Benzene: b.p. 353.3 K, Kb 2.53, f.p. 278.6 K, Kf 5.12": "graph",
+"Raw mangoes shrivel when pickled in brine (concentrated salt water)": "concept",
+"Wilted flowers revive when placed in fresh water via osmosis": "concept",
+"Cellophane is a common example of a synthetic semipermeable membrane": "photo:cellophane sheet",
+"Formula for molar mass (M2) using osmotic pressure: M2 = (w2 R T) / (Π V)": "concept",
+"The magnitude of osmotic pressure is large even for very dilute solutions": "concept",
+"Polymers have poor solubility, making osmotic pressure useful for molar mass determination": "photo:polymer chain",
+"Normal saline solution is defined as 0.9% (mass/volume) sodium chloride solution": "photo:saline drip bag",
+"A solution with less than 0.9% (mass/volume) sodium chloride is called hypotonic": "osmosis",
+"Raw mango shrivels into pickle when placed in concentrated salt solution": "photo:pickled mango",
+"Wilted flowers revive in fresh water due to osmotic movement": "photo:flowers in vase",
+"Limp carrots become firm again when placed in water through osmosis": "photo:carrots in water",
+"Water movement from soil into plant roots and upper portions is partly osmotic": "photo:plant roots",
+"Ex 1.11: V = 0.200 L, w2 = 1.26 g, T = 300 K, P = 2.57 x 10^-3 bar": "concept",
+"The molar mass of the protein in Example 1.11 is 61,022 g mol-1": "concept",
+"Gas constant R used in osmotic pressure calculations is 0.083 L bar mol-1 K-1": "concept",
+"Vapour pressure of pure water at 298 K is 23.8 mm Hg": "photo:water surface",
+"Boiling point of water at 750 mm Hg pressure is 99.63°C": "photo:boiling water",
+"Ascorbic acid (Vitamin C) has the molecular formula C6H8O6": "photo:vitamin C tablet",
+"The cryoscopic constant (Kf) of acetic acid is 3.9 K kg mol-1": "concept",
+"One mole of KCl in one kg of water increases boiling point by 1.04 K": "colligative",
+"In pure ethanol, molecules are held together by hydrogen bonds": "concept",
+"Adding acetone to ethanol breaks some hydrogen bonds between host molecules": "photo:acetone and ethanol",
+"Weakening of interactions in ethanol-acetone solutions causes positive deviation from Raoult’s law": "concept",
+"Mixtures of ethanol and acetone behave as solutions showing positive deviation": "concept",
+"Carbon disulphide added to acetone forms a solution showing positive deviation": "raoult",
+"In CS2-acetone, solute-solvent dipolar interactions are weaker than pure component interactions": "concept",
+"A mixture of phenol and aniline is an example of negative deviation": "raoult",
+"Intermolecular hydrogen bonding between phenolic proton and aniline nitrogen is relatively stronger": "concept",
+"A mixture of chloroform and acetone forms a solution with negative deviation": "raoult",
+"Chloroform molecules form specific hydrogen bonds with acetone molecules": "concept",
+"Ethanol-water mixture obtained by fermentation of sugars forms an azeotrope": "photo:fermentation tank"
+}
+}

@@ -1,0 +1,684 @@
+{
+ "plan": {
+  "s06": [
+   "Phenols are prepared by the substitution of halogen atoms in haloarenes with the –OH group.",
+   "Intext Question 7.1 identifies items (i), (ii), and (iii) as primary alcohols.",
+   "The IUPAC name for compound 7.3 (i) is 4-Chloro-3-ethyl-2-(1-methylethyl)-butan-1-ol.",
+   "Reaction of CH3CH2CH2OCH3 with HI yields CH3OH and CH3CH2CH2Br.",
+   "Reaction of (CH3)3COC2H5 with HI yields (CH3)3CI and C2H5OH."
+  ],
+  "s05": [
+   "In moderate amounts, ethanol acts on the central nervous system, affecting judgment and lowering inhibitions."
+  ],
+  "s04": [
+   "Table 7.3 states the pKa value of o-Cresol is 10.2.",
+   "CrO3 in an anhydrous medium is used as the oxidising agent for isolating aldehydes.",
+   "Denaturation of alcohol is the process of making alcohol unfit for drinking."
+  ],
+  "s03": [
+   "In Figure 7.1, the C–O–H bond angle in phenol is specified as 109°.",
+   "H3O+ is formed by the reaction: H2O + H+ -> H3O+."
+  ],
+  "s02": [
+   "(CH3)2CH–CH2–OH is named Isobutyl alcohol (common) and 2-Methylpropan-1-ol (IUPAC).",
+   "Hydroquinone or quinol is the common name assigned to benzene-1,4-diol."
+  ],
+  "s01": [
+   "Table 7.1: (CH3)2CH-CH2-OH common name is isobutyl alcohol; IUPAC name is 2-methylpropan-1-ol.",
+   "Hydroquinone or quinol is the common name used for benzene-1,4-diol.",
+   "Table 7.2: CH3OCH3 is named dimethyl ether (common) or methoxymethane (IUPAC)."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s06",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s05",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 3
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Nomenclature: 4-Chloro-3-ethyl-2-(1-methylethyl)pentan-1-ol",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section mismatch; nomenclature of alcohols belongs in 7.2, not 7.6 (Ethers)."
+   ]
+  },
+  {
+   "title": "Acid Catalysed Hydration: Hydronium Ion Formation",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section mismatch; hydration mechanism belongs to section 7.4, not 7.3."
+   ]
+  },
+  {
+   "title": "Acidity of Cresols: pKa and Substituent Effects",
+   "why": [
+    "example: non-canonical exponent '10^(1' (write ×10⁻⁶ style)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 16,
+  "agreed": 14,
+  "disputed": 2,
+  "card_wrong": 1,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 2,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Nomenclature: 4-Chloro-3-ethyl-2-(1-methylethyl)butan-1-ol",
+    "issues": [
+     "other: section misclassified; nomenclature belongs in section 7.2, not 7.6 Ethers",
+     "fact: incorrect nomenclature; the longest carbon chain has 5 carbons (pentan-1-ol), not 4 (butan-1-ol)"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Longest chain is 5 carbons (pentan-1-ol), not butan-1-ol; section 7.6 is wrong for nomenclature.",
+    "changed": [
+     "core",
+     "example",
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section mismatch; nomenclature of alcohols belongs in 7.2, not 7.6 (Ethers)."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Acid Catalysed Hydration: Hydronium Ion Formation",
+    "issues": [
+     {
+      "i": 4,
+      "field": "section",
+      "issue": "other: section: hydration mechanism belongs to section 7.4 (Preparation of Alcohols), not 7.3 (Structures)."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Hydration mechanism belongs to section 7.4 (Preparation of Alcohols), not 7.3.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section mismatch; hydration mechanism belongs to section 7.4, not 7.3."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 2,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "Classification of Alcohols: Primary (1°) Alcohols",
+  "Nomenclature of Isobutyl Alcohol",
+  "Benzene-1,4-diol: Hydroquinone or Quinol"
+ ],
+ "retagged": [],
+ "latex_dropped": 1,
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Industrial Preparation of Phenol from Chlorobenzene",
+   "key": "kit/6473111b24647197.webp",
+   "pass": true,
+   "why": "Accurately depicts chlorobenzene conversion to phenol with correct reagents, conditions, and products.",
+   "round": 1
+  },
+  {
+   "title": "Cleavage of Ethers with HI: Primary Alkyl Groups",
+   "key": "kit/9b3ded2052222de2.webp",
+   "pass": false,
+   "why": "Diagram lacks the specific chemical reaction equation and mechanism details specified in the card.",
+   "round": 1
+  },
+  {
+   "title": "Ether Cleavage with Tertiary Groups: SN₁ Pathway",
+   "key": "kit/50d1b035a186cfce.webp",
+   "pass": true,
+   "why": "Clean text-box flow accurately depicts the SN1 pathway mechanism shift for ether cleavage.",
+   "round": 1
+  },
+  {
+   "title": "Physiological effects of ethanol ingestion",
+   "key": "kit/b15876ee322682ad.webp",
+   "pass": false,
+   "why": "Diagram shows chemical structure title but lacks the actual structure and physiological effects flow.",
+   "round": 1
+  },
+  {
+   "title": "Oxidation of Primary Alcohols using CrO₃",
+   "key": "kit/1a2e05c15a4514fc.webp",
+   "pass": true,
+   "why": "Accurately depicts the oxidation of propan-1-ol to propanal using anhydrous CrO3.",
+   "round": 1
+  },
+  {
+   "title": "Denaturation of alcohol: making it unfit for drinking",
+   "key": "kit/e716b344d7a6aa42.webp",
+   "pass": true,
+   "why": "Valid text-box flow representing the denaturation of alcohol concept clearly.",
+   "round": 1
+  },
+  {
+   "title": "Geometry of Phenol: C–O–H Bond Angle is 109°",
+   "key": "kit/dcbfcec29f41a17a.webp",
+   "pass": false,
+   "why": "The diagram is completely blank except for a title heading.",
+   "round": 1
+  },
+  {
+   "title": "Naming Isobutyl Alcohol: IUPAC and Common Systems",
+   "key": "kit/08b0c1ea4bc9d1e4.webp",
+   "pass": true,
+   "why": "Accurately shows the chemical structure of isobutyl alcohol (2-methylpropan-1-ol) matching card details.",
+   "round": 1
+  },
+  {
+   "title": "Benzene-1,4-diol: Hydroquinone and Quinol",
+   "key": "kit/dcefe5db258c713f.webp",
+   "pass": false,
+   "why": "Diagram shows ortho/meta orientation instead of para (1,4-diol) hydroxyl groups position.",
+   "round": 1
+  },
+  {
+   "title": "Naming of Simple Ethers: Dimethyl Ether",
+   "key": "kit/aa66982ab0f34feb.webp",
+   "pass": true,
+   "why": "Accurately shows dimethyl ether structure matching card's naming concepts.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 10,
+  "template_planned": 5,
+  "first_pass_ok": 4,
+  "rate": 0.8,
+  "photo_planned": 1,
+  "concept_planned": 4
+ },
+ "photos": [
+  [
+   "Benzene-1,4-diol: Hydroquinone and Quinol",
+   "Hydroquinone: Hydrochinon2.svg",
+   "Wikipedia (en) · Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 5,
+ "import": {
+  "checked": 10,
+  "imported": 10,
+  "added": 10,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-chem12-apae-v3-186",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s06",
+   "title": "Industrial Preparation of Phenol from Chlorobenzene",
+   "gist": "Chlorobenzene is converted to phenol by heating with NaOH at 623 K and 300 atm, followed by acidification.",
+   "core": "This nucleophilic substitution involves replacing a halogen on a haloarene with a hydroxyl group. Due to the partial double bond character of the C-Cl bond and resonance stabilization, haloarenes are typically unreactive toward nucleophiles. Drastic conditions—specifically a high temperature of 623 K and high pressure of 300 atm—are required to force the reaction. The process initially forms sodium phenoxide (C₆H₅ONa), which is then acidified to yield pure phenol. This method is the basis for the industrial Dow process. It fails under mild conditions or if the benzene ring is heavily substituted with electron-donating groups.",
+   "example": "To produce 94 g of phenol (1 mole), 112.5 g of chlorobenzene is reacted with excess NaOH at 623 K and 300 atm. The intermediate sodium phenoxide is treated with dilute HCl to release phenol. Check: Molar mass of Phenol is 94 g/mol.",
+   "shortcut": "Remember the '623/300' rule: 623 K and 300 atm are the non-negotiable conditions for chlorobenzene to phenol conversion.",
+   "insight": "The high pressure and temperature overcome the electronic repulsion of the benzene pi-cloud and the strength of the C-Cl bond.",
+   "trap": "Forgetting that the reaction happens in two steps: sodium phenoxide is formed first, then acidified to get phenol.",
+   "ncert": "NCERT Chemistry XII, 7.6 Ethers",
+   "figure": {
+    "key": "kit/6473111b24647197.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "scheme",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "scheme",
+     "reactants": [
+      "Clc1ccccc1",
+      "[OH-]"
+     ],
+     "products": [
+      "Oc1ccccc1",
+      "[Cl-]"
+     ],
+     "conditions": "623 K, 300 atm",
+     "caption": "Preparation of phenol from chlorobenzene"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-187",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s06",
+   "title": "Cleavage of Ethers with HI: Primary Alkyl Groups",
+   "gist": "Ethers with primary alkyl groups react with HI via SN₂ mechanism, where the halide ion attacks the smaller alkyl group.",
+   "core": "The C-O bond in ethers is stable but can be cleaved by strong acids like HI or HBr. In the reaction of CH3CH₂CH₂OCH₃ (methyl propyl ether) with HI, the first step is protonation of the oxygen to form an oxonium ion. Because both alkyl groups are primary/unhindered, the reaction proceeds via an SN₂ mechanism. The nucleophile (I-) attacks the less sterically hindered carbon atom—the methyl group—to minimize transition state energy. Consequently, the smaller group forms the alkyl iodide, while the larger group stays as the alcohol. This rule specifically applies when no tertiary carbocations can be formed.",
+   "example": "Reaction of 1-methoxypropane (CH₃OCH₂CH₂CH₃) with 1 equivalent of HI: The I- ion attacks the methyl group. Products are CH₃I and CH₃CH₂CH₂OH (propan-1-ol). Check: Methyl is smaller than propyl, so it takes the Iodine.",
+   "shortcut": "For 1° and 2° alkyl groups in ethers, 'Iodine goes to the smaller group' (SN₂ preference).",
+   "insight": "The transition state for SN₂ is crowded; thus, the nucleophile preferentially approaches the least bulky carbon.",
+   "trap": "Assigning the halogen to the larger alkyl group in an SN₂ cleavage; it always prefers the smaller carbon.",
+   "ncert": "NCERT Chemistry XII, 7.6 Ethers",
+   "figure": {
+    "key": "kit/9b3ded2052222de2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Cleavage of Ethers with HI: Primary Alkyl Groups",
+      "where the halide ion attacks the smaller alkyl group"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-188",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s06",
+   "title": "Ether Cleavage with Tertiary Groups: SN₁ Pathway",
+   "gist": "If an ether contains a tertiary alkyl group, reaction with HI yields a tertiary alkyl iodide via a stable carbocation (SN₁).",
+   "core": "When an ether like (CH₃)₃COC₂H₅ (t-butyl ethyl ether) reacts with HI, the mechanism shifts from SN₂ to SN₁. After the ether oxygen is protonated, the bond between the tertiary carbon and oxygen breaks spontaneously because it generates a highly stable tertiary carbocation [(CH₃)₃C+]. The leaving group is the neutral alcohol (C₂H₅OH). The iodide ion then rapidly attacks the carbocation to form the tertiary alkyl iodide. Unlike the primary case, the larger/more substituted group becomes the halide. This pathway is exclusive to substrates that can form stabilized carbocations, such as tertiary or benzyl groups.",
+   "example": "Treating t-butyl ethyl ether with HI: Step 1 is protonation. Step 2: C-O bond breaks to give (CH₃)₃C+ and CH₃CH₂OH. Step 3: (CH₃)₃C+ + I- → (CH₃)₃CI. Result: t-butyl iodide and ethanol. Check: Tertiary carbon forms the iodide.",
+   "shortcut": "If a 3° alkyl group is present, the halide ALWAYS goes to that 3° carbon regardless of size (SN₁ rule).",
+   "insight": "Stability of the 3° carbocation is so high that it overrides the steric preference seen in primary alkyl ether cleavage.",
+   "trap": "Applying the 'smaller group gets Iodine' rule to tertiary ethers; the stable carbocation dictates the product instead.",
+   "ncert": "NCERT Chemistry XII, 7.6 Ethers",
+   "figure": {
+    "key": "kit/50d1b035a186cfce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ether Cleavage with Tertiary Groups: SN₁ Pathway",
+      "the mechanism shifts from SN₂ to SN₁"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-189",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s05",
+   "title": "Physiological effects of ethanol ingestion",
+   "gist": "Ethanol acts as a central nervous system depressant, impairing judgment at low doses and causing respiratory failure at high doses.",
+   "core": "Ethanol (C₂H₅OH) is a commercially vital alcohol that profoundly impacts the human central nervous system (CNS). In moderate quantities, it acts as a depressant that lowers social inhibitions and severely impairs cognitive judgment. As blood alcohol concentration (BAC) rises, it induces nausea and loss of consciousness. At very high concentrations, ethanol becomes lethal because it interferes with the brain's ability to maintain spontaneous respiration. This toxicity is why industrial ethanol is often 'denatured' with methanol or copper sulphate to prevent human consumption. The severity of these symptoms is strictly dose-dependent and varies based on individual metabolism and body mass.",
+   "example": "A 70 kg individual consumes 100 mL of 40% ethanol. The total ethanol mass is approx 32 g (density ~0.8 g/mL). If this leads to a BAC of 0.08%, judgment is impaired. If consumption increases such that BAC reaches 0.40%, the risk of fatal respiratory depression becomes imminent.\nCheck: 0.40% BAC is 400 mg/dL.",
+   "shortcut": "Ethanol = CNS depressant. Effects: Low dose = No inhibitions; Mid dose = Nausea; High dose = Death via respiratory arrest.",
+   "insight": "Ethanol's effect on inhibitions is not due to stimulation, but because it 'turns off' the brain's inhibitory pathways that normally control behavior.",
+   "trap": "Mistaking ethanol for a stimulant because of initial talkativeness; it is always a depressant that slows down CNS activity.",
+   "ncert": "NCERT Chemistry XII, 7.5 Some Commercially Important Alcohols",
+   "figure": {
+    "key": "kit/ab9326a438d1017a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Physiological effects of ethanol ingestion",
+      "Ethanol acts as a central nervous system depressant"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-190",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s04",
+   "title": "Oxidation of Primary Alcohols using CrO₃",
+   "gist": "Anhydrous CrO₃ acts as a mild oxidizing agent to convert primary alcohols to aldehydes, preventing further oxidation to carboxylic acids.",
+   "core": "Oxidation of alcohols involves the cleavage of O-H and C-H bonds, often called dehydrogenation. Primary alcohols are sensitive; strong aqueous oxidants like KMnO₄ or K₂Cr₂O₇ typically over-oxidize them to carboxylic acids. However, using Chromium trioxide (CrO₃) in an anhydrous (non-aqueous) medium allows the reaction to stop at the aldehyde stage. The reagent removes two hydrogen atoms to form a C=O double bond. This specific condition is crucial for isolating aldehydes in the laboratory. For even better yields without affecting double bonds elsewhere in the molecule, Pyridinium Chlorochromate (PCC) is preferred. This method is ineffective for tertiary alcohols which resist oxidation.",
+   "example": "Oxidation of 1-propanol (C₃H₇OH) using anhydrous CrO₃. Reactant: CH₃CH₂CH₂OH. Reagent: CrO₃ (anhydrous). Product: CH₃CH₂CHO (propanal). The molar mass changes from 60 g/mol to 58 g/mol due to loss of H₂. Check: Aldehyde formed.",
+   "shortcut": "CrO₃ + anhydrous medium = Aldehyde. CrO₃ + aqueous H₂SO₄ (Jones reagent) = Carboxylic acid.",
+   "insight": "Water is the enemy here; it hydrates the aldehyde to a gem-diol, which is then easily oxidized further to a carboxylic acid. Anhydrous means no water, no diol.",
+   "trap": "Using aqueous CrO₃ (Jones reagent) for 1-propanol and expecting propanal; water hydrates the aldehyde and it oxidises further to propanoic acid.",
+   "ncert": "NCERT Chemistry XII, 7.4 Alcohols and Phenols",
+   "figure": {
+    "key": "kit/1a2e05c15a4514fc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "scheme",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "scheme",
+     "reactants": [
+      "CCCO"
+     ],
+     "products": [
+      "CCC=O"
+     ],
+     "conditions": "CrO3, anhydrous",
+     "caption": "Oxidation of propan-1-ol to propanal using CrO3"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-191",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s04",
+   "title": "Denaturation of alcohol: making it unfit for drinking",
+   "gist": "Ethanol is rendered poisonous by adding copper sulphate and pyridine to prevent misuse of industrial alcohol.",
+   "core": "Industrial ethanol is often diverted for drinking, so it is 'denatured' to make it toxic and unpalatable. This process involves mixing ethanol with copper sulphate (CuSO₄) which imparts a characteristic blue colour, and pyridine, a liquid with a foul, repulsive smell. In contrast, methanol is naturally poisonous; its oxidation in the body produces methanal and then methanoic acid, which can cause blindness or death. Denaturation is strictly a safety and regulatory measure for 100% or commercial-grade alcohol. It does not change the chemical formula of ethanol but changes its physical properties like colour and odour to ensure it is used only for solvent or fuel purposes.",
+   "example": "A 500 mL sample of industrial ethanol is denatured by adding a small amount of pyridine. The ethanol remains C₂H₅OH, but a person consuming it would experience severe nausea due to pyridine and potential toxicity. If it contained 5% methanol by mistake, the body would oxidise it to methanoic acid. Check: pH of methanoic acid < 7.",
+   "shortcut": "Denatured = Ethanol + CuSO₄ (color) + Pyridine (smell). Remember: Methanol is the 'poison' that causes blindness.",
+   "insight": "Think of it like adding a bitter agent to a colorful detergent pod to prevent children from eating it; it's a chemical 'lock' for safety.",
+   "trap": "Mistaking denaturation for a chemical reaction that changes ethanol into a different molecule. It's a mixture, not a new compound.",
+   "ncert": "NCERT Chemistry XII, 7.4 Alcohols and Phenols",
+   "figure": {
+    "key": "kit/e716b344d7a6aa42.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Denaturation of alcohol: making it unfit for drinking",
+      "Industrial ethanol is often diverted for drinking"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-192",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s03",
+   "title": "Geometry of Phenol: C–O–H Bond Angle is 109°",
+   "gist": "In phenol, the C–O–H angle is 109°, while the C–O bond (136 pm) is shorter than in methanol due to conjugation.",
+   "core": "Phenol features an –OH group bonded to an sp² hybridised carbon of the benzene ring. According to NCERT Figure 7.1, the C–O–H bond angle is exactly 109°. This is slightly larger than the angle in methanol (108.9°) but still reflects the tetrahedral distribution of electron pairs around oxygen. The C–O bond length in phenol is 136 pm, which is shorter than the 142 pm found in methanol. This shortening arises from the partial double bond character caused by the resonance of oxygen's lone pair with the aromatic ring and the higher s-character of the sp² carbon. These structural features are fixed in the ground state of the molecule.",
+   "formula": "θ_{COH} = 109^∘",
+   "example": "In methanol, the C–O–H angle is 108.9°. In phenol, it increases to 109°. The C–O bond length shrinks from 142 pm in methanol to 136 pm in phenol. Difference = 142 - 136 = 6 pm. Check: Bond length decreases as s-character of carbon increases (sp³ to sp²).",
+   "shortcut": "Phenol bond angle = 109°. Phenol C–O bond is shorter than methanol's due to resonance and sp² carbon.",
+   "insight": "Resonance doesn't just change electronic properties; it physically pulls the oxygen closer to the ring, making the bond tougher to break.",
+   "trap": "Assuming phenol has the same C–O bond length as aliphatic alcohols like methanol; resonance makes phenol's bond shorter.",
+   "ncert": "NCERT Chemistry XII, 7.3 Structures of Functional Groups",
+   "figure": {
+    "key": "kit/250904b9e2c8fd79.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Geometry of Phenol: C–O–H Bond Angle is 109°",
+      "the C–O–H angle is 109°"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-193",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s02",
+   "title": "Naming Isobutyl Alcohol: IUPAC and Common Systems",
+   "gist": "Isobutyl alcohol is a primary alcohol named 2-methylpropan-1-ol in IUPAC nomenclature, where the -OH group is at the terminal carbon.",
+   "core": "In IUPAC nomenclature for alcohols, the longest carbon chain containing the -OH group is identified and numbered from the end closer to the hydroxyl group. For isobutyl alcohol, the parent chain is propane (three carbons). A methyl group is attached to the second carbon, and the -OH group is at the first carbon, leading to the name 2-methylpropan-1-ol. In common naming, the alkyl group (isobutyl) is followed by the word 'alcohol'. This is a primary alcohol because the -OH is bonded to a carbon that is attached to only one other carbon. This systematic naming fails if the -OH group is not part of the longest continuous chain possible.",
+   "example": "For a molecule with the formula C₄H₁₀O where the chain is CH₃-CH(CH₃)-CH₂-OH: 1. Longest chain has 3 carbons (propane). 2. -OH is at C1. 3. -CH₃ is at C2. Name = 2-methylpropan-1-ol. Check: C1 has two H atoms, making it a primary alcohol.",
+   "shortcut": "For 'iso' groups, look for a (CH₃)₂CH- structure at the end of the chain opposite to the functional group.",
+   "insight": "IUPAC names provide a unique address for every atom, whereas common names like 'isobutyl' describe the overall 'shape' of the alkyl fragment.",
+   "trap": "Naming it 1-hydroxy-2-methylpropane; IUPAC uses the suffix 'ol' for alcohols, not the prefix 'hydroxy' unless higher priority groups are present.",
+   "ncert": "NCERT Chemistry XII, 7.2 Nomenclature",
+   "figure": {
+    "key": "kit/08b0c1ea4bc9d1e4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "skeletal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "skeletal",
+     "smiles": "CC(C)CO",
+     "name": "2-methylpropan-1-ol",
+     "caption": "Isobutyl alcohol (2-methylpropan-1-ol)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-194",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s02",
+   "title": "Benzene-1,4-diol: Hydroquinone and Quinol",
+   "gist": "Hydroquinone (benzene-1,4-diol) is a dihydric phenol with two hydroxyl groups located at para positions on the benzene ring.",
+   "core": "Phenols are named as derivatives of benzene. When two hydroxyl groups are present, the compound is a benzenediol. The positions are indicated by locants 1,2 (ortho), 1,3 (meta), or 1,4 (para). For hydroquinone, the two -OH groups are at the 1 and 4 positions, hence the IUPAC name benzene-1,4-diol. The common names 'hydroquinone' and 'quinol' are widely accepted in chemical literature. As a dihydric phenol, it shows two acidic protons. The symmetry of the 1,4-substitution pattern often results in higher melting points compared to its isomers due to better crystal packing. This nomenclature applies only when no higher priority functional groups are present.",
+   "example": "Identify the IUPAC name for a benzene ring with -OH at the top carbon and another -OH at the bottom carbon. The carbons are numbered 1 to 6. Positions are 1 and 4. Name: Benzene-1,4-diol. Check: The relative position is para, consistent with hydroquinone.",
+   "shortcut": "1,2-diol is Catechol, 1,3-diol is Resorcinol, and 1,4-diol is Hydroquinone. Think 'CRP' for 1,2, 1,3, 1,4.",
+   "insight": "The '1,4' or para arrangement places the electron-donating -OH groups as far apart as possible, affecting the molecule's dipole moment and reactivity.",
+   "trap": "Using the term '4-hydroxyphenol'; while descriptive, the IUPAC standard for two identical groups is the 'diol' suffix on the parent alkane/arene.",
+   "ncert": "NCERT Chemistry XII, 7.2 Nomenclature",
+   "figure": {
+    "key": "alcohols-phe/5dd43895ba092ccd.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "NEUROtiker ⇌ · Public domain",
+    "licence": "Public domain",
+    "author": "NEUROtiker ⇌",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hydrochinon2.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-apae-v3-195",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-alcohols-phenols-and-ethers",
+   "subtopic_id": "jee-chem-12-alcohols-phenols-and-ethers-s01",
+   "title": "Naming of Simple Ethers: Dimethyl Ether",
+   "gist": "CH₃OCH₃ is dimethyl ether (common) or methoxymethane (IUPAC), the simplest symmetrical ether.",
+   "core": "Ethers are organic compounds where an oxygen atom connects two alkyl or aryl groups. They are classified as simple (symmetrical) if the groups are identical, or mixed (unsymmetrical) if they differ. For common names, alkyl groups are listed alphabetically followed by 'ether'; if identical, the prefix 'di-' is used. In IUPAC, ethers are named as alkoxyalkanes. The smaller group acts as the 'alkoxy' prefix (methoxy, ethoxy, etc.), and the larger group is the parent 'alkane'. For CH₃OCH₃, both groups are methyl, so it is methoxymethane. Ethers have lower boiling points than isomeric alcohols due to the absence of O-H hydrogen bonding.",
+   "example": "Take C₂H₅-O-CH₃. Smallest group is CH₃ (methoxy). Parent is C₂H₅ (ethane). IUPAC name: methoxyethane. Common name: ethyl methyl ether. Check: 'e' in ethyl comes before 'm' in methyl.",
+   "shortcut": "IUPAC Ether Rule: [Smaller R + O] = Alkoxy; [Larger R] = Alkane. Symmetrical ethers always have 'di' in common names.",
+   "insight": "Ethers are like 'chemical bridges'. The oxygen interrupts the carbon chain, preventing the formation of strong H-bonds between ether molecules themselves.",
+   "trap": "Alphabetizing the prefixes like 'di' or 'iso' in common names incorrectly. Only the base alkyl name (ethyl, methyl) is alphabetized.",
+   "ncert": "NCERT Chemistry XII, 7.1 Classification",
+   "figure": {
+    "key": "kit/aa66982ab0f34feb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "skeletal",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "skeletal",
+     "smiles": "COC",
+     "name": "methoxymethane",
+     "caption": "Dimethyl ether (methoxymethane)"
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-chem12-apae-v3-186": {
+   "family": "scheme",
+   "reactants": [
+    "Clc1ccccc1",
+    "[OH-]"
+   ],
+   "products": [
+    "Oc1ccccc1",
+    "[Cl-]"
+   ],
+   "conditions": "623 K, 300 atm",
+   "caption": "Preparation of phenol from chlorobenzene"
+  },
+  "wc-chem12-apae-v3-187": {
+   "family": "flow",
+   "steps": [
+    "Cleavage of Ethers with HI: Primary Alkyl Groups",
+    "where the halide ion attacks the smaller alkyl group"
+   ]
+  },
+  "wc-chem12-apae-v3-188": {
+   "family": "flow",
+   "steps": [
+    "Ether Cleavage with Tertiary Groups: SN₁ Pathway",
+    "the mechanism shifts from SN₂ to SN₁"
+   ]
+  },
+  "wc-chem12-apae-v3-189": {
+   "family": "flow",
+   "steps": [
+    "Physiological effects of ethanol ingestion",
+    "Ethanol acts as a central nervous system depressant"
+   ]
+  },
+  "wc-chem12-apae-v3-190": {
+   "family": "scheme",
+   "reactants": [
+    "CCCO"
+   ],
+   "products": [
+    "CCC=O"
+   ],
+   "conditions": "CrO3, anhydrous",
+   "caption": "Oxidation of propan-1-ol to propanal using CrO3"
+  },
+  "wc-chem12-apae-v3-191": {
+   "family": "flow",
+   "steps": [
+    "Denaturation of alcohol: making it unfit for drinking",
+    "Industrial ethanol is often diverted for drinking"
+   ]
+  },
+  "wc-chem12-apae-v3-192": {
+   "family": "flow",
+   "steps": [
+    "Geometry of Phenol: C–O–H Bond Angle is 109°",
+    "the C–O–H angle is 109°"
+   ]
+  },
+  "wc-chem12-apae-v3-193": {
+   "family": "skeletal",
+   "smiles": "CC(C)CO",
+   "name": "2-methylpropan-1-ol",
+   "caption": "Isobutyl alcohol (2-methylpropan-1-ol)"
+  },
+  "wc-chem12-apae-v3-194": {
+   "family": "photo"
+  },
+  "wc-chem12-apae-v3-195": {
+   "family": "skeletal",
+   "smiles": "COC",
+   "name": "methoxymethane",
+   "caption": "Dimethyl ether (methoxymethane)"
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+"specs": {
+"In the geometric derivative model, points are P(a, f(a)) and Q(a + h, f(a + h)).": {
+"family": "tangent",
+"f": "0.5*x**2",
+"x0": 2,
+"normal": false,
+"caption": "Geometric model: point P(a, f(a)) on the curve"
+},
+"In the unit circle derivation, the length OA is always positive.": {
+"family": "unitcircle",
+"deg": 45,
+"caption": "Unit circle showing radius OA = 1"
+},
+"Evaluating the ratio of sines: lim x→0 (sin 4x / sin 2x) equals 2.": {
+"family": "limit",
+"f": "sin(4*x) / sin(2*x)",
+"a": 0,
+"caption": "Evaluation of lim x->0 (sin 4x / sin 2x) = 2"
+},
+"Fig 12.2 illustrates the graph of the function h(x) = (x² - 4)/(x - 2).": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "h(x)",
+"min": 0,
+"max": 6
+},
+"curves": [
+{
+"fn": "(x**2 - 4)/(x - 2)",
+"label": "h(x)"
+}
+],
+"points": [
+{
+"x": 2,
+"y": 4,
+"label": "Hole"
+}
+],
+"caption": "Graph of h(x) = (x^2 - 4)/(x - 2)"
+},
+"Example piecewise function: f(x) = 1 if x ≤ 0 and f(x) = 2 if x > 0.": {
+"family": "piecewise",
+"left": "1",
+"right": "2",
+"a": 0,
+"at": 1,
+"caption": "Piecewise function f(x) with jump at x=0"
+}
+},
+"report": {
+"template_planned": 11,
+"spec_written": 11,
+"code_ok": 10,
+"judged_ok": 5,
+"ideas": 44,
+"template_coverage_after": 0.114
+},
+"why": {
+"The ratio [f(a + h) - f(a)] / h equals tan(QPR), representing chord PQ's slope.": "Title mentions chord slope ratio, but diagram shows tangent line.",
+"As h approaches 0, the limit of the expression (cos h - 1) / h is 0.": "Diagram shows general curve with undefined f(0), not (cos h - 1)/h.",
+"Theorem 5(ii) establishes that the limit of (1 - cos x)/x as x → 0 is 0.": "Diagram shows general limit behavior, not (1 - cos x)/x.",
+"In limit calculations, the condition x → 0 is equivalent to x/2 → 0.": "Diagram shows general limit behavior, not variable x/2 limit.",
+"The limit of f(x) as x tends to zero is written: lim x→0 f(x) = 0.": "Caption says limit is zero, but diagram shows limit 2."
+},
+"figplan": {
+"The derivative of a function f(x) at point a is denoted by f′(a).": "concept",
+"The derivative of f(x) = 3x evaluated at x = 2 equals 3.": "concept",
+"For f(x) = 2x² + 3x – 5, the expression f′(0) + 3f′(–1) equals zero.": "concept",
+"In the geometric derivative model, points are P(a, f(a)) and Q(a + h, f(a + h)).": "tangent",
+"The ratio [f(a + h) - f(a)] / h equals tan(QPR), representing chord PQ's slope.": "concept",
+"Notation for derivative of f at a: f′(a), d/dx f(x)|ₓ₌ₐ, or df/dx|ₓ₌ₐ.": "concept",
+"The derivative of the reciprocal function f(x) = 1/x is -1/x².": "fplot",
+"Differentiating 6x¹⁰⁰ - x⁵⁵ + x yields the polynomial 600x⁹⁹ - 55x⁵⁴ + 1.": "concept",
+"The derivative of f(x) = 1 + x + ... + x⁵⁰ at x = 1 is 1275.": "concept",
+"The sum of integers 1 + 2 + 3 + ... + 50 equals (50 × 51) / 2.": "concept",
+"The derivative of the function f(x) = (x + 1) / x is -1/x².": "concept",
+"Using differentiation rules, the derivative of sin² x is found to be sin 2x.": "concept",
+"For f(x) = (x + 3) / (x - 2), the derivative is -5 / (x - 2)².": "graph",
+"Applying the power rule, the derivative of 1/x is calculated as -1/x².": "concept",
+"As h approaches 0, the limit of the expression (cos h - 1) / h is 0.": "concept",
+"The double angle trigonometric formula states that sin 2x equals 2 sin x cos x.": "concept",
+"Limit of a sum or difference: lim(f(x) ± g(x)) = lim f(x) ± lim g(x).": "limit",
+"The standard trigonometric limit (1 - cos x)/x as x approaches 0 equals 0.": "trigplot",
+"The derivative f'(x) is the limit of [f(x+h) - f(x)]/h as h approaches 0.": "limit",
+"The sum rule for differentiation: (u ± v)' is equal to u' ± v'.": "concept",
+"Isaac Newton and G.W. Leibnitz share the historical credit for inventing calculus.": "photo:Isaac Newton",
+"Calculus was independently invented by Newton and Leibnitz around the seventeenth century.": "concept",
+"Rigorous foundations of calculus are attributed to Cauchy, Lagrange, and Karl Weierstrass.": "photo:Cauchy",
+"A.L. Cauchy established the calculus foundation generally accepted in modern textbooks.": "concept",
+"Cauchy utilized D’ Alembert’s limit concept to rigorously define the function's derivative.": "concept",
+"Cauchy defined the derivative using the limit of the expression [f(x + i) - f(x)] / i.": "concept",
+"Cauchy called the limit as i → 0 'function derive’e', denoted y' or f'(x).": "concept",
+"John Perry propagated in 1900 that essential calculus methods belong in school curricula.": "concept",
+"F.L. Griffin pioneered teaching calculus concepts to first-year college students.": "concept",
+"Calculus is essential in Physics, Chemistry, Economics, and the Biological Sciences.": "photo:rocket launch",
+"The identity sin(– x) = – sin x is required for proving trigonometric limits.": "concept",
+"The identity cos(– x) = cos x is used in the proof of trigonometric limits.": "concept",
+"In the geometric setup (Fig 12.10), line segment BA is perpendicular to OA.": "concept",
+"In the geometric setup (Fig 12.10), line segment CD is perpendicular to OA.": "unitcircle",
+"The area of triangle OAC is calculated as 1/2 * OA * CD.": "concept",
+"The area of sector OAC is given by 1/2 * (OA)² * x.": "unitcircle",
+"The area of triangle OAB is calculated as 1/2 * OA * AB.": "unitcircle",
+"In triangle OCD, sin x is defined by the ratio CD / OA.": "concept",
+"In triangle OAB, tan x is defined by the ratio AB / OA.": "unitcircle",
+"In the unit circle derivation, the length OA is always positive.": "unitcircle",
+"Dividing sin x < x < tan x by sin x yields 1 < x/sin x < 1/cos x.": "concept",
+"Theorem 5(ii) establishes that the limit of (1 - cos x)/x as x → 0 is 0.": "concept",
+"The function (sin x / x) is sandwiched between cos x and constant 1.": "trigplot",
+"The identity 1 – cos x = 2 sin²(x/2) helps prove Theorem 5(ii).": "concept",
+"In limit calculations, the condition x → 0 is equivalent to x/2 → 0.": "concept",
+"Evaluating the ratio of sines: lim x→0 (sin 4x / sin 2x) equals 2.": "limit",
+"The limit of f(x) as x tends to zero is written: lim x→0 f(x) = 0.": "concept",
+"For g(x) = |x| where x ≠ 0, the limit lim x→0 g(x) equals 0.": "concept",
+"Fig 12.2 illustrates the graph of the function h(x) = (x² - 4)/(x - 2).": "graph",
+"Example piecewise function: f(x) = 1 if x ≤ 0 and f(x) = 2 if x > 0.": "piecewise",
+"For f(x) = x + 10, the limit as x approaches 5 is investigated.": "concept",
+"For f(x) = x³, the limit is calculated as x approaches 1.": "concept",
+"Table 12.5 shows f(x) approaching 1: 0.729, 0.997, 1.003, 1.331.": "concept",
+"For the linear function f(x) = 3x, the limit is calculated at x = 2.": "graph",
+"Fig 12.4 displays the straight-line graph of the function f(x) = 3x.": "graph",
+"For a constant function f(x) = 3, the limit at x = 2 remains 3.": "concept",
+"In Table 12.7, at x = 0.9, the function value f(x) is 1.71.": "concept",
+"In Table 12.7, at x = 0.99, the function value f(x) is 1.9701.": "stats",
+"In Table 12.7, at x = 0.999, the function value f(x) is 1.997001.": "stats",
+"In Table 12.7, at x = 1.01, the function value f(x) is 2.0301.": "stats"
+}
+}

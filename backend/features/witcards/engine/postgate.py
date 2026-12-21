@@ -2,6 +2,8 @@
 it runs the $0 live-content gates (content_audit --fix: key-fact faces, title flows, callout leaders, value match, fragments) and
 the NCERT-number labelling (numgate --fix). Runs forever under the watchdog; never spends.
 Launch: python3 -m features.witcards.engine.watchdog postgate -- python3 -m features.witcards.engine.postgate"""
+import glob
+import os
 import subprocess
 import sys
 import time
@@ -83,6 +85,12 @@ def main():
             time.sleep(60)
             continue
         t_gate = time.time()
+        for old_log in glob.glob("/var/log/mongodb.out.log.[3-9]") + glob.glob("/var/log/mongodb.out.log.1[0-9]"):
+            try:  # Phase 74 (REQ-7431): Mongo's rotated logs capped at 2 x 50 MB until supervisor reloads its new backups=2
+                os.remove(old_log)
+                print("POSTGATE mongo log trimmed", old_log, flush=True)
+            except OSError:
+                pass
         try:  # Phase 71: a chapter's live count may not fall > 20% without a logged reason
             from . import countgate
             for a in countgate.check():

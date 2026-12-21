@@ -82,6 +82,24 @@ def _angles(txt: str) -> set:
     return {round(float(a) + (int(m) / 60 if m else 0), 2) for a, m in DEG.findall(txt)}
 
 
+# root (20 Dec) source-conflict rule: NCERT Lab Manual XI Ex 11 prints "Epigynous ... e.g., mustard, China rose" and "Hypogynous ... e.g.,
+# sunflower" - reversed. The textbook rules (kebo105 5.6): "superior, e.g., mustard, china rose and brinjal"; inferior "...the ray florets
+# of sunflower". A sentence restating the reversal is rejected; a negated / corrective sentence ("not", "never", "rather") passes.
+_OV_A = re.compile(r"mustard|china rose|hibiscus|brinjal", re.I)
+_OV_B = re.compile(r"sunflower|helianthus", re.I)
+_OV_NEG = re.compile(r"\b(?:not|never|rather than|instead of|mistaken|wrongly|erratum|reversed)\b", re.I)
+
+
+def ovary_conflict(t: str) -> bool:
+    for s in re.split(r"(?<=[.;!?])\s+|\n", t or ""):
+        if _OV_NEG.search(s):
+            continue
+        if (_OV_A.search(s) and re.search(r"epigyn|inferior", s, re.I)) or (_OV_B.search(s) and re.search(r"hypogyn|superior", s, re.I)):
+            return True
+    return False
+
+
+
 def check(c: dict) -> dict:
     out = {}
     for f in FIELDS:
@@ -94,6 +112,15 @@ def check(c: dict) -> dict:
             out.setdefault("paren", []).append(f)
         if LATEX_RE.search(t):
             out.setdefault("latex_word", []).append(f)
+        if ovary_conflict(t):  # root (20 Dec): the textbook outranks the Lab Manual's reversed ovary-position examples
+            out.setdefault("ovary_source_conflict", []).append(f)
+    if isinstance(c.get("formula"), str) and c["formula"]:  # root (20 Dec): a unit set in math italic right after a number - FLAG only
+        from .texscan76 import unit_hits
+        multi, single = unit_hits(c["formula"])
+        if multi:
+            out["formula_unit"] = multi  # cm, μm, °C, ... : write 25\,\mu\mathrm{m}
+        if single:
+            out["unit_review"] = single  # m, g, s, K, V ... after a number: a unit or a variable (2g, 4s, 2K)? a human decides
     sp = (c.get("figure") or {}).get("spec") or {}
     fam = sp.get("family")
     boxes = [str(x) for x in (sp.get("steps") or [])] + ([str(sp["chip"])] if sp.get("chip") else []) + ([str(sp["caption"])] if sp.get("caption") else [])
@@ -127,7 +154,7 @@ def check(c: dict) -> dict:
 
 def scan() -> dict:
     res = {}
-    for c in db()["witcards"].find({"hidden": {"$ne": True}}, {"_id": 0, **{f: 1 for f in FIELDS}, "id": 1, "chapter_id": 1, "figure.spec": 1}):
+    for c in db()["witcards"].find({"hidden": {"$ne": True}}, {"_id": 0, **{f: 1 for f in FIELDS}, "id": 1, "chapter_id": 1, "figure.spec": 1, "formula": 1}):
         r = check(c)
         if r:
             res[c["id"]] = r

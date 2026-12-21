@@ -1,0 +1,476 @@
+{
+ "plan": {
+  "s08": [
+   "Convert aniline to chlorobenzene via benzenediazonium chloride using sodium nitrite and cuprous chloride.",
+   "Convert benzene to diphenyl by bromination followed by the Fittig reaction using sodium."
+  ],
+  "s07": [
+   "The density of n-propyl iodide (n-C3H7I) is recorded as 1.747 g/mL.",
+   "SN2 reactivity for bromobutanes: Ethyl > Isobutyl > sec-Butyl > tert-Butyl bromide due to steric hindrance.",
+   "SN1 reactivity order: C6H5C(CH3)(C6H5)Br > (C6H5)2CHBr > C6H5CH(CH3)Br > C6H5CH2Br based on carbocation stability."
+  ],
+  "s06": [],
+  "s04": [
+   "Monochlorination of 2-methylbutane yields four structural isomers: 1-chloro-3-methylbutane, 2-chloro-3-methylbutane, 2-chloro-2-methylbutane, and 1-chloro-2-methylbutane."
+  ],
+  "s03": [
+   "According to Table 6.2, the C–Cl bond enthalpy in CH3–Cl is 351 kJ/mol.",
+   "According to Table 6.2, the dipole moment of CH3–I is 1.636 Debye.",
+   "Alkyl iodides are prepared by heating alcohols with sodium or potassium iodide in 95% orthophosphoric acid.",
+   "Phosphorus tribromide and triiodide are generated in situ from red phosphorus and bromine or iodine."
+  ],
+  "s02": [
+   "(CH3)3CCH2Br is commonly named neo-Pentyl bromide and IUPAC named 1-Bromo-2,2-dimethylpropane.",
+   "CH3CH2CH(Br)CH2CH3 is IUPAC named 3-Bromopentane and classified as a secondary (2°) bromide.",
+   "Table 6.2 quantifies C-X bond lengths, enthalpies, and dipole moments for various methyl halides."
+  ],
+  "s01": []
+ },
+ "batches": [
+  {
+   "sub": "s08",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s07",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s04",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s02",
+   "ideas": 3,
+   "cards": 3
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Sandmeyer Reaction: Aniline to Chlorobenzene",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 6.8 is incorrect; Sandmeyer reaction is in section 6.5"
+   ]
+  },
+  {
+   "title": "Benzene to Diphenyl via Fittig Reaction",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 6.8 is incorrect; Fittig reaction is in section 6.7"
+   ]
+  },
+  {
+   "title": "Density Trends in Haloalkanes: n-C₃H₇X",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 6.7 is incorrect; density properties belong in section 6.6"
+   ]
+  },
+  {
+   "title": "SN2 Reactivity and Steric Hindrance",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: notation error; SN2 reactivity is written as S_o2"
+   ]
+  },
+  {
+   "title": "SN1 Reactivity and Carbocation Stability",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: notation error; SN1 reactivity is written as S_o1"
+   ]
+  },
+  {
+   "title": "Synthesizing Alkyl Iodides from Alcohols",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 6.3 is incorrect; preparation methods are in section 6.4"
+   ]
+  },
+  {
+   "title": "In Situ Generation of PBr₃ and PI₃",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 6.3 is incorrect; preparation methods are in section 6.4"
+   ]
+  },
+  {
+   "title": "C-X Bond Properties: Length, Enthalpy, and Dipole",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: section 6.2 is incorrect; bond properties belong in section 6.3"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "formula contains words",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula contains words",
+  "formula is not an equation",
+  "formula contains words",
+  "formula is not an equation",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 12,
+  "agreed": 4,
+  "disputed": 8,
+  "card_wrong": 2,
+  "verifier_wrong": 6,
+  "changed": 0,
+  "dropped": 8,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Sandmeyer Reaction: Aniline to Chlorobenzene",
+    "issues": [
+     {
+      "field": "section",
+      "detail": "fact: Sandmeyer belongs to section 6.5 (Preparation of Haloarenes), not 6.8 (Polyhalogen Compounds)."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Sandmeyer is NCERT section 6.5, not 6.8 Polyhalogen Compounds.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 6.8 is incorrect; Sandmeyer reaction is in section 6.5"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Benzene to Diphenyl via Fittig Reaction",
+    "issues": [
+     {
+      "field": "section",
+      "detail": "fact: Fittig reaction belongs to section 6.7 (Chemical Reactions), not 6.8 (Polyhalogen Compounds)."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Fittig reaction is NCERT section 6.7, not 6.8.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 6.8 is incorrect; Fittig reaction is in section 6.7"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Density Trends in Haloalkanes: n-C₃H₇X",
+    "issues": [
+     {
+      "field": "section",
+      "detail": "fact: Density is a physical property in section 6.6, not a chemical reaction in section 6.7."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Density is a physical property in NCERT section 6.6, not 6.7 Chemical Reactions.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 6.7 is incorrect; density properties belong in section 6.6"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Sₒ2 Reactivity and Steric Hindrance",
+    "issues": [
+     {
+      "field": "gist",
+      "detail": "other: The notation Sₒ2 is incorrect; it must be SN2 representing Nucleophilic Substitution."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Mechanism symbol is SN2, not Sₒ2; notation error in title and gist.",
+    "changed": [
+     "gist",
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: notation error; SN2 reactivity is written as S_o2"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Sₒ1 Reactivity and Carbocation Stability",
+    "issues": [
+     {
+      "field": "gist",
+      "detail": "other: The notation Sₒ1 is incorrect; it must be SN1 representing Nucleophilic Substitution."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Mechanism symbol is SN1, not Sₒ1; notation error in title and gist.",
+    "changed": [
+     "gist",
+     "title"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: notation error; SN1 reactivity is written as S_o1"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Synthesizing Alkyl Iodides from Alcohols",
+    "issues": [
+     "fact: Synthesis belongs in section 6.4 Methods of Preparation, not 6.3 Nature of C–X Bond."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Preparation method belongs to NCERT section 6.4, not 6.3.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 6.3 is incorrect; preparation methods are in section 6.4"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "In Situ Generation of PBr₃ and PI₃",
+    "issues": [
+     "fact: Preparation belongs in section 6.4, not 6.3 Nature of C–X Bond."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Section reference is wrong: preparation of alkyl halides is NCERT 6.4, not 6.3.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 6.3 is incorrect; preparation methods are in section 6.4"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "C-X Bond Properties: Length, Enthalpy, and Dipole",
+    "issues": [
+     "fact: Bond properties belong in section 6.3, not 6.2 Nomenclature."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Bond properties belong to NCERT 6.3, not 6.2 Nomenclature.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: section 6.2 is incorrect; bond properties belong in section 6.3"
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "Secondary bromide: The case of 3-Bromopentane"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "C–Cl Bond Enthalpy in Methyl Chloride is 351 kJ/mol",
+   "key": "kit/670da3da4b2ab80b.webp",
+   "pass": false,
+   "why": "Diagram shows dipole moments instead of bond enthalpies, introducing mismatch with card.",
+   "round": 1
+  },
+  {
+   "title": "Dipole Moment of CH₃–I is 1.636 Debye",
+   "key": "kit/963a9e5fecffdac8.webp",
+   "pass": false,
+   "why": "Diagram shows inductive effect in a carbon chain with Cl, completely unrelated to CH3-I dipole moment.",
+   "round": 1
+  },
+  {
+   "title": "Naming neo-Pentyl bromide: 1-Bromo-2,2-dimethylpropane",
+   "key": "kit/5efd0aa57da1ce81.webp",
+   "pass": false,
+   "why": "The image is completely blank except for a title; no chemical structure is drawn.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 3,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 3
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 3,
+ "import": {
+  "checked": 3,
+  "imported": 3,
+  "added": 3,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-chem12-hah-v3-203",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subtopic_id": "jee-chem-12-haloalkanes-and-haloarenes-s03",
+   "title": "C–Cl Bond Enthalpy in Methyl Chloride is 351 kJ/mol",
+   "gist": "The C–Cl bond enthalpy (351 kJ/mol) reflects the energy needed to break the bond, decreasing as halogens get larger down the group.",
+   "core": "The carbon-halogen (C–X) bond enthalpy is a measure of the bond strength. As we move from Fluorine to Iodine, the atomic size of the halogen increases significantly. This leads to an increase in C–X bond length, which in turn reduces the orbital overlap between carbon and the halogen. Consequently, the bond enthalpy decreases down the group: CH₃–F (452 kJ/mol) > CH₃–Cl (351 kJ/mol) > CH₃–Br (293 kJ/mol) > CH₃–I (234 kJ/mol). In CH₃–Cl, the 351 kJ/mol value represents the mean energy required to homolytically cleave the bond in the gas phase. This trend governs the reactivity, making alkyl iodides the most reactive due to the weakest bonds.",
+   "formula": "\\text{Enthalpy: } C-F > C-Cl > C-Br > C-I",
+   "example": "To break 2 moles of CH₃–Cl bonds into methyl radicals and chlorine atoms, the total energy required is: Energy = 2 mol × 351 kJ/mol = 702 kJ. Check: 702 kJ for 2 moles is consistent with the molar enthalpy unit.",
+   "shortcut": "Bond Enthalpy ∝ 1 / Bond Length. Down the group, size increases → length increases → enthalpy drops.",
+   "insight": "Think of it like a stick: a short, thick stick (C–F) is much harder to snap than a long, thin stick (C–I) where the atoms are far apart.",
+   "trap": "Assuming C–F is most reactive because its C–X bond is most polar; actually weaker C–X bonds (C–I) break more easily, so alkyl iodides are most reactive in substitution.",
+   "ncert": "NCERT Chemistry XII, 6.3 Nature of C–X Bond",
+   "figure": {
+    "key": "kit/12b1e3ae50e8aa0a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "C–Cl Bond Enthalpy in Methyl Chloride is 351 kJ/mol",
+      "Enthalpy: C-F > C-Cl > C-Br > C-I"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-hah-v3-204",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subtopic_id": "jee-chem-12-haloalkanes-and-haloarenes-s03",
+   "title": "Dipole Moment of CH₃–I is 1.636 Debye",
+   "gist": "CH₃–I has a dipole moment of 1.636 D, the lowest among methyl halides, due to the small electronegativity difference and large bond length.",
+   "core": "The dipole moment (μ) of a C–X bond is the product of the partial charge (δ) and the bond length (d). While electronegativity decreases from F to I (reducing δ), bond length increases. For CH₃–Cl, the balance of high charge and moderate length gives the maximum value (1.860 D). For CH₃–I, although the bond length is the largest (214 pm), the electronegativity of Iodine is quite low, leading to a small charge separation. This results in the lowest dipole moment in the series: 1.636 D. This polarity influences physical properties like boiling points and solubility in organic solvents.",
+   "formula": "\\mu = q \\times d",
+   "example": "For Methyl Iodide, the observed dipole moment is 1.636 D. If we compare it to Methyl Chloride (1.860 D), we see that μ does not follow the electronegativity trend (F > Cl > Br > I) perfectly because of the d factor. Check: 1.636 D is lower than 1.860 D.",
+   "shortcut": "Dipole moment order: CH₃Cl > CH₃F > CH₃Br > CH₃I. Note that Cl exceeds F because of the longer bond length.",
+   "insight": "Dipole moment is a tug-of-war. Even if Iodine is far away (long d), it doesn't pull the electrons hard enough (low q), so the overall 'twist' is small.",
+   "trap": "Expecting CH₃–F to have the highest dipole moment based solely on electronegativity; CH₃–Cl is actually the highest.",
+   "ncert": "NCERT Chemistry XII, 6.3 Nature of C–X Bond",
+   "figure": {
+    "key": "kit/cf1443215fa44a0e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Dipole Moment of CH₃–I is 1.636 Debye",
+      "μ = q × d"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-chem12-hah-v3-205",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subtopic_id": "jee-chem-12-haloalkanes-and-haloarenes-s02",
+   "title": "Naming neo-Pentyl bromide: 1-Bromo-2,2-dimethylpropane",
+   "gist": "Neo-pentyl bromide is the common name for the alkyl halide where a bromine atom is attached to the primary carbon of a neo-pentyl group.",
+   "core": "In common nomenclature, the prefix 'neo-' is used when a central carbon atom is bonded to four other carbon atoms, one of which is the point of attachment for the functional group. For (CH₃)₃CCH₂Br, the carbon chain is branched at the second position. To derive the IUPAC name, identify the longest continuous carbon chain containing the halogen; here it is a three-carbon propane chain. Numbering starts from the carbon bonded to bromine to give the substituent the lowest locant. Thus, we have two methyl groups at C2 and bromine at C1, leading to 1-Bromo-2,2-dimethylpropane. This specific isomer is a primary alkyl halide because the halogen-bearing carbon is connected to only one other carbon atom.",
+   "example": "For (CH₃)₃CCH₂Br: Longest chain = 3 carbons (propane). Substituents: Br at C1, CH₃ at C2, CH₃ at C2. Name = 1-Bromo + 2,2-dimethyl + propane. Check: Total 5 carbons and 1 bromine matches molecular formula C₅H₁₁Br.",
+   "shortcut": "'Neo' implies a quaternary carbon (a carbon attached to 4 others) adjacent to the CH₂ group holding the halogen.",
+   "insight": "Think of 'neo-pentyl' as a cross-shaped pentane skeleton where the halogen is hanging off one of the 'arms'.",
+   "trap": "Counting the central carbon as part of the main chain and naming it as a butane derivative instead of a propane derivative.",
+   "ncert": "NCERT Chemistry XII, 6.2 Nomenclature",
+   "figure": {
+    "key": "kit/070e2646f4919fac.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Naming neo-Pentyl bromide: 1-Bromo-2,2-dimethylpropane",
+      "the prefix 'neo-' is used"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-chem12-hah-v3-203": {
+   "family": "flow",
+   "steps": [
+    "C–Cl Bond Enthalpy in Methyl Chloride is 351 kJ/mol",
+    "Enthalpy: C-F > C-Cl > C-Br > C-I"
+   ]
+  },
+  "wc-chem12-hah-v3-204": {
+   "family": "flow",
+   "steps": [
+    "Dipole Moment of CH₃–I is 1.636 Debye",
+    "μ = q × d"
+   ]
+  },
+  "wc-chem12-hah-v3-205": {
+   "family": "flow",
+   "steps": [
+    "Naming neo-Pentyl bromide: 1-Bromo-2,2-dimethylpropane",
+    "the prefix 'neo-' is used"
+   ]
+  }
+ }
+}

@@ -3992,17 +3992,54 @@
    ]
   },
   "wc-math12-raf-v3-025": {
-   "family": "flow",
-   "steps": [
-    "Domain of a Relation: The Set of 'From' Elements",
-    "Dom(R) = a : (a, b) ∈ R"
-   ]
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    "x",
+    "y"
+   ],
+   "pairs": [
+    [
+     1,
+     "x"
+    ],
+    [
+     2,
+     "x"
+    ]
+   ],
+   "note": "Domain of a Relation: The Set of 'From'",
+   "seed": 93
   },
   "wc-math12-raf-v3-026": {
-   "family": "flow",
-   "steps": [
-    "Range of a Relation: The Set of 'To' Elements",
-    "Range(R) = b : (a, b) ∈ R"
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    5,
+    10,
+    15
+   ],
+   "pairs": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     5
+    ]
    ]
   },
   "wc-math12-raf-v3-027": {
@@ -4505,13 +4542,25 @@
    "caption": "The 'last-in, first-out' logic of inverse composition"
   },
   "wc-math12-raf-v3-063": {
-   "family": "cycle",
-   "nodes": [
-    "f",
-    "f⁻¹",
-    "(f⁻¹)⁻¹"
+   "family": "mapping",
+   "A": [
+    "x",
+    "f(x)"
    ],
-   "caption": "Circular relationship: double inverse returns original"
+   "B": [
+    "f(x)",
+    "x"
+   ],
+   "pairs": [
+    [
+     "x",
+     "f(x)"
+    ],
+    [
+     "f(x)",
+     "x"
+    ]
+   ]
   },
   "wc-math12-raf-v3-064": {
    "family": "mapping",
@@ -4562,11 +4611,15 @@
    ]
   },
   "wc-math12-raf-v3-068": {
-   "family": "flow",
-   "steps": [
-    "Inverse of a Reciprocal Linear Function",
-    "f⁻¹(x) = (-dx + b)/(cx - a)",
-    "function is invertible provided the determinant ad - bc ≠ 0"
+   "family": "fplot",
+   "f": [
+    "(2*x+3)/(4*x+5)",
+    "(-5*x+3)/(4*x-2)",
+    "x"
+   ],
+   "x": [
+    -4,
+    4
    ]
   },
   "wc-math12-raf-v3-069": {
@@ -4617,10 +4670,13 @@
    ]
   },
   "wc-math12-raf-v3-076": {
-   "family": "flow",
-   "steps": [
-    "Composition with Even Functions: =",
-    "(g ° f)(-x) = g(f(-x)) = g(f(x))"
+   "family": "fplot",
+   "f": [
+    "sin(x**2)+5"
+   ],
+   "x": [
+    -3,
+    3
    ]
   },
   "wc-math12-raf-v3-077": {
@@ -4630,6 +4686,160 @@
     "N = n!",
     "result fails for infinite sets"
    ]
+  },
+  "wc-math12-raf-v3-082": {
+   "family": "fplot",
+   "f": [
+    "x**2",
+    "x**3"
+   ],
+   "x": [
+    0,
+    4
+   ]
+  },
+  "wc-math12-raf-v3-090": {
+   "family": "mapping",
+   "A": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "B": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "..."
+   ],
+   "pairs": [
+    [
+     "S1",
+     "1"
+    ],
+    [
+     "S2",
+     "2"
+    ],
+    [
+     "S3",
+     "3"
+    ]
+   ]
+  },
+  "wc-math12-raf-v3-094": {
+   "family": "fplot",
+   "f": "(x-2)/(x-3)",
+   "x": [
+    0,
+    5
+   ]
+  },
+  "wc-math12-raf-v3-105": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "B": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "pairs": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     3
+    ]
+   ]
+  },
+  "wc-math12-raf-v3-121": {
+   "family": "mapping",
+   "A": [
+    -2,
+    2
+   ],
+   "B": [
+    4
+   ],
+   "pairs": [
+    [
+     -2,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  "wc-math12-raf-v3-127": {
+   "family": "fplot",
+   "f": "(x-2)/(x-3)",
+   "x": [
+    -2,
+    8
+   ]
+  },
+  "wc-math12-raf-v3-128": {
+   "family": "fplot",
+   "f": "x**4",
+   "x": [
+    -3,
+    3
+   ]
+  },
+  "wc-math12-raf-v3-104": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "B": [
+    1,
+    2,
+    3
+   ],
+   "pairs": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [],
+  "unresolved": {},
+  "stopped": null
  }
 }

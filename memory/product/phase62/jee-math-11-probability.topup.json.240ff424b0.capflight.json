@@ -1,0 +1,51 @@
+{
+"specs": {
+"Probability assignments are consistent only if P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B).": {
+"family": "venn2",
+"op": "intersection",
+"nA": 30,
+"nB": 25,
+"nAB": 10,
+"nU": 50,
+"caption": "Consistency: P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B)"
+},
+"The probability of event 'A or B' is P(A) + P(B) – P(A and B).": {
+"family": "venn2",
+"op": "union",
+"nA": 20,
+"nB": 15,
+"nAB": 5,
+"nU": 50,
+"caption": "Addition rule: P(A or B) = P(A) + P(B) - P(A and B)"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 4,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 13,
+"template_coverage_after": 0.154
+},
+"why": {},
+"figplan": {
+"In two coin tosses, P('same result') = P(HH) + P(TT) = 1/4 + 9/28 = 4/7.": "concept",
+"A ∪ B is the union of three mutually exclusive sets: (A–B), (A ∩ B), and (B–A).": "venn2",
+"For any event A, the relations A ∩ A′ = φ and A ∪ A′ = S hold.": "concept",
+"The probability of the complement is P(A′) = P(not A) = 1 – P(A).": "concept",
+"For a bag with 9 discs (4R, 3B, 2Y), probabilities are 4/9, 3/9, and 2/9.": "photo:colored discs",
+"A sample space S can be represented as a set of elementary outcomes {ω1, ..., ω7}.": "concept",
+"Probability assignments are consistent only if P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B).": "venn2",
+"Validate probability tables using the addition rule: P(A ∪ B) = P(A) + P(B) – P(A ∩ B).": "concept",
+"Rearrange the addition theorem to find unknown intersections: P(A ∩ B) = P(A) + P(B) – P(A ∪ B).": "concept",
+"P(A ∪ B ∪ C) = ΣP(A) – ΣP(A ∩ B) + P(A ∩ B ∩ C).": "concept",
+"The distributive property of events: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).": "concept",
+"The probability of event 'A or B' is P(A) + P(B) – P(A and B).": "venn2",
+"The probability of the non-occurrence of A is P(not A) = 1 – P(A).": "venn",
+"Dutchman Christian Huygens (1629–1665) was a pioneer who significantly contributed to early probability theory.": "photo:Christian Huygens",
+"Pierre Laplace and A. A. Markov made outstanding historical contributions to the development of probability.": "photo:Pierre-Simon Laplace",
+"In two coin tosses, the event 'tails > 2' is impossible; its corresponding subset is φ.": "tree",
+"The complement A′ = {ω : ω ∈ S and ω ∉ A}, equivalent to S – A.": "venn",
+"Events 'sum < 4' and 'sum > 11' are mutually exclusive because their intersection is φ.": "graph"
+}
+}

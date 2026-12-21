@@ -1,0 +1,166 @@
+{
+"specs": {
+"Aniline is converted to chlorobenzene via diazonium salts by treatment with NaNO2/HCl then CuCl.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1"
+],
+"products": [
+"Clc1ccccc1"
+],
+"conditions": "1. NaNO2, HCl, 273K; 2. CuCl",
+"caption": "Conversion of Aniline to Chlorobenzene (Sandmeyer Reaction)"
+},
+"Monochlorination of 2-methylbutane yields 1-chloro-2-methylbutane, 2-chloro-3-methylbutane, 2-chloro-2-methylbutane, and 1-chloro-3-methylbutane.": {
+"family": "scheme",
+"reactants": [
+"CCC(C)C"
+],
+"products": [
+"CC(C)CCl",
+"CC(Cl)C(C)C",
+"CCC(C)(Cl)C",
+"ClCCC(C)C"
+],
+"conditions": "Cl2, hv",
+"caption": "Free Radical Monochlorination of 2-methylbutane"
+},
+"(CH3)3CCH2Br is 1-Bromo-2,2-dimethylpropane and is classified as a primary (1°) alkyl halide.": {
+"family": "skeletal",
+"smiles": "CC(C)(C)CBr",
+"name": "1-Bromo-2,2-dimethylpropane",
+"caption": "Structure of Neopentyl bromide (Primary alkyl halide)"
+},
+"According to Table 6.2, the CH3–F bond has a dipole moment of 1.847 Debye.": {
+"family": "graph",
+"x": {
+"label": "Compound",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Dipole Moment μ (D)",
+"min": 0,
+"max": 2
+},
+"bars": [
+{
+"x": 1,
+"y": 1.847,
+"label": "CH3-F"
+}
+],
+"caption": "Dipole Moment of Fluoromethane (1.847 Debye)"
+},
+"According to Table 6.2, the CH3–Cl bond has a bond length of 178 pm.": {
+"family": "graph",
+"x": {
+"label": "Compound",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Bond Length (pm)",
+"min": 0,
+"max": 200
+},
+"bars": [
+{
+"x": 1,
+"y": 178,
+"label": "CH3-Cl"
+}
+],
+"caption": "C-Cl Bond Length in Chloromethane (178 pm)"
+},
+"CH3CH2CH(Cl)CH3 is common named sec-Butyl chloride and IUPAC named 2-Chlorobutane.": {
+"family": "skeletal",
+"smiles": "CCC(Cl)C",
+"name": "2-Chlorobutane",
+"caption": "Structure of sec-Butyl chloride (2-Chlorobutane)"
+},
+"CH3CH2CH2F is common named n-Propyl fluoride and IUPAC named 1-Fluoropropane.": {
+"family": "skeletal",
+"smiles": "CCCF",
+"name": "1-Fluoropropane",
+"caption": "Structure of n-Propyl fluoride (1-Fluoropropane)"
+},
+"o-Chlorotoluene is IUPAC named 1-Chloro-2-methylbenzene or 2-Chlorotoluene.": {
+"family": "skeletal",
+"smiles": "Cc1ccccc1Cl",
+"name": "1-Chloro-2-methylbenzene",
+"caption": "Structure of o-Chlorotoluene"
+},
+"CH3CH2CH2CH(Br)CH3 is 2-Bromopentane and is classified as a secondary (2°) bromide.": {
+"family": "skeletal",
+"smiles": "CCCC(Br)C",
+"name": "2-Bromopentane",
+"caption": "Structure of 2-Bromopentane (Secondary bromide)"
+},
+"Prefixes o-, m-, p- are used in the common system for dihalogen derivatives of benzene.": {
+"family": "skeletal",
+"smiles": "Clc1cccc(Cl)c1",
+"name": "1,3-Dichlorobenzene",
+"caption": "Structure of m-Dichlorobenzene"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 15,
+"code_ok": 14,
+"judged_ok": 10,
+"ideas": 22,
+"template_coverage_after": 0.455
+},
+"why": {
+"SN1 reactivity of bromobutanes: CH3CH2Br < (CH3)2CHCH2Br < CH3CH2CH(Br)CH3 < (CH3)3CBr.": "Incorrect trend and labels for bromobutane SN1 reactivity.",
+"SN1 reactivity: C6H5C(CH3)(C6H5)Br > C6H5CH(C6H5)Br > C6H5CH(CH3)Br > C6H5CH2Br.": "Labels show generic carbocation stability instead of benzylic derivatives.",
+"Benzyl chloride is IUPAC named Chlorophenylmethane.": "IUPAC name is chlorophenylmethane, but structure shows benzyl chloride (phenylchloromethane).",
+"Classification 6.1.2 includes compounds with sp3 C—X bonds, including alkyl, allylic, and benzylic halides.": "Shows inductive effect instead of sp3 C-X bond classification."
+},
+"figplan": {
+"Aniline is converted to chlorobenzene via diazonium salts by treatment with NaNO2/HCl then CuCl.": "scheme",
+"Benzene is converted to diphenyl by halogenation to chlorobenzene followed by the Fittig reaction.": "scheme",
+"The density of n-propyl iodide (n-C3H7I) is 1.747 g/mL.": "concept",
+"SN1 reactivity of bromobutanes: CH3CH2Br < (CH3)2CHCH2Br < CH3CH2CH(Br)CH3 < (CH3)3CBr.": "concept",
+"SN2 reactivity of bromobutanes: CH3CH2Br > (CH3)2CHCH2Br > CH3CH2CH(Br)CH3 > (CH3)3CBr.": "orderbar",
+"SN1 reactivity: C6H5C(CH3)(C6H5)Br > C6H5CH(C6H5)Br > C6H5CH(CH3)Br > C6H5CH2Br.": "concept",
+"Paul Sabatier made significant advances in the field of nickel catalysed hydrogenation of organic compounds.": "photo:Paul Sabatier",
+"High levels of methylene chloride cause dizziness, nausea, and tingling or numbness in fingers and toes.": "concept",
+"Ether is used as a safer, less toxic anaesthetic replacement for chloroform in surgery.": "photo:ether bottle",
+"Boiling point order for isomeric and homologous halides: Isopropyl chloride < 1-Chloropropane < 1-Chlorobutane.": "concept",
+"Monochlorination of 2-methylbutane yields 1-chloro-2-methylbutane, 2-chloro-3-methylbutane, 2-chloro-2-methylbutane, and 1-chloro-3-methylbutane.": "scheme",
+"(CH3)2CHCHBrCH3 is 2-Bromo-3-methylbutane and is classified as a secondary (2°) alkyl halide.": "skeletal",
+"(CH3)2CBrCH2CH3 is 2-Bromo-2-methylbutane and is classified as a tertiary (3°) alkyl halide.": "skeletal",
+"CH3CH2CH(CH3)CH2Br is 1-Bromo-2-methylbutane and is classified as a primary (1°) alkyl halide.": "skeletal",
+"(CH3)3CCH2Br is 1-Bromo-2,2-dimethylpropane and is classified as a primary (1°) alkyl halide.": "skeletal",
+"According to Table 6.2, the CH3–F bond has a dipole moment of 1.847 Debye.": "graph",
+"According to Table 6.2, the CH3–Cl bond has a bond length of 178 pm.": "graph",
+"According to Table 6.2, the CH3–Cl bond has a bond enthalpy of 351 kJ/mol.": "energy",
+"According to Table 6.2, the CH3–Br bond has a bond length of 193 pm.": "graph",
+"According to Table 6.2, the CH3–Br bond has a bond enthalpy of 293 kJ/mol.": "energy",
+"According to Table 6.2, the CH3–Br bond has a dipole moment of 1.830 Debye.": "graph",
+"According to Table 6.2, the CH3–I bond has a bond length of 214 pm.": "graph",
+"According to Table 6.2, the CH3–I bond has a bond enthalpy of 234 kJ/mol.": "energy",
+"According to Table 6.2, the CH3–I bond has a dipole moment of 1.636 Debye.": "graph",
+"Alkyl iodides (R—I) are obtained by heating alcohols with sodium/potassium iodide in 95% orthophosphoric acid.": "concept",
+"Phosphorus tribromide and triiodide are generated in situ by reacting red phosphorus with bromine or iodine.": "photo:red phosphorus",
+"CH3CH2CH(Cl)CH3 is common named sec-Butyl chloride and IUPAC named 2-Chlorobutane.": "skeletal",
+"(CH3)3CCH2Br is common named neo-Pentyl bromide and IUPAC named 1-Bromo-2,2-dimethylpropane.": "skeletal",
+"(CH3)3CBr is common named tert-Butyl bromide and IUPAC named 2-Bromo-2-methylpropane.": "skeletal",
+"CH2 = CHCl is common named Vinyl chloride and IUPAC named Chloroethene.": "skeletal",
+"CHBr3 is common named Bromoform and IUPAC named Tribromomethane.": "skeletal",
+"CH3CH2CH2F is common named n-Propyl fluoride and IUPAC named 1-Fluoropropane.": "skeletal",
+"o-Chlorotoluene is IUPAC named 1-Chloro-2-methylbenzene or 2-Chlorotoluene.": "skeletal",
+"Benzyl chloride is IUPAC named Chlorophenylmethane.": "concept",
+"CH3CH2CH2CH(Br)CH3 is 2-Bromopentane and is classified as a secondary (2°) bromide.": "skeletal",
+"CH3CH2CH(Br)CH2CH3 is 3-Bromopentane and is classified as a secondary (2°) bromide.": "skeletal",
+"Table 6.1 lists the Common and IUPAC names of some important Halides.": "concept",
+"Table 6.2 contains values for bond lengths, bond enthalpies, and dipole moments of halocompounds.": "concept",
+"Halogenated compounds are classified as mono, di, or polyhalogen based on the number of halogen atoms.": "concept",
+"Classification 6.1.2 includes compounds with sp3 C—X bonds, including alkyl, allylic, and benzylic halides.": "concept",
+"Common names and IUPAC names are identical for mono halogen substituted derivatives of benzene.": "skeletal",
+"Prefixes o-, m-, p- are used in the common system for dihalogen derivatives of benzene.": "skeletal",
+"Numerals 1,2; 1,3 and 1,4 are used in the IUPAC system for dihalogen benzene derivatives.": "skeletal"
+}
+}

@@ -33,11 +33,22 @@ TOPICS = [
       "label": "NCERT Biology Lab Manual (XI), Exercise 11 · NCERT (pre-2023 edition) 5.11", "src": "NCERT Biology Lab Manual, Exp 11"}),
 ]
 
+# root (20 Dec): source-conflict rule - the Lab Manual (kelm309, Ex 11) reverses the ovary-position examples; the textbook (kebo105 5.6:
+# "superior, e.g., mustard, china rose and brinjal" / "inferior as in ... guava and cucumber, and the ray florets of sunflower") outranks it.
+CONFLICTS = {"kelm309": [
+    ("Epigynous: Position of ovary inferior to other floral parts.\ne.g., mustard, China rose.",
+     "Epigynous: Position of ovary inferior to other floral parts.\ne.g., guava, cucumber, ray florets of sunflower (NCERT textbook 5.6)."),
+    ("Hypogynous: Position of ovary superior to other floral parts\ne.g., sunflower.",
+     "Hypogynous: Position of ovary superior to other floral parts\ne.g., mustard, China rose, brinjal (NCERT textbook 5.6)."),
+]}
+
 
 def old_text(pdf: str, sha: str, secs: list) -> str:
     raw = open(f"{OLD}/{pdf}.pdf", "rb").read()
     assert hashlib.sha256(raw).hexdigest()[:16] == sha, f"{pdf}: not the pinned pre-2023 PDF"
     t = open(f"{OLD}/{pdf}.txt").read()
+    for bad, good in CONFLICTS.get(pdf, ()):  # root (20 Dec): the textbook outranks the Lab Manual
+        t = t.replace(bad, good)
     out = []
     for sec in secs:
         if isinstance(sec, tuple):  # (number, start heading, end heading): a layout that prints the number apart from its heading

@@ -1,0 +1,222 @@
+{
+"specs": {
+"Ytterbium (Z=70): Ln [Xe]4f¹⁴6s², Ln²⁺ 4f¹⁴, Ln³⁺ 4f¹³; atomic radius 173 pm, ionic 86 pm.": {
+"family": "lanthanoid",
+"caption": "Ionic radii of Lanthanoids (La3+ to Lu3+)"
+},
+"Lutetium (Z=71): Ln [Xe]4f¹⁴5d¹6s²; its most stable ion Lu³⁺ achieves a full 4f¹⁴ configuration.": {
+"family": "lanthanoid",
+"caption": "Ionic radii of Lanthanoids (La3+ to Lu3+)"
+},
+"Figure 4.5 plots ionic radii for Ln³⁺ and specific states like Eu²⁺, Yb²⁺, and Ce⁴⁺.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number (Z)",
+"min": 57,
+"max": 72
+},
+"y": {
+"label": "Radius (pm)",
+"min": 80,
+"max": 130
+},
+"curves": [
+{
+"fn": "103 - 1.28*(x-57)",
+"label": "Ln3+ radii"
+}
+],
+"points": [
+{
+"x": 63,
+"y": 117,
+"label": "Eu2+"
+},
+{
+"x": 70,
+"y": 102,
+"label": "Yb2+"
+}
+],
+"caption": "Ionic radii of lanthanoids and select M2+ ions"
+},
+"Iron: Density is 7.8 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 416 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "ΔaH° (kJ/mol)",
+"min": 0,
+"max": 500
+},
+"bars": [
+{
+"x": 1,
+"y": 416,
+"label": "Iron"
+}
+],
+"caption": "Fe: ΔaH° = 416 kJ/mol, Density = 7.8 g/cm3"
+},
+"Nickel: Density is 8.9 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 430 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "ΔaH° (kJ/mol)",
+"min": 0,
+"max": 500
+},
+"bars": [
+{
+"x": 1,
+"y": 430,
+"label": "Nickel"
+}
+],
+"caption": "Ni: ΔaH° = 430 kJ/mol, Density = 8.9 g/cm3"
+},
+"3d ionization enthalpies increase only slightly along the series due to shielding by (n-1)d electrons.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 21,
+"max": 30
+},
+"y": {
+"label": "IE1 (kJ/mol)",
+"min": 600,
+"max": 1000
+},
+"curves": [
+{
+"fn": "631 + 32*(x-21)",
+"label": "IE1 Trend"
+}
+],
+"caption": "First ionisation enthalpies of 3d series elements"
+},
+"Both Mn²⁺ and Fe³⁺ ions possess the stable half-filled 3d⁵ electronic configuration.": {
+"family": "boxes",
+"Z": 25,
+"caption": "Manganese (Z=25) electronic configuration"
+},
+"Hund's rule: Lowest energy state has maximum possible single occupancy and parallel spins.": {
+"family": "boxes",
+"Z": 25,
+"caption": "Hund's rule: Maximum multiplicity in Mn (Z=25)"
+},
+"Zinc's second ionisation enthalpy is low because it results in a stable d¹⁰ configuration.": {
+"family": "dconfig",
+"element": "Zn",
+"charge": 2,
+"caption": "Stable d10 configuration of Zn2+ ion"
+},
+"Zinc has the lowest enthalpy of atomisation in the Sc to Zn series (126 kJ mol⁻¹).": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 21,
+"max": 31
+},
+"y": {
+"label": "ΔaH° (kJ/mol)",
+"min": 0,
+"max": 600
+},
+"curves": [
+{
+"fn": "450 - 10*(x-21)",
+"label": "Trend"
+}
+],
+"points": [
+{
+"x": 30,
+"y": 126,
+"label": "Zn"
+}
+],
+"caption": "Enthalpy of atomisation: Zinc at the 3d series minimum"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 14,
+"code_ok": 14,
+"judged_ok": 10,
+"ideas": 26,
+"template_coverage_after": 0.385
+},
+"why": {
+"The steady increase in second ionisation enthalpy breaks at Manganese due to stable d⁵ ion formation.": "IE2 dip occurs at Zn/Cr due to half-filled/fully-filled stability, not Mn."
+},
+"figplan": {
+"The standard electrode potential (E°) for the Mn²⁺/Mn couple is –1.18 V.": "concept",
+"The standard electrode potential (E°) for the Fe²⁺/Fe couple is –0.44 V.": "concept",
+"The ions Ti³⁺, V³⁺, Mn²⁺, Fe³⁺, and Co²⁺ appear colored in aqueous solution due to d-d transitions.": "photo:colored solutions",
+"The oxidation of Fe²⁺ to Fe³⁺ involves a transition from a d⁶ to a stable d⁵ configuration.": "concept",
+"The magnetic moment of K₄[Mn(CN)₆] is 2.2 BM, indicating a low-spin d⁵ complex.": "magmoment",
+"The magnetic moment of [Fe(H₂O)₆]²⁺ is 5.3 BM, indicating a high-spin d⁶ complex.": "magmoment",
+"The magnetic moment of K₂[MnCl₄] is 5.9 BM, consistent with five unpaired electrons (d⁵).": "magmoment",
+"Actinoid contraction is greater than lanthanoid contraction because 5f electrons provide poorer nuclear shielding than 4f.": "concept",
+"Ce⁴⁺ is a strong oxidant (E° = +1.74 V) and is used as a good analytical reagent.": "graph",
+"Eu²⁺ formation is favored because its f⁷ electronic configuration provides extra stability from a half-filled subshell.": "concept",
+"Ytterbium (Z=70): Ln [Xe]4f¹⁴6s², Ln²⁺ 4f¹⁴, Ln³⁺ 4f¹³; atomic radius 173 pm, ionic 86 pm.": "lanthanoid",
+"Lutetium (Z=71): Ln [Xe]4f¹⁴5d¹6s²; its most stable ion Lu³⁺ achieves a full 4f¹⁴ configuration.": "lanthanoid",
+"In acidic solution, Manganese(VI) disproportionates: 3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H2O.": "concept",
+"Higher oxides Mn₂O₇ and CrO₃ react with water to form HMnO₄ and H₂CrO₄/H₂Cr₂O₇ respectively.": "concept",
+"Sodium chromate synthesis: 4FeCr₂O₄ + 8Na₂CO₃ + 7O₂ → 8Na₂CrO₄ + 2Fe₂O₃ + 8CO₂.": "concept",
+"In acidic medium, 2 moles of permanganate react with 5 moles of H₂S to produce 5S.": "oxidant",
+"Potassium permanganate is industrially used for bleaching wool, cotton, silk, and other textile fibres.": "photo:bleached silk",
+"Figure 4.5 plots ionic radii for Ln³⁺ and specific states like Eu²⁺, Yb²⁺, and Ce⁴⁺.": "graph",
+"Chromium (Cr) forms a body-centred cubic (bcc) lattice structure.": "concept",
+"Nickel (Ni) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Copper (Cu) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Yttrium (Y) forms a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Zirconium (Zr) is hcp at room temperature but transforms to bcc at high temperatures.": "concept",
+"Niobium (Nb) forms a body-centred cubic (bcc) lattice structure.": "concept",
+"Molybdenum (Mo) forms a body-centred cubic (bcc) lattice structure.": "concept",
+"Technetium (Tc) forms a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Ruthenium (Ru) forms a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Rhodium (Rh) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Palladium (Pd) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Silver (Ag) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Cadmium (Cd) forms a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Lanthanum (La) forms a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Hafnium (Hf) is hcp at room temperature but transforms to bcc at high temperatures.": "concept",
+"Tantalum (Ta) forms a body-centred cubic (bcc) lattice structure.": "concept",
+"Tungsten (W) forms a body-centred cubic (bcc) lattice structure.": "concept",
+"Rhenium (Re) forms a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Osmium (Os) forms a hexagonal close-packed (hcp) lattice structure.": "concept",
+"Iridium (Ir) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Platinum (Pt) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Gold (Au) forms a cubic close-packed (ccp) lattice structure.": "concept",
+"Titanium: Density is 4.1 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 473 kJ mol⁻¹.": "graph",
+"Vanadium: Density is 6.07 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 515 kJ mol⁻¹.": "graph",
+"Chromium: Density is 7.19 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 397 kJ mol⁻¹.": "concept",
+"Iron: Density is 7.8 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 416 kJ mol⁻¹.": "graph",
+"Nickel: Density is 8.9 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 430 kJ mol⁻¹.": "graph",
+"Copper: Density is 8.9 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 339 kJ mol⁻¹.": "graph",
+"Zinc: Density is 7.1 g cm⁻³ and enthalpy of atomisation (ΔaH°) is 126 kJ mol⁻¹.": "graph",
+"Removing a 4s electron shifts 3d orbitals to lower energy than the 4s orbital in 3d series.": "concept",
+"3d ionization enthalpies increase only slightly along the series due to shielding by (n-1)d electrons.": "graph",
+"The steady increase in second ionisation enthalpy breaks at Manganese due to stable d⁵ ion formation.": "concept",
+"Both Mn²⁺ and Fe³⁺ ions possess the stable half-filled 3d⁵ electronic configuration.": "boxes",
+"Exchange energy is proportional to the possible pairs of parallel spins in degenerate orbitals.": "concept",
+"Hund's rule: Lowest energy state has maximum possible single occupancy and parallel spins.": "boxes",
+"The ionisation of a d⁶ configuration (like Fe⁺ to Fe²⁺) involves no loss of exchange energy.": "concept",
+"Mn⁺ (3d⁵4s¹) has a lower ionisation enthalpy than Cr⁺ (3d⁵) due to exchange energy stability.": "concept",
+"Forming M²⁺ ions requires energy for ΔaH° plus the sum of first and second ionisation enthalpies.": "concept",
+"Zinc's second ionisation enthalpy is low because it results in a stable d¹⁰ configuration.": "dconfig",
+"Zinc has the lowest enthalpy of atomisation in the Sc to Zn series (126 kJ mol⁻¹).": "graph",
+"Titanium oxidation states: +2, +3, and +4 (most stable/bold).": "concept",
+"Vanadium oxidation states: +2, +3, +4, and +5 (most stable/bold).": "concept"
+}
+}

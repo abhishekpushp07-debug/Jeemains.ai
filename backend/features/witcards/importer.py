@@ -137,6 +137,8 @@ def shrink_svg(svg: str) -> tuple[str, dict]:
     svg = re.sub(r'\s(?:data-[\w-]+|xmlns:xlink|role|focusable|style)="[^"]*"', "", svg)
     svg = re.sub(r'\s(?:stroke-width="0"|stroke="currentColor")', "", svg)
     svg = _NUM.sub(lambda m: f"{float(m.group()):.1f}".rstrip("0").rstrip("."), svg)
+    from features.witcards.engine.glyph78 import replace_text_glyphs  # root (20 Dec): ⚥ ♂ ♀ as drawn paths, never a system font
+    svg = replace_text_glyphs(svg)
     return svg, {k: _NUM.sub(lambda m: f"{float(m.group()):.1f}", d) for k, d in glyphs.items()}
 
 
@@ -156,6 +158,11 @@ def import_cards(db_sync, cards: list[dict], replacing: set | None = None) -> di
     for c in cards:
         cid = c.get("id") or "(no id)"
         errs = check_card(c, idx)
+        from features.witcards.engine.textgate99 import ovary_conflict  # root (20 Dec): textbook outranks the Lab Manual (ovary position)
+        bad = [f for f in ("title", "gist", "core", "example", "insight", "trap", "shortcut") if ovary_conflict(str(c.get(f) or ""))]
+        if bad:
+            errs.append(f"source conflict in {', '.join(bad)}: Lab Manual Ex 11 reverses ovary position - NCERT textbook 5.6 has mustard / "
+                        "china rose superior (hypogynous) and sunflower ray florets inferior (epigynous)")
         key = (c.get("chapter_id"), _norm(c.get("title", "")))
         if cid in seen_ids or key in seen_titles:
             errs.append("duplicate within the file")

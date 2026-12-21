@@ -1,0 +1,83 @@
+{
+"specs": {
+"Invertible matrices example: A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]] satisfy AB=BA=I.": {
+"family": "matrix",
+"M": [
+[
+2,
+3
+],
+[
+1,
+2
+]
+],
+"caption": "Invertible matrix A = [[2, 3], [1, 2]]"
+},
+"In Example 25, calculated values for matrix D are a = -191, b = -110, c = 77, d = 44.": {
+"family": "matrix",
+"M": [
+[
+-191,
+-110
+],
+[
+77,
+44
+]
+],
+"caption": "Matrix D = [[-191, -110], [77, 44]]"
+}
+},
+"report": {
+"template_planned": 9,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 22,
+"template_coverage_after": 0.091
+},
+"why": {},
+"figplan": {
+"Invertible matrices example: A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]] satisfy AB=BA=I.": "matrix",
+"Proof of Theorem 3 uses the uniqueness property B = BI = B(AC) = (BA)C = IC = C.": "concept",
+"In Example 25, calculated values for matrix D are a = -191, b = -110, c = 77, d = 44.": "matrix",
+"If A and B are symmetric matrices, then AB - BA is a skew symmetric matrix.": "concept",
+"The matrix B'AB is symmetric if A is symmetric (and skew-symmetric if A is skew-symmetric).": "concept",
+"If a matrix A is both symmetric and skew symmetric, then A is a zero matrix.": "matrix",
+"If A is a square matrix such that A² = A, then (I + A)³ - 7A = I.": "concept",
+"Proof of Theorem 1 uses the sum property of transposes: (A + B)′ = A′ + B′.": "concept",
+"Proof of Theorem 1 uses the double transpose property: (A′)′ = A.": "concept",
+"The property (kA)′ = kA′ is used to prove 1/2(A + A′) is symmetric.": "concept",
+"In Example 22, matrix B is [[2, -2, -4], [-1, 3, 4], [1, -2, -3]].": "concept",
+"If A and B are symmetric matrices of same order, then AB - BA is a skew symmetric matrix.": "concept",
+"The transpose of matrix A = [aij]m × n is defined as A′ = [aji]n × m.": "concept",
+"For any matrix A of suitable order, the double transpose property (A′)′ = A holds true.": "concept",
+"For any matrices A and B of suitable orders, the sum property (A + B)′ = A′ + B′ holds.": "concept",
+"In Example 20, matrix A is [[3, 3, 2], [4, 2, 0]] of order 2 x 3.": "concept",
+"In Example 20, matrix B is [[2, -1, 2], [1, 2, 4]] of order 2 x 3.": "matrix",
+"In Example 21, matrix B is defined as a row matrix with elements [1, 3, -6].": "matrix",
+"Matrix addition A + B is not defined if orders differ (e.g., 2×2 and 2×3).": "concept",
+"The (i, k)th element cik of product AB is the sum Σ aij bjk for j=1 to n.": "concept",
+"Matrix A in Example 18 is [[1, 2, 3], [3, -2, 1], [4, 2, 1]].": "concept",
+"Example 16 uses specific matrices A, B, C to demonstrate the associative law (AB)C = A(BC).": "concept",
+"Example 17 uses specific matrices A, B, C to verify the distributive law (A + B)C = AC + BC.": "matrix",
+"In Exercise 19(b), the trust fund must obtain an annual total interest of ₹ 2000.": "photo:interest calculation",
+"For the product PY + WY to be defined, restrictions are k = 3 and p = n.": "concept",
+"Symbolically, if two matrices A and B are equal, it is written as A = B.": "concept",
+"Matrices simplify complex mathematical operations and data organization compared to straightforward linear methods.": "concept",
+"In the provided example, matrix A contains 3 rows and 2 columns.": "concept",
+"In the provided example, matrix C contains 2 rows and 3 columns.": "matrix",
+"Quadrilateral ABCD vertices: A (1, 0), B (3, 2), C (1, 3), and D (–1, 2).": "photo:rectilinear plot",
+"Matrix Y representing vertices of quadrilateral ABCD has dimensions 4 × 2.": "matrix",
+"Factory I employs 30 men workers and 25 women workers in the organizational matrix.": "concept",
+"Factory II employs 25 men workers and 31 women workers in the organizational matrix.": "graph",
+"Factory III employs 27 men workers and 26 women workers in the organizational matrix.": "graph",
+"In a 3×2 matrix with aij = 1/2 |i – 3j|, element a11 equals 1.": "concept",
+"In a 3×2 matrix with aij = 1/2 |i – 3j|, element a12 equals 5/2.": "matrix",
+"In a 3×2 matrix with aij = 1/2 |i – 3j|, element a21 equals 1/2.": "matrix",
+"In a 3×2 matrix with aij = 1/2 |i – 3j|, element a22 equals 2.": "matrix",
+"In a 3×2 matrix with aij = 1/2 |i – 3j|, element a31 equals 0.": "matrix",
+"In a 3×2 matrix with aij = 1/2 |i – 3j|, element a32 equals 3/2.": "matrix"
+}
+}

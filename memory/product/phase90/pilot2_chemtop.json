@@ -1,0 +1,501 @@
+{
+ "jee-chem-11-chemical-bonding-and-molecular-structure:top": {
+  "chapter": "jee-chem-11-chemical-bonding-and-molecular-structure",
+  "cards": 40,
+  "skipped_by_model": 0,
+  "traps": 0,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "He₂: Unstable (N_b = N_a) [this_anchor]: Specific example is better placed under its dedicated anchor",
+   "Odd e⁻: Always paramagnetic [this_anchor]: Concept of paramagnetism belongs under the paramagnetism anchor",
+   "Bond Order ∝ 1/(Bond Length) [this_anchor]: General relationship, not specific to iodine bond",
+   "C=O length: 121 pm [this_anchor]: Describes standard C=O, not CO2 specific bond",
+   "C≡O length: 110 pm [this_anchor]: Describes standard C triple bond O, not CO2 specific",
+   "2 < Bond Order < 3 [this_anchor]: Describes bond order, not bond length",
+   "μ = Q × r [this_anchor]: Formula for dipole moment, not specific to the Debye unit"
+  ],
+  "lint_examples": [
+   "Diamagnetic: label_tile",
+   "Diamagnetic: label_tile",
+   "Energy: 10−40 kJ/mol: ascii_subscript",
+   "Electrostatic dipole: label_tile",
+   "H linked to F, O, or N: label_tile",
+   "Two unpaired electrons: label_tile",
+   "Attracted to magnetic field: label_tile",
+   "ANCHOR AB₂E V-shape / Bent: ascii_minus",
+   "ΔH_diss: 151 kJ/mol: ascii_subscript",
+   "Identical symmetry: label_tile",
+   "Comparable energy: label_tile",
+   "Cross at positive end: label_tile",
+   "Head at negative end: label_tile",
+   "Vector representation: label_tile",
+   "Bent V-shape: label_tile"
+  ],
+  "verdicts": {
+   "wc-chem11-cbams-v3-069": {
+    "anchor": "ψ* = ψ_A − ψ_B",
+    "anchor_recognisable": true,
+    "facts": {
+     "Feature: Nodal plane": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Compact format correctly teaches property of the anchor"
+     },
+     "Effect: Destabilizes molecule": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Compact format correctly teaches effect of the anchor"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-073": {
+    "anchor": "B.O. = ½(N_b − N_a)",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. ∝ 1 / Bond Length": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states relationship taught by the formula"
+     },
+     "B.O. = 3: Triple bond": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly explains the physical meaning of B.O. = 3"
+     },
+     "Fractional B.O. is possible": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Valid teaching point about fractional bond orders"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-074": {
+    "anchor": "N_b > N_a ⇒ Stable",
+    "anchor_recognisable": true,
+    "facts": {
+     "N_b ≤ N_a: Unstable": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly provides the complement condition to the anchor"
+     },
+     "He₂: Unstable (N_b = N_a)": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "He₂ Stability",
+      "why": "Specific example is better placed under its dedicated anchor"
+     },
+     "Odd e⁻: Always paramagnetic": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "n > 0 ⇒ Paramagnetic",
+      "why": "Concept of paramagnetism belongs under the paramagnetism anchor"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-075": {
+    "anchor": "n > 0 ⇒ Paramagnetic",
+    "anchor_recognisable": true,
+    "facts": {
+     "n = 0: Diamagnetic": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the complementary condition to the anchor"
+     },
+     "O₂: Even but Paramagnetic": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a crucial example of the anchor's principle"
+     },
+     "N₂: Diamagnetic": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a classic example of diamagnetism"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-077": {
+    "anchor": "MO Order: Z ≤ 7",
+    "anchor_recognisable": true,
+    "facts": {
+     "E(π2p_x,y) < E(σ2p_z)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the specific orbital energy inequality"
+     },
+     "Cause: Significant s-p mixing": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the underlying cause of the anchor's order"
+     },
+     "Applies to: B₂, C₂, N₂": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Specifies the domain of applicability for the rule"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-079": {
+    "anchor": "Bond Order: H₂ vs He₂",
+    "anchor_recognisable": true,
+    "facts": {
+     "H₂: B.O. = 1": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly teaches part of the comparison in the anchor"
+     },
+     "He₂: B.O. = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly teaches part of the comparison in the anchor"
+     },
+     "He₂⁺: B.O. = 0.5": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Relevant additional species to contrast with He2"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-081": {
+    "anchor": "C₂ Bond Structure",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 2": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the bond order value clearly"
+     },
+     "Two π bonds, zero σ bonds": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Details the specific bond composition"
+     },
+     "Condition: Vapor phase": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the required physical state condition"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-082": {
+    "anchor": "N₂ Bond Order",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 3": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Gives the exact bond order"
+     },
+     "1 σ bond and 2 π bonds": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the orbital composition of the triple bond"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-091": {
+    "anchor": "He₂ Stability",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines the bond order indicating instability"
+     },
+     "Nb = 2, Na = 2": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Gives the exact electron distribution causing B.O. = 0"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-092": {
+    "anchor": "Be₂ Bond Order",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the bond order value"
+     },
+     "Nb = 4, Na = 4": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the electron counts that result in zero bond order"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-101": {
+    "anchor": "Orbital Conservation",
+    "anchor_recognisable": true,
+    "facts": {
+     "Number of MOs = Number of AOs": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the core conservation principle"
+     },
+     "BMO: additive overlap": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains how BMOs are formed"
+     },
+     "ABMO: higher energy": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the energy characteristic of ABMOs"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-143": {
+    "anchor": "Trigonal planar geometry",
+    "anchor_recognisable": true,
+    "facts": {
+     "θ = 120°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the specific bond angle"
+     },
+     "0 lone pairs": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the necessary condition for this geometry"
+     },
+     "Example: BF₃": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides a standard example"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-153": {
+    "anchor": "Iodine (I₂) bond",
+    "anchor_recognisable": true,
+    "facts": {
+     "Bond length: 267 pm": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the bond length"
+     },
+     "Valence shell: n = 5": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Relevant atomic property that explains the bond length"
+     },
+     "Bond Order ∝ 1/(Bond Length)": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond order",
+      "why": "General relationship, not specific to iodine bond"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-166": {
+    "anchor": "CO₂ bond length",
+    "anchor_recognisable": true,
+    "facts": {
+     "CO₂ length: 115 pm": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the specific bond length"
+     },
+     "C=O length: 121 pm": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond length",
+      "why": "Describes standard C=O, not CO2 specific bond"
+     },
+     "C≡O length: 110 pm": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond length",
+      "why": "Describes standard C triple bond O, not CO2 specific"
+     },
+     "2 < Bond Order < 3": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond order",
+      "why": "Describes bond order, not bond length"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-168": {
+    "anchor": "1 Debye (D)",
+    "anchor_recognisable": true,
+    "facts": {
+     "1 D = 3.33564 × 10⁻³⁰ C m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly provides the unit conversion"
+     },
+     "μ = Q × r": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": null,
+      "why": "Formula for dipole moment, not specific to the Debye unit"
+     },
+     "Typical range: 0 to 4 D": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the typical utility and scale of the unit"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-171": {
+    "anchor": "H₂O dipole moment",
+    "anchor_recognisable": true,
+    "facts": {
+     "Net μ: 1.85 D": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the net dipole moment"
+     },
+     "Bond angle: 104.5°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the structural cause for the dipole moment"
+     },
+     "6.17 × 10⁻³⁰ C m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the dipole moment value in SI units"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-172": {
+    "anchor": "μ comparison: NH₃ vs NF₃",
+    "anchor_recognisable": true,
+    "facts": {
+     "μ(NH₃) > μ(NF₃)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the primary comparison"
+     },
+     "NF₃: lp & bp oppose": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the physical reason for NF3's lower dipole"
+     },
+     "NH₃ value: 1.47 D": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides quantitative backing for the comparison"
+     }
+    }
+   }
+  },
+  "lint": {
+   "fact_label_tile": 12,
+   "fact_ascii_subscript": 2,
+   "anchor_ascii_minus": 1
+  },
+  "reject": {
+   "tile_fit": 6,
+   "under_2_after_gates": 4,
+   "anchor_fit": 2,
+   "quote_not_verbatim": 4,
+   "text_gate": 1,
+   "under_2_after_lint": 3,
+   "number_not_in_source": 2,
+   "verifier_this_anchor": 7,
+   "under_2_after_verify": 2,
+   "dup_fact_text": 1,
+   "under_2_after_dedup": 1
+  },
+  "drafted_sets": 17,
+  "verified_sets": 15,
+  "accepted_sets": 14,
+  "spent": 0.0,
+  "appended": 14,
+  "total_card_sets": 31
+ }
+}

@@ -1,0 +1,234 @@
+{
+"specs": {
+"Table E 16.1 records the variation of forward current (If) with forward voltage (Vf).": {
+"family": "graph",
+"x": {
+"label": "V_f (V)",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "I_f (mA)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "0.5*(exp(5*x)-1)",
+"label": "Silicon Diode"
+}
+],
+"caption": "Forward current If vs forward voltage Vf for Si diode"
+},
+"In the forward bias graph, forward voltage Vf is plotted along the positive x-axis.": {
+"family": "graph",
+"x": {
+"label": "V_f (V)",
+"min": 0,
+"max": 1.2
+},
+"y": {
+"label": "I_f (mA)",
+"min": 0,
+"max": 60
+},
+"curves": [
+{
+"fn": "0.2*(exp(5*x)-1)",
+"label": "Forward Bias"
+}
+],
+"caption": "Forward bias I-V graph showing Vf on the positive x-axis"
+},
+"Figure E 16.3 shows typical I-V characteristics for silicon diodes in forward and reverse bias.": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": -10,
+"max": 1.2
+},
+"y": {
+"label": "I (mA)",
+"min": -2,
+"max": 12
+},
+"curves": [
+{
+"fn": "0.1*(exp(4*x)-1)",
+"label": "I-V Char"
+}
+],
+"caption": "I-V characteristics of a diode in forward and reverse bias"
+},
+"Equation E 13.1 defines the geometric relationship for a prism as r + r′ = A.": {
+"family": "optics",
+"element": "prism",
+"i": 45,
+"n": 1.5,
+"caption": "Ray refraction in a prism showing r + r' = A"
+},
+"Incident rays P1 O1 to P3 O3 are drawn at angles from 35° to 60°.": {
+"family": "optics",
+"element": "prism",
+"i": 45,
+"n": 1.5,
+"caption": "Incident ray at 45 degrees on the first face of a prism"
+},
+"Figure E 13.2 shows refraction through a glass prism for various incident angles along XY.": {
+"family": "optics",
+"element": "prism",
+"i": 40,
+"n": 1.5,
+"caption": "Light ray path through a glass prism"
+},
+"If refraction angles between adjacent faces are unequal, then A + δ ≠ i + e.": {
+"family": "optics",
+"element": "prism",
+"i": 55,
+"n": 1.5,
+"caption": "Prism refraction for unequal internal angles"
+},
+"Angle of incidence must exceed 35° to prevent total internal reflection inside the prism.": {
+"family": "optics",
+"element": "prism",
+"i": 40,
+"n": 1.6,
+"caption": "Ray at 40 degrees incidence to avoid TIR in prism"
+},
+"Midpoints of parallel horizontal lines cutting the i – δ curve determine the curve's shape.": {
+"family": "graph",
+"x": {
+"label": "i (deg)",
+"min": 30,
+"max": 75
+},
+"y": {
+"label": "δ (deg)",
+"min": 35,
+"max": 60
+},
+"curves": [
+{
+"fn": "0.05*(x-48)**2 + 37",
+"label": "i-δ curve"
+}
+],
+"points": [
+{
+"x": 48,
+"y": 37,
+"label": "δ_m"
+}
+],
+"caption": "Variation of deviation angle δ with incidence angle i"
+},
+"If midpoints of horizontal i – δ curve cuts form a line, find its slope and intercepts.": {
+"family": "graph",
+"x": {
+"label": "i (deg)",
+"min": 30,
+"max": 75
+},
+"y": {
+"label": "δ (deg)",
+"min": 35,
+"max": 60
+},
+"curves": [
+{
+"fn": "0.05*(x-48)**2 + 37",
+"label": "i-δ curve"
+}
+],
+"points": [
+{
+"x": 48,
+"y": 42,
+"label": "M1"
+},
+{
+"x": 48,
+"y": 48,
+"label": "M2"
+},
+{
+"x": 48,
+"y": 54,
+"label": "M3"
+}
+],
+"caption": "Midpoints of horizontal chords on the i-δ curve"
+}
+},
+"report": {
+"template_planned": 18,
+"spec_written": 15,
+"code_ok": 12,
+"judged_ok": 10,
+"ideas": 49,
+"template_coverage_after": 0.204
+},
+"why": {},
+"figplan": {
+"Figure A 8.1 (a) labels a diode, a basic two-terminal semiconductor device.": "photo:semiconductor diode",
+"Figure A 8.1 (b) labels a Light Emitting Diode (LED) that emits light when conducting.": "photo:light emitting diode",
+"Figure A 8.1 (c) labels a transistor, which typically possesses three distinct terminals.": "photo:transistor",
+"Figure A 8.1 (d) labels an Integrated Circuit (IC), often appearing as a multi-terminal chip.": "photo:integrated circuit chip",
+"Figure A 8.1 (e) labels a resistor, used for limiting current in a circuit.": "photo:carbon resistor",
+"Table A 8.1 classifies devices by terminal count: two, three, or more than three terminals.": "concept",
+"Carbon resistors are commonly available in power ratings of 1/8, 1/2, 1, and 2 watts.": "photo:resistors different sizes",
+"Electrolytic capacitors are used for applications requiring medium capacitance values.": "photo:electrolytic capacitor",
+"A silver ring on some semiconductor junction diodes indicates the n-side (cathode) terminal.": "photo:diode silver ring",
+"The terminal located at the end opposite to the silver ring is the p-side (anode).": "concept",
+"In bullet-shaped diodes, the flat side identifies the p-side terminal.": "photo:bullet diode flat side",
+"In bullet-shaped diodes, the cylindrical side identifies the n-side terminal.": "concept",
+"Figure A 8.3 illustrates the physical shapes and terminal markings of various common diodes.": "photo:various diode types",
+"Table A 9.5 summarizes resistance value variations for identifying n-p-n and p-n-p transistors.": "concept",
+"Figure A 8.4 illustrates the arrangement and physical appearance of different transistor terminals.": "photo:transistor pins",
+"The microammeter used for Zener diode measurements has a range of 0-100 µA.": "photo:microammeter",
+"Protective resistance formula: RP = [(V – VZ) * VZ] / PZ to prevent diode damage.": "concept",
+"For IN 758 (10V VZ) with 15V supply, the required protective resistance is 125 Ω.": "concept",
+"Figure E 17.2 shows the circuit configuration for determining Zener diode characteristic curves.": "concept",
+"The experiment uses a p-n junction diode such as the OA-79 or 1N4007 model.": "photo:p-n junction diode",
+"The circuit apparatus includes a resistor rated at 3Ω and 1/2W for protection.": "photo:3 ohm resistor",
+"A variable power supply and a voltmeter both require a range of 0-12V.": "photo:dc power supply",
+"For forward bias measurements, the milliammeter should have a range of 0-200 mA.": "photo:milliammeter",
+"Figure E 16.1 illustrates the circuit diagram for forward biasing a p-n junction diode.": "concept",
+"Figure E 16.2 illustrates the circuit diagram for reverse biasing a p-n junction diode.": "circuit",
+"Table E 16.1 records the variation of forward current (If) with forward voltage (Vf).": "graph",
+"Table E 16.2 records the variation of reverse current (Ir) with reverse voltage (Vr).": "graph",
+"In the forward bias graph, forward voltage Vf is plotted along the positive x-axis.": "graph",
+"In the forward bias graph, the current I is plotted along the positive y-axis.": "graph",
+"Figure E 16.3 shows typical I-V characteristics for silicon diodes in forward and reverse bias.": "graph",
+"In the reverse bias graph, reverse voltage Vr is plotted along the negative x-axis.": "graph",
+"In the reverse bias graph, current in µA is plotted along the negative y-axis.": "graph",
+"Figure E 14.1 shows image I formation of point O within a glass slab.": "concept",
+"Apparent thickness is the distance between apparent bottom and top surface; 1 MSD = 1/20 cm.": "concept",
+"Real thickness (b) of the slab is calculated by subtracting reading a1 from a3.": "concept",
+"Refractive index n_ga is calculated using the ratio (a3 - a1) / (a3 - a2).": "concept",
+"The maximum Δn_ga value from two observation sets is reported as the experimental error.": "concept",
+"Move focusing screws in only one direction to prevent measurement errors from back-lash.": "photo:travelling microscope screw",
+"Do not alter the lens system focusing after the first reading (a1) for subsequent readings.": "photo:travelling microscope",
+"Thick layers of lycopodium powder cause errors by not representing the actual slab top.": "photo:lycopodium powder on glass",
+"Lifting a coin in water demonstrates the difference between real and apparent depths.": "photo:coin in water beaker",
+"A colourless slab becomes invisible when immersed in liquid of the same refractive index.": "photo:glass slab in liquid",
+"Refractive indices: n_flint > n_crown > n_water; flint glass causes the greatest apparent rise.": "concept",
+"Equation E 13.1 defines the geometric relationship for a prism as r + r′ = A.": "optics",
+"Incident rays P1 O1 to P3 O3 are drawn at angles from 35° to 60°.": "optics",
+"Figure E 13.2 shows refraction through a glass prism for various incident angles along XY.": "optics",
+"In Table E 13.1, Column 1 (Sl. No.) represents the specific observation number.": "concept",
+"If refraction angles between adjacent faces are unequal, then A + δ ≠ i + e.": "optics",
+"Angle of incidence must exceed 35° to prevent total internal reflection inside the prism.": "optics",
+"The formula i + e = A + δ is used to verify the consistency of experimental readings.": "concept",
+"Midpoints of parallel horizontal lines cutting the i – δ curve determine the curve's shape.": "graph",
+"If midpoints of horizontal i – δ curve cuts form a line, find its slope and intercepts.": "graph",
+"Apparatus: optical bench, two sharp pins, and a concave mirror (f < 20 cm).": "photo:optical bench setup",
+"Required tools: three uprights, index knitting needle, metre scale, and a spirit level.": "photo:optical bench uprights",
+"The principal axis passes through the mirror's pole and its centre of curvature.": "concept",
+"Principal focus is where rays parallel to the axis focus after mirror reflection.": "concept",
+"The pole P is defined as the geometrical centre of the mirror's surface.": "concept",
+"Index correction accounts for discrepancies between upright distance and actual pin-to-pole distance.": "concept",
+"The method of parallax is used to precisely locate the image of an object.": "photo:pin and image parallax",
+"No parallax exists when object and image appear to move together relative to the lens.": "photo:parallax alignment"
+}
+}

@@ -1,0 +1,3822 @@
+{
+ "at": "2026-12-21T05:24:57.952180+00:00",
+ "chapter": "jee-phy-11-mechanical-properties-of-fluids",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-mechanical-properties-of-fluids",
+  "cards": 78,
+  "clusters": 75,
+  "skipped_by_model": 2,
+  "traps": 7,
+  "traps_verified": 7,
+  "traps_unresolved": 7,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Unit: Pascal (Pa) [this_anchor]: Units belong to the physical quantity 'Pressure', not the formula.",
+   "1 atm ≈ 1.013 × 10⁵ Pa [this_anchor]: Unit conversions are better placed under the general concept 'Pressure'.",
+   "Same level: same pressure [this_anchor]: This is a principle of hydrostatics, not Pascal's Law.",
+   "Force acts at 2/3 H depth [correct/teaches]: Lacks condition: assumes rectangular wall from free surface.",
+   "Torque about base is F × H/3 [correct/teaches]: Lacks condition: only true for rectangle from free surface.",
+   "Steady flow: unique velocity [this_anchor]: Fact defines steady flow, not streamlines directly",
+   "v ∝ 1/A [teaches]: Pure algebraic rearrangement of the anchor formula",
+   "v ∝ 1/d² [teaches]: Pure substitution step using area of a circle",
+   "Forms swirling eddies [this_anchor/teaches]: Lacks required condition 'when exceeded'.",
+   "Increases energy loss [this_anchor/teaches]: Lacks required condition 'when exceeded'.",
+   "Faster v → Lower P [teaches]: Lacks condition 'if h is constant'.",
+   "Divide by ΔV [teaches]: Pure math/derivation instruction.",
+   "Force × Distance [teaches]: Bare label lacking comparative context.",
+   "Not 'hitting harder' [teaches]: Fragmented phrase lacking physical clarity.",
+   "ΔP = ρg(h₂ − h₁) [teaches]: Pure algebraic rearrangement of the anchor.",
+   "ΔP = P − Pa [teaches]: Merely defines a label for a term.",
+   "High v → Low P [this_anchor]: Fundamental Bernoulli principle, better placed under general Bernoulli anchor.",
+   "A₁v₁ = A₂v₂ [this_anchor]: Equation of continuity has its own anchor",
+   "vₜ ∝ a² [this_anchor]: This describes terminal velocity, which has its own anchor.",
+   "vₜ ∝ (ρ − σ) [this_anchor]: This describes terminal velocity, which has its own anchor.",
+   "S = 0 at critical T [this_anchor]: Unrelated to being an interfacial property",
+   "hρg = (2S cosθ)/r [teaches]: Pure algebraic rearrangement of anchor"
+  ],
+  "lint_examples": [
+   "Deform under external force: label_tile",
+   "Take shape of the vessel: label_tile",
+   "Independent of orientation: label_tile",
+   "Direction from surface: label_tile",
+   "SI Unit: kg/m³: ascii_subscript",
+   "RD < 1: Object floats: ascii_subscript",
+   "Assumes incompressible fluid: label_tile",
+   "Independent of shape: label_tile",
+   "Transmitted undiminished: label_tile",
+   "dP/dr = ρω²r: ascii_subscript",
+   "P drops at constriction: label_tile",
+   "KE → Heat: ascii_subscript",
+   "Strong adhesive forces: label_tile",
+   "SI unit: 1 Pa s = 1 Pl: ascii_subscript",
+   "Steady, laminar flow: label_tile",
+   "Double energy vs drop: label_tile",
+   "Minimizes surface area: label_tile",
+   "Large drops flatten: label_tile",
+   "Measured inside liquid: label_tile",
+   "Lowers surface tension: label_tile",
+   "Hydrophilic and Hydrophobic: label_tile",
+   "ANCHOR W = 4π R² S (n^(1/3) − 1): worked_calc"
+  ],
+  "lint": {
+   "fact_label_tile": 16,
+   "fact_ascii_subscript": 5,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "under_2_after_lint": 8,
+   "tile_fit": 6,
+   "under_2_after_gates": 3,
+   "quote_not_verbatim": 2,
+   "anchor_fit": 1,
+   "verifier_this_anchor": 11,
+   "under_2_after_verify": 11,
+   "verifier_correct": 2,
+   "verifier_teaches": 13,
+   "ambiguous_across_anchors": 2,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "card": 2,
+   "writer": 4,
+   "rf": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-mpof-v3-024",
+    "fact": "Force acts at 2/3 H depth",
+    "quote": "the centroid of this triangular pressure diagram lies at a depth of 2/3 H from the top",
+    "why": "Lacks condition: assumes rectangular wall from free surface."
+   },
+   {
+    "card": "wc-phy11-mpof-v3-024",
+    "fact": "Torque about base is F × H/3",
+    "quote": "the wall must be strongest at the bottom because the torque about the base is F × (H/3).",
+    "why": "Lacks condition: only true for rectangle from free surface."
+   }
+  ],
+  "cards_already_used": 0,
+  "drafted_sets": 54,
+  "traps_proposed": 8,
+  "verified_sets": 43,
+  "qa": 2,
+  "accepted_sets": 42,
+  "spent": 0.7175,
+  "ai_calls": 18,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-003",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Compressibility",
+    "level": 25,
+    "why": "Solids and liquids are nearly incompressible, while gases are highly compressible and change volume significantly under pressure."
+   },
+   "level": 25,
+   "level_reason": "Fundamental assumption for fluid statics vs dynamics calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-003.f1",
+     "text": "Liquids: Incompressible",
+     "peek": "Solids and liquids are nearly incompressible because their molecules are packed closely together.",
+     "level": 20,
+     "level_reason": "Standard assumption for most introductory fluid mechanics.",
+     "type": "condition",
+     "source_quote": "Solids and liquids are nearly incompressible, while gases are highly compressible",
+     "source_card_id": "wc-phy11-mpof-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the extreme end of compressibility for liquids."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-003.f2",
+     "text": "Gases: Highly compressible",
+     "peek": "Gases have large intermolecular spaces, allowing dramatic volume reduction under pressure.",
+     "level": 22,
+     "level_reason": "Explains why gas density varies with pressure.",
+     "type": "condition",
+     "source_quote": "Gases, however, have large intermolecular spaces. Applying pressure easily forces these molecules closer",
+     "source_card_id": "wc-phy11-mpof-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly describes the compressibility of gases."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-003.f3",
+     "text": "ρ is constant for liquids",
+     "peek": "In fluid statics, assume density ρ is constant for liquids but variable for gases.",
+     "level": 30,
+     "level_reason": "Critical simplification for solving pressure-depth problems.",
+     "type": "condition",
+     "source_quote": "In fluid statics, assume density ρ is constant for liquids but variable for gases.",
+     "source_card_id": "wc-phy11-mpof-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important consequence of zero compressibility for liquids."
+     }
+    }
+   ],
+   "lookalike_key": "liquid-vs-gas",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-003"
+   ],
+   "source_quotes": [
+    "Solids and liquids are nearly incompressible, while gases are highly compressible",
+    "Gases, however, have large intermolecular spaces. Applying pressure easily forces these molecules closer",
+    "In fluid statics, assume density ρ is constant for liquids but variable for gases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Solids and liquids are nearly incompressible, while gases are highly compressible and change volume significantly under pressure."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-004",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Static shear stress",
+    "level": 35,
+    "why": "Fluids offer almost no resistance to static shear stress, causing them to deform and flow easily when pushed sideways."
+   },
+   "level": 35,
+   "level_reason": "Moves beyond shape to the mechanical response of fluid layers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-004.f1",
+     "text": "Zero for fluids at rest",
+     "peek": "At rest, the shear stress in a fluid must be zero; they do not support static shear stress.",
+     "level": 40,
+     "level_reason": "Core mechanical property distinguishing fluids from elastic solids.",
+     "type": "condition",
+     "source_quote": "At rest, the shear stress must be zero. This property defines the 'fluidity' of the substance.",
+     "source_card_id": "wc-phy11-mpof-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the defining property of fluids regarding static shear stress."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-004.f2",
+     "text": "Causes layers to slide",
+     "peek": "Even a tiny tangential force causes the layers of a fluid to slide past one another.",
+     "level": 35,
+     "level_reason": "Explains the mechanism of flow at a molecular/layer level.",
+     "type": "consequence",
+     "source_quote": "Even a tiny tangential force causes the layers of a fluid to slide past one another.",
+     "source_card_id": "wc-phy11-mpof-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains what happens when shear stress is applied to a fluid."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-004"
+   ],
+   "source_quotes": [
+    "At rest, the shear stress must be zero. This property defines the 'fluidity' of the substance.",
+    "Even a tiny tangential force causes the layers of a fluid to slide past one another."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fluids offer almost no resistance to static shear stress, causing them to deform and flow easily when pushed sideways."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-007",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Fluid Equilibrium",
+    "level": 45,
+    "why": "A fluid at rest always exerts force perpendicular to the surface of any object it touches."
+   },
+   "level": 45,
+   "level_reason": "Relates the definition of static fluid to vector force directions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-007.f1",
+     "text": "Force is normal to surface",
+     "peek": "A fluid at rest always exerts force perpendicular (normal) to the surface it touches.",
+     "level": 40,
+     "level_reason": "Critical geometric rule for hydrostatics problems.",
+     "type": "condition",
+     "source_quote": "this force is always normal (perpendicular) to the surface at every point.",
+     "source_card_id": "wc-phy11-mpof-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition for a fluid to remain in equilibrium."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-007.f2",
+     "text": "Static fluid: zero flow",
+     "peek": "If force had a tangential component, the fluid would flow; at rest, only normal components exist.",
+     "level": 50,
+     "level_reason": "Deep conceptual link between no-shear and force direction.",
+     "type": "cause",
+     "source_quote": "If the force were at an angle, it would imply a component of force acting parallel to the surface.",
+     "source_card_id": "wc-phy11-mpof-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the definition of static fluid equilibrium."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-007"
+   ],
+   "source_quotes": [
+    "this force is always normal (perpendicular) to the surface at every point.",
+    "If the force were at an angle, it would imply a component of force acting parallel to the surface."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A fluid at rest always exerts force perpendicular to the surface of any object it touches."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-010",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Pressure is a scalar",
+    "level": 40,
+    "why": "Pressure is a scalar because it acts equally in all directions at a point in a fluid at rest."
+   },
+   "level": 40,
+   "level_reason": "Corrects a major conceptual trap regarding vector vs scalar quantities.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-010.f1",
+     "text": "Acts equally in all sides",
+     "peek": "Pressure is a scalar because it acts equally in all directions at a point in a fluid at rest.",
+     "level": 35,
+     "level_reason": "Defines why it lacks a singular direction.",
+     "type": "consequence",
+     "source_quote": "Pressure is a scalar because it acts equally in all directions at a point in a fluid at rest.",
+     "source_card_id": "wc-phy11-mpof-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical reason why pressure is a scalar quantity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-010.f2",
+     "text": "Add algebraically: P₁ + P₂",
+     "peek": "Never use vector addition for pressures; simply add them as scalar quantities.",
+     "level": 30,
+     "level_reason": "Practical rule for solving pressure problems.",
+     "type": "consequence",
+     "source_quote": "Never use vector addition for pressures; simply add them algebraically as P₁ + P₂.",
+     "source_card_id": "wc-phy11-mpof-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the mathematical implication of pressure being a scalar."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-010"
+   ],
+   "source_quotes": [
+    "Pressure is a scalar because it acts equally in all directions at a point in a fluid at rest.",
+    "Never use vector addition for pressures; simply add them algebraically as P₁ + P₂."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Pressure is a scalar because it acts equally in all directions at a point in a fluid at rest."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-011",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Pressure",
+    "level": 15,
+    "why": "It quantifies how force is distributed over a surface, essential for fluid and structural analysis."
+   },
+   "level": 15,
+   "level_reason": "Introductory definitions of units and dimensions for class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-011.f1",
+     "text": "1 Pa = 1 N m⁻²",
+     "peek": "The SI unit of pressure is the pascal (Pa), where 1 Pa equals 1 Newton per square metre.",
+     "level": 10,
+     "level_reason": "Basic SI unit definition.",
+     "type": "unit",
+     "source_quote": "The SI unit of pressure is the pascal (Pa), named after Blaise Pascal.",
+     "source_card_id": "wc-phy11-mpof-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the SI unit of pressure."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-011.f2",
+     "text": "Dimension: [ML⁻¹T⁻²]",
+     "peek": "The dimensional formula for pressure is [ML⁻¹T⁻²], derived from Force/Area.",
+     "level": 15,
+     "level_reason": "Standard dimensional analysis fact.",
+     "type": "dimension",
+     "source_quote": "Dimensionally, since P = Force/Area, its formula is [MLT⁻²] / [L²] = [ML⁻¹T⁻²].",
+     "source_card_id": "wc-phy11-mpof-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the dimensional formula for pressure."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-011.f3",
+     "text": "1 bar = 10⁵ Pa",
+     "peek": "The bar is a meteorological unit defined as exactly 100,000 Pascals.",
+     "level": 25,
+     "level_reason": "Conversion factor common in exams.",
+     "type": "value",
+     "source_quote": "In meteorology, the bar (10⁵ Pa) is used.",
+     "source_card_id": "wc-phy11-mpof-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a common unit conversion for pressure."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-011"
+   ],
+   "source_quotes": [
+    "The SI unit of pressure is the pascal (Pa), named after Blaise Pascal.",
+    "Dimensionally, since P = Force/Area, its formula is [MLT⁻²] / [L²] = [ML⁻¹T⁻²].",
+    "In meteorology, the bar (10⁵ Pa) is used."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It quantifies how force is distributed over a surface, essential for fluid and structural analysis."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-012",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ρ = m/V",
+    "level": 12,
+    "why": "Defines density, the fundamental property determining how mass occupies space."
+   },
+   "level": 12,
+   "level_reason": "Foundational property for fluid mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-012.f1",
+     "text": "Dimension: [ML⁻³]",
+     "peek": "Density has the dimensional formula [ML⁻³].",
+     "level": 12,
+     "level_reason": "Basic dimension derived from mass/volume.",
+     "type": "dimension",
+     "source_quote": "It is a positive scalar quantity with dimensions [ML⁻³].",
+     "source_card_id": "wc-phy11-mpof-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Dimension correctly stated and relevant to density."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-012.f2",
+     "text": "1 g/cm³ = 1000 kg/m³",
+     "peek": "To convert density from g/cm³ to SI units, multiply by 1000.",
+     "level": 30,
+     "level_reason": "Crucial unit conversion for solving JEE problems.",
+     "type": "value",
+     "source_quote": "To get density in kg/m³ from g/cm³, multiply by 1000. (e.g., 1 g/cm³ = 1000 kg/m³).",
+     "source_card_id": "wc-phy11-mpof-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard and useful unit conversion for density."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-012"
+   ],
+   "source_quotes": [
+    "It is a positive scalar quantity with dimensions [ML⁻³].",
+    "To get density in kg/m³ from g/cm³, multiply by 1000. (e.g., 1 g/cm³ = 1000 kg/m³)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines density, the fundamental property determining how mass occupies space."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-014",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Relative Density",
+    "level": 25,
+    "why": "A dimensionless ratio used to compare substance densities to water at 4°C."
+   },
+   "level": 25,
+   "level_reason": "Key dimensionless ratio in fluid statics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-014.f1",
+     "text": "Dimension: [M⁰L⁰T⁰]",
+     "peek": "Relative density is a pure number and is dimensionless.",
+     "level": 20,
+     "level_reason": "Identification of dimensionless quantities is a common JEE topic.",
+     "type": "dimension",
+     "source_quote": "Since it is a ratio of two identical physical quantities, it has no units and a dimension of [M⁰L⁰T⁰].",
+     "source_card_id": "wc-phy11-mpof-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states it is a dimensionless ratio."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-014.f2",
+     "text": "Ref: Water at 4°C",
+     "peek": "Relative density is calculated relative to the density of pure water at 4°C.",
+     "level": 25,
+     "level_reason": "Specific standard condition for the reference fluid.",
+     "type": "condition",
+     "source_quote": "Relative density (RD), also known as specific gravity, compares a material's mass density to that of water at its most dense state (4°C or 277 K).",
+     "source_card_id": "wc-phy11-mpof-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the standard reference condition."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-014"
+   ],
+   "source_quotes": [
+    "Since it is a ratio of two identical physical quantities, it has no units and a dimension of [M⁰L⁰T⁰].",
+    "Relative density (RD), also known as specific gravity, compares a material's mass density to that of water at its most dense state (4°C or 277 K)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A dimensionless ratio used to compare substance densities to water at 4°C."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-015",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = Pa + ρgh",
+    "level": 40,
+    "why": "Describes how pressure increases linearly with depth in a static fluid."
+   },
+   "level": 40,
+   "level_reason": "Fundamental equation for fluid pressure at depth.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-015.f1",
+     "text": "h: vertical depth",
+     "peek": "The height 'h' must be the vertical distance, not distance along a slant.",
+     "level": 35,
+     "level_reason": "Common trap: using slant height instead of vertical.",
+     "type": "condition",
+     "source_quote": "This increase depends only on the vertical distance, fluid density, and gravity",
+     "source_card_id": "wc-phy11-mpof-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial condition for the depth variable."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-015.f2",
+     "text": "10 m water ≈ 1 atm",
+     "peek": "Every 10 metres of water depth adds approximately 1 atmosphere of pressure.",
+     "level": 45,
+     "level_reason": "Practical estimation useful for quick problem solving.",
+     "type": "value",
+     "source_quote": "Every 10 metres of water depth adds approximately 1 atmosphere (10⁵ Pa) of pressure.",
+     "source_card_id": "wc-phy11-mpof-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Useful heuristic for hydrostatic pressure."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-015"
+   ],
+   "source_quotes": [
+    "This increase depends only on the vertical distance, fluid density, and gravity",
+    "Every 10 metres of water depth adds approximately 1 atmosphere (10⁵ Pa) of pressure."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how pressure increases linearly with depth in a static fluid."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-016",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Gauge Pressure",
+    "level": 30,
+    "why": "Measures the pressure difference relative to the ambient atmosphere."
+   },
+   "level": 30,
+   "level_reason": "Distinguishing between total and measured pressure.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-016.f1",
+     "text": "Pg = P − Pa",
+     "peek": "Gauge pressure is the absolute pressure minus the atmospheric pressure.",
+     "level": 20,
+     "level_reason": "Definition of gauge pressure.",
+     "type": "symbol",
+     "source_quote": "Absolute pressure P is the total pressure at a point, while gauge pressure Pg is the difference P - Pₐ.",
+     "source_card_id": "wc-phy11-mpof-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines gauge pressure clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-016.f2",
+     "text": "Negative: vacuum exists",
+     "peek": "A negative gauge pressure indicates a vacuum relative to the atmosphere.",
+     "level": 40,
+     "level_reason": "Interpretation of negative pressure values.",
+     "type": "condition",
+     "source_quote": "If the absolute pressure is less than atmospheric, the gauge pressure is negative (vacuum).",
+     "source_card_id": "wc-phy11-mpof-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical meaning of a negative value."
+     }
+    }
+   ],
+   "lookalike_key": "press_types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-016"
+   ],
+   "source_quotes": [
+    "Absolute pressure P is the total pressure at a point, while gauge pressure Pg is the difference P - Pₐ.",
+    "If the absolute pressure is less than atmospheric, the gauge pressure is negative (vacuum)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures the pressure difference relative to the ambient atmosphere."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-018",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Pa = ρ_Hg g h",
+    "level": 40,
+    "why": "Formula for a mercury barometer to measure atmospheric pressure."
+   },
+   "level": 40,
+   "level_reason": "Standard apparatus for measuring atmospheric pressure.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-018.f1",
+     "text": "1 atm = 760 torr",
+     "peek": "Standard atmospheric pressure supports 760 mm of mercury.",
+     "level": 30,
+     "level_reason": "Standard pressure conversion.",
+     "type": "value",
+     "source_quote": "1 torr is the pressure exerted by 1 mm of Hg. 1 atm = 760 torr.",
+     "source_card_id": "wc-phy11-mpof-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard pressure unit conversion."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-018.f2",
+     "text": "Top space is vacuum",
+     "peek": "The region above the mercury column in the tube must be a vacuum for accuracy.",
+     "level": 55,
+     "level_reason": "Operational requirement for a barometer.",
+     "type": "condition",
+     "source_quote": "The space at the top is a vacuum (neglecting mercury vapour), so pressure there is zero.",
+     "source_card_id": "wc-phy11-mpof-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Essential setup condition for a mercury barometer."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-018"
+   ],
+   "source_quotes": [
+    "1 torr is the pressure exerted by 1 mm of Hg. 1 atm = 760 torr.",
+    "The space at the top is a vacuum (neglecting mercury vapour), so pressure there is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formula for a mercury barometer to measure atmospheric pressure."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-021",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Hydraulic Lift",
+    "level": 25,
+    "why": "Explains how a small input force can lift heavy loads like cars using Pascal's Law."
+   },
+   "level": 25,
+   "level_reason": "Basic application of pressure transmission in fluids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-021.f1",
+     "text": "F₂ = F₁(A₂/A₁)",
+     "peek": "The output force F₂ equals the input force F₁ multiplied by the area ratio A₂/A₁",
+     "level": 20,
+     "level_reason": "Fundamental force multiplication formula.",
+     "type": "consequence",
+     "source_quote": "Thus, F₂ = F₁(A₂/A₁). Since A₂ >> A₁, the output force is much larger than the input.",
+     "source_card_id": "wc-phy11-mpof-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core principle of hydraulic lift."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-021.f2",
+     "text": "Work is conserved",
+     "peek": "Small piston displacement must be larger than large piston displacement to conserve work",
+     "level": 30,
+     "level_reason": "Key conceptual constraint on mechanical advantage.",
+     "type": "condition",
+     "source_quote": "However, work is conserved: the small piston must be pushed down a much larger distance",
+     "source_card_id": "wc-phy11-mpof-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States conservation of energy context."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-021.f3",
+     "text": "F ratio depends on (r₂/r₁)²",
+     "peek": "The force ratio is proportional to the square of the radii ratio",
+     "level": 45,
+     "level_reason": "Common trap involving area vs radius.",
+     "type": "consequence",
+     "source_quote": "the force ratio depends on (r₂/r₁)², not just r₂/r₁.",
+     "source_card_id": "wc-phy11-mpof-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights common radius squaring pitfall."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpof-v3-023",
+      "correction": "Force depends on Area (πr²), so it must be the square of the radius ratio"
+     }
+    }
+   ],
+   "lookalike_key": "pascal-apps",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-021"
+   ],
+   "source_quotes": [
+    "Thus, F₂ = F₁(A₂/A₁). Since A₂ >> A₁, the output force is much larger than the input.",
+    "However, work is conserved: the small piston must be pushed down a much larger distance",
+    "the force ratio depends on (r₂/r₁)², not just r₂/r₁."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how a small input force can lift heavy loads like cars using Pascal's Law."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-023",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = ½ρgLH²",
+    "level": 40,
+    "why": "Calculates the total horizontal hydrostatic force acting on a vertical dam wall."
+   },
+   "level": 40,
+   "level_reason": "Requires understanding of integration or average pressure over an area.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-023.f1",
+     "text": "P varies as ρgy",
+     "peek": "Pressure on a vertical wall increases linearly with depth y from the surface",
+     "level": 25,
+     "level_reason": "Basic pressure-depth relationship.",
+     "type": "condition",
+     "source_quote": "pressure on a vertical wall increases linearly with depth (P = ρgy).",
+     "source_card_id": "wc-phy11-mpof-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains pressure depth variation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-023.f2",
+     "text": "F = P(center) × Area",
+     "peek": "Total force equals pressure at the geometric center (H/2) times total wall area",
+     "level": 50,
+     "level_reason": "Useful shortcut for plane surfaces.",
+     "type": "consequence",
+     "source_quote": "Total Force = (Pressure at the geometric center) × (Total Area).",
+     "source_card_id": "wc-phy11-mpof-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides centroid pressure shortcut."
+     }
+    }
+   ],
+   "lookalike_key": "hydrostatic-force",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-023"
+   ],
+   "source_quotes": [
+    "pressure on a vertical wall increases linearly with depth (P = ρgy).",
+    "Total Force = (Pressure at the geometric center) × (Total Area)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total horizontal hydrostatic force acting on a vertical dam wall."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-025",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = P₀ + ρ(g ± a)h",
+    "level": 50,
+    "why": "Calculates pressure in fluids within vertically accelerating containers."
+   },
+   "level": 50,
+   "level_reason": "Combines fluid statics with pseudo-forces in non-inertial frames.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-025.f1",
+     "text": "geff = g + a (Upward ↑)",
+     "peek": "Effective gravity increases when the container accelerates upwards",
+     "level": 45,
+     "level_reason": "Crucial sign convention for effective gravity.",
+     "type": "value",
+     "source_quote": "If the lift accelerates upward with 'a', every fluid particle experiences a downward pseudo-force 'ma'. The effective acceleration is geff = g + a.",
+     "source_card_id": "wc-phy11-mpof-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines effective gravity upward."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-025.f2",
+     "text": "Free fall: gauge P = 0",
+     "peek": "In free fall (a = g downwards), the gauge pressure is zero throughout the fluid",
+     "level": 65,
+     "level_reason": "Special case frequently tested in JEE.",
+     "type": "condition",
+     "source_quote": "In free fall (a = g), geff = 0, meaning the gauge pressure is zero everywhere",
+     "source_card_id": "wc-phy11-mpof-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies key boundary case."
+     }
+    }
+   ],
+   "lookalike_key": "accel-fluids",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-025"
+   ],
+   "source_quotes": [
+    "If the lift accelerates upward with 'a', every fluid particle experiences a downward pseudo-force 'ma'. The effective acceleration is geff = g + a.",
+    "In free fall (a = g), geff = 0, meaning the gauge pressure is zero everywhere"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates pressure in fluids within vertically accelerating containers."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-026",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "tan θ = a/g",
+    "level": 55,
+    "why": "Relates the tilt of a fluid's surface to its horizontal acceleration."
+   },
+   "level": 55,
+   "level_reason": "Involves vector addition of g and pseudo-acceleration.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-026.f1",
+     "text": "P₂ − P₁ = ρax",
+     "peek": "Pressure varies horizontally in an accelerating fluid based on distance x",
+     "level": 70,
+     "level_reason": "Subtle fact; many students think pressure is horizontal-constant.",
+     "type": "consequence",
+     "source_quote": "Specifically, pressure also varies horizontally: P₂ - P₁ = ρax, where x is the horizontal distance",
+     "source_card_id": "wc-phy11-mpof-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives horizontal pressure gradient."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-026.f2",
+     "text": "Surface is ⊥ to geff",
+     "peek": "The liquid surface always aligns perpendicular to the net effective gravity vector",
+     "level": 50,
+     "level_reason": "Fundamental physical reason for the tilt.",
+     "type": "condition",
+     "source_quote": "The liquid surface, which must always be an equipotential surface perpendicular to the net force",
+     "source_card_id": "wc-phy11-mpof-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains equipotential surface alignment."
+     }
+    }
+   ],
+   "lookalike_key": "accel-fluids",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-026"
+   ],
+   "source_quotes": [
+    "Specifically, pressure also varies horizontally: P₂ - P₁ = ρax, where x is the horizontal distance",
+    "The liquid surface, which must always be an equipotential surface perpendicular to the net force"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the tilt of a fluid's surface to its horizontal acceleration."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-027",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P(r) = Paxis + ½ρω²r²",
+    "level": 75,
+    "why": "Describes pressure distribution and surface shape in a rotating fluid."
+   },
+   "level": 75,
+   "level_reason": "Advanced topic involving integration and centripetal gradients.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-027.f1",
+     "text": "y = ω²r²/(2g)",
+     "peek": "The height of the fluid surface at radius r follows a parabolic profile",
+     "level": 65,
+     "level_reason": "Standard formula for rotating fluid height.",
+     "type": "consequence",
+     "source_quote": "the surface height 'y' must follow y = ω²r²/(2g). This shape is a paraboloid",
+     "source_card_id": "wc-phy11-mpof-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives parabolic surface equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-027.f2",
+     "text": "Δh = v²/2g",
+     "peek": "The height difference between axis and rim depends on the rim speed squared",
+     "level": 60,
+     "level_reason": "Practical shortcut using rim velocity.",
+     "type": "value",
+     "source_quote": "The height difference between the center and the edge is Δh = v²/2g, where v = ωR",
+     "source_card_id": "wc-phy11-mpof-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides rim height shortcut."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-027"
+   ],
+   "source_quotes": [
+    "the surface height 'y' must follow y = ω²r²/(2g). This shape is a paraboloid",
+    "The height difference between the center and the edge is Δh = v²/2g, where v = ωR"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes pressure distribution and surface shape in a rotating fluid."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-028",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Fb = Vρg",
+    "level": 30,
+    "why": "Archimedes' Principle for buoyant force exerted by a fluid."
+   },
+   "level": 30,
+   "level_reason": "Fundamental principle of fluid mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-028.f1",
+     "text": "Uses ρ of the fluid",
+     "peek": "Buoyant force calculation must use the density of the fluid, not the object",
+     "level": 35,
+     "level_reason": "Common trap for beginners.",
+     "type": "condition",
+     "source_quote": "Archimedes' principle states that this force equals the weight of the displaced fluid (mf g = Vρf g).",
+     "source_card_id": "wc-phy11-mpof-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies which density to use in the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-028.f2",
+     "text": "V_in / V = ρ_body / ρ_fluid",
+     "peek": "Fraction of volume submerged equals the ratio of body density to fluid density",
+     "level": 50,
+     "level_reason": "Essential shortcut for floating problems.",
+     "type": "value",
+     "source_quote": "For floating bodies, the fraction of volume submerged is Vin / V(total) = ρ(body) / ρ(fluid).",
+     "source_card_id": "wc-phy11-mpof-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Derives a useful floating condition from the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-028.f3",
+     "text": "No Fb in free fall",
+     "peek": "Buoyancy vanishes when the effective gravity is zero, such as in free fall",
+     "level": 65,
+     "level_reason": "Relates buoyancy to non-inertial frames.",
+     "type": "condition",
+     "source_quote": "In a freely falling elevator (effective g = 0), buoyancy vanishes.",
+     "source_card_id": "wc-phy11-mpof-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the effect of effective gravity on the anchor"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-028"
+   ],
+   "source_quotes": [
+    "Archimedes' principle states that this force equals the weight of the displaced fluid (mf g = Vρf g).",
+    "For floating bodies, the fraction of volume submerged is Vin / V(total) = ρ(body) / ρ(fluid).",
+    "In a freely falling elevator (effective g = 0), buoyancy vanishes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Archimedes' Principle for buoyant force exerted by a fluid."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-029",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Steady flow",
+    "level": 20,
+    "why": "Defines the condition where fluid velocity at any point is constant over time."
+   },
+   "level": 20,
+   "level_reason": "Basic definition in fluid dynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-029.f1",
+     "text": "v at fixed point is constant",
+     "peek": "Velocity of fluid at a specific location does not change with time",
+     "level": 15,
+     "level_reason": "Primary definition of steady flow.",
+     "type": "condition",
+     "source_quote": "velocity (magnitude and direction) of the fluid at each fixed point in space is constant.",
+     "source_card_id": "wc-phy11-mpof-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the core condition of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-029.f2",
+     "text": "Particles can accelerate",
+     "peek": "Individual fluid particles may change velocity as they move between points",
+     "level": 40,
+     "level_reason": "Clarifies the difference between local and particle velocity.",
+     "type": "other",
+     "source_quote": "While a single particle's velocity may change as it moves from one position to another",
+     "source_card_id": "wc-phy11-mpof-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies a common misconception about the anchor"
+     }
+    }
+   ],
+   "lookalike_key": "flow-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-029"
+   ],
+   "source_quotes": [
+    "velocity (magnitude and direction) of the fluid at each fixed point in space is constant.",
+    "While a single particle's velocity may change as it moves from one position to another"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the condition where fluid velocity at any point is constant over time."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-030",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Streamline",
+    "level": 25,
+    "why": "A visual mapping tool for the direction of velocity in fluid flow."
+   },
+   "level": 25,
+   "level_reason": "Key visualization concept in hydrodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-030.f1",
+     "text": "v is tangential to curve",
+     "peek": "Fluid velocity at any point is always along the tangent to the streamline",
+     "level": 20,
+     "level_reason": "Fundamental property of streamlines.",
+     "type": "condition",
+     "source_quote": "the velocity vector of the fluid at any point on the curve is tangential to the curve.",
+     "source_card_id": "wc-phy11-mpof-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the defining mathematical property of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-030.f2",
+     "text": "No flow across streamline",
+     "peek": "Fluid particles only flow along the lines, never crossing them",
+     "level": 35,
+     "level_reason": "Consequence of the tangency definition.",
+     "type": "consequence",
+     "source_quote": "This means the fluid never flows across a streamline; it only flows along it.",
+     "source_card_id": "wc-phy11-mpof-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a physical consequence of the definition"
+     }
+    }
+   ],
+   "lookalike_key": "flow-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-030"
+   ],
+   "source_quotes": [
+    "the velocity vector of the fluid at any point on the curve is tangential to the curve.",
+    "This means the fluid never flows across a streamline; it only flows along it."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A visual mapping tool for the direction of velocity in fluid flow."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-031",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Streamlines",
+    "level": 15,
+    "why": "Visual tools that define the path and velocity of fluid particles in steady flow."
+   },
+   "level": 15,
+   "level_reason": "Relates to the basic definition and unique properties of steady fluid motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-031.f1",
+     "text": "Cannot intersect",
+     "peek": "Two streamlines can never intersect because a particle would need two velocities.",
+     "level": 20,
+     "level_reason": "Fundamental rule of streamline theory.",
+     "type": "condition",
+     "source_quote": "Two streamlines can never intersect because a particle at the intersection would require two different velocities simultaneously",
+     "source_card_id": "wc-phy11-mpof-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a crucial property of streamlines"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-031.f2",
+     "text": "Crossing implies turbulence",
+     "peek": "The crossing of paths occurs in turbulent flow where velocity varies unpredictably.",
+     "level": 40,
+     "level_reason": "Distinguishes between steady and turbulent flow regimes.",
+     "type": "consequence",
+     "source_quote": "The crossing of paths is a hallmark of turbulent flow, where velocity at a point varies unpredictably",
+     "source_card_id": "wc-phy11-mpof-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical implication of intersecting streamlines"
+     }
+    }
+   ],
+   "lookalike_key": "fluid-flow-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-031"
+   ],
+   "source_quotes": [
+    "Two streamlines can never intersect because a particle at the intersection would require two different velocities simultaneously",
+    "The crossing of paths is a hallmark of turbulent flow, where velocity at a point varies unpredictably"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visual tools that define the path and velocity of fluid particles in steady flow."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-032",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A₁v₁ = A₂v₂",
+    "level": 20,
+    "why": "Ensures mass is conserved as a fluid moves through pipes of changing size."
+   },
+   "level": 20,
+   "level_reason": "Standard introductory formula for mass conservation in fluids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-032.f1",
+     "text": "Conserves mass",
+     "peek": "The equation of continuity is a direct consequence of the law of conservation of mass.",
+     "level": 15,
+     "level_reason": "Identifies the underlying physical principle.",
+     "type": "cause",
+     "source_quote": "The equation of continuity is a direct consequence of the law of conservation of mass",
+     "source_card_id": "wc-phy11-mpof-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links equation to its fundamental conservation law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-032.f2",
+     "text": "Needs incompressible fluid",
+     "peek": "Applies to steady flow of an incompressible fluid where density ρ is constant.",
+     "level": 30,
+     "level_reason": "Specifies the physical constraints of the formula.",
+     "type": "condition",
+     "source_quote": "For a steady flow of an incompressible fluid (where density ρ is constant)",
+     "source_card_id": "wc-phy11-mpof-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States necessary assumption for the equation to hold"
+     }
+    }
+   ],
+   "lookalike_key": "continuity-eqn",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-032"
+   ],
+   "source_quotes": [
+    "The equation of continuity is a direct consequence of the law of conservation of mass",
+    "For a steady flow of an incompressible fluid (where density ρ is constant)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures mass is conserved as a fluid moves through pipes of changing size."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-033",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Volume flux",
+    "level": 25,
+    "why": "Measures the rate of fluid discharge, vital for engineering pipe systems."
+   },
+   "level": 25,
+   "level_reason": "Extends the continuity equation to a specific physical quantity (Q).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-033.f1",
+     "text": "Q = Av",
+     "peek": "Volume flux or discharge is the product of area and velocity.",
+     "level": 15,
+     "level_reason": "Basic definition of the term.",
+     "type": "symbol",
+     "source_quote": "This rate, dV/dt = Av, is measured in m³/s",
+     "source_card_id": "wc-phy11-mpof-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the mathematical definition of volume flux"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-033.f2",
+     "text": "Unit: m³/s",
+     "peek": "Volume flow rate is measured in cubic meters per second.",
+     "level": 10,
+     "level_reason": "Standard SI unit for flow rate.",
+     "type": "unit",
+     "source_quote": "This rate, dV/dt = Av, is measured in m³/s",
+     "source_card_id": "wc-phy11-mpof-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the SI unit of the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-033.f3",
+     "text": "Gas: ρAv is constant",
+     "peek": "For gases at high speed, density changes, so mass flow rate ρAv is conserved instead.",
+     "level": 55,
+     "level_reason": "Covers compressible fluids where volume flux fails.",
+     "type": "condition",
+     "source_quote": "For gases at high speed, density ρ changes, so ρAv is constant instead",
+     "source_card_id": "wc-phy11-mpof-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains how the concept adapts for compressible fluids"
+     }
+    }
+   ],
+   "lookalike_key": "continuity-eqn",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-033"
+   ],
+   "source_quotes": [
+    "This rate, dV/dt = Av, is measured in m³/s",
+    "This rate, dV/dt = Av, is measured in m³/s",
+    "For gases at high speed, density ρ changes, so ρAv is constant instead"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures the rate of fluid discharge, vital for engineering pipe systems."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-034",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Streamline spacing",
+    "level": 30,
+    "why": "Allows for visual estimation of fluid speed from flow patterns."
+   },
+   "level": 30,
+   "level_reason": "Connects visual geometry (spacing) to kinematic properties (velocity).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-034.f1",
+     "text": "Crowded lines: high v",
+     "peek": "Closely spaced streamlines indicate high velocity regions.",
+     "level": 25,
+     "level_reason": "Core visual interpretation of flow density.",
+     "type": "consequence",
+     "source_quote": "Closely spaced streamlines indicate high velocity regions, while widely spaced lines indicate lower velocity",
+     "source_card_id": "wc-phy11-mpof-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states a relationship."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-034.f2",
+     "text": "Sparse lines: low v",
+     "peek": "Widely spaced lines indicate lower velocity.",
+     "level": 25,
+     "level_reason": "Inverse of the crowding rule.",
+     "type": "consequence",
+     "source_quote": "regions where they spread out are low-speed zones",
+     "source_card_id": "wc-phy11-mpof-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states a relationship."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-034.f3",
+     "text": "Not fluid density",
+     "peek": "Lines get closer due to area change, not because the liquid is compressed.",
+     "level": 50,
+     "level_reason": "Conceptual trap for incompressible fluids.",
+     "type": "other",
+     "source_quote": "Confusing streamline density with fluid density. Streamlines get closer due to area change",
+     "source_card_id": "wc-phy11-mpof-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies a common misconception."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpof-v3-014",
+      "correction": "Streamline density indicates speed, not fluid compression."
+     }
+    }
+   ],
+   "lookalike_key": "streamlines-vis",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-034"
+   ],
+   "source_quotes": [
+    "Closely spaced streamlines indicate high velocity regions, while widely spaced lines indicate lower velocity",
+    "regions where they spread out are low-speed zones",
+    "Confusing streamline density with fluid density. Streamlines get closer due to area change"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Allows for visual estimation of fluid speed from flow patterns."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-036",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P + ½ρv² + ρgh = constant",
+    "level": 45,
+    "why": "The master conservation law for energy in ideal fluid systems."
+   },
+   "level": 45,
+   "level_reason": "Core formula for Class 11 fluid dynamics (Bernoulli's Principle).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-036.f1",
+     "text": "Non-viscous flow only",
+     "peek": "Strictly applies to steady, non-viscous, incompressible flow.",
+     "level": 40,
+     "level_reason": "Important limit on where the principle is valid.",
+     "type": "condition",
+     "source_quote": "In a steady, non-viscous, incompressible flow, the sum of pressure, kinetic, and potential energy per unit volume remains constant",
+     "source_card_id": "wc-phy11-mpof-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies a key requirement."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpof-v3-029",
+      "correction": "Steady flow can be viscous; Bernoulli's equation specifically requires zero viscosity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-036.f2",
+     "text": "½ρv²: Kinetic energy density",
+     "peek": "Kinetic energy per unit volume is ½ρv², with units of pressure.",
+     "level": 35,
+     "level_reason": "Relates the formula term to energy concepts.",
+     "type": "symbol",
+     "source_quote": "Kinetic energy K = ½mv² divided by volume V (where m/V = ρ) gives the kinetic energy density ½ρv²",
+     "source_card_id": "wc-phy11-mpof-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies a formula term."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpof-v3-011",
+      "correction": "½ρv² is kinetic energy per unit volume; ρgh is potential energy density; P is pressure energy densit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-036.f3",
+     "text": "All terms in J/m³ or Pa",
+     "peek": "All three terms are measured in Joules per cubic meter, equivalent to Pascals.",
+     "level": 30,
+     "level_reason": "Dimensional consistency check.",
+     "type": "unit",
+     "source_quote": "All three terms are measured in Joules per cubic meter (J/m³), which is equivalent to Newtons per square meter",
+     "source_card_id": "wc-phy11-mpof-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides correct physical units."
+     }
+    }
+   ],
+   "lookalike_key": "bernoulli",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-036",
+    "wc-phy11-mpof-v3-040"
+   ],
+   "source_quotes": [
+    "In a steady, non-viscous, incompressible flow, the sum of pressure, kinetic, and potential energy per unit volume remains constant",
+    "Kinetic energy K = ½mv² divided by volume V (where m/V = ρ) gives the kinetic energy density ½ρv²",
+    "All three terms are measured in Joules per cubic meter (J/m³), which is equivalent to Newtons per square meter"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The master conservation law for energy in ideal fluid systems."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-043",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P + ρgh = constant",
+    "level": 25,
+    "why": "Describes how pressure varies with height in a stationary fluid using energy conservation."
+   },
+   "level": 25,
+   "level_reason": "Connects energy conservation to basic hydrostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-043.f1",
+     "text": "v = 0 everywhere",
+     "peek": "For a fluid at rest, the velocity term (½ρv²) becomes zero everywhere.",
+     "level": 15,
+     "level_reason": "Defining condition for hydrostatics within Bernoulli's framework.",
+     "type": "condition",
+     "source_quote": "For a fluid at rest, the velocity term (½ρv²) becomes zero everywhere.",
+     "source_card_id": "wc-phy11-mpof-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the required condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-043.f2",
+     "text": "Pressure ∝ depth",
+     "peek": "Pressure increases linearly with depth in a stationary liquid.",
+     "level": 10,
+     "level_reason": "Fundamental observation of fluid statics.",
+     "type": "consequence",
+     "source_quote": "pressure increases linearly with depth in a stationary liquid",
+     "source_card_id": "wc-phy11-mpof-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the physical proportionality."
+     }
+    }
+   ],
+   "lookalike_key": "bernoulli-statics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-043"
+   ],
+   "source_quotes": [
+    "For a fluid at rest, the velocity term (½ρv²) becomes zero everywhere.",
+    "pressure increases linearly with depth in a stationary liquid"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how pressure varies with height in a stationary fluid using energy conservation."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-044",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = √(2gh)",
+    "level": 35,
+    "why": "Torricelli's Law: Speed of liquid leaking from an open tank at depth h."
+   },
+   "level": 35,
+   "level_reason": "Core fluid mechanics application of Bernoulli's principle.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-044.f1",
+     "text": "Tank is open",
+     "peek": "Applies to a large tank open to the atmosphere with a small orifice.",
+     "level": 15,
+     "level_reason": "Essential boundary condition for the simple formula.",
+     "type": "condition",
+     "source_quote": "Consider a large tank open to the atmosphere with a small orifice",
+     "source_card_id": "wc-phy11-mpof-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides necessary condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-044.f2",
+     "text": "Independent of ρ",
+     "peek": "Efflux speed depends only on the head of the liquid and gravity, not density.",
+     "level": 40,
+     "level_reason": "Common conceptual trap; density cancels out in energy terms.",
+     "type": "consequence",
+     "source_quote": "It is independent of the liquid's density.",
+     "source_card_id": "wc-phy11-mpof-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important property."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpof-v3-028",
+      "correction": "Buoyant force directly depends on fluid density, unlike Torricelli's speed of efflux."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-044.f3",
+     "text": "Same as free fall v",
+     "peek": "Speed is the same as the speed a body would reach falling freely from the surface height.",
+     "level": 30,
+     "level_reason": "Kinematic analogy aids conceptual understanding.",
+     "type": "example",
+     "source_quote": "speed a body would reach falling freely from the surface height",
+     "source_card_id": "wc-phy11-mpof-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a conceptual equivalence."
+     }
+    }
+   ],
+   "lookalike_key": "efflux-speed",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-044"
+   ],
+   "source_quotes": [
+    "Consider a large tank open to the atmosphere with a small orifice",
+    "It is independent of the liquid's density.",
+    "speed a body would reach falling freely from the surface height"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Torricelli's Law: Speed of liquid leaking from an open tank at depth h."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-046",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "R = 2√(h(H − h))",
+    "level": 40,
+    "why": "Determines the horizontal distance a fluid jet travels from a tank."
+   },
+   "level": 40,
+   "level_reason": "Application of kinematics to fluid efflux.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-046.f1",
+     "text": "t = √[2(H − h)/g]",
+     "peek": "Time taken to hit ground depends on height from ground (H − h).",
+     "level": 40,
+     "level_reason": "Combines fluid efflux with projectile motion kinematics.",
+     "type": "consequence",
+     "source_quote": "time taken to hit the ground from a height (H - h) is t = √[2(H - h)/g]",
+     "source_card_id": "wc-phy11-mpof-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides related time of flight."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-046.f2",
+     "text": "Rmax = H at h = H/2",
+     "peek": "The range is maximum when the hole is exactly at the midpoint of total height.",
+     "level": 35,
+     "level_reason": "Standard optimization result taught in JEE.",
+     "type": "value",
+     "source_quote": "range is maximum when the hole is exactly at the midpoint of the total liquid height",
+     "source_card_id": "wc-phy11-mpof-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the maximum condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-046.f3",
+     "text": "R(h) = R(H − h)",
+     "peek": "Two holes at depths h and (H − h) will have the same horizontal range.",
+     "level": 50,
+     "level_reason": "Symmetry property of the range formula.",
+     "type": "consequence",
+     "source_quote": "two holes at depths h and (H - h) will have the same horizontal range",
+     "source_card_id": "wc-phy11-mpof-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Demonstrates physical symmetry."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-046"
+   ],
+   "source_quotes": [
+    "time taken to hit the ground from a height (H - h) is t = √[2(H - h)/g]",
+    "range is maximum when the hole is exactly at the midpoint of the total liquid height",
+    "two holes at depths h and (H - h) will have the same horizontal range"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the horizontal distance a fluid jet travels from a tank."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-048",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔP = ½ρ(v₂² − v₁²)",
+    "level": 45,
+    "why": "Explains dynamic lift on an aerofoil due to velocity differences."
+   },
+   "level": 45,
+   "level_reason": "Standard physics explanation for aircraft lift.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-048.f1",
+     "text": "vtop > vbottom",
+     "peek": "Air streamlines are forced to crowd together above the wing, increasing speed.",
+     "level": 20,
+     "level_reason": "Basic geometry-driven velocity condition for lift.",
+     "type": "condition",
+     "source_quote": "higher flow speed on the upper surface.",
+     "source_card_id": "wc-phy11-mpof-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides application condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-048.f2",
+     "text": "Pbottom > Ptop",
+     "peek": "Higher speed at the top results in a lower pressure compared to the bottom.",
+     "level": 25,
+     "level_reason": "Direct application of Bernoulli's principle to pressure.",
+     "type": "consequence",
+     "source_quote": "higher speed at the top results in a lower pressure compared to the bottom surface",
+     "source_card_id": "wc-phy11-mpof-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains resulting pressure difference."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-048.f3",
+     "text": "Lift = ΔP × Area",
+     "peek": "The resulting pressure difference exerts an upward force called dynamic lift.",
+     "level": 30,
+     "level_reason": "Calculating the total force from pressure difference.",
+     "type": "consequence",
+     "source_quote": "pressure difference (ΔP = P(bottom) - Ptop) exerts an upward force called dynamic lift",
+     "source_card_id": "wc-phy11-mpof-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects pressure difference to force."
+     }
+    }
+   ],
+   "lookalike_key": "dynamic-lift",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-048"
+   ],
+   "source_quotes": [
+    "higher flow speed on the upper surface.",
+    "higher speed at the top results in a lower pressure compared to the bottom surface",
+    "pressure difference (ΔP = P(bottom) - Ptop) exerts an upward force called dynamic lift"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains dynamic lift on an aerofoil due to velocity differences."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-050",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Venturi-meter",
+    "level": 40,
+    "why": "Device used to measure fluid flow speed using a pipe constriction."
+   },
+   "level": 40,
+   "level_reason": "Key engineering application of Bernoulli and Continuity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-050.f1",
+     "text": "v is max at throat",
+     "peek": "Velocity is highest where the pipe is narrowest.",
+     "level": 20,
+     "level_reason": "Basic spatial relationship in Venturi flow.",
+     "type": "consequence",
+     "source_quote": "velocity is highest where the pipe is narrowest",
+     "source_card_id": "wc-phy11-mpof-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly describes velocity in a Venturi-meter"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-050.f2",
+     "text": "P is min at throat",
+     "peek": "Pressure in the throat must be lower than in the wider section.",
+     "level": 35,
+     "level_reason": "Counter-intuitive fact for students; faster flow has lower pressure.",
+     "type": "consequence",
+     "source_quote": "pressure in the throat must be lower than in the wider section",
+     "source_card_id": "wc-phy11-mpof-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly describes pressure in a Venturi-meter"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-050"
+   ],
+   "source_quotes": [
+    "velocity is highest where the pipe is narrowest",
+    "pressure in the throat must be lower than in the wider section"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Device used to measure fluid flow speed using a pipe constriction."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-051",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Viscosity",
+    "level": 30,
+    "why": "Internal friction in fluids opposing relative motion of layers."
+   },
+   "level": 30,
+   "level_reason": "Fundamental definition and properties of real fluids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-051.f1",
+     "text": "Needs relative motion",
+     "peek": "This force arises only when there is relative motion between adjacent layers.",
+     "level": 30,
+     "level_reason": "Differentiates viscous force from static properties.",
+     "type": "condition",
+     "source_quote": "This force arises only when there is relative motion between adjacent layers.",
+     "source_card_id": "wc-phy11-mpof-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition for viscous force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-051.f2",
+     "text": "Acts tangentially",
+     "peek": "Viscous force acts tangentially to the layers to eliminate velocity difference.",
+     "level": 35,
+     "level_reason": "Directional property of the retarding force.",
+     "type": "other",
+     "source_quote": "This force acts tangentially to the layers",
+     "source_card_id": "wc-phy11-mpof-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the direction of viscous force"
+     }
+    }
+   ],
+   "lookalike_key": "viscosity-vs-density",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-051"
+   ],
+   "source_quotes": [
+    "This force arises only when there is relative motion between adjacent layers.",
+    "This force acts tangentially to the layers"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Internal friction in fluids opposing relative motion of layers."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-053",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Laminar flow",
+    "level": 20,
+    "why": "Describes the smooth, orderly movement of fluid layers without lateral mixing, essential for low-speed fluid dynamics."
+   },
+   "level": 20,
+   "level_reason": "Introductory concept for fluid kinematics and viscosity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-053.f1",
+     "text": "Pipe: v is max at center",
+     "peek": "In a pipe, the velocity is maximum along the central axis and decreases to zero at the walls.",
+     "level": 35,
+     "level_reason": "Moving from general definition to specific velocity profiles in pipes.",
+     "type": "consequence",
+     "source_quote": "In a pipe, however, the velocity is maximum along the central axis and decreases to zero at the walls",
+     "source_card_id": "wc-phy11-mpof-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes velocity distribution in laminar pipe flow"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-053.f2",
+     "text": "Pipe: parabolic profile",
+     "peek": "Fluid flow in a pipe forms a parabolic velocity profile due to wall friction.",
+     "level": 40,
+     "level_reason": "Identifies the mathematical shape of the velocity distribution.",
+     "type": "consequence",
+     "source_quote": "In a pipe, however, the velocity is maximum along the central axis and decreases to zero at the walls, forming a parabolic profile.",
+     "source_card_id": "wc-phy11-mpof-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the velocity profile shape"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-053.f3",
+     "text": "v = 0 at r = R (wall)",
+     "peek": "In a pipe of radius R, the fluid at r = R (the wall) stops.",
+     "level": 25,
+     "level_reason": "Basic boundary condition for viscous flow.",
+     "type": "condition",
+     "source_quote": "In a pipe of radius R, the fluid at r = 0 (center) moves fastest, while at r = R (wall) it stops.",
+     "source_card_id": "wc-phy11-mpof-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the no-slip condition at the wall"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-053"
+   ],
+   "source_quotes": [
+    "In a pipe, however, the velocity is maximum along the central axis and decreases to zero at the walls",
+    "In a pipe, however, the velocity is maximum along the central axis and decreases to zero at the walls, forming a parabolic profile.",
+    "In a pipe of radius R, the fluid at r = 0 (center) moves fastest, while at r = R (wall) it stops."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the smooth, orderly movement of fluid layers without lateral mixing, essential for low-speed fluid dynamics."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-054",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = ηA(dv/dx)",
+    "level": 30,
+    "why": "Calculates the internal viscous force resisting relative motion between fluid layers."
+   },
+   "level": 30,
+   "level_reason": "Standard formula for viscous drag between plates.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-054.f1",
+     "text": "F ∝ contact area A",
+     "peek": "The viscous force is directly proportional to the area A of the layers in contact.",
+     "level": 15,
+     "level_reason": "Basic proportionality from the defining equation.",
+     "type": "consequence",
+     "source_quote": "First, it is directly proportional to the area A of the layers in contact.",
+     "source_card_id": "wc-phy11-mpof-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States proportionality to area"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-054.f2",
+     "text": "F ∝ velocity gradient dv/dx",
+     "peek": "The viscous force is proportional to the velocity gradient, which is the change in speed per unit distance.",
+     "level": 20,
+     "level_reason": "Relates force to the rate of velocity change in the fluid.",
+     "type": "consequence",
+     "source_quote": "Second, it is proportional to the velocity gradient dv/dx (or v/l for a thin film)",
+     "source_card_id": "wc-phy11-mpof-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States proportionality to velocity gradient"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-054.f3",
+     "text": "Condition: Newtonian fluids",
+     "peek": "The viscous force equation F = ηAv/l holds for Newtonian fluids at low speeds.",
+     "level": 45,
+     "level_reason": "Identifies the specific class of fluids where this linear law applies.",
+     "type": "condition",
+     "source_quote": "This holds for Newtonian fluids at low speeds.",
+     "source_card_id": "wc-phy11-mpof-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the condition for the formula"
+     }
+    }
+   ],
+   "lookalike_key": "viscous-drag",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-054"
+   ],
+   "source_quotes": [
+    "First, it is directly proportional to the area A of the layers in contact.",
+    "Second, it is proportional to the velocity gradient dv/dx (or v/l for a thin film)",
+    "This holds for Newtonian fluids at low speeds."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the internal viscous force resisting relative motion between fluid layers."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-055",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Viscosity [η]",
+    "level": 20,
+    "why": "Determines the internal friction of a fluid and its resistance to flow."
+   },
+   "level": 20,
+   "level_reason": "Foundational properties and units of viscosity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-055.f1",
+     "text": "1 Pa s = 10 poise",
+     "peek": "In the CGS system, the unit is the poise (P), where 1 Pa s = 10 poise.",
+     "level": 50,
+     "level_reason": "Unit conversion between SI and CGS is a common trap.",
+     "type": "value",
+     "source_quote": "In the CGS system, the unit is the poise (P), where 1 Pa s = 10 poise.",
+     "source_card_id": "wc-phy11-mpof-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides unit conversion for viscosity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-055.f2",
+     "text": "Dimensions: [ML⁻¹T⁻¹]",
+     "peek": "The dimensional formula for the coefficient of viscosity is [ML⁻¹T⁻¹].",
+     "level": 25,
+     "level_reason": "Standard dimensional analysis expected for JEE.",
+     "type": "dimension",
+     "source_quote": "Combining these gives [η] = [MLT⁻²][L] / ([L²][LT⁻¹]) = [ML⁻¹T⁻¹].",
+     "source_card_id": "wc-phy11-mpof-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides dimensional formula for viscosity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-055"
+   ],
+   "source_quotes": [
+    "In the CGS system, the unit is the poise (P), where 1 Pa s = 10 poise.",
+    "Combining these gives [η] = [MLT⁻²][L] / ([L²][LT⁻¹]) = [ML⁻¹T⁻¹]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the internal friction of a fluid and its resistance to flow."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-056",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "η vs Temperature",
+    "level": 45,
+    "why": "Explains how thermal energy affects flow resistance in different phases of matter."
+   },
+   "level": 45,
+   "level_reason": "Requires understanding molecular mechanisms in liquids vs gases.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-056.f1",
+     "text": "Liquids: T ↑ ⇒ η ↓",
+     "peek": "As temperature rises in liquids, molecules overcome attractions more easily, so η decreases.",
+     "level": 40,
+     "level_reason": "Standard inverse relationship for liquids.",
+     "type": "consequence",
+     "source_quote": "As temperature rises, molecules gain kinetic energy and overcome these attractions more easily, making the liquid 'thinner' (η decreases).",
+     "source_card_id": "wc-phy11-mpof-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes temperature dependence for liquids"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-056.f2",
+     "text": "Gases: T ↑ ⇒ η ↑",
+     "peek": "Higher temperature increases molecular collision frequency in gases, causing η to increase.",
+     "level": 60,
+     "level_reason": "Counter-intuitive behavior of gases often tested in exams.",
+     "type": "consequence",
+     "source_quote": "Higher temperature increases the random thermal speed of gas molecules, leading to more frequent collisions and higher resistance to flow (η increases).",
+     "source_card_id": "wc-phy11-mpof-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes temperature dependence for gases"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpof-v3-065",
+      "correction": "Surface tension of liquids decreases with temperature; gas viscosity increases."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-056"
+   ],
+   "source_quotes": [
+    "As temperature rises, molecules gain kinetic energy and overcome these attractions more easily, making the liquid 'thinner' (η decreases).",
+    "Higher temperature increases the random thermal speed of gas molecules, leading to more frequent collisions and higher resistance to flow (η increases)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how thermal energy affects flow resistance in different phases of matter."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-058",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Terminal velocity",
+    "level": 40,
+    "why": "The steady maximum speed reached when all forces on a falling object are balanced."
+   },
+   "level": 40,
+   "level_reason": "Core understanding of dynamic equilibrium in fluids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-058.f1",
+     "text": "Net force Fnet = 0",
+     "peek": "At terminal velocity, the net force on the object becomes zero, and acceleration vanishes.",
+     "level": 35,
+     "level_reason": "Defines the equilibrium state of the falling body.",
+     "type": "condition",
+     "source_quote": "At this equilibrium point, the net force becomes zero, causing the acceleration to vanish.",
+     "source_card_id": "wc-phy11-mpof-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct condition for terminal velocity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-058.f2",
+     "text": "mg = Fv + Fb",
+     "peek": "Weight equals the sum of upward buoyancy and upward viscous drag.",
+     "level": 40,
+     "level_reason": "The force balance equation for terminal motion.",
+     "type": "condition",
+     "source_quote": "Eventually, the upward forces—buoyancy and viscous drag—exactly equal the downward weight of the body.",
+     "source_card_id": "wc-phy11-mpof-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct force balance equation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-058"
+   ],
+   "source_quotes": [
+    "At this equilibrium point, the net force becomes zero, causing the acceleration to vanish.",
+    "Eventually, the upward forces—buoyancy and viscous drag—exactly equal the downward weight of the body."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The steady maximum speed reached when all forces on a falling object are balanced."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-061",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Net inward pull",
+    "level": 30,
+    "why": "Molecular origin of surface tension caused by unbalanced attractive forces at the boundary."
+   },
+   "level": 30,
+   "level_reason": "Foundational microscopic explanation for surface phenomena.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-061.f1",
+     "text": "Bulk: net force is zero",
+     "peek": "A molecule deep inside the bulk is surrounded by neighbors on all sides, giving a zero net force.",
+     "level": 25,
+     "level_reason": "Contrast case for surface tension explanation.",
+     "type": "condition",
+     "source_quote": "A molecule deep inside the bulk is surrounded by neighbors on all sides, resulting in a net attractive force of zero on average.",
+     "source_card_id": "wc-phy11-mpof-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the contrasting condition in the bulk."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-061.f2",
+     "text": "Surface: net inward force",
+     "peek": "Molecules at the surface experience a net attractive force directed toward the liquid interior.",
+     "level": 30,
+     "level_reason": "Basic microscopic cause of surface tension.",
+     "type": "consequence",
+     "source_quote": "This imbalance creates a net attractive force directed toward the liquid interior, perpendicular to the surface.",
+     "source_card_id": "wc-phy11-mpof-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the net force on surface molecules."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-061"
+   ],
+   "source_quotes": [
+    "A molecule deep inside the bulk is surrounded by neighbors on all sides, resulting in a net attractive force of zero on average.",
+    "This imbalance creates a net attractive force directed toward the liquid interior, perpendicular to the surface."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Molecular origin of surface tension caused by unbalanced attractive forces at the boundary."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-064",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "S = ΔW / ΔA",
+    "level": 20,
+    "why": "Defines surface energy as work needed to increase interface area."
+   },
+   "level": 20,
+   "level_reason": "Introductory energy-work relation in fluid mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-064.f1",
+     "text": "S = Surface tension",
+     "peek": "Surface energy per unit area S is numerically equal to the surface tension of the liquid.",
+     "level": 15,
+     "level_reason": "Basic definition of symbols in the surface energy formula.",
+     "type": "symbol",
+     "source_quote": "This quantity is numerically equal to the surface tension.",
+     "source_card_id": "wc-phy11-mpof-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly defines S as surface tension."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-064.f2",
+     "text": "Soap film: ΔA = 2ld",
+     "peek": "For a thin film with two surfaces, the increase in area is twice the product of length and displacement.",
+     "level": 45,
+     "level_reason": "Requires identifying the number of interfaces, a common source of error.",
+     "type": "condition",
+     "source_quote": "For a film with two surfaces (like a soap film), the increase in area is 2ld.",
+     "source_card_id": "wc-phy11-mpof-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the 2x factor for soap films."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-064.f3",
+     "text": "Unit: J/m²",
+     "peek": "The SI unit for surface energy is Joules per square meter.",
+     "level": 10,
+     "level_reason": "Standard SI unit derived from the formula.",
+     "type": "unit",
+     "source_quote": "S represents the energy per unit area.",
+     "source_card_id": "wc-phy11-mpof-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct SI unit for surface energy."
+     }
+    }
+   ],
+   "lookalike_key": "surf-tension-basic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-064"
+   ],
+   "source_quotes": [
+    "This quantity is numerically equal to the surface tension.",
+    "For a film with two surfaces (like a soap film), the increase in area is 2ld.",
+    "S represents the energy per unit area."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines surface energy as work needed to increase interface area."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-065",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "S = F / l",
+    "level": 20,
+    "why": "Defines surface tension as force acting along a line on the liquid surface."
+   },
+   "level": 20,
+   "level_reason": "Fundamental definition of surface tension force.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-065.f1",
+     "text": "Unit: N/m",
+     "peek": "The SI unit of surface tension S is Newtons per meter.",
+     "level": 10,
+     "level_reason": "Basic SI unit of surface tension.",
+     "type": "unit",
+     "source_quote": "The SI unit is N/m.",
+     "source_card_id": "wc-phy11-mpof-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct SI unit."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-065.f2",
+     "text": "Dimension: [M T⁻²]",
+     "peek": "The dimensional formula for surface tension is mass times time to the power of negative two.",
+     "level": 15,
+     "level_reason": "Standard dimensional analysis fact.",
+     "type": "dimension",
+     "source_quote": "Both are dimensionally [M T⁻²].",
+     "source_card_id": "wc-phy11-mpof-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct dimensional formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-065.f3",
+     "text": "T ↑ : S decreases",
+     "peek": "As temperature increases, surface tension of most liquids decreases due to higher kinetic energy.",
+     "level": 40,
+     "level_reason": "Relates thermal energy to intermolecular forces.",
+     "type": "consequence",
+     "source_quote": "As temperature increases, the kinetic energy of molecules helps overcome attractive forces, causing the surface tension of most liquids to decrease.",
+     "source_card_id": "wc-phy11-mpof-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states temperature dependence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-065.f4",
+     "text": "F acts tangentially",
+     "peek": "The force due to surface tension acts in the plane of the surface and tends to pull it together.",
+     "level": 30,
+     "level_reason": "Geometric orientation of the force vector.",
+     "type": "other",
+     "source_quote": "This force acts tangentially to the surface and tends to pull the surface together.",
+     "source_card_id": "wc-phy11-mpof-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the direction of the force."
+     }
+    }
+   ],
+   "lookalike_key": "surf-tension-basic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-065"
+   ],
+   "source_quotes": [
+    "The SI unit is N/m.",
+    "Both are dimensionally [M T⁻²].",
+    "As temperature increases, the kinetic energy of molecules helps overcome attractive forces, causing the surface tension of most liquids to decrease.",
+    "This force acts tangentially to the surface and tends to pull the surface together."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines surface tension as force acting along a line on the liquid surface."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-066",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = S × L",
+    "level": 40,
+    "why": "Calculates the total force exerted by surface tension at a boundary."
+   },
+   "level": 40,
+   "level_reason": "Applying S = F/L to equilibrium of floating bodies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-066.f1",
+     "text": "Force acts inward",
+     "peek": "At a boundary, the surface tension force S per unit length acts inward toward the bulk liquid.",
+     "level": 25,
+     "level_reason": "Directionality of surface forces at boundaries.",
+     "type": "consequence",
+     "source_quote": "unbalanced attraction from the liquid molecules results in a net force S per unit length acting inward",
+     "source_card_id": "wc-phy11-mpof-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct direction of the boundary force."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-066.f2",
+     "text": "Floating needle: L = 2l",
+     "peek": "For a needle floating on water, there are two lines of contact, so total length is doubled.",
+     "level": 55,
+     "level_reason": "Specific application for floating objects with two contact lines.",
+     "type": "condition",
+     "source_quote": "Forgetting that for a floating object like a needle, there are two lines of contact (one on each side), so length is doubled.",
+     "source_card_id": "wc-phy11-mpof-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the 2l factor for a floating needle."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-066"
+   ],
+   "source_quotes": [
+    "unbalanced attraction from the liquid molecules results in a net force S per unit length acting inward",
+    "Forgetting that for a floating object like a needle, there are two lines of contact (one on each side), so length is doubled."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total force exerted by surface tension at a boundary."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-068",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔP = 2S / r",
+    "level": 45,
+    "why": "Calculates the excess pressure inside a spherical drop or air bubble in liquid."
+   },
+   "level": 45,
+   "level_reason": "Core formula for excess pressure in droplets.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-068.f1",
+     "text": "Concave side: higher P",
+     "peek": "In a curved interface, the pressure on the concave side is always higher than on the convex side.",
+     "level": 30,
+     "level_reason": "Fundamental rule for pressure across curved surfaces.",
+     "type": "consequence",
+     "source_quote": "This leads to the result that the concave side always has higher pressure.",
+     "source_card_id": "wc-phy11-mpof-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains pressure direction across curve"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-068.f2",
+     "text": "ΔP ∝ 1 / r",
+     "peek": "Excess pressure is inversely proportional to the radius; smaller drops have higher internal pressure.",
+     "level": 25,
+     "level_reason": "Scaling relationship between size and pressure.",
+     "type": "other",
+     "source_quote": "Excess pressure is inversely proportional to radius; smaller drops have much higher internal pressure",
+     "source_card_id": "wc-phy11-mpof-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid dependency rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-068.f3",
+     "text": "1 interface: use 2S/r",
+     "peek": "Use 2S/r for systems with a single spherical interface, like a drop or a submerged air bubble.",
+     "level": 40,
+     "level_reason": "Distinguishes single-interface systems from bubbles.",
+     "type": "condition",
+     "source_quote": "The formula applies to any single spherical interface, such as an air bubble trapped inside a large volume of liquid.",
+     "source_card_id": "wc-phy11-mpof-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Condition for using the formula"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpof-v3-074",
+      "correction": "Capillary rise involves a 2S cosθ/r term, but 2S/r is the raw pressure jump across one interface."
+     }
+    }
+   ],
+   "lookalike_key": "excess-pressure",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-068"
+   ],
+   "source_quotes": [
+    "This leads to the result that the concave side always has higher pressure.",
+    "Excess pressure is inversely proportional to radius; smaller drops have much higher internal pressure",
+    "The formula applies to any single spherical interface, such as an air bubble trapped inside a large volume of liquid."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the excess pressure inside a spherical drop or air bubble in liquid."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-072",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Wetting vs Non-Wetting",
+    "level": 35,
+    "why": "Determines if a liquid spreads on or avoids a solid surface."
+   },
+   "level": 35,
+   "level_reason": "Qualitative understanding of liquid-solid interactions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-072.f1",
+     "text": "Wetting: θ < 90°",
+     "peek": "A liquid wets a solid surface when the contact angle is acute, leading to a concave meniscus.",
+     "level": 30,
+     "level_reason": "Basic classification of wetting behavior.",
+     "type": "condition",
+     "source_quote": "A liquid wets a solid surface when the contact angle is acute",
+     "source_card_id": "wc-phy11-mpof-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Key defining condition for wetting"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-072.f2",
+     "text": "Non-wetting: θ > 90°",
+     "peek": "Non-wetting occurs when the contact angle is obtuse, meaning cohesion dominates over adhesion.",
+     "level": 30,
+     "level_reason": "Basic classification of non-wetting behavior.",
+     "type": "condition",
+     "source_quote": "A liquid does not wet a solid when the contact angle is obtuse",
+     "source_card_id": "wc-phy11-mpof-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Key defining condition for non-wetting"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-072.f3",
+     "text": "Mercury on glass: θ ≈ 140°",
+     "peek": "Mercury does not wet glass because its contact angle is obtuse, approximately 140 degrees.",
+     "level": 35,
+     "level_reason": "Classic example of a non-wetting system.",
+     "type": "example",
+     "source_quote": "Mercury on glass: θ ≈ 140°",
+     "source_card_id": "wc-phy11-mpof-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard important specific example"
+     }
+    }
+   ],
+   "lookalike_key": "contact-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-072",
+    "wc-phy11-mpof-v3-073"
+   ],
+   "source_quotes": [
+    "A liquid wets a solid surface when the contact angle is acute",
+    "A liquid does not wet a solid when the contact angle is obtuse",
+    "Mercury on glass: θ ≈ 140°"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if a liquid spreads on or avoids a solid surface."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-074",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "h = (2S cosθ)/(rρg)",
+    "level": 20,
+    "why": "Determines the height a liquid rises or falls in a capillary tube based on surface tension and radius."
+   },
+   "level": 20,
+   "level_reason": "Standard introductory formula for fluid mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-074.f1",
+     "text": "h ∝ 1/r",
+     "peek": "The height of liquid rise h is inversely proportional to the tube radius r.",
+     "level": 15,
+     "level_reason": "Basic proportionality from Jurin's Law.",
+     "type": "consequence",
+     "source_quote": "The rise h is inversely proportional to the tube radius r.",
+     "source_card_id": "wc-phy11-mpof-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important proportionality derived from anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-074.f2",
+     "text": "θ > 90°: h is negative",
+     "peek": "If the contact angle is obtuse, the liquid level is depressed instead of rising.",
+     "level": 45,
+     "level_reason": "Explains sign convention for depression.",
+     "type": "condition",
+     "source_quote": "If θ > 90°, cosθ is negative, and the liquid level is depressed instead of rising.",
+     "source_card_id": "wc-phy11-mpof-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains consequence of obtuse angles"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-074.f3",
+     "text": "R = r/cosθ",
+     "peek": "The radius of curvature R of the meniscus relates to tube radius r and contact angle θ.",
+     "level": 30,
+     "level_reason": "Geometric relationship of the meniscus.",
+     "type": "symbol",
+     "source_quote": "In a tube of radius r, R = r/cosθ.",
+     "source_card_id": "wc-phy11-mpof-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches relationship between tube and curvature"
+     }
+    }
+   ],
+   "lookalike_key": "capillary-action",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-074"
+   ],
+   "source_quotes": [
+    "The rise h is inversely proportional to the tube radius r.",
+    "If θ > 90°, cosθ is negative, and the liquid level is depressed instead of rising.",
+    "In a tube of radius r, R = r/cosθ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the height a liquid rises or falls in a capillary tube based on surface tension and radius."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-082",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Coalescence",
+    "level": 35,
+    "why": "Explains why temperature increases when small droplets merge into a larger one."
+   },
+   "level": 35,
+   "level_reason": "Explains energy conservation in surface processes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-082.f1",
+     "text": "Area decreases",
+     "peek": "When droplets merge, the total surface area of the system is reduced.",
+     "level": 20,
+     "level_reason": "Basic geometric consequence of merging.",
+     "type": "consequence",
+     "source_quote": "total surface area decreases while the total volume stays the same.",
+     "source_card_id": "wc-phy11-mpof-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core physical change in coalescence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-082.f2",
+     "text": "Energy is released",
+     "peek": "Lower surface area leads to a release of excess surface energy.",
+     "level": 30,
+     "level_reason": "Thermodynamic result of area reduction.",
+     "type": "consequence",
+     "source_quote": "this reduction in area results in a release of energy.",
+     "source_card_id": "wc-phy11-mpof-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core energy consequence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-082.f3",
+     "text": "Temperature rises",
+     "peek": "Released surface energy converts to thermal energy, heating the drop.",
+     "level": 40,
+     "level_reason": "Important physical observable in droplet merging.",
+     "type": "consequence",
+     "source_quote": "causing the temperature of the resulting large drop to rise slightly.",
+     "source_card_id": "wc-phy11-mpof-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Resulting thermal effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpof-v3-082.f4",
+     "text": "Process is spontaneous",
+     "peek": "Merging is favorable as it leads to a lower total energy state.",
+     "level": 50,
+     "level_reason": "Advanced conceptual insight into stability.",
+     "type": "condition",
+     "source_quote": "The process is spontaneous because it leads to a lower energy state.",
+     "source_card_id": "wc-phy11-mpof-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Thermodynamic nature of process"
+     }
+    }
+   ],
+   "lookalike_key": "drop-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpof-v3-082"
+   ],
+   "source_quotes": [
+    "total surface area decreases while the total volume stays the same.",
+    "this reduction in area results in a release of energy.",
+    "causing the temperature of the resulting large drop to rise slightly.",
+    "The process is spontaneous because it leads to a lower energy state."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why temperature increases when small droplets merge into a larger one."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-b81c0015-5c59-",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Venturimeter measures:",
+    "level": 25,
+    "why": "Venturimeter uses Bernoulli's principle to measure flow speed by pressure difference."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-b81c0015-5c59-.a",
+     "text": "Flow speed / volume flow rate",
+     "peek": "Venturimeter measures:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Flow speed / volume flow rate",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "b81c0015-5c59-46f1-88b1-9a19385c1cc2"
+   ],
+   "source_quotes": [
+    "Venturimeter measures:",
+    "Flow speed / volume flow rate"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Venturimeter uses Bernoulli's principle to measure flow speed by pressure difference."
+  },
+  {
+   "set_id": "mq-e1bad472-4cfb-",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Surface tension T has SI unit:",
+    "level": 25,
+    "why": "Surface tension = force per unit length, so SI unit is N/m (equivalent to J/m²)."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-e1bad472-4cfb-.a",
+     "text": "N/m",
+     "peek": "Surface tension T has SI unit:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "N/m",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "e1bad472-4cfb-4f30-b042-b1a86887d509"
+   ],
+   "source_quotes": [
+    "Surface tension T has SI unit:",
+    "N/m"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Surface tension = force per unit length, so SI unit is N/m (equivalent to J/m²)."
+  }
+ ],
+ "import": {
+  "batch_id": "b-558ca6f82a25",
+  "at": "2026-12-21T05:24:57.927130+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 42,
+  "imported": 42,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+    "set_count": 42,
+    "content_ceiling": 65,
+    "content_hash": "sha256:5e6f0aaa3fa945812b28481bd8aabdfd143cae310489a8f70075e6655643cc77"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-48e4a1c8b174",
+   "at": "2026-12-21T05:24:57.946104+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 2,
+   "imported": 2,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+     "set_count": 44,
+     "content_ceiling": 65,
+     "content_hash": "sha256:c3c779ddcf4137dceede6a25fee392699f596e42b30f993791f45c0b6ccf464e"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

@@ -1,0 +1,1505 @@
+{
+ "at": "2026-12-21T07:45:11.092410+00:00",
+ "chapter": "jee-phy-12-dual-nature-of-radiation-and-matter",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-dual-nature-of-radiation-and-matter",
+  "cards": 57,
+  "clusters": 57,
+  "skipped_by_model": 2,
+  "traps": 1,
+  "traps_verified": 1,
+  "traps_unresolved": 5,
+  "traps_dropped_by_verifier": 4,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "m found from e and e/m [this_anchor/teaches]: About mass determination, not charge quantization",
+   "Needs E ≈ 10⁸ V/m [teaches]: Merely restates the anchor",
+   "Process is in­stan­ta­neous [this_anchor/teaches]: Property of the effect, not the threshold condition",
+   "Emitted: 'pho­to­elec­trons' [this_anchor/teaches]: Terminology for the effect, not the threshold condition",
+   "Kmax = hν − Φ₀ [this_anchor]: Better placed under the photoelectric equation anchor.",
+   "E = hc/λ [teaches]: Pure algebraic substitution of frequency with wavelength.",
+   "Kmax is mea­sured as eV₀ [this_anchor]: Better placed under the Kmax = eV0 anchor.",
+   "Slope of Kmax vs ν: h [this_anchor]: Fact is about the Kmax equation",
+   "Intensity ∝ pho­tocur­rent [this_anchor]: Matches I ∝ Intensity anchor perfectly",
+   "hν > φ₀ for emission [this_anchor]: Fact is exactly the condition anchor",
+   "p = E/c = h/λ [teaches]: Pure algebra restatement of the anchor relation",
+   "Intensity ∝ Photon count [this_anchor/teaches]: Describes intensity, not the de Broglie wavelength or photon momentum",
+   "λ = h/(mv) [teaches]: Pure algebra substitution step for p = mv",
+   "λ ∝ 1/p [teaches]: Direct mathematical proportionality from the anchor",
+   "e⁻: λ ≈ 1.227/√V nm [this_anchor]: Derived from kinetic energy relation with voltage, fits better there",
+   "λ = c/ν [teaches]: Pure restatement of the anchor formula",
+   "Photons have no rest mass [this_anchor]: Belongs under the specific rest mass anchor",
+   "λ is on order of 1 Å [correct/teaches]: Missing required condition (for ~100V electrons)",
+   "λ matches atomic spacing [correct/teaches]: Missing required condition (for ~100V electrons)",
+   "λ ≈ √(150/V) Å [correct/teaches]: Missing required condition (only true for electrons, not all particles)"
+  ],
+  "lint_examples": [
+   "ANCHOR e/m = 1.76 × 10¹¹ C/kg: worked_calc",
+   "Emit in visible light: label_tile",
+   "Zn/(Mg) need UV light: ascii_subscript",
+   "Controls plate A polarity: label_tile",
+   "In­de­pen­dent of Voltage: label_tile",
+   "Collects all pho­to­elec­trons: label_tile",
+   "W = eV: ascii_subscript",
+   "Filters by KE > eV: ascii_subscript",
+   "Con­stant for fixed f: label_tile",
+   "V in Volts → Kmax in eV: ascii_subscript",
+   "Wave theory failure: label_tile",
+   "Linear de­pen­dence: label_tile",
+   "Metal specific property: label_tile",
+   "Surface phe­nom­e­non: label_tile",
+   "x-in­ter­cept = ν₀: ascii_minus",
+   "y-in­ter­cept = −Φ₀/e: ascii_minus",
+   "In­de­pen­dent of intensity: label_tile",
+   "One-to-one in­ter­ac­tion: label_tile",
+   "E(eV) ≈ 1242 / λ(nm): ascii_subscript",
+   "y-in­ter­cept is −φ₀/e: ascii_minus",
+   "Con­tin­u­ous energy range: label_tile",
+   "E(eV) ≈ 1240 / λ(nm): ascii_subscript",
+   "Kmax in­de­pen­dent of Intensity: label_tile",
+   "Dom­i­nant at small scales: label_tile",
+   "In­de­pen­dent of charge: label_tile"
+  ],
+  "lint": {
+   "anchor_worked_calc": 1,
+   "fact_label_tile": 15,
+   "fact_ascii_subscript": 6,
+   "fact_ascii_minus": 3
+  },
+  "reject": {
+   "under_2_after_lint": 6,
+   "quote_not_verbatim": 5,
+   "under_2_after_gates": 7,
+   "tile_fit": 3,
+   "no_source_card": 2,
+   "verifier_this_anchor": 11,
+   "verifier_teaches": 13,
+   "under_2_after_verify": 9,
+   "verifier_correct": 3
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-dnoram-v3-067",
+    "fact": "λ is on order of 1 Å",
+    "quote": "For an electron accelerated through a few hundred volts, λ is on the order of 10⁻¹⁰ m (1 Å)",
+    "why": "Missing required condition (for ~100V electrons)"
+   },
+   {
+    "card": "wc-phy12-dnoram-v3-067",
+    "fact": "λ matches atomic spacing",
+    "quote": "This distance is comparable to the inter-atomic spacing in crystals, allowing electrons to undergo diffraction",
+    "why": "Missing required condition (for ~100V electrons)"
+   },
+   {
+    "card": "wc-phy12-dnoram-v3-067",
+    "fact": "λ ≈ √(150/V) Å",
+    "quote": "For a non-relativistic electron accelerated through V volts, λ (in Å) ≈ √(150/V)",
+    "why": "Missing required condition (only true for electrons, not all particles)"
+   }
+  ],
+  "notation": {
+   "changed": 55,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 25,
+  "traps_proposed": 6,
+  "verified_sets": 16,
+  "qa": 1,
+  "accepted_sets": 16,
+  "spent": 0.3837,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-003",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "q = ne",
+    "level": 20,
+    "why": "R.A"
+   },
+   "level": 20,
+   "level_reason": "Foundational principle of charge quantisation from Millikan's experiment.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-003.f1",
+     "text": "e = 1.602 × 10⁻¹⁹ C",
+     "peek": "The elementary charge e is approximately 1.602 × 10⁻¹⁹ C",
+     "level": 10,
+     "level_reason": "The basic unit of electric charge.",
+     "type": "value",
+     "source_quote": "always an integral multiple of an elementary charge, 1.602 ×10⁻¹⁹ C",
+     "source_card_id": "wc-phy12-dnoram-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the elementary charge"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-003.f2",
+     "text": "n must be an integer",
+     "peek": "The total charge q on a body must be an integral multiple of e (n = 1, 2, 3...)",
+     "level": 25,
+     "level_reason": "Core definition of charge quantisation.",
+     "type": "condition",
+     "source_quote": "charge on an oil-droplet was always an integral multiple of an elementary charge",
+     "source_card_id": "wc-phy12-dnoram-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the quantization multiplier"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-003"
+   ],
+   "source_quotes": [
+    "always an integral multiple of an elementary charge, 1.602 ×10⁻¹⁹ C",
+    "charge on an oil-droplet was always an integral multiple of an elementary charge"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "R.A"
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-005",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ther­mi­on­ic emission",
+    "level": 35,
+    "why": "Heating a metal provides thermal energy to free electrons, allowing them to overcome the work function and escape the surface."
+   },
+   "level": 35,
+   "level_reason": "Mechanisms of electron emission involving thermal energy and work function.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-005.f1",
+     "text": "Needs Thermal E > φ₀",
+     "peek": "Emission occurs if an electron's thermal energy exceeds the metal's work function",
+     "level": 30,
+     "level_reason": "Energy threshold for emission.",
+     "type": "condition",
+     "source_quote": "If an electron's thermal energy exceeds the metal's work function (φ₀), it can break free",
+     "source_card_id": "wc-phy12-dnoram-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the energy condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-005.f2",
+     "text": "Rate depends on Temp",
+     "peek": "The rate of electron emission depends exponentially on the temperature",
+     "level": 45,
+     "level_reason": "Temperature dependence of the emission current.",
+     "type": "cause",
+     "source_quote": "rate of emission depends exponentially on the temperature and the work function",
+     "source_card_id": "wc-phy12-dnoram-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains rate dependency"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-dnoram-v3-013",
+      "correction": "Thermionic emission is heat-driven; photoelectric emission depends on frequency, not temperature."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-005.f3",
+     "text": "Emitted: 'ther­mi­ons'",
+     "peek": "Electrons released through heating are commonly called thermions",
+     "level": 15,
+     "level_reason": "Terminology for heat-emitted electrons.",
+     "type": "symbol",
+     "source_quote": "emitted electrons are often called thermions",
+     "source_card_id": "wc-phy12-dnoram-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific terminology"
+     }
+    }
+   ],
+   "lookalike_key": "emission-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-005"
+   ],
+   "source_quotes": [
+    "If an electron's thermal energy exceeds the metal's work function (φ₀), it can break free",
+    "rate of emission depends exponentially on the temperature and the work function",
+    "emitted electrons are often called thermions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Heating a metal provides thermal energy to free electrons, allowing them to overcome the work function and escape the surface."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-006",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "E ≈ 10⁸ V/m",
+    "level": 50,
+    "why": "A very strong external electric field (~10⁸ V/m) can exert enough force on electrons to pull them directly out of a metal."
+   },
+   "level": 50,
+   "level_reason": "Specific magnitude of fields required for cold emission.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-006.f1",
+     "text": "Occurs at sharp points",
+     "peek": "High fields are easier to concentrate and maintain at sharp needle points",
+     "level": 55,
+     "level_reason": "Geometric dependence of field concentration.",
+     "type": "site",
+     "source_quote": "field emission often occurs at sharp points or needles where the electric field is naturally concentrated",
+     "source_card_id": "wc-phy12-dnoram-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains where field emission occurs"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-006.f2",
+     "text": "Is a 'cold' process",
+     "peek": "Field emission can occur at room temperature without heating the metal",
+     "level": 30,
+     "level_reason": "Distinguishes from thermionic emission.",
+     "type": "condition",
+     "source_quote": "allowing electrons to escape even at room temperature",
+     "source_card_id": "wc-phy12-dnoram-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes nature of the process"
+     }
+    }
+   ],
+   "lookalike_key": "emission-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-006"
+   ],
+   "source_quotes": [
+    "field emission often occurs at sharp points or needles where the electric field is naturally concentrated",
+    "allowing electrons to escape even at room temperature"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A very strong external electric field (~10⁸ V/m) can exert enough force on electrons to pull them directly out of a metal."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-013",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Pho­to­elec­tric vacuum tube",
+    "level": 20,
+    "why": "It provides a collision-free environment to study electron emission without energy loss."
+   },
+   "level": 20,
+   "level_reason": "Introductory experimental setup for dual nature of matter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-013.f1",
+     "text": "Vacuum: no air col­li­sions",
+     "peek": "Vacuum ensures that the kinetic energy of electrons remains unchanged by air resistance during their flight.",
+     "level": 15,
+     "level_reason": "Basics of the experimental setup and its purpose.",
+     "type": "condition",
+     "source_quote": "vacuum ensures that the kinetic energy of electrons remains unchanged by air resistance during their flight",
+     "source_card_id": "wc-phy12-dnoram-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains purpose of vacuum"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-013.f2",
+     "text": "Quartz: UV trans­par­ent",
+     "peek": "A transparent quartz window allows high-frequency ultraviolet radiation to pass through.",
+     "level": 25,
+     "level_reason": "Identifies the specific material property required for UV passage.",
+     "type": "other",
+     "source_quote": "quartz allows high-frequency ultraviolet radiation to pass and strike the emitter",
+     "source_card_id": "wc-phy12-dnoram-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains purpose of quartz"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-013"
+   ],
+   "source_quotes": [
+    "vacuum ensures that the kinetic energy of electrons remains unchanged by air resistance during their flight",
+    "quartz allows high-frequency ultraviolet radiation to pass and strike the emitter"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It provides a collision-free environment to study electron emission without energy loss."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-015",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "I ∝ Intensity",
+    "level": 25,
+    "why": "Shows the linear link between photon count and charge flow rate."
+   },
+   "level": 25,
+   "level_reason": "Basic proportional relationship in photoelectric effect.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-015.f1",
+     "text": "1 photon : 1 electron",
+     "peek": "In the photoelectric effect, one photon interacts with one electron.",
+     "level": 25,
+     "level_reason": "Fundamental quantum principle governing the relation.",
+     "type": "cause",
+     "source_quote": "one photon interacts with one electron",
+     "source_card_id": "wc-phy12-dnoram-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the underlying mechanism for proportionality"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-015.f2",
+     "text": "Needs v > v₀",
+     "peek": "Linear relationship holds as long as the frequency of light is above the threshold frequency.",
+     "level": 40,
+     "level_reason": "Crucial requirement for any photocurrent to exist.",
+     "type": "condition",
+     "source_quote": "as long as the frequency of light is kept constant and is above the threshold frequency",
+     "source_card_id": "wc-phy12-dnoram-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Required condition for the relationship"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-015.f3",
+     "text": "I is rate of charge flow",
+     "peek": "Since current is the rate of flow of charge, photocurrent is proportional to light intensity.",
+     "level": 15,
+     "level_reason": "Definition of electric current applied to photoelectrons.",
+     "type": "other",
+     "source_quote": "current is the rate of flow of charge, the photocurrent (I) is directly proportional to the light intensity",
+     "source_card_id": "wc-phy12-dnoram-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines terms used in the relationship"
+     }
+    }
+   ],
+   "lookalike_key": "intensity-effects",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-015"
+   ],
+   "source_quotes": [
+    "one photon interacts with one electron",
+    "as long as the frequency of light is kept constant and is above the threshold frequency",
+    "current is the rate of flow of charge, the photocurrent (I) is directly proportional to the light intensity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Shows the linear link between photon count and charge flow rate."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-018",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Stopping potential",
+    "level": 25,
+    "why": "The magnitude of reverse voltage that makes photocurrent vanish."
+   },
+   "level": 25,
+   "level_reason": "Central parameter for explaining the particle nature of light.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-018.f1",
+     "text": "I = 0 at V = −V₀",
+     "peek": "Stopping potential V₀ is the negative potential where photoelectric current completely vanishes.",
+     "level": 15,
+     "level_reason": "Definition of stopping potential.",
+     "type": "value",
+     "source_quote": "minimum negative potential applied to the collector plate for which the photoelectric current completely vanishes",
+     "source_card_id": "wc-phy12-dnoram-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Stipulates the exact condition for stopping potential."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-018.f2",
+     "text": "Mea­sures Kmax",
+     "peek": "V₀ is a direct measure of the maximum kinetic energy of the photoelectrons.",
+     "level": 25,
+     "level_reason": "Primary physical significance of V₀.",
+     "type": "consequence",
+     "source_quote": "This potential is a direct measure of the maximum kinetic energy of the photoelectrons",
+     "source_card_id": "wc-phy12-dnoram-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches what physical quantity V0 directly measures."
+     }
+    }
+   ],
+   "lookalike_key": "saturation-v0",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-018"
+   ],
+   "source_quotes": [
+    "minimum negative potential applied to the collector plate for which the photoelectric current completely vanishes",
+    "This potential is a direct measure of the maximum kinetic energy of the photoelectrons"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The magnitude of reverse voltage that makes photocurrent vanish."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-019",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Kmax = eV₀",
+    "level": 35,
+    "why": "Relates microscopic electron energy to a measurable macroscopic voltage."
+   },
+   "level": 35,
+   "level_reason": "Calculations involving stopping potential and energy conversion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-019.f1",
+     "text": "Work done = eV₀",
+     "peek": "The work done by the stopping potential to bring the electron to rest is eV₀.",
+     "level": 30,
+     "level_reason": "Applies electrostatics to electron energy.",
+     "type": "symbol",
+     "source_quote": "work done by the stopping potential to bring this electron to rest is eV₀",
+     "source_card_id": "wc-phy12-dnoram-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the eV0 term as the work done by retarding field."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-019.f2",
+     "text": "Fastest elec­trons only",
+     "peek": "Kmax refers to the energy of the fastest electrons; many others have less energy.",
+     "level": 50,
+     "level_reason": "Distinguishes between maximum and average/distributed energy.",
+     "type": "condition",
+     "source_quote": "Kmax refers to the energy of the fastest electrons; many others are emitted with less energy",
+     "source_card_id": "wc-phy12-dnoram-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies that Kmax only applies to the fastest electrons."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-019"
+   ],
+   "source_quotes": [
+    "work done by the stopping potential to bring this electron to rest is eV₀",
+    "Kmax refers to the energy of the fastest electrons; many others are emitted with less energy"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates microscopic electron energy to a measurable macroscopic voltage."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-027",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Thresh­old fre­quen­cy ν₀",
+    "level": 20,
+    "why": "The minimum 'cut-off' frequency below which no photoelectrons are emitted."
+   },
+   "level": 20,
+   "level_reason": "Standard term in photoelectric effect studies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-027.f1",
+     "text": "ν₀ = Φ₀/h",
+     "peek": "Threshold frequency is the work function divided by Planck's constant.",
+     "level": 20,
+     "level_reason": "Basic relationship between material and frequency.",
+     "type": "other",
+     "source_quote": "the threshold frequency ν₀ = Φ₀/h = 2.14 / (4.14 × 10⁻¹⁵) ≈ 5.17 × 10¹⁴ Hz",
+     "source_card_id": "wc-phy12-dnoram-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the defining formula for threshold frequency."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-027.f2",
+     "text": "Kmax = 0 at ν = ν₀",
+     "peek": "At the threshold frequency, emitted electrons have zero kinetic energy.",
+     "level": 30,
+     "level_reason": "Defines the limit of the photoelectric effect.",
+     "type": "condition",
+     "source_quote": "incident photon energy exactly matches the work function Φ₀, leaving zero kinetic energy",
+     "source_card_id": "wc-phy12-dnoram-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical state forming the threshold."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-027.f3",
+     "text": "λ₀ = c/ν₀",
+     "peek": "Threshold wavelength is the speed of light divided by threshold frequency.",
+     "level": 35,
+     "level_reason": "Introduces the reciprocal relationship with wavelength.",
+     "type": "other",
+     "source_quote": "Threshold wavelength is a maximum (λ₀ = c/ν₀)",
+     "source_card_id": "wc-phy12-dnoram-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Introduces and relates threshold wavelength."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-027"
+   ],
+   "source_quotes": [
+    "the threshold frequency ν₀ = Φ₀/h = 2.14 / (4.14 × 10⁻¹⁵) ≈ 5.17 × 10¹⁴ Hz",
+    "incident photon energy exactly matches the work function Φ₀, leaving zero kinetic energy",
+    "Threshold wavelength is a maximum (λ₀ = c/ν₀)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The minimum 'cut-off' frequency below which no photoelectrons are emitted."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-039",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Kmax = hν − φ₀",
+    "level": 30,
+    "why": "Describes the conservation of energy in the photoelectric process for an ejected electron."
+   },
+   "level": 30,
+   "level_reason": "Standard Einstein photoelectric equation introduced early in Modern Physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-039.f1",
+     "text": "Kmax: upper limit of energy",
+     "peek": "Kmax represents the upper limit of energy for the most loosely bound surface electrons.",
+     "level": 25,
+     "level_reason": "Basic definition of the term in the formula.",
+     "type": "consequence",
+     "source_quote": "Kmax represents the upper limit of energy for the most loosely bound surface electrons.",
+     "source_card_id": "wc-phy12-dnoram-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical meaning of the Kmax term."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-039.f2",
+     "text": "Kmax depends on fre­quen­cy",
+     "peek": "This equation predicts a linear relationship between frequency and stopping potential.",
+     "level": 30,
+     "level_reason": "Establishes the fundamental relationship between variables.",
+     "type": "consequence",
+     "source_quote": "This equation predicts a linear relationship between frequency and stopping potential.",
+     "source_card_id": "wc-phy12-dnoram-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the functional dependence of Kmax."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-039"
+   ],
+   "source_quotes": [
+    "Kmax represents the upper limit of energy for the most loosely bound surface electrons.",
+    "This equation predicts a linear relationship between frequency and stopping potential."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the conservation of energy in the photoelectric process for an ejected electron."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-040",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Work Function (φ₀)",
+    "level": 30,
+    "why": "The minimum energy barrier a metal presents to its free electrons."
+   },
+   "level": 30,
+   "level_reason": "Essential definition of the energy barrier in metals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-040.f1",
+     "text": "φ₀ is a property of material",
+     "peek": "It depends on the nature of the metal and its surface conditions.",
+     "level": 35,
+     "level_reason": "Identifies that the work function is independent of light intensity.",
+     "type": "condition",
+     "source_quote": "It depends on the nature of the metal and its surface conditions.",
+     "source_card_id": "wc-phy12-dnoram-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-040.f2",
+     "text": "φ₀ unit: eV",
+     "peek": "The work function is typically measured in electron-volts (eV).",
+     "level": 15,
+     "level_reason": "Standard unit for atomic energy levels.",
+     "type": "unit",
+     "source_quote": "It is typically measured in electron-volts (eV).",
+     "source_card_id": "wc-phy12-dnoram-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-040.f3",
+     "text": "Low φ₀: more pho­to­sen­si­tive",
+     "peek": "Lower work function means the metal is more 'photo-sensitive' and requires less energetic light.",
+     "level": 45,
+     "level_reason": "Conceptual link between work function and sensitivity.",
+     "type": "consequence",
+     "source_quote": "Lower work function means the metal is more 'photo-sensitive' and requires less energetic light",
+     "source_card_id": "wc-phy12-dnoram-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-040"
+   ],
+   "source_quotes": [
+    "It depends on the nature of the metal and its surface conditions.",
+    "It is typically measured in electron-volts (eV).",
+    "Lower work function means the metal is more 'photo-sensitive' and requires less energetic light"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The minimum energy barrier a metal presents to its free electrons."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-041",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Thresh­old Fre­quen­cy (ν₀)",
+    "level": 35,
+    "why": "Sets the minimum frequency required for photoelectric emission."
+   },
+   "level": 35,
+   "level_reason": "Key concept differentiating wave and particle theories.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-041.f1",
+     "text": "ν < ν₀: no emission",
+     "peek": "If the incident frequency ν is less than a certain threshold ν₀, no electrons are emitted.",
+     "level": 20,
+     "level_reason": "Fundamental cutoff rule for the photoelectric effect.",
+     "type": "condition",
+     "source_quote": "if the incident frequency ν is less than a certain threshold ν₀, no electrons are emitted",
+     "source_card_id": "wc-phy12-dnoram-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-041.f2",
+     "text": "Proof: particle nature",
+     "peek": "This absolute cutoff is a direct proof of the particle nature of light.",
+     "level": 50,
+     "level_reason": "Core theoretical significance of the threshold.",
+     "type": "consequence",
+     "source_quote": "This absolute cutoff is a direct proof of the particle nature of light.",
+     "source_card_id": "wc-phy12-dnoram-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-041"
+   ],
+   "source_quotes": [
+    "if the incident frequency ν is less than a certain threshold ν₀, no electrons are emitted",
+    "This absolute cutoff is a direct proof of the particle nature of light."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Sets the minimum frequency required for photoelectric emission."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-044",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "I = n · hν",
+    "level": 40,
+    "why": "Defines intensity as the flux of photons rather than wave amplitude."
+   },
+   "level": 40,
+   "level_reason": "Essential for understanding photon counting and intensity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-044.f1",
+     "text": "One photon: one electron",
+     "peek": "In the photoelectric effect, if ν > ν₀, one photon is absorbed by one electron.",
+     "level": 45,
+     "level_reason": "Core mechanism of the particle-like interaction.",
+     "type": "condition",
+     "source_quote": "one photon is absorbed by one electron.",
+     "source_card_id": "wc-phy12-dnoram-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-044.f2",
+     "text": "I has no effect on Kmax",
+     "peek": "Intensity has NO effect on the maximum kinetic energy of electrons.",
+     "level": 35,
+     "level_reason": "Common trap regarding intensity vs energy.",
+     "type": "condition",
+     "source_quote": "Intensity has NO effect on the maximum kinetic energy of electrons.",
+     "source_card_id": "wc-phy12-dnoram-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-044"
+   ],
+   "source_quotes": [
+    "one photon is absorbed by one electron.",
+    "Intensity has NO effect on the maximum kinetic energy of electrons."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines intensity as the flux of photons rather than wave amplitude."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-048",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "0 ≤ K ≤ Kmax",
+    "level": 55,
+    "why": "Explains why emitted electrons have a range of kinetic energies."
+   },
+   "level": 55,
+   "level_reason": "Subtle conceptual point often tested in multiple-choice questions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-048.f1",
+     "text": "Internal col­li­sions: heat",
+     "peek": "These internal collisions dissipate some of the kinetic energy as heat.",
+     "level": 60,
+     "level_reason": "Explains the mechanism behind energy distribution.",
+     "type": "cause",
+     "source_quote": "These internal collisions dissipate some of the kinetic energy as heat.",
+     "source_card_id": "wc-phy12-dnoram-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-048.f2",
+     "text": "Kmax is upper limit only",
+     "peek": "Kmax is the upper limit, not the fixed value for all electrons.",
+     "level": 50,
+     "level_reason": "Clarifies the difference between Kmax and actual K.",
+     "type": "condition",
+     "source_quote": "Kmax is the upper limit, not the fixed value for all electrons.",
+     "source_card_id": "wc-phy12-dnoram-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-048"
+   ],
+   "source_quotes": [
+    "These internal collisions dissipate some of the kinetic energy as heat.",
+    "Kmax is the upper limit, not the fixed value for all electrons."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why emitted electrons have a range of kinetic energies."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-054",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Photon Rest Mass",
+    "level": 50,
+    "why": "A photon is a packet of energy that always moves at speed c; its rest mass is strictly zero."
+   },
+   "level": 50,
+   "level_reason": "Conceptual point regarding relativistic limits and particle definitions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-054.f1",
+     "text": "Rest mass is strictly zero",
+     "peek": "A photon has no mass at rest; its energy and momentum are purely kinetic.",
+     "level": 40,
+     "level_reason": "Defines the fundamental identity of the photon.",
+     "type": "value",
+     "source_quote": "Unlike matter particles, a photon can never be at rest in any inertial frame. Its energy and momentum are purely kinetic in nature.",
+     "source_card_id": "wc-phy12-dnoram-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly answers and reinforces the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-054.f2",
+     "text": "Speed in vacuum is c",
+     "peek": "Photons always travel at exactly c regardless of the observer's motion.",
+     "level": 20,
+     "level_reason": "Basic postulate of relativity applied to photons.",
+     "type": "condition",
+     "source_quote": "This property is why light always travels at exactly c in a vacuum regardless of the observer's motion.",
+     "source_card_id": "wc-phy12-dnoram-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates consequence of having zero rest mass"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-054"
+   ],
+   "source_quotes": [
+    "Unlike matter particles, a photon can never be at rest in any inertial frame. Its energy and momentum are purely kinetic in nature.",
+    "This property is why light always travels at exactly c in a vacuum regardless of the observer's motion."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A photon is a packet of energy that always moves at speed c; its rest mass is strictly zero."
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-061",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ra­di­a­tion Pressure",
+    "level": 75,
+    "why": "Photons carry momentum p = h/λ"
+   },
+   "level": 75,
+   "level_reason": "Advanced topic involving momentum change and surface properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-061.f1",
+     "text": "Pressure = I/c (ab­sorp­tion)",
+     "peek": "Pressure on a perfectly absorbing surface is Intensity divided by speed of light.",
+     "level": 70,
+     "level_reason": "Relates macroscopic pressure to intensity for simple absorption.",
+     "type": "value",
+     "source_quote": "For a perfectly absorbing surface, the momentum transferred per photon is p.",
+     "source_card_id": "wc-phy12-dnoram-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific formula for absorption"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-061.f2",
+     "text": "Pressure = 2I/c (re­flec­tion)",
+     "peek": "Pressure doubles for perfectly reflecting surfaces due to 2p momentum change.",
+     "level": 80,
+     "level_reason": "Common JEE numerical variation involving momentum reversal.",
+     "type": "value",
+     "source_quote": "For a perfectly reflecting surface, it is 2p (due to the direction reversal).",
+     "source_card_id": "wc-phy12-dnoram-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific formula for reflection"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-061"
+   ],
+   "source_quotes": [
+    "For a perfectly absorbing surface, the momentum transferred per photon is p.",
+    "For a perfectly reflecting surface, it is 2p (due to the direction reversal)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Photons carry momentum p = h/λ"
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-068",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P(x) ∝ |ψ(x)|²",
+    "level": 85,
+    "why": "Born's rule: matter waves are probability waves, not physical oscillations of matter."
+   },
+   "level": 85,
+   "level_reason": "Abstract quantum mechanical interpretation of matter waves",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-068.f1",
+     "text": "ψ² is prob­a­bil­i­ty density",
+     "peek": "The square of the wave's amplitude at a position determines the probability density.",
+     "level": 75,
+     "level_reason": "High-level interpretation of the wave function",
+     "type": "consequence",
+     "source_quote": "the square of the wave's amplitude at a position determines the probability density",
+     "source_card_id": "wc-phy12-dnoram-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the meaning of the terms in the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-068.f2",
+     "text": "Node: ψ = 0 → P = 0",
+     "peek": "At a node, ψ = 0 so the probability density is exactly zero.",
+     "level": 80,
+     "level_reason": "Applies probability concept to wave geometry",
+     "type": "example",
+     "source_quote": "At a node, ψ = 0 so the probability density is exactly 0",
+     "source_card_id": "wc-phy12-dnoram-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful specific boundary condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-dnoram-v3-068.f3",
+     "text": "|ψ| doubles → P(x) × 4",
+     "peek": "In a region where |ψ| doubles, the probability density |ψ|² increases by 4 times.",
+     "level": 65,
+     "level_reason": "Mathematical consequence of squaring amplitude",
+     "type": "value",
+     "source_quote": "In a region where |ψ| doubles, the probability density |ψ|² increases by 4 times",
+     "source_card_id": "wc-phy12-dnoram-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Demonstrates the quadratic dependence clearly"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-dnoram-v3-068"
+   ],
+   "source_quotes": [
+    "the square of the wave's amplitude at a position determines the probability density",
+    "At a node, ψ = 0 so the probability density is exactly 0",
+    "In a region where |ψ| doubles, the probability density |ψ|² increases by 4 times"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Born's rule: matter waves are probability waves, not physical oscillations of matter."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-1ba20e9a-ce10-",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Photon rest mass is?",
+    "level": 25,
+    "why": "Photons are massless particles; they have zero rest mass."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-1ba20e9a-ce10-.a",
+     "text": "Zero",
+     "peek": "Photon rest mass is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Zero",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "1ba20e9a-ce10-4560-b094-44526f0279d6"
+   ],
+   "source_quotes": [
+    "Photon rest mass is?",
+    "Zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Photons are massless particles; they have zero rest mass."
+  }
+ ],
+ "import": {
+  "batch_id": "b-44ee744e5181",
+  "at": "2026-12-21T07:45:11.076514+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 16,
+  "imported": 16,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+    "set_count": 16,
+    "content_ceiling": 60,
+    "content_hash": "sha256:96890297999ddd0ad710d6e74b5a5f0e5284aa6b86c844e1085001079d82fbbb"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-4abab9644a46",
+   "at": "2026-12-21T07:45:11.087336+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+     "set_count": 17,
+     "content_ceiling": 60,
+     "content_hash": "sha256:b51e24cbe4b310c26305a33bfc27e31e533f3e8e498d93b2c2a2a4f9f8fecb2f"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

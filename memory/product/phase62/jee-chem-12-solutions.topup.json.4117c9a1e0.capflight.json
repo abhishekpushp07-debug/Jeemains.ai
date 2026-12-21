@@ -1,0 +1,200 @@
+{
+"specs": {
+"Henry’s law constant for oxygen in water at 298 K is 3.30 × 10^7 mm": {
+"family": "henry",
+"KH": [
+33000000.0
+],
+"caption": "Henry's Law for O2 in water at 298 K (KH = 3.3x10^7 mm)"
+},
+"Example 1.11: 1.26g protein in 200mL at 300K gives 2.57 x 10^-3 bar osmotic pressure": {
+"family": "osmosis",
+"C": 0.000103,
+"T": 300,
+"caption": "Osmotic pressure of protein solution (2.57 x 10^-3 bar)"
+},
+"Henry’s law constant for CO2 in water at 298 K is 1.67 × 10^8 Pa": {
+"family": "henry",
+"KH": [
+167000000.0
+],
+"caption": "Henry's Law for CO2 in water (KH = 1.67x10^8 Pa)"
+},
+"In Fig 1.3, dashed lines I and II represent component partial pressures p1 and p2": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 150,
+"deviation": "ideal",
+"caption": "Partial pressures p1 and p2 (dashed lines I and II)"
+},
+"In Fig 1.3, line III represents total vapour pressure p_total = p1 + p2": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 150,
+"deviation": "ideal",
+"caption": "Total vapour pressure line p_total = p1 + p2"
+},
+"Non-ideal solutions fail to obey Raoult’s law across the entire concentration range": {
+"family": "graph",
+"x": {
+"label": "x1",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p",
+"min": 0,
+"max": 120
+},
+"curves": [
+{
+"fn": "100*x",
+"label": "ideal"
+},
+{
+"fn": "100*x + 20*sin(pi*x)",
+"label": "non-ideal"
+}
+],
+"caption": "Non-ideal solution deviation from Raoult's law"
+},
+"Non-ideal vapour pressure is either higher (positive) or lower (negative) than Raoult’s prediction": {
+"family": "graph",
+"x": {
+"label": "x1",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p",
+"min": 0,
+"max": 150
+},
+"curves": [
+{
+"fn": "100*x",
+"label": "ideal"
+},
+{
+"fn": "100*x + 25*sin(pi*x)",
+"label": "positive"
+},
+{
+"fn": "100*x - 20*sin(pi*x)",
+"label": "negative"
+}
+],
+"caption": "Positive and negative deviations from Raoult's law"
+},
+"Henry first established the quantitative relation between gas pressure and its solubility": {
+"family": "henry",
+"KH": [
+1.0
+],
+"caption": "Henry's Law: Quantitative relation p vs solubility"
+},
+"Dalton independently concluded gas solubility depends on its partial pressure over the liquid": {
+"family": "henry",
+"KH": [
+1.0
+],
+"caption": "Dalton's Law: Solubility depends on partial pressure"
+},
+"At 293 K and 0.987 bar, 0.716 millimoles of N2 dissolve in 1L water": {
+"family": "henry",
+"KH": [
+76506
+],
+"caption": "Henry's Law for N2 at 293 K (KH = 76506 bar)"
+},
+"Henry's Law Constant (KH) for Helium at 293 K is 144.97 kbar": {
+"family": "henry",
+"KH": [
+144.97
+],
+"caption": "Henry's Law for Helium at 293 K (KH = 144.97 kbar)"
+},
+"Henry's Law Constant (KH) for Formaldehyde at 298 K is 1.83x10^-5 kbar": {
+"family": "henry",
+"KH": [
+1.83e-05
+],
+"caption": "Henry's Law for Formaldehyde at 298 K (1.83x10^-5 kbar)"
+}
+},
+"report": {
+"template_planned": 15,
+"spec_written": 15,
+"code_ok": 15,
+"judged_ok": 12,
+"ideas": 33,
+"template_coverage_after": 0.364
+},
+"why": {
+"At x_acetone 11.8, partial pressures are p_acetone 54.9 and p_chloroform 548.1 mm Hg": "Chemical labels and graph curves mismatched for acetone-chloroform system.",
+"Intext 1.9 result: The calculated vapour pressure of water in the solution is 23.4 mm Hg": "Graph shows boiling point elevation instead of vapour pressure lowering.",
+"Molar mass M2 equals (w2 * M1 * p1°) / [w1 * (p1° - p1)] for dilute solutions": "Vapour pressure diagram shows boiling point elevation curves instead."
+},
+"figplan": {
+"Formula for relative lowering of vapour pressure including van't Hoff factor i: (p1° - p1)/p1° = i(n2/n1)": "colligative",
+"Degree of association of benzoic acid in benzene is 99.2% when forming dimers": "photo:benzoic acid crystals",
+"Henry’s law constant for methane in benzene at 298 K is 4.27 × 10^5 mm Hg": "henry",
+"The vapour pressure of pure benzene at a temperature of 300 K is 50.71 mm Hg": "photo:benzene liquid",
+"The vapour pressure of pure toluene at a temperature of 300 K is 32.06 mm Hg": "photo:toluene liquid",
+"Henry’s law constant for oxygen in water at 298 K is 3.30 × 10^7 mm": "henry",
+"Henry’s law constant for nitrogen in water at 298 K is 6.51 × 10^7 mm": "henry",
+"The van't Hoff factor (i) for CaCl2 is 2.47 in the specified problem 1.40 conditions": "concept",
+"At x_acetone 11.8, partial pressures are p_acetone 54.9 and p_chloroform 548.1 mm Hg": "concept",
+"At x_acetone 23.4, partial pressures are p_acetone 110.1 and p_chloroform 469.4 mm Hg": "graph",
+"At x_acetone 36.0, partial pressures are p_acetone 202.4 and p_chloroform 359.7 mm Hg": "graph",
+"At x_acetone 50.8, partial pressures are p_acetone 322.7 and p_chloroform 257.7 mm Hg": "graph",
+"At x_acetone 58.2, partial pressures are p_acetone 405.9 and p_chloroform 193.6 mm Hg": "graph",
+"At x_acetone 64.5, partial pressures are p_acetone 454.1 and p_chloroform 161.2 mm Hg": "graph",
+"At x_acetone 72.1, partial pressures are p_acetone 521.1 and p_chloroform 120.7 mm Hg": "graph",
+"Intext 1.5 results for 20% KI: molality is 1.5 mol/kg and molarity is 1.45 mol/L": "concept",
+"Intext 1.9 result: The calculated vapour pressure of water in the solution is 23.4 mm Hg": "concept",
+"Intext 1.12 result: The calculated vapour pressure value is 30.96 Pa": "concept",
+"Molar mass M2 equals (w2 * M1 * p1°) / [w1 * (p1° - p1)] for dilute solutions": "concept",
+"Wilted flowers revive when placed in fresh water due to the process of osmosis": "photo:wilted flowers",
+"Solutions containing less than 0.9% (mass/volume) NaCl are hypotonic to red blood cells": "concept",
+"Wilted flowers placed in fresh water regain turgidity because of osmotic water intake": "photo:fresh water flowers",
+"Example 1.11: 1.26g protein in 200mL at 300K gives 2.57 x 10^-3 bar osmotic pressure": "osmosis",
+"The molar mass of the protein calculated in Example 1.11 is 61,022 g/mol": "concept",
+"In osmotic pressure calculations, the gas constant R is 0.083 L bar mol-1 K-1": "concept",
+"The vapour pressure of pure water at 298 K is exactly 23.8 mm Hg": "photo:beaker of water",
+"The nitric acid-water azeotrope (maximum boiling) contains exactly 32% water by mass": "graph",
+"H2S is a toxic gas with a rotten egg smell used in qualitative analysis": "photo:rotten eggs",
+"Henry’s law constant for CO2 in water at 298 K is 1.67 × 10^8 Pa": "henry",
+"Soda water is packed under 2.5 atm CO2 pressure to maximize gas solubility": "photo:soda bottle",
+"In Fig 1.3, dashed lines I and II represent component partial pressures p1 and p2": "raoult",
+"In Fig 1.3, line III represents total vapour pressure p_total = p1 + p2": "raoult",
+"Total pressure p_total varies linearly between p1° and p2° (assuming p1° < p2°)": "raoult",
+"Mole fractions in vapour phase (y1, y2) obey the relation pi = yi * p_total": "concept",
+"At 298 K, the vapour pressure of pure chloroform (CHCl3) is 200 mm Hg": "photo:chloroform",
+"Solutions are classified as ideal or non-ideal based on their adherence to Raoult’s law": "concept",
+"A perfectly ideal solution is rare; most real solutions show some deviation": "concept",
+"Mixtures of bromoethane and chloroethane behave as nearly ideal solutions": "photo:chemical vials",
+"Mixtures of benzene and toluene represent a nearly ideal solution system": "photo:benzene toluene mixture",
+"Non-ideal solutions fail to obey Raoult’s law across the entire concentration range": "graph",
+"Non-ideal vapour pressure is either higher (positive) or lower (negative) than Raoult’s prediction": "graph",
+"The molar mass of ethanoic acid (C2H4O2) is 60 g mol–1": "concept",
+"2.5 g ethanoic acid in 75 g benzene yields a molality of 0.556 mol/kg": "concept",
+"Hydrogen chloride (HCl) gas exhibits high solubility when dissolved in water": "photo:HCl solution",
+"Henry first established the quantitative relation between gas pressure and its solubility": "henry",
+"Dalton independently concluded gas solubility depends on its partial pressure over the liquid": "henry",
+"Scuba air composition: 11.7% helium, 56.2% nitrogen, and 32.1% oxygen to prevent bends": "photo:scuba tank",
+"One litre of water contains approximately 55.5 moles of water molecules": "concept",
+"At 293 K and 0.987 bar, 0.716 millimoles of N2 dissolve in 1L water": "henry",
+"Henry's Law Constant (KH) for Helium at 293 K is 144.97 kbar": "henry",
+"Henry's Law Constant (KH) for H2 at 293 K is 69.16 kbar": "henry",
+"Henry's Law Constant (KH) for N2 at 293 K is 76.48 kbar": "henry",
+"Henry's Law Constant (KH) for N2 at 303 K increases to 88.84 kbar": "henry",
+"Henry's Law Constant (KH) for O2 at 293 K is 34.86 kbar": "henry",
+"Henry's Law Constant (KH) for O2 at 303 K increases to 46.82 kbar": "henry",
+"Henry's Law Constant (KH) for Argon at 298 K is 40.3 kbar": "henry",
+"Henry's Law Constant (KH) for CO2 at 298 K is 1.67 kbar": "henry",
+"Henry's Law Constant (KH) for Formaldehyde at 298 K is 1.83x10^-5 kbar": "henry",
+"Henry's Law Constant (KH) for Methane at 298 K is 0.413 kbar": "henry",
+"Henry's Law Constant (KH) for Vinyl chloride at 298 K is 0.611 kbar": "henry"
+}
+}

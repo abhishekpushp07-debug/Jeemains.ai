@@ -1,0 +1,259 @@
+{
+"specs": {
+"Ionic radii graph (Fig 4.5) shows radii (pm) versus atomic number for Ln3+, Ln4+, and Ln2+.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 56,
+"max": 72
+},
+"y": {
+"label": "Radius (pm)",
+"min": 80,
+"max": 130
+},
+"curves": [
+{
+"fn": "191.5-1.5*x",
+"label": "Ln3+"
+}
+],
+"points": [
+{
+"x": 58,
+"y": 87,
+"label": "Ce4+"
+},
+{
+"x": 63,
+"y": 117,
+"label": "Eu2+"
+},
+{
+"x": 70,
+"y": 102,
+"label": "Yb2+"
+}
+],
+"caption": "Lanthanide contraction: Ionic radii of Ln ions"
+},
+"Figure 4.4 plots observed and calculated E° (M2+ → M) values for Ti to Zn.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 21,
+"max": 31
+},
+"y": {
+"label": "E° (V)",
+"min": -2.0,
+"max": 1.0
+},
+"points": [
+{
+"x": 22,
+"y": -1.63,
+"label": "Ti"
+},
+{
+"x": 23,
+"y": -1.18,
+"label": "V"
+},
+{
+"x": 24,
+"y": -0.91,
+"label": "Cr"
+},
+{
+"x": 25,
+"y": -1.18,
+"label": "Mn"
+},
+{
+"x": 26,
+"y": -0.44,
+"label": "Fe"
+},
+{
+"x": 27,
+"y": -0.28,
+"label": "Co"
+},
+{
+"x": 28,
+"y": -0.25,
+"label": "Ni"
+},
+{
+"x": 29,
+"y": 0.34,
+"label": "Cu"
+},
+{
+"x": 30,
+"y": -0.76,
+"label": "Zn"
+}
+],
+"caption": "Standard electrode potentials (M2+/M) for 3d series"
+},
+"Ionic radii order (Fig 4.5): V4+, V3+, Mn2+, Fe3+, Co2+, Ni2+, Cu2+.": {
+"family": "graph",
+"x": {
+"label": "Ion",
+"min": 0,
+"max": 8
+},
+"y": {
+"label": "Radius (pm)",
+"min": 50,
+"max": 90
+},
+"bars": [
+{
+"x": 1,
+"y": 58,
+"label": "V4+"
+},
+{
+"x": 2,
+"y": 64,
+"label": "V3+"
+},
+{
+"x": 3,
+"y": 82,
+"label": "Mn2+"
+},
+{
+"x": 4,
+"y": 65,
+"label": "Fe3+"
+},
+{
+"x": 5,
+"y": 75,
+"label": "Co2+"
+},
+{
+"x": 6,
+"y": 69,
+"label": "Ni2+"
+},
+{
+"x": 7,
+"y": 73,
+"label": "Cu2+"
+}
+],
+"caption": "Ionic radii of various 3d series ions"
+},
+"Interstitial compounds possess high melting points, exceeding those of the pure metals.": {
+"family": "graph",
+"x": {
+"label": "Substance",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Melting Point (K)",
+"min": 0,
+"max": 4000
+},
+"bars": [
+{
+"x": 1,
+"y": 1941,
+"label": "Ti"
+},
+{
+"x": 2,
+"y": 3340,
+"label": "TiC"
+}
+],
+"caption": "Melting points: Pure metal vs Interstitial carbide"
+},
+"Manganese (Z=25) has an outer electronic configuration of 3d5 4s2.": {
+"family": "dconfig",
+"element": "Mn",
+"charge": 0,
+"caption": "Outer electronic configuration of Mn (3d5 4s2)"
+}
+},
+"report": {
+"template_planned": 15,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 5,
+"ideas": 34,
+"template_coverage_after": 0.147
+},
+"why": {
+"Manganese(II) and Iron(III) ions both possess a d5 electronic configuration.": "Diagram shows neutral Mn atom instead of Mn2+ and Fe3+.",
+"Horizontal row transition elements show greater similarities than horizontal non-transition elements.": "f-block incorrectly labeled as d-block below table."
+},
+"figplan": {
+"The standard electrode potential (E°) for the Mn2+/Mn couple is -1.2 V.": "graph",
+"The standard electrode potential (E°) for the Fe2+/Fe couple is -0.4 V.": "graph",
+"The magnetic moment of the complex K4[Mn(CN)6] is 2.2 BM.": "magmoment",
+"The magnetic moment of the complex [Fe(H2O)6]2+ is 5.3 BM.": "magmoment",
+"The standard electrode potential (E°) for the Ce4+/Ce3+ couple is +1.74 V.": "graph",
+"Lutetium (Z=71): Ln is [Xe]4f14 5d1 6s2; Ln3+ is [Xe]4f14.": "concept",
+"Manganese(VI) disproportionates in acidic solution: 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "concept",
+"Mn2O7 reacts with water to give HMnO4; CrO3 gives H2CrO4 and H2Cr2O7.": "concept",
+"Fusion reaction: 4 FeCr2O4 + 8 Na2CO3 + 7 O2 → 8 Na2CrO4 + 2 Fe2O3 + 8 CO2.": "photo:chromite ore fusion",
+"Ionic radii graph (Fig 4.5) shows radii (pm) versus atomic number for Ln3+, Ln4+, and Ln2+.": "graph",
+"Niobium (Nb) exhibits a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Molybdenum (Mo) exhibits a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Technetium (Tc) exhibits a hexagonal close packed (hcp) lattice structure.": "photo:hcp lattice",
+"Ruthenium (Ru) exhibits a hexagonal close packed (hcp) lattice structure.": "photo:hcp lattice",
+"Rhodium (Rh) exhibits a cubic close packed (ccp) lattice structure.": "photo:ccp lattice",
+"Palladium (Pd) exhibits a cubic close packed (ccp) lattice structure.": "photo:ccp lattice",
+"Silver (Ag) exhibits a cubic close packed (ccp) lattice structure.": "photo:ccp lattice",
+"Lanthanum (La) exhibits a hexagonal close packed (hcp) lattice structure.": "photo:hcp lattice",
+"Tantalum (Ta) exhibits a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Tungsten (W) exhibits a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Rhenium (Re) exhibits a hexagonal close packed (hcp) lattice structure.": "photo:hcp lattice",
+"Osmium (Os) exhibits a hexagonal close packed (hcp) lattice structure.": "photo:hcp lattice",
+"Iridium (Ir) exhibits a cubic close packed (ccp) lattice structure.": "photo:ccp lattice",
+"Platinum (Pt) exhibits a cubic close packed (ccp) lattice structure.": "photo:ccp lattice",
+"Gold (Au) exhibits a cubic close packed (ccp) lattice structure.": "photo:ccp lattice",
+"Iron (Fe): Density is 7.8 g cm-3; Enthalpy of atomisation (ΔaH°) is 416 kJ mol-1.": "graph",
+"Nickel (Ni): Density is 8.9 g cm-3; Enthalpy of atomisation (ΔaH°) is 430 kJ mol-1.": "graph",
+"Copper (Cu): Density is 8.9 g cm-3; Enthalpy of atomisation (ΔaH°) is 339 kJ mol-1.": "graph",
+"Manganese(II) and Iron(III) ions both possess a d5 electronic configuration.": "concept",
+"Stable halides: TiX4, TiX3, TiX2 (X=F-I); VF5, VX4, VX3, VX2 (X=F-I).": "concept",
+"Stable chromium halides: CrF6, CrF5, CrX4, CrX3, CrX2 (X=F-I).": "concept",
+"Figure 4.4 plots observed and calculated E° (M2+ → M) values for Ti to Zn.": "graph",
+"Sc3+ (3d0) and Ti4+ (3d0) ions are colourless.": "concept",
+"The V3+ (3d2) ion exhibits a green colour.": "concept",
+"The Co2+ (3d7) ion exhibits a pink colour.": "concept",
+"The Ni2+ (3d8) ion exhibits a green colour.": "dtrend",
+"The Cu2+ (3d9) ion exhibits a blue colour.": "concept",
+"The Zn2+ (3d10) ion is colourless.": "concept",
+"Ionic radii order (Fig 4.5): V4+, V3+, Mn2+, Fe3+, Co2+, Ni2+, Cu2+.": "graph",
+"Examples of transition metal complexes: [Fe(CN)6]3–, [Fe(CN)6]4–, [Cu(NH3)4]2+, [PtCl4]2–.": "concept",
+"Iron(III) acts as a catalyst for the reaction between iodide and persulphate ions.": "photo:iodide persulphate reaction",
+"Interstitial compounds form when H, C, or N atoms are trapped in metal lattices.": "photo:interstitial atoms",
+"Interstitial compounds are non-stoichiometric and lack typical ionic or covalent bonding.": "concept",
+"Examples: TiC, Mn4N, Fe3H, VH0.56, and TiH1.7 are common interstitial compounds.": "concept",
+"Interstitial compounds possess high melting points, exceeding those of the pure metals.": "graph",
+"Interstitial compounds are characterized as very hard substances.": "photo:hard metal carbide",
+"Certain borides demonstrate extreme hardness, approaching that of diamond.": "photo:metal boride",
+"Interstitial compounds retain the metallic conductivity of the parent metal.": "photo:conductivity experiment",
+"Interstitial compounds are chemically inert in nature.": "concept",
+"Alloys are homogeneous solid solutions with a random distribution of different metal atoms.": "photo:alloy surface",
+"Alloys form when metallic radii of participating atoms are within 15 percent of each other.": "concept",
+"Ferrous alloys are the most well-known alloys of transition metals.": "photo:steel sample",
+"Brass is a significant alloy composed of copper and zinc.": "photo:brass trumpet",
+"Alloys of transition metals with non-transition metals have major industrial importance.": "concept",
+"Manganese (Z=25) has an outer electronic configuration of 3d5 4s2.": "dconfig",
+"Cobalt (Z=27) has an outer electronic configuration of 3d7 4s2.": "dconfig",
+"Nickel (Z=28) has an outer electronic configuration of 3d8 4s2.": "dconfig",
+"Transition element d orbitals protrude further to the periphery than s or p orbitals.": "concept",
+"Ions with dn configurations (n = 1–9) share similar magnetic and electronic properties.": "concept",
+"Horizontal row transition elements show greater similarities than horizontal non-transition elements.": "concept"
+}
+}

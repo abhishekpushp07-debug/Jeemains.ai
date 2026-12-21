@@ -7,7 +7,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { LogoMark, Wordmark } from "@/src/brand/Logo";
+import { RubyWordmark } from "@/src/brand/RubyWordmark";
 import { EXAM_COPY } from "@/src/exam/examCopy";
 import { GlassCard, PressScale } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
@@ -40,8 +40,10 @@ export default function Choose() {
       <WaterWash />
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + (compact ? 40 : 72), paddingBottom: insets.bottom + 28, paddingHorizontal: compact ? 20 : 24 }]} showsVerticalScrollIndicator={false}>
         <Animated.View entering={enter(0)} style={styles.brand}>
-          <LogoMark testID="chooser-logo" size={compact ? 64 : 76} />
-          <Wordmark testID="chooser-wordmark" height={compact ? 20 : 23} />
+          {/* Phase 75: the owner's ruby wordmark on our glass page (replaces the orb mark + outlined wordmark) */}
+          <View testID="chooser-logo" accessible accessibilityRole="image" accessibilityLabel="Wit Cards">
+            <RubyWordmark testID="chooser-wordmark" height={compact ? 78 : 94} />
+          </View>
         </Animated.View>
 
         <View style={styles.spacer} />

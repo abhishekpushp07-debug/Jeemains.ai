@@ -3317,8 +3317,7 @@
    "family": "argand",
    "a": 1,
    "b": 1.732,
-   "conjugate": true,
-   "caption": "z * z̄ = |z|² = 4 for z = 1 + i√3"
+   "conjugate": true
   },
   "wc-math11-cnaqe-v3-012": {
    "family": "flow",
@@ -3393,8 +3392,7 @@
    "family": "argand",
    "a": 0,
    "b": 3,
-   "conjugate": true,
-   "caption": "Purely imaginary z = 3i where z + z̄ = 0"
+   "conjugate": true
   },
   "wc-math11-cnaqe-v3-022": {
    "family": "flow",
@@ -3411,12 +3409,12 @@
    ]
   },
   "wc-math11-cnaqe-v3-024": {
-   "family": "flow",
-   "steps": [
-    "Modulus of a Power: |zⁿ| = |z|ⁿ",
-    "|zⁿ| = |z|ⁿ",
-    "is valid even for negative integers provided z is non-zero"
-   ]
+   "family": "argand",
+   "a": 1,
+   "b": 1.732,
+   "conjugate": false,
+   "note": "Modulus of a Power: |zⁿ| = |z|ⁿ",
+   "seed": 63
   },
   "wc-math11-cnaqe-v3-025": {
    "family": "flow",
@@ -3466,15 +3464,13 @@
    "family": "argand",
    "a": 0.6,
    "b": 0.8,
-   "conjugate": true,
-   "caption": "For |z|=1, the conjugate z̄ is the reciprocal 1/z"
+   "conjugate": true
   },
   "wc-math11-cnaqe-v3-032": {
-   "family": "flow",
-   "steps": [
-    "Equivalence of Moduli: |z| = |Ż|",
-    "|z| = |z̅| = √(a² + b²)"
-   ]
+   "family": "argand",
+   "a": 3,
+   "b": 4,
+   "conjugate": true
   },
   "wc-math11-cnaqe-v3-033": {
    "family": "argand",
@@ -3508,8 +3504,7 @@
   "wc-math11-cnaqe-v3-038": {
    "family": "argand",
    "a": 0,
-   "b": 3,
-   "caption": "arg(z) = π/2 for z = 3i on the positive Imaginary axis"
+   "b": 3
   },
   "wc-math11-cnaqe-v3-039": {
    "family": "argand",
@@ -3529,8 +3524,7 @@
    "family": "argand",
    "a": 2,
    "b": 3,
-   "conjugate": true,
-   "caption": "Quadratic roots occurring in conjugate pairs"
+   "conjugate": true
   },
   "wc-math11-cnaqe-v3-042": {
    "family": "flow",
@@ -3561,11 +3555,10 @@
    ]
   },
   "wc-math11-cnaqe-v3-046": {
-   "family": "flow",
-   "steps": [
-    "Square Root of the Imaginary Unit i",
-    "The square root of i is ±(1 + i) / √2"
-   ]
+   "family": "argand",
+   "a": 0.707,
+   "b": 0.707,
+   "conjugate": false
   },
   "wc-math11-cnaqe-v3-047": {
    "family": "flow",
@@ -3599,19 +3592,27 @@
    "caption": "Cyclic powers of omega (mod 3)"
   },
   "wc-math11-cnaqe-v3-051": {
-   "family": "flow",
-   "steps": [
-    "Equilateral triangle in the Argand plane",
-    "|1-ω| = |ω-ω²| = |ω²-1| = √3"
+   "family": "centroid",
+   "pts": [
+    [
+     1,
+     0
+    ],
+    [
+     -0.5,
+     0.866
+    ],
+    [
+     -0.5,
+     -0.866
+    ]
    ]
   },
   "wc-math11-cnaqe-v3-052": {
-   "family": "flow",
-   "steps": [
-    "Roots of x² - x + 1 = 0 are -ω and -ω²",
-    "x² - x + 1 = (x + ω)(x + ω²) = 0",
-    "They are the cube roots of -1"
-   ]
+   "family": "argand",
+   "a": 0.5,
+   "b": 0.866,
+   "conjugate": false
   },
   "wc-math11-cnaqe-v3-053": {
    "family": "tree",
@@ -3658,11 +3659,9 @@
    ]
   },
   "wc-math11-cnaqe-v3-056": {
-   "family": "flow",
-   "steps": [
-    "Solving |z| equations by substitution",
-    "z = x + iy ⇒ |z| = √(x² + y²)"
-   ]
+   "family": "argand",
+   "a": 0.75,
+   "b": 1
   },
   "wc-math11-cnaqe-v3-057": {
    "family": "flow",
@@ -3690,6 +3689,216 @@
     "a²+b²+c²-ab-bc-ca = (a+bω+cω²)(a+bω²+cω)",
     "The identity is valid for all complex numbers a, b, and c"
    ]
+  },
+  "wc-math11-cnaqe-v3-067": {
+   "family": "argand",
+   "a": 0,
+   "b": 1,
+   "note": "Powers of i and Simplification to a + ib",
+   "seed": 66
+  },
+  "wc-math11-cnaqe-v3-072": {
+   "family": "fplot",
+   "f": "x**2 + x + 1",
+   "x": [
+    -2,
+    1
+   ]
+  },
+  "wc-math11-cnaqe-v3-074": {
+   "family": "vec2d",
+   "kind": "sum",
+   "a": [
+    2,
+    3
+   ],
+   "b": [
+    -6,
+    5
+   ]
+  },
+  "wc-math11-cnaqe-v3-061": {
+   "family": "argand",
+   "a": 4,
+   "b": 3,
+   "note": "|z| = 5"
+  },
+  "wc-math11-cnaqe-v3-063": {
+   "family": "argand",
+   "a": 5,
+   "b": 3.873,
+   "conjugate": true,
+   "note": "Cardan's 'Useless' Solutions (1545)",
+   "seed": 7
+  },
+  "wc-math11-cnaqe-v3-064": {
+   "family": "fplot",
+   "f": "x**3 - 1",
+   "x": [
+    -1.5,
+    1.5
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math11-cnaqe-v3-011",
+   "wc-math11-cnaqe-v3-021",
+   "wc-math11-cnaqe-v3-024",
+   "wc-math11-cnaqe-v3-031",
+   "wc-math11-cnaqe-v3-032",
+   "wc-math11-cnaqe-v3-038",
+   "wc-math11-cnaqe-v3-041",
+   "wc-math11-cnaqe-v3-046",
+   "wc-math11-cnaqe-v3-052",
+   "wc-math11-cnaqe-v3-056",
+   "wc-math11-cnaqe-v3-067",
+   "wc-math11-cnaqe-v3-072",
+   "wc-math11-cnaqe-v3-074",
+   "wc-math11-cnaqe-v3-051",
+   "wc-math11-cnaqe-v3-061",
+   "wc-math11-cnaqe-v3-063",
+   "wc-math11-cnaqe-v3-064"
+  ],
+  "unresolved": {
+   "wc-math11-cnaqe-v3-005": [
+    "judge: Diagram shows vector components instead of Argand plane complex number subtraction as required."
+   ],
+   "wc-math11-cnaqe-v3-006": [
+    "label (210, 49, 281, 66) touches a line"
+   ],
+   "wc-math11-cnaqe-v3-007": [
+    "judge: Diagram plots inverse values instead of main example z = 3 + 4i and its inverse."
+   ],
+   "wc-math11-cnaqe-v3-008": [
+    "text family again"
+   ],
+   "wc-math11-cnaqe-v3-012": [
+    "label (234, 55, 294, 71) touches a line"
+   ],
+   "wc-math11-cnaqe-v3-013": [
+    "judge: Diagram shows a single complex number, but the card is about quotient of two numbers."
+   ],
+   "wc-math11-cnaqe-v3-014": [
+    "judge: Diagram shows vector addition instead of consecutive powers of i."
+   ],
+   "wc-math11-cnaqe-v3-015": [
+    "judge: Diagram shows real functions sqrt(x) and x, completely unrelated to square roots of negative numbers."
+   ],
+   "wc-math11-cnaqe-v3-016": [
+    "judge: Diagram shows complex plane and magnitude of z, but card is about radical product rule."
+   ],
+   "wc-math11-cnaqe-v3-018": [
+    "judge: Diagram shows vector addition instead of complex numbers and Argand plane reflection."
+   ],
+   "wc-math11-cnaqe-v3-019": [
+    "judge: Diagram shows modulus and argument, but card is about the imaginary part identity using conjugate."
+   ],
+   "wc-math11-cnaqe-v3-020": [
+    "label (373.4264705882353, 145.94, 384.9928768382353, 162.06) overlaps label (373.4264705882353, 133.94, 432.3131893382353, 150.06)",
+    "label (373, 146, 385, 162) touches a line"
+   ],
+   "wc-math11-cnaqe-v3-022": [
+    "label (315, 231, 327, 248) touches a line"
+   ],
+   "wc-math11-cnaqe-v3-023": [
+    "vec2d cannot draw this idea"
+   ],
+   "wc-math11-cnaqe-v3-025": [
+    "judge: Diagram shows unrelated algebra functions instead of complex conjugate power geometry."
+   ],
+   "wc-math11-cnaqe-v3-026": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-cnaqe-v3-028": [
+    "judge: Diagram shows vector addition instead of complex number difference |z1 - z2|."
+   ],
+   "wc-math11-cnaqe-v3-029": [
+    "vec2d cannot draw this idea"
+   ],
+   "wc-math11-cnaqe-v3-030": [
+    "judge: Title text is truncated at the top and labels use a and b instead of z1 and z2."
+   ],
+   "wc-math11-cnaqe-v3-036": [
+    "judge: Principal argument in quadrant III must be negative (-135 degrees), diagram shows positive 225 degrees."
+   ],
+   "wc-math11-cnaqe-v3-040": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-cnaqe-v3-042": [
+    "judge: Diagram plots 3-4i instead of the card's main example -7-24i."
+   ],
+   "wc-math11-cnaqe-v3-044": [
+    "judge: Example uses z = -3 + 4i, but diagram shows z = 1 + 2i."
+   ],
+   "wc-math11-cnaqe-v3-045": [
+    "judge: Example uses z = 5 - 12i, but diagram shows z = 3 - 2i."
+   ],
+   "wc-math11-cnaqe-v3-047": [
+    "judge: Diagram shows trigonometric values instead of roots 1, omega, and omega squared on unit circle."
+   ],
+   "wc-math11-cnaqe-v3-048": [
+    "label (209, 86, 314, 102) touches a line"
+   ],
+   "wc-math11-cnaqe-v3-049": [
+    "judge: Diagram shows unrelated vector components table instead of the Argand plane vectors for cube roots of unity."
+   ],
+   "wc-math11-cnaqe-v3-050": [
+    "judge: Diagram shows vector components instead of cube roots of unity (omega powers)."
+   ],
+   "wc-math11-cnaqe-v3-053": [
+    "judge: The diagram incorrectly shows a complex number z=1+0i instead of the cube roots of unity factorization."
+   ],
+   "wc-math11-cnaqe-v3-054": [
+    "judge: Diagram shows magnitude and argument calculation instead of the sum of roots formula and coefficients."
+   ],
+   "wc-math11-cnaqe-v3-055": [
+    "judge: Diagram shows only one root 3i instead of both \\u00b13i roots."
+   ],
+   "wc-math11-cnaqe-v3-057": [
+    "judge: Diagram shows single point z=1+0i instead of all roots {0, 1, \\u03c9, \\u03c9\\u00b2}."
+   ],
+   "wc-math11-cnaqe-v3-058": [
+    "text family again"
+   ],
+   "wc-math11-cnaqe-v3-060": [
+    "label (209, 86, 314, 102) touches a line"
+   ],
+   "wc-math11-cnaqe-v3-062": [
+    "judge: Diagram shows an interval inequality instead of Bhaskara's negative square root example."
+   ],
+   "wc-math11-cnaqe-v3-069": [
+    "text family again"
+   ],
+   "wc-math11-cnaqe-v3-070": [
+    "vec2d cannot draw this idea"
+   ],
+   "wc-math11-cnaqe-v3-071": [
+    "judge: Diagram shows Pascal's triangle for binomial coefficients, but the card is about complex number cube identity."
+   ],
+   "wc-math11-cnaqe-v3-075": [
+    "judge: Diagram shows complex plane and conjugate, but card is about the convention for sqrt(-1) and i."
+   ],
+   "wc-math11-cnaqe-v3-076": [
+    "vec2d cannot draw this idea"
+   ],
+   "wc-math11-cnaqe-v3-077": [
+    "judge: Diagram shows modulus/argument of z = 2, mismatched with card's complex sum identity."
+   ],
+   "wc-math11-cnaqe-v3-078": [
+    "judge: The number line incorrectly places 0 at -9 and displays nonsense interval notation."
+   ],
+   "wc-math11-cnaqe-v3-079": [
+    "label (218, 132, 231, 149) touches a line",
+    "label (305, 225, 318, 242) touches a line"
+   ],
+   "wc-math11-cnaqe-v3-080": [
+    "judge: Diagram shows complex modulus and argument instead of negative powers of iota."
+   ],
+   "wc-math11-cnaqe-v3-081": [
+    "vec2d cannot draw this idea"
+   ]
+  },
+  "stopped": null
  }
 }

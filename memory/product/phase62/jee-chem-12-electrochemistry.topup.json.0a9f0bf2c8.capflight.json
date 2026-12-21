@@ -1,0 +1,179 @@
+{
+"specs": {
+"Ferrous ions are further oxidized by atmospheric oxygen: 2Fe2+ + 2H2O + ½O2 → Fe2O3 + 4H+.": {
+"family": "halfrxn",
+"ox": [
+"Fe²⁺",
+"Fe₂O₃",
+1
+],
+"red": [
+"O₂",
+"H₂O",
+4
+],
+"caption": "Atmospheric oxidation of Ferrous ions"
+},
+"During lead storage battery charging, PbSO4(s) at the anode is converted back into metallic lead (Pb).": {
+"family": "halfrxn",
+"ox": [
+"PbSO₄",
+"PbO₂",
+2
+],
+"red": [
+"PbSO₄",
+"Pb",
+2
+],
+"caption": "Lead storage battery charging reactions"
+},
+"The reaction 2Fe3+ + 2I– → 2Fe2+ + I2 has a standard cell potential E°cell = 0.236 V.": {
+"family": "cell",
+"anode": "Pt | I⁻, I₂",
+"cathode": "Pt | Fe³⁺, Fe²⁺",
+"E_anode": 0.54,
+"E_cathode": 0.77,
+"caption": "Galvanic cell for Fe³⁺ + I⁻ reaction"
+},
+"KCl at 0.000309 mol L–1 concentration has a molar conductivity of 148.29 S cm2 mol–1.": {
+"family": "graph",
+"x": {
+"label": "√c (mol/L)^½",
+"min": 0,
+"max": 0.05
+},
+"y": {
+"label": "Λm (S cm²/mol)",
+"min": 145,
+"max": 151
+},
+"curves": [
+{
+"fn": "149.9 - 91.8 * x",
+"label": "KCl"
+}
+],
+"points": [
+{
+"x": 0.01757,
+"y": 148.29,
+"label": "KCl point"
+}
+],
+"caption": "Molar conductivity vs √c for KCl"
+},
+"Using the Nernst equation, Ecell for Mg|Mg2+(0.130M)||Ag+(0.0001M)|Ag is calculated as 2.96 V.": {
+"family": "nernst",
+"E0": 3.17,
+"n": 2,
+"Q": 13000000,
+"caption": "Nernst equation calculation for Mg-Ag cell"
+},
+"Lithium (Li) possesses the lowest standard electrode potential in the electrochemical series.": {
+"family": "eseries",
+"couples": [
+"Li⁺/Li",
+"Zn²⁺/Zn",
+"H⁺/H₂",
+"F₂/F⁻"
+],
+"caption": "Lithium at the bottom of the E° series"
+},
+"Galvanic half-cells connect externally via a metallic wire, voltmeter, and a switch.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Standard components of a Galvanic cell"
+},
+"Button cells function via the redox reaction: Zn + Ag2O + H2O → Zn2+ + 2Ag + 2OH–.": {
+"family": "halfrxn",
+"ox": [
+"Zn",
+"Zn²⁺",
+2
+],
+"red": [
+"Ag₂O",
+"Ag",
+2
+],
+"caption": "Redox reactions in a button cell"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 14,
+"code_ok": 9,
+"judged_ok": 8,
+"ideas": 38,
+"template_coverage_after": 0.211
+},
+"why": {
+"In Table 2.1, the reducing power of species on the right side increases from top to bottom.": "Shows Nernst equation or standard potential table instead of reducing power trend."
+},
+"figplan": {
+"The chemistry of corrosion is fundamentally considered an electrochemical phenomenon involving anodic and cathodic spots.": "concept",
+"The standard electrode potential (E°) for the iron reduction half-reaction Fe2+ + 2e– → Fe is –0.44 V.": "eseries",
+"The standard electrode potential (E°) for oxygen reduction in acidic medium O2 + 4H+ + 4e– → 2H2O is 1.23 V.": "eseries",
+"Metal surfaces are protected by coating with inert or sacrificial metals like Tin (Sn) or Zinc (Zn).": "photo:galvanized steel",
+"Ferrous ions are further oxidized by atmospheric oxygen: 2Fe2+ + 2H2O + ½O2 → Fe2O3 + 4H+.": "halfrxn",
+"During lead storage battery charging, PbSO4(s) at the anode is converted back into metallic lead (Pb).": "halfrxn",
+"During lead storage battery charging, PbSO4(s) at the cathode is converted back into lead dioxide (PbO2).": "halfrxn",
+"The molar conductivity (Λm) of 0.025 mol L–1 methanoic acid is measured at 46.1 S cm2 mol–1.": "concept",
+"The standard electrode potential (E°) for the reduction Na+(aq) + e– → Na(s) is –2.71 V.": "eseries",
+"The cell constant (G*) is defined by the ratio of electrode distance to area (l/A).": "concept",
+"The conductivity (κ) of 0.01 M acetic acid (HAc) is 0.016 S m–1 at 298 K.": "concept",
+"The reaction 2Fe3+ + 2I– → 2Fe2+ + I2 has a standard cell potential E°cell = 0.236 V.": "cell",
+"Molar conductivity is represented by the Greek symbol Λm (lambda m).": "concept",
+"For a specific 0.05 mol L–1 NaOH column, the electrical resistance R is 5.55 x 10^3 Ω.": "concept",
+"Calcium chloride (CaCl2) is classified as a 2-1 electrolyte based on ion charges.": "concept",
+"Magnesium sulphate (MgSO4) is classified as a 2-2 electrolyte based on ion charges.": "concept",
+"KCl at 0.000309 mol L–1 concentration has a molar conductivity of 148.29 S cm2 mol–1.": "graph",
+"KCl at 0.000989 mol L–1 concentration has a molar conductivity of 147.09 S cm2 mol–1.": "graph",
+"At 298 K, Λ°m(NaBr) – Λ°m(NaCl) equals Λ°m(KBr) – Λ°m(KCl), approximately 1.8 S cm2 mol–1.": "concept",
+"The limiting molar conductivity (λ°) of K+ ion in water at 298 K is 73.5 S cm2 mol–1.": "concept",
+"The limiting molar conductivity (λ°) of Mg2+ ion in water at 298 K is 106.0 S cm2 mol–1.": "concept",
+"The limiting molar conductivity (λ°) of OH– ion in water at 298 K is 199.1 S cm2 mol–1.": "concept",
+"The limiting molar conductivity (λ°) of Cl– ion in water at 298 K is 76.3 S cm2 mol–1.": "concept",
+"The limiting molar conductivity (λ°) of Br– ion in water at 298 K is 78.1 S cm2 mol–1.": "concept",
+"The limiting molar conductivity (λ°) of CH3COO– ion in water at 298 K is 40.9 S cm2 mol–1.": "concept",
+"The limiting molar conductivity (λ°) of SO4 2– ion in water at 298 K is 160.0 S cm2 mol–1.": "concept",
+"Industrial aluminium production involves electrolysis of aluminium oxide dissolved in molten cryolite.": "photo:Hall-Heroult cell",
+"Michael Faraday published his fundamental results on the electrolysis of solutions during 1833-34.": "concept",
+"The standard reduction potential for the fluorine half-reaction F2(g) + 2e– → 2F– is 2.87 V.": "concept",
+"The standard reduction potential for the lithium half-reaction Li+ + e– → Li(s) is –3.05 V.": "eseries",
+"For the Daniell cell at 298 K, log Kc = 37.288, giving Kc = 2 × 10^37.": "concept",
+"Using the Nernst equation, Ecell for Mg|Mg2+(0.130M)||Ag+(0.0001M)|Ag is calculated as 2.96 V.": "nernst",
+"In SI base units, the unit of resistance, one ohm (Ω), is (kg m^2)/(s^3 A^2).": "concept",
+"Resistivity (ρ) is commonly expressed using the submultiple unit ohm centimetre (Ω cm).": "concept",
+"The conversion factor for resistivity is 1 Ω m = 100 Ω cm.": "concept",
+"The conversion factor for resistivity is 1 Ω cm = 0.01 Ω m.": "concept",
+"The conversion factor for conductivity is 1 S cm^–1 = 100 S m^–1.": "concept",
+"The Standard Hydrogen Electrode (SHE) half-reaction is H+(aq) + e– → ½ H2(g).": "halfrxn",
+"The standard electrode potential (E°) for the Cu2+/Cu half-cell is 0.34 V at 298 K.": "concept",
+"The standard electrode potential (E°) for the Zn2+/Zn half-cell is –0.76 V at 298 K.": "eseries",
+"Copper is oxidized by the nitrate ion in nitric acid, not by the hydrogen ion.": "concept",
+"A bromine electrode is represented using an inert platinum terminal: Pt(s) | Br2(aq) | Br–(aq).": "concept",
+"E° > 0: reduced form is more stable than H2; E° < 0: H2 is more stable.": "concept",
+"Lithium (Li) possesses the lowest standard electrode potential in the electrochemical series.": "eseries",
+"Lithium metal is the most powerful reducing agent when in an aqueous solution.": "concept",
+"In Table 2.1, the reducing power of species on the right side increases from top to bottom.": "concept",
+"Electrochemical cells enable determination of pH, solubility products, equilibrium constants, and thermodynamic properties.": "concept",
+"Galvanic half-cells connect externally via a metallic wire, voltmeter, and a switch.": "cell",
+"A salt bridge is unnecessary if both electrodes are immersed in the same electrolyte solution.": "concept",
+"Fossil fuels like coal, oil, and gas drive the majority of the current global energy economy.": "photo:fossil fuels",
+"A country's per capita energy consumption serves as a key measure of its developmental status.": "concept",
+"Combustion of fossil fuels produces carbon dioxide, leading to the Greenhouse Effect.": "concept",
+"The Greenhouse Effect causes global temperature rises, ice melting, and increasing ocean levels.": "photo:melting ice",
+"The Maldives is an island nation at risk of total submergence due to rising sea levels.": "photo:Maldives island",
+"Renewable hydrogen production requires splitting water molecules using solar energy.": "photo:solar electrolysis",
+"The Hydrogen Economy vision uses water electrolysis for production and fuel cells for combustion.": "concept",
+"Button cells function via the redox reaction: Zn + Ag2O + H2O → Zn2+ + 2Ag + 2OH–.": "halfrxn",
+"The standard electrode potential (E°) for the potassium couple K+/K is –2.93 V.": "eseries",
+"The standard electrode potential (E°) for the silver couple Ag+/Ag is 0.80 V.": "eseries",
+"The standard electrode potential (E°) for the mercury couple Hg2+/Hg is 0.79 V.": "concept"
+}
+}

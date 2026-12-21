@@ -1,0 +1,112 @@
+{
+ "scanned": 930,
+ "flagged": 41,
+ "fixed": 9,
+ "converted": 3,
+ "demoted": 29,
+ "no_gist": [],
+ "locked_skipped": [],
+ "examples": [
+  {
+   "id": "wc-chem11-t-v3-059",
+   "chapter": "jee-chem-11-thermodynamics",
+   "action": "fixed",
+   "defect": "function word at start",
+   "before": "If ΔS(total) = 0",
+   "after": "ΔS(total) = 0"
+  },
+  {
+   "id": "wc-chem11-e-v3-082",
+   "chapter": "jee-chem-11-equilibrium",
+   "action": "demoted",
+   "defect": "ASCII exponent notation (no superscript form)",
+   "before": "S = (Ksp / xˣ yʸ)^(1/(x+y))",
+   "after": "gist: Comparing Ksp values only works for salts with the same stoichiometry; otherwise, molar so"
+  },
+  {
+   "id": "wc-chem12-ck-v3-066",
+   "chapter": "jee-chem-12-chemical-kinetics",
+   "action": "demoted",
+   "defect": "ASCII exponent notation (no superscript form)",
+   "before": "Rate = ZAB e^(-Eₐ/RT)",
+   "after": "gist: The rate of a bimolecular reaction is the product of collision frequency and the Boltzmann"
+  },
+  {
+   "id": "wc-chem12-ck-v3-069",
+   "chapter": "jee-chem-12-chemical-kinetics",
+   "action": "demoted",
+   "defect": "ASCII exponent notation (no superscript form)",
+   "before": "k = P ZAB e^(-Eₐ/RT)",
+   "after": "gist: The complete collision theory rate law combines frequency, energy, and orientation into on"
+  },
+  {
+   "id": "wc-chem12-ck-v3-073",
+   "chapter": "jee-chem-12-chemical-kinetics",
+   "action": "demoted",
+   "defect": "ASCII exponent notation (no superscript form)",
+   "before": "Rate = P ZAB e^(-Eₐ/RT)",
+   "after": "gist: An effective collision requires both kinetic energy ≥ Threshold Energy and correct spatial"
+  },
+  {
+   "id": "wc-math11-p-v3-063",
+   "chapter": "jee-math-11-probability",
+   "action": "fixed",
+   "defect": "function word at start",
+   "before": "to P(A ∩ B) ≥ P(A) + P(B) - 1",
+   "after": "P(A ∩ B) ≥ P(A) + P(B) - 1"
+  },
+  {
+   "id": "wc-math12-aoi-v3-029",
+   "chapter": "jee-math-12-application-of-integrals",
+   "action": "fixed",
+   "defect": "function word at start",
+   "before": "in 4(a/b)(πb²/4) = πab",
+   "after": "4(a/b)(πb²/4) = πab"
+  },
+  {
+   "id": "wc-math12-aod-v3-076",
+   "chapter": "jee-math-12-application-of-derivatives",
+   "action": "fixed",
+   "defect": "function word at start",
+   "before": "of f(x) = sin⁴x + cos⁴x",
+   "after": "f(x) = sin⁴x + cos⁴x"
+  },
+  {
+   "id": "wc-math12-va-v3-054",
+   "chapter": "jee-math-12-vector-algebra",
+   "action": "fixed",
+   "defect": "function word at start",
+   "before": "by |a × b| = |a||b| sinθ",
+   "after": "|a × b| = |a||b| sinθ"
+  },
+  {
+   "id": "wc-bio12-bac-v3-038",
+   "chapter": "neet-bio-12-biodiversity-and-conservation",
+   "action": "converted",
+   "defect": "ASCII exponent notation",
+   "before": "S = C A^Z",
+   "after": "S = C Aᶻ"
+  },
+  {
+   "id": "wc-bio12-bac-v3-108",
+   "chapter": "neet-bio-12-biodiversity-and-conservation",
+   "action": "converted",
+   "defect": "ASCII exponent notation",
+   "before": "S = CA^Z",
+   "after": "S = CAᶻ"
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-011",
+   "chapter": "jee-phy-12-ray-optics-and-optical-instruments",
+   "action": "converted",
+   "defect": "ASCII exponent notation",
+   "before": "i = r = 0^°",
+   "after": "i = r = 0°"
+  }
+ ],
+ "by_defect": {
+  "ASCII exponent notation": 32,
+  "function word at start": 9
+ },
+ "applied": true
+}

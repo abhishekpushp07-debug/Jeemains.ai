@@ -1,0 +1,243 @@
+{
+"specs": {
+"The molar conductivity of 0.025 mol L–1 methanoic acid is 46.1 S cm2 mol–1.": {
+"family": "graph",
+"x": {
+"label": "c^{1/2} (mol/L)^{1/2}",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "Λm (S cm2 mol-1)",
+"min": 0,
+"max": 400
+},
+"curves": [
+{
+"fn": "400/(1+50*x)",
+"label": "HCOOH"
+}
+],
+"points": [
+{
+"x": 0.158,
+"y": 46.1,
+"label": "0.025 M"
+}
+],
+"caption": "Molar conductivity of methanoic acid"
+},
+"KCl at 0.000989 mol L–1 concentration has a molar conductivity of 147.09 S cm2 mol–1.": {
+"family": "graph",
+"x": {
+"label": "c^{1/2} (mol/L)^{1/2}",
+"min": 0,
+"max": 0.1
+},
+"y": {
+"label": "Λm (S cm2 mol-1)",
+"min": 140,
+"max": 150
+},
+"curves": [
+{
+"fn": "150-87*x",
+"label": "KCl"
+}
+],
+"points": [
+{
+"x": 0.031,
+"y": 147.09,
+"label": "0.000989 M"
+}
+],
+"caption": "Molar conductivity of KCl solution"
+},
+"The standard electrode potential (E°) for the K+/K couple is –2.93 V.": {
+"family": "eseries",
+"couples": [
+"Li+/Li",
+"K+/K",
+"Ca2+/Ca",
+"Na+/Na"
+],
+"caption": "K+/K in the electrochemical series"
+},
+"At 0.001 M NaCl, the value of 10^2 × κ is 1.237 S m–1.": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0,
+"max": 0.11
+},
+"y": {
+"label": "10^2 κ (S m-1)",
+"min": 0,
+"max": 120
+},
+"curves": [
+{
+"fn": "1067*x",
+"label": "NaCl"
+}
+],
+"points": [
+{
+"x": 0.001,
+"y": 1.237,
+"label": "0.001 M"
+}
+],
+"caption": "Conductivity of 0.001 M NaCl"
+},
+"At 0.010 M NaCl, the value of 10^2 × κ is 11.85 S m–1.": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0,
+"max": 0.11
+},
+"y": {
+"label": "10^2 κ (S m-1)",
+"min": 0,
+"max": 120
+},
+"curves": [
+{
+"fn": "1067*x",
+"label": "NaCl"
+}
+],
+"points": [
+{
+"x": 0.01,
+"y": 11.85,
+"label": "0.010 M"
+}
+],
+"caption": "Conductivity of 0.010 M NaCl"
+},
+"At 0.100 M NaCl, the value of 10^2 × κ is 106.74 S m–1.": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0,
+"max": 0.11
+},
+"y": {
+"label": "10^2 κ (S m-1)",
+"min": 0,
+"max": 120
+},
+"curves": [
+{
+"fn": "1067*x",
+"label": "NaCl"
+}
+],
+"points": [
+{
+"x": 0.1,
+"y": 106.74,
+"label": "0.100 M"
+}
+],
+"caption": "Conductivity of 0.100 M NaCl"
+},
+"The resistance of a conductivity cell containing 0.001 M KCl at 298 K is 1500 Ω.": {
+"family": "apparatus",
+"kind": "electrolysis",
+"caption": "Conductivity cell for 0.001 M KCl (R = 1500 Ω)"
+},
+"Limiting molar conductivity (Λ°m) for acetic acid is 390.5 S cm2 mol–1.": {
+"family": "molarcond",
+"caption": "Limiting molar conductivity (Λ°m) of acetic acid"
+},
+"Electrolysis of cell B results in 1.45 g of silver deposited at the cathode.": {
+"family": "apparatus",
+"kind": "electrolysis",
+"caption": "Electrolysis of cell B: 1.45 g Ag deposited"
+},
+"In aqueous AgNO3 electrolysis with silver electrodes, silver dissolves at anode and deposits at cathode.": {
+"family": "halfrxn",
+"ox": [
+"Ag",
+"Ag+",
+1
+],
+"red": [
+"Ag+",
+"Ag",
+1
+],
+"caption": "Electrolysis of AgNO3 with Ag electrodes"
+}
+},
+"report": {
+"template_planned": 15,
+"spec_written": 15,
+"code_ok": 15,
+"judged_ok": 10,
+"ideas": 28,
+"template_coverage_after": 0.357
+},
+"why": {
+"The standard electrode potential (E°) for the Fe2+/Fe redox couple is –0.44 V.": "Missing -0.44 V electrode potential value.",
+"The standard electrode potential (E°) for the O2|H+|H2O reduction reaction is 1.23 V.": "Missing 1.23 V reduction potential value.",
+"For the Daniell cell at 298 K, log Kc = 37.288 and Kc = 2 × 10^37.": "Incorrect Nernst equation values and graph mismatch.",
+"Two half-cells are connected externally by a metallic wire through a voltmeter and a switch.": "Incorrect standard cell potential formula signs.",
+"In aqueous AgNO3 electrolysis with platinum electrodes, oxygen gas is produced at the anode.": "Text cut off at the bottom right corner."
+},
+"figplan": {
+"The standard electrode potential (E°) for the Fe2+/Fe redox couple is –0.44 V.": "concept",
+"The standard electrode potential (E°) for the O2|H+|H2O reduction reaction is 1.23 V.": "concept",
+"Atmospheric oxidation of ferrous ions: 2Fe2+(aq) + 2H2O(l) + ½O2(g) → Fe2O3(s) + 4H+(aq).": "concept",
+"The molar conductivity of 0.025 mol L–1 methanoic acid is 46.1 S cm2 mol–1.": "graph",
+"Standard electrode potential (E°) for Na+(aq) + e– → Na(s) is –2.71 V.": "eseries",
+"The quantity l/A is called the cell constant, denoted by the symbol G*.": "photo:conductivity cell",
+"Conductivity of 0.01 M acetic acid (HAc) at 298.15 K is 0.016 S m–1.": "graph",
+"Molar conductivity is denoted by the Greek symbol Λm (lambda).": "concept",
+"In Example 2.5, the electrical resistance R is calculated as 5.55 x 10^3 ohm.": "concept",
+"Calcium chloride (CaCl2) is classified as a 2-1 type electrolyte.": "concept",
+"Magnesium sulfate (MgSO4) is classified as a 2-2 type electrolyte.": "concept",
+"KCl at 0.000989 mol L–1 concentration has a molar conductivity of 147.09 S cm2 mol–1.": "graph",
+"Limiting molar conductivity (λ°) of K+ ion in water at 298 K is 73.5 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of OH– ion in water at 298 K is 199.1 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of Cl– ion in water at 298 K is 76.3 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of Br– ion in water at 298 K is 78.1 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of CH3COO– ion in water at 298 K is 40.9 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of SO4 2- ion in water at 298 K is 160.0 S cm2 mol–1.": "concept",
+"F2(g) + 2e– → 2F– has a standard electrode potential (E°) of 2.87 V.": "eseries",
+"Li+ + e– → Li(s) has a standard electrode potential (E°) of –3.05 V.": "eseries",
+"For the Daniell cell at 298 K, log Kc = 37.288 and Kc = 2 × 10^37.": "concept",
+"Conversion factor: 1 S cm^–1 is equal to 100 S m^–1.": "concept",
+"The standard electrode potential (E°) for the Zn2+/Zn half-cell reaction is –0.76 V.": "halfrxn",
+"The bromine electrode is represented as Pt(s) | Br2(aq) | Br–(aq).": "concept",
+"Two half-cells are connected externally by a metallic wire through a voltmeter and a switch.": "concept",
+"Per capita energy consumption is considered a primary measure of a nation's development.": "concept",
+"Carbon dioxide from fossil fuel combustion traps heat, resulting in the Greenhouse Effect.": "photo:factory emissions",
+"Greenhouse Effect causes global temperature rise, polar ice melting, and rising sea levels.": "concept",
+"The Maldives faces potential total submergence due to rising ocean levels from global warming.": "photo:Maldives island",
+"Renewable hydrogen must be produced by splitting water using solar energy to be non-polluting.": "photo:solar water splitter",
+"The standard electrode potential (E°) for the K+/K couple is –2.93 V.": "eseries",
+"The standard electrode potential (E°) for the Ag+/Ag couple is 0.80 V.": "eseries",
+"The standard electrode potential (E°) for the Hg2+/Hg couple is 0.79 V.": "eseries",
+"The standard electrode potential (E°) for the Mg2+/Mg couple is –2.37 V.": "eseries",
+"The standard electrode potential (E°) for the Cr3+/Cr couple is –0.74 V.": "eseries",
+"At 0.001 M NaCl, the value of 10^2 × κ is 1.237 S m–1.": "graph",
+"At 0.010 M NaCl, the value of 10^2 × κ is 11.85 S m–1.": "graph",
+"At 0.020 M NaCl, the value of 10^2 × κ is 23.15 S m–1.": "graph",
+"At 0.050 M NaCl, the value of 10^2 × κ is 55.53 S m–1.": "graph",
+"At 0.100 M NaCl, the value of 10^2 × κ is 106.74 S m–1.": "graph",
+"The conductivity of a 0.20 M KCl solution at 298 K is 0.0248 S cm–1.": "concept",
+"The resistance of a conductivity cell containing 0.001 M KCl at 298 K is 1500 Ω.": "apparatus",
+"Conductivity of 0.001 M KCl solution at 298 K is 0.146 × 10^–3 S cm–1.": "concept",
+"Conductivity of 0.00241 M acetic acid is measured as 7.896 × 10^–5 S cm–1.": "concept",
+"Limiting molar conductivity (Λ°m) for acetic acid is 390.5 S cm2 mol–1.": "molarcond",
+"Electrolysis of cell B results in 1.45 g of silver deposited at the cathode.": "apparatus",
+"In aqueous AgNO3 electrolysis with silver electrodes, silver dissolves at anode and deposits at cathode.": "halfrxn",
+"In aqueous AgNO3 electrolysis with platinum electrodes, oxygen gas is produced at the anode.": "concept",
+"In aqueous CuCl2 electrolysis with platinum electrodes, chlorine gas is produced at the anode.": "halfrxn"
+}
+}

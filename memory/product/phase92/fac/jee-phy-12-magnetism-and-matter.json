@@ -1,0 +1,2988 @@
+{
+ "at": "2026-12-21T06:55:39.963073+00:00",
+ "chapter": "jee-phy-12-magnetism-and-matter",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-magnetism-and-matter",
+  "cards": 62,
+  "clusters": 56,
+  "skipped_by_model": 0,
+  "traps": 2,
+  "traps_verified": 3,
+  "traps_unresolved": 11,
+  "traps_dropped_by_verifier": 6,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Direction: S to N pole [correct/entailed/teaches]: Omits 'geographic', making 'S to N' ambiguous.",
+   "τ⃗ = m⃗ × B⃗ [this_anchor]: It is a formula for torque, not the Earth's dipole.",
+   "Aligns along N−S direction [this_anchor]: Describes compass behavior rather than the Earth's dipole.",
+   "Poles always occur in pairs [this_anchor]: Better placed under Gauss's law for magnetism.",
+   "Net magnetic flux is zero [correct/teaches]: Lacks required condition 'through a closed surface'.",
+   "Monopoles (ideal): F ∝ 1/r² [this_anchor]: Belongs under monopole force anchor",
+   "Neutral atoms have m ≠ 0 [this_anchor]: General property of atoms better suited under Magnetic Dipole Moment.",
+   "Toroid: net moment is zero [this_anchor]: Highly specific to toroids; belongs under Ideal Toroid.",
+   "B-flux is always zero [this_anchor]: Describes magnetic flux, belongs under magnetic Gauss law anchor.",
+   "Lines never intersect [this_anchor]: General property of field lines, better placed under that anchor.",
+   "Para: χ is small, positive [this_anchor]: Classifying materials by χ belongs under the classification anchor",
+   "Dia: χ is small, negative [this_anchor]: Classifying materials by χ belongs under the classification anchor",
+   "Ferro: χ is large, positive [this_anchor]: Classifying materials by χ belongs under the classification anchor"
+  ],
+  "lint_examples": [
+   "Lines form continuous loops: label_tile",
+   "Solenoid m = NI A: ascii_subscript",
+   "Form closed loops: label_tile",
+   "Form continuous closed loops: label_tile",
+   "All B from charges in motion: label_tile",
+   "Matches axial electric dipole: label_tile",
+   "τ = mB sin θ: ascii_subscript",
+   "U = −mB cos θ: ascii_subscript",
+   "U_min = −mB: ascii_subscript",
+   "U_max = +mB: ascii_subscript",
+   "α = −(mB/I)θ: ascii_subscript",
+   "k(angular) = mB: ascii_subscript",
+   "Valid for far-field: label_tile",
+   "Fails for monopoles: label_tile",
+   "Radial comp. ∝ 2 cos θ: abbrev",
+   "At point: Bmagnet = BH: ascii_subscript",
+   "E-fields have sources/sinks: ascii_minus",
+   "Field lines spread at ends: label_tile",
+   "H = nI for solenoid: ascii_subscript",
+   "ANCHOR μᵣ = 1 + χ: worked_calc",
+   "Saturation at high fields: label_tile",
+   "Weak repulsion from magnets: label_tile",
+   "Present in all matter: label_tile",
+   "Temp independent: label_tile",
+   "Saturation at low T: label_tile",
+   "Ends at Curie point: label_tile",
+   "Aligned domains grow: label_tile",
+   "Entire domains rotate: label_tile",
+   "All dipoles align: label_tile",
+   "M stops rising with H: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 18,
+   "fact_ascii_subscript": 9,
+   "fact_abbrev": 1,
+   "fact_ascii_minus": 1,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "tile_fit": 12,
+   "under_2_after_gates": 7,
+   "quote_not_verbatim": 10,
+   "number_not_in_source": 2,
+   "anchor_fit": 2,
+   "under_2_after_lint": 6,
+   "verifier_correct": 2,
+   "verifier_entailed": 1,
+   "verifier_teaches": 2,
+   "verifier_this_anchor": 11,
+   "under_2_after_verify": 7,
+   "ambiguous_across_anchors": 1
+  },
+  "trap_sources": {
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-mam-v3-002",
+    "fact": "Direction: S to N pole",
+    "quote": "magnetic field points approximately from the geographic South to the geographic North.",
+    "why": "Omits 'geographic', making 'S to N' ambiguous."
+   },
+   {
+    "card": "wc-phy12-mam-v3-006",
+    "fact": "Net magnetic flux is zero",
+    "quote": "net magnetic flux through any closed surface is zero.",
+    "why": "Lacks required condition 'through a closed surface'."
+   }
+  ],
+  "notation": {
+   "changed": 2,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 39,
+  "traps_proposed": 9,
+  "verified_sets": 32,
+  "qa": 4,
+  "accepted_sets": 32,
+  "spent": 0.5146,
+  "ai_calls": 15,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-mam-v3-005",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F ∝ (qₘ₁ qₘ₂)/r²",
+    "level": 25,
+    "why": "Describes the force between two magnetic poles, similar to Coulomb's Law."
+   },
+   "level": 25,
+   "level_reason": "Basic attraction/repulsion laws with mathematical proportionality.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-005.f1",
+     "text": "Like poles repel",
+     "peek": "Similar magnetic poles (N-N or S-S) exert a repulsive force on each other.",
+     "level": 10,
+     "level_reason": "Basic law of magnetic interaction.",
+     "type": "consequence",
+     "source_quote": "Similar magnetic poles repel each other",
+     "source_card_id": "wc-phy12-mam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-005.f2",
+     "text": "Opposite poles attract",
+     "peek": "Unlike magnetic poles (N-S) exert an attractive force on each other.",
+     "level": 10,
+     "level_reason": "Basic law of magnetic interaction.",
+     "type": "consequence",
+     "source_quote": "opposite magnetic poles exert an attractive force.",
+     "source_card_id": "wc-phy12-mam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "inverse_square",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-005"
+   ],
+   "source_quotes": [
+    "Similar magnetic poles repel each other",
+    "opposite magnetic poles exert an attractive force."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the force between two magnetic poles, similar to Coulomb's Law."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-010",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Magnetic Field Lines",
+    "level": 30,
+    "why": "Visual representation of the direction and continuity of magnetic fields."
+   },
+   "level": 30,
+   "level_reason": "Covers directional conventions and the concept of continuity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-010.f1",
+     "text": "N → S (outside)",
+     "peek": "Externally, magnetic field lines are directed from the North pole to the South pole.",
+     "level": 15,
+     "level_reason": "Fundamental directional convention.",
+     "type": "condition",
+     "source_quote": "Outside a bar magnet, the lines are conventionally directed from the North pole to the South pole.",
+     "source_card_id": "wc-phy12-mam-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-010.f2",
+     "text": "S → N (inside)",
+     "peek": "Inside the magnet's body, the field lines continue from the South pole back to the North pole.",
+     "level": 35,
+     "level_reason": "Crucial distinction from electric fields where lines do not loop internally.",
+     "type": "condition",
+     "source_quote": "Inside the magnet, the lines continue from the South pole back to the North pole.",
+     "source_card_id": "wc-phy12-mam-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "field_topology",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-010"
+   ],
+   "source_quotes": [
+    "Outside a bar magnet, the lines are conventionally directed from the North pole to the South pole.",
+    "Inside the magnet, the lines continue from the South pole back to the North pole."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visual representation of the direction and continuity of magnetic fields."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-012",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B ∝ dΦ/dAₚ",
+    "level": 25,
+    "why": "Defines magnetic field strength through the density of flux lines."
+   },
+   "level": 25,
+   "level_reason": "Connects visual density to quantitative field magnitude.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-012.f1",
+     "text": "Crowded lines → Strong field",
+     "peek": "In regions where field lines are crowded together, the magnetic field magnitude B is high.",
+     "level": 10,
+     "level_reason": "Basic qualitative interpretation of field line diagrams.",
+     "type": "consequence",
+     "source_quote": "In regions where field lines are crowded together (high density), the magnetic field B is strong.",
+     "source_card_id": "wc-phy12-mam-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-012.f2",
+     "text": "Area must be perpendicular",
+     "peek": "Field intensity is proportional to lines crossing unit area perpendicular to the lines.",
+     "level": 30,
+     "level_reason": "Important geometric constraint for flux calculations.",
+     "type": "condition",
+     "source_quote": "B is proportional to the number of field lines crossing a unit area perpendicular to the lines.",
+     "source_card_id": "wc-phy12-mam-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-012"
+   ],
+   "source_quotes": [
+    "In regions where field lines are crowded together (high density), the magnetic field B is strong.",
+    "B is proportional to the number of field lines crossing a unit area perpendicular to the lines."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines magnetic field strength through the density of flux lines."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-016",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B = (μ₀/(4π))(2m/r³)",
+    "level": 40,
+    "why": "Calculates the axial magnetic field of a solenoid or bar magnet at large distances."
+   },
+   "level": 40,
+   "level_reason": "Standard axial field formula for magnetostatics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-016.f1",
+     "text": "Valid for r >> l and r >> a",
+     "peek": "Formula only applies when the distance is much larger than the solenoid's length and radius.",
+     "level": 45,
+     "level_reason": "Crucial approximation limit often tested in JEE numericals.",
+     "type": "condition",
+     "source_quote": "For a point P on its axis at distance r from the center, such that r >> l and r >> a",
+     "source_card_id": "wc-phy12-mam-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the condition for the approximation to hold."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-016.f2",
+     "text": "m = n × 2l × I × πa²",
+     "peek": "The magnetic moment m of a solenoid depends on turns, length, current, and cross-section.",
+     "level": 35,
+     "level_reason": "Formula for solenoid magnetic moment components.",
+     "type": "symbol",
+     "source_quote": "magnetic moment m = (n × 2l) × I × (πa²).",
+     "source_card_id": "wc-phy12-mam-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the explicit formula for the solenoid's magnetic moment."
+     }
+    }
+   ],
+   "lookalike_key": "dipole-field",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-016"
+   ],
+   "source_quotes": [
+    "For a point P on its axis at distance r from the center, such that r >> l and r >> a",
+    "magnetic moment m = (n × 2l) × I × (πa²)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the axial magnetic field of a solenoid or bar magnet at large distances."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-017",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ⃗ = m⃗ × B⃗",
+    "level": 25,
+    "why": "Determines the rotational force on a magnet in an external field."
+   },
+   "level": 25,
+   "level_reason": "Core formula for magnetic interactions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-017.f1",
+     "text": "Uniform field: F_net = 0",
+     "peek": "In a uniform magnetic field, a dipole experiences torque but zero translational force.",
+     "level": 45,
+     "level_reason": "Distinguishes between translational and rotational effects in uniform vs non-uniform fields.",
+     "type": "condition",
+     "source_quote": "because the field is uniform, the net translational force is zero.",
+     "source_card_id": "wc-phy12-mam-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important parallel property in a uniform field."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-017.f2",
+     "text": "Max τ when θ = 90°",
+     "peek": "Torque is maximum when the magnetic moment is perpendicular to the field.",
+     "level": 25,
+     "level_reason": "Key geometry for maximum mechanical effect.",
+     "type": "value",
+     "source_quote": "torque is maximum (mB) when the magnet is perpendicular to the field (θ = 90°).",
+     "source_card_id": "wc-phy12-mam-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the condition for maximum torque."
+     }
+    }
+   ],
+   "lookalike_key": "dipole-torque",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-017"
+   ],
+   "source_quotes": [
+    "because the field is uniform, the net translational force is zero.",
+    "torque is maximum (mB) when the magnet is perpendicular to the field (θ = 90°)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the rotational force on a magnet in an external field."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-021",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W = mB(cos θ₁ − cos θ₂)",
+    "level": 40,
+    "why": "Calculates work required to rotate a magnet between two angles."
+   },
+   "level": 40,
+   "level_reason": "Application of integration to magnetic systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-021.f1",
+     "text": "Work to flip 180° is 2mB",
+     "peek": "Work done to rotate a magnet from 0° to 180° is exactly twice its alignment energy.",
+     "level": 45,
+     "level_reason": "Standard numerical result for complete reversal.",
+     "type": "value",
+     "source_quote": "Work to flip a magnet from stable (0°) to unstable (180°) equilibrium is exactly 2mB.",
+     "source_card_id": "wc-phy12-mam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful standard calculation result."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-021.f2",
+     "text": "W = ΔU",
+     "peek": "The work done by an external agent equals the change in magnetic potential energy.",
+     "level": 30,
+     "level_reason": "Connects work done to energy stored.",
+     "type": "consequence",
+     "source_quote": "This work is stored as potential energy change.",
+     "source_card_id": "wc-phy12-mam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects work done to potential energy change."
+     }
+    }
+   ],
+   "lookalike_key": "dipole-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-021"
+   ],
+   "source_quotes": [
+    "Work to flip a magnet from stable (0°) to unstable (180°) equilibrium is exactly 2mB.",
+    "This work is stored as potential energy change."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates work required to rotate a magnet between two angles."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-022",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ = −mBθ",
+    "level": 40,
+    "why": "Defines the restoring torque for a magnetic needle in a uniform field, leading to Simple Harmonic Motion."
+   },
+   "level": 40,
+   "level_reason": "Covers standard Class 12 magnetic oscillation basics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-022.f1",
+     "text": "Motion: SHM",
+     "peek": "A magnetic needle displaced from equilibrium in a uniform field B undergoes Simple Harmonic Motion (SHM)",
+     "level": 25,
+     "level_reason": "Basic identification of the type of motion.",
+     "type": "consequence",
+     "source_quote": "A magnetic needle displaced from equilibrium in a uniform field B undergoes Simple Harmonic Motion (SHM).",
+     "source_card_id": "wc-phy12-mam-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the type of resulting motion."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-022.f2",
+     "text": "Condition: sinθ ≈ θ",
+     "peek": "Restoring torque τ = -mBθ holds for small angular displacements where sinθ ≈ θ in radians",
+     "level": 40,
+     "level_reason": "Crucial approximation requirement for SHM equations.",
+     "type": "condition",
+     "source_quote": "For small angular displacements where sinθ ≈ θ (in radians), the restoring torque becomes proportional to the displacement",
+     "source_card_id": "wc-phy12-mam-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the necessary small-angle condition for the formula."
+     }
+    }
+   ],
+   "lookalike_key": "mag-shm",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-022"
+   ],
+   "source_quotes": [
+    "A magnetic needle displaced from equilibrium in a uniform field B undergoes Simple Harmonic Motion (SHM).",
+    "For small angular displacements where sinθ ≈ θ (in radians), the restoring torque becomes proportional to the displacement"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the restoring torque for a magnetic needle in a uniform field, leading to Simple Harmonic Motion."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-023",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "mB = 4π²I / T²",
+    "level": 45,
+    "why": "Experimental formula to determine magnetic moment or field strength from oscillation period."
+   },
+   "level": 45,
+   "level_reason": "Standard laboratory physics application of SHM.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-023.f1",
+     "text": "Needs stable environment",
+     "peek": "The oscillation method requires a stable environment free from stray magnetic materials",
+     "level": 30,
+     "level_reason": "Experimental condition for accuracy.",
+     "type": "condition",
+     "source_quote": "This oscillation method is a highly accurate way to compare the strengths of different magnetic fields or different magnets. It requires a stable environment free from stray magnetic materials.",
+     "source_card_id": "wc-phy12-mam-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important experimental requirement."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-023.f2",
+     "text": "Condition: Uniform field",
+     "peek": "The field B must be uniform over the entire volume of oscillation",
+     "level": 55,
+     "level_reason": "Critical physical constraint to avoid non-uniform field errors.",
+     "type": "condition",
+     "source_quote": "Using a magnet that is too large, as the field B must be uniform over the entire volume of oscillation.",
+     "source_card_id": "wc-phy12-mam-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies that the field must be uniform overall."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-023.f3",
+     "text": "m/B ratio needed for m",
+     "peek": "To find m and B individually, a second experiment is needed to find the ratio m/B",
+     "level": 50,
+     "level_reason": "Logic requirement for solving two variables.",
+     "type": "consequence",
+     "source_quote": "To find m and B individually, a second experiment (like using a deflection magnetometer) is needed to find the ratio m/B.",
+     "source_card_id": "wc-phy12-mam-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains how to isolate 'm' from the product."
+     }
+    }
+   ],
+   "lookalike_key": "mag-shm",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-023"
+   ],
+   "source_quotes": [
+    "This oscillation method is a highly accurate way to compare the strengths of different magnetic fields or different magnets. It requires a stable environment free from stray magnetic materials.",
+    "Using a magnet that is too large, as the field B must be uniform over the entire volume of oscillation.",
+    "To find m and B individually, a second experiment (like using a deflection magnetometer) is needed to find the ratio m/B."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Experimental formula to determine magnetic moment or field strength from oscillation period."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-024",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Short Magnet Fields",
+    "level": 50,
+    "why": "Approximate field formulas for a bar magnet when distance is much larger than its length."
+   },
+   "level": 50,
+   "level_reason": "Combines axial and equatorial properties of magnetic dipoles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-024.f1",
+     "text": "Axial: B⃗ ∝ m⃗",
+     "peek": "The direction of the axial field is the same as the direction of the magnetic moment vector m",
+     "level": 35,
+     "level_reason": "Basic vector property of axial fields.",
+     "type": "consequence",
+     "source_quote": "The direction of this axial field is always the same as the direction of the magnetic moment vector (from South to North pole).",
+     "source_card_id": "wc-phy12-mam-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Establishes direction relative to magnetic moment."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-024.f2",
+     "text": "Equatorial: B⃗ ∝ −m⃗",
+     "peek": "The equatorial field is directed opposite to the magnetic moment vector m",
+     "level": 45,
+     "level_reason": "Important vector direction distinction.",
+     "type": "consequence",
+     "source_quote": "horizontal components add up to point in the direction opposite to the magnetic moment vector m.",
+     "source_card_id": "wc-phy12-mam-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Establishes antiparallel direction relative to magnetic moment."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-024.f3",
+     "text": "Condition: r >> l",
+     "peek": "Short-magnet formulas only apply when distance r is much larger than magnet half-length l",
+     "level": 60,
+     "level_reason": "Essential validity range for the 1/r³ approximation.",
+     "type": "condition",
+     "source_quote": "Using the short-magnet formula when r is not much greater than the magnet's half-length l; for such points use the exact expression",
+     "source_card_id": "wc-phy12-mam-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the geometric condition for the short magnet approximation."
+     }
+    }
+   ],
+   "lookalike_key": "dipole-field",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-024",
+    "wc-phy12-mam-v3-025"
+   ],
+   "source_quotes": [
+    "The direction of this axial field is always the same as the direction of the magnetic moment vector (from South to North pole).",
+    "horizontal components add up to point in the direction opposite to the magnetic moment vector m.",
+    "Using the short-magnet formula when r is not much greater than the magnet's half-length l; for such points use the exact expression"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Approximate field formulas for a bar magnet when distance is much larger than its length."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-027",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "E-B Analogy",
+    "level": 45,
+    "why": "Allows using Electrostatics formulas in Magnetism by swapping specific constants and variables."
+   },
+   "level": 45,
+   "level_reason": "Conceptual tool for cross-chapter learning.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-027.f1",
+     "text": "1/ε₀ → μ₀",
+     "peek": "Magnetic formulas are derived from electrostatic ones by replacing 1/ε₀ with μ₀",
+     "level": 40,
+     "level_reason": "Key substitution rule for the analogy.",
+     "type": "other",
+     "source_quote": "Magnetic formulas can be derived from electrostatic ones by replacing 1/ε₀ with μ₀, p with m, and E with B.",
+     "source_card_id": "wc-phy12-mam-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard substitution for analogy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-027.f2",
+     "text": "p → m",
+     "peek": "The electric dipole moment p is replaced by the magnetic moment m in the analogy",
+     "level": 25,
+     "level_reason": "Simple variable mapping.",
+     "type": "symbol",
+     "source_quote": "substituting the electric field E with the magnetic field B, the electric dipole moment p with the magnetic moment m",
+     "source_card_id": "wc-phy12-mam-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard substitution for analogy"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-027"
+   ],
+   "source_quotes": [
+    "Magnetic formulas can be derived from electrostatic ones by replacing 1/ε₀ with μ₀, p with m, and E with B.",
+    "substituting the electric field E with the magnetic field B, the electric dipole moment p with the magnetic moment m"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Allows using Electrostatics formulas in Magnetism by swapping specific constants and variables."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-028",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B at (r, θ)",
+    "level": 70,
+    "why": "Calculates the total magnetic field magnitude at any point around a short dipole."
+   },
+   "level": 70,
+   "level_reason": "Advanced dipole field geometry, common in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-028.f1",
+     "text": "B ∝ √(3 cos² θ + 1)",
+     "peek": "The field magnitude depends on the radical term containing the cosine of the position angle θ",
+     "level": 65,
+     "level_reason": "Sophisticated geometric dependence.",
+     "type": "consequence",
+     "source_quote": "This general formula combines the axial (θ = 0°) and equatorial (θ = 90°) components.",
+     "source_card_id": "wc-phy12-mam-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines field magnitude dependence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-028.f2",
+     "text": "θ = 0° → axial",
+     "peek": "At θ = 0°, the radical becomes 2, yielding the axial field formula",
+     "level": 45,
+     "level_reason": "Verification of special cases.",
+     "type": "value",
+     "source_quote": "At θ = 0°, the radical becomes 2 (axial). At θ = 90°, it becomes 1 (equatorial).",
+     "source_card_id": "wc-phy12-mam-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches angle for axial position"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-028.f3",
+     "text": "r >> l required",
+     "peek": "This general formula for B only holds strictly when distance r is much larger than magnet length l",
+     "level": 55,
+     "level_reason": "Crucial validity check for general point formula.",
+     "type": "condition",
+     "source_quote": "This approximation holds strictly when the distance r is much larger than the magnet's length l.",
+     "source_card_id": "wc-phy12-mam-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches necessary condition"
+     }
+    }
+   ],
+   "lookalike_key": "dipole-field",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-028"
+   ],
+   "source_quotes": [
+    "This general formula combines the axial (θ = 0°) and equatorial (θ = 90°) components.",
+    "At θ = 0°, the radical becomes 2 (axial). At θ = 90°, it becomes 1 (equatorial).",
+    "This approximation holds strictly when the distance r is much larger than the magnet's length l."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total magnetic field magnitude at any point around a short dipole."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-029",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "tan α = 0.5 tan θ",
+    "level": 80,
+    "why": "Determines the direction of the magnetic field vector relative to the radius vector."
+   },
+   "level": 80,
+   "level_reason": "Highly specific vector geometry for dipole field lines.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-029.f1",
+     "text": "α: angle with radius",
+     "peek": "Angle α is the angle that the resultant field B makes with the radius vector",
+     "level": 60,
+     "level_reason": "Precise definition of the angle α.",
+     "type": "symbol",
+     "source_quote": "The angle α that the resultant field B makes with the radius vector is found by taking the ratio of these components.",
+     "source_card_id": "wc-phy12-mam-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines what alpha represents"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-029.f2",
+     "text": "Total angle = θ + α",
+     "peek": "The total angle of the field with the dipole axis is the sum of θ and α",
+     "level": 75,
+     "level_reason": "Common trap: students forget to add θ for the axis-referenced angle.",
+     "type": "consequence",
+     "source_quote": "The total angle of the field with the dipole axis is then (θ + α).",
+     "source_card_id": "wc-phy12-mam-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches relationship to dipole axis"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-029"
+   ],
+   "source_quotes": [
+    "The angle α that the resultant field B makes with the radius vector is found by taking the ratio of these components.",
+    "The total angle of the field with the dipole axis is then (θ + α)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the direction of the magnetic field vector relative to the radius vector."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-030",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Magnetic Length",
+    "level": 35,
+    "why": "The effective distance between poles, used for calculating magnetic dipole moment."
+   },
+   "level": 35,
+   "level_reason": "Necessary distinction for accurate magnetic moment values.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-030.f1",
+     "text": "Lm < Lg",
+     "peek": "A bar magnet's magnetic length Lm is shorter than its physical geometric length Lg",
+     "level": 25,
+     "level_reason": "Basic structural property of magnets.",
+     "type": "consequence",
+     "source_quote": "For a standard uniform bar magnet, the magnetic length is shorter than the geometric length.",
+     "source_card_id": "wc-phy12-mam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Compares magnetic and geometric lengths"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-030.f2",
+     "text": "m = pole strength × Lm",
+     "peek": "Magnetic dipole moment must be calculated using the magnetic length, not geometric",
+     "level": 40,
+     "level_reason": "Prevents calculation errors using physical length.",
+     "type": "consequence",
+     "source_quote": "When calculating magnetic dipole moment, it is the magnetic length that must be used.",
+     "source_card_id": "wc-phy12-mam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows usage in dipole moment"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-030.f3",
+     "text": "Ratio ≈ 0.84",
+     "peek": "The 0.84 factor is a practical average for rectangular bar magnets in labs",
+     "level": 50,
+     "level_reason": "Empirical value for specific JEE problem types.",
+     "type": "value",
+     "source_quote": "The 0.84 factor is a practical average for rectangular bar magnets used in laboratories.",
+     "source_card_id": "wc-phy12-mam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides standard practical value"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-030"
+   ],
+   "source_quotes": [
+    "For a standard uniform bar magnet, the magnetic length is shorter than the geometric length.",
+    "When calculating magnetic dipole moment, it is the magnetic length that must be used.",
+    "The 0.84 factor is a practical average for rectangular bar magnets used in laboratories."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The effective distance between poles, used for calculating magnetic dipole moment."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-031",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Cutting a Bar Magnet",
+    "level": 35,
+    "why": "Predicts how pole strength and magnetic moment change when a magnet is physically divided."
+   },
+   "level": 35,
+   "level_reason": "Standard Class 12 magnetostatics concept regarding physical properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-031.f1",
+     "text": "Longitudinal: qₘ becomes half",
+     "peek": "When cut along its length, the pole strength qₘ of each piece becomes half of the original",
+     "level": 30,
+     "level_reason": "Basic proportionality of pole strength to cross-sectional area.",
+     "type": "consequence",
+     "source_quote": "the pole strength of each resulting piece becomes half of the original.",
+     "source_card_id": "wc-phy12-mam-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes effect of longitudinal cut"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-031.f2",
+     "text": "Longitudinal: m' = m/2",
+     "peek": "For a longitudinal cut, the magnetic dipole moment m also becomes half of the original",
+     "level": 35,
+     "level_reason": "Applying the dipole moment formula to a changed pole strength.",
+     "type": "value",
+     "source_quote": "the magnetic dipole moment m = qₘ × L also becomes half.",
+     "source_card_id": "wc-phy12-mam-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes effect on magnetic moment"
+     }
+    }
+   ],
+   "lookalike_key": "magnet-slicing",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-031"
+   ],
+   "source_quotes": [
+    "the pole strength of each resulting piece becomes half of the original.",
+    "the magnetic dipole moment m = qₘ × L also becomes half."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Predicts how pole strength and magnetic moment change when a magnet is physically divided."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-033",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F ∝ 1/r⁴",
+    "level": 45,
+    "why": "Describes the rapid decay of force between two magnetic dipoles compared to point charges."
+   },
+   "level": 45,
+   "level_reason": "Covers the specific distance dependence of magnetic dipole forces.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-033.f1",
+     "text": "Needs: r >> magnet size",
+     "peek": "The 1/r⁴ law applies only when distance r is significantly larger than the dimensions of both magnets",
+     "level": 50,
+     "level_reason": "Identifies the far-field approximation limit.",
+     "type": "condition",
+     "source_quote": "applies only when the distance r is significantly larger than the dimensions of both magnets.",
+     "source_card_id": "wc-phy12-mam-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States required validity condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-033.f2",
+     "text": "Dipoles (real): F ∝ 1/r⁴",
+     "peek": "The interaction force between two short real magnets varies as the inverse fourth power of distance",
+     "level": 45,
+     "level_reason": "Distinguishes dipole-dipole interactions from monopole laws.",
+     "type": "consequence",
+     "source_quote": "interaction force between two short magnets varies as 1/r⁴.",
+     "source_card_id": "wc-phy12-mam-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Applies formula to real dipoles"
+     }
+    }
+   ],
+   "lookalike_key": "inverse-power-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-033"
+   ],
+   "source_quotes": [
+    "applies only when the distance r is significantly larger than the dimensions of both magnets.",
+    "interaction force between two short magnets varies as 1/r⁴."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the rapid decay of force between two magnetic dipoles compared to point charges."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-034",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Neutral Points",
+    "level": 50,
+    "why": "Identifies locations where a magnet's field perfectly cancels Earth's horizontal field."
+   },
+   "level": 50,
+   "level_reason": "Combines terrestrial magnetism with bar magnet field geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-034.f1",
+     "text": "N-pole South: on Axial line",
+     "peek": "If the North pole points towards geographic South, the neutral points appear on the axial line",
+     "level": 55,
+     "level_reason": "Orientation-specific location; frequently tested in JEE.",
+     "type": "site",
+     "source_quote": "North pole points towards geographic South, the neutral points appear on the axial line.",
+     "source_card_id": "wc-phy12-mam-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clear condition and outcome directly applying to neutral points."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-034.f2",
+     "text": "Only BH is cancelled",
+     "peek": "At neutral points, the vertical component of Earth's field may still exist",
+     "level": 70,
+     "level_reason": "Subtle distinction regarding 3D field components.",
+     "type": "condition",
+     "source_quote": "only the horizontal component of Earth's field BH is cancelled. The vertical component may still exist",
+     "source_card_id": "wc-phy12-mam-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights exactly which field component is cancelled."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-034"
+   ],
+   "source_quotes": [
+    "North pole points towards geographic South, the neutral points appear on the axial line.",
+    "only the horizontal component of Earth's field BH is cancelled. The vertical component may still exist"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies locations where a magnet's field perfectly cancels Earth's horizontal field."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-036",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ⃗net = m⃗ × B⃗ext",
+    "level": 50,
+    "why": "Determines the torque on a magnet in an external field; internal forces cancel out."
+   },
+   "level": 50,
+   "level_reason": "Integrates rigid body dynamics with magnetic torque.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-036.f1",
+     "text": "Internal τ sums to zero",
+     "peek": "Total internal force and torque in any rigid magnet must sum to zero",
+     "level": 60,
+     "level_reason": "Application of Newton's Third Law to magnetic systems.",
+     "type": "consequence",
+     "source_quote": "total internal force and total internal torque in any rigid system must sum to zero.",
+     "source_card_id": "wc-phy12-mam-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a key constraint of the net torque equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-036.f2",
+     "text": "Needs: Bext for motion",
+     "peek": "A magnet requires an external magnetic field to experience a net torque or force",
+     "level": 40,
+     "level_reason": "Crucial distinction between internal and external fields.",
+     "type": "condition",
+     "source_quote": "A magnet can only experience a net torque (τ = m × B) or a net force when placed in an external magnetic field.",
+     "source_card_id": "wc-phy12-mam-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Emphasizes the external field requirement for net torque."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-036.f3",
+     "text": "Uniform B: net force is 0",
+     "peek": "If the external field is uniform, the net force on the dipole is zero",
+     "level": 45,
+     "level_reason": "Standard condition for torque without translation.",
+     "type": "condition",
+     "source_quote": "If the external field is uniform, the net force is zero, but a torque exists.",
+     "source_card_id": "wc-phy12-mam-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the specific behavior in a uniform field."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-036"
+   ],
+   "source_quotes": [
+    "total internal force and total internal torque in any rigid system must sum to zero.",
+    "A magnet can only experience a net torque (τ = m × B) or a net force when placed in an external magnetic field.",
+    "If the external field is uniform, the net force is zero, but a torque exists."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the torque on a magnet in an external field; internal forces cancel out."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-037",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Compass Alignment",
+    "level": 40,
+    "why": "Explains why magnetic needles point in the direction of the local resultant field."
+   },
+   "level": 40,
+   "level_reason": "Covers equilibrium states of a dipole in a magnetic field.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-037.f1",
+     "text": "Stable: θ = 0° (parallel)",
+     "peek": "Stable equilibrium occurs when the magnetic moment is parallel to the field",
+     "level": 40,
+     "level_reason": "Defines the physical basis for compass orientation.",
+     "type": "condition",
+     "source_quote": "The parallel orientation represents the minimum potential energy state (U = -mB), making it the stable equilibrium position.",
+     "source_card_id": "wc-phy12-mam-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the stable orientation explicitly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-037.f2",
+     "text": "Unstable: θ = 180°",
+     "peek": "The anti-parallel orientation (180°) is an unstable equilibrium state",
+     "level": 45,
+     "level_reason": "Contrast between stable and unstable dipole states.",
+     "type": "condition",
+     "source_quote": "Unstable equilibrium is at θ = 180° (anti-parallel).",
+     "source_card_id": "wc-phy12-mam-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the unstable orientation explicitly."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-037"
+   ],
+   "source_quotes": [
+    "The parallel orientation represents the minimum potential energy state (U = -mB), making it the stable equilibrium position.",
+    "Unstable equilibrium is at θ = 180° (anti-parallel)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why magnetic needles point in the direction of the local resultant field."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-039",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔφB = B⃗ · ΔS⃗",
+    "level": 30,
+    "why": "Quantifies the magnetic field lines passing through a specific surface area."
+   },
+   "level": 30,
+   "level_reason": "Initial definition of magnetic flux in electrodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-039.f1",
+     "text": "Unit: Weber (Wb)",
+     "peek": "The SI unit of magnetic flux is the Weber (Wb), equivalent to 1 Tesla-meter squared",
+     "level": 20,
+     "level_reason": "Standard SI unit for flux.",
+     "type": "unit",
+     "source_quote": "The SI unit of magnetic flux is the Weber (Wb), which is equivalent to 1 Tesla-meter squared.",
+     "source_card_id": "wc-phy12-mam-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the standard unit for the anchor quantity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-039.f2",
+     "text": "B ⊥ surface → flux = B A",
+     "peek": "Flux is maximized when the field lines pierce the surface perpendicularly",
+     "level": 30,
+     "level_reason": "Geometric condition for maximum flux.",
+     "type": "condition",
+     "source_quote": "flux is maximized when the field lines pierce the surface perpendicularly.",
+     "source_card_id": "wc-phy12-mam-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the condition for maximum flux."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-039.f3",
+     "text": "B || surface → flux = 0",
+     "peek": "If the field is parallel to the surface, the magnetic flux is zero",
+     "level": 35,
+     "level_reason": "Geometric condition for zero flux.",
+     "type": "condition",
+     "source_quote": "If the field is parallel to the surface, the flux is zero",
+     "source_card_id": "wc-phy12-mam-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the condition for zero flux."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-039.f4",
+     "text": "Angle: B and surface normal",
+     "peek": "The angle θ in the dot product is between B and the normal to the surface",
+     "level": 50,
+     "level_reason": "Key conceptual trap in flux calculations.",
+     "type": "condition",
+     "source_quote": "Using the angle between the field and the surface plane instead of the angle between the field and the surface normal.",
+     "source_card_id": "wc-phy12-mam-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the angle reference in the dot product."
+     }
+    }
+   ],
+   "lookalike_key": "flux-definitions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-039"
+   ],
+   "source_quotes": [
+    "The SI unit of magnetic flux is the Weber (Wb), which is equivalent to 1 Tesla-meter squared.",
+    "flux is maximized when the field lines pierce the surface perpendicularly.",
+    "If the field is parallel to the surface, the flux is zero",
+    "Using the angle between the field and the surface plane instead of the angle between the field and the surface normal."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the magnetic field lines passing through a specific surface area."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-040",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "∮ B⃗ · dS⃗ = 0",
+    "level": 50,
+    "why": "States Gauss's Law for Magnetism: net magnetic flux through any closed surface is zero."
+   },
+   "level": 50,
+   "level_reason": "Core Maxwell equation describing the solenoidal nature of magnetic fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-040.f1",
+     "text": "Only for closed surfaces",
+     "peek": "The net flux is exactly zero only when integrated over a closed boundary",
+     "level": 55,
+     "level_reason": "Distinguishes between open and closed surface integrals.",
+     "type": "condition",
+     "source_quote": "The flux through an open bowl is not necessarily zero; only a sealed bowl has zero flux.",
+     "source_card_id": "wc-phy12-mam-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the essential geometric requirement for the integral."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-040.f2",
+     "text": "Valid for 3D shapes: 0 Wb",
+     "peek": "Net magnetic flux through a cube, cylinder, or sphere is always zero",
+     "level": 40,
+     "level_reason": "Practical application for problem-solving.",
+     "type": "value",
+     "source_quote": "if a question asks for the 'net magnetic flux' through any 3D shape (cube, cylinder, sphere), the answer is always zero.",
+     "source_card_id": "wc-phy12-mam-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the outcome for generic 3D shapes."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-mam-v3-039",
+      "correction": "Anchor 039 defines flux for any surface area; 040.1 is strictly for closed (3D) surfaces."
+     }
+    }
+   ],
+   "lookalike_key": "gauss-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-040"
+   ],
+   "source_quotes": [
+    "The flux through an open bowl is not necessarily zero; only a sealed bowl has zero flux.",
+    "if a question asks for the 'net magnetic flux' through any 3D shape (cube, cylinder, sphere), the answer is always zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "States Gauss's Law for Magnetism: net magnetic flux through any closed surface is zero."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-045",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Ideal Toroid",
+    "level": 50,
+    "why": "A unique geometry where the field is completely confined, creating a pole-less system."
+   },
+   "level": 50,
+   "level_reason": "Class 12 application of Ampere's and Gauss's laws to symmetrical systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-045.f1",
+     "text": "B = 0 outside core",
+     "peek": "The magnetic field is zero in the open space interior and the region surrounding a toroid.",
+     "level": 50,
+     "level_reason": "Specific knowledge of field confinement in toroidal geometry.",
+     "type": "condition",
+     "source_quote": "it is zero in the open space interior to the toroid and also in the region surrounding it.",
+     "source_card_id": "wc-phy12-mam-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct property of an ideal toroid."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-045.f2",
+     "text": "Net flux through surface = 0",
+     "peek": "The net magnetic flux through any Gaussian surface enclosing or outside the toroid is zero.",
+     "level": 45,
+     "level_reason": "Application of Gauss's Law to toroids.",
+     "type": "consequence",
+     "source_quote": "the net magnetic flux through any Gaussian surface enclosing or outside the toroid is zero.",
+     "source_card_id": "wc-phy12-mam-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Confinement implies zero net flux through surrounding surfaces."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-045.f3",
+     "text": "No North or South poles",
+     "peek": "A toroid has no poles where field lines emerge or enter; it is a pole-less magnetic system.",
+     "level": 55,
+     "level_reason": "Conceptual nuance distinguishing toroids from bar magnets.",
+     "type": "other",
+     "source_quote": "a toroid has no 'poles' where field lines emerge or enter from the outside world; it is a self-contained magnetic circuit.",
+     "source_card_id": "wc-phy12-mam-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Toroids are closed magnetic circuits without poles."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-045"
+   ],
+   "source_quotes": [
+    "it is zero in the open space interior to the toroid and also in the region surrounding it.",
+    "the net magnetic flux through any Gaussian surface enclosing or outside the toroid is zero.",
+    "a toroid has no 'poles' where field lines emerge or enter from the outside world; it is a self-contained magnetic circuit."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A unique geometry where the field is completely confined, creating a pole-less system."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-047",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "∮ B⃗ · dA⃗ = μ₀ qₘ",
+    "level": 75,
+    "why": "A hypothetical version of Gauss's Law if magnetic monopoles existed."
+   },
+   "level": 75,
+   "level_reason": "Theoretical extension often discussed in advanced textbooks or JEE Advanced contexts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-047.f1",
+     "text": "Flux ∝ enclosed charge qm",
+     "peek": "The net flux would be proportional to the enclosed magnetic charge qm if monopoles existed.",
+     "level": 75,
+     "level_reason": "Hypothetical scenario used to test understanding of Gauss's law symmetry.",
+     "type": "consequence",
+     "source_quote": "the net magnetic flux through a closed surface would be proportional to the enclosed magnetic charge.",
+     "source_card_id": "wc-phy12-mam-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the hypothetical formula correctly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-047.f2",
+     "text": "Monopoles: source or sink",
+     "peek": "The existence of monopoles would imply that field lines could originate from or terminate at a point.",
+     "level": 80,
+     "level_reason": "Conceptual contrast with observed magnetic loops.",
+     "type": "condition",
+     "source_quote": "This would imply that field lines could originate from a point (a source) or terminate at a point (a sink)",
+     "source_card_id": "wc-phy12-mam-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly interprets what a monopole entails for field lines."
+     }
+    }
+   ],
+   "lookalike_key": "gauss-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-047"
+   ],
+   "source_quotes": [
+    "the net magnetic flux through a closed surface would be proportional to the enclosed magnetic charge.",
+    "This would imply that field lines could originate from a point (a source) or terminate at a point (a sink)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A hypothetical version of Gauss's Law if magnetic monopoles existed."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-048",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "M⃗ = m⃗net / V",
+    "level": 30,
+    "why": "Defines how magnetic a material becomes per unit of its size."
+   },
+   "level": 30,
+   "level_reason": "Foundational definition for magnetic properties of materials.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-048.f1",
+     "text": "M: moment per unit volume",
+     "peek": "Magnetisation is the net magnetic dipole moment per unit volume of a sample.",
+     "level": 25,
+     "level_reason": "Standard definition of a key magnetic property.",
+     "type": "other",
+     "source_quote": "Magnetisation M is defined as the net vector magnetic moment (mnet) divided by the total volume (V) of the sample.",
+     "source_card_id": "wc-phy12-mam-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the anchor concept clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-048.f2",
+     "text": "Unmagnetised: M = 0",
+     "peek": "For unmagnetised substances, random dipole directions cause M to be zero.",
+     "level": 30,
+     "level_reason": "Physical interpretation of the magnetisation vector.",
+     "type": "condition",
+     "source_quote": "For an unmagnetised substance, these moments point in random directions, cancelling each other so that M is zero.",
+     "source_card_id": "wc-phy12-mam-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains M for unmagnetised materials."
+     }
+    }
+   ],
+   "lookalike_key": "mag-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-048"
+   ],
+   "source_quotes": [
+    "Magnetisation M is defined as the net vector magnetic moment (mnet) divided by the total volume (V) of the sample.",
+    "For an unmagnetised substance, these moments point in random directions, cancelling each other so that M is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how magnetic a material becomes per unit of its size."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-049",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "[M] = [L⁻¹ A]",
+    "level": 25,
+    "why": "Crucial for dimensional analysis and ensuring unit consistency in magnetic calculations."
+   },
+   "level": 25,
+   "level_reason": "Essential for solving numericals and checking dimensional consistency.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-049.f1",
+     "text": "Unit: A m⁻¹",
+     "peek": "Magnetisation is measured in Ampere per metre (A m⁻¹).",
+     "level": 20,
+     "level_reason": "Basic SI unit identification.",
+     "type": "unit",
+     "source_quote": "Magnetisation is measured in Ampere per metre (A m⁻¹), with dimensional formula [L⁻¹ A].",
+     "source_card_id": "wc-phy12-mam-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides SI unit corresponding to the dimension."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-049.f2",
+     "text": "Same unit as Intensity H",
+     "peek": "Magnetisation M has the same SI unit as Magnetic Intensity H.",
+     "level": 35,
+     "level_reason": "Relates two different physical quantities by their units.",
+     "type": "other",
+     "source_quote": "This is the same unit used for Magnetic Intensity H. In the SI system, its dimensional formula is [L⁻¹ A]",
+     "source_card_id": "wc-phy12-mam-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches equivalence of units for M and H."
+     }
+    }
+   ],
+   "lookalike_key": "mag-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-049"
+   ],
+   "source_quotes": [
+    "Magnetisation is measured in Ampere per metre (A m⁻¹), with dimensional formula [L⁻¹ A].",
+    "This is the same unit used for Magnetic Intensity H. In the SI system, its dimensional formula is [L⁻¹ A]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Crucial for dimensional analysis and ensuring unit consistency in magnetic calculations."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-051",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B⃗ = μ₀(H⃗ + M⃗)",
+    "level": 45,
+    "why": "Calculates the total magnetic field inside a substance based on external and internal parts."
+   },
+   "level": 45,
+   "level_reason": "Core formula for magnetic materials chapter in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-051.f1",
+     "text": "B: sum of H and M effects",
+     "peek": "Total field B is the sum of the external field (μ₀H) and the material's field (μ₀M).",
+     "level": 45,
+     "level_reason": "Fundamental summation law for magnetic vectors.",
+     "type": "consequence",
+     "source_quote": "The total magnetic field B inside a material is the sum of the external driving field (μ₀H) and the material's contribution (μ₀M).",
+     "source_card_id": "wc-phy12-mam-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the conceptual meaning of the terms in the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-051.f2",
+     "text": "Unit: B in Tesla",
+     "peek": "While H and M are in A/m, the total field B is measured in Tesla (T).",
+     "level": 30,
+     "level_reason": "Unit distinction to avoid calculation errors.",
+     "type": "unit",
+     "source_quote": "B is in tesla, H and M in A m⁻¹.",
+     "source_card_id": "wc-phy12-mam-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the standard SI unit for the subject of the formula"
+     }
+    }
+   ],
+   "lookalike_key": "mag-field-total",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-051"
+   ],
+   "source_quotes": [
+    "The total magnetic field B inside a material is the sum of the external driving field (μ₀H) and the material's contribution (μ₀M).",
+    "B is in tesla, H and M in A m⁻¹."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total magnetic field inside a substance based on external and internal parts."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-054",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Classification by χ",
+    "level": 35,
+    "why": "Materials are grouped into diamagnetic, paramagnetic, or ferromagnetic based on the value and sign of their magnetic susceptibility χ."
+   },
+   "level": 35,
+   "level_reason": "Summarizes properties of the three main magnetic classes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-054.f1",
+     "text": "Dia: M opposite to field",
+     "peek": "Diamagnets develop magnetisation opposite to the external field.",
+     "level": 40,
+     "level_reason": "Describes the physical behavior of diamagnets.",
+     "type": "consequence",
+     "source_quote": "Diamagnetic materials have small negative χ, meaning they develop magnetisation opposite to the external field.",
+     "source_card_id": "wc-phy12-mam-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical consequence of negative χ for diamagnets"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-054.f2",
+     "text": "μᵣ is always ≥ 0",
+     "peek": "Relative permeability is never negative because χ ≥ -1.",
+     "level": 75,
+     "level_reason": "Addresses a common trap regarding negative susceptibility.",
+     "type": "consequence",
+     "source_quote": "While χ can be negative (for diamagnets), μᵣ is always ≥ 0 because μᵣ = 1 + χ and χ ≥ -1.",
+     "source_card_id": "wc-phy12-mam-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important mathematical constraint arising from the classification bounds"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-054"
+   ],
+   "source_quotes": [
+    "Diamagnetic materials have small negative χ, meaning they develop magnetisation opposite to the external field.",
+    "While χ can be negative (for diamagnets), μᵣ is always ≥ 0 because μᵣ = 1 + χ and χ ≥ -1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Materials are grouped into diamagnetic, paramagnetic, or ferromagnetic based on the value and sign of their magnetic susceptibility χ."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-056",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Magnetic Field Lines",
+    "level": 40,
+    "why": "Diamagnetic materials expel magnetic field lines, resulting in an internal magnetic field that is slightly less than the external field."
+   },
+   "level": 40,
+   "level_reason": "Field line behavior is a common JEE conceptual topic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-056.f1",
+     "text": "Dia: Lines are pushed out",
+     "peek": "In diamagnets, field lines are repelled from the interior.",
+     "level": 40,
+     "level_reason": "Visual property of diamagnetism.",
+     "type": "consequence",
+     "source_quote": "the field lines are 'pushed out' or repelled from the interior of the material.",
+     "source_card_id": "wc-phy12-mam-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the visual/physical behaviour of field lines in diamagnets"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-056.f2",
+     "text": "Para: Lines drawn into",
+     "peek": "Paramagnetic substances concentrate field lines inside.",
+     "level": 40,
+     "level_reason": "Visual property of paramagnetism.",
+     "type": "consequence",
+     "source_quote": "the field lines are 'drawn into' the material.",
+     "source_card_id": "wc-phy12-mam-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the visual/physical behaviour of field lines in paramagnets"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-056.f3",
+     "text": "Dia: Bin < Bout",
+     "peek": "Internal field is lower than the external field in diamagnets.",
+     "level": 50,
+     "level_reason": "Quantitative comparison of fields.",
+     "type": "consequence",
+     "source_quote": "the density of magnetic field lines inside the material is lower than the density outside.",
+     "source_card_id": "wc-phy12-mam-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Quantifies the effect of field line expulsion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-056.f4",
+     "text": "Para: Bin > Bout",
+     "peek": "Internal field is higher than the external field in paramagnets.",
+     "level": 50,
+     "level_reason": "Quantitative comparison of fields.",
+     "type": "consequence",
+     "source_quote": "the magnetic field density inside the material is higher than in the surrounding space.",
+     "source_card_id": "wc-phy12-mam-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Quantifies the effect of field line concentration"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-056",
+    "wc-phy12-mam-v3-060"
+   ],
+   "source_quotes": [
+    "the field lines are 'pushed out' or repelled from the interior of the material.",
+    "the field lines are 'drawn into' the material.",
+    "the density of magnetic field lines inside the material is lower than the density outside.",
+    "the magnetic field density inside the material is higher than in the surrounding space."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Diamagnetic materials expel magnetic field lines, resulting in an internal magnetic field that is slightly less than the external field."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-057",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Atomic Diamagnetism",
+    "level": 60,
+    "why": "Diamagnetism arises from induced changes in electron orbital motion that oppose the external field according to Lenz’s Law."
+   },
+   "level": 60,
+   "level_reason": "Links Lenz's Law to atomic-scale electron orbits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-057.f1",
+     "text": "Follows Lenz Law",
+     "peek": "Orbital speeds change to oppose the field according to Lenz's Law.",
+     "level": 65,
+     "level_reason": "Relates electromagnetism laws to atomic orbits.",
+     "type": "cause",
+     "source_quote": "According to Lenz's Law, the orbital speeds change",
+     "source_card_id": "wc-phy12-mam-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the fundamental physical law governing atomic diamagnetism"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-057.f2",
+     "text": "Minduced ∝ −Bext",
+     "peek": "The induced moment is always opposite to the applied field.",
+     "level": 50,
+     "level_reason": "Mathematical sign of the effect.",
+     "type": "consequence",
+     "source_quote": "creates a net induced magnetic moment that points in the direction opposite to the applied field.",
+     "source_card_id": "wc-phy12-mam-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the proportionality and direction of the induced moment"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-057"
+   ],
+   "source_quotes": [
+    "According to Lenz's Law, the orbital speeds change",
+    "creates a net induced magnetic moment that points in the direction opposite to the applied field."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Diamagnetism arises from induced changes in electron orbital motion that oppose the external field according to Lenz’s Law."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-058",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Meissner Effect",
+    "level": 65,
+    "why": "Superconductors cooled below critical temperature exhibit perfect diamagnetism, completely expelling all magnetic field lines (χ = -1)."
+   },
+   "level": 65,
+   "level_reason": "Covers high-level quantum properties and superconductors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-058.f1",
+     "text": "χ = −1",
+     "peek": "Superconductors have a susceptibility of exactly -1.",
+     "level": 55,
+     "level_reason": "Numerical value for perfect diamagnets.",
+     "type": "value",
+     "source_quote": "In this state, the magnetic susceptibility χ is exactly -1",
+     "source_card_id": "wc-phy12-mam-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the definitive value of susceptibility for the Meissner effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-058.f2",
+     "text": "Bin = 0",
+     "peek": "The internal magnetic field is exactly zero inside a superconductor.",
+     "level": 60,
+     "level_reason": "Result of perfect flux expulsion.",
+     "type": "consequence",
+     "source_quote": "This means the internal magnetic field B is exactly zero",
+     "source_card_id": "wc-phy12-mam-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the resulting internal magnetic field"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-058.f3",
+     "text": "μᵣ = 0",
+     "peek": "Relative permeability is zero in the superconducting state.",
+     "level": 60,
+     "level_reason": "Result of χ = -1.",
+     "type": "value",
+     "source_quote": "the relative permeability μᵣ is 0.",
+     "source_card_id": "wc-phy12-mam-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the resulting relative permeability"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-058"
+   ],
+   "source_quotes": [
+    "In this state, the magnetic susceptibility χ is exactly -1",
+    "This means the internal magnetic field B is exactly zero",
+    "the relative permeability μᵣ is 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Superconductors cooled below critical temperature exhibit perfect diamagnetism, completely expelling all magnetic field lines (χ = -1)."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-059",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Paramagnetism",
+    "level": 40,
+    "why": "Paramagnetic substances develop weak magnetisation in the direction of the external field and move toward stronger field regions."
+   },
+   "level": 40,
+   "level_reason": "Core material classification for JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-059.f1",
+     "text": "Permanent dipole m ≠ 0",
+     "peek": "Paramagnetic atoms possess a permanent magnetic dipole moment.",
+     "level": 45,
+     "level_reason": "Underlying cause of the behavior.",
+     "type": "cause",
+     "source_quote": "Paramagnetic materials consist of atoms or ions that possess a permanent magnetic dipole moment.",
+     "source_card_id": "wc-phy12-mam-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the microscopic origin of paramagnetism clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-059.f2",
+     "text": "Moves to stronger field",
+     "peek": "Paramagnetic samples move from weak-field to strong-field regions.",
+     "level": 40,
+     "level_reason": "Direction of force in non-uniform fields.",
+     "type": "consequence",
+     "source_quote": "a paramagnetic sample moves from the weak-field region to the strong-field region.",
+     "source_card_id": "wc-phy12-mam-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the macroscopic behaviour in non-uniform fields."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-mam-v3-054",
+      "correction": "Paramagnets (059) move to stronger fields, whereas Diamagnets (054) move toward weaker fields."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-059.f3",
+     "text": "Al, Na, O₂ examples",
+     "peek": "Common examples include aluminium, sodium, and oxygen.",
+     "level": 30,
+     "level_reason": "Factual knowledge of materials.",
+     "type": "example",
+     "source_quote": "Common examples include aluminium, sodium, and oxygen at STP.",
+     "source_card_id": "wc-phy12-mam-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides standard examples of paramagnetic materials."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-059"
+   ],
+   "source_quotes": [
+    "Paramagnetic materials consist of atoms or ions that possess a permanent magnetic dipole moment.",
+    "a paramagnetic sample moves from the weak-field region to the strong-field region.",
+    "Common examples include aluminium, sodium, and oxygen at STP."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Paramagnetic substances develop weak magnetisation in the direction of the external field and move toward stronger field regions."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-061",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Curie Law Alignment",
+    "level": 55,
+    "why": "Paramagnetism results from the competition between external field alignment and random thermal disruption of permanent dipoles."
+   },
+   "level": 55,
+   "level_reason": "Covers temperature dependence and saturation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-061.f1",
+     "text": "M ∝ B₀ / T",
+     "peek": "Magnetisation is proportional to external field over temperature.",
+     "level": 60,
+     "level_reason": "Mathematical form of Curie's Law.",
+     "type": "other",
+     "source_quote": "Under normal conditions (Curie's law regime), the magnetisation is proportional to B₀/T.",
+     "source_card_id": "wc-phy12-mam-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clearly states Curie's law mathematical relationship."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-061.f2",
+     "text": "Low T → Higher M",
+     "peek": "Magnetisation increases as temperature decreases.",
+     "level": 50,
+     "level_reason": "Qualitative effect of cooling.",
+     "type": "consequence",
+     "source_quote": "Magnetisation M increases as B₀ increases or as temperature T decreases.",
+     "source_card_id": "wc-phy12-mam-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the physical dependence on temperature."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-061"
+   ],
+   "source_quotes": [
+    "Under normal conditions (Curie's law regime), the magnetisation is proportional to B₀/T.",
+    "Magnetisation M increases as B₀ increases or as temperature T decreases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Paramagnetism results from the competition between external field alignment and random thermal disruption of permanent dipoles."
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-062",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ferromagnetism",
+    "level": 30,
+    "why": "It explains why materials like iron exhibit intense, permanent magnetization used in motors and storage."
+   },
+   "level": 30,
+   "level_reason": "Core Class 12 physics concept introducing strong magnetic interactions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-062.f1",
+     "text": "Permeability μᵣ > 1000",
+     "peek": "The relative permeability μᵣ of ferromagnetic substances exceeds 1000, concentrating field lines.",
+     "level": 25,
+     "level_reason": "Basic property of ferromagnetic materials compared to paramagnets.",
+     "type": "value",
+     "source_quote": "This results in a relative permeability μᵣ exceeding 1000. When placed in a non-uniform external field",
+     "source_card_id": "wc-phy12-mam-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States key quantitative property of ferromagnets."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mam-v3-062.f2",
+     "text": "χ is positive and large",
+     "peek": "Magnetic susceptibility χ is positive and very large, indicating strong attraction to fields.",
+     "level": 30,
+     "level_reason": "Introduces the quantitative measure of magnetic response.",
+     "type": "value",
+     "source_quote": "If a material is strongly attracted to a magnet, it is ferromagnetic. Its susceptibility χ is positive and very large.",
+     "source_card_id": "wc-phy12-mam-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines susceptibility characteristics for ferromagnets."
+     }
+    }
+   ],
+   "lookalike_key": "magnetic-materials",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mam-v3-062"
+   ],
+   "source_quotes": [
+    "This results in a relative permeability μᵣ exceeding 1000. When placed in a non-uniform external field",
+    "If a material is strongly attracted to a magnet, it is ferromagnetic. Its susceptibility χ is positive and very large."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It explains why materials like iron exhibit intense, permanent magnetization used in motors and storage."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-23fb3528-03b5-",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Which of these is diamagnetic?",
+    "level": 25,
+    "why": "Au, Ag, Cu, Zn, Pb and Bi are diamagnetic; Al, Pt and Na are paramagnetic."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-23fb3528-03b5-.a",
+     "text": "Gold",
+     "peek": "Which of these is diamagnetic?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Gold",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "23fb3528-03b5-45bf-ab28-a9fe443c7b12"
+   ],
+   "source_quotes": [
+    "Which of these is diamagnetic?",
+    "Gold"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Au, Ag, Cu, Zn, Pb and Bi are diamagnetic; Al, Pt and Na are paramagnetic."
+  },
+  {
+   "set_id": "mq-d49d9604-e23a-",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Paramagnetic?",
+    "level": 25,
+    "why": "O₂ has unpaired electrons, so it is paramagnetic; liquid O₂ sticks to a magnet."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-d49d9604-e23a-.a",
+     "text": "Liquid oxygen",
+     "peek": "Which of the following is paramagnetic?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Liquid oxygen",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "d49d9604-e23a-4a6f-867a-2e7f831e69d5"
+   ],
+   "source_quotes": [
+    "Paramagnetic?",
+    "Liquid oxygen"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "O₂ has unpaired electrons, so it is paramagnetic; liquid O₂ sticks to a magnet."
+  },
+  {
+   "set_id": "mq-e4bedfc9-b5d8-",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Diamagnetic?",
+    "level": 25,
+    "why": "Water, NaCl, diamond and many other substances are diamagnetic; Pt, Mn and Ca are paramagnetic."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-e4bedfc9-b5d8-.a",
+     "text": "Water",
+     "peek": "Which of the following is diamagnetic?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Water",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "e4bedfc9-b5d8-411b-9e12-116be51d5e79"
+   ],
+   "source_quotes": [
+    "Diamagnetic?",
+    "Water"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Water, NaCl, diamond and many other substances are diamagnetic; Pt, Mn and Ca are paramagnetic."
+  },
+  {
+   "set_id": "mq-fe24a8cb-87d1-",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Which of these is paramagnetic?",
+    "level": 25,
+    "why": "Na, Ca, Pt, Mn, O₂ are paramagnetic; Cu, Bi, Au are diamagnetic."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-fe24a8cb-87d1-.a",
+     "text": "Sodium",
+     "peek": "Which of these is paramagnetic?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Sodium",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "fe24a8cb-87d1-4e6a-9c39-432a9a691ee5"
+   ],
+   "source_quotes": [
+    "Which of these is paramagnetic?",
+    "Sodium"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Na, Ca, Pt, Mn, O₂ are paramagnetic; Cu, Bi, Au are diamagnetic."
+  }
+ ],
+ "import": {
+  "batch_id": "b-7f0706c88983",
+  "at": "2026-12-21T06:55:39.939529+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 32,
+  "imported": 31,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy12-mam-v3-056",
+    "chapter_id": "jee-phy-12-magnetism-and-matter",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-mam-v3-010"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-magnetism-and-matter",
+    "set_count": 31,
+    "content_ceiling": 75,
+    "content_hash": "sha256:4a6c8654e20b27130835431c51e9f1b0c4a6f41f1956939287d7ea047f2346f6"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-db3acf584b52",
+   "at": "2026-12-21T06:55:39.956862+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 4,
+   "imported": 4,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-magnetism-and-matter",
+     "set_count": 35,
+     "content_ceiling": 75,
+     "content_hash": "sha256:688eed12c78ea64a3d66968ebb7c0e145a839a1e43046488bd8e1d2e151c1358"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

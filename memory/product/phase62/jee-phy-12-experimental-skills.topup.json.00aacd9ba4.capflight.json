@@ -1,0 +1,207 @@
+{
+"specs": {
+"In a triangular prism, the geometric relationship is given by r + r' = A.": {
+"family": "optics",
+"element": "prism",
+"u": 2,
+"h": 1,
+"i": 45,
+"n": 1.5,
+"caption": "Triangular prism: r + r' = A"
+},
+"In the half-deflection graph between R and 1/θ, resistance R is on the x-axis.": {
+"family": "graph",
+"x": {
+"label": "R (Ω)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "1/θ (rad⁻¹)",
+"min": 0,
+"max": 6
+},
+"curves": [
+{
+"fn": "0.01*x + 0.5",
+"label": "1/θ vs R"
+}
+],
+"caption": "Half-deflection graph between R and 1/θ"
+},
+"The suggested voltmeter conversion range for the galvanometer is 0 – 30 V.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "galvanometer",
+"label": "G",
+"side": "left"
+},
+{
+"type": "resistor",
+"label": "R_s",
+"side": "top"
+},
+{
+"type": "battery",
+"label": "V",
+"side": "bottom"
+},
+{
+"type": "switch",
+"label": "K",
+"side": "right",
+"closed": true
+}
+],
+"caption": "Galvanometer converted to a 0–30 V voltmeter"
+},
+"Plot terminal velocity v on the y-axis against the square of radius r².": {
+"family": "graph",
+"x": {
+"label": "r² (mm²)",
+"min": 0,
+"max": 25
+},
+"y": {
+"label": "v (m/s)",
+"min": 0,
+"max": 60
+},
+"curves": [
+{
+"fn": "2*x",
+"label": "v ∝ r²"
+}
+],
+"caption": "Terminal velocity v vs radius squared r²"
+},
+"Avoid backlash error while adjusting the micrometer screw for extension readings.": {
+"family": "screw_gauge",
+"reading_mm": 1.25,
+"pitch": 0.5,
+"divisions": 50,
+"caption": "Micrometer screw gauge for extension readings"
+},
+"Displacement x(t) is modeled by the function A0 cos (ωt – θ).": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 6.28
+},
+"y": {
+"label": "x (m)",
+"min": -3,
+"max": 3
+},
+"curves": [
+{
+"fn": "2*cos(x-0.5)",
+"label": "x(t)"
+}
+],
+"caption": "Displacement graph x(t) = A₀ cos(ωt - θ)"
+},
+"The dissipation graph plots the squared amplitude A²n against oscillation count n.": {
+"family": "graph",
+"x": {
+"label": "n",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "A²_n",
+"min": 0,
+"max": 110
+},
+"curves": [
+{
+"fn": "100*exp(-0.4*x)",
+"label": "A² vs n"
+}
+],
+"caption": "Dissipation graph: Amplitude squared vs n"
+},
+"Vernier Callipers are usually able to measure length accurately up to 0.1 mm.": {
+"family": "vernier",
+"reading_mm": 23.4,
+"caption": "Vernier calliper with 0.1 mm precision"
+}
+},
+"report": {
+"template_planned": 15,
+"spec_written": 11,
+"code_ok": 10,
+"judged_ok": 8,
+"ideas": 57,
+"template_coverage_after": 0.14
+},
+"why": {
+"The linear scale 'LS' is attached to limb 'D' of the U-frame.": "Screw gauge least count is 0.01 mm, not 0.001 mm.",
+"Micrometer screws provide a precise least count of 0.001 mm.": "Formula states pitch/divisions = 0.1/100 = 0.001 mm incorrectly."
+},
+"figplan": {
+"Fig. A 8.1 (a) identifies a standard two-terminal semiconductor diode.": "photo:semiconductor diode",
+"Fig. A 8.1 (d) identifies a multi-terminal black rectangular Integrated Circuit (IC).": "photo:integrated circuit",
+"Fig. A 8.1 (e) identifies a resistor featuring a set of three color bands.": "photo:carbon resistor",
+"Diodes are manufactured in various physical shapes and sizes as shown in Fig. A 8.3.": "photo:diodes collection",
+"Multimeter resistance tests verify the terminal configuration of n-p-n and p-n-p transistors.": "concept",
+"For Zener IN 758 (10V VZ, 15V supply), the required protective resistance is 125 Ω.": "concept",
+"The p-n junction characteristic apparatus includes a 3Ω, 1/2W protective resistor.": "concept",
+"Do not alter lens focusing after the initial reading a1 for subsequent readings.": "photo:travelling microscope",
+"A colorless glass slab becomes invisible in liquid with the same refractive index.": "concept",
+"In a triangular prism, the geometric relationship is given by r + r' = A.": "optics",
+"In the half-deflection graph between R and 1/θ, resistance R is on the x-axis.": "graph",
+"To determine figure of merit k, plot θ on y-axis and E/(R+G) on x-axis.": "graph",
+"The suggested voltmeter conversion range for the galvanometer is 0 – 30 V.": "circuit",
+"Replace the calorimeter lid immediately after transferring solids to minimize heat loss.": "photo:calorimeter lid",
+"The strong non-flexible thread used for the solid should be 25-30 cm long.": "photo:resonance tube thread",
+"Tie the solid tightly at its middle with thread to prevent slipping.": "concept",
+"Falling spherical balls may develop air bubbles on their surfaces entering the liquid.": "concept",
+"A short inlet tube or funnel is fixed vertically through a rubber stopper.": "photo:viscosity tube top",
+"Hold spherical balls with forceps and allow them to fall freely.": "photo:forceps and ball",
+"The mean fall time t is calculated as (t1 + t3)/2 in viscosity tables.": "concept",
+"Plot terminal velocity v on the y-axis against the square of radius r².": "graph",
+"NaCl and sugar are example impurities used to study surface tension concentration changes.": "concept",
+"The viscosity measurement tube is approximately 1.25 m long and 4 cm in diameter.": "photo:viscosity tube",
+"Steel balls for terminal velocity experiments have diameters between 1.0 mm to 3 mm.": "photo:steel balls",
+"The coefficient of viscosity unit is N s m⁻², also known as poise.": "concept",
+"Detergent solutions in water are colloidal in nature, affecting surface tension.": "concept",
+"The capillary tube must have a uniform bore for accurate surface tension measurement.": "photo:capillary tube",
+"The top of the capillary tube must be open and not blocked.": "concept",
+"A blocked end or tube not open at both ends is a source of error.": "concept",
+"Hydrophilic polymeric materials can increase the surface tension of water.": "concept",
+"Hydrophilic materials are used to pump oil from the ground with less power.": "concept",
+"Hook H2 attaches to a hanger for slotted weights to apply stretching force.": "photo:Youngs apparatus",
+"Weights must be suspended from both hooks to stretch wires and remove kinks.": "photo:suspended weights",
+"Avoid backlash error while adjusting the micrometer screw for extension readings.": "screw_gauge",
+"ΔM is the mean of mass variations ΔM1 and ΔM2 per weight.": "concept",
+"Adjust the spirit level only after a sufficient time gap following loading.": "photo:spirit level",
+"Wire diameter may alter while loading, serving as a source of error.": "concept",
+"The thread used for loops should be thin, light, and strong.": "concept",
+"Minimize air currents to ensure stability during the principle of moments experiment.": "concept",
+"A tilt of even 1 degree may affect the accuracy of mass measurement.": "concept",
+"Error bars show the coordinate range caused by experimental measurement uncertainty.": "concept",
+"Represent bob diameter as d + Δd, where Δd is the uncertainty.": "concept",
+"The cotton thread used for the simple pendulum should be 1.5–2 m long.": "concept",
+"Displacement x(t) is modeled by the function A0 cos (ωt – θ).": "graph",
+"Damped oscillator frequency does not depend significantly on the amplitude.": "concept",
+"The damping constant α is given by the expression α = λt.": "concept",
+"The first step of the procedure is determining the mass of the bob.": "photo:weighing balance",
+"Place the metre scale zero mark directly below the bob at rest.": "photo:scale placement",
+"Take amplitude observations with a precision limited to 0.5 cm.": "concept",
+"Set initial amplitude A0 at n=0 by pulling bob to the 15cm mark.": "photo:pendulum start",
+"The dissipation graph plots the squared amplitude A²n against oscillation count n.": "graph",
+"Effective length L is measured from suspension point to the bob's tip.": "concept",
+"Allow a couple oscillations for stability before recording any amplitude data.": "concept",
+"Additional experiments suggest using a 5 cm sand-filled plastic ball as a bob.": "photo:sand bob",
+"A screw gauge can determine the volume of an irregular lamina.": "concept",
+"Apparatus includes wire, sheet, lamina, graph paper, pencil, and screw gauge.": "photo:screw gauge apparatus",
+"Vernier Callipers are usually able to measure length accurately up to 0.1 mm.": "vernier",
+"Fig. E 2.1 (a) shows an ordinary screw featuring threads without a nut.": "photo:screw threads",
+"The linear scale 'LS' is attached to limb 'D' of the U-frame.": "concept",
+"Micrometer screws provide a precise least count of 0.001 mm.": "concept"
+}
+}

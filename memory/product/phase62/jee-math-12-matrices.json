@@ -3305,18 +3305,29 @@
    "caption": "A diagonal matrix scaling each dimension independently"
   },
   "wc-math12-m-v3-009": {
-   "family": "flow",
-   "steps": [
-    "Scalar Matrix: Diagonal with Uniform Elements",
-    "bij = k if i=j; 0 if i ≠ j",
-    "is always a square matrix"
+   "family": "matrix",
+   "M": [
+    [
+     1.5,
+     0
+    ],
+    [
+     0,
+     1.5
+    ]
    ]
   },
   "wc-math12-m-v3-010": {
-   "family": "flow",
-   "steps": [
-    "Identity Matrix: The Unit of Matrix Algebra",
-    "aij = 1 if i=j; 0 if i ≠ j"
+   "family": "matrix",
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
    ]
   },
   "wc-math12-m-v3-011": {
@@ -3740,5 +3751,293 @@
     ]
    ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math12-m-v3-010",
+   "wc-math12-m-v3-009"
+  ],
+  "unresolved": {
+   "wc-math12-m-v3-001": [
+    "judge: Diagram shows determinants and vectors, completely unrelated to matrix order m x n."
+   ],
+   "wc-math12-m-v3-002": [
+    "judge: Diagram shows matrix determinant/area instead of matrix entry notation a_ij concept."
+   ],
+   "wc-math12-m-v3-003": [
+    "judge: Diagram shows vector addition instead of 2D point coordinate matrix representation."
+   ],
+   "wc-math12-m-v3-004": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-011": [
+    "judge: Diagram shows vectors instead of matrices, failing the card's exact concept."
+   ],
+   "wc-math12-m-v3-012": [
+    "judge: Card is about matrix scalar multiplication, but diagram shows vector components."
+   ],
+   "wc-math12-m-v3-014": [
+    "judge: Diagram shows vector subtraction instead of matrix subtraction."
+   ],
+   "wc-math12-m-v3-017": [
+    "judge: Diagram shows vectors instead of matrices, failing the card's exact example."
+   ],
+   "wc-math12-m-v3-018": [
+    "judge: The diagram incorrectly treats matrix addition as vector components instead of matrices A and -A."
+   ],
+   "wc-math12-m-v3-019": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-020": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-021": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-022": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-023": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-024": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-025": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-026": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-027": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-030": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-031": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-032": [
+    "judge: Diagram shows vector multiplication instead of matrix multiplication as required by the card."
+   ],
+   "wc-math12-m-v3-033": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-035": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-037": [
+    "judge: Diagram shows vector addition instead of matrix transpose law."
+   ],
+   "wc-math12-m-v3-038": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-039": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-040": [
+    "judge: Diagram shows area using coordinates, not matrix transpose determinant property."
+   ],
+   "wc-math12-m-v3-043": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-m-v3-044": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-m-v3-050": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-051": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-052": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-053": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-054": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-055": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-058": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-059": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-060": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-061": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-062": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-063": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-064": [
+    "trigplot cannot draw this idea"
+   ],
+   "wc-math12-m-v3-065": [
+    "judge: Diagram shows vector scalar multiplication instead of matrix transpose property."
+   ],
+   "wc-math12-m-v3-066": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-m-v3-067": [
+    "judge: Diagram shows vector multiplication instead of column matrix transpose."
+   ],
+   "wc-math12-m-v3-068": [
+    "duplicate figure"
+   ],
+   "wc-math12-m-v3-069": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-071": [
+    "stats cannot draw this idea"
+   ],
+   "wc-math12-m-v3-073": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-074": [
+    "judge: The card is about matrix scalar multiplication, but the diagram incorrectly displays vectors and unit vectors."
+   ],
+   "wc-math12-m-v3-075": [
+    "judge: Incorrectly treats sales data matrix as a physics vector with unit vectors."
+   ],
+   "wc-math12-m-v3-077": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-078": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-079": [
+    "judge: Incorrectly models economics cost vector as spatial unit vectors i, j, k."
+   ],
+   "wc-math12-m-v3-080": [
+    "judge: Diagram calculates vector magnitude instead of total contacts as required by the card."
+   ],
+   "wc-math12-m-v3-081": [
+    "judge: Diagram shows vector addition instead of matrix dot product for expenditure calculation."
+   ],
+   "wc-math12-m-v3-083": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-084": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-085": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-086": [
+    "judge: Diagram shows vectors instead of matrices for skew-symmetry."
+   ],
+   "wc-math12-m-v3-087": [
+    "judge: Card is about matrix transpose properties, but diagram shows vector components."
+   ],
+   "wc-math12-m-v3-088": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-m-v3-089": [
+    "judge: Diagram shows vector components instead of matrix systems X and Y solving method."
+   ],
+   "wc-math12-m-v3-090": [
+    "judge: Diagram shows vectors instead of the card's matrix equation and element comparison example."
+   ],
+   "wc-math12-m-v3-091": [
+    "judge: Diagram shows vector transformation/determinant geometry instead of matrix polynomials and powers calculation."
+   ],
+   "wc-math12-m-v3-092": [
+    "judge: Diagram shows a geometric area transformation instead of matrix rotation identity steps."
+   ],
+   "wc-math12-m-v3-093": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-m-v3-094": [
+    "judge: Diagram shows vector unit components instead of the card's column matrix interest rates."
+   ],
+   "wc-math12-m-v3-095": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-m-v3-096": [
+    "judge: Incorrectly treats inventory matrices as vectors with unit vectors i, j, k and vector subtraction."
+   ],
+   "wc-math12-m-v3-097": [
+    "judge: Diagram shows vectors instead of matrix multiplication and price lists from card."
+   ],
+   "wc-math12-m-v3-099": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-100": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-101": [
+    "vecalg cannot draw this idea"
+   ],
+   "wc-math12-m-v3-102": [
+    "judge: Diagram shows matrix geometric transformation, but card is about cryptography and vector multiplication."
+   ],
+   "wc-math12-m-v3-103": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-104": [
+    "detarea cannot draw this idea"
+   ],
+   "wc-math12-m-v3-105": [
+    "detarea cannot draw this idea"
+   ],
+   "wc-math12-m-v3-106": [
+    "no spec"
+   ],
+   "wc-math12-m-v3-110": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-111": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-112": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-113": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-115": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-116": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-117": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-118": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-119": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-120": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-121": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-122": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-123": [
+    "text family again"
+   ],
+   "wc-math12-m-v3-124": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

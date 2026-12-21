@@ -1,0 +1,142 @@
+{
+"specs": {
+"Figure E 16.3 displays the characteristic I-V curves for a silicon diode.": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "I (mA)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "x**8*45",
+"label": "Si diode"
+}
+],
+"shade": null,
+"points": [],
+"bars": [],
+"caption": "Characteristic I-V curves for a silicon diode"
+},
+"Equation E 13.1 defines the prism geometric relationship: r + r′ = A.": {
+"family": "optics",
+"element": "prism",
+"i": 45,
+"n": 1.5,
+"caption": "Prism geometric relationship: r + r' = A"
+},
+"Fig. E 13.2 illustrates light refraction through a triangular glass prism along line XY.": {
+"family": "optics",
+"element": "prism",
+"i": 40,
+"n": 1.5,
+"caption": "Refraction of light through a triangular glass prism"
+},
+"The pole P is defined as the geometrical centre of the mirror surface.": {
+"family": "optics",
+"element": "convex_mirror",
+"u": 2,
+"h": 1,
+"caption": "Pole P at the geometrical centre of the mirror surface"
+},
+"Heights measured upwards from the principal axis are defined as positive values.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 5,
+"label": "h",
+"components": false,
+"x_comp": "",
+"y_comp": "",
+"angle_label": ""
+}
+],
+"resultant": null,
+"caption": "Positive sign convention for heights measured upwards"
+},
+"Fig. E 9.5 illustrates ray tracing rules for image formation in a concave mirror.": {
+"family": "optics",
+"element": "concave_mirror",
+"u": 1.5,
+"h": 1,
+"caption": "Ray tracing rules for image in a concave mirror"
+}
+},
+"report": {
+"template_planned": 23,
+"spec_written": 17,
+"code_ok": 6,
+"judged_ok": 6,
+"ideas": 47,
+"template_coverage_after": 0.128
+},
+"why": {},
+"figplan": {
+"Fig. A 8.1 (a) identifies a two-terminal p-n junction diode.": "photo:p-n junction diode",
+"Fig. A 8.1 (b) identifies a Light Emitting Diode (LED).": "photo:LED",
+"Fig. A 8.1 (c) identifies a three-terminal transistor (Emitter, Base, Collector).": "photo:transistor",
+"Fig. A 8.1 (d) identifies a multi-terminal Integrated Circuit (IC) chip.": "photo:integrated circuit chip",
+"Fig. A 8.1 (e) identifies a resistor, typically with color bands.": "photo:carbon resistor",
+"Fig. A 8.3 displays the various physical shapes and sizes of diodes.": "photo:various diodes",
+"Table A 9.5 summarizes resistance value variations for n-p-n and p-n-p transistors.": "concept",
+"Fig. A 8.4 illustrates the configuration of different transistor terminal types.": "photo:transistor terminals",
+"The microammeter used for Zener diode experiments has a range of 0-100 µA.": "photo:microammeter",
+"For diode IN 758 (10V VZ), the required protective resistance is 125 Ω.": "concept",
+"Figure E 17.2 shows the circuit diagram for determining Zener diode characteristic curves.": "concept",
+"The experiment uses a p-n junction diode, specifically model OA-79 or 1N4007.": "photo:diode",
+"The circuit includes a protective resistor of value 3Ω and power rating 1/2W.": "photo:resistor",
+"The variable power supply and voltmeter both require a range of 0-12V.": "photo:dc power supply",
+"Figure E 16.1 shows the circuit diagram for forward biasing a p-n junction diode.": "concept",
+"Figure E 16.2 shows the circuit diagram for reverse biasing a p-n junction diode.": "circuit",
+"Table E 16.2 records the variation of reverse current (Ir) with reverse voltage (Vr).": "concept",
+"Figure E 16.3 displays the characteristic I-V curves for a silicon diode.": "graph",
+"Fig. E 14.1 shows image formation in a slab; 1 MSD equals 1/20 cm.": "concept",
+"Real thickness (b) of the glass slab is calculated as a3 minus a1.": "concept",
+"Refractive index n ga is calculated using the formula (a3 - a1) / (a3 - a2).": "concept",
+"Report the maximum Δn ga from two observation sets as the experimental error.": "concept",
+"Focusing screws must move in only one direction to prevent back-lash error.": "concept",
+"Do not alter the lens focusing system after taking the first reading (a1).": "photo:travelling microscope",
+"A coin lifting in a water bucket demonstrates real and apparent depth differences.": "concept",
+"A colorless slab becomes invisible when immersed in liquid of the same refractive index.": "photo:slab in liquid",
+"Refractive index order: n flint > n crown > n water; flint shows most rise.": "concept",
+"Equation E 13.1 defines the prism geometric relationship: r + r′ = A.": "optics",
+"Fig. E 13.2 illustrates light refraction through a triangular glass prism along line XY.": "optics",
+"If refraction angles between adjacent faces differ, then A + δ ≠ i + e.": "concept",
+"Midpoints of parallel horizontal lines on the i–δ curve determine its final shape.": "concept",
+"Find the slope and intercepts if i–δ curve midpoints form a straight line.": "graph",
+"Apparatus includes an optical bench, sharp needles, and a concave mirror (f < 20cm).": "photo:optical bench",
+"Required materials include three uprights, an index knitting needle, metre scale, and spirit level.": "photo:knitting needle",
+"The principal axis passes through the mirror's centre of curvature and pole.": "concept",
+"Principal focus F is where parallel rays converge (concave) or diverge (convex) after reflection.": "concept",
+"The pole P is defined as the geometrical centre of the mirror surface.": "optics",
+"Index correction adjusts for differences between upright distance and actual pin-to-pole distance.": "concept",
+"The method of parallax is used to precisely locate an object's image position.": "concept",
+"No parallax exists when the object and image move together relative to the lens.": "photo:parallax view",
+"Zero parallax implies the object and image share the same optical bench position.": "concept",
+"Heights measured upwards from the principal axis are defined as positive values.": "vectors",
+"Heights measured downwards from the principal axis are defined as negative values.": "vectors",
+"Locating a spherical mirror image requires tracing a minimum of two specific rays.": "concept",
+"Incident rays parallel to the axis pass through or diverge from principal focus F.": "optics",
+"A ray passing through the centre of curvature C retraces its original path.": "concept",
+"A ray passing through C is incident normal (perpendicular) to the mirror surface.": "concept",
+"The principal axis of a lens joins the centres of curvature of both surfaces.": "concept",
+"Principal focus of a lens is where parallel rays converge or appear to originate.": "optics",
+"Rays through the optical centre pass undeviated as the lens center acts like a slab.": "concept",
+"For a convex lens, when u = v, both distances equal 2f.": "concept",
+"Fig. E 9.1 illustrates the focal length and principal focus of a concave mirror.": "concept",
+"Fig. E 9.2 illustrates the procedure for determining the required index correction.": "concept",
+"Fig. E 9.5 illustrates ray tracing rules for image formation in a concave mirror.": "optics",
+"Fig. E 10.1 illustrates ray tracing for locating images in convex and concave lenses.": "optics",
+"An object at 2f of a convex lens forms an equal-sized, real, inverted image.": "concept",
+"An object between f and 2f forms a magnified, real, inverted image beyond 2f.": "optics",
+"Experiment 11 aims to find convex mirror focal length using an auxiliary convex lens.": "concept",
+"Exp. 11 apparatus: optical bench, uprights, pins, convex lens, and convex mirror.": "photo:mirror and lens setup",
+"Focal length measurement requires an index needle, metre scale, and spirit level.": "photo:spirit level"
+}
+}

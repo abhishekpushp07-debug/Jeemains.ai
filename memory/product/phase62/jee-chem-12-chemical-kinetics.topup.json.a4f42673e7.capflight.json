@@ -1,0 +1,430 @@
+{
+"specs": {
+"Tripling [B] in the rate law Rate = k[A][B]² results in a nine-fold increase in rate.": {
+"family": "graph",
+"x": {
+"label": "[B] (M)",
+"min": 0,
+"max": 3.5
+},
+"y": {
+"label": "Rate (units)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "Rate = k'[B]²"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 1,
+"label": "Initial"
+},
+{
+"x": 3,
+"y": 9,
+"label": "3x [B]"
+}
+],
+"caption": "Nine-fold rate increase upon tripling [B]"
+},
+"Given specific kinetic data, at [A]=0.20M and [B]=0.30M, the initial rate is 5.07×10⁻⁵ Ms⁻¹.": {
+"family": "graph",
+"x": {
+"label": "[A] (M)",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "Rate (10⁻⁵ M/s)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "25.35*x",
+"label": "v vs [A]"
+}
+],
+"points": [
+{
+"x": 0.2,
+"y": 5.07,
+"label": "Exp Data"
+}
+],
+"caption": "Initial rate vs [A] at [B] = 0.30 M"
+},
+"In Exercise 3.10, the initial rate remains 5.07×10⁻⁵ Ms⁻¹ when [B] decreases to 0.10M.": {
+"family": "graph",
+"x": {
+"label": "[B] (M)",
+"min": 0,
+"max": 0.4
+},
+"y": {
+"label": "Rate (10⁻⁵ M/s)",
+"min": 0,
+"max": 7
+},
+"curves": [
+{
+"fn": "5.07",
+"label": "Zero-order in B"
+}
+],
+"points": [
+{
+"x": 0.3,
+"y": 5.07
+},
+{
+"x": 0.1,
+"y": 5.07
+}
+],
+"caption": "Rate remains constant as [B] decreases"
+},
+"In Exercise 3.10, increasing [A] to 0.40M shifts the initial rate to 1.43×10⁻⁴ Ms⁻¹.": {
+"family": "graph",
+"x": {
+"label": "[A] (M)",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "Rate (10⁻⁴ M/s)",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "3.575*x**1.5",
+"label": "Rate curve"
+}
+],
+"points": [
+{
+"x": 0.2,
+"y": 0.507
+},
+{
+"x": 0.4,
+"y": 1.43
+}
+],
+"caption": "Rate increase to 1.43e-4 M/s with increased [A]"
+},
+"Experiment I for 2A+B→C+D: [A]=0.1, [B]=0.1 yields a rate of 6.0×10⁻³ mol L⁻¹ min⁻¹.": {
+"family": "graph",
+"x": {
+"label": "[A] (M)",
+"min": 0,
+"max": 0.2
+},
+"y": {
+"label": "Rate (10⁻³ M/min)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "60*x",
+"label": "2A + B -> C + D"
+}
+],
+"points": [
+{
+"x": 0.1,
+"y": 6.0,
+"label": "Exp I"
+}
+],
+"caption": "Initial rate for experiment I: [A]=0.1, [B]=0.1"
+},
+"At 318K, the initial concentration of N2O5 at t=0s is recorded as 1.63×10² mol L⁻¹.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 3000
+},
+"y": {
+"label": "[N2O5] (10⁻² M)",
+"min": 0,
+"max": 1.8
+},
+"curves": [
+{
+"fn": "1.63*exp(-0.0005*x)",
+"label": "Decomposition"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 1.63,
+"label": "t=0"
+}
+],
+"caption": "N2O5 concentration decay at 318 K"
+},
+"In first-order kinetics, 99% completion takes exactly twice the time required for 90% completion.": {
+"family": "graph",
+"x": {
+"label": "Time (s)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "ln([R]₀/[R])",
+"min": 0,
+"max": 5
+},
+"curves": [
+{
+"fn": "x/2.303*2.303",
+"label": "1st order"
+}
+],
+"points": [
+{
+"x": 2.303,
+"y": 2.303,
+"label": "t90%"
+},
+{
+"x": 4.606,
+"y": 4.606,
+"label": "t99%"
+}
+],
+"caption": "Comparison of t99% and t90% for first-order kinetics"
+},
+"Sucrose decomposition in an acidic solution has a characteristic half-life of 3.00 hours.": {
+"family": "graph",
+"x": {
+"label": "t (hours)",
+"min": 0,
+"max": 12
+},
+"y": {
+"label": "[Sucrose] (M)",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "exp(-0.231*x)",
+"label": "t½ = 3.0h"
+}
+],
+"points": [
+{
+"x": 3,
+"y": 0.5,
+"label": "t½"
+}
+],
+"caption": "Sucrose decomposition half-life in acid"
+},
+"In a typical kinetics problem, the frequency factor (A) is given as 4 × 10¹⁰ s⁻¹.": {
+"family": "arrhenius",
+"points": [
+[
+300,
+1.5e-07
+],
+[
+400,
+0.32
+]
+],
+"caption": "Arrhenius plot for A = 4 × 10¹⁰ s⁻¹"
+},
+"The net enthalpy of reaction (ΔH) is determined solely by the nature of reactants and products.": {
+"family": "energy",
+"levels": [
+0,
+80,
+-40
+],
+"names": [
+"Reactants",
+"TS",
+"Products"
+],
+"caption": "Exothermic profile: ΔH determined by R and P"
+},
+"Zero-order reactions are rare, typically occurring under special conditions like metal surface catalysis or enzymes.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "[R] (M)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "10-x",
+"label": "Zero-order"
+}
+],
+"caption": "Concentration vs time for a zero-order reaction"
+},
+"In N2O5 thermal decomposition (Ex 3.6), the initial total pressure at t=0 s is 0.5 atm.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "P_total (atm)",
+"min": 0.4,
+"max": 1.0
+},
+"curves": [
+{
+"fn": "0.5 + 0.25*(1-exp(-0.02*x))",
+"label": "P(t)"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 0.5,
+"label": "Pi"
+}
+],
+"caption": "Total pressure vs time for N2O5 decomposition"
+},
+"The half-life for N2O5 decomposition is 12 minutes when the temperature is 50°C.": {
+"family": "graph",
+"x": {
+"label": "t (min)",
+"min": 0,
+"max": 40
+},
+"y": {
+"label": "[N2O5]",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "0.5**(x/12)",
+"label": "t½ = 12 min"
+}
+],
+"points": [
+{
+"x": 12,
+"y": 0.5,
+"label": "t½"
+}
+],
+"caption": "N2O5 decomposition half-life at 50°C"
+},
+"The first step (H2O2 + I⁻ → H2O + IO⁻) is slow and determines the overall reaction rate.": {
+"family": "energy",
+"levels": [
+0,
+100,
+20,
+60,
+-50
+],
+"names": [
+"R",
+"TS1 (slow)",
+"Int",
+"TS2",
+"P"
+],
+"caption": "Energy profile for H2O2 + I- slow step"
+}
+},
+"report": {
+"template_planned": 21,
+"spec_written": 21,
+"code_ok": 20,
+"judged_ok": 14,
+"ideas": 50,
+"template_coverage_after": 0.28
+},
+"why": {
+"Decomposition of HI has an activation energy of 209.5 kJ mol⁻¹ at 581 K.": "Reactants labeled as 2HI O instead of 2HI.",
+"The experimental rate law for H2O2 decomposition is Rate = -d[H2O2]/dt = k[H2O2][I⁻].": "Shows generic first-order kinetics instead of rate law components."
+},
+"figplan": {
+"Chemical kinetics investigates reaction rates, factors affecting them, atomic rearrangements, and intermediate species formation.": "concept",
+"Decomposition of HI has an activation energy of 209.5 kJ mol⁻¹ at 581 K.": "concept",
+"Tripling [B] in the rate law Rate = k[A][B]² results in a nine-fold increase in rate.": "graph",
+"Given specific kinetic data, at [A]=0.20M and [B]=0.30M, the initial rate is 5.07×10⁻⁵ Ms⁻¹.": "graph",
+"In Exercise 3.10, the initial rate remains 5.07×10⁻⁵ Ms⁻¹ when [B] decreases to 0.10M.": "graph",
+"In Exercise 3.10, increasing [A] to 0.40M shifts the initial rate to 1.43×10⁻⁴ Ms⁻¹.": "graph",
+"Experiment I for 2A+B→C+D: [A]=0.1, [B]=0.1 yields a rate of 6.0×10⁻³ mol L⁻¹ min⁻¹.": "graph",
+"Experiment II for 2A+B→C+D: [A]=0.3, [B]=0.2 yields a rate of 7.2×10⁻² mol L⁻¹ min⁻¹.": "graph",
+"Experiment III for 2A+B→C+D: [A]=0.3, [B]=0.4 yields a rate of 2.88×10⁻¹ mol L⁻¹ min⁻¹.": "graph",
+"Experiment IV for 2A+B→C+D: [A]=0.4, [B]=0.1 yields a rate of 2.40×10⁻² mol L⁻¹ min⁻¹.": "graph",
+"The stoichiometry for gaseous nitrogen pentoxide decomposition is balanced as 2N2O5 → 4NO2 + O2.": "concept",
+"At 318K, the initial concentration of N2O5 at t=0s is recorded as 1.63×10² mol L⁻¹.": "graph",
+"After 3200s at 318K, the concentration of N2O5 decreases to 0.35×10² mol L⁻¹.": "graph",
+"Strontium-90 (⁹⁰Sr), a byproduct of nuclear explosions, has a half-life of 28.1 years.": "concept",
+"Strontium-90 is dangerous because it is absorbed in bones in place of calcium.": "photo:bone structure",
+"In first-order kinetics, 99% completion takes exactly twice the time required for 90% completion.": "graph",
+"Thermal decomposition of azoisopropane at 543 K yields hexane and nitrogen gas.": "photo:azoisopropane decomposition",
+"Decomposition of sulfuryl chloride (SO2Cl2) at constant volume is first-order, forming SO2 and Cl2.": "concept",
+"The first-order rate constant for N2O5 decomposition at 0°C is 0.0787 × 10⁻⁵ s⁻¹.": "concept",
+"Increasing temperature to 80°C raises the N2O5 decomposition rate constant to 2140 × 10⁻⁵ s⁻¹.": "concept",
+"Sucrose decomposition in an acidic solution has a characteristic half-life of 3.00 hours.": "graph",
+"A specific reaction rate quadruples when temperature increases 20 K (from 293 K to 313 K).": "concept",
+"In a typical kinetics problem, the frequency factor (A) is given as 4 × 10¹⁰ s⁻¹.": "arrhenius",
+"For Intext question 3.1, the calculated average reaction rate is 6.66 × 10⁻⁶ M s⁻¹.": "concept",
+"For Intext question 3.8, the calculated activation energy (Ea) is 52.897 kJ mol⁻¹.": "energy",
+"Reaction order can change depending on experimental conditions, such as using a reactant in large excess.": "concept",
+"Activation energy (Ea) is expressed in SI units as joules per mole (J mol⁻¹).": "concept",
+"The net enthalpy of reaction (ΔH) is determined solely by the nature of reactants and products.": "energy",
+"In energy distribution plots, NE represents molecules with energy E, and NT is total molecules.": "concept",
+"Manganese dioxide (MnO2) acts as a catalyst for the thermal decomposition of KClO3 into KCl.": "photo:KClO3 MnO2 decomposition",
+"An inhibitor is a substance that decreases the rate of a chemical reaction.": "concept",
+"Due to regeneration, a tiny quantity of catalyst can convert a large mass of reactants.": "photo:catalyst powder",
+"Catalysts only speed up thermodynamically spontaneous reactions; they cannot initiate non-spontaneous reactions.": "concept",
+"Max Trautz and William Lewis independently developed the Collision Theory of chemical kinetics.": "photo:William Lewis",
+"Collision theory was formulated during the years 1916 to 1918.": "concept",
+"Zero-order reactions are rare, typically occurring under special conditions like metal surface catalysis or enzymes.": "graph",
+"Thermal decomposition of HI on a gold surface follows zero-order kinetics.": "photo:gold surface catalysis",
+"Catalytic hydrogenation of ethene (C2H4 + H2 → C2H6) is an example of a first-order reaction.": "photo:ethene hydrogenation",
+"Gaseous decomposition of nitrogen pentoxide (N2O5) and nitrous oxide (N2O) follow first-order kinetics.": "concept",
+"For a first-order reaction, the time required for 99.9% completion is ten times the half-life.": "graph",
+"In N2O5 thermal decomposition (Ex 3.6), the initial total pressure at t=0 s is 0.5 atm.": "graph",
+"After 100 s in N2O5 decomposition, the total pressure increases to 0.512 atm.": "graph",
+"The half-life for N2O5 decomposition is 12 minutes when the temperature is 50°C.": "graph",
+"At 25°C, the half-life for the decomposition of N2O5 increases to 5 hours.": "graph",
+"At 0°C, the decomposition of N2O5 is very slow with a half-life of 10 days.": "graph",
+"Decolourization of KMnO4 by oxalic acid occurs significantly faster as the reaction temperature increases.": "photo:KMnO4 oxalic acid titration",
+"Dutch chemist J.H. van’t Hoff initially proposed the mathematical relationship between temperature and reaction rate.": "photo:J.H. van't Hoff",
+"Reaction CHCl3 + Cl2 → CCl4 + HCl follows the experimental rate law Rate = k[CHCl3][Cl2]^1/2.": "concept",
+"Acidic hydrolysis of ethyl acetate is experimental first-order with respect to ester and zero-order for water.": "photo:ethyl acetate hydrolysis",
+"The complex reaction of KClO3 with FeSO4 appears tenth order but is experimentally second order.": "concept",
+"Decomposition of H2O2 is catalyzed by iodide ions (I⁻) specifically in an alkaline medium.": "photo:hydrogen peroxide decomposition",
+"The overall stoichiometry for decomposition of hydrogen peroxide is 2H2O2 → 2H2O + O2.": "concept",
+"The experimental rate law for H2O2 decomposition is Rate = -d[H2O2]/dt = k[H2O2][I⁻].": "concept",
+"H2O2 decomposition is first order relative to H2O2 and first order relative to catalyst I⁻.": "concept",
+"First step of iodide-catalyzed H2O2 decomposition involves formation of the hypoiodite intermediate (IO⁻).": "concept",
+"Second step of H2O2 decomposition involves IO⁻ reacting with another H2O2 to regenerate I⁻ catalyst.": "concept",
+"Both individual steps in the iodide-catalyzed decomposition of hydrogen peroxide are bimolecular elementary reactions.": "concept",
+"In the two-step mechanism of H2O2 decomposition, IO⁻ is classified as a reaction intermediate.": "concept",
+"The first step (H2O2 + I⁻ → H2O + IO⁻) is slow and determines the overall reaction rate.": "energy",
+"Hydrolysis of butyl chloride (C4H9Cl + H2O → C4H9OH + HCl) is used to illustrate average reaction rates.": "photo:butyl chloride hydrolysis"
+}
+}

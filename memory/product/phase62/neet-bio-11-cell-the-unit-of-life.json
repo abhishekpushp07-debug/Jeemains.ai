@@ -3603,11 +3603,9 @@
    "caption": "Comparison of nuclear organization"
   },
   "wc-bio11-ctuol-v3-009": {
-   "family": "flow",
-   "steps": [
-    "Ribosomes: Universal Non-Membrane",
-    "Ribosomes are found in the cytoplasm"
-   ]
+   "family": "bcell",
+   "kind": "animal",
+   "highlight": "mitochondrion"
   },
   "wc-bio11-ctuol-v3-010": {
    "family": "photo"
@@ -3962,8 +3960,7 @@
   },
   "wc-bio11-ctuol-v3-092": {
    "family": "axoneme",
-   "note": "The 9+2 Axoneme: Central Bridges and Sheaths",
-   "seed": 67
+   "note": "9+2 structure: 9 peripheral doublets, 2 central singlets"
   },
   "wc-bio11-ctuol-v3-099": {
    "family": "axoneme",
@@ -3972,8 +3969,9 @@
   },
   "wc-bio11-ctuol-v3-101": {
    "family": "nucleus",
-   "note": "Interphase Nucleus: Chromatin and Nucleoli",
-   "seed": 54
+   "A": 12,
+   "Z": 6,
+   "symbol": "DNA"
   },
   "wc-bio11-ctuol-v3-107": {
    "family": "plasmid",
@@ -3987,121 +3985,257 @@
   "wc-bio11-ctuol-v3-115": {
    "family": "graph",
    "x": {
-    "label": "Length (mm)",
-    "min": 0.1,
+    "label": "Tracheid Length (mm)",
+    "min": 0,
     "max": 2.5
    },
    "y": {
-    "label": "Junctions/10cm",
+    "label": "Junctions per 10cm",
     "min": 0,
     "max": 1000
    },
    "curves": [
     {
      "fn": "100/x",
-     "label": "n = 100/L"
+     "label": "N = 100/L"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 50,
+     "label": "2mm: 50 cells"
+    },
+    {
+     "x": 0.1,
+     "y": 1000,
+     "label": "0.1mm: 1000 cells"
     }
    ]
   },
   "wc-bio11-ctuol-pyq-005": {
    "family": "mito",
-   "note": "Mitochondrial Cristae and Oxidation-Reduction",
-   "seed": 37
+   "highlight": "cristae"
+  },
+  "wc-bio11-ctuol-v3-080": {
+   "family": "fluidmosaic",
+   "note": "The Plasma Membrane: Historical Discovery",
+   "seed": 2
+  },
+  "wc-bio11-ctuol-v3-081": {
+   "family": "ctable",
+   "title": "Erythrocyte Membrane",
+   "columns": [
+    "Component",
+    "Percentage (%)"
+   ],
+   "rows": [
+    [
+     "Protein",
+     "52"
+    ],
+    [
+     "Lipid",
+     "40"
+    ],
+    [
+     "Carbohydrates",
+     "8"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-ctuol-v3-083": {
+   "family": "endomem",
+   "highlight": "Golgi",
+   "note": "Camillo Golgi and the Golgi Apparatus",
+   "seed": 39
+  },
+  "wc-bio11-ctuol-v3-104": {
+   "family": "endomem",
+   "highlight": "ER",
+   "note": "The Endomembrane System: ER Compartments and",
+   "seed": 39
+  },
+  "wc-bio11-ctuol-v3-108": {
+   "family": "plasmid",
+   "site": "BamHI"
+  },
+  "wc-bio11-ctuol-v3-113": {
+   "family": "ctable",
+   "title": "Cell Dimensions",
+   "columns": [
+    "Type",
+    "Height (µm)",
+    "Width (µm)"
+   ],
+   "rows": [
+    [
+     "Columnar",
+     "30",
+     "10"
+    ],
+    [
+     "Cuboidal",
+     "10",
+     "10"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-ctuol-v3-117": {
+   "family": "endomem",
+   "note": "ER to Golgi to Secretory Vesicle Route"
+  },
+  "wc-bio11-ctuol-v3-084": {
+   "family": "ctable",
+   "title": "Golgi Stack Geometry",
+   "columns": [
+    "Parameter",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Number of Cisternae",
+     "6"
+    ],
+    [
+     "Cisterna Diameter",
+     "0.7 µm"
+    ],
+    [
+     "Arrangement",
+     "Concentric"
+    ],
+    [
+     "Location",
+     "Near Nucleus"
+    ]
+   ]
+  },
+  "wc-bio11-ctuol-v3-103": {
+   "family": "divstrip",
+   "division": "mitosis",
+   "n2": 46
+  },
+  "wc-bio11-ctuol-v3-110": {
+   "family": "fluid",
+   "kind": "buoyancy",
+   "buoyant": "F_B",
+   "weight": "mg",
+   "note": "Gas Vacuoles in Photosynthetic Bacteria",
+   "seed": 78
+  },
+  "wc-bio11-ctuol-pyq-003": {
+   "family": "ctable",
+   "title": "Plastid Pigments",
+   "columns": [
+    "Plastid",
+    "Pigment Type",
+    "Solubility"
+   ],
+   "rows": [
+    [
+     "Chloroplast",
+     "Chlorophyll",
+     "Fat-soluble"
+    ],
+    [
+     "Chromoplast",
+     "Carotenoids",
+     "Fat-soluble"
+    ],
+    [
+     "Chromoplast",
+     "Xanthophylls",
+     "Fat-soluble"
+    ]
+   ],
+   "mark": "min"
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-ctuol-v3-035",
-   "wc-bio11-ctuol-v3-072",
-   "wc-bio11-ctuol-v3-086",
-   "wc-bio11-ctuol-v3-088",
-   "wc-bio11-ctuol-v3-089",
+   "wc-bio11-ctuol-v3-009",
+   "wc-bio11-ctuol-v3-080",
+   "wc-bio11-ctuol-v3-081",
+   "wc-bio11-ctuol-v3-083",
    "wc-bio11-ctuol-v3-092",
-   "wc-bio11-ctuol-v3-099",
-   "wc-bio11-ctuol-v3-101",
-   "wc-bio11-ctuol-v3-107",
-   "wc-bio11-ctuol-v3-114",
-   "wc-bio11-ctuol-v3-115",
+   "wc-bio11-ctuol-v3-104",
+   "wc-bio11-ctuol-v3-108",
+   "wc-bio11-ctuol-v3-113",
+   "wc-bio11-ctuol-v3-117",
    "wc-bio11-ctuol-pyq-005",
-   "wc-bio11-ctuol-v3-006"
+   "wc-bio11-ctuol-v3-084",
+   "wc-bio11-ctuol-v3-101",
+   "wc-bio11-ctuol-v3-103",
+   "wc-bio11-ctuol-v3-110",
+   "wc-bio11-ctuol-v3-115",
+   "wc-bio11-ctuol-pyq-003"
   ],
   "unresolved": {
    "wc-bio11-ctuol-v3-002": [
-    "judge: Card is about Leeuwenhoek discovering live cells, not a generic labeled animal cell diagram."
+    "text family again"
    ],
    "wc-bio11-ctuol-v3-004": [
+    "text family again"
+   ],
+   "wc-bio11-ctuol-v3-006": [
     "text family again"
    ],
    "wc-bio11-ctuol-v3-007": [
     "text family again"
    ],
-   "wc-bio11-ctuol-v3-009": [
-    "judge: Diagram shows endomembrane system instead of universal ribosomes and their cytoplasmic/organellar locations."
-   ],
    "wc-bio11-ctuol-v3-012": [
-    "text family again"
+    "judge: Diagram shows bacterial shapes instead of human cell shapes and functions."
    ],
    "wc-bio11-ctuol-v3-014": [
-    "text family again"
+    "judge: Diagram compares prokaryotic and eukaryotic cells, missing the specific three-layered bacterial cell envelope details."
    ],
    "wc-bio11-ctuol-v3-017": [
-    "judge: Diagram shows an animal cell instead of bacterial cell wall and its shapes."
+    "judge: Diagram shows prokaryotic vs eukaryotic cells, irrelevant to bacterial cell wall shape and osmotic support."
    ],
    "wc-bio11-ctuol-v3-019": [
-    "judge: Diagram compares prokaryotic and eukaryotic cells, missing detailed mesosome infoldings specified in card."
+    "duplicate figure"
    ],
    "wc-bio11-ctuol-v3-020": [
-    "curve '80*exp(-(x-450)**2/2000)' uses 80 - not in the card's text (plot the card's own equation)",
-    "curve '80*exp(-(x-450)**2/2000)' uses 450 - not in the card's text (plot the card's own equation)"
+    "judge: Diagram compares general prokaryotic and eukaryotic cells, failing to show specific cyanobacterial chromatophores."
    ],
    "wc-bio11-ctuol-v3-022": [
-    "judge: Diagram incorrectly shows a generic prokaryotic vs eukaryotic cell comparison instead of pili and fimbriae."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-023": [
-    "judge: Card is about prokaryotic 70S ribosomes and polysomes; diagram incorrectly compares with 80S eukaryotic ribosomes."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-024": [
-    "judge: Diagram compares prokaryotic and eukaryotic cells generally rather than focusing specifically on inclusion bodies."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-033": [
-    "judge: Diagram shows endomembrane system flow instead of facilitated transport of polar molecules."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-041": [
-    "judge: Diagram shows enzyme pH curves instead of Endoplasmic Reticulum luminal and extra-luminal compartments."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-049": [
-    "figure shows 50 ('Tonoplast: Vacuole K+ (50mM) v') - not in the card's text",
-    "figure shows 5 ('Tonoplast: Vacuole K+ (50mM) v') - not in the card's text"
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-051": [
-    "judge: Diagram shows axoneme structure instead of tonoplast active transport."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-067": [
-    "judge: Diagram shows chromosome types instead of interdoublet linkers in cilia and flagella."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-074": [
-    "judge: Shows all chromosome types instead of focusing specifically on metacentric as required by the card."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-075": [
     "no spec"
    ],
    "wc-bio11-ctuol-v3-077": [
-    "judge: Diagram shows centromere positions (chromosome types), not secondary constrictions and satellites."
+    "no spec"
    ],
    "wc-bio11-ctuol-v3-078": [
-    "duplicate figure"
-   ],
-   "wc-bio11-ctuol-v3-080": [
     "text family again"
-   ],
-   "wc-bio11-ctuol-v3-081": [
-    "label (429.05859375, 277.94, 470.94140625, 294.06) overlaps label (371.01953125, 282.7, 460.0, 301.3)"
-   ],
-   "wc-bio11-ctuol-v3-083": [
-    "text family again"
-   ],
-   "wc-bio11-ctuol-v3-084": [
-    "duplicate figure"
    ],
    "wc-bio11-ctuol-v3-085": [
     "text family again"
@@ -4109,78 +4243,60 @@
    "wc-bio11-ctuol-v3-087": [
     "text family again"
    ],
+   "wc-bio11-ctuol-v3-089": [
+    "label (358.212890625, 277.94, 389.787109375, 294.06) overlaps label (303.28125, 282.7, 460.0, 301.3)",
+    "label (76.0, 6.699999999999999, 213.9921875, 25.3) overlaps label (199.4140625, 11.18, 280.5859375, 24.82)"
+   ],
    "wc-bio11-ctuol-v3-090": [
-    "judge: Diagram labels general chloroplast structure instead of highlighting differential membrane permeability and transport."
+    "text family again"
    ],
    "wc-bio11-ctuol-v3-091": [
     "text family again"
    ],
    "wc-bio11-ctuol-v3-093": [
-    "duplicate figure"
+    "text family again"
    ],
    "wc-bio11-ctuol-v3-094": [
-    "judge: Fails to show perpendicular centrioles; badly overlapping labels and stray Greek letters."
+    "judge: Diagram uses confusing circle and random Greek letters instead of clear 3D orthogonal axes."
    ],
    "wc-bio11-ctuol-v3-095": [
-    "judge: Centrioles have 9 microtubule triplets (9+0), not doublets or central singlets which describe cilia/flagella."
+    "judge: Diagram incorrectly shows 9 doublets and 2 central singlets like cilia/flagella, not centriole triplets."
    ],
    "wc-bio11-ctuol-v3-096": [
-    "judge: Diagram shows protein structure levels instead of centriole peripheral fibrils and tubulin protein."
+    "text family again"
    ],
    "wc-bio11-ctuol-v3-097": [
-    "judge: Diagram incorrectly shows 9+2 axoneme doublets instead of 9 peripheral microtubule triplets for centrioles."
+    "text family again"
    ],
    "wc-bio11-ctuol-v3-098": [
     "text family again"
    ],
+   "wc-bio11-ctuol-v3-099": [
+    "text family again"
+   ],
    "wc-bio11-ctuol-v3-102": [
-    "judge: Diagram shows mitosis cell cycle stages instead of the 2-metre DNA thread calculation."
-   ],
-   "wc-bio11-ctuol-v3-103": [
-    "judge: Diagram shows endomembrane system flow instead of DNA distribution across 46 chromosomes."
-   ],
-   "wc-bio11-ctuol-v3-104": [
-    "figure shows 0.1 ('Mycoplasma (0.1 μm) vs Bacteri') - not in the card's text"
+    "text family again"
    ],
    "wc-bio11-ctuol-v3-106": [
-    "no spec"
-   ],
-   "wc-bio11-ctuol-v3-108": [
-    "judge: Diagram shows cloning steps instead of the card's specific phenotypic effects and E. coli antibiotic resistance example."
+    "text family again"
    ],
    "wc-bio11-ctuol-v3-109": [
     "text family again"
    ],
-   "wc-bio11-ctuol-v3-110": [
-    "bad curve '(x<3)?8:2': bad function: (x<3)?8:2",
-    "curve '(x<3)?8:2' cannot be evaluated"
-   ],
    "wc-bio11-ctuol-v3-111": [
-    "label (435.859375, 277.94, 464.140625, 294.06) overlaps label (414.38671875, 282.7, 460.0, 301.3)"
-   ],
-   "wc-bio11-ctuol-v3-113": [
-    "text family again"
+    "figure shows 50 ('50x') - not in the card's text"
    ],
    "wc-bio11-ctuol-v3-116": [
-    "judge: Diagram shows endomembrane system flow instead of mesophyll cells and air spaces."
-   ],
-   "wc-bio11-ctuol-v3-117": [
-    "text family again"
+    "judge: Diagram shows guard cells instead of mesophyll cells with air spaces."
    ],
    "wc-bio11-ctuol-v3-120": [
     "text family again"
    ],
    "wc-bio11-ctuol-pyq-001": [
-    "judge: Diagram shows a general plant cell, not the plastid interconversion and proplastid origin specified."
+    "text family again"
    ],
    "wc-bio11-ctuol-pyq-002": [
-    "no spec"
-   ],
-   "wc-bio11-ctuol-pyq-003": [
-    "unknown family None"
-   ],
-   "wc-bio11-ctuol-pyq-004": [
-    "unknown family None"
+    "judge: The diagram does not show spherosomes clearly or focus on their single membrane property."
    ]
   },
   "stopped": null

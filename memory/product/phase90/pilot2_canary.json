@@ -1,0 +1,259 @@
+{
+ "canary": {
+  "chapter": "jee-phy-11-laws-of-motion",
+  "cards": 10,
+  "skipped_by_model": 0,
+  "traps": 0,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Smooth surface: aₓ = 0 [teaches]: Lacks the needed condition of no horizontal force acting",
+   "Gentle slope: longer path [teaches]: Lacks the required 'same height' condition"
+  ],
+  "lint_examples": [
+   "Height independent of path: label_tile",
+   "Frictionless scenario: label_tile"
+  ],
+  "verdicts": {
+   "wc-phy11-lom-03": {
+    "anchor": "Impulse J = ∫ F dt",
+    "anchor_recognisable": true,
+    "facts": {
+     "Unit: N·s": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Unit is a valid anchor-relative property"
+     },
+     "J = Δp": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Relates impulse to change in momentum"
+     },
+     "Area under F−t graph": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides graphical interpretation of impulse"
+     },
+     "Δv = J / m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Shows how to extract velocity change"
+     }
+    }
+   },
+   "wc-phy11-lom-06": {
+    "anchor": "Lami’s Theorem",
+    "anchor_recognisable": true,
+    "facts": {
+     "F₁/sinα = F₂/sinβ = F₃/sinγ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the mathematical form of the theorem"
+     },
+     "Σ F = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the required equilibrium condition"
+     },
+     "Forms a closed triangle": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explicitly defined as a valid teaching fact in prompt"
+     },
+     "α is angle between F₂ and F₃": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clarifies meaning of terms in formula"
+     }
+    }
+   },
+   "wc-phy11-lom-08": {
+    "anchor": "N = m(g ± a)",
+    "anchor_recognisable": true,
+    "facts": {
+     "Upward accel ↑: N = m(g + a)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Pairs specific direction with formula case"
+     },
+     "Free fall (a = g): N = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Applies formula to free fall condition"
+     },
+     "N = scale reading": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines physical meaning of N"
+     }
+    }
+   },
+   "wc-phy11-lom-09": {
+    "anchor": "tanθ = v²/(rg)",
+    "anchor_recognisable": true,
+    "facts": {
+     "N sinθ = mv²/r": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Shows horizontal force component derivation"
+     },
+     "N cosθ = mg": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Shows vertical force balance"
+     },
+     "Ideal speed: friction = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains condition for ideal speed banking formula"
+     }
+    }
+   },
+   "wc-phy11-lom-10": {
+    "anchor": "Atwood Machine",
+    "anchor_recognisable": true,
+    "facts": {
+     "a = (m₁ − m₂)g / (m₁ + m₂)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States formula for acceleration"
+     },
+     "T = 2m₁m₂g / (m₁ + m₂)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States formula for tension"
+     },
+     "m₂g − T = m₂a (downward)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Demonstrates Newton's law for downward motion"
+     },
+     "Light string: T is uniform": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States implication of a light string"
+     }
+    }
+   },
+   "wc-phy11-lom-v3-008": {
+    "anchor": "Inertial Motion",
+    "anchor_recognisable": true,
+    "facts": {
+     "Smooth surface: aₓ = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Lacks the needed condition of no horizontal force acting"
+     },
+     "v = constant if no F_ext": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States consequence with necessary condition included"
+     },
+     "Rest ≡ Uniform linear motion": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Expresses physical equivalence correctly"
+     }
+    }
+   },
+   "wc-phy11-lom-v3-010": {
+    "anchor": "d = h / sinθ",
+    "anchor_recognisable": true,
+    "facts": {
+     "d ∝ 1/sinθ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Shows inverse proportionality clearly"
+     },
+     "θ → 0 ⇒ d → ∞": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Shows limit behavior correctly"
+     },
+     "Gentle slope: longer path": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Lacks the required 'same height' condition"
+     }
+    }
+   }
+  },
+  "lint": {
+   "fact_label_tile": 2
+  },
+  "reject": {
+   "tile_fit": 3,
+   "anchor_fit": 1,
+   "number_not_in_source": 1,
+   "under_2_after_gates": 1,
+   "under_2_after_lint": 1,
+   "verifier_teaches": 2
+  },
+  "drafted_sets": 7,
+  "verified_sets": 7,
+  "accepted_sets": 7,
+  "spent": 0.0717
+ },
+ "accepted": [
+  "Impulse J = ∫ F dt :: Unit: N·s | J = Δp | Area under F−t graph | Δv = J / m",
+  "Lami’s Theorem :: F₁/sinα = F₂/sinβ = F₃/sinγ | Σ F = 0 | Forms a closed triangle | α is angle between F₂ and F₃",
+  "N = m(g ± a) :: Upward accel ↑: N = m(g + a) | Free fall (a = g): N = 0 | N = scale reading",
+  "tanθ = v²/(rg) :: N sinθ = mv²/r | N cosθ = mg | Ideal speed: friction = 0",
+  "Atwood Machine :: a = (m₁ − m₂)g / (m₁ + m₂) | T = 2m₁m₂g / (m₁ + m₂) | m₂g − T = m₂a (downward) | Light string: T is uniform",
+  "Inertial Motion :: v = constant if no F_ext | Rest ≡ Uniform linear motion",
+  "d = h / sinθ :: d ∝ 1/sinθ | θ → 0 ⇒ d → ∞"
+ ],
+ "cost_per_card": 0.00717,
+ "projected_total": 0.652,
+ "fits_cap": true,
+ "yield_sets_per_card": 0.7
+}

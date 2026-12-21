@@ -3391,10 +3391,30 @@
    "caption": "Domain of R: Set of first elements {1, 2}"
   },
   "wc-math11-raf-v3-013": {
-   "family": "flow",
-   "steps": [
-    "Range: The Set of All Participating Second Elements",
-    "Range(R) = y ∈ B : (x, y) ∈ R for some x"
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    10,
+    20,
+    30
+   ],
+   "pairs": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     3,
+     10
+    ]
    ]
   },
   "wc-math11-raf-v3-014": {
@@ -3439,11 +3459,32 @@
    "caption": "Range {x, y} is a subset of Codomain {x, y, z}"
   },
   "wc-math11-raf-v3-016": {
-   "family": "flow",
-   "steps": [
-    "Roster Method for Relations",
-    "separated by commas"
-   ]
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    3
+   ],
+   "B": [
+    4,
+    5
+   ],
+   "pairs": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "note": "Roster Method for Relations",
+   "seed": 94
   },
   "wc-math11-raf-v3-017": {
    "family": "fplot",
@@ -3585,11 +3626,23 @@
    ]
   },
   "wc-math11-raf-v3-026": {
-   "family": "flow",
-   "steps": [
-    "Function Notation: y = f, Images and Pre-images",
-    "y = f(x)",
-    "However, different pre-images can have the same image"
+   "family": "mapping",
+   "A": [
+    3,
+    -3
+   ],
+   "B": [
+    10
+   ],
+   "pairs": [
+    [
+     3,
+     10
+    ],
+    [
+     -3,
+     10
+    ]
    ]
   },
   "wc-math11-raf-v3-027": {
@@ -3600,11 +3653,15 @@
    ]
   },
   "wc-math11-raf-v3-028": {
-   "family": "flow",
-   "steps": [
-    "Real Function: Both Input and Output in R",
-    "those inputs must be excluded from the domain"
-   ]
+   "family": "numline",
+   "intervals": [
+    [
+     2,
+     "inf",
+     "[)"
+    ]
+   ],
+   "inequality": "x ≥ 2"
   },
   "wc-math11-raf-v3-029": {
    "family": "photo"
@@ -3658,10 +3715,9 @@
    "family": "fplot",
    "f": "x**2 + 2*x + 1",
    "x": [
-    -10,
-    10
-   ],
-   "caption": "Domain of any polynomial is the set of Real numbers"
+    -5,
+    5
+   ]
   },
   "wc-math11-raf-v3-034": {
    "family": "graph",
@@ -3706,32 +3762,21 @@
   },
   "wc-math11-raf-v3-037": {
    "family": "fplot",
-   "f": "(x - 1) / (x + 2)",
+   "f": "1/x",
    "x": [
-    -5,
-    5
-   ],
-   "caption": "Rational function f(x) = (x-1)/(x+2), x ≠ -2"
+    -4,
+    4
+   ]
   },
   "wc-math11-raf-v3-038": {
-   "family": "graph",
-   "x": {
-    "label": "x",
-    "min": -4,
-    "max": 4
-   },
-   "y": {
-    "label": "y",
-    "min": -4,
-    "max": 4
-   },
-   "curves": [
-    {
-     "fn": "1/x",
-     "label": "f(x)=1/x"
-    }
+   "family": "fplot",
+   "f": "1/x",
+   "x": [
+    -4,
+    4
    ],
-   "caption": "Reciprocal function f(x) = 1/x"
+   "note": "The Reciprocal Function: f(x) = 1/x",
+   "seed": 43
   },
   "wc-math11-raf-v3-039": {
    "family": "numline",
@@ -3751,19 +3796,22 @@
    "caption": "Reciprocal function f(x) = 1/x: x and y are non-zero"
   },
   "wc-math11-raf-v3-040": {
-   "family": "flow",
-   "steps": [
-    "The Modulus Function f = |x|",
-    "The function fails to be a simple polynomial"
+   "family": "fplot",
+   "f": "abs(x)",
+   "x": [
+    -10,
+    10
    ]
   },
   "wc-math11-raf-v3-041": {
-   "family": "flow",
-   "steps": [
-    "V-shaped Graph of the Modulus Function",
-    "y = |x|",
-    "sharp vertex at x = 0 is a key feature in calculus"
-   ]
+   "family": "fplot",
+   "f": "abs(x)",
+   "x": [
+    -10,
+    10
+   ],
+   "note": "V-shaped Graph of the Modulus Function",
+   "seed": 43
   },
   "wc-math11-raf-v3-042": {
    "family": "piecewise",
@@ -3795,11 +3843,11 @@
    "inequality": "y ∈ Z"
   },
   "wc-math11-raf-v3-044": {
-   "family": "flow",
-   "steps": [
-    "The Step Graph of the Greatest Integer Function",
-    "These jumps occur at every single integer along the x-axis"
-   ]
+   "family": "piecewise",
+   "left": "floor(x)",
+   "right": "floor(x)",
+   "a": 1,
+   "at": 1
   },
   "wc-math11-raf-v3-045": {
    "family": "fplot",
@@ -3872,11 +3920,11 @@
    "inequality": "x ≥ 0"
   },
   "wc-math11-raf-v3-051": {
-   "family": "flow",
-   "steps": [
-    "Finding the Range of a Real Function",
-    "Rf = y ∈ B : y = f(x) for some x ∈ A",
-    "The range is always a subset of the codomain"
+   "family": "fplot",
+   "f": "x**2 + 2",
+   "x": [
+    -3,
+    3
    ]
   },
   "wc-math11-raf-v3-052": {
@@ -3890,8 +3938,8 @@
    "family": "fplot",
    "f": "2*x - 1",
    "x": [
-    -2,
-    4
+    -1,
+    3
    ]
   },
   "wc-math11-raf-v3-054": {
@@ -3983,10 +4031,9 @@
    "family": "fplot",
    "f": "x**5",
    "x": [
-    -2,
-    2
-   ],
-   "caption": "Odd degree polynomial x^5 has infinite range R"
+    -1.5,
+    1.5
+   ]
   },
   "wc-math11-raf-v3-063": {
    "family": "numline",
@@ -4021,6 +4068,282 @@
     5
    ],
    "caption": "Function equality: f(x) = g(x) for all x in equal domains"
+  },
+  "wc-math11-raf-v3-070": {
+   "family": "fplot",
+   "f": "x+10",
+   "x": [
+    -15,
+    5
+   ]
+  },
+  "wc-math11-raf-v3-083": {
+   "family": "mapping",
+   "A": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "B": [
+    8,
+    27,
+    125,
+    343
+   ],
+   "pairs": [
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     27
+    ],
+    [
+     5,
+     125
+    ],
+    [
+     7,
+     343
+    ]
+   ]
+  },
+  "wc-math11-raf-v3-097": {
+   "family": "fplot",
+   "f": "x**3",
+   "x": [
+    -2.5,
+    2.5
+   ]
+  },
+  "wc-math11-raf-v3-101": {
+   "family": "mapping",
+   "A": [
+    1,
+    2,
+    7
+   ],
+   "B": [
+    3,
+    5,
+    15
+   ],
+   "pairs": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     7,
+     15
+    ]
+   ]
+  },
+  "wc-math11-raf-v3-082": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 10
+   },
+   "points": [
+    {
+     "x": 1,
+     "y": 6,
+     "label": "(1,6)"
+    },
+    {
+     "x": 2,
+     "y": 7,
+     "label": "(2,7)"
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "label": "(3,8)"
+    }
+   ]
+  },
+  "wc-math11-raf-v3-089": {
+   "family": "fplot",
+   "f": [
+    "1/x"
+   ],
+   "x": [
+    -3,
+    3
+   ]
+  },
+  "wc-math11-raf-v3-096": {
+   "family": "mapping",
+   "A": [
+    "x",
+    "y",
+    "z"
+   ],
+   "B": [
+    1,
+    2
+   ],
+   "pairs": [
+    [
+     "x",
+     1
+    ],
+    [
+     "y",
+     2
+    ],
+    [
+     "z",
+     1
+    ]
+   ],
+   "note": "Determining Set B from a subset of A × B",
+   "seed": 58
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math11-raf-v3-013",
+   "wc-math11-raf-v3-026",
+   "wc-math11-raf-v3-028",
+   "wc-math11-raf-v3-033",
+   "wc-math11-raf-v3-037",
+   "wc-math11-raf-v3-040",
+   "wc-math11-raf-v3-051",
+   "wc-math11-raf-v3-053",
+   "wc-math11-raf-v3-062",
+   "wc-math11-raf-v3-070",
+   "wc-math11-raf-v3-083",
+   "wc-math11-raf-v3-097",
+   "wc-math11-raf-v3-101",
+   "wc-math11-raf-v3-016",
+   "wc-math11-raf-v3-038",
+   "wc-math11-raf-v3-041",
+   "wc-math11-raf-v3-044",
+   "wc-math11-raf-v3-082",
+   "wc-math11-raf-v3-089",
+   "wc-math11-raf-v3-096"
+  ],
+  "unresolved": {
+   "wc-math11-raf-v3-001": [
+    "judge: Title is cut off at the top and diagram shows relation mapping, not Cartesian product grid."
+   ],
+   "wc-math11-raf-v3-003": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-raf-v3-008": [
+    "duplicate figure"
+   ],
+   "wc-math11-raf-v3-010": [
+    "judge: Diagram adds incorrect bottom text about functions, mismatching the card's relation example."
+   ],
+   "wc-math11-raf-v3-019": [
+    "text family again"
+   ],
+   "wc-math11-raf-v3-020": [
+    "label (134.857421875, 35.32, 145.142578125, 52.68) overlaps label (132.890625, 31.32, 147.109375, 48.68)",
+    "label (334.857421875, 35.32, 345.142578125, 52.68) overlaps label (333.078125, 31.32, 346.921875, 48.68)"
+   ],
+   "wc-math11-raf-v3-021": [
+    "text family again"
+   ],
+   "wc-math11-raf-v3-025": [
+    "figure shows 1000 ('1000*(x-1)') - not in the card's text"
+   ],
+   "wc-math11-raf-v3-027": [
+    "judge: Diagram incorrectly swaps mapping values (Anil maps to 162 instead of 170) and adds irrelevant bijection text."
+   ],
+   "wc-math11-raf-v3-049": [
+    "limit cannot draw this idea"
+   ],
+   "wc-math11-raf-v3-052": [
+    "judge: Diagram shows unrelated bijection mapping instead of composite function g(x) = x-3 example."
+   ],
+   "wc-math11-raf-v3-060": [
+    "area cannot draw this idea"
+   ],
+   "wc-math11-raf-v3-067": [
+    "judge: The diagram incorrectly labels the relation as a bijection, which contradicts the card's range details."
+   ],
+   "wc-math11-raf-v3-069": [
+    "judge: Equation rendering glitch in legend (superscript formatting error) and incorrect root value."
+   ],
+   "wc-math11-raf-v3-073": [
+    "figure shows 0.5 ('0.5*x**2') - not in the card's text"
+   ],
+   "wc-math11-raf-v3-075": [
+    "judge: Irrelevant math content about bijection not matching the Leibniz-Bernoulli calculus card."
+   ],
+   "wc-math11-raf-v3-076": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-raf-v3-077": [
+    "label (316, 145, 364, 163) touches a line",
+    "label (319, 189, 361, 207) touches a line"
+   ],
+   "wc-math11-raf-v3-081": [
+    "label (333.4296875, 35.32, 346.5703125, 52.68) overlaps label (333.078125, 31.32, 346.921875, 48.68)",
+    "label (330.40625, 299.32, 349.59375, 316.68) overlaps label (141.341796875, 291.32, 338.658203125, 308.68)"
+   ],
+   "wc-math11-raf-v3-086": [
+    "text family again"
+   ],
+   "wc-math11-raf-v3-087": [
+    "duplicate figure"
+   ],
+   "wc-math11-raf-v3-090": [
+    "text family again"
+   ],
+   "wc-math11-raf-v3-091": [
+    "judge: Diagram incorrectly labels sets as A and B and states 'not a function' instead of universal relation."
+   ],
+   "wc-math11-raf-v3-092": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-raf-v3-093": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-raf-v3-095": [
+    "mapping cannot draw this idea"
+   ],
+   "wc-math11-raf-v3-099": [
+    "text family again"
+   ],
+   "wc-math11-raf-v3-104": [
+    "judge: The equation label has a rendering error with exponents (x^(2+2*x+1))."
+   ],
+   "wc-math11-raf-v3-105": [
+    "label (316, 123, 364, 141) touches a line",
+    "label (319, 167, 361, 185) touches a line"
+   ],
+   "wc-math11-raf-v3-106": [
+    "label (134.857421875, 35.32, 145.142578125, 52.68) overlaps label (132.890625, 31.32, 147.109375, 48.68)",
+    "label (334.857421875, 35.32, 345.142578125, 52.68) overlaps label (333.078125, 31.32, 346.921875, 48.68)"
+   ],
+   "wc-math11-raf-v3-107": [
+    "label (330.3828125, 277.32, 349.6171875, 294.68) overlaps label (141.341796875, 291.32, 338.658203125, 308.68)"
+   ],
+   "wc-math11-raf-v3-110": [
+    "text family again"
+   ],
+   "wc-math11-raf-v3-112": [
+    "label (333.302734375, 35.32, 346.697265625, 52.68) overlaps label (333.078125, 31.32, 346.921875, 48.68)",
+    "label (331.994140625, 299.32, 348.005859375, 316.68) overlaps label (126.173828125, 291.32, 353.826171875, 308.68)"
+   ]
+  },
+  "stopped": null
  }
 }

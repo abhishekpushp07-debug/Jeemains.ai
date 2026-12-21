@@ -1,0 +1,126 @@
+{
+"specs": {
+"Example 15: gof(2)=7, gof(3)=7, gof(4)=11, and gof(5)=11 given defined mappings for f and g.": {
+"family": "mapping",
+"A": [
+2,
+3,
+4,
+5
+],
+"B": [
+7,
+11
+],
+"pairs": [
+[
+2,
+7
+],
+[
+3,
+7
+],
+[
+4,
+11
+],
+[
+5,
+11
+]
+],
+"caption": "Composite mapping gof from {2,3,4,5} to {7,11}"
+},
+"In NCERT Figure 1.2, mapping diagrams f1 and f4 represent one-one (injective) functions.": {
+"family": "mapping",
+"A": [
+1,
+2,
+3,
+4
+],
+"B": [
+"a",
+"b",
+"c",
+"d",
+"e"
+],
+"pairs": [
+[
+1,
+"a"
+],
+[
+2,
+"b"
+],
+[
+3,
+"c"
+],
+[
+4,
+"d"
+]
+],
+"caption": "One-one mapping where every element in A has a unique image"
+},
+"For rational function f(x)=(x-2)/(x-3), the resulting codomain or range set B is R – {1}.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+1,
+"()"
+],
+[
+1,
+"inf",
+"()"
+]
+],
+"inequality": "x ≠ 1",
+"caption": "Range of f(x) = (x-2)/(x-3) excluding y=1"
+},
+"Points related to P≠(0,0) by equal origin distance form a circle passing through P.": {
+"family": "conic",
+"kind": "circle",
+"a": 3,
+"b": 3,
+"caption": "Circle of points equidistant from the origin"
+}
+},
+"report": {
+"template_planned": 5,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 4,
+"ideas": 12,
+"template_coverage_after": 0.333
+},
+"why": {
+"Relation R={(x,y): y=x+5, x<4} on N contains only the pairs (1,6), (2,7), and (3,8).": "Domain notation x in [1,1] union [2,2] union [3,3] is incorrect."
+},
+"figplan": {
+"Example 15: gof(2)=7, gof(3)=7, gof(4)=11, and gof(5)=11 given defined mappings for f and g.": "mapping",
+"Relation (x,y)R(u,v) defined by xv=yu on ordered pairs of positive integers is an equivalence relation.": "concept",
+"Equivalence relations R1 (divisibility by 3) and R2 (partition-based) on set X={1...9} are equal.": "concept",
+"Three relations on {1,2,3} containing (1,2),(2,3) are reflexive and transitive but not symmetric.": "concept",
+"Only one relation on {1,2,3} containing (1,2),(1,3) is reflexive and symmetric but not transitive.": "concept",
+"Leibnitz (1673) defined 'function' as quantities varying from point to point along a curve.": "photo:Gottfried Wilhelm Leibniz",
+"In NCERT Figure 1.2, mapping diagrams f1 and f4 represent one-one (injective) functions.": "mapping",
+"Function f(x)=2x from N to N is injective (one-one) but not surjective (onto).": "graph",
+"Function f(x)=2x from R to R is bijective, being both one-one and onto.": "concept",
+"The mapping f(1)=f(2)=1 and f(x)=x-1 for x>2 is surjective but not injective.": "concept",
+"For rational function f(x)=(x-2)/(x-3), domain A is defined as R – {3}.": "numline",
+"For rational function f(x)=(x-2)/(x-3), the resulting codomain or range set B is R – {1}.": "numline",
+"The power function f(x)=x^4 is defined with the set of real numbers R as domain/codomain.": "concept",
+"Relations are represented using the roster method (listing pairs) or the set builder method (rules).": "concept",
+"Relation R={(x,y): 3x-y=0} on A={1...14} is not reflexive, symmetric, or transitive.": "graph",
+"Relation R={(x,y): y=x+5, x<4} on N contains only the pairs (1,6), (2,7), and (3,8).": "concept",
+"Relation R in Z defined by 'x-y is an integer' satisfies reflexive, symmetric, and transitive properties.": "graph",
+"Points related to P≠(0,0) by equal origin distance form a circle passing through P.": "conic"
+}
+}

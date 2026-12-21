@@ -1,0 +1,4863 @@
+{
+ "units": [
+  {
+   "id": "wc-phy12-ce-v3-039",
+   "before": "t = \\frac{R_t - R_0}{R_{100} - R_0} \\times 100^{\\circ}C",
+   "after": "t = \\frac{R_t - R_0}{R_{100} - R_0} \\times 100\\,^{\\circ}\\mathrm{C}"
+  },
+  {
+   "id": "wc-chem12-apae-v3-055",
+   "before": "C_2H_5OH \\xrightarrow[443K]{H^2SO_4} CH_2=CH_2",
+   "after": "C_2H_5OH \\xrightarrow[443\\,\\mathrm{K}]{H_2SO_4} CH_2=CH_2"
+  },
+  {
+   "id": "wc-chem12-e-v3-065",
+   "before": "E_{cell} \\approx 1.35\\,V",
+   "after": "E_{cell} \\approx 1.35\\,\\mathrm{V}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-028",
+   "before": "E^\\circ_{Cu^{2+}/Cu} = +0.34\\,V",
+   "after": "E^\\circ_{Cu^{2+}/Cu} = +0.34\\,\\mathrm{V}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-030",
+   "before": "E^\\circ_{Mn^{3+}/Mn^{2+}} = +1.57\\,V",
+   "after": "E^\\circ_{Mn^{3+}/Mn^{2+}} = +1.57\\,\\mathrm{V}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-031",
+   "before": "E^{\\circ}_{Fe^{3+}/Fe^{2+}} = +0.77V",
+   "after": "E^{\\circ}_{Fe^{3+}/Fe^{2+}} = +0.77\\,\\mathrm{V}"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-086",
+   "before": "T_{opt}(C3) \\approx 20-25^{\\circ}C",
+   "after": "T_{opt}(C3) \\approx 20\\text{–}25\\,^{\\circ}\\mathrm{C}"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-087",
+   "before": "T_{opt}(C4) > 30^{\\circ}C",
+   "after": "T_{opt}(C4) > 30\\,^{\\circ}\\mathrm{C}"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-080",
+   "before": "D \\approx 25-50 \\mu m",
+   "after": "D \\approx 25\\text{–}50\\,\\mu\\mathrm{m}"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-084",
+   "before": "25 \\mu m \\le d \\le 50 \\mu m",
+   "after": "25\\,\\mu\\mathrm{m} \\le d \\le 50\\,\\mu\\mathrm{m}"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-149",
+   "before": "T_{bp} = 180\\,K",
+   "after": "T_{bp} = 180\\,\\mathrm{K}"
+  }
+ ],
+ "subscripts": [
+  {
+   "id": "wc-phy11-lom-v3-004",
+   "words": [
+    "net",
+    "app"
+   ],
+   "before": "\\vec{F}_{net} = \\vec{F}_{app} + \\vec{f} = 0",
+   "after": "\\vec{F}_{\\mathrm{net}} = \\vec{F}_{\\mathrm{app}} + \\vec{f} = 0"
+  },
+  {
+   "id": "wc-phy11-lom-v3-009",
+   "words": [
+    "initial",
+    "final"
+   ],
+   "before": "h_{initial} = h_{final}",
+   "after": "h_{\\mathrm{initial}} = h_{\\mathrm{final}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-011",
+   "words": [
+    "ext"
+   ],
+   "before": "\\sum \\vec{F}_{ext} = 0 \\Rightarrow \\vec{v} = \\text{constant}",
+   "after": "\\sum \\vec{F}_{\\mathrm{ext}} = 0 \\Rightarrow \\vec{v} = \\text{constant}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-013",
+   "words": [
+    "ext"
+   ],
+   "before": "\\sum \\vec{F}_{ext} = 0 \\implies \\vec{v} = \\text{const}",
+   "after": "\\sum \\vec{F}_{\\mathrm{ext}} = 0 \\implies \\vec{v} = \\text{const}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-014",
+   "words": [
+    "ext"
+   ],
+   "before": "\\vec{a} = 0 \\iff \\sum \\vec{F}_{ext} = 0",
+   "after": "\\vec{a} = 0 \\iff \\sum \\vec{F}_{\\mathrm{ext}} = 0"
+  },
+  {
+   "id": "wc-phy11-lom-v3-016",
+   "words": [
+    "frame"
+   ],
+   "before": "\\vec{a}_{frame} = 0",
+   "after": "\\vec{a}_{\\mathrm{frame}} = 0"
+  },
+  {
+   "id": "wc-phy11-lom-v3-019",
+   "words": [
+    "ext"
+   ],
+   "before": "\\vec{F}_{ext} = M \\vec{a}_{cm}",
+   "after": "\\vec{F}_{\\mathrm{ext}} = M \\vec{a}_{cm}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-020",
+   "words": [
+    "ext"
+   ],
+   "before": "\\Delta \\vec{v} = 0 \\text{ if } \\vec{F}_{ext} = 0",
+   "after": "\\Delta \\vec{v} = 0 \\text{ if } \\vec{F}_{\\mathrm{ext}} = 0"
+  },
+  {
+   "id": "wc-phy11-lom-v3-022",
+   "words": [
+    "obs",
+    "inertial",
+    "frame"
+   ],
+   "before": "\\vec{a}_{obs} = \\vec{a}_{inertial} - \\vec{a}_{frame}",
+   "after": "\\vec{a}_{\\mathrm{obs}} = \\vec{a}_{\\mathrm{inertial}} - \\vec{a}_{\\mathrm{frame}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-023",
+   "words": [
+    "pseudo",
+    "frame"
+   ],
+   "before": "\\vec{F}_{pseudo} = -m \\vec{a}_{frame}",
+   "after": "\\vec{F}_{\\mathrm{pseudo}} = -m \\vec{a}_{\\mathrm{frame}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-033",
+   "words": [
+    "ext"
+   ],
+   "before": "\\vec{F}_{ext} = M \\vec{a}_{cm}",
+   "after": "\\vec{F}_{\\mathrm{ext}} = M \\vec{a}_{cm}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-034",
+   "words": [
+    "avg"
+   ],
+   "before": "\\vec{I} = \\vec{F}_{avg} \\Delta t",
+   "after": "\\vec{I} = \\vec{F}_{\\mathrm{avg}} \\Delta t"
+  },
+  {
+   "id": "wc-phy11-lom-v3-042",
+   "words": [
+    "internal"
+   ],
+   "before": "\\sum \\vec{F}_{internal} = 0",
+   "after": "\\sum \\vec{F}_{\\mathrm{internal}} = 0"
+  },
+  {
+   "id": "wc-phy11-lom-v3-044",
+   "words": [
+    "stone",
+    "Earth"
+   ],
+   "before": "m \\vec{a}_{stone} = -M \\vec{a}_{Earth}",
+   "after": "m \\vec{a}_{\\mathrm{stone}} = -M \\vec{a}_{\\mathrm{Earth}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-047",
+   "words": [
+    "person",
+    "ground"
+   ],
+   "before": "\\vec{F}_{person} = -\\vec{F}_{ground}",
+   "after": "\\vec{F}_{\\mathrm{person}} = -\\vec{F}_{\\mathrm{ground}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-048",
+   "words": [
+    "cart"
+   ],
+   "before": "R - f_{cart} = (m_h + m_c)a",
+   "after": "R - f_{\\mathrm{cart}} = (m_h + m_c)a"
+  },
+  {
+   "id": "wc-phy11-lom-v3-049",
+   "words": [
+    "total"
+   ],
+   "before": "\\vec{P}_{total} = \\sum m_i \\vec{v}_i = \\text{const}",
+   "after": "\\vec{P}_{\\mathrm{total}} = \\sum m_i \\vec{v}_i = \\text{const}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-058",
+   "words": [
+    "ext"
+   ],
+   "before": "\\sum \\vec{F}_{ext} = 0",
+   "after": "\\sum \\vec{F}_{\\mathrm{ext}} = 0"
+  },
+  {
+   "id": "wc-phy11-lom-v3-072",
+   "words": [
+    "trailing"
+   ],
+   "before": "T(x) = M_{trailing} \\cdot a",
+   "after": "T(x) = M_{\\mathrm{trailing}} \\cdot a"
+  },
+  {
+   "id": "wc-phy11-lom-v3-081",
+   "words": [
+    "max"
+   ],
+   "before": "\\tan \\theta_{max} = \\mu_s",
+   "after": "\\tan \\theta_{\\mathrm{max}} = \\mu_s"
+  },
+  {
+   "id": "wc-phy11-lom-v3-082",
+   "words": [
+    "net"
+   ],
+   "before": "a = \\frac{F_{net}}{\\sum m}",
+   "after": "a = \\frac{F_{\\mathrm{net}}}{\\sum m}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-086",
+   "words": [
+    "radial"
+   ],
+   "before": "\\sum F_{radial} = \\frac{mv^2}{R}",
+   "after": "\\sum F_{\\mathrm{radial}} = \\frac{mv^2}{R}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-088",
+   "words": [
+    "max"
+   ],
+   "before": "v_{max} = \\sqrt{\\mu_s R g}",
+   "after": "v_{\\mathrm{max}} = \\sqrt{\\mu_s R g}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-091",
+   "words": [
+    "min"
+   ],
+   "before": "v_{min} = \\sqrt{Rg \\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s \\tan\\theta}}",
+   "after": "v_{\\mathrm{min}} = \\sqrt{Rg \\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s \\tan\\theta}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-093",
+   "words": [
+    "min"
+   ],
+   "before": "v_{min} = \\sqrt{gR}",
+   "after": "v_{\\mathrm{min}} = \\sqrt{gR}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-094",
+   "words": [
+    "bottom",
+    "top"
+   ],
+   "before": "T_{bottom} - T_{top} = 6mg",
+   "after": "T_{\\mathrm{bottom}} - T_{\\mathrm{top}} = 6mg"
+  },
+  {
+   "id": "wc-phy11-lom-v3-097",
+   "words": [
+    "net"
+   ],
+   "before": "a_{net} = \\sqrt{\\left(\\frac{v^2}{R}\\right)^2 + \\left(\\frac{dv}{dt}\\right)^2}",
+   "after": "a_{\\mathrm{net}} = \\sqrt{\\left(\\frac{v^2}{R}\\right)^2 + \\left(\\frac{dv}{dt}\\right)^2}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-098",
+   "words": [
+    "net",
+    "ext",
+    "total"
+   ],
+   "before": "\\vec{F}_{net} = \\vec{F}_{ext} = m_{total} \\vec{a}",
+   "after": "\\vec{F}_{\\mathrm{net}} = \\vec{F}_{\\mathrm{ext}} = m_{\\mathrm{total}} \\vec{a}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-103",
+   "words": [
+    "ext"
+   ],
+   "before": "\\sum \\vec{F}_{ext} = M \\vec{a}",
+   "after": "\\sum \\vec{F}_{\\mathrm{ext}} = M \\vec{a}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-105",
+   "words": [
+    "net",
+    "total"
+   ],
+   "before": "a = \\frac{F_{net}}{m_{total}}",
+   "after": "a = \\frac{F_{\\mathrm{net}}}{m_{\\mathrm{total}}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-111",
+   "words": [
+    "action",
+    "reaction"
+   ],
+   "before": "t_{action} = t_{reaction}",
+   "after": "t_{\\mathrm{action}} = t_{\\mathrm{reaction}}"
+  },
+  {
+   "id": "wc-phy11-lom-v3-112",
+   "words": [
+    "ext",
+    "sys"
+   ],
+   "before": "\\sum \\vec{F}_{ext} = m_{sys} \\vec{a}",
+   "after": "\\sum \\vec{F}_{\\mathrm{ext}} = m_{\\mathrm{sys}} \\vec{a}"
+  },
+  {
+   "id": "wc-phy11-uam-v3-004",
+   "words": [
+    "base",
+    "derived"
+   ],
+   "before": "\\text{System} = \\{u_{base}\\} \\cup \\{u_{derived}\\}",
+   "after": "\\text{System} = \\{u_{\\mathrm{base}}\\} \\cup \\{u_{\\mathrm{derived}}\\}"
+  },
+  {
+   "id": "wc-phy11-uam-v3-012",
+   "words": [
+    "rad",
+    "deg"
+   ],
+   "before": "\\theta_{rad} = \\theta_{deg} \\times \\frac{\\pi}{180}",
+   "after": "\\theta_{\\mathrm{rad}} = \\theta_{\\mathrm{deg}} \\times \\frac{\\pi}{180}"
+  },
+  {
+   "id": "wc-phy11-uam-v3-059",
+   "words": [
+    "dim",
+    "dim"
+   ],
+   "before": "LHS_{dim} = RHS_{dim}",
+   "after": "LHS_{\\mathrm{dim}} = RHS_{\\mathrm{dim}}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-004",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{x_2 - x_1}{t_2 - t_1}",
+   "after": "v_{\\mathrm{avg}} = \\frac{x_2 - x_1}{t_2 - t_1}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-010",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{\\Delta x}{\\Delta t}, \\quad v = \\frac{dx}{dt}",
+   "after": "v_{\\mathrm{avg}} = \\frac{\\Delta x}{\\Delta t}, \\quad v = \\frac{dx}{dt}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-017",
+   "words": [
+    "avg"
+   ],
+   "before": "\\vec{a}_{avg} = \\frac{\\vec{v}_2 - \\vec{v}_1}{t_2 - t_1}",
+   "after": "\\vec{a}_{\\mathrm{avg}} = \\frac{\\vec{v}_2 - \\vec{v}_1}{t_2 - t_1}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-018",
+   "words": [
+    "avg",
+    "inst"
+   ],
+   "before": "a_{avg} = a_{inst} = \\text{constant}",
+   "after": "a_{\\mathrm{avg}} = a_{\\mathrm{inst}} = \\text{constant}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-026",
+   "words": [
+    "retardation"
+   ],
+   "before": "a_{retardation} = -\\frac{d|v|}{dt} \\text{ (when } v, a  \\text{opp.)}",
+   "after": "a_{\\mathrm{retardation}} = -\\frac{d|v|}{dt} \\text{ (when } v, a  \\text{opp.)}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-032",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{v_0 + v}{2}",
+   "after": "v_{\\mathrm{avg}} = \\frac{v_0 + v}{2}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-041",
+   "words": [
+    "peak"
+   ],
+   "before": "v_{peak} = 0",
+   "after": "v_{\\mathrm{peak}} = 0"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-042",
+   "words": [
+    "down"
+   ],
+   "before": "t_{up} = t_{down} = \\frac{v_0}{g}",
+   "after": "t_{up} = t_{\\mathrm{down}} = \\frac{v_0}{g}"
+  },
+  {
+   "id": "wc-phy12-ce-v3-027",
+   "words": [
+    "field"
+   ],
+   "before": "v_{field} \\approx c = 3 \\times 10^8 \\text{ m/s}",
+   "after": "v_{\\mathrm{field}} \\approx c = 3 \\times 10^8 \\text{ m/s}"
+  },
+  {
+   "id": "wc-phy12-ce-v3-031",
+   "words": [
+    "diff"
+   ],
+   "before": "R_{diff} = \\frac{\\Delta V}{\\Delta I} < 0",
+   "after": "R_{\\mathrm{diff}} = \\frac{\\Delta V}{\\Delta I} < 0"
+  },
+  {
+   "id": "wc-phy12-ce-v3-040",
+   "words": [
+    "pot"
+   ],
+   "before": "\\Delta U_{pot} = -I V \\Delta t < 0",
+   "after": "\\Delta U_{\\mathrm{pot}} = -I V \\Delta t < 0"
+  },
+  {
+   "id": "wc-phy12-ce-v3-044",
+   "words": [
+    "loss"
+   ],
+   "before": "P_{loss} \\propto I^2",
+   "after": "P_{\\mathrm{loss}} \\propto I^2"
+  },
+  {
+   "id": "wc-phy12-ce-v3-045",
+   "words": [
+    "eq"
+   ],
+   "before": "\\varepsilon_{eq} = \\sum \\varepsilon_i",
+   "after": "\\varepsilon_{\\mathrm{eq}} = \\sum \\varepsilon_i"
+  },
+  {
+   "id": "wc-phy12-ce-v3-046",
+   "words": [
+    "eq"
+   ],
+   "before": "r_{eq} = r_1 + r_2 + ... + r_n",
+   "after": "r_{\\mathrm{eq}} = r_1 + r_2 + ... + r_n"
+  },
+  {
+   "id": "wc-phy12-ce-v3-047",
+   "words": [
+    "eq",
+    "eq"
+   ],
+   "before": "\\varepsilon_{eq} = \\varepsilon, \\, r_{eq} = r/n",
+   "after": "\\varepsilon_{\\mathrm{eq}} = \\varepsilon, \\, r_{\\mathrm{eq}} = r/n"
+  },
+  {
+   "id": "wc-phy12-ce-v3-048",
+   "words": [
+    "eq",
+    "eq"
+   ],
+   "before": "\\frac{\\varepsilon_{eq}}{r_{eq}} = \\sum \\frac{\\varepsilon_i}{r_i}",
+   "after": "\\frac{\\varepsilon_{\\mathrm{eq}}}{r_{\\mathrm{eq}}} = \\sum \\frac{\\varepsilon_i}{r_i}"
+  },
+  {
+   "id": "wc-phy12-ce-v3-049",
+   "words": [
+    "eq",
+    "eq"
+   ],
+   "before": "\\frac{\\varepsilon_{eq}}{r_{eq}} = \\frac{\\varepsilon_1}{r_1} - \\frac{\\varepsilon_2}{r_2}",
+   "after": "\\frac{\\varepsilon_{\\mathrm{eq}}}{r_{\\mathrm{eq}}} = \\frac{\\varepsilon_1}{r_1} - \\frac{\\varepsilon_2}{r_2}"
+  },
+  {
+   "id": "wc-phy12-ce-v3-050",
+   "words": [
+    "out"
+   ],
+   "before": "\\sum I_{in} = \\sum I_{out}",
+   "after": "\\sum I_{in} = \\sum I_{\\mathrm{out}}"
+  },
+  {
+   "id": "wc-phy12-ce-v3-063",
+   "words": [
+    "wire"
+   ],
+   "before": "R_{wire} = \\rho \\frac{l}{A} \\propto l",
+   "after": "R_{\\mathrm{wire}} = \\rho \\frac{l}{A} \\propto l"
+  },
+  {
+   "id": "wc-phy12-ce-v3-065",
+   "words": [
+    "avg"
+   ],
+   "before": "R_{avg} = \\frac{R_1 + R_2}{2}",
+   "after": "R_{\\mathrm{avg}} = \\frac{R_1 + R_2}{2}"
+  },
+  {
+   "id": "wc-phy12-ce-v3-082",
+   "words": [
+    "max"
+   ],
+   "before": "I_{max} = \\frac{\\varepsilon}{r}",
+   "after": "I_{\\mathrm{max}} = \\frac{\\varepsilon}{r}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-049",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{\\text{Total Path Length}}{\\Delta t}",
+   "after": "v_{\\mathrm{avg}} = \\frac{\\text{Total Path Length}}{\\Delta t}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-050",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{v_1 + v_2}{2} \\text{ (for } t_1=t_2\\text{)}",
+   "after": "v_{\\mathrm{avg}} = \\frac{v_1 + v_2}{2} \\text{ (for } t_1=t_2\\text{)}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-051",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{2v_1 v_2}{v_1 + v_2}",
+   "after": "v_{\\mathrm{avg}} = \\frac{2v_1 v_2}{v_1 + v_2}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-052",
+   "words": [
+    "avg",
+    "avg"
+   ],
+   "before": "v_{avg} \\ge |\\vec{v}_{avg}|",
+   "after": "v_{\\mathrm{avg}} \\ge |\\vec{v}_{\\mathrm{avg}}|"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-056",
+   "words": [
+    "rel"
+   ],
+   "before": "v_{rel} = |v_A| + |v_B|",
+   "after": "v_{\\mathrm{rel}} = |v_A| + |v_B|"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-057",
+   "words": [
+    "rel"
+   ],
+   "before": "v_{rel} = |v_A - v_B|",
+   "after": "v_{\\mathrm{rel}} = |v_A - v_B|"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-059",
+   "words": [
+    "rel",
+    "rel",
+    "rel"
+   ],
+   "before": "s_{rel} = u_{rel}t + \\frac{1}{2}a_{rel}t^2",
+   "after": "s_{\\mathrm{rel}} = u_{\\mathrm{rel}}t + \\frac{1}{2}a_{\\mathrm{rel}}t^2"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-060",
+   "words": [
+    "initial",
+    "rel"
+   ],
+   "before": "t = \\frac{x_{initial}}{v_{rel}}",
+   "after": "t = \\frac{x_{\\mathrm{initial}}}{v_{\\mathrm{rel}}}"
+  },
+  {
+   "id": "wc-phy11-miasl-v3-061",
+   "words": [
+    "rel"
+   ],
+   "before": "s_{rel} = L_1 + L_2",
+   "after": "s_{\\mathrm{rel}} = L_1 + L_2"
+  },
+  {
+   "id": "wc-phy11-miap-v3-006",
+   "words": [
+    "initial",
+    "shifted"
+   ],
+   "before": "\\vec{A}_{initial} = \\vec{A}_{shifted}",
+   "after": "\\vec{A}_{\\mathrm{initial}} = \\vec{A}_{\\mathrm{shifted}}"
+  },
+  {
+   "id": "wc-phy11-miap-v3-026",
+   "words": [
+    "avg"
+   ],
+   "before": "\\vec{v}_{avg} = \\frac{\\Delta\\vec{r}}{\\Delta t}",
+   "after": "\\vec{v}_{\\mathrm{avg}} = \\frac{\\Delta\\vec{r}}{\\Delta t}"
+  },
+  {
+   "id": "wc-phy11-miap-v3-036",
+   "words": [
+    "min"
+   ],
+   "before": "v_{min} = v_0 \\cos\\theta",
+   "after": "v_{\\mathrm{min}} = v_0 \\cos\\theta"
+  },
+  {
+   "id": "wc-phy11-miap-v3-038",
+   "words": [
+    "impact"
+   ],
+   "before": "|\\vec{v}_{impact}| = v_0",
+   "after": "|\\vec{v}_{\\mathrm{impact}}| = v_0"
+  },
+  {
+   "id": "wc-phy11-miap-v3-046",
+   "words": [
+    "total"
+   ],
+   "before": "S_{total} = S_1 + S_2",
+   "after": "S_{\\mathrm{total}} = S_1 + S_2"
+  },
+  {
+   "id": "wc-phy11-miap-v3-057",
+   "words": [
+    "max"
+   ],
+   "before": "R_{max} = A + B",
+   "after": "R_{\\mathrm{max}} = A + B"
+  },
+  {
+   "id": "wc-phy11-miap-v3-058",
+   "words": [
+    "min"
+   ],
+   "before": "R_{min} = |A - B|",
+   "after": "R_{\\mathrm{min}} = |A - B|"
+  },
+  {
+   "id": "wc-phy11-weap-v3-010",
+   "words": [
+    "net"
+   ],
+   "before": "W_{net} = \\Delta K",
+   "after": "W_{\\mathrm{net}} = \\Delta K"
+  },
+  {
+   "id": "wc-phy11-weap-v3-030",
+   "words": [
+    "top"
+   ],
+   "before": "v_{top} \\ge \\sqrt{gL}",
+   "after": "v_{\\mathrm{top}} \\ge \\sqrt{gL}"
+  },
+  {
+   "id": "wc-phy11-weap-v3-031",
+   "words": [
+    "min"
+   ],
+   "before": "v_{min} = \\sqrt{5gL}",
+   "after": "v_{\\mathrm{min}} = \\sqrt{5gL}"
+  },
+  {
+   "id": "wc-phy11-weap-v3-035",
+   "words": [
+    "ext"
+   ],
+   "before": "W_{ext} = \\frac{1}{2} k x^2",
+   "after": "W_{\\mathrm{ext}} = \\frac{1}{2} k x^2"
+  },
+  {
+   "id": "wc-phy11-weap-v3-038",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = E = \\frac{1}{2}m v_m^2",
+   "after": "K_{\\mathrm{max}} = E = \\frac{1}{2}m v_m^2"
+  },
+  {
+   "id": "wc-phy11-weap-v3-049",
+   "words": [
+    "avg"
+   ],
+   "before": "P_{avg} = \\frac{W}{t} = \\frac{mgh}{t}",
+   "after": "P_{\\mathrm{avg}} = \\frac{W}{t} = \\frac{mgh}{t}"
+  },
+  {
+   "id": "wc-phy11-weap-v3-050",
+   "words": [
+    "output",
+    "input"
+   ],
+   "before": "\\eta = \\frac{P_{output}}{P_{input}} \\times 100\\%",
+   "after": "\\eta = \\frac{P_{\\mathrm{output}}}{P_{\\mathrm{input}}} \\times 100\\%"
+  },
+  {
+   "id": "wc-phy11-weap-v3-064",
+   "words": [
+    "deformation"
+   ],
+   "before": "K_i = K_{at\\,max\\,comp} + U_{deformation}",
+   "after": "K_i = K_{at\\,max\\,comp} + U_{\\mathrm{deformation}}"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-008",
+   "words": [
+    "geometric"
+   ],
+   "before": "\\vec{R}_{CM} = \\vec{R}_{geometric}",
+   "after": "\\vec{R}_{CM} = \\vec{R}_{\\mathrm{geometric}}"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-013",
+   "words": [
+    "new",
+    "orig",
+    "hole"
+   ],
+   "before": "\\vec{R}_{new} = \\frac{M \\vec{R}_{orig} - m \\vec{r}_{hole}}{M - m}",
+   "after": "\\vec{R}_{\\mathrm{new}} = \\frac{M \\vec{R}_{\\mathrm{orig}} - m \\vec{r}_{\\mathrm{hole}}}{M - m}"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-027",
+   "words": [
+    "ext"
+   ],
+   "before": "\\vec{\\tau}_{ext} = \\frac{d\\vec{L}}{dt}",
+   "after": "\\vec{\\tau}_{\\mathrm{ext}} = \\frac{d\\vec{L}}{dt}"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-028",
+   "words": [
+    "ext"
+   ],
+   "before": "\\vec{\\tau}_{ext} = \\frac{d\\vec{L}}{dt}",
+   "after": "\\vec{\\tau}_{\\mathrm{ext}} = \\frac{d\\vec{L}}{dt}"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-029",
+   "words": [
+    "ext"
+   ],
+   "before": "\\vec{L} = \\text{constant if } \\vec{\\tau}_{ext} = 0",
+   "after": "\\vec{L} = \\text{constant if } \\vec{\\tau}_{\\mathrm{ext}} = 0"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-042",
+   "words": [
+    "pivot"
+   ],
+   "before": "\\vec{\\tau}_{pivot} = \\vec{r}_{CG} \\times M\\vec{g} = 0",
+   "after": "\\vec{\\tau}_{\\mathrm{pivot}} = \\vec{r}_{CG} \\times M\\vec{g} = 0"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-047",
+   "words": [
+    "axis"
+   ],
+   "before": "\\tau_{axis} = r_{\\perp} F_{\\perp}",
+   "after": "\\tau_{\\mathrm{axis}} = r_{\\perp} F_{\\perp}"
+  },
+  {
+   "id": "wc-phy11-g-v3-003",
+   "words": [
+    "net"
+   ],
+   "before": "F_{net} = \\sum \\vec{F}_i",
+   "after": "F_{\\mathrm{net}} = \\sum \\vec{F}_i"
+  },
+  {
+   "id": "wc-phy11-g-v3-016",
+   "words": [
+    "max"
+   ],
+   "before": "g_{max} = \\frac{G M_E}{R_E^2}",
+   "after": "g_{\\mathrm{max}} = \\frac{G M_E}{R_E^2}"
+  },
+  {
+   "id": "wc-phy11-weap-v3-068",
+   "words": [
+    "net"
+   ],
+   "before": "W_{net} = \\Delta K",
+   "after": "W_{\\mathrm{net}} = \\Delta K"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-062",
+   "words": [
+    "ext"
+   ],
+   "before": "M\\vec{A} = \\vec{F}_{ext}",
+   "after": "M\\vec{A} = \\vec{F}_{\\mathrm{ext}}"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-063",
+   "words": [
+    "int"
+   ],
+   "before": "\\sum \\vec{F}_{int} = 0",
+   "after": "\\sum \\vec{F}_{\\mathrm{int}} = 0"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-013",
+   "words": [
+    "hydraulic",
+    "applied"
+   ],
+   "before": "\\sigma_{hydraulic} = P_{applied}",
+   "after": "\\sigma_{\\mathrm{hydraulic}} = P_{\\mathrm{applied}}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-019",
+   "words": [
+    "yield"
+   ],
+   "before": "\\sigma_y = \\frac{F_{yield}}{A}",
+   "after": "\\sigma_y = \\frac{F_{\\mathrm{yield}}}{A}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-020",
+   "words": [
+    "max"
+   ],
+   "before": "\\sigma_u = \\frac{F_{max}}{A_0}",
+   "after": "\\sigma_u = \\frac{F_{\\mathrm{max}}}{A_0}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-025",
+   "words": [
+    "solid",
+    "liquid",
+    "gas"
+   ],
+   "before": "B_{solid} > B_{liquid} \\gg B_{gas}",
+   "after": "B_{\\mathrm{solid}} > B_{\\mathrm{liquid}} \\gg B_{\\mathrm{gas}}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-026",
+   "words": [
+    "lat"
+   ],
+   "before": "\\epsilon_{lat} = \\frac{\\Delta d}{d}",
+   "after": "\\epsilon_{\\mathrm{lat}} = \\frac{\\Delta d}{d}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-042",
+   "words": [
+    "total",
+    "elastic",
+    "plastic"
+   ],
+   "before": "\\epsilon_{total} = \\epsilon_{elastic} + \\epsilon_{plastic}",
+   "after": "\\epsilon_{\\mathrm{total}} = \\epsilon_{\\mathrm{elastic}} + \\epsilon_{\\mathrm{plastic}}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-044",
+   "words": [
+    "plastic"
+   ],
+   "before": "\\epsilon_{plastic} \\approx 0",
+   "after": "\\epsilon_{\\mathrm{plastic}} \\approx 0"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-051",
+   "words": [
+    "tension"
+   ],
+   "before": "\\sigma_1 A_1 = \\sigma_2 A_2 = F_{tension}",
+   "after": "\\sigma_1 A_1 = \\sigma_2 A_2 = F_{\\mathrm{tension}}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-056",
+   "words": [
+    "actual"
+   ],
+   "before": "\\text{Safety Factor} \\approx \\frac{\\sigma_y}{\\sigma_{actual}}",
+   "after": "\\text{Safety Factor} \\approx \\frac{\\sigma_y}{\\sigma_{\\mathrm{actual}}}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-060",
+   "words": [
+    "min"
+   ],
+   "before": "A_{min} = \\frac{Mg}{\\sigma_y}",
+   "after": "A_{\\mathrm{min}} = \\frac{Mg}{\\sigma_y}"
+  },
+  {
+   "id": "wc-phy11-mpos-v3-061",
+   "words": [
+    "max"
+   ],
+   "before": "\\sigma_{max} < \\sigma_y",
+   "after": "\\sigma_{\\mathrm{max}} < \\sigma_y"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-069",
+   "words": [
+    "ext"
+   ],
+   "before": "\\vec{F}_{ext} = 0 \\implies \\vec{P} = \\text{constant}",
+   "after": "\\vec{F}_{\\mathrm{ext}} = 0 \\implies \\vec{P} = \\text{constant}"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-070",
+   "words": [
+    "ext"
+   ],
+   "before": "(F_{ext})_x = 0 \\implies P_x = \\text{constant}",
+   "after": "(F_{\\mathrm{ext}})_x = 0 \\implies P_x = \\text{constant}"
+  },
+  {
+   "id": "wc-phy11-mpof-v3-020",
+   "words": [
+    "applied"
+   ],
+   "before": "\\Delta P_{applied} = \\text{constant}",
+   "after": "\\Delta P_{\\mathrm{applied}} = \\text{constant}"
+  },
+  {
+   "id": "wc-phy11-mpof-v3-027",
+   "words": [
+    "axis"
+   ],
+   "before": "P(r) = P_{axis} + \\frac{1}{2} \\rho \\omega^2 r^2",
+   "after": "P(r) = P_{\\mathrm{axis}} + \\frac{1}{2} \\rho \\omega^2 r^2"
+  },
+  {
+   "id": "wc-phy11-mpof-v3-037",
+   "words": [
+    "net"
+   ],
+   "before": "W_{net} = \\Delta K + \\Delta U",
+   "after": "W_{\\mathrm{net}} = \\Delta K + \\Delta U"
+  },
+  {
+   "id": "wc-phy11-mpof-v3-052",
+   "words": [
+    "fluid",
+    "surface"
+   ],
+   "before": "v_{fluid} = v_{surface}",
+   "after": "v_{\\mathrm{fluid}} = v_{\\mathrm{surface}}"
+  },
+  {
+   "id": "wc-phy11-mpof-v3-058",
+   "words": [
+    "net"
+   ],
+   "before": "F_{net} = F_v + F_b - mg = 0",
+   "after": "F_{\\mathrm{net}} = F_v + F_b - mg = 0"
+  },
+  {
+   "id": "wc-phy11-tpom-v3-026",
+   "words": [
+    "lost",
+    "gained"
+   ],
+   "before": "\\sum Q_{lost} = \\sum Q_{gained}",
+   "after": "\\sum Q_{\\mathrm{lost}} = \\sum Q_{\\mathrm{gained}}"
+  },
+  {
+   "id": "wc-phy11-tpom-v3-027",
+   "words": [
+    "total"
+   ],
+   "before": "Q_{total} = (m_w s_w + m_c s_c) \\Delta T",
+   "after": "Q_{\\mathrm{total}} = (m_w s_w + m_c s_c) \\Delta T"
+  },
+  {
+   "id": "wc-phy11-tpom-v3-050",
+   "words": [
+    "total"
+   ],
+   "before": "H_{total} = H_1 + H_2",
+   "after": "H_{\\mathrm{total}} = H_1 + H_2"
+  },
+  {
+   "id": "wc-phy11-t-v3-040",
+   "words": [
+    "total"
+   ],
+   "before": "V_{total} = \\sum V_i",
+   "after": "V_{\\mathrm{total}} = \\sum V_i"
+  },
+  {
+   "id": "wc-phy11-t-v3-049",
+   "words": [
+    "net",
+    "net"
+   ],
+   "before": "\\oint dU = 0 \\implies Q_{net} = W_{net}",
+   "after": "\\oint dU = 0 \\implies Q_{\\mathrm{net}} = W_{\\mathrm{net}}"
+  },
+  {
+   "id": "wc-phy11-t-v3-058",
+   "words": [
+    "lost"
+   ],
+   "before": "W_{lost} = \\int \\vec{f} \\cdot d\\vec{s}",
+   "after": "W_{\\mathrm{lost}} = \\int \\vec{f} \\cdot d\\vec{s}"
+  },
+  {
+   "id": "wc-phy11-t-v3-060",
+   "words": [
+    "rev"
+   ],
+   "before": "\\eta_{rev} = 1 - \\frac{T_2}{T_1}",
+   "after": "\\eta_{\\mathrm{rev}} = 1 - \\frac{T_2}{T_1}"
+  },
+  {
+   "id": "wc-phy11-kt-v3-009",
+   "words": [
+    "net"
+   ],
+   "before": "F_{net} = 0 \\text{ at equilibrium separation } r_0",
+   "after": "F_{\\mathrm{net}} = 0 \\text{ at equilibrium separation } r_0"
+  },
+  {
+   "id": "wc-phy11-kt-v3-025",
+   "words": [
+    "mole"
+   ],
+   "before": "V_{mole} \\approx 22.4 \\text{ L at S.T.P.}",
+   "after": "V_{\\mathrm{mole}} \\approx 22.4 \\text{ L at S.T.P.}"
+  },
+  {
+   "id": "wc-phy11-kt-v3-033",
+   "words": [
+    "rms"
+   ],
+   "before": "v_{rms} = \\sqrt{\\frac{3P}{\\rho}} = \\sqrt{\\langle v^2 \\rangle}",
+   "after": "v_{\\mathrm{rms}} = \\sqrt{\\frac{3P}{\\rho}} = \\sqrt{\\langle v^2 \\rangle}"
+  },
+  {
+   "id": "wc-phy11-kt-v3-040",
+   "words": [
+    "rms"
+   ],
+   "before": "v_{rms} = \\sqrt{\\frac{3k_B T}{m}} = \\sqrt{\\frac{3RT}{M}}",
+   "after": "v_{\\mathrm{rms}} = \\sqrt{\\frac{3k_B T}{m}} = \\sqrt{\\frac{3RT}{M}}"
+  },
+  {
+   "id": "wc-phy11-kt-v3-043",
+   "words": [
+    "trans",
+    "rot",
+    "vib"
+   ],
+   "before": "f = f_{trans} + f_{rot} + 2f_{vib}",
+   "after": "f = f_{\\mathrm{trans}} + f_{\\mathrm{rot}} + 2f_{\\mathrm{vib}}"
+  },
+  {
+   "id": "wc-phy11-kt-v3-048",
+   "words": [
+    "vib"
+   ],
+   "before": "\\bar{\\epsilon}_{vib} = 2 \\times \\frac{1}{2} k_B T = k_B T",
+   "after": "\\bar{\\epsilon}_{\\mathrm{vib}} = 2 \\times \\frac{1}{2} k_B T = k_B T"
+  },
+  {
+   "id": "wc-phy11-kt-v3-059",
+   "words": [
+    "swept"
+   ],
+   "before": "V_{swept} = \\pi d^2 \\langle v \\rangle \\Delta t",
+   "after": "V_{\\mathrm{swept}} = \\pi d^2 \\langle v \\rangle \\Delta t"
+  },
+  {
+   "id": "wc-phy11-o-v3-003",
+   "words": [
+    "ext"
+   ],
+   "before": "\\sum \\vec{F}_{ext} = 0",
+   "after": "\\sum \\vec{F}_{\\mathrm{ext}} = 0"
+  },
+  {
+   "id": "wc-phy11-o-v3-018",
+   "words": [
+    "max"
+   ],
+   "before": "x_{max} = |A|",
+   "after": "x_{\\mathrm{max}} = |A|"
+  },
+  {
+   "id": "wc-phy11-o-v3-044",
+   "words": [
+    "max",
+    "max"
+   ],
+   "before": "v_{max} = \\omega A, \\, a_{max} = \\omega^2 A",
+   "after": "v_{\\mathrm{max}} = \\omega A, \\, a_{\\mathrm{max}} = \\omega^2 A"
+  },
+  {
+   "id": "wc-phy11-o-v3-052",
+   "words": [
+    "energy"
+   ],
+   "before": "T_{energy} = \\frac{T}{2}",
+   "after": "T_{\\mathrm{energy}} = \\frac{T}{2}"
+  },
+  {
+   "id": "wc-phy11-o-v3-055",
+   "words": [
+    "max"
+   ],
+   "before": "E = U_{max} = \\frac{1}{2} k A^2",
+   "after": "E = U_{\\mathrm{max}} = \\frac{1}{2} k A^2"
+  },
+  {
+   "id": "wc-phy11-tpom-v3-067",
+   "words": [
+    "net"
+   ],
+   "before": "T_1 = T_2 \\implies Q_{net} = 0",
+   "after": "T_1 = T_2 \\implies Q_{\\mathrm{net}} = 0"
+  },
+  {
+   "id": "wc-phy11-w-v3-013",
+   "words": [
+    "max"
+   ],
+   "before": "y_{max} = a > 0",
+   "after": "y_{\\mathrm{max}} = a > 0"
+  },
+  {
+   "id": "wc-phy11-w-v3-033",
+   "words": [
+    "net"
+   ],
+   "before": "y_{net} = [2a \\cos(\\phi/2)] \\sin(kx - \\omega t + \\phi/2)",
+   "after": "y_{\\mathrm{net}} = [2a \\cos(\\phi/2)] \\sin(kx - \\omega t + \\phi/2)"
+  },
+  {
+   "id": "wc-phy11-w-v3-035",
+   "words": [
+    "net"
+   ],
+   "before": "y_{net} = y_i + y_r = 0",
+   "after": "y_{\\mathrm{net}} = y_i + y_r = 0"
+  },
+  {
+   "id": "wc-phy11-w-v3-036",
+   "words": [
+    "max"
+   ],
+   "before": "y_{max} = 2a",
+   "after": "y_{\\mathrm{max}} = 2a"
+  },
+  {
+   "id": "wc-phy11-w-v3-037",
+   "words": [
+    "fixed",
+    "free"
+   ],
+   "before": "y_{fixed} = -f(x+vt), \\, y_{free} = f(x+vt)",
+   "after": "y_{\\mathrm{fixed}} = -f(x+vt), \\, y_{\\mathrm{free}} = f(x+vt)"
+  },
+  {
+   "id": "wc-phy11-w-v3-038",
+   "words": [
+    "incident",
+    "reflected",
+    "transmitted"
+   ],
+   "before": "E_{incident} = E_{reflected} + E_{transmitted}",
+   "after": "E_{\\mathrm{incident}} = E_{\\mathrm{reflected}} + E_{\\mathrm{transmitted}}"
+  },
+  {
+   "id": "wc-phy11-w-v3-041",
+   "words": [
+    "beat"
+   ],
+   "before": "\\nu_{beat} = |\\nu_1 - \\nu_2|",
+   "after": "\\nu_{\\mathrm{beat}} = |\\nu_1 - \\nu_2|"
+  },
+  {
+   "id": "wc-phy11-w-v3-045",
+   "words": [
+    "max"
+   ],
+   "before": "I_{max} \\propto (a_1 + a_2)^2",
+   "after": "I_{\\mathrm{max}} \\propto (a_1 + a_2)^2"
+  },
+  {
+   "id": "wc-phy11-w-v3-046",
+   "words": [
+    "min"
+   ],
+   "before": "I_{min} \\propto (a_1 - a_2)^2",
+   "after": "I_{\\mathrm{min}} \\propto (a_1 - a_2)^2"
+  },
+  {
+   "id": "wc-phy11-w-v3-047",
+   "words": [
+    "beat",
+    "instrument",
+    "ref"
+   ],
+   "before": "\\nu_{beat} = 0 \\implies \\nu_{instrument} = \\nu_{ref}",
+   "after": "\\nu_{\\mathrm{beat}} = 0 \\implies \\nu_{\\mathrm{instrument}} = \\nu_{\\mathrm{ref}}"
+  },
+  {
+   "id": "wc-phy11-w-v3-049",
+   "words": [
+    "beat",
+    "high",
+    "low"
+   ],
+   "before": "\\nu_{beat} = \\nu_{high} - \\nu_{low}",
+   "after": "\\nu_{\\mathrm{beat}} = \\nu_{\\mathrm{high}} - \\nu_{\\mathrm{low}}"
+  },
+  {
+   "id": "wc-phy11-w-v3-052",
+   "words": [
+    "beat",
+    "high",
+    "low"
+   ],
+   "before": "\\nu_{beat} = \\nu_{high} - \\nu_{low}",
+   "after": "\\nu_{\\mathrm{beat}} = \\nu_{\\mathrm{high}} - \\nu_{\\mathrm{low}}"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-010",
+   "words": [
+    "total"
+   ],
+   "before": "Q_{total} = \\sum_{i=1}^{n} q_i",
+   "after": "Q_{\\mathrm{total}} = \\sum_{i=1}^{n} q_i"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-011",
+   "words": [
+    "isolated"
+   ],
+   "before": "\\Delta Q_{isolated} = 0",
+   "after": "\\Delta Q_{\\mathrm{isolated}} = 0"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-013",
+   "words": [
+    "macro"
+   ],
+   "before": "n = \\frac{q_{macro}}{e} \\gg 1",
+   "after": "n = \\frac{q_{\\mathrm{macro}}}{e} \\gg 1"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-021",
+   "words": [
+    "final"
+   ],
+   "before": "q_{final} = \\frac{q_1 + q_2}{2}",
+   "after": "q_{\\mathrm{final}} = \\frac{q_1 + q_2}{2}"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-024",
+   "words": [
+    "net"
+   ],
+   "before": "F_{net} = \\sqrt{F_1^2 + F_2^2 + 2F_1 F_2 \\cos\\theta}",
+   "after": "F_{\\mathrm{net}} = \\sqrt{F_1^2 + F_2^2 + 2F_1 F_2 \\cos\\theta}"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-033",
+   "words": [
+    "net"
+   ],
+   "before": "\\vec{E}_{net} = \\sum_{i=1}^{n} \\vec{E}_i",
+   "after": "\\vec{E}_{\\mathrm{net}} = \\sum_{i=1}^{n} \\vec{E}_i"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-044",
+   "words": [
+    "net"
+   ],
+   "before": "q_{net} = +q + (-q) = 0",
+   "after": "q_{\\mathrm{net}} = +q + (-q) = 0"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-046",
+   "words": [
+    "axial"
+   ],
+   "before": "E_{axial} = \\frac{2p}{4\\pi\\epsilon_0 r^3}",
+   "after": "E_{\\mathrm{axial}} = \\frac{2p}{4\\pi\\epsilon_0 r^3}"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-047",
+   "words": [
+    "eq"
+   ],
+   "before": "E_{eq} = -\\frac{p}{4\\pi\\epsilon_0 r^3}",
+   "after": "E_{\\mathrm{eq}} = -\\frac{p}{4\\pi\\epsilon_0 r^3}"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-049",
+   "words": [
+    "total"
+   ],
+   "before": "\\vec{p}_{total} = \\sum q_i \\vec{r}_i \\neq 0",
+   "after": "\\vec{p}_{\\mathrm{total}} = \\sum q_i \\vec{r}_i \\neq 0"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-050",
+   "words": [
+    "net"
+   ],
+   "before": "\\vec{F}_{net} = q\\vec{E} + (-q\\vec{E}) = 0",
+   "after": "\\vec{F}_{\\mathrm{net}} = q\\vec{E} + (-q\\vec{E}) = 0"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-056",
+   "words": [
+    "encl"
+   ],
+   "before": "\\oint_S \\vec{E} \\cdot \\hat{n} dS = \\frac{q_{encl}}{\\epsilon_0}",
+   "after": "\\oint_S \\vec{E} \\cdot \\hat{n} dS = \\frac{q_{\\mathrm{encl}}}{\\epsilon_0}"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-057",
+   "words": [
+    "total"
+   ],
+   "before": "\\Phi_{total} = \\text{constant for fixed } q",
+   "after": "\\Phi_{\\mathrm{total}} = \\text{constant for fixed } q"
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-058",
+   "words": [
+    "out"
+   ],
+   "before": "\\vec{E} = \\vec{E}_{in} + \\vec{E}_{out}",
+   "after": "\\vec{E} = \\vec{E}_{in} + \\vec{E}_{\\mathrm{out}}"
+  },
+  {
+   "id": "wc-phy12-mcam-v3-004",
+   "words": [
+    "net"
+   ],
+   "before": "\\vec{B}_{net} = \\sum \\vec{B}_i",
+   "after": "\\vec{B}_{\\mathrm{net}} = \\sum \\vec{B}_i"
+  },
+  {
+   "id": "wc-phy12-mcam-v3-008",
+   "words": [
+    "max"
+   ],
+   "before": "F_{max} = qvB \\text{ at } \\theta = 90^\\circ",
+   "after": "F_{\\mathrm{max}} = qvB \\text{ at } \\theta = 90^\\circ"
+  },
+  {
+   "id": "wc-phy12-mcam-v3-009",
+   "words": [
+    "max"
+   ],
+   "before": "F_{max} = qvB",
+   "after": "F_{\\mathrm{max}} = qvB"
+  },
+  {
+   "id": "wc-phy12-mcam-v3-043",
+   "words": [
+    "enc"
+   ],
+   "before": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{enc}",
+   "after": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{\\mathrm{enc}}"
+  },
+  {
+   "id": "wc-phy12-mcam-v3-051",
+   "words": [
+    "net"
+   ],
+   "before": "\\vec{F}_{net} = I \\oint d\\vec{l} \\times \\vec{B} = 0",
+   "after": "\\vec{F}_{\\mathrm{net}} = I \\oint d\\vec{l} \\times \\vec{B} = 0"
+  },
+  {
+   "id": "wc-phy12-mcam-v3-065",
+   "words": [
+    "mag"
+   ],
+   "before": "\\tau_{mag} = NIAB",
+   "after": "\\tau_{\\mathrm{mag}} = NIAB"
+  },
+  {
+   "id": "wc-phy11-w-v3-058",
+   "words": [
+    "avg"
+   ],
+   "before": "\\nu_{avg} = \\frac{\\nu_1 + \\nu_2}{2}",
+   "after": "\\nu_{\\mathrm{avg}} = \\frac{\\nu_1 + \\nu_2}{2}"
+  },
+  {
+   "id": "wc-phy11-w-v3-059",
+   "words": [
+    "beat"
+   ],
+   "before": "\\nu_{beat} = |\\nu_1 - \\nu_2|",
+   "after": "\\nu_{\\mathrm{beat}} = |\\nu_1 - \\nu_2|"
+  },
+  {
+   "id": "wc-phy12-mam-v3-020",
+   "words": [
+    "max"
+   ],
+   "before": "U_{max} = +mB \\text{ at } \\theta = 180^\\circ",
+   "after": "U_{\\mathrm{max}} = +mB \\text{ at } \\theta = 180^\\circ"
+  },
+  {
+   "id": "wc-phy12-mam-v3-034",
+   "words": [
+    "magnet"
+   ],
+   "before": "B_{magnet} = B_H",
+   "after": "B_{\\mathrm{magnet}} = B_H"
+  },
+  {
+   "id": "wc-phy12-mam-v3-036",
+   "words": [
+    "net",
+    "ext"
+   ],
+   "before": "\\vec{\\tau}_{net} = \\vec{m} \\times \\vec{B}_{ext}",
+   "after": "\\vec{\\tau}_{\\mathrm{net}} = \\vec{m} \\times \\vec{B}_{\\mathrm{ext}}"
+  },
+  {
+   "id": "wc-phy12-mam-v3-046",
+   "words": [
+    "enclosed"
+   ],
+   "before": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{enclosed}",
+   "after": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{\\mathrm{enclosed}}"
+  },
+  {
+   "id": "wc-phy12-mam-v3-048",
+   "words": [
+    "net"
+   ],
+   "before": "\\vec{M} = \\frac{\\vec{m}_{net}}{V}",
+   "after": "\\vec{M} = \\frac{\\vec{m}_{\\mathrm{net}}}{V}"
+  },
+  {
+   "id": "wc-phy12-mam-v3-056",
+   "words": [
+    "out"
+   ],
+   "before": "B_{in} < B_{out} \\implies \\mu_r < 1",
+   "after": "B_{in} < B_{\\mathrm{out}} \\implies \\mu_r < 1"
+  },
+  {
+   "id": "wc-phy12-mam-v3-057",
+   "words": [
+    "induced",
+    "ext"
+   ],
+   "before": "\\vec{M}_{induced} \\propto -\\vec{B}_{ext}",
+   "after": "\\vec{M}_{\\mathrm{induced}} \\propto -\\vec{B}_{\\mathrm{ext}}"
+  },
+  {
+   "id": "wc-phy12-mam-v3-060",
+   "words": [
+    "out"
+   ],
+   "before": "B_{in} > B_{out} \\implies \\mu_r > 1",
+   "after": "B_{in} > B_{\\mathrm{out}} \\implies \\mu_r > 1"
+  },
+  {
+   "id": "wc-phy12-mam-v3-064",
+   "words": [
+    "max"
+   ],
+   "before": "M = M_{max} \\text{ (at saturation)}",
+   "after": "M = M_{\\mathrm{max}} \\text{ (at saturation)}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-001",
+   "words": [
+    "ext"
+   ],
+   "before": "V = \\frac{W_{ext}}{q}",
+   "after": "V = \\frac{W_{\\mathrm{ext}}}{q}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-016",
+   "words": [
+    "final",
+    "initial"
+   ],
+   "before": "\\Delta U = q(V_{final} - V_{initial})",
+   "after": "\\Delta U = q(V_{\\mathrm{final}} - V_{\\mathrm{initial}})"
+  },
+  {
+   "id": "wc-phy12-epac-v3-022",
+   "words": [
+    "sign"
+   ],
+   "before": "U_{sign} \\propto q_1 q_2",
+   "after": "U_{\\mathrm{sign}} \\propto q_1 q_2"
+  },
+  {
+   "id": "wc-phy12-epac-v3-025",
+   "words": [
+    "sides",
+    "diagonals"
+   ],
+   "before": "U = \\sum U_{sides} + \\sum U_{diagonals}",
+   "after": "U = \\sum U_{\\mathrm{sides}} + \\sum U_{\\mathrm{diagonals}}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-026",
+   "words": [
+    "extra",
+    "system"
+   ],
+   "before": "W_{extra} = q_0 \\cdot V_{system}",
+   "after": "W_{\\mathrm{extra}} = q_0 \\cdot V_{\\mathrm{system}}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-032",
+   "words": [
+    "mutual"
+   ],
+   "before": "U_{mutual} = \\frac{1}{4 \\pi \\epsilon_0} \\frac{q_1 q_2}{r_{12}}",
+   "after": "U_{\\mathrm{mutual}} = \\frac{1}{4 \\pi \\epsilon_0} \\frac{q_1 q_2}{r_{12}}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-036",
+   "words": [
+    "min"
+   ],
+   "before": "U_{min} = -pE \\text{ at } \\theta = 0^\\circ",
+   "after": "U_{\\mathrm{min}} = -pE \\text{ at } \\theta = 0^\\circ"
+  },
+  {
+   "id": "wc-phy12-epac-v3-038",
+   "words": [
+    "inside"
+   ],
+   "before": "\\vec{E}_{inside} = 0",
+   "after": "\\vec{E}_{\\mathrm{inside}} = 0"
+  },
+  {
+   "id": "wc-phy12-epac-v3-040",
+   "words": [
+    "enclosed"
+   ],
+   "before": "q_{enclosed} = \\epsilon_0 \\oint \\vec{E} \\cdot d\\vec{A} = 0",
+   "after": "q_{\\mathrm{enclosed}} = \\epsilon_0 \\oint \\vec{E} \\cdot d\\vec{A} = 0"
+  },
+  {
+   "id": "wc-phy12-epac-v3-043",
+   "words": [
+    "encl"
+   ],
+   "before": "\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{q_{encl}}{\\epsilon_0}",
+   "after": "\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{q_{\\mathrm{encl}}}{\\epsilon_0}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-049",
+   "words": [
+    "induced"
+   ],
+   "before": "\\vec{p}_{induced} = \\alpha \\vec{E}",
+   "after": "\\vec{p}_{\\mathrm{induced}} = \\alpha \\vec{E}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-057",
+   "words": [
+    "max"
+   ],
+   "before": "E_{max} = \\text{Dielectric Strength}",
+   "after": "E_{\\mathrm{max}} = \\text{Dielectric Strength}"
+  },
+  {
+   "id": "wc-phy12-epac-v3-058",
+   "words": [
+    "max",
+    "breakdown"
+   ],
+   "before": "Q_{max} = C V_{breakdown}",
+   "after": "Q_{\\mathrm{max}} = C V_{\\mathrm{breakdown}}"
+  },
+  {
+   "id": "wc-phy12-ei-v3-013",
+   "words": [
+    "repulsive"
+   ],
+   "before": "F_{repulsive} \\propto -v",
+   "after": "F_{\\mathrm{repulsive}} \\propto -v"
+  },
+  {
+   "id": "wc-phy12-ei-v3-014",
+   "words": [
+    "terminal"
+   ],
+   "before": "V_{terminal} = \\int (\\vec{v} \\times \\vec{B}) \\cdot d\\vec{l}",
+   "after": "V_{\\mathrm{terminal}} = \\int (\\vec{v} \\times \\vec{B}) \\cdot d\\vec{l}"
+  },
+  {
+   "id": "wc-phy12-ei-v3-016",
+   "words": [
+    "ext"
+   ],
+   "before": "P = I^2 R = F_{ext} v",
+   "after": "P = I^2 R = F_{\\mathrm{ext}} v"
+  },
+  {
+   "id": "wc-phy12-ei-v3-060",
+   "words": [
+    "steady"
+   ],
+   "before": "\\frac{d\\Phi_{steady}}{dt} = 0 \\implies \\epsilon = 0",
+   "after": "\\frac{d\\Phi_{\\mathrm{steady}}}{dt} = 0 \\implies \\epsilon = 0"
+  },
+  {
+   "id": "wc-phy12-ei-v3-062",
+   "words": [
+    "avg"
+   ],
+   "before": "\\epsilon_{avg} = -\\frac{\\Delta \\Phi}{\\Delta t}",
+   "after": "\\epsilon_{\\mathrm{avg}} = -\\frac{\\Delta \\Phi}{\\Delta t}"
+  },
+  {
+   "id": "wc-phy12-ac-v3-028",
+   "words": [
+    "avg"
+   ],
+   "before": "P_{avg} = 0",
+   "after": "P_{\\mathrm{avg}} = 0"
+  },
+  {
+   "id": "wc-phy12-ac-v3-029",
+   "words": [
+    "rms",
+    "rms"
+   ],
+   "before": "I_{rms} = V_{rms} \\omega C",
+   "after": "I_{\\mathrm{rms}} = V_{\\mathrm{rms}} \\omega C"
+  },
+  {
+   "id": "wc-phy12-ac-v3-045",
+   "words": [
+    "min"
+   ],
+   "before": "Z_{min} = R \\text{ and } \\phi = 0",
+   "after": "Z_{\\mathrm{min}} = R \\text{ and } \\phi = 0"
+  },
+  {
+   "id": "wc-phy12-ac-v3-062",
+   "words": [
+    "wattless"
+   ],
+   "before": "I_{wattless} = I \\sin \\phi",
+   "after": "I_{\\mathrm{wattless}} = I \\sin \\phi"
+  },
+  {
+   "id": "wc-phy12-ac-v3-063",
+   "words": [
+    "active",
+    "rms"
+   ],
+   "before": "I_{active} = I_{rms} \\cos \\phi",
+   "after": "I_{\\mathrm{active}} = I_{\\mathrm{rms}} \\cos \\phi"
+  },
+  {
+   "id": "wc-phy12-ac-v3-064",
+   "words": [
+    "max",
+    "rms",
+    "rms",
+    "rms"
+   ],
+   "before": "P_{max} = V_{rms} I_{rms} = \\frac{V^2_{rms}}{R}",
+   "after": "P_{\\mathrm{max}} = V_{\\mathrm{rms}} I_{\\mathrm{rms}} = \\frac{V^2_{\\mathrm{rms}}}{R}"
+  },
+  {
+   "id": "wc-phy12-ac-v3-065",
+   "words": [
+    "avg"
+   ],
+   "before": "P_{avg} = I^2 R",
+   "after": "P_{\\mathrm{avg}} = I^2 R"
+  },
+  {
+   "id": "wc-phy12-ac-v3-067",
+   "words": [
+    "loss",
+    "line"
+   ],
+   "before": "P_{loss} = \\left( \\frac{P}{V \\cos \\phi} \\right)^2 R_{line}",
+   "after": "P_{\\mathrm{loss}} = \\left( \\frac{P}{V \\cos \\phi} \\right)^2 R_{\\mathrm{line}}"
+  },
+  {
+   "id": "wc-phy12-ac-v3-071",
+   "words": [
+    "total"
+   ],
+   "before": "U_E + U_B = U_{total}",
+   "after": "U_E + U_B = U_{\\mathrm{total}}"
+  },
+  {
+   "id": "wc-phy12-ac-v3-082",
+   "words": [
+    "out"
+   ],
+   "before": "P_{in} = P_{out} \\implies I_p V_p = I_s V_s",
+   "after": "P_{in} = P_{\\mathrm{out}} \\implies I_p V_p = I_s V_s"
+  },
+  {
+   "id": "wc-phy12-ew-v3-013",
+   "words": [
+    "enclosed"
+   ],
+   "before": "\\oint \\vec B \\cdot d\\vec l = \\mu_0 i_{enclosed}",
+   "after": "\\oint \\vec B \\cdot d\\vec l = \\mu_0 i_{\\mathrm{enclosed}}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-014",
+   "words": [
+    "total"
+   ],
+   "before": "i_{total} = i_c \\text{ (outside)} = i_d \\text{ (inside)}",
+   "after": "i_{\\mathrm{total}} = i_c \\text{ (outside)} = i_d \\text{ (inside)}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-024",
+   "words": [
+    "light"
+   ],
+   "before": "v_{EM} \\approx c_{light}",
+   "after": "v_{EM} \\approx c_{\\mathrm{light}}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-064",
+   "words": [
+    "boundary"
+   ],
+   "before": "f_{boundary} \\approx \\text{variable}",
+   "after": "f_{\\mathrm{boundary}} \\approx \\text{variable}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-071",
+   "words": [
+    "microwave",
+    "resonance"
+   ],
+   "before": "f_{microwave} \\approx f_{resonance}",
+   "after": "f_{\\mathrm{microwave}} \\approx f_{\\mathrm{resonance}}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-072",
+   "words": [
+    "visible"
+   ],
+   "before": "\\lambda_{IR} > \\lambda_{visible}",
+   "after": "\\lambda_{IR} > \\lambda_{\\mathrm{visible}}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-073",
+   "words": [
+    "molecule"
+   ],
+   "before": "\\Delta E_{molecule} = hf_{IR}",
+   "after": "\\Delta E_{\\mathrm{molecule}} = hf_{IR}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-074",
+   "words": [
+    "out"
+   ],
+   "before": "P_{in} = P_{out}",
+   "after": "P_{in} = P_{\\mathrm{out}}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-076",
+   "words": [
+    "insect",
+    "human",
+    "snake"
+   ],
+   "before": "\\lambda_{insect} < \\lambda_{human} < \\lambda_{snake}",
+   "after": "\\lambda_{\\mathrm{insect}} < \\lambda_{\\mathrm{human}} < \\lambda_{\\mathrm{snake}}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-077",
+   "words": [
+    "visible"
+   ],
+   "before": "E = hf > E_{visible}",
+   "after": "E = hf > E_{\\mathrm{visible}}"
+  },
+  {
+   "id": "wc-phy12-ew-v3-083",
+   "words": [
+    "gamma",
+    "X-ray"
+   ],
+   "before": "f_{gamma} > f_{X-ray}",
+   "after": "f_{\\mathrm{gamma}} > f_{\\text{X-ray}}"
+  },
+  {
+   "id": "wc-phy12-wo-v3-030",
+   "words": [
+    "avg"
+   ],
+   "before": "I_{avg} = I_1 + I_2",
+   "after": "I_{\\mathrm{avg}} = I_1 + I_2"
+  },
+  {
+   "id": "wc-phy12-wo-v3-032",
+   "words": [
+    "avg",
+    "max",
+    "min"
+   ],
+   "before": "I_{avg} = \\frac{I_{max} + I_{min}}{2} = 2I_0",
+   "after": "I_{\\mathrm{avg}} = \\frac{I_{\\mathrm{max}} + I_{\\mathrm{min}}}{2} = 2I_0"
+  },
+  {
+   "id": "wc-phy12-wo-v3-059",
+   "words": [
+    "transmitted"
+   ],
+   "before": "I = I_{transmitted} > 0",
+   "after": "I = I_{\\mathrm{transmitted}} > 0"
+  },
+  {
+   "id": "wc-phy12-wo-v3-064",
+   "words": [
+    "incident"
+   ],
+   "before": "I = \\frac{1}{2} I_{incident}",
+   "after": "I = \\frac{1}{2} I_{\\mathrm{incident}}"
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-020",
+   "words": [
+    "rarer",
+    "denser"
+   ],
+   "before": "\\sin i_c = n_{21} = n_{rarer}/n_{denser}",
+   "after": "\\sin i_c = n_{21} = n_{\\mathrm{rarer}}/n_{\\mathrm{denser}}"
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-028",
+   "words": [
+    "core",
+    "cladding"
+   ],
+   "before": "n_{core} > n_{cladding}",
+   "after": "n_{\\mathrm{core}} > n_{\\mathrm{cladding}}"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-004",
+   "words": [
+    "states"
+   ],
+   "before": "N_{states} = 8N",
+   "after": "N_{\\mathrm{states}} = 8N"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-012",
+   "words": [
+    "hole"
+   ],
+   "before": "q_{hole} = +e = 1.6 × 10⁻¹⁹ C",
+   "after": "q_{\\mathrm{hole}} = +e = 1.6 × 10⁻¹⁹ C"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-017",
+   "words": [
+    "dopant",
+    "host"
+   ],
+   "before": "N_{dopant} \\approx 10^{-6} N_{host}",
+   "after": "N_{\\mathrm{dopant}} \\approx 10^{-6} N_{\\mathrm{host}}"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-019",
+   "words": [
+    "ion"
+   ],
+   "before": "E_{ion} \\approx 0.01 \\text{ to } 0.05 \\text{ eV}",
+   "after": "E_{\\mathrm{ion}} \\approx 0.01 \\text{ to } 0.05 \\text{ eV}"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-028",
+   "words": [
+    "host"
+   ],
+   "before": "N_D = \\text{Doping Ratio} \\times N_{host}",
+   "after": "N_D = \\text{Doping Ratio} \\times N_{\\mathrm{host}}"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-036",
+   "words": [
+    "barrier"
+   ],
+   "before": "E_{barrier} = e V_0",
+   "after": "E_{\\mathrm{barrier}} = e V_0"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-044",
+   "words": [
+    "eff"
+   ],
+   "before": "V_{eff} = V_0 - V",
+   "after": "V_{\\mathrm{eff}} = V_0 - V"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-047",
+   "words": [
+    "threshold"
+   ],
+   "before": "V > V_{threshold}",
+   "after": "V > V_{\\mathrm{threshold}}"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-048",
+   "words": [
+    "total"
+   ],
+   "before": "V_{total} = V_0 + V",
+   "after": "V_{\\mathrm{total}} = V_0 + V"
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-058",
+   "words": [
+    "out",
+    "peak"
+   ],
+   "before": "V_{out} \\approx V_{peak}",
+   "after": "V_{\\mathrm{out}} \\approx V_{\\mathrm{peak}}"
+  },
+  {
+   "id": "wc-phy12-n-v3-006",
+   "words": [
+    "avg"
+   ],
+   "before": "M_{avg} = \\sum (f_i \\times m_i)",
+   "after": "M_{\\mathrm{avg}} = \\sum (f_i \\times m_i)"
+  },
+  {
+   "id": "wc-phy12-n-v3-017",
+   "words": [
+    "nuc",
+    "atom"
+   ],
+   "before": "V_{nuc} \\approx 10^{-12} V_{atom}",
+   "after": "V_{\\mathrm{nuc}} \\approx 10^{-12} V_{\\mathrm{atom}}"
+  },
+  {
+   "id": "wc-phy12-n-v3-019",
+   "words": [
+    "net"
+   ],
+   "before": "q_{net} = (+Ze) + (-Ze) = 0",
+   "after": "q_{\\mathrm{net}} = (+Ze) + (-Ze) = 0"
+  },
+  {
+   "id": "wc-phy12-n-v3-025",
+   "words": [
+    "nucleus"
+   ],
+   "before": "\\rho_{nucleus} \\approx \\rho_{neutron\\ star}",
+   "after": "\\rho_{\\mathrm{nucleus}} \\approx \\rho_{neutron\\ star}"
+  },
+  {
+   "id": "wc-phy12-n-v3-030",
+   "words": [
+    "nuc"
+   ],
+   "before": "\\Delta M = [Z m_p + (A-Z) m_n] - M_{nuc}",
+   "after": "\\Delta M = [Z m_p + (A-Z) m_n] - M_{\\mathrm{nuc}}"
+  },
+  {
+   "id": "wc-phy12-n-v3-047",
+   "words": [
+    "final",
+    "initial"
+   ],
+   "before": "Q = (BE_{final} - BE_{initial}) > 0",
+   "after": "Q = (BE_{\\mathrm{final}} - BE_{\\mathrm{initial}}) > 0"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-005",
+   "words": [
+    "thermal"
+   ],
+   "before": "E_{thermal} \\approx k_B T",
+   "after": "E_{\\mathrm{thermal}} \\approx k_B T"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-016",
+   "words": [
+    "sat"
+   ],
+   "before": "I_{sat} \\propto \\text{Intensity}",
+   "after": "I_{\\mathrm{sat}} \\propto \\text{Intensity}"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-019",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = e V_0",
+   "after": "K_{\\mathrm{max}} = e V_0"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-022",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = e V_0",
+   "after": "K_{\\mathrm{max}} = e V_0"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-035",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = h\\nu - \\phi_0",
+   "after": "K_{\\mathrm{max}} = h\\nu - \\phi_0"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-039",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = h\\nu - \\phi_0",
+   "after": "K_{\\mathrm{max}} = h\\nu - \\phi_0"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-051",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = h\\nu - \\phi_0",
+   "after": "K_{\\mathrm{max}} = h\\nu - \\phi_0"
+  },
+  {
+   "id": "wc-phy12-dnoram-v3-060",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = h\\nu - \\phi_0",
+   "after": "K_{\\mathrm{max}} = h\\nu - \\phi_0"
+  },
+  {
+   "id": "wc-phy12-a-v3-002",
+   "words": [
+    "pos",
+    "neg"
+   ],
+   "before": "Σ q = q_{pos} + q_{neg} = 0",
+   "after": "Σ q = q_{\\mathrm{pos}} + q_{\\mathrm{neg}} = 0"
+  },
+  {
+   "id": "wc-phy12-a-v3-023",
+   "words": [
+    "atom",
+    "nucleus"
+   ],
+   "before": "R_{atom} \\approx 10^5 \\times R_{nucleus}",
+   "after": "R_{\\mathrm{atom}} \\approx 10^5 \\times R_{\\mathrm{nucleus}}"
+  },
+  {
+   "id": "wc-phy12-a-v3-037",
+   "words": [
+    "nucleus"
+   ],
+   "before": "R_{nucleus} < r_0",
+   "after": "R_{\\mathrm{nucleus}} < r_0"
+  },
+  {
+   "id": "wc-phy12-a-v3-061",
+   "words": [
+    "emission",
+    "absorption"
+   ],
+   "before": "\\lambda_{emission} = \\lambda_{absorption}",
+   "after": "\\lambda_{\\mathrm{emission}} = \\lambda_{\\mathrm{absorption}}"
+  },
+  {
+   "id": "wc-phy12-a-v3-079",
+   "words": [
+    "higher",
+    "lower"
+   ],
+   "before": "h\\nu = E_{higher} - E_{lower}",
+   "after": "h\\nu = E_{\\mathrm{higher}} - E_{\\mathrm{lower}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-004",
+   "words": [
+    "middle"
+   ],
+   "before": "W_{middle} \\approx \\frac{W_1 + W_3}{2}",
+   "after": "W_{\\mathrm{middle}} \\approx \\frac{W_1 + W_3}{2}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-013",
+   "words": [
+    "max"
+   ],
+   "before": "n_{max} = \\text{Period Number}",
+   "after": "n_{\\mathrm{max}} = \\text{Period Number}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-019",
+   "words": [
+    "elements",
+    "orbitals"
+   ],
+   "before": "N_{elements} = 2 \\times N_{orbitals}",
+   "after": "N_{\\mathrm{elements}} = 2 \\times N_{\\mathrm{orbitals}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-035",
+   "words": [
+    "cov",
+    "bond"
+   ],
+   "before": "r_{cov} = \\frac{1}{2} d_{bond}",
+   "after": "r_{\\mathrm{cov}} = \\frac{1}{2} d_{\\mathrm{bond}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-036",
+   "words": [
+    "met",
+    "inter"
+   ],
+   "before": "r_{met} = \\frac{1}{2} d_{inter}",
+   "after": "r_{\\mathrm{met}} = \\frac{1}{2} d_{\\mathrm{inter}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-037",
+   "words": [
+    "eff"
+   ],
+   "before": "Z_{eff} = Z - \\sigma",
+   "after": "Z_{\\mathrm{eff}} = Z - \\sigma"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-039",
+   "words": [
+    "cov"
+   ],
+   "before": "r_{vdW} > r_{cov}",
+   "after": "r_{vdW} > r_{\\mathrm{cov}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-040",
+   "words": [
+    "eff"
+   ],
+   "before": "Z_{eff} < Z",
+   "after": "Z_{\\mathrm{eff}} < Z"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-041",
+   "words": [
+    "cation",
+    "atom"
+   ],
+   "before": "r_{cation} < r_{atom}",
+   "after": "r_{\\mathrm{cation}} < r_{\\mathrm{atom}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-042",
+   "words": [
+    "anion",
+    "atom"
+   ],
+   "before": "r_{anion} > r_{atom}",
+   "after": "r_{\\mathrm{anion}} > r_{\\mathrm{atom}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-047",
+   "words": [
+    "eff"
+   ],
+   "before": "\\Delta_iH \\propto Z_{eff}",
+   "after": "\\Delta_iH \\propto Z_{\\mathrm{eff}}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-051",
+   "words": [
+    "Noble Gas"
+   ],
+   "before": "IE_{Noble Gas} = Max \\text{ in Period}",
+   "after": "IE_{\\text{Noble Gas}} = Max \\text{ in Period}"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-066",
+   "words": [
+    "max"
+   ],
+   "before": "\\text{Pauling Scale: } \\chi_{max} (F) = 4.0",
+   "after": "\\text{Pauling Scale: } \\chi_{\\mathrm{max}} (F) = 4.0"
+  },
+  {
+   "id": "wc-chem11-coeapip-v3-071",
+   "words": [
+    "max",
+    "min"
+   ],
+   "before": "EN_{max} = 4.0 \\text{ (F)}, EN_{min} \\approx 0.7 \\text{ (Cs)}",
+   "after": "EN_{\\mathrm{max}} = 4.0 \\text{ (F)}, EN_{\\mathrm{min}} \\approx 0.7 \\text{ (Cs)}"
+  },
+  {
+   "id": "wc-chem11-soa-v3-016",
+   "words": [
+    "radio",
+    "visible"
+   ],
+   "before": "\\nu_{radio} < \\nu_{IR} < \\nu_{visible} < \\nu_{UV}",
+   "after": "\\nu_{\\mathrm{radio}} < \\nu_{IR} < \\nu_{\\mathrm{visible}} < \\nu_{UV}"
+  },
+  {
+   "id": "wc-chem11-soa-v3-022",
+   "words": [
+    "max"
+   ],
+   "before": "K_{max} = h\\nu - h\\nu_0",
+   "after": "K_{\\mathrm{max}} = h\\nu - h\\nu_0"
+  },
+  {
+   "id": "wc-chem11-soa-v3-034",
+   "words": [
+    "ion"
+   ],
+   "before": "\\Delta E_{ion} = E_{\\infty} - E_1 = 0 - E_1",
+   "after": "\\Delta E_{\\mathrm{ion}} = E_{\\infty} - E_1 = 0 - E_1"
+  },
+  {
+   "id": "wc-chem11-soa-v3-047",
+   "words": [
+    "orbitals"
+   ],
+   "before": "N_{orbitals} = n^2",
+   "after": "N_{\\mathrm{orbitals}} = n^2"
+  },
+  {
+   "id": "wc-chem11-soa-v3-052",
+   "words": [
+    "orbitals"
+   ],
+   "before": "N_{orbitals} = n^2",
+   "after": "N_{\\mathrm{orbitals}} = n^2"
+  },
+  {
+   "id": "wc-chem11-soa-v3-053",
+   "words": [
+    "max"
+   ],
+   "before": "N_{max} = 2n^2",
+   "after": "N_{\\mathrm{max}} = 2n^2"
+  },
+  {
+   "id": "wc-chem11-soa-v3-056",
+   "words": [
+    "radial"
+   ],
+   "before": "N_{radial} = n - l - 1",
+   "after": "N_{\\mathrm{radial}} = n - l - 1"
+  },
+  {
+   "id": "wc-chem11-soa-v3-057",
+   "words": [
+    "angular"
+   ],
+   "before": "N_{angular} = l",
+   "after": "N_{\\mathrm{angular}} = l"
+  },
+  {
+   "id": "wc-chem11-soa-v3-058",
+   "words": [
+    "total"
+   ],
+   "before": "N_{total} = (n - l - 1) + l = n - 1",
+   "after": "N_{\\mathrm{total}} = (n - l - 1) + l = n - 1"
+  },
+  {
+   "id": "wc-chem11-soa-v3-065",
+   "words": [
+    "eff",
+    "eff",
+    "eff"
+   ],
+   "before": "Z_{eff}(ns) > Z_{eff}(np) > Z_{eff}(nd)",
+   "after": "Z_{\\mathrm{eff}}(ns) > Z_{\\mathrm{eff}}(np) > Z_{\\mathrm{eff}}(nd)"
+  },
+  {
+   "id": "wc-chem11-soa-v3-068",
+   "words": [
+    "max"
+   ],
+   "before": "N_{max} = 2n^2",
+   "after": "N_{\\mathrm{max}} = 2n^2"
+  },
+  {
+   "id": "wc-chem11-soa-v3-078",
+   "words": [
+    "outermost",
+    "inner"
+   ],
+   "before": "n_{outermost} > n_{inner}",
+   "after": "n_{\\mathrm{outermost}} > n_{\\mathrm{inner}}"
+  },
+  {
+   "id": "wc-chem11-soa-v3-080",
+   "words": [
+    "net"
+   ],
+   "before": "\\mu_{net} = 0",
+   "after": "\\mu_{\\mathrm{net}} = 0"
+  },
+  {
+   "id": "wc-chem11-t-v3-014",
+   "words": [
+    "rev"
+   ],
+   "before": "w_{rev} = -\\int_{V_i}^{V_f} P_{in} dV",
+   "after": "w_{\\mathrm{rev}} = -\\int_{V_i}^{V_f} P_{in} dV"
+  },
+  {
+   "id": "wc-chem11-t-v3-019",
+   "words": [
+    "rev",
+    "irr"
+   ],
+   "before": "|w_{rev}| > |w_{irr}| \\text{ (expansion)}",
+   "after": "|w_{\\mathrm{rev}}| > |w_{\\mathrm{irr}}| \\text{ (expansion)}"
+  },
+  {
+   "id": "wc-chem11-t-v3-023",
+   "words": [
+    "products",
+    "reactants"
+   ],
+   "before": "\\Delta_r H = \\sum a_i H_{products} - \\sum b_i H_{reactants}",
+   "after": "\\Delta_r H = \\sum a_i H_{\\mathrm{products}} - \\sum b_i H_{\\mathrm{reactants}}"
+  },
+  {
+   "id": "wc-chem11-t-v3-025",
+   "words": [
+    "fus"
+   ],
+   "before": "\\Delta_{fus}H^\\circ > 0",
+   "after": "\\Delta_{\\mathrm{fus}}H^\\circ > 0"
+  },
+  {
+   "id": "wc-chem11-t-v3-027",
+   "words": [
+    "sub",
+    "fus",
+    "vap"
+   ],
+   "before": "\\Delta_{sub}H^\\circ = \\Delta_{fus}H^\\circ + \\Delta_{vap}H^\\circ",
+   "after": "\\Delta_{\\mathrm{sub}}H^\\circ = \\Delta_{\\mathrm{fus}}H^\\circ + \\Delta_{\\mathrm{vap}}H^\\circ"
+  },
+  {
+   "id": "wc-chem11-t-v3-028",
+   "words": [
+    "prod",
+    "react"
+   ],
+   "before": "\\Delta_r H^\\circ = \\sum \\Delta_f H^\\circ_{prod} - \\sum \\Delta_f H^\\circ_{react}",
+   "after": "\\Delta_r H^\\circ = \\sum \\Delta_f H^\\circ_{\\mathrm{prod}} - \\sum \\Delta_f H^\\circ_{\\mathrm{react}}"
+  },
+  {
+   "id": "wc-chem11-t-v3-033",
+   "words": [
+    "reverse",
+    "forward"
+   ],
+   "before": "\\Delta H_{reverse} = -\\Delta H_{forward}",
+   "after": "\\Delta H_{\\mathrm{reverse}} = -\\Delta H_{\\mathrm{forward}}"
+  },
+  {
+   "id": "wc-chem11-t-v3-035",
+   "words": [
+    "vap",
+    "vap"
+   ],
+   "before": "\\Delta_{vap}U = \\Delta_{vap}H^\\circ - \\Delta n_g RT",
+   "after": "\\Delta_{\\mathrm{vap}}U = \\Delta_{\\mathrm{vap}}H^\\circ - \\Delta n_g RT"
+  },
+  {
+   "id": "wc-chem11-t-v3-045",
+   "words": [
+    "sol",
+    "lattice",
+    "hyd"
+   ],
+   "before": "\\Delta_{sol}H^{\\circ} = \\Delta_{lattice}H^{\\circ} + \\Delta_{hyd}H^{\\circ}",
+   "after": "\\Delta_{\\mathrm{sol}}H^{\\circ} = \\Delta_{\\mathrm{lattice}}H^{\\circ} + \\Delta_{\\mathrm{hyd}}H^{\\circ}"
+  },
+  {
+   "id": "wc-chem11-t-v3-049",
+   "words": [
+    "prod",
+    "react"
+   ],
+   "before": "\\Delta_{r}H^{\\circ} = \\sum \\Delta_{f}H^{\\circ}_{prod} - \\sum \\Delta_{f}H^{\\circ}_{react}",
+   "after": "\\Delta_{r}H^{\\circ} = \\sum \\Delta_{f}H^{\\circ}_{\\mathrm{prod}} - \\sum \\Delta_{f}H^{\\circ}_{\\mathrm{react}}"
+  },
+  {
+   "id": "wc-chem11-t-v3-055",
+   "words": [
+    "final",
+    "initial"
+   ],
+   "before": "\\Delta S = S_{final} - S_{initial}",
+   "after": "\\Delta S = S_{\\mathrm{final}} - S_{\\mathrm{initial}}"
+  },
+  {
+   "id": "wc-chem11-t-v3-056",
+   "words": [
+    "gas",
+    "liq",
+    "sol"
+   ],
+   "before": "S_{gas} \\gg S_{liq} > S_{sol}",
+   "after": "S_{\\mathrm{gas}} \\gg S_{\\mathrm{liq}} > S_{\\mathrm{sol}}"
+  },
+  {
+   "id": "wc-chem11-t-v3-058",
+   "words": [
+    "rev"
+   ],
+   "before": "\\Delta S = \\frac{q_{rev}}{T}",
+   "after": "\\Delta S = \\frac{q_{\\mathrm{rev}}}{T}"
+  },
+  {
+   "id": "wc-chem11-t-v3-059",
+   "words": [
+    "total",
+    "sys",
+    "surr"
+   ],
+   "before": "\\Delta S_{total} = \\Delta S_{sys} + \\Delta S_{surr} > 0",
+   "after": "\\Delta S_{\\mathrm{total}} = \\Delta S_{\\mathrm{sys}} + \\Delta S_{\\mathrm{surr}} > 0"
+  },
+  {
+   "id": "wc-chem11-t-v3-061",
+   "words": [
+    "total"
+   ],
+   "before": "\\Delta S_{total} = 0",
+   "after": "\\Delta S_{\\mathrm{total}} = 0"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-002",
+   "words": [
+    "valence"
+   ],
+   "before": "n_{valence} = 8",
+   "after": "n_{\\mathrm{valence}} = 8"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-004",
+   "words": [
+    "dots"
+   ],
+   "before": "V = 8 - n_{dots} \\text{ (for } n > 4)",
+   "after": "V = 8 - n_{\\mathrm{dots}} \\text{ (for } n > 4)"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-018",
+   "words": [
+    "net",
+    "lattice"
+   ],
+   "before": "\\Delta H_{net} = IE + \\Delta_{eg}H + \\Delta_{lattice}H < 0",
+   "after": "\\Delta H_{\\mathrm{net}} = IE + \\Delta_{eg}H + \\Delta_{\\mathrm{lattice}}H < 0"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-019",
+   "words": [
+    "lattice"
+   ],
+   "before": "|\\Delta_{lattice}H| > |IE + \\Delta_{eg}H|",
+   "after": "|\\Delta_{\\mathrm{lattice}}H| > |IE + \\Delta_{eg}H|"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-023",
+   "words": [
+    "cov",
+    "bonded"
+   ],
+   "before": "r_{cov} = \\frac{1}{2} R_{bonded}",
+   "after": "r_{\\mathrm{cov}} = \\frac{1}{2} R_{\\mathrm{bonded}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-024",
+   "words": [
+    "vdw",
+    "non-bonded"
+   ],
+   "before": "r_{vdw} = \\frac{1}{2} R_{non-bonded}",
+   "after": "r_{\\mathrm{vdw}} = \\frac{1}{2} R_{\\text{non-bonded}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-025",
+   "words": [
+    "vdw",
+    "cov"
+   ],
+   "before": "r_{vdw} > r_{cov}",
+   "after": "r_{\\mathrm{vdw}} > r_{\\mathrm{cov}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-036",
+   "words": [
+    "net"
+   ],
+   "before": "\\vec{\\mu}_{net} = \\sum \\vec{\\mu}_{i}",
+   "after": "\\vec{\\mu}_{\\mathrm{net}} = \\sum \\vec{\\mu}_{i}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-050",
+   "words": [
+    "total"
+   ],
+   "before": "\\psi_{total} = \\psi_A + \\psi_B \\text{ (same sign)}",
+   "after": "\\psi_{\\mathrm{total}} = \\psi_A + \\psi_B \\text{ (same sign)}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-051",
+   "words": [
+    "total"
+   ],
+   "before": "\\psi_{total} = \\psi_A - \\psi_B \\Rightarrow \\text{No Bond}",
+   "after": "\\psi_{\\mathrm{total}} = \\psi_A - \\psi_B \\Rightarrow \\text{No Bond}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-063",
+   "words": [
+    "axial",
+    "equatorial"
+   ],
+   "before": "r_{axial} > r_{equatorial}",
+   "after": "r_{\\mathrm{axial}} > r_{\\mathrm{equatorial}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-065",
+   "words": [
+    "promotion",
+    "bond formation"
+   ],
+   "before": "\\Delta E_{promotion} < E_{bond formation}",
+   "after": "\\Delta E_{\\mathrm{promotion}} < E_{\\text{bond formation}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-068",
+   "words": [
+    "bonding",
+    "atomic"
+   ],
+   "before": "E_{bonding} < E_{atomic}",
+   "after": "E_{\\mathrm{bonding}} < E_{\\mathrm{atomic}}"
+  },
+  {
+   "id": "wc-chem11-e-v3-006",
+   "words": [
+    "forward",
+    "backward"
+   ],
+   "before": "r_{forward} = r_{backward}",
+   "after": "r_{\\mathrm{forward}} = r_{\\mathrm{backward}}"
+  },
+  {
+   "id": "wc-chem11-e-v3-010",
+   "words": [
+    "reverse",
+    "forward"
+   ],
+   "before": "K'_{reverse} = 1 / K_{forward}",
+   "after": "K'_{\\mathrm{reverse}} = 1 / K_{\\mathrm{forward}}"
+  },
+  {
+   "id": "wc-chem11-e-v3-011",
+   "words": [
+    "new",
+    "original"
+   ],
+   "before": "K_{new} = (K_{original})^n",
+   "after": "K_{\\mathrm{new}} = (K_{\\mathrm{original}})^n"
+  },
+  {
+   "id": "wc-chem11-e-v3-032",
+   "words": [
+    "gas"
+   ],
+   "before": "P \\propto n_{gas} \\text{ at const T, V}",
+   "after": "P \\propto n_{\\mathrm{gas}} \\text{ at const T, V}"
+  },
+  {
+   "id": "wc-chem11-e-v3-077",
+   "words": [
+    "req"
+   ],
+   "before": "[X]_{req} = \\frac{K_{sp}}{[M]}",
+   "after": "[X]_{\\mathrm{req}} = \\frac{K_{sp}}{[M]}"
+  },
+  {
+   "id": "wc-chem12-apae-v3-035",
+   "words": [
+    "linear",
+    "branched"
+   ],
+   "before": "BP_{linear} > BP_{branched}",
+   "after": "BP_{\\mathrm{linear}} > BP_{\\mathrm{branched}}"
+  },
+  {
+   "id": "wc-chem12-hah-v3-066",
+   "words": [
+    "aryl",
+    "aryl"
+   ],
+   "before": "C-X_{aryl} \\leftrightarrow C=X^{+}_{aryl}",
+   "after": "C-X_{\\mathrm{aryl}} \\leftrightarrow C=X^{+}_{\\mathrm{aryl}}"
+  },
+  {
+   "id": "wc-chem12-e-v3-008",
+   "words": [
+    "cell"
+   ],
+   "before": "E_{cell} = E^\\circ_R - E^\\circ_L",
+   "after": "E_{\\mathrm{cell}} = E^\\circ_R - E^\\circ_L"
+  },
+  {
+   "id": "wc-chem12-e-v3-009",
+   "words": [
+    "cell",
+    "cathode",
+    "anode"
+   ],
+   "before": "E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode}",
+   "after": "E^\\circ_{\\mathrm{cell}} = E^\\circ_{\\mathrm{cathode}} - E^\\circ_{\\mathrm{anode}}"
+  },
+  {
+   "id": "wc-chem12-e-v3-013",
+   "words": [
+    "cell",
+    "cathode",
+    "anode"
+   ],
+   "before": "E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode}",
+   "after": "E^\\circ_{\\mathrm{cell}} = E^\\circ_{\\mathrm{cathode}} - E^\\circ_{\\mathrm{anode}}"
+  },
+  {
+   "id": "wc-chem12-e-v3-015",
+   "words": [
+    "cell",
+    "cathode",
+    "anode"
+   ],
+   "before": "E^{\\circ}_{cell} = E^{\\circ}_{cathode} - E^{\\circ}_{anode}",
+   "after": "E^{\\circ}_{\\mathrm{cell}} = E^{\\circ}_{\\mathrm{cathode}} - E^{\\circ}_{\\mathrm{anode}}"
+  },
+  {
+   "id": "wc-chem12-e-v3-019",
+   "words": [
+    "cell",
+    "cell"
+   ],
+   "before": "E_{cell} = E^{\\circ}_{cell} - \\frac{RT}{2F} \\ln \\frac{[Zn^{2+}]}{[Cu^{2+}]}",
+   "after": "E_{\\mathrm{cell}} = E^{\\circ}_{\\mathrm{cell}} - \\frac{RT}{2F} \\ln \\frac{[Zn^{2+}]}{[Cu^{2+}]}"
+  },
+  {
+   "id": "wc-chem12-e-v3-021",
+   "words": [
+    "cell"
+   ],
+   "before": "0 = E^{\\circ}_{cell} - \\frac{2.303 RT}{nF} \\log K_c",
+   "after": "0 = E^{\\circ}_{\\mathrm{cell}} - \\frac{2.303 RT}{nF} \\log K_c"
+  },
+  {
+   "id": "wc-chem12-e-v3-022",
+   "words": [
+    "cell"
+   ],
+   "before": "\\log K_c = \\frac{n E^{\\circ}_{cell}}{0.059}",
+   "after": "\\log K_c = \\frac{n E^{\\circ}_{\\mathrm{cell}}}{0.059}"
+  },
+  {
+   "id": "wc-chem12-e-v3-023",
+   "words": [
+    "cell"
+   ],
+   "before": "\\Delta_r G = -nFE_{cell}",
+   "after": "\\Delta_r G = -nFE_{\\mathrm{cell}}"
+  },
+  {
+   "id": "wc-chem12-e-v3-028",
+   "words": [
+    "cell",
+    "cell"
+   ],
+   "before": "E_{cell} = E^o_{cell} - \\frac{0.059}{n} \\log Q",
+   "after": "E_{\\mathrm{cell}} = E^o_{\\mathrm{cell}} - \\frac{0.059}{n} \\log Q"
+  },
+  {
+   "id": "wc-chem12-e-v3-061",
+   "words": [
+    "cell",
+    "cathode",
+    "anode"
+   ],
+   "before": "E_{cell} = E_{cathode} - E_{anode}",
+   "after": "E_{\\mathrm{cell}} = E_{\\mathrm{cathode}} - E_{\\mathrm{anode}}"
+  },
+  {
+   "id": "wc-chem12-e-v3-065",
+   "words": [
+    "cell"
+   ],
+   "before": "E_{cell} \\approx 1.35\\,\\mathrm{V}",
+   "after": "E_{\\mathrm{cell}} \\approx 1.35\\,\\mathrm{V}"
+  },
+  {
+   "id": "wc-chem12-e-v3-071",
+   "words": [
+    "cell",
+    "cathode",
+    "anode"
+   ],
+   "before": "E_{cell}^{\\circ} = E_{cathode}^{\\circ} - E_{anode}^{\\circ}",
+   "after": "E_{\\mathrm{cell}}^{\\circ} = E_{\\mathrm{cathode}}^{\\circ} - E_{\\mathrm{anode}}^{\\circ}"
+  },
+  {
+   "id": "wc-chem12-e-v3-074",
+   "words": [
+    "cell",
+    "cathode",
+    "anode"
+   ],
+   "before": "E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode} > 0",
+   "after": "E^\\circ_{\\mathrm{cell}} = E^\\circ_{\\mathrm{cathode}} - E^\\circ_{\\mathrm{anode}} > 0"
+  },
+  {
+   "id": "wc-chem12-ck-v3-005",
+   "words": [
+    "inst"
+   ],
+   "before": "r_{inst} = \\lim_{\\Delta t \\to 0} \\frac{-\\Delta [R]}{\\Delta t} = -\\frac{d[R]}{dt}",
+   "after": "r_{\\mathrm{inst}} = \\lim_{\\Delta t \\to 0} \\frac{-\\Delta [R]}{\\Delta t} = -\\frac{d[R]}{dt}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-006",
+   "words": [
+    "inst"
+   ],
+   "before": "r_{inst} = -\\text{slope of tangent}",
+   "after": "r_{\\mathrm{inst}} = -\\text{slope of tangent}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-051",
+   "words": [
+    "products",
+    "reactants"
+   ],
+   "before": "\\Delta H = H_{products} - H_{reactants}",
+   "after": "\\Delta H = H_{\\mathrm{products}} - H_{\\mathrm{reactants}}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-052",
+   "words": [
+    "Reactants"
+   ],
+   "before": "E_a = E_{TS} - E_{Reactants}",
+   "after": "E_a = E_{TS} - E_{\\mathrm{Reactants}}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-064",
+   "words": [
+    "threshold",
+    "reactants"
+   ],
+   "before": "E_{threshold} = E_a + E_{reactants}",
+   "after": "E_{\\mathrm{threshold}} = E_a + E_{\\mathrm{reactants}}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-079",
+   "words": [
+    "threshold",
+    "reactants"
+   ],
+   "before": "E_{threshold} = E_a + E_{reactants}",
+   "after": "E_{\\mathrm{threshold}} = E_a + E_{\\mathrm{reactants}}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-082",
+   "words": [
+    "impact",
+    "bond-breaking"
+   ],
+   "before": "KE_{impact} \\ge E_{bond-breaking}",
+   "after": "KE_{\\mathrm{impact}} \\ge E_{\\text{bond-breaking}}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-083",
+   "words": [
+    "observed",
+    "calculated"
+   ],
+   "before": "P = \\frac{k_{observed}}{k_{calculated}}",
+   "after": "P = \\frac{k_{\\mathrm{observed}}}{k_{\\mathrm{calculated}}}"
+  },
+  {
+   "id": "wc-math11-p-v3-007",
+   "words": [
+    "simple"
+   ],
+   "before": "N_{simple} = n(S)",
+   "after": "N_{\\mathrm{simple}} = n(S)"
+  },
+  {
+   "id": "wc-math11-p-v3-022",
+   "words": [
+    "events"
+   ],
+   "before": "N_{events} = 2^n",
+   "after": "N_{\\mathrm{events}} = 2^n"
+  },
+  {
+   "id": "wc-chem12-ck-v3-076",
+   "words": [
+    "threshold",
+    "reactants"
+   ],
+   "before": "E_{threshold} = E_a + E_{reactants}",
+   "after": "E_{\\mathrm{threshold}} = E_a + E_{\\mathrm{reactants}}"
+  },
+  {
+   "id": "wc-chem12-e-v3-020",
+   "words": [
+    "cell",
+    "cell"
+   ],
+   "before": "E_{cell} = E^{\\circ}_{cell} - \\frac{RT}{nF} \\ln Q",
+   "after": "E_{\\mathrm{cell}} = E^{\\circ}_{\\mathrm{cell}} - \\frac{RT}{nF} \\ln Q"
+  },
+  {
+   "id": "wc-chem12-e-v3-058",
+   "words": [
+    "mol"
+   ],
+   "before": "Q = n F \\cdot n_{mol}",
+   "after": "Q = n F \\cdot n_{\\mathrm{mol}}"
+  },
+  {
+   "id": "wc-chem11-h-v3-033",
+   "words": [
+    "total"
+   ],
+   "before": "E_{total} = E_{\\sigma} + E_{\\pi}",
+   "after": "E_{\\mathrm{total}} = E_{\\sigma} + E_{\\pi}"
+  },
+  {
+   "id": "wc-chem11-h-v3-035",
+   "words": [
+    "total"
+   ],
+   "before": "E_{total} = E_{\\sigma} + E_{\\pi} \\approx 681 \\text{ kJ/mol}",
+   "after": "E_{\\mathrm{total}} = E_{\\sigma} + E_{\\pi} \\approx 681 \\text{ kJ/mol}"
+  },
+  {
+   "id": "wc-chem11-h-v3-072",
+   "words": [
+    "res"
+   ],
+   "before": "E_{res} = 152 \\text{ kJ/mol}",
+   "after": "E_{\\mathrm{res}} = 152 \\text{ kJ/mol}"
+  },
+  {
+   "id": "wc-chem12-s-v3-003",
+   "words": [
+    "solute",
+    "solute",
+    "solvent"
+   ],
+   "before": "\\text{Mass \\%} = \\frac{w_{solute}}{w_{solute} + w_{solvent}} \\times 100",
+   "after": "\\text{Mass \\%} = \\frac{w_{\\mathrm{solute}}}{w_{\\mathrm{solute}} + w_{\\mathrm{solvent}}} \\times 100"
+  },
+  {
+   "id": "wc-chem12-s-v3-007",
+   "words": [
+    "solute"
+   ],
+   "before": "M = \\frac{n_{solute}}{V_{solution(L)}}",
+   "after": "M = \\frac{n_{\\mathrm{solute}}}{V_{solution(L)}}"
+  },
+  {
+   "id": "wc-chem12-s-v3-008",
+   "words": [
+    "solute"
+   ],
+   "before": "m = \\frac{n_{solute}}{w_{solvent(kg)}}",
+   "after": "m = \\frac{n_{\\mathrm{solute}}}{w_{solvent(kg)}}"
+  },
+  {
+   "id": "wc-chem12-s-v3-014",
+   "words": [
+    "sol"
+   ],
+   "before": "\\Delta_{sol}H > 0 \\implies S \\uparrow \\text{ as } T \\uparrow",
+   "after": "\\Delta_{\\mathrm{sol}}H > 0 \\implies S \\uparrow \\text{ as } T \\uparrow"
+  },
+  {
+   "id": "wc-chem12-s-v3-025",
+   "words": [
+    "total"
+   ],
+   "before": "p_{total} = p_1^0 + (p_2^0 - p_1^0)x_2",
+   "after": "p_{\\mathrm{total}} = p_1^0 + (p_2^0 - p_1^0)x_2"
+  },
+  {
+   "id": "wc-chem12-s-v3-031",
+   "words": [
+    "solute"
+   ],
+   "before": "\\Delta p \\propto i \\cdot n_{solute}",
+   "after": "\\Delta p \\propto i \\cdot n_{\\mathrm{solute}}"
+  },
+  {
+   "id": "wc-chem12-s-v3-039",
+   "words": [
+    "vap"
+   ],
+   "before": "K_b = \\frac{R \\cdot M_1 \\cdot T_b^2}{1000 \\cdot \\Delta_{vap}H}",
+   "after": "K_b = \\frac{R \\cdot M_1 \\cdot T_b^2}{1000 \\cdot \\Delta_{\\mathrm{vap}}H}"
+  },
+  {
+   "id": "wc-chem12-s-v3-050",
+   "words": [
+    "intake"
+   ],
+   "before": "\\text{Fluid Retention} \\propto [\\text{Salt}]_{intake}",
+   "after": "\\text{Fluid Retention} \\propto [\\text{Salt}]_{\\mathrm{intake}}"
+  },
+  {
+   "id": "wc-chem12-s-v3-053",
+   "words": [
+    "applied",
+    "seawater"
+   ],
+   "before": "P_{applied} > \\pi_{seawater}",
+   "after": "P_{\\mathrm{applied}} > \\pi_{\\mathrm{seawater}}"
+  },
+  {
+   "id": "wc-chem12-s-v3-054",
+   "words": [
+    "out"
+   ],
+   "before": "\\pi_{in} = \\pi_{out}",
+   "after": "\\pi_{in} = \\pi_{\\mathrm{out}}"
+  },
+  {
+   "id": "wc-chem12-s-v3-058",
+   "words": [
+    "obs"
+   ],
+   "before": "M_{obs} \\propto \\frac{1}{\\Delta T}",
+   "after": "M_{\\mathrm{obs}} \\propto \\frac{1}{\\Delta T}"
+  },
+  {
+   "id": "wc-chem12-s-v3-060",
+   "words": [
+    "normal",
+    "abnormal"
+   ],
+   "before": "i = \\frac{M_{normal}}{M_{abnormal}}",
+   "after": "i = \\frac{M_{\\mathrm{normal}}}{M_{\\mathrm{abnormal}}}"
+  },
+  {
+   "id": "wc-chem12-s-v3-074",
+   "words": [
+    "normal",
+    "observed"
+   ],
+   "before": "M_{normal} = i \\times M_{observed}",
+   "after": "M_{\\mathrm{normal}} = i \\times M_{\\mathrm{observed}}"
+  },
+  {
+   "id": "wc-math12-aoi-v3-055",
+   "words": [
+    "total"
+   ],
+   "before": "A_{total} = 2 \\int y dx",
+   "after": "A_{\\mathrm{total}} = 2 \\int y dx"
+  },
+  {
+   "id": "wc-math12-aoi-v3-065",
+   "words": [
+    "sector",
+    "tri"
+   ],
+   "before": "\\int_0^{a/2} \\sqrt{a^2-x^2} dx = A_{sector} + A_{tri}",
+   "after": "\\int_0^{a/2} \\sqrt{a^2-x^2} dx = A_{\\mathrm{sector}} + A_{\\mathrm{tri}}"
+  },
+  {
+   "id": "wc-chem11-rr-v3-041",
+   "words": [
+    "avg"
+   ],
+   "before": "S_{avg} = \\frac{+5 + 0 + 0 + 5}{4} = +2.5",
+   "after": "S_{\\mathrm{avg}} = \\frac{+5 + 0 + 0 + 5}{4} = +2.5"
+  },
+  {
+   "id": "wc-chem11-rr-v3-042",
+   "words": [
+    "avg"
+   ],
+   "before": "C_{avg} = \\frac{+2 + 0 + 2}{3} = +\\frac{4}{3}",
+   "after": "C_{\\mathrm{avg}} = \\frac{+2 + 0 + 2}{3} = +\\frac{4}{3}"
+  },
+  {
+   "id": "wc-chem11-rr-v3-068",
+   "words": [
+    "gain",
+    "loss"
+   ],
+   "before": "\\Delta \\text{O.N.}_{gain} = \\Delta \\text{O.N.}_{loss}",
+   "after": "\\Delta \\text{O.N.}_{\\mathrm{gain}} = \\Delta \\text{O.N.}_{\\mathrm{loss}}"
+  },
+  {
+   "id": "wc-chem11-rr-v3-069",
+   "words": [
+    "reactants",
+    "products"
+   ],
+   "before": "\\Sigma q_{reactants} = \\Sigma q_{products}",
+   "after": "\\Sigma q_{\\mathrm{reactants}} = \\Sigma q_{\\mathrm{products}}"
+  },
+  {
+   "id": "wc-chem11-rr-v3-077",
+   "words": [
+    "cell",
+    "cathode",
+    "anode"
+   ],
+   "before": "E_{cell} = E_{cathode} - E_{anode}",
+   "after": "E_{\\mathrm{cell}} = E_{\\mathrm{cathode}} - E_{\\mathrm{anode}}"
+  },
+  {
+   "id": "wc-chem11-rr-v3-080",
+   "words": [
+    "cell",
+    "right",
+    "left"
+   ],
+   "before": "E_{cell} = E_{right} - E_{left}",
+   "after": "E_{\\mathrm{cell}} = E_{\\mathrm{right}} - E_{\\mathrm{left}}"
+  },
+  {
+   "id": "wc-bio12-mboi-v3-067",
+   "words": [
+    "allele"
+   ],
+   "before": "f_{allele} > 0.01",
+   "after": "f_{\\mathrm{allele}} > 0.01"
+  },
+  {
+   "id": "wc-math12-aod-v3-050",
+   "words": [
+    "max"
+   ],
+   "before": "A_{max} = \\left(\\frac{P}{4}\\right)^2",
+   "after": "A_{\\mathrm{max}} = \\left(\\frac{P}{4}\\right)^2"
+  },
+  {
+   "id": "wc-math12-aod-v3-051",
+   "words": [
+    "min"
+   ],
+   "before": "P_{min} = 4\\sqrt{A}",
+   "after": "P_{\\mathrm{min}} = 4\\sqrt{A}"
+  },
+  {
+   "id": "wc-math12-aod-v3-054",
+   "words": [
+    "max"
+   ],
+   "before": "x^2 + y^2 = (2R)^2 \\implies A_{max} = 2R^2",
+   "after": "x^2 + y^2 = (2R)^2 \\implies A_{\\mathrm{max}} = 2R^2"
+  },
+  {
+   "id": "wc-math12-aod-v3-057",
+   "words": [
+    "max"
+   ],
+   "before": "f_{max} = \\sqrt{2} \\text{ at } x = \\pi/4",
+   "after": "f_{\\mathrm{max}} = \\sqrt{2} \\text{ at } x = \\pi/4"
+  },
+  {
+   "id": "wc-math12-aod-v3-062",
+   "words": [
+    "max"
+   ],
+   "before": "A_{max} = \\frac{1}{2}ab \\text{ at } \\theta = 90^\\circ",
+   "after": "A_{\\mathrm{max}} = \\frac{1}{2}ab \\text{ at } \\theta = 90^\\circ"
+  },
+  {
+   "id": "wc-math12-aod-v3-065",
+   "words": [
+    "min",
+    "max"
+   ],
+   "before": "f(c_{min}) > f(c_{max})",
+   "after": "f(c_{\\mathrm{min}}) > f(c_{\\mathrm{max}})"
+  },
+  {
+   "id": "wc-math12-aod-v3-074",
+   "words": [
+    "cyl",
+    "cone"
+   ],
+   "before": "h_{cyl} = \\frac{1}{3} H_{cone}",
+   "after": "h_{\\mathrm{cyl}} = \\frac{1}{3} H_{\\mathrm{cone}}"
+  },
+  {
+   "id": "wc-math12-aod-v3-076",
+   "words": [
+    "min",
+    "max"
+   ],
+   "before": "f_{min} = \\frac{1}{2}, f_{max} = 1",
+   "after": "f_{\\mathrm{min}} = \\frac{1}{2}, f_{\\mathrm{max}} = 1"
+  },
+  {
+   "id": "wc-chem12-cc-v3-067",
+   "words": [
+    "eff"
+   ],
+   "before": "\\mu_{eff} = 0 \\text{ BM}",
+   "after": "\\mu_{\\mathrm{eff}} = 0 \\text{ BM}"
+  },
+  {
+   "id": "wc-chem12-a-v3-018",
+   "words": [
+    "Alcohol",
+    "Amine",
+    "Alkane"
+   ],
+   "before": "BP_{Alcohol} > BP_{Amine} > BP_{Alkane}",
+   "after": "BP_{\\mathrm{Alcohol}} > BP_{\\mathrm{Amine}} > BP_{\\mathrm{Alkane}}"
+  },
+  {
+   "id": "wc-math12-tdg-v3-061",
+   "words": [
+    "refl"
+   ],
+   "before": "\\vec{r}_{refl} = \\vec{a}' + \\lambda \\vec{b}'",
+   "after": "\\vec{r}_{\\mathrm{refl}} = \\vec{a}' + \\lambda \\vec{b}'"
+  },
+  {
+   "id": "wc-bio11-ncac-v3-031",
+   "words": [
+    "out"
+   ],
+   "before": "[Pr^-]_{in} > [Pr^-]_{out}",
+   "after": "[Pr^-]_{in} > [Pr^-]_{\\mathrm{out}}"
+  },
+  {
+   "id": "wc-bio11-ncac-v3-034",
+   "words": [
+    "out",
+    "out"
+   ],
+   "before": "[Na^+]_{out} > [K^+]_{out}",
+   "after": "[Na^+]_{\\mathrm{out}} > [K^+]_{\\mathrm{out}}"
+  },
+  {
+   "id": "wc-bio11-ncac-v3-038",
+   "words": [
+    "threshold"
+   ],
+   "before": "V_m > V_{threshold}",
+   "after": "V_m > V_{\\mathrm{threshold}}"
+  },
+  {
+   "id": "wc-bio11-ncac-v3-039",
+   "words": [
+    "peak",
+    "rest"
+   ],
+   "before": "\\Delta V = V_{peak} - V_{rest}",
+   "after": "\\Delta V = V_{\\mathrm{peak}} - V_{\\mathrm{rest}}"
+  },
+  {
+   "id": "wc-bio11-ncac-v3-040",
+   "words": [
+    "peak",
+    "rest"
+   ],
+   "before": "AP = V_{peak} - V_{rest}",
+   "after": "AP = V_{\\mathrm{peak}} - V_{\\mathrm{rest}}"
+  },
+  {
+   "id": "wc-bio11-ncac-v3-041",
+   "words": [
+    "rest"
+   ],
+   "before": "V_{rest} = -70 \\text{ mV}",
+   "after": "V_{\\mathrm{rest}} = -70 \\text{ mV}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-003",
+   "words": [
+    "period",
+    "orbital"
+   ],
+   "before": "n_{period} - 1 = d_{orbital}",
+   "after": "n_{\\mathrm{period}} - 1 = d_{\\mathrm{orbital}}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-011",
+   "words": [
+    "hyd"
+   ],
+   "before": "E^\\circ \\propto (\\Delta_a H^\\circ + \\Delta_i H^\\circ - \\Delta_{hyd} H^\\circ)",
+   "after": "E^\\circ \\propto (\\Delta_a H^\\circ + \\Delta_i H^\\circ - \\Delta_{\\mathrm{hyd}} H^\\circ)"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-013",
+   "words": [
+    "eff"
+   ],
+   "before": "Z_{eff} = Z - \\sigma",
+   "after": "Z_{\\mathrm{eff}} = Z - \\sigma"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-027",
+   "words": [
+    "sub",
+    "hyd"
+   ],
+   "before": "E^\\circ_{M^{2+}/M} \\approx \\Delta H_{sub} + IE_1 + IE_2 + \\Delta H_{hyd}",
+   "after": "E^\\circ_{M^{2+}/M} \\approx \\Delta H_{\\mathrm{sub}} + IE_1 + IE_2 + \\Delta H_{\\mathrm{hyd}}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-032",
+   "words": [
+    "net",
+    "spin"
+   ],
+   "before": "\\mu_{net} = \\sum \\mu_{spin}",
+   "after": "\\mu_{\\mathrm{net}} = \\sum \\mu_{\\mathrm{spin}}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-035",
+   "words": [
+    "unpaired"
+   ],
+   "before": "n_{unpaired} = 0 \\implies \\text{Colorless}",
+   "after": "n_{\\mathrm{unpaired}} = 0 \\implies \\text{Colorless}"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-052",
+   "words": [
+    "eff"
+   ],
+   "before": "Z_{eff} = Z - \\sigma",
+   "after": "Z_{\\mathrm{eff}} = Z - \\sigma"
+  },
+  {
+   "id": "wc-chem12-tdafbe-v3-067",
+   "words": [
+    "actinoid",
+    "lanthanoid"
+   ],
+   "before": "IE_{actinoid} < IE_{lanthanoid}",
+   "after": "IE_{\\mathrm{actinoid}} < IE_{\\mathrm{lanthanoid}}"
+  },
+  {
+   "id": "wc-math11-lad-v3-002",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}"
+  },
+  {
+   "id": "wc-math11-lad-v3-006",
+   "words": [
+    "secant"
+   ],
+   "before": "m_{secant} = \\frac{y_2 - y_1}{x_2 - x_1}",
+   "after": "m_{\\mathrm{secant}} = \\frac{y_2 - y_1}{x_2 - x_1}"
+  },
+  {
+   "id": "wc-bio11-lam-v3-035",
+   "words": [
+    "sarcomere"
+   ],
+   "before": "L_{sarcomere} = L_{A} + L_{I}",
+   "after": "L_{\\mathrm{sarcomere}} = L_{A} + L_{I}"
+  },
+  {
+   "id": "wc-bio11-lam-v3-036",
+   "words": [
+    "sarcomere"
+   ],
+   "before": "L_{H} = L_{sarcomere} - 2 \\times L_{actin\\,overlap}",
+   "after": "L_{H} = L_{\\mathrm{sarcomere}} - 2 \\times L_{actin\\,overlap}"
+  },
+  {
+   "id": "wc-bio11-lam-v3-053",
+   "words": [
+    "axial"
+   ],
+   "before": "N_{axial} = 80",
+   "after": "N_{\\mathrm{axial}} = 80"
+  },
+  {
+   "id": "wc-bio11-lam-v3-058",
+   "words": [
+    "ear"
+   ],
+   "before": "N_{ear} = 3 \\times 2 = 6",
+   "after": "N_{\\mathrm{ear}} = 3 \\times 2 = 6"
+  },
+  {
+   "id": "wc-bio11-baeog-v3-022",
+   "words": [
+    "pulmonary",
+    "atmosphere"
+   ],
+   "before": "P_{pulmonary} < P_{atmosphere}",
+   "after": "P_{\\mathrm{pulmonary}} < P_{\\mathrm{atmosphere}}"
+  },
+  {
+   "id": "wc-bio11-baeog-v3-025",
+   "words": [
+    "thoracic",
+    "pulmonary"
+   ],
+   "before": "\\Delta V_{thoracic} = \\Delta V_{pulmonary}",
+   "after": "\\Delta V_{\\mathrm{thoracic}} = \\Delta V_{\\mathrm{pulmonary}}"
+  },
+  {
+   "id": "wc-bio11-baeog-v3-027",
+   "words": [
+    "pulmonary",
+    "atmosphere"
+   ],
+   "before": "P_{pulmonary} > P_{atmosphere}",
+   "after": "P_{\\mathrm{pulmonary}} > P_{\\mathrm{atmosphere}}"
+  },
+  {
+   "id": "wc-bio11-baeog-v3-053",
+   "words": [
+    "plasma"
+   ],
+   "before": "Total\\ O_2 = O_{RBC} + O_{plasma}",
+   "after": "Total\\ O_2 = O_{RBC} + O_{\\mathrm{plasma}}"
+  },
+  {
+   "id": "wc-bio11-baeog-v3-069",
+   "words": [
+    "delivered"
+   ],
+   "before": "V_{delivered} \\approx 4\\text{ ml} / 100\\text{ ml blood}",
+   "after": "V_{\\mathrm{delivered}} \\approx 4\\text{ ml} / 100\\text{ ml blood}"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-022",
+   "words": [
+    "max"
+   ],
+   "before": "\\lambda_{max}(PS I) = 700\\text{ nm}",
+   "after": "\\lambda_{\\mathrm{max}}(PS I) = 700\\text{ nm}"
+  },
+  {
+   "id": "wc-bio12-hr-v3-037",
+   "words": [
+    "vigorous",
+    "total"
+   ],
+   "before": "N_{vigorous} \\ge 0.4 \\times (0.6 \\times N_{total})",
+   "after": "N_{\\mathrm{vigorous}} \\ge 0.4 \\times (0.6 \\times N_{\\mathrm{total}})"
+  },
+  {
+   "id": "wc-bio12-hr-v3-038",
+   "words": [
+    "birth",
+    "puberty"
+   ],
+   "before": "N_{birth} > N_{puberty}",
+   "after": "N_{\\mathrm{birth}} > N_{\\mathrm{puberty}}"
+  },
+  {
+   "id": "wc-bio12-hr-v3-041",
+   "words": [
+    "puberty"
+   ],
+   "before": "N_{puberty} \\approx 60,000 - 80,000 \\text{ per ovary}",
+   "after": "N_{\\mathrm{puberty}} \\approx 60,000 - 80,000 \\text{ per ovary}"
+  },
+  {
+   "id": "wc-bio12-hr-v3-078",
+   "words": [
+    "gestation"
+   ],
+   "before": "t_{gestation} \\approx 9 \\text{ months}",
+   "after": "t_{\\mathrm{gestation}} \\approx 9 \\text{ months}"
+  },
+  {
+   "id": "wc-math11-sl-v3-079",
+   "words": [
+    "parallel"
+   ],
+   "before": "d_{parallel} = \\frac{|C_1 - C_2|}{\\sqrt{A^2 + B^2}}",
+   "after": "d_{\\mathrm{parallel}} = \\frac{|C_1 - C_2|}{\\sqrt{A^2 + B^2}}"
+  },
+  {
+   "id": "wc-bio11-epate-v3-014",
+   "words": [
+    "total",
+    "cortical",
+    "juxta"
+   ],
+   "before": "N_{total} = N_{cortical} + N_{juxta}",
+   "after": "N_{\\mathrm{total}} = N_{\\mathrm{cortical}} + N_{\\mathrm{juxta}}"
+  },
+  {
+   "id": "wc-bio11-epate-v3-029",
+   "words": [
+    "urine"
+   ],
+   "before": "V_{urine} \\approx 0.01 \\times GFR",
+   "after": "V_{\\mathrm{urine}} \\approx 0.01 \\times GFR"
+  },
+  {
+   "id": "wc-bio11-epate-v3-037",
+   "words": [
+    "reabsorbed",
+    "secreted"
+   ],
+   "before": "pH \\propto \\frac{[HCO_3^-]_{reabsorbed}}{[H^+]_{secreted}}",
+   "after": "pH \\propto \\frac{[HCO_3^-]_{\\mathrm{reabsorbed}}}{[H^+]_{\\mathrm{secreted}}}"
+  },
+  {
+   "id": "wc-bio11-epate-v3-061",
+   "words": [
+    "urine"
+   ],
+   "before": "V_{urine} \\approx 1 \\text{ to } 1.5 \\text{ L/day}",
+   "after": "V_{\\mathrm{urine}} \\approx 1 \\text{ to } 1.5 \\text{ L/day}"
+  },
+  {
+   "id": "wc-bio11-epate-v3-062",
+   "words": [
+    "urine"
+   ],
+   "before": "pH_{urine} \\approx 6.0",
+   "after": "pH_{\\mathrm{urine}} \\approx 6.0"
+  },
+  {
+   "id": "wc-bio11-epate-v3-063",
+   "words": [
+    "urea"
+   ],
+   "before": "m_{urea} \\approx 25 \\text{--} 30 \\text{ g/day}",
+   "after": "m_{\\mathrm{urea}} \\approx 25 \\text{--} 30 \\text{ g/day}"
+  },
+  {
+   "id": "wc-bio12-bpap-v3-033",
+   "words": [
+    "transformant"
+   ],
+   "before": "G_{transformant} > 0 \\text{ on antibiotic}",
+   "after": "G_{\\mathrm{transformant}} > 0 \\text{ on antibiotic}"
+  },
+  {
+   "id": "wc-bio12-bpap-v3-036",
+   "words": [
+    "sites"
+   ],
+   "before": "N_{sites} = 1 \\text{ (ideal)}",
+   "after": "N_{\\mathrm{sites}} = 1 \\text{ (ideal)}"
+  },
+  {
+   "id": "wc-bio12-bpap-v3-069",
+   "words": [
+    "lab"
+   ],
+   "before": "V_{lab} < 100 \\text{ Liters}",
+   "after": "V_{\\mathrm{lab}} < 100 \\text{ Liters}"
+  },
+  {
+   "id": "wc-bio12-bpap-v3-070",
+   "words": [
+    "bioreactor"
+   ],
+   "before": "100 \\text{L} \\le V_{bioreactor} \\le 1000 \\text{L}",
+   "after": "100 \\text{L} \\le V_{\\mathrm{bioreactor}} \\le 1000 \\text{L}"
+  },
+  {
+   "id": "wc-bio11-ctuol-v3-056",
+   "words": [
+    "thylakoid",
+    "granum"
+   ],
+   "before": "n_{thylakoid} > n_{granum}",
+   "after": "n_{\\mathrm{thylakoid}} > n_{\\mathrm{granum}}"
+  },
+  {
+   "id": "wc-bio11-ctuol-v3-065",
+   "words": [
+    "total"
+   ],
+   "before": "N_{total} = (9 \\times 2) + 2 = 20",
+   "after": "N_{\\mathrm{total}} = (9 \\times 2) + 2 = 20"
+  },
+  {
+   "id": "wc-bio11-ctuol-v3-066",
+   "words": [
+    "spokes"
+   ],
+   "before": "N_{spokes} = 9",
+   "after": "N_{\\mathrm{spokes}} = 9"
+  },
+  {
+   "id": "wc-bio11-ccacd-v3-047",
+   "words": [
+    "Anaphase",
+    "Metaphase"
+   ],
+   "before": "N_{Anaphase} = 2 \\times N_{Metaphase}",
+   "after": "N_{\\mathrm{Anaphase}} = 2 \\times N_{\\mathrm{Metaphase}}"
+  },
+  {
+   "id": "wc-bio11-ccacd-v3-048",
+   "words": [
+    "Daughter"
+   ],
+   "before": "C_{Daughter} = \\frac{C_{G2}}{2}",
+   "after": "C_{\\mathrm{Daughter}} = \\frac{C_{G2}}{2}"
+  },
+  {
+   "id": "wc-chem11-ocsbpat-v3-004",
+   "words": [
+    "hybrid"
+   ],
+   "before": "N_{hybrid} = \\sigma + \\text{lone pairs}",
+   "after": "N_{\\mathrm{hybrid}} = \\sigma + \\text{lone pairs}"
+  },
+  {
+   "id": "wc-chem11-ocsbpat-v3-044",
+   "words": [
+    "total",
+    "groups"
+   ],
+   "before": "I_{total} = \\sum I_{groups}",
+   "after": "I_{\\mathrm{total}} = \\sum I_{\\mathrm{groups}}"
+  },
+  {
+   "id": "wc-chem11-ocsbpat-v3-046",
+   "words": [
+    "hybrid",
+    "canonical"
+   ],
+   "before": "E_{hybrid} < E_{canonical}",
+   "after": "E_{\\mathrm{hybrid}} < E_{\\mathrm{canonical}}"
+  },
+  {
+   "id": "wc-chem11-ocsbpat-v3-049",
+   "words": [
+    "res",
+    "hybrid",
+    "stable"
+   ],
+   "before": "Δ E_{res} = E_{hybrid} - E_{stable}",
+   "after": "Δ E_{\\mathrm{res}} = E_{\\mathrm{hybrid}} - E_{\\mathrm{stable}}"
+  },
+  {
+   "id": "wc-chem11-ocsbpat-v3-056",
+   "words": [
+    "bp"
+   ],
+   "before": "ΔT_{bp} > 30 \\text{ K}",
+   "after": "ΔT_{\\mathrm{bp}} > 30 \\text{ K}"
+  },
+  {
+   "id": "wc-chem11-ocsbpat-v3-059",
+   "words": [
+    "ext",
+    "liquid"
+   ],
+   "before": "P_{ext} = V.P._{liquid}",
+   "after": "P_{\\mathrm{ext}} = V.P._{\\mathrm{liquid}}"
+  },
+  {
+   "id": "wc-chem11-ocsbpat-v3-061",
+   "words": [
+    "organic",
+    "aqueous"
+   ],
+   "before": "K = \\frac{C_{organic}}{C_{aqueous}}",
+   "after": "K = \\frac{C_{\\mathrm{organic}}}{C_{\\mathrm{aqueous}}}"
+  },
+  {
+   "id": "wc-bio11-soia-v3-081",
+   "words": [
+    "eggs"
+   ],
+   "before": "2500 \\le N_{eggs} \\le 3000",
+   "after": "2500 \\le N_{\\mathrm{eggs}} \\le 3000"
+  },
+  {
+   "id": "wc-bio12-hhad-v3-002",
+   "words": [
+    "fever"
+   ],
+   "before": "T_{fever} = 39 - 40 ^\\circ\\text{C}",
+   "after": "T_{\\mathrm{fever}} = 39 - 40 ^\\circ\\text{C}"
+  },
+  {
+   "id": "wc-bio11-rip-v3-021",
+   "words": [
+    "gross",
+    "used"
+   ],
+   "before": "Net\\ ATP = 4_{gross} - 2_{used} = 2",
+   "after": "Net\\ ATP = 4_{\\mathrm{gross}} - 2_{\\mathrm{used}} = 2"
+  },
+  {
+   "id": "wc-math11-sas-v3-035",
+   "words": [
+    "new"
+   ],
+   "before": "r_{new} = r_1 \\cdot r_2",
+   "after": "r_{\\mathrm{new}} = r_1 \\cdot r_2"
+  },
+  {
+   "id": "wc-math11-sas-v3-058",
+   "words": [
+    "total",
+    "odd"
+   ],
+   "before": "S_{total} = (1+r) S_{odd}",
+   "after": "S_{\\mathrm{total}} = (1+r) S_{\\mathrm{odd}}"
+  },
+  {
+   "id": "wc-math11-sas-v3-059",
+   "words": [
+    "new",
+    "old"
+   ],
+   "before": "r_{new} = \\frac{1}{r_{old}}",
+   "after": "r_{\\mathrm{new}} = \\frac{1}{r_{\\mathrm{old}}}"
+  },
+  {
+   "id": "wc-bio11-b-v3-025",
+   "words": [
+    "weight"
+   ],
+   "before": "M_{weight} < 1000 \\text{ Da vs. } > 1000 \\text{ Da}",
+   "after": "M_{\\mathrm{weight}} < 1000 \\text{ Da vs. } > 1000 \\text{ Da}"
+  },
+  {
+   "id": "wc-bio11-b-v3-027",
+   "words": [
+    "lipid"
+   ],
+   "before": "M_{lipid} \\le 800 \\text{ Da}",
+   "after": "M_{\\mathrm{lipid}} \\le 800 \\text{ Da}"
+  },
+  {
+   "id": "wc-math11-tf-v3-063",
+   "words": [
+    "max"
+   ],
+   "before": "y_{max} = \\sqrt{a^2 + b^2}",
+   "after": "y_{\\mathrm{max}} = \\sqrt{a^2 + b^2}"
+  },
+  {
+   "id": "wc-math11-tf-v3-064",
+   "words": [
+    "min"
+   ],
+   "before": "y_{min} = -\\sqrt{a^2 + b^2}",
+   "after": "y_{\\mathrm{min}} = -\\sqrt{a^2 + b^2}"
+  },
+  {
+   "id": "wc-bio11-ccai-v3-040",
+   "words": [
+    "total",
+    "bone",
+    "renal",
+    "gut"
+   ],
+   "before": "Ca^{2+}_{total} = Ca^{2+}_{bone} + Ca^{2+}_{renal} + Ca^{2+}_{gut}",
+   "after": "Ca^{2+}_{\\mathrm{total}} = Ca^{2+}_{\\mathrm{bone}} + Ca^{2+}_{\\mathrm{renal}} + Ca^{2+}_{\\mathrm{gut}}"
+  },
+  {
+   "id": "wc-bio11-ccai-v3-041",
+   "words": [
+    "blood"
+   ],
+   "before": "\\text{Ca}^{2+}_{blood} \\leftrightarrow \\text{PTH (hypercalcemic)} \\quad \\text{vs} \\quad \\text{TCT (hypocalcemic)}",
+   "after": "\\text{Ca}^{2+}_{\\mathrm{blood}} \\leftrightarrow \\text{PTH (hypercalcemic)} \\quad \\text{vs} \\quad \\text{TCT (hypocalcemic)}"
+  },
+  {
+   "id": "wc-bio12-mboi-v3-139",
+   "words": [
+    "unknown"
+   ],
+   "before": "Function_{unknown} > 50\\%",
+   "after": "Function_{\\mathrm{unknown}} > 50\\%"
+  },
+  {
+   "id": "wc-bio12-mboi-v3-140",
+   "words": [
+    "coding"
+   ],
+   "before": "DNA_{coding} < 2\\%",
+   "after": "DNA_{\\mathrm{coding}} < 2\\%"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-004",
+   "words": [
+    "cells",
+    "nuclei"
+   ],
+   "before": "N_{cells} = 7, N_{nuclei} = 8",
+   "after": "N_{\\mathrm{cells}} = 7, N_{\\mathrm{nuclei}} = 8"
+  },
+  {
+   "id": "wc-bio12-mboi-v3-170",
+   "words": [
+    "max",
+    "min"
+   ],
+   "before": "G_{max} = 2968, G_{min} = 231",
+   "after": "G_{\\mathrm{max}} = 2968, G_{\\mathrm{min}} = 231"
+  },
+  {
+   "id": "wc-bio12-mboi-v3-207",
+   "words": [
+    "haploid"
+   ],
+   "before": "C_{haploid} = 3.3 \\times 10^9 \\text{ bp}",
+   "after": "C_{\\mathrm{haploid}} = 3.3 \\times 10^9 \\text{ bp}"
+  },
+  {
+   "id": "wc-math11-bt-v3-039",
+   "words": [
+    "odd",
+    "even"
+   ],
+   "before": "S_{odd} = S_{even} = 2^{n-1}",
+   "after": "S_{\\mathrm{odd}} = S_{\\mathrm{even}} = 2^{n-1}"
+  },
+  {
+   "id": "wc-math11-bt-v3-043",
+   "words": [
+    "max"
+   ],
+   "before": "^nC_{max} = ^nC_{\\lfloor n/2 \\rfloor}",
+   "after": "^nC_{\\mathrm{max}} = ^nC_{\\lfloor n/2 \\rfloor}"
+  },
+  {
+   "id": "wc-bio12-e-v3-006",
+   "words": [
+    "earth"
+   ],
+   "before": "t_{earth} \\approx 4000\\text{ years}",
+   "after": "t_{\\mathrm{earth}} \\approx 4000\\text{ years}"
+  },
+  {
+   "id": "wc-bio12-mboi-v3-243",
+   "words": [
+    "avg"
+   ],
+   "before": "L_{avg} \\approx 3 \\times 10^3 \\text{ bp}",
+   "after": "L_{\\mathrm{avg}} \\approx 3 \\times 10^3 \\text{ bp}"
+  },
+  {
+   "id": "wc-bio12-oap-v3-009",
+   "words": [
+    "births",
+    "initial"
+   ],
+   "before": "b = \\frac{\\Delta N_{births}}{N_{initial}}",
+   "after": "b = \\frac{\\Delta N_{\\mathrm{births}}}{N_{\\mathrm{initial}}}"
+  },
+  {
+   "id": "wc-bio12-oap-v3-013",
+   "words": [
+    "total"
+   ],
+   "before": "\\% \\text{Sex} = \\left( \\frac{n_i}{N_{total}} \\right) \\times 100",
+   "after": "\\% \\text{Sex} = \\left( \\frac{n_i}{N_{\\mathrm{total}}} \\right) \\times 100"
+  },
+  {
+   "id": "wc-math11-pac-v3-009",
+   "words": [
+    "units"
+   ],
+   "before": "N = n_1 \\times n_2 \\times \\dots \\times n_{units}",
+   "after": "N = n_1 \\times n_2 \\times \\dots \\times n_{\\mathrm{units}}"
+  },
+  {
+   "id": "wc-math11-pac-v3-030",
+   "words": [
+    "circular"
+   ],
+   "before": "P_{circular} = (n - 1)!",
+   "after": "P_{\\mathrm{circular}} = (n - 1)!"
+  },
+  {
+   "id": "wc-bio12-poiav-v3-100",
+   "words": [
+    "cycle"
+   ],
+   "before": "T_{cycle} \\approx 14 \\text{ days}",
+   "after": "T_{\\mathrm{cycle}} \\approx 14 \\text{ days}"
+  },
+  {
+   "id": "wc-bio11-pk-v3-028",
+   "words": [
+    "flagella"
+   ],
+   "before": "n_{flagella} = 2 \\text{ (lateral, unequal)}",
+   "after": "n_{\\mathrm{flagella}} = 2 \\text{ (lateral, unequal)}"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-075",
+   "words": [
+    "max"
+   ],
+   "before": "C_{max} = 0.05\\% = 500\\, \\mu l L^{-1}",
+   "after": "C_{\\mathrm{max}} = 0.05\\% = 500\\, \\mu l L^{-1}"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-078",
+   "words": [
+    "opt",
+    "opt"
+   ],
+   "before": "T_{opt} (C4) > T_{opt} (C3)",
+   "after": "T_{\\mathrm{opt}} (C4) > T_{\\mathrm{opt}} (C3)"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-086",
+   "words": [
+    "opt"
+   ],
+   "before": "T_{opt}(C3) \\approx 20\\text{–}25\\,^{\\circ}\\mathrm{C}",
+   "after": "T_{\\mathrm{opt}}(C3) \\approx 20\\text{–}25\\,^{\\circ}\\mathrm{C}"
+  },
+  {
+   "id": "wc-bio11-pihp-v3-087",
+   "words": [
+    "opt"
+   ],
+   "before": "T_{opt}(C4) > 30\\,^{\\circ}\\mathrm{C}",
+   "after": "T_{\\mathrm{opt}}(C4) > 30\\,^{\\circ}\\mathrm{C}"
+  },
+  {
+   "id": "wc-bio11-aofp-v3-027",
+   "words": [
+    "patches"
+   ],
+   "before": "2 \\le N_{patches} \\le 4",
+   "after": "2 \\le N_{\\mathrm{patches}} \\le 4"
+  },
+  {
+   "id": "wc-bio11-aofp-v3-031",
+   "words": [
+    "xylem"
+   ],
+   "before": "N_{xylem} > 6",
+   "after": "N_{\\mathrm{xylem}} > 6"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-081",
+   "words": [
+    "total",
+    "sac"
+   ],
+   "before": "N_{total} = 4 \\times N_{sac}",
+   "after": "N_{\\mathrm{total}} = 4 \\times N_{\\mathrm{sac}}"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-098",
+   "words": [
+    "viable"
+   ],
+   "before": "t_{viable} > \\text{months}",
+   "after": "t_{\\mathrm{viable}} > \\text{months}"
+  },
+  {
+   "id": "wc-math12-raf-v3-023",
+   "words": [
+    "sym"
+   ],
+   "before": "N_{sym} = 2^{n(n+1)/2}",
+   "after": "N_{\\mathrm{sym}} = 2^{n(n+1)/2}"
+  },
+  {
+   "id": "wc-math12-raf-v3-024",
+   "words": [
+    "reflexive"
+   ],
+   "before": "R_{reflexive} = R \\cup \\Delta",
+   "after": "R_{\\mathrm{reflexive}} = R \\cup \\Delta"
+  },
+  {
+   "id": "wc-phy11-soparm-v3-076",
+   "words": [
+    "initial",
+    "final"
+   ],
+   "before": "\\vec{P}_{initial} = \\vec{P}_{final}",
+   "after": "\\vec{P}_{\\mathrm{initial}} = \\vec{P}_{\\mathrm{final}}"
+  },
+  {
+   "id": "wc-phy12-a-v3-088",
+   "words": [
+    "initial",
+    "final"
+   ],
+   "before": "h\\nu = E_{initial} - E_{final}",
+   "after": "h\\nu = E_{\\mathrm{initial}} - E_{\\mathrm{final}}"
+  },
+  {
+   "id": "wc-math11-s-v3-005",
+   "words": [
+    "max",
+    "min"
+   ],
+   "before": "\\text{Range} = X_{max} - X_{min}",
+   "after": "\\text{Range} = X_{\\mathrm{max}} - X_{\\mathrm{min}}"
+  },
+  {
+   "id": "wc-math11-s-v3-036",
+   "words": [
+    "max",
+    "min"
+   ],
+   "before": "R = x_{max} - x_{min}",
+   "after": "R = x_{\\mathrm{max}} - x_{\\mathrm{min}}"
+  },
+  {
+   "id": "wc-math11-s-v3-045",
+   "words": [
+    "population"
+   ],
+   "before": "A \\cup A' = U_{population}",
+   "after": "A \\cup A' = U_{\\mathrm{population}}"
+  },
+  {
+   "id": "wc-bio12-bac-v3-024",
+   "words": [
+    "rec",
+    "described",
+    "total"
+   ],
+   "before": "P_{rec} = \\frac{N_{described}}{N_{total}} \\times 100",
+   "after": "P_{\\mathrm{rec}} = \\frac{N_{\\mathrm{described}}}{N_{\\mathrm{total}}} \\times 100"
+  },
+  {
+   "id": "wc-bio12-bac-v3-025",
+   "words": [
+    "total",
+    "recorded"
+   ],
+   "before": "N_{total} = \\frac{N_{recorded}}{0.22}",
+   "after": "N_{\\mathrm{total}} = \\frac{N_{\\mathrm{recorded}}}{0.22}"
+  },
+  {
+   "id": "wc-bio12-bac-v3-042",
+   "words": [
+    "frugivores"
+   ],
+   "before": "Z_{frugivores} = 1.15",
+   "after": "Z_{\\mathrm{frugivores}} = 1.15"
+  },
+  {
+   "id": "wc-bio12-mihw-v3-029",
+   "words": [
+    "out"
+   ],
+   "before": "S_{in} = k \\cdot S_{out}",
+   "after": "S_{in} = k \\cdot S_{\\mathrm{out}}"
+  },
+  {
+   "id": "wc-bio12-srifp-v3-246",
+   "words": [
+    "total",
+    "zygotic",
+    "apomictic"
+   ],
+   "before": "E_{total} = E_{zygotic} + E_{apomictic}",
+   "after": "E_{\\mathrm{total}} = E_{\\mathrm{zygotic}} + E_{\\mathrm{apomictic}}"
+  },
+  {
+   "id": "wc-math11-ittdg-v3-012",
+   "words": [
+    "octants"
+   ],
+   "before": "N_{octants} = 2^3 = 8",
+   "after": "N_{\\mathrm{octants}} = 2^3 = 8"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-014",
+   "words": [
+    "cov"
+   ],
+   "before": "r_{VdW} > r_{cov}",
+   "after": "r_{VdW} > r_{\\mathrm{cov}}"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-015",
+   "words": [
+    "max"
+   ],
+   "before": "C_{max} = 4 \\text{ (for n=2)}",
+   "after": "C_{\\mathrm{max}} = 4 \\text{ (for n=2)}"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-072",
+   "words": [
+    "bp"
+   ],
+   "before": "\\text{Steric Number} = n_{bp} + n_{lp}",
+   "after": "\\text{Steric Number} = n_{\\mathrm{bp}} + n_{lp}"
+  },
+  {
+   "id": "wc-bio11-tlw-v3-039",
+   "words": [
+    "plant",
+    "life"
+   ],
+   "before": "G_{plant} \\propto t_{life}",
+   "after": "G_{\\mathrm{plant}} \\propto t_{\\mathrm{life}}"
+  },
+  {
+   "id": "wc-chem12-b-v3-030",
+   "words": [
+    "total",
+    "essential",
+    "non-essential"
+   ],
+   "before": "n_{total} = n_{essential} + n_{non-essential}",
+   "after": "n_{\\mathrm{total}} = n_{\\mathrm{essential}} + n_{\\text{non-essential}}"
+  },
+  {
+   "id": "wc-chem12-b-v3-032",
+   "words": [
+    "isoelectric"
+   ],
+   "before": "pH_{isoelectric} = \\frac{pK_{a1} + pK_{a2}}{2}",
+   "after": "pH_{\\mathrm{isoelectric}} = \\frac{pK_{a1} + pK_{a2}}{2}"
+  },
+  {
+   "id": "wc-chem12-b-v3-036",
+   "words": [
+    "protein"
+   ],
+   "before": "Mass_{protein} > 10,000u",
+   "after": "Mass_{\\mathrm{protein}} > 10,000u"
+  },
+  {
+   "id": "wc-chem12-b-v3-051",
+   "words": [
+    "max"
+   ],
+   "before": "V = \\frac{V_{max}[S]}{K_m + [S]}",
+   "after": "V = \\frac{V_{\\mathrm{max}}[S]}{K_m + [S]}"
+  },
+  {
+   "id": "wc-bio12-oap-v3-108",
+   "words": [
+    "with",
+    "alone"
+   ],
+   "before": "r_{with} < r_{alone}",
+   "after": "r_{\\mathrm{with}} < r_{\\mathrm{alone}}"
+  },
+  {
+   "id": "wc-bio12-oap-v3-115",
+   "words": [
+    "rat"
+   ],
+   "before": "r_{rat} = 0.015",
+   "after": "r_{\\mathrm{rat}} = 0.015"
+  },
+  {
+   "id": "wc-bio12-oap-v3-116",
+   "words": [
+    "beetle"
+   ],
+   "before": "r_{beetle} = 0.12",
+   "after": "r_{\\mathrm{beetle}} = 0.12"
+  },
+  {
+   "id": "wc-bio12-hr-v3-185",
+   "words": [
+    "scrotum",
+    "body"
+   ],
+   "before": "T_{scrotum} = T_{body} - (2 \\text{ to } 2.5)^{\\circ}C",
+   "after": "T_{\\mathrm{scrotum}} = T_{\\mathrm{body}} - (2 \\text{ to } 2.5)^{\\circ}C"
+  },
+  {
+   "id": "wc-chem12-prtpc-v3-035",
+   "words": [
+    "limiting",
+    "product"
+   ],
+   "before": "Yield = n_{limiting} \\times M_{product}",
+   "after": "Yield = n_{\\mathrm{limiting}} \\times M_{\\mathrm{product}}"
+  },
+  {
+   "id": "wc-chem12-prtpc-v3-036",
+   "words": [
+    "observed",
+    "literature"
+   ],
+   "before": "T_{observed} \\approx T_{literature}",
+   "after": "T_{\\mathrm{observed}} \\approx T_{\\mathrm{literature}}"
+  },
+  {
+   "id": "wc-chem12-prtpc-v3-038",
+   "words": [
+    "solute"
+   ],
+   "before": "M = \\frac{w \\times 1000}{M_{solute} \\times V_{mL}}",
+   "after": "M = \\frac{w \\times 1000}{M_{\\mathrm{solute}} \\times V_{mL}}"
+  },
+  {
+   "id": "wc-chem12-prtpc-v3-046",
+   "words": [
+    "titre",
+    "final",
+    "initial"
+   ],
+   "before": "V_{titre} = V_{final} - V_{initial}",
+   "after": "V_{\\mathrm{titre}} = V_{\\mathrm{final}} - V_{\\mathrm{initial}}"
+  },
+  {
+   "id": "wc-chem12-prtpc-v3-062",
+   "words": [
+    "sol"
+   ],
+   "before": "\\Delta_{sol}H = q_p / n",
+   "after": "\\Delta_{\\mathrm{sol}}H = q_p / n"
+  },
+  {
+   "id": "wc-chem12-prtpc-v3-070",
+   "words": [
+    "neut"
+   ],
+   "before": "\\Delta_{neut}H \\approx -57.1 \\text{ kJ mol}^{-1}",
+   "after": "\\Delta_{\\mathrm{neut}}H \\approx -57.1 \\text{ kJ mol}^{-1}"
+  },
+  {
+   "id": "wc-bio11-rip-v3-080",
+   "words": [
+    "carb",
+    "prot",
+    "fat"
+   ],
+   "before": "RQ_{carb} > RQ_{prot} > RQ_{fat}",
+   "after": "RQ_{\\mathrm{carb}} > RQ_{\\mathrm{prot}} > RQ_{\\mathrm{fat}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-010",
+   "words": [
+    "total"
+   ],
+   "before": "R_{total} = LSR + (CSR \\times LC)",
+   "after": "R_{\\mathrm{total}} = LSR + (CSR \\times LC)"
+  },
+  {
+   "id": "wc-phy12-es-v3-017",
+   "words": [
+    "net"
+   ],
+   "before": "F_{net} = -kx - bv",
+   "after": "F_{\\mathrm{net}} = -kx - bv"
+  },
+  {
+   "id": "wc-phy12-es-v3-024",
+   "words": [
+    "meniscus",
+    "surface"
+   ],
+   "before": "h = h_{meniscus} - h_{surface}",
+   "after": "h = h_{\\mathrm{meniscus}} - h_{\\mathrm{surface}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-025",
+   "words": [
+    "solution",
+    "water"
+   ],
+   "before": "h_{solution} < h_{water}",
+   "after": "h_{\\mathrm{solution}} < h_{\\mathrm{water}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-036",
+   "words": [
+    "res"
+   ],
+   "before": "f_{res} = \\frac{nv}{4(l+e)}",
+   "after": "f_{\\mathrm{res}} = \\frac{nv}{4(l+e)}"
+  },
+  {
+   "id": "wc-phy12-es-v3-043",
+   "words": [
+    "mean"
+   ],
+   "before": "S_{mean} = \\frac{S_1 + S_2}{2}",
+   "after": "S_{\\mathrm{mean}} = \\frac{S_1 + S_2}{2}"
+  },
+  {
+   "id": "wc-phy12-es-v3-066",
+   "words": [
+    "knee",
+    "barrier"
+   ],
+   "before": "V_{knee} \\approx V_{barrier}",
+   "after": "V_{\\mathrm{knee}} \\approx V_{\\mathrm{barrier}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-071",
+   "words": [
+    "applied"
+   ],
+   "before": "V_{applied} > V_z \\text{ (for breakdown)}",
+   "after": "V_{\\mathrm{applied}} > V_z \\text{ (for breakdown)}"
+  },
+  {
+   "id": "wc-phy12-es-v3-072",
+   "words": [
+    "breakdown"
+   ],
+   "before": "V_{breakdown} \\propto \\frac{1}{\\text{Doping Density}}",
+   "after": "V_{\\mathrm{breakdown}} \\propto \\frac{1}{\\text{Doping Density}}"
+  },
+  {
+   "id": "wc-bio11-bfac-v3-071",
+   "words": [
+    "cycle"
+   ],
+   "before": "Rate = \\frac{60}{t_{cycle}} \\text{ cycles/min}",
+   "after": "Rate = \\frac{60}{t_{\\mathrm{cycle}}} \\text{ cycles/min}"
+  },
+  {
+   "id": "wc-bio11-bfac-v3-072",
+   "words": [
+    "cycle"
+   ],
+   "before": "T_{cycle} = \\frac{60}{\\text{Heart Rate}} = 0.8 \\text{ s}",
+   "after": "T_{\\mathrm{cycle}} = \\frac{60}{\\text{Heart Rate}} = 0.8 \\text{ s}"
+  },
+  {
+   "id": "wc-bio11-bfac-v3-106",
+   "words": [
+    "high"
+   ],
+   "before": "BP_{high} > 140/90 \\text{ mm Hg}",
+   "after": "BP_{\\mathrm{high}} > 140/90 \\text{ mm Hg}"
+  },
+  {
+   "id": "wc-bio11-b-v3-115",
+   "words": [
+    "cat"
+   ],
+   "before": "Rate_{cat} = 6 \\times 10^5 \\text{ molecules/sec}",
+   "after": "Rate_{\\mathrm{cat}} = 6 \\times 10^5 \\text{ molecules/sec}"
+  },
+  {
+   "id": "wc-bio11-b-v3-117",
+   "words": [
+    "act",
+    "transition",
+    "substrate"
+   ],
+   "before": "E_{act} = E_{transition} - E_{substrate}",
+   "after": "E_{\\mathrm{act}} = E_{\\mathrm{transition}} - E_{\\mathrm{substrate}}"
+  },
+  {
+   "id": "wc-bio11-b-v3-119",
+   "words": [
+    "max"
+   ],
+   "before": "v = \\frac{V_{max}[S]}{K_m(1 + \\frac{[I]}{K_i}) + [S]}",
+   "after": "v = \\frac{V_{\\mathrm{max}}[S]}{K_m(1 + \\frac{[I]}{K_i}) + [S]}"
+  },
+  {
+   "id": "wc-bio12-e-v3-096",
+   "words": [
+    "extreme",
+    "mean"
+   ],
+   "before": "P_{extreme} > P_{mean}",
+   "after": "P_{\\mathrm{extreme}} > P_{\\mathrm{mean}}"
+  },
+  {
+   "id": "wc-bio12-e-v3-104",
+   "words": [
+    "total",
+    "white",
+    "dark"
+   ],
+   "before": "P_{total} = P_{white} + P_{dark}",
+   "after": "P_{\\mathrm{total}} = P_{\\mathrm{white}} + P_{\\mathrm{dark}}"
+  },
+  {
+   "id": "wc-bio11-ctuol-v3-103",
+   "words": [
+    "total"
+   ],
+   "before": "n_{total} = 46 \\text{ (23 pairs)}",
+   "after": "n_{\\mathrm{total}} = 46 \\text{ (23 pairs)}"
+  },
+  {
+   "id": "wc-bio11-epate-v3-074",
+   "words": [
+    "urine",
+    "filtrate"
+   ],
+   "before": "C_{urine} \\approx 4 \\times C_{filtrate}",
+   "after": "C_{\\mathrm{urine}} \\approx 4 \\times C_{\\mathrm{filtrate}}"
+  },
+  {
+   "id": "wc-bio11-epate-v3-076",
+   "words": [
+    "blood",
+    "secreted"
+   ],
+   "before": "\\Delta pH_{blood} \\propto [H^+]_{secreted}",
+   "after": "\\Delta pH_{\\mathrm{blood}} \\propto [H^+]_{\\mathrm{secreted}}"
+  },
+  {
+   "id": "wc-bio12-bac-v3-083",
+   "words": [
+    "extinction"
+   ],
+   "before": "R_{extinction} \\downarrow \\approx 30\\%",
+   "after": "R_{\\mathrm{extinction}} \\downarrow \\approx 30\\%"
+  },
+  {
+   "id": "wc-math11-cs-v3-113",
+   "words": [
+    "major"
+   ],
+   "before": "L_{major} = 2a",
+   "after": "L_{\\mathrm{major}} = 2a"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-079",
+   "words": [
+    "graphite",
+    "diamond"
+   ],
+   "before": "G_{graphite} < G_{diamond}",
+   "after": "G_{\\mathrm{graphite}} < G_{\\mathrm{diamond}}"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-081",
+   "words": [
+    "graphite"
+   ],
+   "before": "\\Delta_f H^{\\ominus}_{graphite} = 0",
+   "after": "\\Delta_f H^{\\ominus}_{\\mathrm{graphite}} = 0"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-102",
+   "words": [
+    "total"
+   ],
+   "before": "q_{total} = \\sum n_i z_i = 0",
+   "after": "q_{\\mathrm{total}} = \\sum n_i z_i = 0"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-086",
+   "words": [
+    "covalent"
+   ],
+   "before": "E_{H−bond} < E_{covalent}",
+   "after": "E_{H−bond} < E_{\\mathrm{covalent}}"
+  },
+  {
+   "id": "wc-math12-i-v3-084",
+   "words": [
+    "odd",
+    "even",
+    "even"
+   ],
+   "before": "\\int_{-a}^{a} (f_{odd} + f_{even}) dx = 2\\int_{0}^{a} f_{even} dx",
+   "after": "\\int_{-a}^{a} (f_{\\mathrm{odd}} + f_{\\mathrm{even}}) dx = 2\\int_{0}^{a} f_{\\mathrm{even}} dx"
+  },
+  {
+   "id": "wc-bio11-ccacd-v3-081",
+   "words": [
+    "final",
+    "initial"
+   ],
+   "before": "n_{final} = n_{initial} \\times 2^k",
+   "after": "n_{\\mathrm{final}} = n_{\\mathrm{initial}} \\times 2^k"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-117",
+   "words": [
+    "total"
+   ],
+   "before": "V_{CO_2} = 0.0003 \\times V_{total}",
+   "after": "V_{CO_2} = 0.0003 \\times V_{\\mathrm{total}}"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-149",
+   "words": [
+    "bp"
+   ],
+   "before": "T_{bp} = 180\\,\\mathrm{K}",
+   "after": "T_{\\mathrm{bp}} = 180\\,\\mathrm{K}"
+  },
+  {
+   "id": "wc-chem12-pbe-v3-181",
+   "words": [
+    "mp"
+   ],
+   "before": "T_{mp} = 2453\\text{ K}",
+   "after": "T_{\\mathrm{mp}} = 2453\\text{ K}"
+  },
+  {
+   "id": "wc-bio12-eco-v3-011",
+   "words": [
+    "dec"
+   ],
+   "before": "R_{dec} \\propto \\text{Temp} \\times \\text{Moisture}",
+   "after": "R_{\\mathrm{dec}} \\propto \\text{Temp} \\times \\text{Moisture}"
+  },
+  {
+   "id": "wc-bio12-eco-v3-040",
+   "words": [
+    "captured"
+   ],
+   "before": "E_{captured} = (0.02 \\text{ to } 0.10) \\times PAR",
+   "after": "E_{\\mathrm{captured}} = (0.02 \\text{ to } 0.10) \\times PAR"
+  },
+  {
+   "id": "wc-bio12-eco-v3-048",
+   "words": [
+    "out"
+   ],
+   "before": "\\text{Efficiency} = \\frac{E_{out}}{E_{in}} \\times 100",
+   "after": "\\text{Efficiency} = \\frac{E_{\\mathrm{out}}}{E_{in}} \\times 100"
+  },
+  {
+   "id": "wc-bio12-eco-v3-068",
+   "words": [
+    "low"
+   ],
+   "before": "E_{up} < E_{low}",
+   "after": "E_{up} < E_{\\mathrm{low}}"
+  },
+  {
+   "id": "wc-bio12-eco-v3-072",
+   "words": [
+    "producers",
+    "consumers"
+   ],
+   "before": "B_{producers} < B_{consumers}",
+   "after": "B_{\\mathrm{producers}} < B_{\\mathrm{consumers}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-171",
+   "words": [
+    "net",
+    "bond"
+   ],
+   "before": "\\vec{\\mu}_{net} = \\sum \\vec{\\mu}_{bond}",
+   "after": "\\vec{\\mu}_{\\mathrm{net}} = \\sum \\vec{\\mu}_{\\mathrm{bond}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-173",
+   "words": [
+    "net",
+    "bonds"
+   ],
+   "before": "\\vec{\\mu}_{net} = \\vec{\\mu}_{lp} + \\vec{\\mu}_{bonds}",
+   "after": "\\vec{\\mu}_{\\mathrm{net}} = \\vec{\\mu}_{lp} + \\vec{\\mu}_{\\mathrm{bonds}}"
+  },
+  {
+   "id": "wc-chem11-cbams-v3-178",
+   "words": [
+    "net",
+    "lattice"
+   ],
+   "before": "\\Delta H_{net} = \\Delta_i H + \\Delta_{eg} H + \\Delta_{lattice} H",
+   "after": "\\Delta H_{\\mathrm{net}} = \\Delta_i H + \\Delta_{eg} H + \\Delta_{\\mathrm{lattice}} H"
+  },
+  {
+   "id": "wc-math12-itf-v3-096",
+   "words": [
+    "tan"
+   ],
+   "before": "D_{tan} = \\mathbb{R} - \\{(2n + 1)\\frac{\\pi}{2} : n \\in \\mathbb{Z}\\}",
+   "after": "D_{\\mathrm{tan}} = \\mathbb{R} - \\{(2n + 1)\\frac{\\pi}{2} : n \\in \\mathbb{Z}\\}"
+  },
+  {
+   "id": "wc-phy12-es-v3-081",
+   "words": [
+    "eq"
+   ],
+   "before": "R_{eq} = \\frac{R \\cdot R_b}{R + R_b} < R",
+   "after": "R_{\\mathrm{eq}} = \\frac{R \\cdot R_b}{R + R_b} < R"
+  },
+  {
+   "id": "wc-phy12-es-v3-086",
+   "words": [
+    "actual",
+    "nominal"
+   ],
+   "before": "R_{actual} = R_{nominal} \\pm \\text{Tolerance}",
+   "after": "R_{\\mathrm{actual}} = R_{\\mathrm{nominal}} \\pm \\text{Tolerance}"
+  },
+  {
+   "id": "wc-phy12-es-v3-089",
+   "words": [
+    "nom"
+   ],
+   "before": "\\text{Range} = R_{nom} (1 \\pm \\text{Tolerance})",
+   "after": "\\text{Range} = R_{\\mathrm{nom}} (1 \\pm \\text{Tolerance})"
+  },
+  {
+   "id": "wc-phy12-es-v3-091",
+   "words": [
+    "overlap"
+   ],
+   "before": "C = \\frac{\\epsilon_0 A_{overlap}}{d}",
+   "after": "C = \\frac{\\epsilon_0 A_{\\mathrm{overlap}}}{d}"
+  },
+  {
+   "id": "wc-phy12-es-v3-094",
+   "words": [
+    "total"
+   ],
+   "before": "R_{total} = \\frac{R_c R_b}{R_c + R_b} < R_c",
+   "after": "R_{\\mathrm{total}} = \\frac{R_c R_b}{R_c + R_b} < R_c"
+  },
+  {
+   "id": "wc-chem12-b-v3-159",
+   "words": [
+    "amino",
+    "carboxyl"
+   ],
+   "before": "N_{amino} < N_{carboxyl}",
+   "after": "N_{\\mathrm{amino}} < N_{\\mathrm{carboxyl}}"
+  },
+  {
+   "id": "wc-math12-va-v3-091",
+   "words": [
+    "net"
+   ],
+   "before": "F_{net} = \\sqrt{F_1^2 + F_2^2}",
+   "after": "F_{\\mathrm{net}} = \\sqrt{F_1^2 + F_2^2}"
+  },
+  {
+   "id": "wc-chem12-ck-v3-099",
+   "words": [
+    "cat",
+    "uncat"
+   ],
+   "before": "\\Delta G_{cat} = \\Delta G_{uncat} < 0",
+   "after": "\\Delta G_{\\mathrm{cat}} = \\Delta G_{\\mathrm{uncat}} < 0"
+  },
+  {
+   "id": "wc-math11-tf-v3-073",
+   "words": [
+    "total"
+   ],
+   "before": "\\theta_{total} = x + y",
+   "after": "\\theta_{\\mathrm{total}} = x + y"
+  },
+  {
+   "id": "wc-chem12-ck-v3-125",
+   "words": [
+    "inst"
+   ],
+   "before": "r_{inst} \\propto [Reactant]^n",
+   "after": "r_{\\mathrm{inst}} \\propto [Reactant]^n"
+  },
+  {
+   "id": "wc-math11-tf-v3-140",
+   "words": [
+    "ship",
+    "land"
+   ],
+   "before": "\\frac{D_{ship}}{L_{land}} = \\text{Ratio}",
+   "after": "\\frac{D_{\\mathrm{ship}}}{L_{\\mathrm{land}}} = \\text{Ratio}"
+  },
+  {
+   "id": "wc-phy12-es-v3-143",
+   "words": [
+    "image",
+    "image"
+   ],
+   "before": "h_{image} > 0 \\text{ (Erect)}, h_{image} < 0 \\text{ (Inverted)}",
+   "after": "h_{\\mathrm{image}} > 0 \\text{ (Erect)}, h_{\\mathrm{image}} < 0 \\text{ (Inverted)}"
+  },
+  {
+   "id": "wc-phy12-es-v3-146",
+   "words": [
+    "true",
+    "obs"
+   ],
+   "before": "x_{true} = x_{obs} + e",
+   "after": "x_{\\mathrm{true}} = x_{\\mathrm{obs}} + e"
+  },
+  {
+   "id": "wc-phy12-es-v3-152",
+   "words": [
+    "total"
+   ],
+   "before": "I_{total} \\approx I_s \\text{ (Saturation)}",
+   "after": "I_{\\mathrm{total}} \\approx I_s \\text{ (Saturation)}"
+  },
+  {
+   "id": "wc-phy12-es-v3-177",
+   "words": [
+    "min",
+    "max"
+   ],
+   "before": "I_{min} = \\frac{V}{R + Rh_{max}}",
+   "after": "I_{\\mathrm{min}} = \\frac{V}{R + Rh_{\\mathrm{max}}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-181",
+   "words": [
+    "total",
+    "total",
+    "parallel"
+   ],
+   "before": "V_{total} = \\sum V_i, \\quad I_{total} = \\sum I_{parallel}",
+   "after": "V_{\\mathrm{total}} = \\sum V_i, \\quad I_{\\mathrm{total}} = \\sum I_{\\mathrm{parallel}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-191",
+   "words": [
+    "range"
+   ],
+   "before": "T_{range} = [0, 300] ^\\circ\\text{C}",
+   "after": "T_{\\mathrm{range}} = [0, 300] ^\\circ\\text{C}"
+  },
+  {
+   "id": "wc-phy12-es-v3-198",
+   "words": [
+    "solid"
+   ],
+   "before": "t_{solid} = t_{boiling\\;water}",
+   "after": "t_{\\mathrm{solid}} = t_{boiling\\;water}"
+  },
+  {
+   "id": "wc-phy12-es-v3-199",
+   "words": [
+    "final",
+    "initial"
+   ],
+   "before": "\\Delta T = T_{final} - T_{initial}",
+   "after": "\\Delta T = T_{\\mathrm{final}} - T_{\\mathrm{initial}}"
+  },
+  {
+   "id": "wc-math11-lad-v3-143",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}"
+  },
+  {
+   "id": "wc-phy12-es-v3-203",
+   "words": [
+    "cold",
+    "hot"
+   ],
+   "before": "R_{cold} < R_{hot}",
+   "after": "R_{\\mathrm{cold}} < R_{\\mathrm{hot}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-214",
+   "words": [
+    "solid"
+   ],
+   "before": "t_{solid} \\approx t_{boiling\\,water}",
+   "after": "t_{\\mathrm{solid}} \\approx t_{boiling\\,water}"
+  },
+  {
+   "id": "wc-phy12-es-v3-216",
+   "words": [
+    "lost",
+    "gain"
+   ],
+   "before": "Q_{lost} = Q_{gain}",
+   "after": "Q_{\\mathrm{lost}} = Q_{\\mathrm{gain}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-226",
+   "words": [
+    "mixture"
+   ],
+   "before": "\\Delta Q_{mixture} = 0",
+   "after": "\\Delta Q_{\\mathrm{mixture}} = 0"
+  },
+  {
+   "id": "wc-math11-lad-v3-155",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}"
+  },
+  {
+   "id": "wc-math11-lad-v3-169",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(2) - s(0)}{2 - 0}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(2) - s(0)}{2 - 0}"
+  },
+  {
+   "id": "wc-math11-lad-v3-170",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(2) - s(1.95)}{2 - 1.95}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(2) - s(1.95)}{2 - 1.95}"
+  },
+  {
+   "id": "wc-math11-lad-v3-178",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(2) - s(t_1)}{2 - t_1}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(2) - s(t_1)}{2 - t_1}"
+  },
+  {
+   "id": "wc-math11-lad-v3-179",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(t_2) - s(2)}{t_2 - 2}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(t_2) - s(2)}{t_2 - 2}"
+  },
+  {
+   "id": "wc-math11-lad-v3-180",
+   "words": [
+    "avg"
+   ],
+   "before": "v_{avg} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}",
+   "after": "v_{\\mathrm{avg}} = \\frac{s(t_2) - s(t_1)}{t_2 - t_1}"
+  },
+  {
+   "id": "wc-phy12-es-v3-240",
+   "words": [
+    "milk",
+    "oil",
+    "oil"
+   ],
+   "before": "v = \\frac{2r^2(\\rho_{milk} - \\rho_{oil})g}{9\\eta_{oil}}",
+   "after": "v = \\frac{2r^2(\\rho_{\\mathrm{milk}} - \\rho_{\\mathrm{oil}})g}{9\\eta_{\\mathrm{oil}}}"
+  },
+  {
+   "id": "wc-phy12-es-v3-241",
+   "words": [
+    "liquid",
+    "air"
+   ],
+   "before": "v = \\frac{2r^2(\\rho_{liquid} - \\rho_{air})g}{9\\eta}",
+   "after": "v = \\frac{2r^2(\\rho_{\\mathrm{liquid}} - \\rho_{\\mathrm{air}})g}{9\\eta}"
+  },
+  {
+   "id": "wc-phy12-es-v3-249",
+   "words": [
+    "rise",
+    "meniscus",
+    "surface"
+   ],
+   "before": "h_{rise} = h_{meniscus} - h_{surface}",
+   "after": "h_{\\mathrm{rise}} = h_{\\mathrm{meniscus}} - h_{\\mathrm{surface}}"
+  }
+ ],
+ "floral": {
+  "id": "wc-bio11-mofp-v3-061",
+  "card_formula": "\\oplus \\text{ } \\text{\\={Q}} \\text{ } K_{(5)} C_{(5)}",
+  "as_floral": "⊕ =Q K₍₅₎ C₍₅₎",
+  "validator": [
+   "floral: the formula does not parse"
+  ],
+  "before": {
+   "family": "cardface",
+   "term": "Solanaceae",
+   "chip": "oplus =Q K₍₅₎ C₍₅₎",
+   "subject": "bio",
+   "chip_kind": "formula"
+  },
+  "action": "gist",
+  "after": {
+   "family": "cardface",
+   "term": "Solanaceae",
+   "chip": "",
+   "gist": "Solanaceae flowers are actinomorphic, bisexual, with 5 fused, persistent sepals and 5 fused petals showing valvate aestivation.",
+   "subject": "bio"
+  }
+ },
+ "texts": [
+  {
+   "id": "wc-chem11-h-v3-005",
+   "field": "example",
+   "before": "the formula is C₁H₂₍₁₎₊₂ = CH₄",
+   "after": "the formula CₙH₂ₙ₊₂ with n = 1 gives CH₄"
+  },
+  {
+   "id": "wc-math11-bt-v3-042",
+   "field": "core",
+   "before": "ⁿC₍ₙ₋₁₎/₂ and ⁿC₍ₙ₊₁₎/₂",
+   "after": "C(n, (n−1)/2) and C(n, (n+1)/2)"
+  }
+ ],
+ "errors": [],
+ "locked_skipped": [],
+ "counts": {
+  "unit_formulas": 11,
+  "subscript_formulas": 564,
+  "subscript_words": 805,
+  "formulas_changed": 571,
+  "texts": 2,
+  "errors": 0,
+  "floral": "gist"
+ },
+ "applied": true
+}

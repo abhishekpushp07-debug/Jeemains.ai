@@ -2961,32 +2961,23 @@
  ],
  "specs": {
   "wc-bio11-tlw-v3-001": {
-   "family": "tree",
-   "nodes": [
-    {
-     "id": "bio",
-     "label": "Biodiversity"
-    },
-    {
-     "id": "kno",
-     "label": "1.7-1.8 Million Species"
-    },
-    {
-     "id": "unk",
-     "label": "Unexplored Forms"
-    }
+   "family": "ctable",
+   "title": "Biodiversity Estimates",
+   "columns": [
+    "Category",
+    "Number (Millions)"
    ],
-   "edges": [
-    {
-     "from": "bio",
-     "to": "kno"
-    },
-    {
-     "from": "bio",
-     "to": "unk"
-    }
+   "rows": [
+    [
+     "Minimum",
+     "1.7"
+    ],
+    [
+     "Maximum",
+     "1.8"
+    ]
    ],
-   "caption": "Components of global biodiversity"
+   "mark": "max"
   },
   "wc-bio11-tlw-v3-002": {
    "family": "tree",
@@ -3025,24 +3016,27 @@
    "caption": "Biodiversity across different kingdoms"
   },
   "wc-bio11-tlw-v3-003": {
-   "family": "compare",
-   "left": {
-    "title": "Local Names",
-    "list": [
-     "Vary by region",
-     "Vary by language",
-     "Cause confusion"
+   "family": "ctable",
+   "title": "Nomenclature of Mango",
+   "columns": [
+    "Region/System",
+    "Name"
+   ],
+   "rows": [
+    [
+     "Hindi",
+     "Aam"
+    ],
+    [
+     "Malayalam",
+     "Maanga"
+    ],
+    [
+     "Scientific",
+     "Mangifera indica"
     ]
-   },
-   "right": {
-    "title": "Scientific Names",
-    "list": [
-     "Uniform globally",
-     "Latin-based",
-     "Unique per species"
-    ]
-   },
-   "caption": "Comparison of naming systems"
+   ],
+   "mark": "min"
   },
   "wc-bio11-tlw-v3-004": {
    "family": "tree",
@@ -3155,12 +3149,31 @@
    "family": "photo"
   },
   "wc-bio11-tlw-v3-016": {
-   "family": "tree",
-   "root": "Hierarchy",
-   "children": [
-    "Taxonomic Category (Rank)"
+   "family": "ctable",
+   "title": "Taxonomic Rank for Man",
+   "columns": [
+    "Category",
+    "Rank/Taxon"
    ],
-   "caption": "Conceptualizing a single taxonomic category as a rank"
+   "rows": [
+    [
+     "Kingdom",
+     "Animalia"
+    ],
+    [
+     "Phylum",
+     "Chordata"
+    ],
+    [
+     "Class",
+     "Mammalia"
+    ],
+    [
+     "Order",
+     "Primata"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-tlw-v3-017": {
    "family": "tree",
@@ -3464,6 +3477,278 @@
    "family": "dnapair",
    "seq": "ATCGATCG",
    "caption": "Common genetic material linking all living organisms"
+  },
+  "wc-bio11-tlw-v3-088": {
+   "family": "graph",
+   "x": {
+    "label": "Area (km²)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Species found",
+    "min": 0,
+    "max": 1500
+   },
+   "curves": [
+    {
+     "fn": "200*x**0.77",
+     "label": "Species-Area Relationship"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 200,
+     "label": "1 km²: 200 spp"
+    },
+    {
+     "x": 10,
+     "y": 1200,
+     "label": "10 km²: 1200 spp"
+    }
+   ]
+  },
+  "wc-bio11-tlw-v3-059": {
+   "family": "pedigree",
+   "gens": [
+    [
+     [
+      "M",
+      0
+     ],
+     [
+      "F",
+      0
+     ]
+    ],
+    [
+     [
+      "M",
+      0
+     ],
+     [
+      "F",
+      0
+     ]
+    ]
+   ],
+   "note": "Reproduction and Progeny Similarity",
+   "seed": 89
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-bio11-tlw-v3-001",
+   "wc-bio11-tlw-v3-003",
+   "wc-bio11-tlw-v3-016",
+   "wc-bio11-tlw-v3-088",
+   "wc-bio11-tlw-v3-059"
+  ],
+  "unresolved": {
+   "wc-bio11-tlw-v3-002": [
+    "judge: The card is about general biodiversity and forest vs garden, but the diagram shows an ecological pyramid."
+   ],
+   "wc-bio11-tlw-v3-004": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-005": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-006": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-007": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-008": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-009": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-012": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-014": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-017": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-019": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-020": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-021": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-022": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-023": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-024": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-025": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-026": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-029": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-030": [
+    "no spec"
+   ],
+   "wc-bio11-tlw-v3-031": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-032": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-033": [
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(2)') - not in the card's text",
+    "figure shows 5 ('⊕ ⚥ K(5) C(5) A5 G(2)') - not in the card's text"
+   ],
+   "wc-bio11-tlw-v3-035": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-036": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-037": [
+    "curve '10/x' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-tlw-v3-040": [
+    "curve '8*(1-exp(-0.5*x))' uses 8 - not in the card's text (plot the card's own equation)",
+    "curve '8*(1-exp(-0.5*x))' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-tlw-v3-041": [
+    "judge: Diagram shows cell cycle/mitosis, but card is about unicellular growth and reproduction equivalence."
+   ],
+   "wc-bio11-tlw-v3-042": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-045": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-046": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-047": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-049": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-050": [
+    "judge: The diagram illustrates endocrine feedback loops, not the general concept of living organisms as self-regulating systems"
+   ],
+   "wc-bio11-tlw-v3-052": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-053": [
+    "curve '10*exp(0.2*x)' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10*exp(0.2*x)' uses 0.2 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-tlw-v3-054": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-056": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-057": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-058": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-061": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-062": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-063": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-064": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-065": [
+    "curve '100*exp(-(x-10)**2/2)' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100*exp(-(x-10)**2/2)' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-tlw-v3-066": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-067": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-069": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-070": [
+    "curve '100/x' uses 100 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-tlw-v3-071": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-072": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-073": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-074": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-075": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-076": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-078": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-079": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-080": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-081": [
+    "curve '10/x' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-bio11-tlw-v3-083": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-084": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-085": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-090": [
+    "point (1, 10) is not on its curve"
+   ],
+   "wc-bio11-tlw-v3-091": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-093": [
+    "text family again"
+   ],
+   "wc-bio11-tlw-v3-095": [
+    "text family again"
+   ]
+  },
+  "stopped": null
  }
 }

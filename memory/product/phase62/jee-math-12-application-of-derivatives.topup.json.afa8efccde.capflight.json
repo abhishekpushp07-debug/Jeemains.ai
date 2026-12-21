@@ -1,0 +1,74 @@
+{
+"specs": {
+"For the cubic $f(x)=4x^3-6x^2-72x+30$, critical points $x=-2$ and $x=3$ define monotonicity intervals.": {
+"family": "numline",
+"intervals": [
+[
+"-inf",
+-2,
+"()"
+],
+[
+-2,
+3,
+"()"
+],
+[
+3,
+"inf",
+"()"
+]
+],
+"inequality": "x < -2, -2 < x < 3, x > 3",
+"caption": "Intervals (-∞, -2), (-2, 3), and (3, ∞) for monotonicity"
+},
+"Derivatives approximate values of quantities by using the tangent line's slope to estimate small changes.": {
+"family": "tangent",
+"f": "x**2",
+"x0": 1,
+"normal": false,
+"caption": "Tangent line at x=1 to approximate f(x)=x²"
+}
+},
+"report": {
+"template_planned": 2,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 18,
+"template_coverage_after": 0.111
+},
+"why": {},
+"figplan": {
+"Function $f(x)=x^2$ has a global minimum at origin $(0,0)$ but no maximum value in $\\mathbb{R}$.": "extrema",
+"Function $f(x)=|x|$ attains its minimum at $x=0$ despite being non-differentiable at the vertex.": "concept",
+"Function $f(x)=x$ on $(0, 1)$ has no extrema; boundaries must be included for minimum/maximum.": "concept",
+"For $S(x)=2x^2-30x+1140$, $S''(x)=4 > 0$ confirms a local minimum at the stationary point $x=7.5$.": "concept",
+"The derivative $D'(k) = 1 + 2(k - c)$ determines the point on $y^2=x$ nearest to $(c, 0)$.": "concept",
+"Two poles of height $16$m and $22$m spaced $20$m apart define distance variables for optimization.": "photo:utility poles",
+"Setting $S'(x) = 4x - 40 = 0$ finds the point $x=10$ that minimizes squared distances.": "concept",
+"Maximum area of a rectangle inscribed in a semicircle occurs when the height $x$ equals $r/2$.": "concept",
+"For $f(x) = 2x^3 - 15x^2 + 36x + 11$, setting $f'(x)=0$ identifies critical points $2$ and $3$.": "extrema",
+"Comparing $f(x)$ at $x \\in \\{1, 2, 3, 5\\}$ determines the absolute maximum $56$ and absolute minimum $24$.": "concept",
+"For $f(x) = 12x^{4/3} - 6x^{1/3}$, the critical point is $x=1/8$ where the derivative vanishes.": "concept",
+"Derivative $f'(x) = 2(x - 1)(2x^2 + 2x + 3)$ reveals $x=1$ as the only real critical point.": "concept",
+"Factoring the quartic derivative as $6(x-1)(x+2)(x-3)/5$ yields three distinct stationary points for analysis.": "concept",
+"At $r = 3.2$ cm, a disc's area increases at $0.320\\pi$ cm²/s if the radius grows steadily.": "concept",
+"For the cubic $f(x)=4x^3-6x^2-72x+30$, critical points $x=-2$ and $x=3$ define monotonicity intervals.": "numline",
+"Function $f(x) = \\sin 3x$ on $[0, \\pi/2]$ has stationary points at $x = \\pi/6$ and $x = \\pi/2$.": "concept",
+"The function $f(x) = \\sin 3x$ is strictly increasing on $[0, \\pi/6]$ and strictly decreasing on $[\\pi/6, \\pi/2]$.": "trigplot",
+"Setting $f'(x)=0$ for $x-\\sin x$ (identifying $\\sin x + \\cos x$) yields critical points $\\pi/4$ and $5\\pi/4$.": "trigplot",
+"Function $f(x) = \\sin x$ is strictly decreasing in $(\\pi/2, \\pi)$ as its derivative $\\cos x$ is negative.": "trigplot",
+"The function $y = \\log(1+x) - \\frac{2x}{2+x}$ is strictly increasing for all $x > -1$.": "graph",
+"Derivatives approximate values of quantities by using the tangent line's slope to estimate small changes.": "tangent",
+"If volume increases at $9$ cm³/s, a cube's surface area increases at $3.6$ cm²/s when $x=10$.": "photo:ice cube",
+"A circular wave expanding at $4$ cm/s increases its area at $80\\pi$ cm²/s when $r=10$ cm.": "photo:ripples in water",
+"Rectangle area change rate $\\frac{dA}{dt}$ is $2$ cm²/min given dimensions $10\\times 6$ and specific linear rates.": "rates",
+"Marginal Cost $MC$ at $3$ units produced is the instantaneous rate $C'(3)$, approximately ₹ $30.02$.": "concept",
+"Marginal Revenue $MR$ at $x=5$ for $R(x)=3x^2+36x+5$ is calculated as $R'(5) = 66$.": "concept",
+"Rate of height increase in a sand cone is found specifically at the instant $h=4$ cm.": "photo:sand pile",
+"Total cost $C(x)$ modeling uses a cubic polynomial to represent the relationship between production and cost.": "concept",
+"Rate of change of circle area with respect to radius $r=6$ is $12\\pi$ square units.": "rates",
+"For $R(x) = 3x^2 + 36x + 5$, Marginal Revenue at $x=15$ units is determined by $R'(15)$.": "concept"
+}
+}

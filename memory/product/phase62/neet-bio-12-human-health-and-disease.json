@@ -3646,26 +3646,27 @@
    ]
   },
   "wc-bio12-hhad-v3-002": {
-   "family": "compare",
-   "labels": [
+   "family": "ctable",
+   "title": "Typhoid Clinical Profile",
+   "columns": [
     "Symptom",
-    "Impact"
+    "Value/Location"
    ],
    "rows": [
     [
-     "Fever",
+     "High Fever",
      "39-40°C"
     ],
     [
-     "GI",
-     "Stomach pain"
+     "Stomach Pain",
+     "Intestinal"
     ],
     [
-     "Severe",
+     "Severe Case",
      "Perforation"
     ]
    ],
-   "caption": "Clinical hallmarks of Typhoid fever infection"
+   "mark": "max"
   },
   "wc-bio12-hhad-v3-003": {
    "family": "photo"
@@ -3871,11 +3872,24 @@
    "caption": "Acquired Immune Responses"
   },
   "wc-bio12-hhad-v3-025": {
-   "family": "flow",
-   "steps": [
-    "Primary Response: The First Encounter",
-    "The intensity is measured by the antibody titer in the blood"
-   ]
+   "family": "graph",
+   "x": {
+    "label": "Time",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Antibody Titer",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "x*exp(1-x)",
+     "label": "Primary Response"
+    }
+   ],
+   "caption": "Primary Immune Response"
   },
   "wc-bio12-hhad-v3-026": {
    "family": "photo"
@@ -3895,11 +3909,7 @@
    "caption": "Structure of Antibody molecule (H2L2)"
   },
   "wc-bio12-hhad-v3-030": {
-   "family": "flow",
-   "steps": [
-    "Antibody Types: IgA, IgM, IgE, IgG",
-    "IgD is also present but less discussed in NCERT"
-   ]
+   "family": "antibody"
   },
   "wc-bio12-hhad-v3-031": {
    "family": "antibody",
@@ -4329,34 +4339,32 @@
      "label": "Modern Metro Child"
     }
    ]
+  },
+  "wc-bio12-hhad-v3-099": {
+   "family": "haxis",
+   "axis": "gonad_male",
+   "highlight": "Leydig"
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio12-hhad-v3-036",
-   "wc-bio12-hhad-v3-136",
-   "wc-bio12-hhad-v3-145",
-   "wc-bio12-hhad-v3-110"
+   "wc-bio12-hhad-v3-002",
+   "wc-bio12-hhad-v3-025",
+   "wc-bio12-hhad-v3-030",
+   "wc-bio12-hhad-v3-099"
   ],
   "unresolved": {
    "wc-bio12-hhad-v3-001": [
-    "judge: The card focuses on pathogen survival in low pH, but diagram lists general human digestion details."
-   ],
-   "wc-bio12-hhad-v3-002": [
-    "curve '39.5 + 0.5*sin(x/4)' uses 39.5 - not in the card's text (plot the card's own equation)",
-    "curve '39.5 + 0.5*sin(x/4)' uses 0.5 - not in the card's text (plot the card's own equation)"
+    "judge: Diagram shows enzyme pH curves, not pathogen adaptation or survival mechanisms in stomach pH."
    ],
    "wc-bio12-hhad-v3-004": [
-    "judge: Diagram shows normal gas exchange numbers instead of pneumonia fluid accumulation effects."
-   ],
-   "wc-bio12-hhad-v3-005": [
-    "text family again"
+    "judge: Diagram shows normal gas exchange instead of fluid-filled alveoli impairing diffusion in pneumonia."
    ],
    "wc-bio12-hhad-v3-006": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-008": [
-    "curve '5*exp(-(x-2)**2/2)' uses 5 - not in the card's text (plot the card's own equation)"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-009": [
     "text family again"
@@ -4368,8 +4376,8 @@
     "text family again"
    ],
    "wc-bio12-hhad-v3-013": [
-    "bad curve '37 + 3.5*exp(-((x%4)-0.1)**2/0.05)': bad function: 37 + 3.5*exp(-((x%4)-0.1)**2/0.05)",
-    "curve '37 + 3.5*exp(-((x%4)-0.1)**2/0.05)' cannot be evaluated"
+    "bad curve '37 + 3 * exp(-(x%4-0.1)**2/0.05)': bad function: 37 + 3 * exp(-(x%4-0.1)**2/0.05)",
+    "curve '37 + 3 * exp(-(x%4-0.1)**2/0.05)' cannot be evaluated"
    ],
    "wc-bio12-hhad-v3-014": [
     "text family again"
@@ -4377,48 +4385,37 @@
    "wc-bio12-hhad-v3-015": [
     "text family again"
    ],
-   "wc-bio12-hhad-v3-016": [
-    "judge: Diagram shows general digestive system enzymes instead of amoebiasis and Entamoeba histolytica."
-   ],
    "wc-bio12-hhad-v3-020": [
-    "judge: Diagram shows respiratory tract anatomy instead of the card's topic on physical immune barriers."
+    "judge: Diagram shows respiratory tract anatomy instead of physical barriers like skin and mucus."
    ],
    "wc-bio12-hhad-v3-021": [
-    "text family again"
+    "judge: Diagram shows digestive enzymes instead of physiological immune barriers like lysozyme and stomach acid."
    ],
    "wc-bio12-hhad-v3-023": [
-    "curve '10*exp(0.5*(x-2))*(x>=2)*(x<5)' uses 10 - not in the card's text (plot the card's own equation)",
-    "curve '10*exp(0.5*(x-2))*(x>=2)*(x<5)' uses 0.5 - not in the card's text (plot the card's own equation)"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-024": [
-    "curve 'x*0.2*(x<5)' uses 0.2 - not in the card's text (plot the card's own equation)",
-    "curve 'x*0.2*(x<5)' uses 5 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio12-hhad-v3-025": [
-    "text family again"
+    "curve '(x<4)*exp(x-4)' uses 4 - not in the card's text (plot the card's own equation)",
+    "curve '(x<4)*exp(x-4)' uses 4 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-028": [
-    "judge: Diagram shows an antibody structure, which belongs to B-cells/antibodies, not T-lymphocytes and cell-mediated immunity."
-   ],
-   "wc-bio12-hhad-v3-030": [
-    "no spec"
-   ],
-   "wc-bio12-hhad-v3-033": [
     "text family again"
    ],
+   "wc-bio12-hhad-v3-033": [
+    "judge: Diagram shows an antibody structure instead of organ transplantation and rejection concepts."
+   ],
    "wc-bio12-hhad-v3-034": [
-    "curve '0.1*exp(x/2)' uses 0.1 - not in the card's text (plot the card's own equation)",
-    "curve '10-10*exp(-(x-5))' uses 10 - not in the card's text (plot the card's own equation)"
+    "curve '0.1*x**2 * exp(-0.3*x)' uses 0.1 - not in the card's text (plot the card's own equation)",
+    "curve '0.1*x**2 * exp(-0.3*x)' uses 0.3 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-035": [
-    "curve '10' uses 10 - not in the card's text (plot the card's own equation)",
-    "curve '0.5*exp(x/3)' uses 0.5 - not in the card's text (plot the card's own equation)"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-039": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-040": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-042": [
     "text family again"
@@ -4430,77 +4427,73 @@
     "text family again"
    ],
    "wc-bio12-hhad-v3-046": [
-    "point (8, 2) is not on its curve",
-    "curve '0.1*exp(x/2.5)' uses 0.1 - not in the card's text (plot the card's own equation)"
+    "bad curve 'x<1 ? 80*x : (x<8 ? 10 : 10 + 20*(x-8))': bad function: x<1 ? 80*x : (x<8 ? 10 : 10 + 20*(x-8))",
+    "curve 'x<1 ? 80*x : (x<8 ? 10 : 10 + 20*(x-8))' cannot be evaluated"
    ],
    "wc-bio12-hhad-v3-047": [
-    "text family again"
+    "judge: Diagram shows central dogma and general transcription, not HIV macrophage reverse transcription factory."
    ],
    "wc-bio12-hhad-v3-048": [
-    "curve '1000 * exp(-0.4*x)' uses 1000 - not in the card's text (plot the card's own equation)",
-    "curve '1000 * exp(-0.4*x)' uses 0.4 - not in the card's text (plot the card's own equation)"
+    "figure shows 3 ('TH Cells/mm³') - not in the card's text",
+    "curve '1000*exp(-0.25*x)' uses 1000 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-049": [
-    "figure shows 3 ('T-Helper Count (cells/mm³)') - not in the card's text",
-    "curve '1 / (1 + exp(0.01*(x-200)))' uses 0.01 - not in the card's text (plot the card's own equation)"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-052": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-053": [
-    "text family again"
-   ],
-   "wc-bio12-hhad-v3-055": [
-    "judge: Diagram shows human heart structure instead of metastasis cancer spread."
+    "bad curve 'x<5 ? 8 : 0': bad function: x<5 ? 8 : 0",
+    "curve 'x<5 ? 8 : 0' cannot be evaluated"
    ],
    "wc-bio12-hhad-v3-056": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-057": [
-    "bad curve 'x < 4 ? 2**x : 16': bad function: x < 4 ? 2**x : 16",
-    "curve 'x < 4 ? 2**x : 16' uses 4 - not in the card's text (plot the card's own equation)"
+    "judge: Diagram shows cell cycle phases and mitosis instead of contact inhibition and oncogenes."
    ],
    "wc-bio12-hhad-v3-058": [
-    "text family again"
-   ],
-   "wc-bio12-hhad-v3-059": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-062": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-065": [
-    "curve '10*exp(-0.3*x)' uses 10 - not in the card's text (plot the card's own equation)",
-    "curve '10*exp(-0.3*x)' uses 0.3 - not in the card's text (plot the card's own equation)"
+    "curve '8*exp(-0.3*x)' uses 8 - not in the card's text (plot the card's own equation)",
+    "curve '8*exp(-0.3*x)' uses 0.3 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-068": [
-    "judge: Diagram shows a generic ECG instead of cannabinoid cardiovascular effects and tachycardia."
+    "curve '70 + 8*x' uses 70 - not in the card's text (plot the card's own equation)",
+    "curve '70 + 8*x' uses 8 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-075": [
-    "judge: Diagram shows general gas transport percentages instead of carbon monoxide and hemoglobin binding."
+    "judge: Diagram shows general O2 and CO2 transport instead of carbon monoxide binding to hemoglobin."
    ],
    "wc-bio12-hhad-v3-076": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-077": [
-    "curve '0.5*x' uses 0.5 - not in the card's text (plot the card's own equation)"
+    "curve '10/(1+exp(0.5*(x-5)))' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10/(1+exp(0.5*(x-5)))' uses 0.5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-078": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-079": [
-    "curve '8-1.4*x' uses 8 - not in the card's text (plot the card's own equation)",
-    "curve '8-1.4*x' uses 1.4 - not in the card's text (plot the card's own equation)"
+    "curve '9-0.8*x' uses 9 - not in the card's text (plot the card's own equation)",
+    "curve '9-0.8*x' uses 0.8 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-080": [
-    "judge: Diagram shows gas transport and transport of CO2 instead of CO-nicotine and carboxyhemoglobin effect."
+    "text family again"
    ],
    "wc-bio12-hhad-v3-082": [
-    "curve '10*(1-exp(-0.1*x))' uses 10 - not in the card's text (plot the card's own equation)",
-    "curve '10*(1-exp(-0.1*x))' uses 0.1 - not in the card's text (plot the card's own equation)"
+    "bad curve 'x < 12 ? 0.8*x : 9.6 * exp(-0.1*(x-12))': bad function: x < 12 ? 0.8*x : 9.6 * exp(-0.1*(x-12))",
+    "curve 'x < 12 ? 0.8*x : 9.6 * exp(-0.1*(x-12))' uses 12 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-083": [
-    "curve '10*exp(-2*x)' uses 10 - not in the card's text (plot the card's own equation)"
+    "bad curve 'x < 5 ? 2*x : 10 * exp(-2*(x-5))': bad function: x < 5 ? 2*x : 10 * exp(-2*(x-5))",
+    "figure shows 5 ('Resumption at t=5') - not in the card's text"
    ],
    "wc-bio12-hhad-v3-084": [
     "text family again"
@@ -4509,11 +4502,10 @@
     "text family again"
    ],
    "wc-bio12-hhad-v3-086": [
-    "text family again"
+    "curve '2.5*x' uses 2.5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-087": [
-    "curve '90-8*x' uses 90 - not in the card's text (plot the card's own equation)",
-    "curve '90-8*x' uses 8 - not in the card's text (plot the card's own equation)"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-088": [
     "text family again"
@@ -4528,14 +4520,14 @@
     "text family again"
    ],
    "wc-bio12-hhad-v3-093": [
-    "curve 'exp(-0.2*(x-10))' uses 0.2 - not in the card's text (plot the card's own equation)",
-    "curve 'exp(-0.2*(x-10))' uses 10 - not in the card's text (plot the card's own equation)"
+    "curve '1/(1 + exp(-0.8*(x-16)))' uses 0.8 - not in the card's text (plot the card's own equation)",
+    "curve '1/(1 + exp(-0.8*(x-16)))' uses 16 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-094": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-095": [
-    "judge: Diagram shows general placental structure and hormones, failing to illustrate the specific teratogenic effects."
+    "text family again"
    ],
    "wc-bio12-hhad-v3-096": [
     "text family again"
@@ -4544,9 +4536,6 @@
     "text family again"
    ],
    "wc-bio12-hhad-v3-098": [
-    "judge: Diagram shows male reproductive anatomy flow, not anabolic steroid side-effects."
-   ],
-   "wc-bio12-hhad-v3-099": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-100": [
@@ -4556,70 +4545,72 @@
     "text family again"
    ],
    "wc-bio12-hhad-v3-102": [
-    "text family again"
+    "curve '175 - 30*exp(-0.2*(x-10))' uses 175 - not in the card's text (plot the card's own equation)",
+    "curve '175 - 30*exp(-0.2*(x-10))' uses 30 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-103": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-107": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-108": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-109": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-111": [
-    "curve '0.1*x**2' uses 0.1 - not in the card's text (plot the card's own equation)"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-113": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-114": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-115": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-116": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-118": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-119": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-120": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-121": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-122": [
-    "no spec"
+    "curve '100 * exp(-0.04 * x)' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '100 * exp(-0.04 * x)' uses 0.04 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-123": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-125": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-126": [
-    "no spec"
+    "label (331.31640625, 277.94, 378.68359375, 294.06) overlaps label (295.71875, 282.7, 460.0, 301.3)"
    ],
    "wc-bio12-hhad-v3-127": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-128": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-129": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-130": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio12-hhad-v3-131": [
     "text family again"
@@ -4628,37 +4619,36 @@
     "text family again"
    ],
    "wc-bio12-hhad-v3-135": [
-    "curve '(x/25)**2' uses 25 - not in the card's text (plot the card's own equation)",
     "figure: the card's graph is a straight line - the figure's curve is not"
    ],
    "wc-bio12-hhad-v3-139": [
-    "text family again"
+    "point (1.5, 40) is not on its curve",
+    "curve '38+2*sin(2*pi*x/3)' uses 38 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-v3-140": [
-    "curve '1/(1+exp(-(x-5)))' uses 5 - not in the card's text (plot the card's own equation)",
-    "curve '1/(1+exp(-(x-8)))' uses 8 - not in the card's text (plot the card's own equation)"
+    "judge: Diagram shows enzyme inhibition kinetics, completely unrelated to the card's topic on drugs of abuse."
    ],
    "wc-bio12-hhad-v3-141": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-144": [
-    "text family again"
+    "judge: Diagram shows oxygen-hemoglobin dissociation curve, completely unrelated to the diphtheria immunization card."
    ],
    "wc-bio12-hhad-v3-146": [
-    "judge: Diagram shows oxygen dissociation curves not mentioned in card text; lacks carbon monoxide/nicotine specifics."
+    "text family again"
    ],
    "wc-bio12-hhad-v3-148": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio12-hhad-v3-149": [
     "text family again"
    ],
    "wc-bio12-hhad-v3-150": [
-    "curve '100*exp(-0.4*x)' uses 100 - not in the card's text (plot the card's own equation)",
-    "curve '100*exp(-0.4*x)' uses 0.4 - not in the card's text (plot the card's own equation)"
+    "curve '80*exp(-0.2*x)' uses 80 - not in the card's text (plot the card's own equation)",
+    "curve '80*exp(-0.2*x)' uses 0.2 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-hhad-pyq-001": [
-    "judge: Diagram shows digestive system flowchart instead of Entamoeba histolytica feeding targets."
+    "judge: Diagram shows digestive tract enzymes instead of Entamoeba histolytica feeding targets."
    ]
   },
   "stopped": null

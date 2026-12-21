@@ -1,0 +1,146 @@
+{
+"specs": {
+"Reduction formula for sine to first quadrant: sin (π/2 + x) = cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of sin(π/2 + x) = cos x"
+},
+"Cosine behavior in the third quadrant: cos (π + x) = – cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": -1,
+"B": 1,
+"C": 0,
+"caption": "Graph of cos(π + x) = -cos x"
+},
+"Triple angle identity for sine: sin 3x = 3 sin x – 4 sin^3 x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 3,
+"C": 0,
+"caption": "Graph of sin 3x for triple angle identity"
+},
+"Periodicity of sine: sin (2nπ + x) equals sin x for any integer n.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of sin x showing periodicity over 2π"
+},
+"Complementary angle identity: sin (π/2 – x) equals cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of sin(π/2 - x) = cos x"
+},
+"Supplementary angle identity for cosine: cos (π + x) equals – cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": -1,
+"B": 1,
+"C": 0,
+"caption": "Graph of cos(π + x) = -cos x"
+},
+"Triple angle cosine formula: cos 3x equals 4 cos³ x – 3 cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 3,
+"C": 0,
+"caption": "Graph of cos 3x for triple angle identity"
+},
+"For all real x, the bounds are -1 ≤ sin x ≤ 1 and -1 ≤ cos x ≤ 1.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Graph of sin x showing range [-1, 1]"
+},
+"In Example 6 (Quadrant III), given cos x = -3/5, sin x equals -4/5.": {
+"family": "unitcircle",
+"deg": 233,
+"caption": "Unit circle for cos x = -3/5, sin x = -4/5 in Q3"
+}
+},
+"report": {
+"template_planned": 10,
+"spec_written": 10,
+"code_ok": 10,
+"judged_ok": 9,
+"ideas": 27,
+"template_coverage_after": 0.333
+},
+"why": {
+"Fig 3.12 and Fig 3.13 represent graphs showing the periodic behavior of trigonometric functions.": "Tan graph branches are incorrectly drawn continuous lines across vertical asymptotes."
+},
+"figplan": {
+"The cosine of a negative angle satisfies the identity cos (– x) = cos x.": "concept",
+"In Figure 3.14, rotating the ray OP4 clockwise by y results in angle P4OP3 = –y.": "concept",
+"Co-function identity for cosine: cos (π/2 – x) = sin x.": "unitcircle",
+"Co-function identity for sine: sin (π/2 – x) = cos x.": "unitcircle",
+"Sine of sum formula: sin (x + y) = sin x cos y + cos x sin y.": "concept",
+"Sine of difference formula: sin (x – y) = sin x cos y – cos x sin y.": "concept",
+"Reduction formula for sine to first quadrant: sin (π/2 + x) = cos x.": "trigplot",
+"Cosine behavior in the third quadrant: cos (π + x) = – cos x.": "trigplot",
+"Sine behavior in the third quadrant: sin (π + x) = – sin x.": "trigplot",
+"Cosine reflection in the fourth quadrant: cos (2π – x) = cos x.": "unitcircle",
+"Sine reflection in the fourth quadrant: sin (2π – x) = – sin x.": "unitcircle",
+"Double angle identity for cosine: cos 2x = cos^2 x – sin^2 x.": "concept",
+"Cosine double angle in terms of tangent: cos 2x = (1 – tan^2 x) / (1 + tan^2 x).": "concept",
+"Triple angle identity for sine: sin 3x = 3 sin x – 4 sin^3 x.": "trigplot",
+"The exact value of sin 15° is (sqrt(3) - 1) / (2 * sqrt(2)).": "concept",
+"The exact value of sin 75° is (sqrt(3) + 1) / (2 * sqrt(2)).": "concept",
+"Multiple angle expansion for cosine: cos 4x = 1 – 8 sin^2 x cos^2 x.": "concept",
+"Sextuple angle identity: cos 6x = 32 cos^6 x – 48 cos^4 x + 18 cos^2 x – 1.": "trigplot",
+"If tan x = 3/4 and π < x < 3π/2, then sin(x/2) = 3/sqrt(10).": "unitcircle",
+"The fundamental Pythagorean identity states that cos² x + sin² x = 1.": "concept",
+"Periodicity of cosine: cos (2nπ + x) equals cos x for any integer n.": "trigplot",
+"Periodicity of sine: sin (2nπ + x) equals sin x for any integer n.": "trigplot",
+"The parity of cosine is even, such that cos (– x) equals cos x.": "concept",
+"Complementary angle identity: sin (π/2 – x) equals cos x.": "trigplot",
+"Reduction identity for sine: sin (π/2 + x) equals cos x.": "trigplot",
+"Supplementary angle identity for cosine: cos (π + x) equals – cos x.": "trigplot",
+"Supplementary angle identity for sine: sin (π + x) equals – sin x.": "trigplot",
+"Reflection about the x-axis: cos (2π – x) equals cos x.": "concept",
+"Reflection about the x-axis: sin (2π – x) equals – sin x.": "unitcircle",
+"Identity for cos 2x using tangent: (1 – tan² x) divided by (1 + tan² x).": "concept",
+"Triple angle sine formula: sin 3x equals 3 sin x – 4 sin³ x.": "trigplot",
+"Triple angle cosine formula: cos 3x equals 4 cos³ x – 3 cos x.": "trigplot",
+"Triple angle tangent formula: tan 3x equals (3 tan x – tan³ x) / (1 – 3 tan² x).": "trigplot",
+"Sum to product formula: cos x + cos y equals 2 cos((x+y)/2) cos((x-y)/2).": "concept",
+"Difference to product formula: cos x – cos y equals – 2 sin((x+y)/2) sin((x-y)/2).": "concept",
+"Product to sum transformation: 2 cos x cos y equals cos (x + y) + cos (x – y).": "concept",
+"Product to sum transformation: – 2 sin x sin y equals cos (x + y) – cos (x – y).": "concept",
+"A gnomon is an auxiliary staff of known height used to measure shadows.": "photo:gnomon shadow staff",
+"Thales' pyramid measurement used the ratio H/S = h/s = tan (sun’s altitude).": "concept",
+"Thales calculated ship distance at sea using the proportionality of sides of similar triangles.": "photo:ship at sea",
+"Values at π/6 (30°): sin x is 1/2, cos x is √3/2, tan x is 1/√3.": "concept",
+"Values at π/4 (45°): sin x is 1/√2, cos x is 1/√2, tan x is 1.": "unitcircle",
+"Values at π/3 (60°): sin x is √3/2, cos x is 1/2, tan x is √3.": "unitcircle",
+"Values at π (180°): sin x is 0, cos x is -1, tan x is 0.": "unitcircle",
+"Negative angle properties: cos (-x) equals cos x and sin (-x) equals -sin x.": "concept",
+"For all real x, the bounds are -1 ≤ sin x ≤ 1 and -1 ≤ cos x ≤ 1.": "trigplot",
+"In Example 6 (Quadrant III), given cos x = -3/5, sin x equals -4/5.": "unitcircle",
+"In Example 6 (Quadrant III), given cos x = -3/5, tan x equals 4/3.": "unitcircle",
+"In Example 6 (Quadrant III), given cos x = -3/5, cot x equals 3/4.": "unitcircle",
+"In Example 7 (Quadrant II), given cot x = -5/12, tan x equals -12/5.": "unitcircle",
+"In Example 7 (Quadrant II), given cot x = -5/12, cos x equals -5/13.": "unitcircle",
+"In Example 7 (Quadrant II), given cot x = -5/12, sin x equals 12/13.": "unitcircle",
+"Example 8: sin (31π/3) is evaluated as sin (10π + π/3).": "concept",
+"The exact value of sin (π/3) is √3/2.": "unitcircle",
+"Example 9: cos (-1710°) equals cos (-1710° + 5 × 360°).": "concept",
+"Example 9 simplification: cos (-1710° + 1800°) equals cos 90°.": "trigplot",
+"The exact value of cos 90° is 0.": "unitcircle",
+"Fig 3.12 and Fig 3.13 represent graphs showing the periodic behavior of trigonometric functions.": "concept",
+"Historically, trigonometry was studied for navigation by sea captains and for mapping by surveyors.": "photo:old sailing ship",
+"Current applications of trigonometry include seismology, electric circuit design, and describing atomic states.": "photo:oscilloscope waveform"
+}
+}

@@ -1,0 +1,152 @@
+{
+"specs": {
+"Galvanic half-cells are connected externally by a metallic wire through a voltmeter and switch.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Standard Zn-Cu galvanic cell setup"
+},
+"NaCl at 0.001 M concentration has 10^2 × κ value of 1.237 S m–1.": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0,
+"max": 0.002
+},
+"y": {
+"label": "κ (S/m)",
+"min": 0,
+"max": 0.02
+},
+"points": [
+{
+"x": 0.001,
+"y": 0.01237,
+"label": "NaCl"
+}
+],
+"caption": "Conductivity of 0.001 M NaCl"
+},
+"NaCl at 0.010 M concentration has 10^2 × κ value of 11.85 S m–1.": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0,
+"max": 0.02
+},
+"y": {
+"label": "κ (S/m)",
+"min": 0,
+"max": 0.2
+},
+"points": [
+{
+"x": 0.01,
+"y": 0.1185,
+"label": "NaCl"
+}
+],
+"caption": "Conductivity of 0.010 M NaCl"
+},
+"NaCl at 0.100 M concentration has 10^2 × κ value of 106.74 S m–1.": {
+"family": "graph",
+"x": {
+"label": "c (M)",
+"min": 0,
+"max": 0.12
+},
+"y": {
+"label": "κ (S/m)",
+"min": 0,
+"max": 1.2
+},
+"points": [
+{
+"x": 0.1,
+"y": 1.0674,
+"label": "NaCl"
+}
+],
+"caption": "Conductivity of 0.100 M NaCl"
+},
+"The limiting molar conductivity (Λ°m) for acetic acid is 390.5 S cm2 mol–1.": {
+"family": "molarcond",
+"electrolyte": "CH₃COOH",
+"Lm_limit": 390.5,
+"caption": "Limiting molar conductivity of acetic acid"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 12,
+"code_ok": 11,
+"judged_ok": 5,
+"ideas": 32,
+"template_coverage_after": 0.156
+},
+"why": {
+"During electrolysis of silver nitrate in cell B, 1.45 g of silver is deposited.": "Generic electrolysis cell lacks specific mass label.",
+"Electrolysis of aqueous AgNO3 with silver electrodes yields silver dissolution and deposition.": "Generic cell fails to show silver electrodes/dissolution clearly.",
+"Electrolysis of dilute H2SO4 with platinum electrodes produces hydrogen and oxygen gases.": "Generic cell lacks H2SO4 and gas products.",
+"Electrolysis of aqueous CuCl2 with platinum electrodes produces copper metal and chlorine gas.": "Generic cell lacks CuCl2 and specific products."
+},
+"figplan": {
+"Standard electrode potential for the iron oxidation half-cell (Fe2+/Fe) is –0.44 V.": "halfrxn",
+"Standard electrode potential for the oxygen reduction half-cell (O2|H+|H2O) is 1.23 V.": "halfrxn",
+"Covering iron with inert or reactive metals like Sn or Zn prevents corrosion.": "photo:galvanized steel pipe",
+"Atmospheric oxidation of ferrous ions: 2Fe2+(aq) + 2H2O(l) + ½O2(g) → Fe2O3(s) + 4H+(aq).": "concept",
+"Molar conductivity (Λm) of 0.025 mol L–1 methanoic acid is 46.1 S cm2 mol–1.": "concept",
+"Standard electrode potential (E°) for Na+(aq) + e– → Na(s) reduction is –2.71 V.": "eseries",
+"The quantity l/A represents the cell constant, denoted by the symbol G*.": "concept",
+"At 298 K, the conductivity of 0.01 M acetic acid (HAc) is 0.016 S m–1.": "concept",
+"Molar conductivity of a solution is represented by the Greek symbol Λm (lambda).": "concept",
+"Example 2.5: The measured electrical resistance R is 5.55 × 10^3 ohms.": "concept",
+"Calcium chloride (CaCl2) is classified as a 2-1 type electrolyte.": "concept",
+"Magnesium sulphate (MgSO4) is classified as a 2-2 type electrolyte.": "concept",
+"KCl at 0.000309 mol L–1 has a molar conductivity of 148.29 S cm2 mol–1.": "concept",
+"KCl at 0.000989 mol L–1 has a molar conductivity of 147.09 S cm2 mol–1.": "molarcond",
+"At 298 K, Λ°m(NaBr) – Λ°m(NaCl) equals Λ°m(KBr) – Λ°m(KCl) ≃ 1.8 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of K+ ion in water at 298 K is 73.5 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of OH– ion in water at 298 K is 199.1 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of Cl– ion in water at 298 K is 76.3 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of Br– ion in water at 298 K is 78.1 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of CH3COO– ion in water at 298 K is 40.9 S cm2 mol–1.": "concept",
+"Limiting molar conductivity (λ°) of SO4 2- ion in water at 298 K is 160.0 S cm2 mol–1.": "concept",
+"Aluminium production involves the electrolysis of aluminium oxide dissolved in cryolite.": "photo:aluminium electrolysis plant",
+"F2(g) + 2e– → 2F– has a standard electrode potential (E°) of 2.87 V.": "eseries",
+"Li+ + e– → Li(s) has a standard electrode potential (E°) of –3.05 V.": "eseries",
+"For the Daniell cell at 298 K, log Kc = 37.288 and Kc = 2 × 10^37.": "concept",
+"Resistance unit conversion: 1 Ω cm is equivalent to 0.01 Ω m.": "concept",
+"Conductivity unit conversion: 1 S cm–1 is equivalent to 100 S m–1.": "concept",
+"Standard electrode potential (E°) for the Zn2+/Zn half-cell reaction is -0.76 V.": "halfrxn",
+"A bromine electrode is represented as Pt(s) | Br2(aq) | Br–(aq).": "concept",
+"Galvanic half-cells are connected externally by a metallic wire through a voltmeter and switch.": "cell",
+"The per capita consumption of energy is used as a measure of national development.": "concept",
+"Combustion of fossil fuels produces carbon dioxide, which causes the Greenhouse Effect.": "photo:coal power plant",
+"The Greenhouse Effect causes polar ice melting and rising ocean levels globally.": "photo:melting ice cap",
+"Maldives is an island nation facing total submergence due to rising ocean levels.": "photo:island coast",
+"Sustainable hydrogen production requires splitting water using renewable solar energy.": "photo:solar electrolysis",
+"The standard electrode potential (E°) for the K+/K couple is –2.93 V.": "concept",
+"The standard electrode potential (E°) for the Ag+/Ag couple is 0.80 V.": "eseries",
+"The standard electrode potential (E°) for the Hg2+/Hg couple is 0.79 V.": "eseries",
+"The standard electrode potential (E°) for the Mg2+/Mg couple is –2.37 V.": "eseries",
+"The standard electrode potential (E°) for the Cr3+/Cr couple is –0.74 V.": "eseries",
+"NaCl at 0.001 M concentration has 10^2 × κ value of 1.237 S m–1.": "graph",
+"NaCl at 0.010 M concentration has 10^2 × κ value of 11.85 S m–1.": "graph",
+"NaCl at 0.020 M concentration has 10^2 × κ value of 23.15 S m–1.": "graph",
+"NaCl at 0.050 M concentration has 10^2 × κ value of 55.53 S m–1.": "graph",
+"NaCl at 0.100 M concentration has 10^2 × κ value of 106.74 S m–1.": "graph",
+"The conductivity of a 0.20 M KCl solution at 298 K is 0.0248 S cm–1.": "concept",
+"Resistance of a conductivity cell with 0.001M KCl at 298 K is 1500 Ω.": "concept",
+"The conductivity of 0.001M KCl solution at 298 K is 0.146 × 10–3 S cm–1.": "concept",
+"Conductivity of 0.00241 M acetic acid solution is 7.896 × 10–5 S cm–1.": "concept",
+"The limiting molar conductivity (Λ°m) for acetic acid is 390.5 S cm2 mol–1.": "molarcond",
+"During electrolysis of silver nitrate in cell B, 1.45 g of silver is deposited.": "concept",
+"Electrolysis of aqueous AgNO3 with silver electrodes yields silver dissolution and deposition.": "concept",
+"Electrolysis of aqueous AgNO3 with platinum electrodes produces oxygen gas and silver metal.": "apparatus",
+"Electrolysis of dilute H2SO4 with platinum electrodes produces hydrogen and oxygen gases.": "concept",
+"Electrolysis of aqueous CuCl2 with platinum electrodes produces copper metal and chlorine gas.": "concept"
+}
+}

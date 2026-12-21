@@ -1,0 +1,902 @@
+[
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A system of equations is consistent if one or more solutions exist.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A system of equations is inconsistent if no solution exists.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In Chapter 4, the text restricts study to systems of linear equations having unique solutions only.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A system of linear equations is expressed as the matrix equation AX = B.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In AX = B, A represents the coefficient matrix of the system of equations.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In AX = B, X is the column matrix of variables x, y, and z.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In AX = B, B is the column matrix of constants d1, d2, and d3.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If matrix A is nonsingular, its inverse exists.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The solution X = A\u207b\u00b9B is derived by premultiplying AX = B by A\u207b\u00b9.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The matrix equation X = A\u207b\u00b9B provides a unique solution because the inverse of a matrix is unique.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The method of solving systems of equations using X = A\u207b\u00b9B is called the Matrix Method.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In Case II, if matrix A is singular, the determinant |A| equals 0.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For a singular matrix, the product (adj A) B must be calculated to check consistency.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If |A| = 0 and (adj A) B is not equal to O, the solution does not exist.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A system is inconsistent if |A| = 0 and (adj A) B \u2260 O.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If |A| = 0 and (adj A) B = O, the system has either infinitely many solutions or no solution.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In Example 16, the determinant |A| for the system 2x + 5y = 1 and 3x + 2y = 7 is -11.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 16 results in the unique solution x = 3 and y = -1.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In Example 17, the determinant |A| for the 3x3 system is -17.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 17 results in the unique solution x = 1, y = 2, and z = 3.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In Example 18, the sum of three numbers x, y, and z is expressed as x + y + z = 6.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 18 states multiplying the third number by 3 and adding the second gives y + 3z = 11.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 18 states adding the first and third numbers gives double the second, written as x - 2y + z = 0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 18 results in numbers x = 1, y = 2, and z = 3.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 19 uses the product of two matrices to result in the Identity matrix I.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 19 results in the solution x = 0, y = 5, and z = 3.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Exercise 4.5 items 1 to 6 require examining the consistency of systems of equations.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Matrix A in Example 15 is a 3x3 matrix with elements [2, -3, 5; 3, 2, -4; 1, 1, -2].",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The inverse of the adjoint of matrix A is equal to the adjoint of the inverse of matrix A.",
+  "type": "identity"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The inverse of the inverse of matrix A is equal to matrix A.",
+  "type": "identity"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If x, y, z are nonzero real numbers, the inverse of diagonal matrix A with elements x, y, z is diag(x^-1, y^-1, z^-1).",
+  "type": "calculation"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For matrix A with entries involving sin\u03b8, if 0 \u2264 \u03b8 \u2264 2\u03c0, the Det(A) lies in the interval [2, 4].",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Determinant of a 1x1 matrix A = [a11] is given by |a11| = a11.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Determinant of a 2x2 matrix is calculated as a11a22 \u2013 a12a21.",
+  "type": "structure"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Area of a triangle with vertices (x1, y1), (x2, y2), and (x3, y3) uses a determinant multiplied by 1/2.",
+  "type": "structure"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Minor Mij of element aij is the determinant obtained by deleting the ith row and jth column.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Cofactor Aij of an element aij is given by the formula Aij = (\u2013 1)^(i+j) Mij.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The value of a determinant is the sum of product of elements of a row with their corresponding cofactors.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If elements of one row are multiplied with cofactors of another row, their sum is zero.",
+  "type": "property"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Adjoint of matrix A (adj A) is the transpose of the matrix of cofactors Aij.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For any square matrix A of order n, A(adj A) = (adj A)A = |A|I.",
+  "type": "property"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A square matrix is singular if its determinant |A| equals 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A square matrix is non-singular if its determinant |A| is not equal to 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If AB = BA = I for square matrices, then B is called the inverse of A.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A square matrix A has an inverse if and only if A is non-singular.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The formula for the inverse of matrix A is A^-1 = (1/|A|) adj A.",
+  "type": "structure"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A system of linear equations can be represented as AX = B.",
+  "type": "structure"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A system of equations is consistent if its solution exists.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A system of equations is inconsistent if its solution does not exist.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If |A| \u2260 0, the system AX = B has a unique solution X = A^-1 B.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If |A| = 0 and (adj A) B \u2260 0, the system has no solution.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "If |A| = 0 and (adj A) B = 0, the system may or may not be consistent.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Chinese mathematicians represented coefficients of unknowns using rods on a calculating board.",
+  "type": "named experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Seki Kowa, a 17th-century Japanese mathematician, developed the idea of determinants in his 1683 work 'Kai Fukudai no Ho'.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "V. Vandermonde is considered the formal founder who recognized determinants as independent functions.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Laplace (1772) provided the general method of expanding a determinant using complementary minors.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Lagrange (1773) treated determinants of second and third orders for purposes other than solving equations.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Gauss (1801) applied determinants in his theory of numbers.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Jacques-Philippe-Marie Binet (1812) stated the theorem for the product of two matrices.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Cauchy (1812) used the word 'determinant' in its present sense and proved the multiplication theorem.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Carl Gustav Jacob Jacobi was the greatest contributor to the theory of determinants.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Adjoint of a square matrix A = [aij]n \u00d7 n is defined as the transpose of the matrix [Aij]n \u00d7 n.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Aij represents the cofactor of the element aij in matrix A.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Adjoint of matrix A is denoted by adj A.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "For a square matrix of order 2, adj A is obtained by interchanging a11 and a22 and changing signs of a12 and a21.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Theorem 1: If A is a square matrix of order n, then A(adj A) = (adj A) A = |A| I.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The sum of product of elements of a row with corresponding cofactors is equal to |A|.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The sum of product of elements of a row with cofactors of any other row is zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Definition 4: A square matrix A is said to be singular if |A| = 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Matrix A = [[1, 2], [4, 8]] is a singular matrix because its determinant is zero.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Definition 5: A square matrix A is said to be non-singular if |A| \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Matrix A = [[1, 2], [3, 4]] is non-singular because |A| = -2.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Theorem 2: If A and B are nonsingular matrices of the same order, then AB and BA are also nonsingular matrices of same order.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Theorem 3: The determinant of the product of matrices is equal to the product of their respective determinants, |AB| = |A||B|.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "If A is a square matrix of order n, then |adj(A)| = |A|^(n\u20131).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Theorem 4: A square matrix A is invertible if and only if A is a nonsingular matrix.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Condition for existence of inverse of a matrix A is that A must be non-singular (|A| \u2260 0).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The formula for the inverse of matrix A is A^-1 = (1/|A|) adj A.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Example 14 verifies the property (AB)^-1 = B^-1 A^-1.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Matrix equations like A^2 - 4A + I = O can be used to find A^-1 by post-multiplying by A^-1.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "If A is a nonsingular square matrix of order 3 \u00d7 3, then |adj A| is equal to |A|^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "If A is an invertible matrix of order 2, then det(A^-1) is equal to 1/det(A).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Minor of an element aij is the determinant obtained by deleting its ith row and jth column in which element aij lies.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Minor of an element aij is denoted by Mij.",
+  "type": "symbol"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Minor of an element of a determinant of order n (n \u2265 2) is a determinant of order n \u2013 1.",
+  "type": "remark"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Cofactor of an element aij, denoted by Aij, is defined by Aij = (\u20131)i + j Mij.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Aij = (\u20131)i + j Mij, Mij represents the minor of the element aij.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The determinant \u2206 equals the sum of product of elements of any row or column with their corresponding cofactors.",
+  "type": "rule"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Expansion of determinant \u2206 along R1 is represented as a11 A11 + a12 A12 + a13 A13.",
+  "type": "formula"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Determinant \u2206 can be calculated by six ways of expansion: along R1, R2, R3, C1, C2, and C3.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "If elements of a row or column are multiplied with cofactors of any other row or column, their sum is zero.",
+  "type": "note"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The expression a11 A21 + a12 A22 + a13 A23 equals zero because it forms a determinant with two identical rows.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Example 8, the minor M23 of element 6 in the given 3x3 determinant is \u2013 6.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Example 9, for a 2x2 determinant with a11=1, a12=-2, a21=4, a22=3, the minor M11 is 3.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Example 9, for the element a12 = -2, the cofactor A12 is \u2013 4.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Example 10, the cofactor A11 of element a11 in a 3x3 determinant is (a22 a33 \u2013 a23 a32).",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Example 10, the cofactor A21 of element a21 is \u2013 a12 a33 + a13 a32.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Example 11, the sum a11 A31 + a12 A32 + a13 A33 for the specified determinant is verified to be 0.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Exercise 4.3 Question 5 identifies that \u2206 equals a11 A11 + a21 A21 + a31 A31.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The area of a triangle with vertices (x1, y1), (x2, y2), and (x3, y3) is 1/2 [x1(y2\u2013y3) + x2(y3\u2013y1) + x3(y1\u2013y2)].",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The area of a triangle can be expressed as a determinant \u2206 = 1/2 |x1 y1 1; x2 y2 1; x3 y3 1|.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Area is a positive quantity.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The absolute value of the determinant is always taken for area calculation.",
+  "type": "remark"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "If area is given, use both positive and negative values of the determinant for calculation.",
+  "type": "remark"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The area of the triangle formed by three collinear points is zero.",
+  "type": "remark"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "To find the equation of a line joining two points using determinants, set the area of a triangle with a third point (x, y) to zero.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "In Example 6, the vertices of the triangle are (3, 8), (\u2013 4, 2), and (5, 1).",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The calculated area of the triangle in Example 6 is 61/2 square units.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "In Example 7, points A(1, 3) and B(0, 0) form a line with equation y = 3x.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "In Example 7, if area of triangle ABD is 3 sq units with D(k, 0), then k = \u2213 2.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Exercise 4.2 points A (a, b + c), B (b, c + a), and C (c, a + b) are collinear.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "If the area of a triangle with vertices (2, \u2013 6), (5, 4), and (k, 4) is 35 sq units, k is 12, \u20132.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "A system of linear equations like a1x + b1y = c1 and a2x + b2y = c2 can be represented in matrix form.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The uniqueness of solution for a 2x2 system is determined by the number a1b2 \u2013 a2b1.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "If a1b2 \u2013 a2b1 \u2260 0, the system of linear equations has a unique solution.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The number a1b2 \u2013 a2b1 is called the determinant of matrix A = [[a1, b1], [a2, b2]].",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Determinants are applied in Engineering, Science, Economics, and Social Science.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The NCERT chapter studies determinants up to order three only with real entries.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Determinant is a number (real or complex) associated with every square matrix A = [aij] of order n.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "P.S. Laplace lived from 1749 to 1827.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "A determinant can be thought of as a function f: M \u2192 K, where M is the set of square matrices and K is numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The determinant of A is denoted by |A|, det A, or \u2206.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "For matrix A, the symbol |A| is read as determinant of A, not modulus of A.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Only square matrices have determinants.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The determinant of a matrix of order one A = [a] is defined as a.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The determinant of a 2x2 matrix [[a11, a12], [a21, a22]] is a11a22 \u2013 a21a12.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Determinant of order 3 is determined by expressing it in terms of second order determinants, known as expansion along a row or column.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "There are six ways of expanding a determinant of order 3: three rows (R1, R2, R3) and three columns (C1, C2, C3).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Expanding a determinant along any row or column gives the same value.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Expansion step 1: Multiply element aij by (-1)^(i+j) and the second order determinant obtained by deleting the ith row and jth column.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "For easier calculations, expand the determinant along the row or column containing the maximum number of zeros.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Instead of multiplying by (-1)^(i+j), multiply by +1 if (i+j) is even and -1 if (i+j) is odd.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "If A = kB for square matrices of order n, then |A| = k^n |B|.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In Example 3, expanding along C3 is preferred because it has two zero entries.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The value of the determinant of a 3x3 matrix in Example 3 with entries [1,2,4], [-1,3,0], [4,1,0] is -52.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The determinant of the 3x3 matrix in Example 4 involving sine and cosine \u03b1, \u03b2 equals 0.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "If order n = 2 and A = 2B, then |A| = 2^2 |B| = 4|B|.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In the calculation for x, x squared equals 8 leads to x equals plus or minus 2 root 2.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Exercise 4.1 Question 1 requires evaluating the determinant of the 2 by 2 matrix with rows 2, 4 and -5, -1.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Exercise 4.1 Question 2(i) involves the determinant of a matrix containing cos theta, minus sin theta, sin theta, and cos theta.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Exercise 4.1 Question 2(ii) involves the determinant of a matrix with elements x squared minus x plus 1, x minus 1, x plus 1, and x plus 1.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "If matrix A is [[1, 2], [4, 2]], then the determinant of 2A equals 4 times the determinant of A.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "If matrix A is a 3 by 3 matrix with rows [1, 0, 1], [0, 1, 2], and [0, 0, 4], then |3A| = 27|A|.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Exercise 4.1 Question 5 provides four different 3 by 3 matrices to evaluate their determinants.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Matrix A in Exercise 6 consists of rows [1, 1, -2], [2, 1, -3], and [5, 4, -9].",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In Exercise 7(i), the determinant of [[2, 4], [5, 1]] is equated to the determinant of [[2x, 4], [6, x]].",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In Exercise 7(ii), the determinant of [[2, 3], [4, 5]] is equated to the determinant of [[x, 3], [2x, 5]].",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In Exercise 8, if the determinant of [[x, 2], [18, x]] equals the determinant of [[6, 2], [18, 6]], then x equals plus or minus 6.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The Mathematics textbook page containing Exercise 4.1 is page 82.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The reprint year mentioned on page 82 of the Mathematics textbook is 2026-27.",
+  "type": "number"
+ }
+]

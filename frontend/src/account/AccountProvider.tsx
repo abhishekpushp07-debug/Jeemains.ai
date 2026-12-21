@@ -87,7 +87,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       }
       if (!alive) return;
       setGuestId(gid);
-      // Phase 71 (REQ-7102): past 5 new guests per IP a day the server refuses (429) and this phone keeps its own id; a guest_id
+      // Phase 71 (REQ-7102): past 5 new guests per network a day the server keeps the guest but never pays its offline rounds; a guest_id
       // in an ok reply (none today) would be adopted
       void call<{ guest_id?: string; reused?: boolean }>("POST", "/guest", { guest_id: gid, ...(exam ? { exam } : {}) }).then(async (r) => {
         const back = r.ok ? r.data?.guest_id : undefined;

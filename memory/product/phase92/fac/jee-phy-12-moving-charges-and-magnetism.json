@@ -1,0 +1,2047 @@
+{
+ "at": "2026-12-21T06:48:37.859958+00:00",
+ "chapter": "jee-phy-12-moving-charges-and-magnetism",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-moving-charges-and-magnetism",
+  "cards": 63,
+  "clusters": 59,
+  "skipped_by_model": 4,
+  "traps": 1,
+  "traps_verified": 2,
+  "traps_unresolved": 3,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Deflection ∝ Current [correct/entailed]: Quote says depends on; angle is not proportional to current",
+   "Acts as centripetal force [this_anchor]: Fact perfectly describes the centripetal force equation anchor",
+   "F = 0 for neutrons [this_anchor]: Zero force is better under general force equation",
+   "F⃗ cannot change speed [this_anchor]: Belongs to magnetic force law, not the right-hand rule mnemonic",
+   "F = ILB sinθ [teaches]: Pure algebra restatement of cross product magnitude",
+   "Force vanishes if v = 0 [this_anchor]: Property of magnetic force generally, not specific to circular orbit",
+   "r ∝ momentum mv [teaches]: Pure algebra reading of the formula's numerator",
+   "r ∝ 1/B [teaches]: Pure algebra reading of the formula's denominator",
+   "r uses v sinθ [this_anchor]: Fact is about calculating radius, belongs under the radius formula",
+   "Value: 4π × 10⁻⁷ T m/A [teaches]: Pure restatement of the anchor",
+   "Outside B is same as thin [this_anchor]: Describes outside region, not this formula",
+   "f = 2 × 10⁻⁷ × I₁I₂/d [teaches]: Pure algebraic substitution of constant into the anchor formula",
+   "f = 2 × 10⁻⁷ N/m [teaches]: Lacks the needed condition of 1m separation between the wires",
+   "μ₀ = 4π × 10⁻⁷ T m/A [this_anchor]: It perfectly matches a specific available anchor",
+   "τ vanishes if m ∥ B [this_anchor]: Exactly matches a more specific available anchor",
+   "m⃗ ∥ p⃗ and B⃗ ∥ E⃗ [correct/entailed/teaches]: ∥ means parallel, not analogous",
+   "Net F is always zero [correct/entailed]: False in non-uniform magnetic fields",
+   "Deflection φ ∝ I [this_anchor]: Directly states the other anchor",
+   "τᵣ = kφ [teaches]: Pure substitution step lacking concept name"
+  ],
+  "lint_examples": [
+   "ANCHOR v⃗ = 0 ⇒ F⃗ₘ = 0: worked_calc",
+   "Reverse rule for electron: label_tile",
+   "ANCHOR W = ∫ F⃗ₘ · dl⃗ = 0: worked_calc",
+   "ANCHOR ΔK = 0 (Static B-field): ascii_minus",
+   "dB⃗ ∝ dl⃗ × r̂: ascii_subscript",
+   "uB ∝ B²: ascii_subscript",
+   "Propagates at speed c: label_tile",
+   "Independent of v and r: label_tile",
+   "T = 2πm/(qB) is constant: ascii_subscript",
+   "Explains cosmic ray traps: label_tile",
+   "Assumes vacuum medium: label_tile",
+   "θ = 0 or π → dB = 0: ascii_subscript",
+   "ANCHOR c = 1/√(μ₀ε₀): worked_calc",
+   "ANCHOR B = (μ₀ I R²)/(2(x² + R²)^(3/2)): worked_calc",
+   "Lines form closed paths: label_tile",
+   "Analog of Gauss Law: label_tile",
+   "B is tangential: ∮B·dl = BL: ascii_subscript",
+   "Works for any closed path: label_tile",
+   "Cylindrical symmetry: label_tile",
+   "r ≪ wire length: label_tile",
+   "Lines form concentric circles: label_tile",
+   "Lines form closed loops: label_tile",
+   "Independent of radius: label_tile",
+   "Valid for L ≫ d: label_tile",
+   "Independent of loop shape: label_tile",
+   "Turns act in series: label_tile",
+   "Generalizes to any shape: label_tile",
+   "Phosphor-bronze spring: label_tile",
+   "CS = φ/I = NAB/k: ascii_subscript",
+   "VS = φ/V = NAB/(kR): ascii_subscript",
+   "rs = (Ig RG)/(I − Ig): ascii_subscript"
+  ],
+  "lint": {
+   "anchor_worked_calc": 4,
+   "fact_label_tile": 18,
+   "anchor_ascii_minus": 1,
+   "fact_ascii_subscript": 8
+  },
+  "reject": {
+   "tile_fit": 9,
+   "under_2_after_lint": 7,
+   "number_not_in_source": 1,
+   "under_2_after_gates": 6,
+   "anchor_fit": 1,
+   "quote_not_verbatim": 2,
+   "verifier_correct": 3,
+   "verifier_entailed": 3,
+   "under_2_after_verify": 10,
+   "verifier_this_anchor": 9,
+   "verifier_teaches": 8,
+   "ambiguous_across_anchors": 1,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-mcam-v3-001",
+    "fact": "Deflection ∝ Current",
+    "quote": "This deflection depends on the current's magnitude and the needle's proximity to the wire.",
+    "why": "Quote says depends on; angle is not proportional to current"
+   },
+   {
+    "card": "wc-phy12-mcam-v3-059",
+    "fact": "m⃗ ∥ p⃗ and B⃗ ∥ E⃗",
+    "quote": "perfectly analogous to an electric dipole p in an electric field E",
+    "why": "∥ means parallel, not analogous"
+   },
+   {
+    "card": "wc-phy12-mcam-v3-063",
+    "fact": "Net F is always zero",
+    "quote": "forces are equal and opposite (net F = 0)",
+    "why": "False in non-uniform magnetic fields"
+   }
+  ],
+  "notation": {
+   "changed": 10,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 33,
+  "traps_proposed": 5,
+  "verified_sets": 23,
+  "qa": 1,
+  "accepted_sets": 22,
+  "spent": 0.5321,
+  "ai_calls": 14,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-003",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dot and Cross Notation",
+    "level": 10,
+    "why": "Standard 2D convention to represent 3D vectors like current, velocity, and magnetic field."
+   },
+   "level": 10,
+   "level_reason": "Necessary symbolic language for 3D physics problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-003.f1",
+     "text": "⊙ is out of the plane",
+     "peek": "A dot symbolizes the tip of an arrow pointing toward the observer (out of the plane).",
+     "level": 10,
+     "level_reason": "Basic convention for vector orientation.",
+     "type": "symbol",
+     "source_quote": "A dot (⊙) symbolizes the tip of an arrow pointing toward the observer, meaning the current or field is 'out of the plane'.",
+     "source_card_id": "wc-phy12-mcam-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurate convention definition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-003.f2",
+     "text": "⊗ is into the plane",
+     "peek": "A cross symbolizes the feathered tail of an arrow moving away from the observer (into the plane).",
+     "level": 10,
+     "level_reason": "Basic convention for vector orientation.",
+     "type": "symbol",
+     "source_quote": "A cross (⊗) symbolizes the feathered tail of an arrow moving away from the observer, indicating the vector is 'into the plane'.",
+     "source_card_id": "wc-phy12-mcam-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurate convention definition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-003"
+   ],
+   "source_quotes": [
+    "A dot (⊙) symbolizes the tip of an arrow pointing toward the observer, meaning the current or field is 'out of the plane'.",
+    "A cross (⊗) symbolizes the feathered tail of an arrow moving away from the observer, indicating the vector is 'into the plane'."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard 2D convention to represent 3D vectors like current, velocity, and magnetic field."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-004",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B⃗net = Σ B⃗ᵢ",
+    "level": 25,
+    "why": "Net magnetic field at any point is the vector sum of fields from individual sources."
+   },
+   "level": 25,
+   "level_reason": "Core vector property of magnetic fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-004.f1",
+     "text": "Unit: Tesla (T)",
+     "peek": "The magnetic field is typically measured in Tesla.",
+     "level": 10,
+     "level_reason": "Standard SI unit for magnetic field.",
+     "type": "unit",
+     "source_quote": "The field is typically measured in Tesla (T) or Gauss (G).",
+     "source_card_id": "wc-phy12-mcam-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid unit fact; no strictly better generic B anchor exists"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-004.f2",
+     "text": "Superposition: vector sum",
+     "peek": "Net magnetic field due to multiple sources is the vector sum of individual fields.",
+     "level": 30,
+     "level_reason": "Application of linearity in vector fields.",
+     "type": "consequence",
+     "source_quote": "the net magnetic field at any point due to multiple sources is the vector sum of the fields produced by each source independently.",
+     "source_card_id": "wc-phy12-mcam-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurately describes finding net field"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-004"
+   ],
+   "source_quotes": [
+    "The field is typically measured in Tesla (T) or Gauss (G).",
+    "the net magnetic field at any point due to multiple sources is the vector sum of the fields produced by each source independently."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Net magnetic field at any point is the vector sum of fields from individual sources."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-005",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F⃗ = q[E⃗ + (v⃗ × B⃗)]",
+    "level": 40,
+    "why": "Determines the total electromagnetic force on a charged particle in motion."
+   },
+   "level": 40,
+   "level_reason": "Fundamental combined force law in electromagnetism.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-005.f1",
+     "text": "Fₘ ⊥ to v⃗ and B⃗",
+     "peek": "Magnetic force acts perpendicular to both the velocity and the magnetic field.",
+     "level": 40,
+     "level_reason": "Directional property of cross products in Lorentz force.",
+     "type": "consequence",
+     "source_quote": "The magnetic part, Fₘ = q(v × B), is velocity-dependent and acts perpendicular to both the velocity and the magnetic field.",
+     "source_card_id": "wc-phy12-mcam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states perpendicularity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-005.f2",
+     "text": "Fₑ is independent of v",
+     "peek": "The electric part of the Lorentz force acts along field lines and does not depend on velocity.",
+     "level": 35,
+     "level_reason": "Distinguishing electric and magnetic force characteristics.",
+     "type": "consequence",
+     "source_quote": "The electric part, Fₑ = qE, acts along the field lines and is independent of the particle's velocity.",
+     "source_card_id": "wc-phy12-mcam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly separates electric part"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-005.f3",
+     "text": "−q reverses F⃗ direction",
+     "peek": "For a negative charge, the force direction is exactly opposite to the right-hand rule result.",
+     "level": 45,
+     "level_reason": "Charge sign dependency in force direction.",
+     "type": "condition",
+     "source_quote": "For a positive charge, the force follows the v × B direction; for a negative charge, it is exactly opposite.",
+     "source_card_id": "wc-phy12-mcam-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly explains sign effect"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-005"
+   ],
+   "source_quotes": [
+    "The magnetic part, Fₘ = q(v × B), is velocity-dependent and acts perpendicular to both the velocity and the magnetic field.",
+    "The electric part, Fₑ = qE, acts along the field lines and is independent of the particle's velocity.",
+    "For a positive charge, the force follows the v × B direction; for a negative charge, it is exactly opposite."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the total electromagnetic force on a charged particle in motion."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-006",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F = qvB sinθ",
+    "level": 30,
+    "why": "Calculates the magnitude of the deflecting magnetic force on a moving charge."
+   },
+   "level": 30,
+   "level_reason": "Standard formula for magnetic force magnitude.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-006.f1",
+     "text": "1 T = 10⁴ G",
+     "peek": "One Tesla is equal to ten thousand Gauss.",
+     "level": 20,
+     "level_reason": "Unit conversion between SI and CGS.",
+     "type": "value",
+     "source_quote": "A smaller common unit is the Gauss (G), where 1 T = 10⁴ G.",
+     "source_card_id": "wc-phy12-mcam-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct unit conversion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-006.f2",
+     "text": "Dimension: [MT⁻²A⁻¹]",
+     "peek": "The dimensional formula for magnetic field B is [MT⁻²A⁻¹].",
+     "level": 55,
+     "level_reason": "Higher-level dimensional analysis based on the force law.",
+     "type": "dimension",
+     "source_quote": "Because B = F/(qv sinθ), its dimensions are [MT⁻²A⁻¹].",
+     "source_card_id": "wc-phy12-mcam-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct dimensions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-006.f3",
+     "text": "F = 0 if v⃗ ∥ B⃗",
+     "peek": "Magnetic force is zero when the charge moves parallel or anti-parallel to the field.",
+     "level": 35,
+     "level_reason": "Basic angular dependence of magnetic force.",
+     "type": "condition",
+     "source_quote": "The force is maximum when the charge moves perpendicular to the field and zero when it moves parallel or anti-parallel.",
+     "source_card_id": "wc-phy12-mcam-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurately represents sin=0 case"
+     }
+    }
+   ],
+   "lookalike_key": "magforce",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-006"
+   ],
+   "source_quotes": [
+    "A smaller common unit is the Gauss (G), where 1 T = 10⁴ G.",
+    "Because B = F/(qv sinθ), its dimensions are [MT⁻²A⁻¹].",
+    "The force is maximum when the charge moves perpendicular to the field and zero when it moves parallel or anti-parallel."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the magnitude of the deflecting magnetic force on a moving charge."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-013",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "F⃗ = I (L⃗ × B⃗)",
+    "level": 20,
+    "why": "Calculates the magnetic force acting on a straight current-carrying wire."
+   },
+   "level": 20,
+   "level_reason": "Standard Class 12 introductory magnetism formula",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-013.f1",
+     "text": "L⃗ follows conventional I",
+     "peek": "The vector L points in the direction of conventional current, not electron flow",
+     "level": 30,
+     "level_reason": "Crucial for correct vector cross-product direction",
+     "type": "condition",
+     "source_quote": "where the vector L points in the direction of conventional current",
+     "source_card_id": "wc-phy12-mcam-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Assigns physical direction to the vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-013.f2",
+     "text": "F = 0 if θ = 0°",
+     "peek": "If the wire is parallel to the magnetic field, the net force is zero",
+     "level": 25,
+     "level_reason": "Specific geometric condition for zero force",
+     "type": "condition",
+     "source_quote": "If the wire is parallel to the field (θ = 0°), the net force is zero",
+     "source_card_id": "wc-phy12-mcam-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a physical boundary condition"
+     }
+    }
+   ],
+   "lookalike_key": "lorentz-force",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-013"
+   ],
+   "source_quotes": [
+    "where the vector L points in the direction of conventional current",
+    "If the wire is parallel to the field (θ = 0°), the net force is zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the magnetic force acting on a straight current-carrying wire."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-015",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Current Element I dl⃗",
+    "level": 30,
+    "why": "Identifies the fundamental vector source of magnetic fields."
+   },
+   "level": 30,
+   "level_reason": "Conceptual foundation of the Biot-Savart Law",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-015.f1",
+     "text": "Is a vector quantity",
+     "peek": "The fundamental source of a magnetic field is the current element I dl, which is a vector",
+     "level": 25,
+     "level_reason": "Contrast with scalar charge in electrostatics",
+     "type": "symbol",
+     "source_quote": "The fundamental source is a current element I dl, which is a vector quantity",
+     "source_card_id": "wc-phy12-mcam-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a fundamental property of the source"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-015.f2",
+     "text": "No point sources exists",
+     "peek": "Magnetic fields never have point sources or monopoles like electric fields",
+     "level": 45,
+     "level_reason": "Deep conceptual link to Gauss's Law for Magnetism",
+     "type": "consequence",
+     "source_quote": "This vector nature is why magnetic fields never have 'point sources' or monopoles",
+     "source_card_id": "wc-phy12-mcam-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a consequence of the vector nature"
+     }
+    }
+   ],
+   "lookalike_key": "field-sources",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-015"
+   ],
+   "source_quotes": [
+    "The fundamental source is a current element I dl, which is a vector quantity",
+    "This vector nature is why magnetic fields never have 'point sources' or monopoles"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the fundamental vector source of magnetic fields."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-018",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "qvB = mv²/r",
+    "level": 20,
+    "why": "Relates the magnetic Lorentz force to centripetal requirements for circular motion."
+   },
+   "level": 20,
+   "level_reason": "Central equation for charges in magnetic fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-018.f1",
+     "text": "B acts as centripetal agent",
+     "peek": "The magnetic force provides the necessary centripetal force for circular motion",
+     "level": 20,
+     "level_reason": "Core mechanics-magnetism link",
+     "type": "cause",
+     "source_quote": "the magnetic field doesn't create a new force out of thin air; it simply plays the role of the centripetal agent",
+     "source_card_id": "wc-phy12-mcam-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical role of the magnetic force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-018.f2",
+     "text": "Needs uniform field",
+     "peek": "This equality holds as long as the particle is non-relativistic and the field is uniform",
+     "level": 40,
+     "level_reason": "Important constraints on the validity of the formula",
+     "type": "condition",
+     "source_quote": "This holds as long as the particle is non-relativistic and the field is uniform",
+     "source_card_id": "wc-phy12-mcam-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a necessary condition for the equation"
+     }
+    }
+   ],
+   "lookalike_key": "magnetic-dynamics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-018"
+   ],
+   "source_quotes": [
+    "the magnetic field doesn't create a new force out of thin air; it simply plays the role of the centripetal agent",
+    "This holds as long as the particle is non-relativistic and the field is uniform"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the magnetic Lorentz force to centripetal requirements for circular motion."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-022",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Biot-Savart Law",
+    "level": 40,
+    "why": "Relates current elements to the infinitesimal magnetic fields they generate."
+   },
+   "level": 40,
+   "level_reason": "Foundational vector law for calculating magnetic fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-022.f1",
+     "text": "dB⃗ ⊥ dl⃗ and r⃗",
+     "peek": "The field dB is always perpendicular to both the current element and the displacement vector",
+     "level": 35,
+     "level_reason": "Directional property of cross-product laws",
+     "type": "condition",
+     "source_quote": "field dB is always perpendicular to both the current direction dl and the displacement vector r",
+     "source_card_id": "wc-phy12-mcam-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states vector direction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-022.f2",
+     "text": "Follows Right Hand Screw",
+     "peek": "The direction is determined by rotating dl toward r using the right hand rule",
+     "level": 25,
+     "level_reason": "Operational rule for vector directions",
+     "type": "other",
+     "source_quote": "direction is determined by the Right Hand Screw rule: rotate dl toward r",
+     "source_card_id": "wc-phy12-mcam-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the rule for direction"
+     }
+    }
+   ],
+   "lookalike_key": "field-sources",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-022"
+   ],
+   "source_quotes": [
+    "field dB is always perpendicular to both the current direction dl and the displacement vector r",
+    "direction is determined by the Right Hand Screw rule: rotate dl toward r"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates current elements to the infinitesimal magnetic fields they generate."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-023",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "μ₀ = 4π × 10⁻⁷ T m/A",
+    "level": 20,
+    "why": "Fundamental constant linking mechanical units to electromagnetism in a vacuum."
+   },
+   "level": 20,
+   "level_reason": "Fundamental constant introduced at the start of Magnetism.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-023.f1",
+     "text": "μ₀/(4π) = 10⁻⁷",
+     "peek": "The term μ₀/4π simplifies numerically to exactly 10⁻⁷.",
+     "level": 25,
+     "level_reason": "Calculation shortcut commonly used in JEE physics problems.",
+     "type": "value",
+     "source_quote": "the term μ₀/4π is frequently used, which simplifies numerically to exactly 10⁻⁷",
+     "source_card_id": "wc-phy12-mcam-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful calculation shortcut"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-023.f2",
+     "text": "Vacuo: c² = 1/(μ₀ε₀)",
+     "peek": "Because the speed of light c is fixed, and the relation c² = 1/(μ₀ε₀) holds.",
+     "level": 40,
+     "level_reason": "Integration of electromagnetic constants with the speed of light.",
+     "type": "condition",
+     "source_quote": "the speed of light c is fixed, and the relation c² = 1/(μ₀ε₀) holds",
+     "source_card_id": "wc-phy12-mcam-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides relation to speed of light"
+     }
+    }
+   ],
+   "lookalike_key": "perm-const",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-023"
+   ],
+   "source_quotes": [
+    "the term μ₀/4π is frequently used, which simplifies numerically to exactly 10⁻⁷",
+    "the speed of light c is fixed, and the relation c² = 1/(μ₀ε₀) holds"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental constant linking mechanical units to electromagnetism in a vacuum."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-029",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Loop Right-Hand Rule",
+    "level": 20,
+    "why": "Quickly determines B-field direction along the axis of any circular current."
+   },
+   "level": 20,
+   "level_reason": "Essential procedural knowledge for all magnetism problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-029.f1",
+     "text": "Fingers: curl with I",
+     "peek": "Place your right hand such that your fingers curl in the direction of the steady current I.",
+     "level": 15,
+     "level_reason": "Foundational rule for magnetic directionality.",
+     "type": "other",
+     "source_quote": "fingers curl in the direction of the steady current I flowing around the loop",
+     "source_card_id": "wc-phy12-mcam-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains how to use fingers"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-029.f2",
+     "text": "Thumb: points with B",
+     "peek": "Your outstretched thumb then points in the direction of the magnetic field B.",
+     "level": 15,
+     "level_reason": "Foundational rule for magnetic directionality.",
+     "type": "other",
+     "source_quote": "outstretched thumb then points in the direction of the magnetic field B along the central axis",
+     "source_card_id": "wc-phy12-mcam-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains what the thumb indicates"
+     }
+    }
+   ],
+   "lookalike_key": "rhr-mag",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-029"
+   ],
+   "source_quotes": [
+    "fingers curl in the direction of the steady current I flowing around the loop",
+    "outstretched thumb then points in the direction of the magnetic field B along the central axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quickly determines B-field direction along the axis of any circular current."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-030",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Magnetic Dipole Loop",
+    "level": 30,
+    "why": "Current loops behave as magnets with distinct North and South poles."
+   },
+   "level": 30,
+   "level_reason": "Introduces the dipole nature of magnetism in loops.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-030.f1",
+     "text": "Anticlockwise face: North",
+     "peek": "If current is anticlockwise as seen by you, it is a North pole (N).",
+     "level": 30,
+     "level_reason": "Standard convention for identifying magnetic polarity.",
+     "type": "condition",
+     "source_quote": "if current is anticlockwise as seen by you, it is a North pole (N)",
+     "source_card_id": "wc-phy12-mcam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links current direction to pole face"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-030.f2",
+     "text": "Clockwise face: South",
+     "peek": "If clockwise, it is a South pole (S).",
+     "level": 30,
+     "level_reason": "Standard convention for identifying magnetic polarity.",
+     "type": "condition",
+     "source_quote": "If clockwise, it is a South pole (S)",
+     "source_card_id": "wc-phy12-mcam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Links current direction to pole face"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-030"
+   ],
+   "source_quotes": [
+    "if current is anticlockwise as seen by you, it is a North pole (N)",
+    "If clockwise, it is a South pole (S)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Current loops behave as magnets with distinct North and South poles."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-037",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B = μ₀Ir/(2πa²)",
+    "level": 60,
+    "why": "Explains how the magnetic field behaves inside a physical conductor."
+   },
+   "level": 60,
+   "level_reason": "Requires applying Ampere's Law to internal cross-sections with current density.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-037.f1",
+     "text": "B ∝ r for r < a",
+     "peek": "Inside a wire with uniform current, the magnetic field grows linearly from the center (B ∝ r).",
+     "level": 55,
+     "level_reason": "Linear growth is a standard internal field characteristic.",
+     "type": "consequence",
+     "source_quote": "Inside a wire with uniform current, B grows linearly from the center (B ∝ r)",
+     "source_card_id": "wc-phy12-mcam-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes field behavior inside"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-037.f2",
+     "text": "B is max at r = a",
+     "peek": "The maximum magnetic field occurs exactly at the surface of the conductor (r = a).",
+     "level": 35,
+     "level_reason": "Identifies the transition point between internal and external fields.",
+     "type": "consequence",
+     "source_quote": "Maximum magnetic field occurs exactly at the surface of the conductor (r = a).",
+     "source_card_id": "wc-phy12-mcam-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies location of maximum field"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-037.f3",
+     "text": "B = 0 at the axis",
+     "peek": "The magnetic field is zero at the axis of a long cylinder due to symmetry.",
+     "level": 30,
+     "level_reason": "Consequence of symmetry and zero enclosed current at the center.",
+     "type": "value",
+     "source_quote": "Assuming B is constant inside the wire; it actually vanishes at the exact center (r=0) due to symmetry.",
+     "source_card_id": "wc-phy12-mcam-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives field value at the axis"
+     }
+    }
+   ],
+   "lookalike_key": "thick-wire",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-039"
+   ],
+   "source_quotes": [
+    "Inside a wire with uniform current, B grows linearly from the center (B ∝ r)",
+    "Maximum magnetic field occurs exactly at the surface of the conductor (r = a).",
+    "Assuming B is constant inside the wire; it actually vanishes at the exact center (r=0) due to symmetry."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how the magnetic field behaves inside a physical conductor."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-041",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ideal Solenoid",
+    "level": 35,
+    "why": "Provides a source of perfectly uniform and stable magnetic fields."
+   },
+   "level": 35,
+   "level_reason": "Understanding the idealized field distribution in a coil.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-041.f1",
+     "text": "B ≈ 0 outside",
+     "peek": "For an ideal solenoid, the magnetic field outside the windings approaches zero.",
+     "level": 30,
+     "level_reason": "Key property of the ideal solenoid model.",
+     "type": "value",
+     "source_quote": "For an ideal (infinite) solenoid, the magnetic field outside the windings approaches zero",
+     "source_card_id": "wc-phy12-mcam-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes field outside solenoid"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-041.f2",
+     "text": "Field is purely axial",
+     "peek": "Inside the solenoid, field lines are parallel to the central axis with no radial component.",
+     "level": 45,
+     "level_reason": "Specifies the vector direction within the core.",
+     "type": "consequence",
+     "source_quote": "The field is purely axial with no radial component.",
+     "source_card_id": "wc-phy12-mcam-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes direction of the field"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-041.f3",
+     "text": "Ends: B drops to half",
+     "peek": "Near the open ends of a solenoid, the magnetic field drops to half its central value.",
+     "level": 65,
+     "level_reason": "Important boundary condition for finite solenoids.",
+     "type": "value",
+     "source_quote": "it actually drops to half its central value at the ends.",
+     "source_card_id": "wc-phy12-mcam-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides edge effect for field"
+     }
+    }
+   ],
+   "lookalike_key": "solenoid-field",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-041"
+   ],
+   "source_quotes": [
+    "For an ideal (infinite) solenoid, the magnetic field outside the windings approaches zero",
+    "The field is purely axial with no radial component.",
+    "it actually drops to half its central value at the ends."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Provides a source of perfectly uniform and stable magnetic fields."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-049",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "The Coulomb",
+    "level": 15,
+    "why": "One Coulomb is the amount of charge that flows through a conductor's cross-section in one second when the current is one Ampere."
+   },
+   "level": 15,
+   "level_reason": "Basic relation between charge and current.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-049.f1",
+     "text": "1 C = 1 A · 1 s",
+     "peek": "One Coulomb is the charge passing a cross-section in one second with one Ampere current.",
+     "level": 15,
+     "level_reason": "Fundamental definition of the unit.",
+     "type": "value",
+     "source_quote": "the total charge Q passing through any cross-section in a time interval of t = 1 s is defined as 1 C.",
+     "source_card_id": "wc-phy12-mcam-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the mathematical definition in base units"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-049.f2",
+     "text": "ΔQ = I Δt",
+     "peek": "The relationship between total charge, steady current, and time interval.",
+     "level": 10,
+     "level_reason": "Core formula for charge calculation.",
+     "type": "symbol",
+     "source_quote": "Mathematically, ΔQ = I Δt. This links the macroscopic measurement of current",
+     "source_card_id": "wc-phy12-mcam-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the general mathematical relationship used to define it"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-049.f3",
+     "text": "It is a derived unit",
+     "peek": "Unlike the Ampere which is a base unit, the Coulomb is derived from current and time.",
+     "level": 20,
+     "level_reason": "Categorical distinction between base and derived units.",
+     "type": "other",
+     "source_quote": "While the Ampere is a base SI unit, the Coulomb (C) is a derived unit",
+     "source_card_id": "wc-phy12-mcam-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Distinguishes it from the Ampere conceptually"
+     }
+    }
+   ],
+   "lookalike_key": "si-current-units",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-049"
+   ],
+   "source_quotes": [
+    "the total charge Q passing through any cross-section in a time interval of t = 1 s is defined as 1 C.",
+    "Mathematically, ΔQ = I Δt. This links the macroscopic measurement of current",
+    "While the Ampere is a base SI unit, the Coulomb (C) is a derived unit"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "One Coulomb is the amount of charge that flows through a conductor's cross-section in one second when the current is one Ampere."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-051",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "F⃗net = 0 on loop",
+    "level": 45,
+    "why": "A closed current loop placed in a uniform magnetic field experiences zero net translational force."
+   },
+   "level": 45,
+   "level_reason": "Requires understanding vector integration over a closed path in a field.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-051.f1",
+     "text": "Needs uniform field B⃗",
+     "peek": "The net force is zero only if the magnetic field is uniform across the entire loop.",
+     "level": 35,
+     "level_reason": "Specifies the uniformity condition for zero net force.",
+     "type": "condition",
+     "source_quote": "When a current loop is immersed in a uniform magnetic field B",
+     "source_card_id": "wc-phy12-mcam-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a crucial condition for the net force to be zero"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-051.f2",
+     "text": "∮ dl⃗ = 0",
+     "peek": "The vector sum of all length segments in a closed loop is always zero.",
+     "level": 50,
+     "level_reason": "Mathematical basis for the zero net force result.",
+     "type": "consequence",
+     "source_quote": "the vector sum of all these infinitesimal segments (closed integral of dl) is zero.",
+     "source_card_id": "wc-phy12-mcam-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the mathematical reason for the zero net force"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-051"
+   ],
+   "source_quotes": [
+    "When a current loop is immersed in a uniform magnetic field B",
+    "the vector sum of all these infinitesimal segments (closed integral of dl) is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A closed current loop placed in a uniform magnetic field experiences zero net translational force."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-053",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "m⃗ = I A⃗",
+    "level": 30,
+    "why": "Magnetic moment m = IA is a vector perpendicular to the loop's plane, representing the loop's 'strength' as a dipole."
+   },
+   "level": 30,
+   "level_reason": "Standard formula for magnetic dipole moment.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-053.f1",
+     "text": "Unit: A m²",
+     "peek": "The SI unit of magnetic moment is Ampere times square meter.",
+     "level": 25,
+     "level_reason": "Basic unit identification.",
+     "type": "unit",
+     "source_quote": "The SI unit of magnetic moment is Ampere-meter squared (A m²).",
+     "source_card_id": "wc-phy12-mcam-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the standard SI unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-053.f2",
+     "text": "m⃗ is a vector quantity",
+     "peek": "Magnetic moment has both magnitude (IA) and direction (perpendicular to area).",
+     "level": 30,
+     "level_reason": "Defines the mathematical nature of the moment.",
+     "type": "symbol",
+     "source_quote": "We define the magnetic dipole moment 'm' as the product of the current I and the area A enclosed by the loop. It is a vector quantity.",
+     "source_card_id": "wc-phy12-mcam-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the physical nature of the quantity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-053.f3",
+     "text": "Follows right-hand rule",
+     "peek": "Curl fingers with current; thumb points in the direction of m.",
+     "level": 35,
+     "level_reason": "Method to determine the vector direction.",
+     "type": "condition",
+     "source_quote": "The direction of the magnetic moment is determined by the right-hand rule",
+     "source_card_id": "wc-phy12-mcam-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Instructs how to determine its direction"
+     }
+    }
+   ],
+   "lookalike_key": "magnetic-moment-def",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-053"
+   ],
+   "source_quotes": [
+    "The SI unit of magnetic moment is Ampere-meter squared (A m²).",
+    "We define the magnetic dipole moment 'm' as the product of the current I and the area A enclosed by the loop. It is a vector quantity.",
+    "The direction of the magnetic moment is determined by the right-hand rule"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Magnetic moment m = IA is a vector perpendicular to the loop's plane, representing the loop's 'strength' as a dipole."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-055",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Loop Equilibrium",
+    "level": 65,
+    "why": "Stable equilibrium occurs when the magnetic moment m is parallel to B (θ = 0°); torque is zero and potential energy is minimum."
+   },
+   "level": 65,
+   "level_reason": "Distinguishes between stable and unstable states based on potential energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-055.f1",
+     "text": "Unstable: θ = 180°",
+     "peek": "Unstable equilibrium occurs when m is directed exactly opposite to B.",
+     "level": 60,
+     "level_reason": "Condition for unstable alignment.",
+     "type": "condition",
+     "source_quote": "Unstable equilibrium occurs when the magnetic moment m is directed exactly opposite to the external magnetic field B.",
+     "source_card_id": "wc-phy12-mcam-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-055.f2",
+     "text": "Stable has min energy",
+     "peek": "Dipoles seek the parallel orientation to minimize potential energy in the field.",
+     "level": 70,
+     "level_reason": "Links stability to energy minimization principles.",
+     "type": "consequence",
+     "source_quote": "naturally seek this orientation to minimize their potential energy in the field.",
+     "source_card_id": "wc-phy12-mcam-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-055",
+    "wc-phy12-mcam-v3-056"
+   ],
+   "source_quotes": [
+    "Unstable equilibrium occurs when the magnetic moment m is directed exactly opposite to the external magnetic field B.",
+    "naturally seek this orientation to minimize their potential energy in the field."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Stable equilibrium occurs when the magnetic moment m is parallel to B (θ = 0°); torque is zero and potential energy is minimum."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-061",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "τ = 0 when m⃗ ∥ B⃗",
+    "level": 40,
+    "why": "Conditions for magnetic equilibrium where no net torque acts on the dipole."
+   },
+   "level": 40,
+   "level_reason": "Covers equilibrium conditions and vector definitions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-061.f1",
+     "text": "θ = 0° or 180°: τ = 0",
+     "peek": "Torque vanishes when the magnetic moment m is either parallel or antiparallel to the field B.",
+     "level": 20,
+     "level_reason": "Identifies the zero-torque angular conditions.",
+     "type": "condition",
+     "source_quote": "torque vanishes when m is either parallel or antiparallel to the magnetic field B.",
+     "source_card_id": "wc-phy12-mcam-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-061.f2",
+     "text": "Forces become collinear",
+     "peek": "At equilibrium orientations, the forces acting on the arms of the loop act along the same line.",
+     "level": 45,
+     "level_reason": "Physical explanation for the lack of torque.",
+     "type": "cause",
+     "source_quote": "forces acting on the arms of the loop become collinear, meaning they act along the same line.",
+     "source_card_id": "wc-phy12-mcam-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-061.f3",
+     "text": "θ is angle with Normal",
+     "peek": "θ is the angle between the magnetic moment (the loop normal) and the external magnetic field B.",
+     "level": 55,
+     "level_reason": "Crucial distinction between loop plane and normal vector.",
+     "type": "condition",
+     "source_quote": "θ is the angle between the magnetic moment m and the external magnetic field B.",
+     "source_card_id": "wc-phy12-mcam-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-mcam-v3-006",
+      "correction": "In the force formula F=qvB sinθ, θ is the angle between v and B, not with the normal."
+     }
+    }
+   ],
+   "lookalike_key": "mag-equilibrium",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-061"
+   ],
+   "source_quotes": [
+    "torque vanishes when m is either parallel or antiparallel to the magnetic field B.",
+    "forces acting on the arms of the loop become collinear, meaning they act along the same line.",
+    "θ is the angle between the magnetic moment m and the external magnetic field B."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Conditions for magnetic equilibrium where no net torque acts on the dipole."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-063",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Magnetic Couple",
+    "level": 35,
+    "why": "The mechanism by which opposing magnetic forces create rotation without translation."
+   },
+   "level": 35,
+   "level_reason": "Mechanistic understanding of torque on a loop.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-063.f1",
+     "text": "τ = Force × Separation",
+     "peek": "Torque magnitude equals the force on one arm times the perpendicular distance between the forces.",
+     "level": 35,
+     "level_reason": "Definition of torque for a couple.",
+     "type": "other",
+     "source_quote": "torque magnitude is force times the perpendicular distance",
+     "source_card_id": "wc-phy12-mcam-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-063.f2",
+     "text": "Parallel arms: F = 0",
+     "peek": "Arms parallel to the magnetic field experience no magnetic force (F = ILB sin 0°).",
+     "level": 30,
+     "level_reason": "Application of the Lorentz force law to loop geometry.",
+     "type": "condition",
+     "source_quote": "Arms parallel to the field experience no force (F = ILB sin 0°).",
+     "source_card_id": "wc-phy12-mcam-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "mag-torque",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-063"
+   ],
+   "source_quotes": [
+    "torque magnitude is force times the perpendicular distance",
+    "Arms parallel to the field experience no force (F = ILB sin 0°)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The mechanism by which opposing magnetic forces create rotation without translation."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-065",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Radial Magnetic Field",
+    "level": 50,
+    "why": "Ensures constant sensitivity and linear scale in Moving Coil Galvanometers."
+   },
+   "level": 50,
+   "level_reason": "Technical refinement specific to instrument design.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-065.f1",
+     "text": "Makes sinθ = 1 always",
+     "peek": "In a radial magnetic field, field lines stay in the loop plane, so sin θ remains 1 at all times.",
+     "level": 50,
+     "level_reason": "Key operational benefit of the radial field design.",
+     "type": "consequence",
+     "source_quote": "sin θ remains 1 at all times in the expression for torque.",
+     "source_card_id": "wc-phy12-mcam-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-065.f2",
+     "text": "Iron core: field is radial",
+     "peek": "A cylindrical soft iron core and concave poles ensure the magnetic field is radial.",
+     "level": 45,
+     "level_reason": "Explains the role of the iron core in an MCG.",
+     "type": "site",
+     "source_quote": "soft iron core serves two vital purposes: it increases the strength of the magnetic field and ensures the field is radial.",
+     "source_card_id": "wc-phy12-mcam-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "mcg-principles",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-065"
+   ],
+   "source_quotes": [
+    "sin θ remains 1 at all times in the expression for torque.",
+    "soft iron core serves two vital purposes: it increases the strength of the magnetic field and ensures the field is radial."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures constant sensitivity and linear scale in Moving Coil Galvanometers."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-067",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "φ = (NAB/k)I",
+    "level": 45,
+    "why": "Relates the observed pointer deflection to the current being measured."
+   },
+   "level": 45,
+   "level_reason": "Final equation governing MCG performance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-067.f1",
+     "text": "Scale is linear",
+     "peek": "Since φ is proportional to I, the scale of the galvanometer is linear.",
+     "level": 30,
+     "level_reason": "Direct consequence of the MCG design.",
+     "type": "consequence",
+     "source_quote": "Since φ is proportional to I, the scale of the galvanometer is linear",
+     "source_card_id": "wc-phy12-mcam-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States key property of the scale"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-067.f2",
+     "text": "NAB/k is constant",
+     "peek": "The term (NAB/k) consists of fixed parameters and is called the galvanometer constant.",
+     "level": 40,
+     "level_reason": "Identification of the instrument constant.",
+     "type": "symbol",
+     "source_quote": "The term (NAB/k) consists of the number of turns, the area of the coil, the magnetic field strength, and the torsional constant",
+     "source_card_id": "wc-phy12-mcam-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the bracketed term as constant"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-067.f3",
+     "text": "Needs radial field",
+     "peek": "The linearity of the scale is a direct result of the radial magnetic field design.",
+     "level": 55,
+     "level_reason": "Advanced link between field geometry and scale behavior.",
+     "type": "condition",
+     "source_quote": "This linearity is a direct result of the radial field design.",
+     "source_card_id": "wc-phy12-mcam-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a necessary condition"
+     }
+    }
+   ],
+   "lookalike_key": "mcg-principles",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-067"
+   ],
+   "source_quotes": [
+    "Since φ is proportional to I, the scale of the galvanometer is linear",
+    "The term (NAB/k) consists of the number of turns, the area of the coil, the magnetic field strength, and the torsional constant",
+    "This linearity is a direct result of the radial field design."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the observed pointer deflection to the current being measured."
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-070",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ammeter Conversion",
+    "level": 30,
+    "why": "Converts a sensitive galvanometer to measure large currents safely and accurately."
+   },
+   "level": 30,
+   "level_reason": "Essential practical application of galvanometers in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-070.f1",
+     "text": "Shunt is parallel to coil",
+     "peek": "A small resistance rₛ, called a shunt, is connected in parallel with the galvanometer coil (RG)",
+     "level": 15,
+     "level_reason": "Fundamental circuit configuration for an ammeter.",
+     "type": "condition",
+     "source_quote": "a small resistance rₛ, called a shunt, is connected in parallel with the galvanometer coil (RG).",
+     "source_card_id": "wc-phy12-mcam-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the connection method"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-070.f2",
+     "text": "Total resistance ≈ rₛ",
+     "peek": "Parallel arrangement reduces total resistance of the instrument to approximately rₛ",
+     "level": 35,
+     "level_reason": "Understanding why ammeters have low internal resistance.",
+     "type": "consequence",
+     "source_quote": "This parallel arrangement also significantly reduces the total resistance of the instrument to approximately rₛ",
+     "source_card_id": "wc-phy12-mcam-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the effective resistance"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-mcam-v3-070.f3",
+     "text": "Ideal ammeter R = 0",
+     "peek": "Ideal ammeter resistance is zero to avoid altering circuit current",
+     "level": 20,
+     "level_reason": "Limiting case concept used in circuit analysis.",
+     "type": "value",
+     "source_quote": "Ideal ammeter resistance is zero.",
+     "source_card_id": "wc-phy12-mcam-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the ideal case"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-mcam-v3-070"
+   ],
+   "source_quotes": [
+    "a small resistance rₛ, called a shunt, is connected in parallel with the galvanometer coil (RG).",
+    "This parallel arrangement also significantly reduces the total resistance of the instrument to approximately rₛ",
+    "Ideal ammeter resistance is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts a sensitive galvanometer to measure large currents safely and accurately."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-7ecd392a-67f7-",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "SI unit tesla is equivalent to:",
+    "level": 25,
+    "why": "From F = BIL: B = F/(IL), so 1 T = 1 N A⁻¹ m⁻¹."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-7ecd392a-67f7-.a",
+     "text": "N A⁻¹ m⁻¹",
+     "peek": "The SI unit tesla is equivalent to:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "N A⁻¹ m⁻¹",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "7ecd392a-67f7-495f-853b-162199f08ff4"
+   ],
+   "source_quotes": [
+    "SI unit tesla is equivalent to:",
+    "N A⁻¹ m⁻¹"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "From F = BIL: B = F/(IL), so 1 T = 1 N A⁻¹ m⁻¹."
+  }
+ ],
+ "import": {
+  "batch_id": "b-53fd8c9ed88d",
+  "at": "2026-12-21T06:48:37.842119+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 22,
+  "imported": 22,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+    "set_count": 22,
+    "content_ceiling": 65,
+    "content_hash": "sha256:e6cf3a0c71005f4a155f778e302dac88ab249aff0748fa7ef92903dac04ccad8"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-178ea4f4ae7d",
+   "at": "2026-12-21T06:48:37.854815+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+     "set_count": 23,
+     "content_ceiling": 65,
+     "content_hash": "sha256:4e2ebf15f1084e218ab8276aa924fe092e459a170526df66366aa7e0064ed42e"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+"specs": {
+"The graph of $f(x) = 1/x$ consists of two hyperbolic branches not defined at $x=0$.": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -5,
+"max": 5
+},
+"y": {
+"label": "y",
+"min": -5,
+"max": 5
+},
+"curves": [
+{
+"fn": "1/x",
+"label": "f(x) = 1/x"
+}
+],
+"caption": "Graph of f(x) = 1/x showing hyperbolic branches"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 6,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 22,
+"template_coverage_after": 0.045
+},
+"why": {},
+"figplan": {
+"In the function $f(x) = 2x + 1$, the input $x = 1$ gives $y = 3$.": "concept",
+"In the function $f(x) = 2x + 1$, the input $x = 2$ gives $y = 5$.": "graph",
+"In the function $f(x) = 2x + 1$, the input $x = 3$ gives $y = 7$.": "graph",
+"In the function $f(x) = 2x + 1$, the input $x = 4$ gives $y = 9$.": "graph",
+"In the function $f(x) = 2x + 1$, the input $x = 5$ gives $y = 11$.": "graph",
+"In the function $f(x) = 2x + 1$, the input $x = 6$ gives $y = 13$.": "graph",
+"In the function $f(x) = 2x + 1$, the input $x = 7$ gives $y = 15$.": "graph",
+"For $f(x) = x^2$, coordinate pairs include $(-4, 16)$, $(-3, 9)$, $(-2, 4)$, and $(-1, 1)$.": "concept",
+"For $f(x) = x^2$, coordinate pairs include $(0, 0)$, $(1, 1)$, $(2, 4)$, $(3, 9)$, and $(4, 16)$.": "graph",
+"The graph of the cubic function $f(x) = x^3$ passes through $(0,0)$, $(1,1)$, and $(-1,-1)$.": "graph",
+"For $f(x) = 1/x$, values include $f(-2)=-0.5$, $f(-1)=-1$, $f(0.5)=2$, and $f(2)=0.5$.": "graph",
+"The graph of $f(x) = 1/x$ consists of two hyperbolic branches not defined at $x=0$.": "graph",
+"The Greatest Integer Function $[x]$ equals $0$ for $0 \\le x < 1$ and $1$ for $1 \\le x < 2$.": "piecewise",
+"The sum function $(f + g)(x)$ is defined as $f(x) + g(x)$ for all $x \\in X$.": "concept",
+"If $f(x) = x^2$ and $g(x) = 2x + 1$, then $(f + g)(x) = x^2 + 2x + 1$.": "concept",
+"Relation $R$ defined by $a - b \\in \\mathbb{Z}$ is reflexive since $a - a = 0 \\in \\mathbb{Z}$.": "concept",
+"Two ordered pairs $(a, b)$ and $(x, y)$ are equal if and only if $a=x$ and $b=y$.": "concept",
+"If set $A$ has $p$ elements and set $B$ has $q$, then $n(A \\times B) = pq$.": "concept",
+"Chambers’ Cyclopaedia defines function as an analytical expression of a variable and constant quantities.": "photo:Chambers Cyclopaedia",
+"Sets $P = \\{a, b, c\\}$ and $Q = \\{\\text{Ali, Bhanu, Binoy, Chandra, Divya}\\}$ form a relation.": "concept",
+"Relation $R = \\{(x, y) : y = x + 1\\}$ on $A = \\{1, 2, 3, 4, 5, 6\\}$.": "concept",
+"For $R = \\{(x, y) : y = x + 1\\}$ on $A = \\{1, \\dots, 6\\}$, the domain is $\\{1, 2, 3, 4, 5\\}$.": "concept",
+"In the relation shown in Figure 2.6, the domain consists of elements $\\{4, 9, 25\\}$.": "concept",
+"In Figure 2.6, the element $1$ in set $Q$ has no relation to set $P$.": "concept",
+"The total number of relations from $A$ to $B$ is $2^{pq}$ where $n(A)=p, n(B)=q$.": "concept",
+"Relation $R = \\{(x, y) : 3x - y = 0\\}$ on $A = \\{1, 2, \\dots, 14\\}$.": "graph",
+"If $A = \\{x, y, z\\}$ and $B = \\{1, 2\\}$, then $n(A) = 3$ and $n(B) = 2$.": "concept",
+"Functions mathematically represent the precise correspondence between one changing quantity and another.": "concept",
+"If $n(A) = p$ and $n(B) = q$, the Cartesian product $A \\times B$ contains $pq$ elements.": "concept",
+"The Cartesian product $A \\times A \\times A$ consists of ordered triplets $(a, b, c)$ where $a, b, c \\in A$.": "axes3d",
+"If $(x + 1, y - 2) = (3, 1)$, then $x = 2$ and $y = 3$.": "concept",
+"Generally, $P \\times Q \\neq Q \\times P$ because ordered pairs like $(a, r)$ and $(r, a)$ differ.": "concept",
+"For set $P = \\{1, 2\\}$, the Cartesian product $P \\times P \\times P$ contains $8$ triplets.": "axes3d",
+"The distributive property states $A \\times (B \\cap C) = (A \\times B) \\cap (A \\times C)$.": "concept",
+"If $(x, 1), (y, 2), (z, 1) \\in A \\times B$ and $n(B) = 2$, then $B = \\{1, 2\\}$.": "mapping",
+"In the set of pairs $\\{(x, 1), (y, 2), (z, 1)\\}$ from $A \\times B$, $x, y, z$ are distinct.": "concept",
+"NCERT Mathematics Class XI Chapter 2 content begins on page 28 of Reprint 2026-27.": "photo:NCERT textbook"
+}
+}

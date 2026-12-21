@@ -16,18 +16,21 @@ import { isSubjectId, SUBJECTS } from "@/src/explore/explore";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { Icon } from "@/src/icons/Icon";
 import { fonts, useTheme } from "@/src/theme";
-import { CardFace } from "@/src/witcards/CardFace";
+import { CardFace, deckTextH, stripFace } from "@/src/witcards/CardFace";
 import { loadCounts, loadImportant, loadSyllabus, subjectChapters, useMarks, WitCard } from "@/src/witcards/data";
 import { Balloon, BLOOD, BloodGloss, bloodInk } from "@/src/witcards/Balloon";
 import { DropletLens, LiquidMaterial } from "@/src/glass/liquid";
 import { Deck } from "@/src/witcards/Deck";
 import { fitCard } from "@/src/witcards/fit";
+import { faceSpec } from "@/src/keyfact/fit";
 import { PowerSheet } from "@/src/witcards/PowerSheet";
 import { Loading, Page } from "@/src/witcards/Page";
 import { OFFLINE_CARDS } from "@/app/chapter/[id]";
 import { GlassError } from "@/src/kit/WaterKit";
 
 type Sid = keyof typeof SUBJECTS;
+// short names people (and old links) use for ?subject=; the subject ids themselves are physics / chemistry / mathematics / biology
+const SUBJECT_ALIAS: Record<string, Sid> = { maths: "mathematics", math: "mathematics", chem: "chemistry", phy: "physics", bio: "biology" };
 type Seg = { id: Sid; label: string };
 const PHY: Seg = { id: "physics", label: "Physics" }, CHEM: Seg = { id: "chemistry", label: "Chemistry" };
 // the exam's own subjects: JEE Physics · Chemistry · Maths, NEET Physics · Chemistry · Biology
@@ -37,7 +40,8 @@ const PREFIX: Record<Sid, RegExp> = { physics: /^wc-phy/, chemistry: /^wc-chem/,
 const SEG_H = 60;
 
 export default function ImportantPage() {
-  const { subject } = useLocalSearchParams<{ subject?: string }>();
+  const { subject: rawSubject } = useLocalSearchParams<{ subject?: string }>();
+  const subject = SUBJECT_ALIAS[String(rawSubject ?? "").toLowerCase()] ?? rawSubject; // ?subject=maths -> mathematics
   const router = useRouter();
   const { exam, ready } = usePrefs();
   const { width, height: winH } = useWindowDimensions();
@@ -81,7 +85,8 @@ export default function ImportantPage() {
   const cardH = Math.max(360, (boxH || winH - 111 - SEG_H - insets.bottom - 8) - 64);
   // Phase 61 (REQ-1270): the face shows the title + gist (<= 160 chars), never a cut core; the full core is "More"
   const fits = useMemo(() => shown.map((c) => {
-    const f = fitCard({ title: c.title, core: c.gist || c.core }, cardW, Math.round(cardH * 0.5), c.gist ? 5 : 4);
+    // Phase 76 v2: a gist face is only a slim strip, so the title + gist get the room it leaves (deckTextH)
+    const f = fitCard({ title: c.title, core: c.gist || c.core }, cardW, deckTextH(c, cardH), c.gist ? 5 : 4, !!stripFace(c));
     return c.gist ? { ...f, more: c.core } : f;
   }), [shown, cardW, cardH]);
   useEffect(() => { if (shown.length && at > shown.length - 1) setAt(shown.length - 1); }, [shown.length, at]); // keep the place in a shorter deck
@@ -93,7 +98,8 @@ export default function ImportantPage() {
     return () => clearTimeout(t);
   }, [current, markSeen]);
   // Phase 59 (REQ-1243): the figures 2 cards ahead are fetched before they are needed (code-drawn ones need nothing)
-  useEffect(() => { shown.slice(at + 1, at + 3).forEach((c) => { if (c.figure?.url) void Image.prefetch(c.figure.url); }); }, [at, shown]);
+  // Phase 76 (REQ-7614): key-fact faces are drawn live, so their images are never fetched ahead
+  useEffect(() => { shown.slice(at + 1, at + 3).forEach((c) => { if (c.figure?.url && !faceSpec(c.figure)) void Image.prefetch(c.figure.url); }); }, [at, shown]);
   const render = useCallback((i: number, active: boolean) => {
     const item = shown[i];
     return item ? <CardFace card={item} glyphs={glyphs} subtopic={names[item.subtopic_id] ?? names[item.subtopic_key]} w={cardW} h={cardH} hue={hue} index={i} total={shown.length} active={active} fit={fits[i]} /> : null;

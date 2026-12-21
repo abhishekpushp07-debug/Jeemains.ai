@@ -1,0 +1,218 @@
+{
+"specs": {
+"[FeF6]³⁻ is a high-spin complex with five unpaired electrons and a large paramagnetic moment.": {
+"family": "magmoment",
+"ion": "Fe³⁺",
+"d": 5,
+"caption": "Magnetic moment of [FeF6]³⁻ (high-spin d⁵)"
+},
+"[MnBr4]²⁻ has a spin-only magnetic moment of 5.9 BM, corresponding to five unpaired electrons.": {
+"family": "magmoment",
+"ion": "Mn²⁺",
+"d": 5,
+"caption": "Magnetic moment of [MnBr4]²⁻ (d⁵ ion)"
+},
+"Water is a weak field ligand that typically forms high-spin complexes without pairing 3d electrons.": {
+"family": "spectro",
+"ligands": [
+"I-",
+"Cl-",
+"F-",
+"H2O",
+"NH3",
+"CN-"
+],
+"caption": "Spectrochemical series: Water as a weak field ligand"
+},
+"[Fe(C2O4)3]³⁻ is more stable than [Fe(H2O)6]³⁺ or [FeCl6]³⁻ due to the chelate effect.": {
+"family": "stability",
+"logK": [
+6.0,
+5.0,
+4.0
+],
+"caption": "Stability of [Fe(C2O4)3]³⁻ due to the chelate effect"
+},
+"In [NiCl4]²⁻, Ni²⁺ has a 3d⁸ configuration and forms a tetrahedral geometry via sp³ hybridisation.": {
+"family": "geometry",
+"geometry": "tetrahedral",
+"metal": "Ni",
+"d": 8,
+"ligand": "Cl",
+"strong_field": false,
+"caption": "VBT for [NiCl4]²⁻ (sp³ hybridisation)"
+},
+"In octahedral crystal field splitting, the energy of the two eg orbitals increases by 3/5 Δ₀.": {
+"family": "cft",
+"d": 1,
+"geometry": "octahedral",
+"strong_field": false,
+"caption": "Crystal field splitting in an octahedral field"
+},
+"The spectrochemical series ranks ligands: I⁻ < Cl⁻ < F⁻ < OH⁻ < H2O < NH3 < en < CN⁻ < CO.": {
+"family": "spectro",
+"ligands": [
+"I-",
+"Cl-",
+"F-",
+"OH-",
+"H2O",
+"NH3",
+"en",
+"CN-",
+"CO"
+],
+"caption": "The spectrochemical series of ligands"
+},
+"[Co(NH3)6][Cr(CN)6] and [Cr(NH3)6][Co(CN)6] are coordination isomers involving ligand exchange between different metals.": {
+"family": "isomers",
+"kind": "coordination",
+"geometry": "octahedral",
+"metal": "Co",
+"a": "NH3",
+"b": "CN",
+"caption": "Coordination isomerism in Co/Cr complexes"
+},
+"In coordination polyhedra diagrams, M denotes the central atom and L denotes a unidentate ligand.": {
+"family": "geometry",
+"geometry": "octahedral",
+"metal": "M",
+"d": 0,
+"ligand": "L",
+"strong_field": false,
+"caption": "Octahedral coordination polyhedron ML₆"
+},
+"[NiCl2(PPh3)2] is named dichloridobis(triphenylphosphine)nickel(II) according to IUPAC nomenclature rules.": {
+"family": "cname",
+"metal": "Ni",
+"ligands": [
+{
+"L": "Cl",
+"n": 2
+},
+{
+"L": "PPh3",
+"n": 2
+}
+],
+"counter": {},
+"caption": "IUPAC name: [NiCl2(PPh3)2]"
+},
+"[Co(en)3]2(SO4)3 is named tris(ethane-1,2–diamine)cobalt(III) sulphate using the multiplier 'tris'.": {
+"family": "cname",
+"metal": "Co",
+"ligands": [
+{
+"L": "en",
+"n": 3
+}
+],
+"counter": {
+"Cl": 3
+},
+"caption": "Naming tris(ethane-1,2–diamine)cobalt(III) chloride"
+},
+"Yellow [Co(NH3)6]Cl3 acts as a 1:3 electrolyte, yielding four ions in solution.": {
+"family": "werner",
+"metal": "Co",
+"ligands": [
+{
+"L": "NH3",
+"n": 6
+}
+],
+"counter": {
+"Cl": 3
+},
+"caption": "Werner's theory: 1:3 electrolyte [Co(NH3)6]Cl3"
+},
+"Violet [CoCl2(NH3)4]Cl is a 1:1 electrolyte and is a geometrical isomer of the green form.": {
+"family": "werner",
+"metal": "Co",
+"ligands": [
+{
+"L": "NH3",
+"n": 4
+},
+{
+"L": "Cl",
+"n": 2
+}
+],
+"counter": {
+"Cl": 1
+},
+"caption": "Werner's theory: 1:1 electrolyte [CoCl2(NH3)4]Cl"
+},
+"Chelate complexes containing didentate ligands are more stable than similar complexes with unidentate ligands.": {
+"family": "stability",
+"logK": [
+10.6,
+7.5,
+4.0
+],
+"caption": "Stability constants for chelate complexes"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 26,
+"code_ok": 19,
+"judged_ok": 14,
+"ideas": 36,
+"template_coverage_after": 0.389
+},
+"why": {
+"The complex [Pt(NH3)BrCl(NO2)]⁻ can exist in 10 different geometrical, ionisation, and linkage isomeric forms.": "Only shows simple cis/trans isomers, missing ionisation and linkage.",
+"[FeF6]³⁻ and [CoF6]³⁻ are paramagnetic outer-orbital complexes; [Co(C2O4)3]³⁻ is a diamagnetic inner-orbital complex.": "Fe3+ has 5 d-electrons, but F- is weak field so 5 unpaired electrons, not 5 paired.",
+"[Mn(CN)6]³⁻, [Fe(CN)6]³⁻, and [Co(C2O4)3]³⁻ are inner-orbital complexes utilizing d²sp³ hybridisation.": "Mn3+ has 4 d-electrons, but CN- is strong field so 2 unpaired, not 0.",
+"The formula for tetraamminediaquacobalt(III) chloride is [Co(NH3)4(H2O)2]Cl3, following IUPAC alphabetical ligand ordering.": "Formula in diagram [Co(H2O)2(NH3)4]Cl3 violates prompt's alphabetical order [Co(NH3)4(H2O)2]Cl3."
+},
+"figplan": {
+"[FeF6]³⁻ is a high-spin complex with five unpaired electrons and a large paramagnetic moment.": "magmoment",
+"[MnBr4]²⁻ has a spin-only magnetic moment of 5.9 BM, corresponding to five unpaired electrons.": "magmoment",
+"K[Cr(H2O)2(C2O4)2] exhibits both geometrical (cis/trans) and optical isomerism for its cis-form.": "isomers",
+"Alfred Werner made the first systematic attempt to explain coordination compound formation, structure, and bonding.": "photo:Alfred Werner",
+"[Ti(H2O)6]³⁺ is violet because it absorbs yellow-green light for a d–d transition.": "photo:violet solution",
+"The complex [Pt(NH3)BrCl(NO2)]⁻ can exist in 10 different geometrical, ionisation, and linkage isomeric forms.": "concept",
+"[Co(NH3)5SO4]Br shows no reaction with Ba²⁺ because the sulphate is inside the coordination sphere.": "concept",
+"[Co(NH3)5Br]SO4 shows no reaction with Ag⁺ as the bromide is not ionisable.": "concept",
+"Water is a weak field ligand that typically forms high-spin complexes without pairing 3d electrons.": "spectro",
+"[Fe(C2O4)3]³⁻ is more stable than [Fe(H2O)6]³⁺ or [FeCl6]³⁻ due to the chelate effect.": "stability",
+"In [NiCl4]²⁻, Ni²⁺ has a 3d⁸ configuration and forms a tetrahedral geometry via sp³ hybridisation.": "geometry",
+"[FeF6]³⁻ and [CoF6]³⁻ are paramagnetic outer-orbital complexes; [Co(C2O4)3]³⁻ is a diamagnetic inner-orbital complex.": "concept",
+"[Mn(CN)6]³⁻, [Fe(CN)6]³⁻, and [Co(C2O4)3]³⁻ are inner-orbital complexes utilizing d²sp³ hybridisation.": "concept",
+"A 5.9 BM magnetic moment for [MnBr4]²⁻ confirms five unpaired electrons and tetrahedral geometry.": "magmoment",
+"In octahedral crystal field splitting, the energy of the two eg orbitals increases by 3/5 Δ₀.": "cft",
+"The spectrochemical series ranks ligands: I⁻ < Cl⁻ < F⁻ < OH⁻ < H2O < NH3 < en < CN⁻ < CO.": "spectro",
+"The formula for tetraamminediaquacobalt(III) chloride is [Co(NH3)4(H2O)2]Cl3, following IUPAC alphabetical ligand ordering.": "concept",
+"[Co(NH3)6][Cr(CN)6] and [Cr(NH3)6][Co(CN)6] are coordination isomers involving ligand exchange between different metals.": "isomers",
+"Alfred Werner was the first to describe fundamental bonding features in coordination compounds.": "photo:Alfred Werner",
+"Werner's theory failed to explain why bonds in coordination compounds possess specific directional properties.": "concept",
+"[Co(NH3)6]³⁺ is a homoleptic complex as the metal bonds to only one type of ligand.": "concept",
+"[Co(NH3)4Cl2]⁺ is heteroleptic because the metal is bound to more than one type of ligand.": "concept",
+"In coordination polyhedra diagrams, M denotes the central atom and L denotes a unidentate ligand.": "geometry",
+"Polydentate ligands are listed alphabetically in formulas using the first letter of their abbreviation.": "concept",
+"[NiCl2(PPh3)2] is named dichloridobis(triphenylphosphine)nickel(II) according to IUPAC nomenclature rules.": "cname",
+"[Cr(NH3)3(H2O)3]Cl3 is named triamminetriaquachromium(III) chloride; ammine precedes aqua alphabetically.": "concept",
+"[Co(en)3]2(SO4)3 is named tris(ethane-1,2–diamine)cobalt(III) sulphate using the multiplier 'tris'.": "cname",
+"In K4[Fe(CN)6], the coordination sphere is [Fe(CN)6]⁴⁻ and K⁺ ions are the counter ions.": "concept",
+"Alfred Werner propounded his systematic theory of coordination compounds in 1898.": "photo:Alfred Werner",
+"[Co(NH3)6]³⁺, [CoCl(NH3)5]²⁺, and [CoCl2(NH3)4]⁺ are octahedral coordination entities.": "concept",
+"Tetracarbonylnickel(0), [Ni(CO)4], is a common example of a tetrahedral coordination entity.": "concept",
+"Yellow [Co(NH3)6]Cl3 acts as a 1:3 electrolyte, yielding four ions in solution.": "werner",
+"Purple [CoCl(NH3)5]Cl2 acts as a 1:2 electrolyte, yielding three ions in solution.": "werner",
+"Green [CoCl2(NH3)4]Cl is a 1:1 electrolyte, yielding only two ions in solution.": "werner",
+"Violet [CoCl2(NH3)4]Cl is a 1:1 electrolyte and is a geometrical isomer of the green form.": "werner",
+"Potash alum, KAl(SO4)2·12H2O, is a double salt that dissociates completely into simple ions.": "photo:potash alum",
+"Alfred Werner was born in Mülhouse, Alsace, on December 12, 1866.": "photo:Alfred Werner",
+"Werner's 1890 doctoral thesis explained isomerism in nitrogen-containing organic substances.": "concept",
+"Werner won the 1913 Nobel Prize for his coordination theory and work on atom linkage.": "photo:Nobel Prize medal",
+"Chelate complexes containing didentate ligands are more stable than similar complexes with unidentate ligands.": "stability",
+"In the complex ion [PtCl6]²⁻, the coordination number of Pt is 6.": "concept",
+"In the complex ion [Ni(NH3)4]²⁺, the coordination number of Ni is 4.": "complex",
+"In [Fe(C2O4)3]³⁻, the coordination number is 6 due to three didentate oxalate ligands.": "concept",
+"In [Co(en)3]³⁺, the coordination number of Co is 6.": "complex",
+"The oxalate ion (C2O4²⁻) is a didentate ligand that binds via two donor atoms.": "skeletal"
+}
+}

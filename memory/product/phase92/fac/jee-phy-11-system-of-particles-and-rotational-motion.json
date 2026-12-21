@@ -1,0 +1,2919 @@
+{
+ "at": "2026-12-21T05:04:14.449801+00:00",
+ "chapter": "jee-phy-11-system-of-particles-and-rotational-motion",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-system-of-particles-and-rotational-motion",
+  "cards": 78,
+  "clusters": 70,
+  "skipped_by_model": 1,
+  "traps": 2,
+  "traps_verified": 2,
+  "traps_unresolved": 7,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "r is ⊥ distance from axis [this_anchor]: In the vector formula, r is position, not perpendicular distance.",
+   "α changes if axis moves [correct/entailed]: Misreads text: ω changes if axis moves, yielding non-zero α.",
+   "Parallel F: τ = 0 [this_anchor]: Property of torque cross product, better placed under τ vector.",
+   "Straight path: l is non-zero [this_anchor]: Property of angular momentum, better placed under l formula.",
+   "Unit of l: J·s [this_anchor]: Specific property of angular momentum, not the generic structure.",
+   "τ has Work dimensions [this_anchor]: Specific property of torque, not the generic structure.",
+   "ΣF⃗ = 0: no linear shift [correct/entailed/teaches]: Implies zero velocity (no shift), but actually means zero acceleration",
+   "Δθ in successive t is 1:3:5 [correct/teaches]: Only true if starting from rest, condition missing",
+   "Parallel forces give zero τ [correct/entailed/teaches]: Parallel forces give non-zero torque, but zero axial torque",
+   "K = ½Iω² [this_anchor]: Belongs to rotational kinetic energy, not angular momentum",
+   "K is scalar sum of ½mv² [this_anchor]: Defines kinetic energy composition, unrelated to angular momentum",
+   "Sphere: I = (2/5)MR² [this_anchor]: Specific moment of inertia formula, better under general I anchor",
+   "I = M k² [teaches]: Pure algebraic rearrangement of the anchor",
+   "Py = c₂ if (Fext)y = 0 [teaches]: Pure substitution of variable y for x",
+   "m₁v₁ + m₂v₂ = 0 [teaches]: Pure algebraic substitution for P",
+   "May be non-inertial [teaches]: Lacks the required condition (if F_ext != 0)",
+   "Vector sum is zero [this_anchor]: Belongs directly under the sum equation"
+  ],
+  "lint_examples": [
+   "Fixed internal distances: label_tile",
+   "Ignores deformations: label_tile",
+   "Spatial separation invariant: label_tile",
+   "Vector addition required: label_tile",
+   "Independent of origin: label_tile",
+   "Origin at CM → Σ mᵢr⃗ᵢ = 0: ascii_subscript",
+   "Divide by total mass M: label_tile",
+   "Symmetry dictates CM: label_tile",
+   "Integrate across body: label_tile",
+   "Treat parts as point masses: label_tile",
+   "m1 = m2 → CM is midpoint: ascii_subscript",
+   "Valid for L-shapes or T-shapes: label_tile",
+   "CM shifts away from hole: label_tile",
+   "Turn through smaller angle: label_tile",
+   "Valid for non-rigid systems: label_tile",
+   "ANCHOR L⃗ = constant if τ⃗ext = 0: worked_calc",
+   "ANCHOR τ⃗O = τ⃗O' if Σ F⃗ = 0: worked_calc",
+   "Lines meet at one point: label_tile",
+   "Pure rotation occurs: label_tile",
+   "Uses perpendicular component: label_tile",
+   "MA = Effort Arm / Load Arm: ascii_subscript",
+   "MA > 1: force multiplier: ascii_subscript",
+   "MA < 1: gains speed: ascii_subscript",
+   "Σmᵢrᵢ = 0 defines CM: ascii_subscript",
+   "Σrᵢ × mᵢg = 0 defines CG: ascii_subscript",
+   "ANCHOR τ⃗pivot = r⃗CG × Mg⃗ = 0: worked_calc",
+   "One degree of freedom: label_tile",
+   "Assumes dI/dt = 0: ascii_subscript",
+   "If I varies, use τ = dL/dt: ascii_subscript",
+   "Shared by every particle: label_tile",
+   "Valid for non-rigid bodies: label_tile",
+   "Occur in opposite pairs: label_tile",
+   "Stores rotational energy: label_tile",
+   "Mass concentrated at rim: label_tile",
+   "Ignores internal forces: label_tile",
+   "Cause complex particle paths: label_tile",
+   "For isolated systems: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 25,
+   "fact_ascii_subscript": 9,
+   "anchor_worked_calc": 3
+  },
+  "reject": {
+   "under_2_after_lint": 10,
+   "number_not_in_source": 3,
+   "under_2_after_gates": 10,
+   "quote_not_verbatim": 3,
+   "tile_fit": 12,
+   "anchor_fit": 1,
+   "no_source_card": 3,
+   "verifier_this_anchor": 9,
+   "verifier_correct": 4,
+   "verifier_entailed": 3,
+   "verifier_teaches": 7,
+   "under_2_after_verify": 3,
+   "ambiguous_across_anchors": 1
+  },
+  "trap_sources": {
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-soparm-v3-022",
+    "fact": "α changes if axis moves",
+    "quote": "It can change because the magnitude of ω changes OR because the axis direction changes.",
+    "why": "Misreads text: ω changes if axis moves, yielding non-zero α."
+   },
+   {
+    "card": "wc-phy11-soparm-v3-038",
+    "fact": "ΣF⃗ = 0: no linear shift",
+    "quote": "A body can be in translational equilibrium (ΣF = 0) but not rotational (Στ ≠ 0)",
+    "why": "Implies zero velocity (no shift), but actually means zero acceleration"
+   },
+   {
+    "card": "wc-phy11-soparm-v3-045",
+    "fact": "Δθ in successive t is 1:3:5",
+    "quote": "angular displacements in successive equal intervals follow the ratio 1:3:5:... just like linear motion.",
+    "why": "Only true if starting from rest, condition missing"
+   },
+   {
+    "card": "wc-phy11-soparm-v3-047",
+    "fact": "Parallel forces give zero τ",
+    "quote": "Any force parallel to the axis produces a torque perpendicular to it, which cannot cause rotation",
+    "why": "Parallel forces give non-zero torque, but zero axial torque"
+   }
+  ],
+  "cards_already_used": 0,
+  "drafted_sets": 36,
+  "traps_proposed": 5,
+  "verified_sets": 33,
+  "qa": 0,
+  "accepted_sets": 33,
+  "spent": 0.5723,
+  "ai_calls": 15,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-002",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Pure translation",
+    "level": 20,
+    "why": "Motion where every particle of a rigid body has the identical velocity vector at any specific moment in time."
+   },
+   "level": 20,
+   "level_reason": "Basic motion type where orientation remains fixed.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-002.f1",
+     "text": "v⃗₁ = v⃗₂ = ... = v⃗ₙ",
+     "peek": "Every particle of a rigid body has the identical velocity vector at any instant",
+     "level": 20,
+     "level_reason": "Defining mathematical constraint of translation.",
+     "type": "condition",
+     "source_quote": "every particle of a rigid body has the identical velocity vector at any specific moment in time",
+     "source_card_id": "wc-phy11-soparm-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the condition mathematically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-002.f2",
+     "text": "Orientations stay parallel",
+     "peek": "The orientation of any line segment within the body remains parallel to its initial position",
+     "level": 25,
+     "level_reason": "Geometric requirement for translation.",
+     "type": "consequence",
+     "source_quote": "orientation of any line segment within the body remains parallel to its initial position",
+     "source_card_id": "wc-phy11-soparm-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Key geometric property of pure translation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-002.f3",
+     "text": "Same acceleration for all",
+     "peek": "At any instant t, all particles share the same instantaneous velocity and acceleration",
+     "level": 22,
+     "level_reason": "Consistency of motion across all points.",
+     "type": "consequence",
+     "source_quote": "at any instant 't', all particles share the same instantaneous velocity and acceleration",
+     "source_card_id": "wc-phy11-soparm-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies acceleration behavior"
+     }
+    }
+   ],
+   "lookalike_key": "rigid-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-002"
+   ],
+   "source_quotes": [
+    "every particle of a rigid body has the identical velocity vector at any specific moment in time",
+    "orientation of any line segment within the body remains parallel to its initial position",
+    "at any instant 't', all particles share the same instantaneous velocity and acceleration"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Motion where every particle of a rigid body has the identical velocity vector at any specific moment in time."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-003",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Pure rotation",
+    "level": 25,
+    "why": "Motion where every particle moves in a circular path centered on a fixed line, in planes perpendicular to that line."
+   },
+   "level": 25,
+   "level_reason": "Introduces non-uniform linear velocities for different radii.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-003.f1",
+     "text": "vᵢ = rᵢ ω",
+     "peek": "Linear velocity differs based on perpendicular distance r from the axis",
+     "level": 20,
+     "level_reason": "Standard formula for linear-angular velocity relation.",
+     "type": "consequence",
+     "source_quote": "linear velocities differ based on distance 'r', all particles share the same angular velocity",
+     "source_card_id": "wc-phy11-soparm-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives particle velocity correctly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-003.f2",
+     "text": "Same ω for all particles",
+     "peek": "All points on a rotating rigid body have the same angular velocity ω",
+     "level": 25,
+     "level_reason": "Key property distinguishing rotation from translation.",
+     "type": "condition",
+     "source_quote": "all particles share the same angular velocity at any instant",
+     "source_card_id": "wc-phy11-soparm-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Key defining property of the motion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-003.f3",
+     "text": "Particles on axis: v = 0",
+     "peek": "Particles located exactly on the axis have zero radius and remain stationary",
+     "level": 30,
+     "level_reason": "Special case for points on the rotation axis.",
+     "type": "condition",
+     "source_quote": "Particles located exactly on the axis have zero radius and remain stationary",
+     "source_card_id": "wc-phy11-soparm-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specific condition for axis particles"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-003.f4",
+     "text": "Circles ⊥ to axis",
+     "peek": "Each particle describes a circle in a plane perpendicular to the axis of rotation",
+     "level": 35,
+     "level_reason": "Geometric description of the particle paths.",
+     "type": "other",
+     "source_quote": "All these circles lie in planes perpendicular to the axis of rotation",
+     "source_card_id": "wc-phy11-soparm-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides geometric constraint of paths"
+     }
+    }
+   ],
+   "lookalike_key": "rigid-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-003"
+   ],
+   "source_quotes": [
+    "linear velocities differ based on distance 'r', all particles share the same angular velocity",
+    "all particles share the same angular velocity at any instant",
+    "Particles located exactly on the axis have zero radius and remain stationary",
+    "All these circles lie in planes perpendicular to the axis of rotation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Motion where every particle moves in a circular path centered on a fixed line, in planes perpendicular to that line."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-013",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Negative Mass Method",
+    "level": 55,
+    "why": "Removing mass m from a body M shifts the CM away from the removed part by a vector -m r / (M-m) relative to the original CM."
+   },
+   "level": 55,
+   "level_reason": "Common competitive exam technique for cavity problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-013.f1",
+     "text": "Rnew = (MRo − mr)/(M − m)",
+     "peek": "The new CM is calculated by treating the hole as a negative mass (-m) at its center coordinate r.",
+     "level": 45,
+     "level_reason": "Mathematical implementation of the negative mass concept.",
+     "type": "consequence",
+     "source_quote": "X = [M(0) + (-m)(x)] / (M - m), where x is the coordinate of the hole's center.",
+     "source_card_id": "wc-phy11-soparm-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the core formula of the method"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-013.f2",
+     "text": "Denominator: M − m",
+     "peek": "The total mass in the formula must be the remaining mass (M - m).",
+     "level": 60,
+     "level_reason": "Common error in JEE problems.",
+     "type": "condition",
+     "source_quote": "Using the total mass M in the denominator instead of the remaining mass (M - m).",
+     "source_card_id": "wc-phy11-soparm-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights a critical calculation detail"
+     }
+    }
+   ],
+   "lookalike_key": "center-of-mass",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-013"
+   ],
+   "source_quotes": [
+    "X = [M(0) + (-m)(x)] / (M - m), where x is the coordinate of the hole's center.",
+    "Using the total mass M in the denominator instead of the remaining mass (M - m)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Removing mass m from a body M shifts the CM away from the removed part by a vector -m r / (M-m) relative to the original CM."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-015",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "c⃗ = a⃗ × b⃗",
+    "level": 20,
+    "why": "The cross product of two vectors yields a third vector perpendicular to the plane containing the initial pair."
+   },
+   "level": 20,
+   "level_reason": "Foundational vector operation for Class 11 physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-015.f1",
+     "text": "c is ⊥ to plane of a and b",
+     "peek": "The resultant vector c is always perpendicular to the plane containing the initial pair of vectors.",
+     "level": 25,
+     "level_reason": "Primary geometric property of cross products.",
+     "type": "consequence",
+     "source_quote": "This resultant vector c is always perpendicular to both vector a and vector b.",
+     "source_card_id": "wc-phy11-soparm-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the directional meaning"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-015.f2",
+     "text": "Result is a vector",
+     "peek": "Unlike the scalar product, the cross product results in a vector, not a number.",
+     "level": 15,
+     "level_reason": "Distinguishes it from dot products.",
+     "type": "consequence",
+     "source_quote": "Unlike the scalar product which results in a number, the cross product results in a vector.",
+     "source_card_id": "wc-phy11-soparm-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the nature of the output"
+     }
+    }
+   ],
+   "lookalike_key": "vector-products",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-015"
+   ],
+   "source_quotes": [
+    "This resultant vector c is always perpendicular to both vector a and vector b.",
+    "Unlike the scalar product which results in a number, the cross product results in a vector."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The cross product of two vectors yields a third vector perpendicular to the plane containing the initial pair."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-016",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|a⃗ × b⃗| = ab sinθ",
+    "level": 25,
+    "why": "The magnitude |a × b| equals ab sinθ, representing the area of a parallelogram with sides a and b."
+   },
+   "level": 25,
+   "level_reason": "Standard magnitude calculation in trigonometry/vectors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-016.f1",
+     "text": "Represents area of ▱",
+     "peek": "The magnitude |a × b| represents the area of the parallelogram with sides a and b.",
+     "level": 30,
+     "level_reason": "Geometric interpretation of the magnitude.",
+     "type": "consequence",
+     "source_quote": "this magnitude represents the area of the parallelogram formed by vectors a and b as adjacent sides.",
+     "source_card_id": "wc-phy11-soparm-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the geometric interpretation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-016.f2",
+     "text": "Max value when θ = 90°",
+     "peek": "If vectors are perpendicular (90°), the sine is maximum (1), and the magnitude is maximum.",
+     "level": 20,
+     "level_reason": "Identifies the condition for maximum effect.",
+     "type": "consequence",
+     "source_quote": "Magnitude is max when vectors are perpendicular and zero when they are parallel.",
+     "source_card_id": "wc-phy11-soparm-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "State the condition for maximum value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-016.f3",
+     "text": "θ is the smaller angle",
+     "peek": "The formula always uses the smaller angle between the vectors: 0 ≤ θ ≤ π.",
+     "level": 40,
+     "level_reason": "Prevents errors with obtuse angles.",
+     "type": "condition",
+     "source_quote": "The formula always uses the smaller angle between the vectors, 0 ≤ θ ≤ π.",
+     "source_card_id": "wc-phy11-soparm-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the angle definition"
+     }
+    }
+   ],
+   "lookalike_key": "vector-products",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-016"
+   ],
+   "source_quotes": [
+    "this magnitude represents the area of the parallelogram formed by vectors a and b as adjacent sides.",
+    "Magnitude is max when vectors are perpendicular and zero when they are parallel.",
+    "The formula always uses the smaller angle between the vectors, 0 ≤ θ ≤ π."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The magnitude |a × b| equals ab sinθ, representing the area of a parallelogram with sides a and b."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-018",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a⃗ × b⃗ = −b⃗ × a⃗",
+    "level": 35,
+    "why": "Reversing the order of vectors in a cross product flips the direction of the resultant vector."
+   },
+   "level": 35,
+   "level_reason": "Crucial distinction from scalar math and dot products.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-018.f1",
+     "text": "i × j = k but j × i = −k",
+     "peek": "Swapping the unit vectors i and j results in a negative k direction.",
+     "level": 25,
+     "level_reason": "Illustrates the sign flip with standard unit vectors.",
+     "type": "example",
+     "source_quote": "i × j = k. If we reverse the order, j × i = −(i × j) = −k.",
+     "source_card_id": "wc-phy11-soparm-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Demonstrates rule with unit vectors"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-018.f2",
+     "text": "Magnitudes remain equal",
+     "peek": "While directions are opposite, the magnitudes ab sinθ are identical.",
+     "level": 40,
+     "level_reason": "Clarifies that only direction changes, not size.",
+     "type": "consequence",
+     "source_quote": "a × b and b × a have the same magnitude (ab sinθ) and are both perpendicular to the same plane, they point in opposite directions.",
+     "source_card_id": "wc-phy11-soparm-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States that magnitude is unaffected"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-018"
+   ],
+   "source_quotes": [
+    "i × j = k. If we reverse the order, j × i = −(i × j) = −k.",
+    "a × b and b × a have the same magnitude (ab sinθ) and are both perpendicular to the same plane, they point in opposite directions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Reversing the order of vectors in a cross product flips the direction of the resultant vector."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-019",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v⃗ = ω⃗ × r⃗",
+    "level": 50,
+    "why": "The linear speed of a rotating particle is the product of the body's angular velocity and the particle's perpendicular distance from the axi"
+   },
+   "level": 50,
+   "level_reason": "Advanced vector relationship in rigid body dynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-019.f1",
+     "text": "v is tangential to path",
+     "peek": "The linear velocity is always tangential to the circular path of the particle.",
+     "level": 30,
+     "level_reason": "Physical direction of linear velocity.",
+     "type": "consequence",
+     "source_quote": "For a particle at a point P, the linear velocity is always tangential to its circular path.",
+     "source_card_id": "wc-phy11-soparm-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly describes the direction of the velocity vector."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-019.f2",
+     "text": "v = ωr sinφ",
+     "peek": "Magnitude is ωr sinφ, where r sinφ is the perpendicular distance to the axis.",
+     "level": 55,
+     "level_reason": "Relates the general vector form to the simpler scalar form.",
+     "type": "consequence",
+     "source_quote": "The magnitude is ωr sinφ, where φ is the angle between ω and r.",
+     "source_card_id": "wc-phy11-soparm-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the correct magnitude expansion for the cross product."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-019",
+    "wc-phy11-soparm-v3-020"
+   ],
+   "source_quotes": [
+    "For a particle at a point P, the linear velocity is always tangential to its circular path.",
+    "The magnitude is ωr sinφ, where φ is the angle between ω and r."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The linear speed of a rotating particle is the product of the body's angular velocity and the particle's perpendicular distance from the axi"
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-021",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = ωr",
+    "level": 15,
+    "why": "It connects rotational speed of a rigid body to the linear speed of its constituent particles."
+   },
+   "level": 15,
+   "level_reason": "Introduces the spatial distribution of linear velocity in rotating bodies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-021.f1",
+     "text": "v = 0 on the axis",
+     "peek": "For any particle located exactly on the axis of rotation, the linear velocity v is zero",
+     "level": 15,
+     "level_reason": "Basic application of the formula at a geometric limit.",
+     "type": "consequence",
+     "source_quote": "For any particle located exactly on the axis of rotation, this distance r is zero. Substituting r = 0 into the relation v = ωr, we find that the linear velocity v is zero.",
+     "source_card_id": "wc-phy11-soparm-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly applies the formula to points on the axis."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-021.f2",
+     "text": "r is perpendicular distance",
+     "peek": "The radius r is the perpendicular distance from the particle to the axis of rotation",
+     "level": 10,
+     "level_reason": "Definition of the radial distance in the context of rotation.",
+     "type": "symbol",
+     "source_quote": "The radius of this circle r is the perpendicular distance from the particle to the axis.",
+     "source_card_id": "wc-phy11-soparm-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly defines the variable r in the scalar formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-021.f3",
+     "text": "Axis points share same ω",
+     "peek": "Every point, including those on the axis, shares the same angular velocity ω",
+     "level": 40,
+     "level_reason": "Conceptual trap regarding the difference between linear and angular velocity.",
+     "type": "condition",
+     "source_quote": "Every point, including those on the axis, shares the same angular velocity ω; only linear speed is zero.",
+     "source_card_id": "wc-phy11-soparm-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies that ω is uniform even where v is zero."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-021"
+   ],
+   "source_quotes": [
+    "For any particle located exactly on the axis of rotation, this distance r is zero. Substituting r = 0 into the relation v = ωr, we find that the linear velocity v is zero.",
+    "The radius of this circle r is the perpendicular distance from the particle to the axis.",
+    "Every point, including those on the axis, shares the same angular velocity ω; only linear speed is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It connects rotational speed of a rigid body to the linear speed of its constituent particles."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-022",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "α⃗ = dω⃗/dt",
+    "level": 20,
+    "why": "Defines how angular velocity changes over time, analogous to linear acceleration."
+   },
+   "level": 20,
+   "level_reason": "Fundamental kinematic definition for rotational motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-022.f1",
+     "text": "Unit: rad/s²",
+     "peek": "The SI unit of angular acceleration is radians per second squared (rad/s²)",
+     "level": 5,
+     "level_reason": "Standard SI unit for rotational acceleration.",
+     "type": "unit",
+     "source_quote": "The average angular acceleration is α = (120 - 0) / 4 = 30 rad/s².",
+     "source_card_id": "wc-phy11-soparm-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the standard SI unit for the quantity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-022.f2",
+     "text": "Fixed axis: α along axis",
+     "peek": "For rotation about a fixed axis, the angular acceleration vector α lies along that axis",
+     "level": 35,
+     "level_reason": "Constraint of motion for fixed-axis rotation.",
+     "type": "site",
+     "source_quote": "For rotation about a fixed axis, the direction of ω is constant (along the axis), so α also lies along this same axis.",
+     "source_card_id": "wc-phy11-soparm-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the direction constraint for a fixed axis."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-022"
+   ],
+   "source_quotes": [
+    "The average angular acceleration is α = (120 - 0) / 4 = 30 rad/s².",
+    "For rotation about a fixed axis, the direction of ω is constant (along the axis), so α also lies along this same axis."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how angular velocity changes over time, analogous to linear acceleration."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-023",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Lever Arm",
+    "level": 25,
+    "why": "Simplifies the calculation of torque and angular momentum using perpendicular distances."
+   },
+   "level": 25,
+   "level_reason": "Focuses on the geometric 'perpendicular distance' method common in problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-023.f1",
+     "text": "τ = r_perp × F",
+     "peek": "Torque is the product of force and the perpendicular distance (lever arm) to the line of action",
+     "level": 15,
+     "level_reason": "Geometric interpretation of torque magnitude.",
+     "type": "other",
+     "source_quote": "The magnitude of torque equals the product of force and the perpendicular distance from the origin to the force's line of action.",
+     "source_card_id": "wc-phy11-soparm-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows how torque is calculated using the lever arm."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-023.f2",
+     "text": "l = p × r_perp",
+     "peek": "Angular momentum is the product of linear momentum and its perpendicular distance from the origin",
+     "level": 20,
+     "level_reason": "Geometric interpretation of angular momentum magnitude.",
+     "type": "other",
+     "source_quote": "The magnitude of angular momentum is the product of linear momentum and its perpendicular distance from the origin.",
+     "source_card_id": "wc-phy11-soparm-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows how angular momentum uses the lever arm."
+     }
+    }
+   ],
+   "lookalike_key": "moment_arm",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-023",
+    "wc-phy11-soparm-v3-025"
+   ],
+   "source_quotes": [
+    "The magnitude of torque equals the product of force and the perpendicular distance from the origin to the force's line of action.",
+    "The magnitude of angular momentum is the product of linear momentum and its perpendicular distance from the origin."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies the calculation of torque and angular momentum using perpendicular distances."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-024",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r × A",
+    "level": 15,
+    "why": "Defines the 'moment' of physical vectors like Force and Momentum."
+   },
+   "level": 15,
+   "level_reason": "Covers the basic cross-product definitions of rotational analogues.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-024.f1",
+     "text": "τ⃗ = r⃗ × F⃗",
+     "peek": "Torque is the cross product of the position vector and the force vector",
+     "level": 10,
+     "level_reason": "Primary definition of torque.",
+     "type": "other",
+     "source_quote": "It is a vector defined relative to a specific origin as the cross product τ = r × F.",
+     "source_card_id": "wc-phy11-soparm-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "A direct application of the r × A generic structure."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-024.f2",
+     "text": "l⃗ = r⃗ × p⃗",
+     "peek": "Angular momentum is the cross product of the position vector and linear momentum",
+     "level": 10,
+     "level_reason": "Primary definition of angular momentum.",
+     "type": "other",
+     "source_quote": "Mathematically, it is the vector product l = r × p, where r is the position vector from the origin.",
+     "source_card_id": "wc-phy11-soparm-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Another primary instance of the r × A generic structure."
+     }
+    }
+   ],
+   "lookalike_key": "rotational_moments",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-024",
+    "wc-phy11-soparm-v3-058"
+   ],
+   "source_quotes": [
+    "It is a vector defined relative to a specific origin as the cross product τ = r × F.",
+    "Mathematically, it is the vector product l = r × p, where r is the position vector from the origin."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the 'moment' of physical vectors like Force and Momentum."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-026",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "τ⃗ext = dL⃗/dt",
+    "level": 30,
+    "why": "The rotational version of Newton's Second Law for systems."
+   },
+   "level": 30,
+   "level_reason": "Fundamental law governing rotational dynamics of particles and systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-026.f1",
+     "text": "Analogue of F = dp/dt",
+     "peek": "Torque equals the rate of change of angular momentum, just as force equals rate of change of momentum",
+     "level": 20,
+     "level_reason": "Core analogy in mechanics.",
+     "type": "other",
+     "source_quote": "It is the rotational counterpart to Newton's Second Law (F = dp/dt) and holds as long as torque and angular momentum are measured about the same origin.",
+     "source_card_id": "wc-phy11-soparm-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the conceptual analogue in translational mechanics."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-026.f2",
+     "text": "Internal torques cancel",
+     "peek": "Assuming Newton's Third Law, internal torques between particles in a system sum to zero",
+     "level": 60,
+     "level_reason": "Crucial assumption for system-wide momentum conservation.",
+     "type": "condition",
+     "source_quote": "Assuming Newton's Third Law and that internal forces act along the line joining the particles, all internal torques cancel out in pairs.",
+     "source_card_id": "wc-phy11-soparm-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why only external torques appear in the system equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-026.f3",
+     "text": "Origin must be the same",
+     "peek": "Torque and angular momentum must be measured about the same origin for the law to hold",
+     "level": 40,
+     "level_reason": "A common calculation trap in multi-body problems.",
+     "type": "condition",
+     "source_quote": "holds as long as torque and angular momentum are measured about the same origin.",
+     "source_card_id": "wc-phy11-soparm-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important condition for the derivative relation to hold."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-026",
+    "wc-phy11-soparm-v3-027"
+   ],
+   "source_quotes": [
+    "It is the rotational counterpart to Newton's Second Law (F = dp/dt) and holds as long as torque and angular momentum are measured about the same origin.",
+    "Assuming Newton's Third Law and that internal forces act along the line joining the particles, all internal torques cancel out in pairs.",
+    "holds as long as torque and angular momentum are measured about the same origin."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The rotational version of Newton's Second Law for systems."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-030",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "l = r⃗ × p⃗",
+    "level": 40,
+    "why": "Defines how angular momentum depends on the chosen reference point or origin."
+   },
+   "level": 40,
+   "level_reason": "Focuses on the frame-dependent nature of angular quantities.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-030.f1",
+     "text": "l depends on origin choice",
+     "peek": "Angular momentum and torque values and directions depend entirely on the choice of the reference origin",
+     "level": 35,
+     "level_reason": "Understanding the relative nature of cross-product quantities.",
+     "type": "condition",
+     "source_quote": "Both torque (τ = r × F) and angular momentum (l = r × p) are defined using the position vector r.",
+     "source_card_id": "wc-phy11-soparm-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "l depends on the choice of origin"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-030.f2",
+     "text": "l = 0 on path of motion",
+     "peek": "A particle moving in a straight line has zero angular momentum about any point on its path",
+     "level": 50,
+     "level_reason": "Geometric interpretation where r is parallel to p.",
+     "type": "value",
+     "source_quote": "particle moving in a straight line has zero angular momentum about any point on its path,",
+     "source_card_id": "wc-phy11-soparm-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Cross product of r and p is zero along path"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-030.f3",
+     "text": "Must use fixed origin",
+     "peek": "In any calculation, it is crucial to remain consistent and compute all moments about the same fixed origin",
+     "level": 45,
+     "level_reason": "Requirement for valid application of rotational equations.",
+     "type": "condition",
+     "source_quote": "it is crucial to remain consistent and compute all moments about the same fixed origin in an inertial frame.",
+     "source_card_id": "wc-phy11-soparm-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Origin must be fixed in an inertial frame"
+     }
+    }
+   ],
+   "lookalike_key": "origin-dependence",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-030"
+   ],
+   "source_quotes": [
+    "Both torque (τ = r × F) and angular momentum (l = r × p) are defined using the position vector r.",
+    "particle moving in a straight line has zero angular momentum about any point on its path,",
+    "it is crucial to remain consistent and compute all moments about the same fixed origin in an inertial frame."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how angular momentum depends on the chosen reference point or origin."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-037",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ = F × d",
+    "level": 40,
+    "why": "Calculates the rotational effect of a couple regardless of the origin."
+   },
+   "level": 40,
+   "level_reason": "Important concept for understanding pure rotation and torque calculation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-037.f1",
+     "text": "d: dist between force lines",
+     "peek": "The moment is the force magnitude multiplied by the perpendicular distance between the lines of action",
+     "level": 30,
+     "level_reason": "Definition of the variables in the couple moment formula.",
+     "type": "symbol",
+     "source_quote": "magnitude of this moment is simply F multiplied by the perpendicular distance 'd' between the lines of action",
+     "source_card_id": "wc-phy11-soparm-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines d as the perpendicular distance between forces"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-037.f2",
+     "text": "τ is a free vector",
+     "peek": "The moment of a couple is the same regardless of which point in space is chosen as the origin",
+     "level": 75,
+     "level_reason": "Advanced vector property of couples in rigid body mechanics.",
+     "type": "other",
+     "source_quote": "value is the same regardless of which point in space is chosen as the origin. This unique property makes the couple's moment a 'free vector'",
+     "source_card_id": "wc-phy11-soparm-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Torque of a couple is origin-independent"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-037"
+   ],
+   "source_quotes": [
+    "magnitude of this moment is simply F multiplied by the perpendicular distance 'd' between the lines of action",
+    "value is the same regardless of which point in space is chosen as the origin. This unique property makes the couple's moment a 'free vector'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the rotational effect of a couple regardless of the origin."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-038",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mechanical equilibrium",
+    "level": 25,
+    "why": "A body is in partial equilibrium if only the net force or only the net torque is zero, leading to acceleration in just one mode of motion."
+   },
+   "level": 25,
+   "level_reason": "Fundamental definition for rigid body dynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-038.f1",
+     "text": "ΣF⃗ = 0 and Στ⃗ = 0",
+     "peek": "Mechanical equilibrium requires both total force and total torque to be zero.",
+     "level": 25,
+     "level_reason": "Core requirement for total equilibrium.",
+     "type": "condition",
+     "source_quote": "Mechanical equilibrium requires both total force and total torque to be zero.",
+     "source_card_id": "wc-phy11-soparm-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the conditions for mechanical equilibrium"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-038.f2",
+     "text": "Couple: pure rotation",
+     "peek": "A couple causes pure rotation without shifting the center of mass.",
+     "level": 40,
+     "level_reason": "Specific case of zero net force but non-zero torque.",
+     "type": "example",
+     "source_quote": "an example is a couple, where equal and opposite forces at different points cause pure rotation",
+     "source_card_id": "wc-phy11-soparm-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "A couple provides torque with zero net force"
+     }
+    }
+   ],
+   "lookalike_key": "equilibrium-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-038"
+   ],
+   "source_quotes": [
+    "Mechanical equilibrium requires both total force and total torque to be zero.",
+    "an example is a couple, where equal and opposite forces at different points cause pure rotation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A body is in partial equilibrium if only the net force or only the net torque is zero, leading to acceleration in just one mode of motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-039",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Principle of Moments",
+    "level": 20,
+    "why": "For a lever in rotational equilibrium, the sum of anticlockwise moments equals the sum of clockwise moments about the fulcrum."
+   },
+   "level": 20,
+   "level_reason": "Basic mechanics principle taught early in rotation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-039.f1",
+     "text": "d₁F₁ = d₂F₂",
+     "peek": "For rotational equilibrium, the sum of anticlockwise moments equals the sum of clockwise moments.",
+     "level": 20,
+     "level_reason": "Standard equilibrium equation for a lever.",
+     "type": "condition",
+     "source_quote": "For rotational equilibrium, d₁F₁ - d₂F₂ = 0. This principle allows a small force to move a heavy weight",
+     "source_card_id": "wc-phy11-soparm-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Expresses the principle for rotational equilibrium"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-039.f2",
+     "text": "d is from the fulcrum",
+     "peek": "Distance is always measured from the fulcrum, not the ends of the rod.",
+     "level": 30,
+     "level_reason": "Crucial geometric definition to avoid common errors.",
+     "type": "condition",
+     "source_quote": "Distance is always measured from the fulcrum.",
+     "source_card_id": "wc-phy11-soparm-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial instruction on measuring lever arms"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-039"
+   ],
+   "source_quotes": [
+    "For rotational equilibrium, d₁F₁ - d₂F₂ = 0. This principle allows a small force to move a heavy weight",
+    "Distance is always measured from the fulcrum."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For a lever in rotational equilibrium, the sum of anticlockwise moments equals the sum of clockwise moments about the fulcrum."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-044",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ω = ω₀ + αt",
+    "level": 20,
+    "why": "The final angular velocity is the sum of the initial angular velocity and the product of constant angular acceleration and time."
+   },
+   "level": 20,
+   "level_reason": "Direct rotational analog of v = u + at.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-044.f1",
+     "text": "Valid for constant α only",
+     "peek": "The equation is valid only when angular acceleration remains constant over the time interval.",
+     "level": 25,
+     "level_reason": "Constraint on formula application.",
+     "type": "condition",
+     "source_quote": "The equation is valid only when α remains constant over the time interval.",
+     "source_card_id": "wc-phy11-soparm-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights the necessary condition for the kinematic equation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-044.f2",
+     "text": "1 revolution = 2π rad",
+     "peek": "One full revolution equals two pi radians; essential for unit conversion in problems.",
+     "level": 20,
+     "level_reason": "Essential unit conversion constant.",
+     "type": "value",
+     "source_quote": "calculating the number of revolutions a body makes, as one revolution equals 2π radians.",
+     "source_card_id": "wc-phy11-soparm-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard unit conversion"
+     }
+    }
+   ],
+   "lookalike_key": "rotational-kinematics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-044",
+    "wc-phy11-soparm-v3-045"
+   ],
+   "source_quotes": [
+    "The equation is valid only when α remains constant over the time interval.",
+    "calculating the number of revolutions a body makes, as one revolution equals 2π radians."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The final angular velocity is the sum of the initial angular velocity and the product of constant angular acceleration and time."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-048",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Fixed axis rotation",
+    "level": 40,
+    "why": "It simplifies 3D rigid body motion into a single scalar equation by ignoring support forces."
+   },
+   "level": 40,
+   "level_reason": "Covers constraint forces and the validity of scalar rotational equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-048.f1",
+     "text": "Bearings cancel ⊥ torques",
+     "peek": "Bearings or hinges cancel out torque components perpendicular to the fixed axis.",
+     "level": 45,
+     "level_reason": "Explains how the 'fixed' nature of the axis is physically maintained.",
+     "type": "cause",
+     "source_quote": "supports provide equal and opposite torques that exactly cancel the perpendicular components",
+     "source_card_id": "wc-phy11-soparm-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the role of constraints for fixed axis rotation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-048.f2",
+     "text": "Net τ is purely axial",
+     "peek": "Only the net torque component along the axis remains to change the state of rotation.",
+     "level": 30,
+     "level_reason": "Fundamental simplification for 1D rotational problems.",
+     "type": "consequence",
+     "source_quote": "Only the net torque component along the axis remains to change the state of rotation.",
+     "source_card_id": "wc-phy11-soparm-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the nature of effective torque for fixed axis rotation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-048"
+   ],
+   "source_quotes": [
+    "supports provide equal and opposite torques that exactly cancel the perpendicular components",
+    "Only the net torque component along the axis remains to change the state of rotation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It simplifies 3D rigid body motion into a single scalar equation by ignoring support forces."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-049",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W = ΔK_rot",
+    "level": 35,
+    "why": "Relates the work done by torque to the change in rotational kinetic energy."
+   },
+   "level": 35,
+   "level_reason": "Core energy-work relation for introductory rotation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-049.f1",
+     "text": "P = τω",
+     "peek": "The rate of doing work (power) in rotation is the product of torque and angular velocity.",
+     "level": 20,
+     "level_reason": "Basic definition of rotational power.",
+     "type": "other",
+     "source_quote": "the rate of work P = τω is exactly equal to d(½Iω²)/dt",
+     "source_card_id": "wc-phy11-soparm-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines rotational power"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-049.f2",
+     "text": "W = ∫τ dθ",
+     "peek": "Total work done by torque is the integral of torque over the angular displacement.",
+     "level": 30,
+     "level_reason": "Standard integral form for variable torque.",
+     "type": "other",
+     "source_quote": "the total work done W = ∫τ dθ equals K(final) - K(initial)",
+     "source_card_id": "wc-phy11-soparm-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines rotational work"
+     }
+    }
+   ],
+   "lookalike_key": "work-energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-049"
+   ],
+   "source_quotes": [
+    "the rate of work P = τω is exactly equal to d(½Iω²)/dt",
+    "the total work done W = ∫τ dθ equals K(final) - K(initial)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the work done by torque to the change in rotational kinetic energy."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-051",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Lz = Iω",
+    "level": 35,
+    "why": "Defines the component of angular momentum along the axis of rotation."
+   },
+   "level": 35,
+   "level_reason": "Standard axial angular momentum definition for JEE mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-051.f1",
+     "text": "Unit: kg·m²/s",
+     "peek": "The SI unit for angular momentum is kilogram meter squared per second.",
+     "level": 15,
+     "level_reason": "Fundamental unit verification.",
+     "type": "unit",
+     "source_quote": "The axial angular momentum Lz = Iω = 0.25 × 10 = 2.5 kg m²/s.",
+     "source_card_id": "wc-phy11-soparm-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the SI unit of angular momentum"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-051.f2",
+     "text": "Lz is always along the axis",
+     "peek": "While the total vector L may point elsewhere, its component Lz is always axial.",
+     "level": 55,
+     "level_reason": "Clarifies vector components for non-symmetric bodies.",
+     "type": "other",
+     "source_quote": "its component along the axis of rotation, Lz, is always directed along the axis.",
+     "source_card_id": "wc-phy11-soparm-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the direction of the axial component"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-051"
+   ],
+   "source_quotes": [
+    "The axial angular momentum Lz = Iω = 0.25 × 10 = 2.5 kg m²/s.",
+    "its component along the axis of rotation, Lz, is always directed along the axis."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the component of angular momentum along the axis of rotation."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-052",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Symmetry axis rotation",
+    "level": 55,
+    "why": "In symmetric bodies, the angular momentum vector aligns perfectly with the angular velocity."
+   },
+   "level": 55,
+   "level_reason": "Intermediate concept explaining why L is often treated as parallel to ω.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-052.f1",
+     "text": "L(perp) components cancel",
+     "peek": "For symmetric bodies, perpendicular components of angular momentum from opposite particles cancel.",
+     "level": 60,
+     "level_reason": "Mechanistic explanation of symmetry effects.",
+     "type": "cause",
+     "source_quote": "components of L perpendicular to the axis (L(perp)) from these pairs cancel each other out.",
+     "source_card_id": "wc-phy11-soparm-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why L becomes parallel to ω due to symmetry"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-052.f2",
+     "text": "L⃗ is parallel to ω⃗",
+     "peek": "When rotating about a symmetry axis, the total angular momentum vector is parallel to angular velocity.",
+     "level": 50,
+     "level_reason": "Vector alignment consequence.",
+     "type": "consequence",
+     "source_quote": "the net angular momentum L lies exactly along the axis of rotation.",
+     "source_card_id": "wc-phy11-soparm-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Key property of rotation about a symmetry axis"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-soparm-v3-051",
+      "correction": "L and ω are parallel only for rotation about a symmetry axis."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-052"
+   ],
+   "source_quotes": [
+    "components of L perpendicular to the axis (L(perp)) from these pairs cancel each other out.",
+    "the net angular momentum L lies exactly along the axis of rotation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In symmetric bodies, the angular momentum vector aligns perfectly with the angular velocity."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-053",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Conservation of L",
+    "level": 45,
+    "why": "Angular momentum remains constant when no external torque acts on the system."
+   },
+   "level": 45,
+   "level_reason": "Key principle for solving problems involving changing mass distribution.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-053.f1",
+     "text": "I up → ω down",
+     "peek": "Increasing the moment of inertia leads to a decrease in angular velocity if torque is zero.",
+     "level": 30,
+     "level_reason": "Inverse relationship in L conservation.",
+     "type": "consequence",
+     "source_quote": "To compensate for the increase in I, the angular velocity ω decreases, and the chair slows down.",
+     "source_card_id": "wc-phy11-soparm-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Demonstrates the inverse relationship under constant L"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-053.f2",
+     "text": "Internal forces do not change L",
+     "peek": "Forces within the system (like moving arms) cannot change the total angular momentum.",
+     "level": 60,
+     "level_reason": "Addresses common misconceptions about internal work vs external torque.",
+     "type": "other",
+     "source_quote": "It's an internal force; it cannot change the system's L.",
+     "source_card_id": "wc-phy11-soparm-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies that L conservation holds under internal forces"
+     }
+    }
+   ],
+   "lookalike_key": "conservation-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-053"
+   ],
+   "source_quotes": [
+    "To compensate for the increase in I, the angular velocity ω decreases, and the chair slows down.",
+    "It's an internal force; it cannot change the system's L."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Angular momentum remains constant when no external torque acts on the system."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-054",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "CM of 2 particles",
+    "level": 25,
+    "why": "The mass-weighted average position of a two-body system."
+   },
+   "level": 25,
+   "level_reason": "Introductory topic in center of mass mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-054.f1",
+     "text": "m₁r₁ = m₂r₂",
+     "peek": "The product of mass and its distance from the CM is equal for both particles.",
+     "level": 30,
+     "level_reason": "Elegant shortcut for finding CM distances.",
+     "type": "other",
+     "source_quote": "The product of mass and its distance from the CM is equal for both particles: m₁r₁ = m₂r₂.",
+     "source_card_id": "wc-phy11-soparm-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mathematical condition for the CM relative coordinates"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-054.f2",
+     "text": "r₁/r₂ = m₂/m₁",
+     "peek": "CM divides the joining line in the inverse ratio of the masses.",
+     "level": 30,
+     "level_reason": "Ratio-based understanding of CM location.",
+     "type": "consequence",
+     "source_quote": "The CM divides the distance in the ratio r₁/r₂ = m₂/m₁.",
+     "source_card_id": "wc-phy11-soparm-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the inverse ratio relationship of distances"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-054.f3",
+     "text": "CM is closer to heavier mass",
+     "peek": "The centre of mass is always located closer to the particle with more mass.",
+     "level": 15,
+     "level_reason": "Qualitative check for CM problems.",
+     "type": "other",
+     "source_quote": "This formula shows that the CM is closer to the heavier mass.",
+     "source_card_id": "wc-phy11-soparm-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "A practical consequence of the inverse distance ratio"
+     }
+    }
+   ],
+   "lookalike_key": "center-of-mass",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-054"
+   ],
+   "source_quotes": [
+    "The product of mass and its distance from the CM is equal for both particles: m₁r₁ = m₂r₂.",
+    "The CM divides the distance in the ratio r₁/r₂ = m₂/m₁.",
+    "This formula shows that the CM is closer to the heavier mass."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The mass-weighted average position of a two-body system."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-056",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Collinear vectors",
+    "level": 30,
+    "why": "Parallel or anti-parallel vectors have a null cross product due to sinθ = 0."
+   },
+   "level": 30,
+   "level_reason": "Fundamental property of the vector product.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-056.f1",
+     "text": "a⃗ × a⃗ = 0⃗",
+     "peek": "The cross product of any vector with itself is always a null vector.",
+     "level": 20,
+     "level_reason": "Basic self-orthogonality property.",
+     "type": "consequence",
+     "source_quote": "the cross product of any vector with itself (a × a) is always zero.",
+     "source_card_id": "wc-phy11-soparm-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specific application of collinearity taught in text."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-056.f2",
+     "text": "b⃗ = ka ⇒ a⃗ × b⃗ = 0⃗",
+     "peek": "If one vector is a scalar multiple of another, they are parallel and their cross product is zero.",
+     "level": 35,
+     "level_reason": "Test for collinearity in 3D geometry.",
+     "type": "condition",
+     "source_quote": "If one vector is a scalar multiple of another (b = ka), their cross product is zero.",
+     "source_card_id": "wc-phy11-soparm-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the scalar multiple condition for collinearity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-056.f3",
+     "text": "sinθ = 0 → zero magnitude",
+     "peek": "The magnitude vanishes for parallel (0°) or anti-parallel (180°) vectors.",
+     "level": 25,
+     "level_reason": "Trigonometric basis of the property.",
+     "type": "cause",
+     "source_quote": "magnitude formula |a × b| = ab sinθ involves the sine of the angle, which results in zero",
+     "source_card_id": "wc-phy11-soparm-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the trigonometric reason for zero cross product."
+     }
+    }
+   ],
+   "lookalike_key": "vector-products",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-056"
+   ],
+   "source_quotes": [
+    "the cross product of any vector with itself (a × a) is always zero.",
+    "If one vector is a scalar multiple of another (b = ka), their cross product is zero.",
+    "magnitude formula |a × b| = ab sinθ involves the sine of the angle, which results in zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Parallel or anti-parallel vectors have a null cross product due to sinθ = 0."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-057",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ω = dθ/dt",
+    "level": 20,
+    "why": "Defines the fundamental rate of rotation for a rigid body as a whole."
+   },
+   "level": 20,
+   "level_reason": "Foundation of rotational kinematics introduced early in Grade 11",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-057.f1",
+     "text": "Unit: rad/s",
+     "peek": "The unit of angular velocity is rad/s",
+     "level": 10,
+     "level_reason": "Standard SI unit for rotational rate",
+     "type": "unit",
+     "source_quote": "ω is in rad/s, frequency f is in Hz",
+     "source_card_id": "wc-phy11-soparm-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the standard unit."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-057.f2",
+     "text": "ω = 2πf",
+     "peek": "Angular velocity ω relates to frequency f by the factor 2π",
+     "level": 25,
+     "level_reason": "Common conversion used in circular motion problems",
+     "type": "consequence",
+     "source_quote": "ω is in rad/s, frequency f is in Hz, and ω = 2πf",
+     "source_card_id": "wc-phy11-soparm-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the relationship with frequency."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-057.f3",
+     "text": "ω is a vector quantity",
+     "peek": "Angular velocity is a vector that characterizes the body's rotation",
+     "level": 15,
+     "level_reason": "Basic vector nature of rotational variables",
+     "type": "other",
+     "source_quote": "It is a vector quantity.",
+     "source_card_id": "wc-phy11-soparm-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the vector nature of the quantity."
+     }
+    }
+   ],
+   "lookalike_key": "angular-rate",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-057"
+   ],
+   "source_quotes": [
+    "ω is in rad/s, frequency f is in Hz",
+    "ω is in rad/s, frequency f is in Hz, and ω = 2πf",
+    "It is a vector quantity."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the fundamental rate of rotation for a rigid body as a whole."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-059",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ = r⃗ × F⃗",
+    "level": 35,
+    "why": "Determines the turning effect of a force about a specific point."
+   },
+   "level": 35,
+   "level_reason": "Core mechanics concept involving vector cross products",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-059.f1",
+     "text": "τ = 0 if r = 0",
+     "peek": "Torque vanishes if the force is applied exactly at the origin",
+     "level": 30,
+     "level_reason": "Basic geometrical requirement for a lever arm",
+     "type": "condition",
+     "source_quote": "Second, if the position vector r is zero, meaning the force is applied exactly at the origin",
+     "source_card_id": "wc-phy11-soparm-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a specific condition for zero torque."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-059.f2",
+     "text": "τ = 0 if r ‖ F",
+     "peek": "Torque is zero if the force's line of action passes through the origin",
+     "level": 45,
+     "level_reason": "Vector cross product property in physical context",
+     "type": "condition",
+     "source_quote": "if the vectors are collinear, the line of action passes through the origin.",
+     "source_card_id": "wc-phy11-soparm-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the collinearity condition for zero torque."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-soparm-v3-056",
+      "correction": "Torque is zero when r and F are parallel; it's a specific case of the cross product."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-059.f3",
+     "text": "τ = r F sinθ",
+     "peek": "The magnitude of torque depends on the angle between r and F",
+     "level": 20,
+     "level_reason": "Standard scalar expansion of the cross product",
+     "type": "value",
+     "source_quote": "Since the force is directed through the pivot, θ = 180°, sin(180°) = 0.",
+     "source_card_id": "wc-phy11-soparm-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the magnitude formula for torque."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-059"
+   ],
+   "source_quotes": [
+    "Second, if the position vector r is zero, meaning the force is applied exactly at the origin",
+    "if the vectors are collinear, the line of action passes through the origin.",
+    "Since the force is directed through the pivot, θ = 180°, sin(180°) = 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the turning effect of a force about a specific point."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-060",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Center of Mass Motion",
+    "level": 40,
+    "why": "Simplifies complex systems into a single point for translation."
+   },
+   "level": 40,
+   "level_reason": "Intermediate mechanics involving summation and system dynamics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-060.f1",
+     "text": "V⃗ = (Σ mᵢ v⃗ᵢ)/M",
+     "peek": "CM velocity is the mass-weighted average of individual particle velocities",
+     "level": 30,
+     "level_reason": "Standard definition of CM velocity",
+     "type": "other",
+     "source_quote": "The CM velocity is the mass-weighted average of individual particle velocities: V = (Σ mᵢ vᵢ) / M.",
+     "source_card_id": "wc-phy11-soparm-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the formula for CM velocity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-060.f2",
+     "text": "M V⃗ = Total momentum",
+     "peek": "The total momentum of a system equals the mass times the CM velocity",
+     "level": 40,
+     "level_reason": "Relates CM motion to linear momentum conservation",
+     "type": "consequence",
+     "source_quote": "the total mass M multiplied by the CM velocity V equals the sum of the individual momenta",
+     "source_card_id": "wc-phy11-soparm-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates CM velocity to total momentum."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-060.f3",
+     "text": "A⃗ = (Σ mᵢ a⃗ᵢ)/M",
+     "peek": "CM acceleration is the weighted average of individual particle accelerations",
+     "level": 35,
+     "level_reason": "Standard definition of CM acceleration",
+     "type": "other",
+     "source_quote": "CM acceleration is the weighted average of particle accelerations, A = (Σ mᵢ aᵢ) / M",
+     "source_card_id": "wc-phy11-soparm-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the formula for CM acceleration."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-060.f4",
+     "text": "Depends only on F_ext",
+     "peek": "The CM acceleration depends only on the net external force acting on the system",
+     "level": 50,
+     "level_reason": "Key conceptual insight for solving multi-body problems",
+     "type": "cause",
+     "source_quote": "Thus, the CM acceleration depends only on the net external force.",
+     "source_card_id": "wc-phy11-soparm-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the external force dependency condition."
+     }
+    }
+   ],
+   "lookalike_key": "system-dynamics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-060",
+    "wc-phy11-soparm-v3-061"
+   ],
+   "source_quotes": [
+    "The CM velocity is the mass-weighted average of individual particle velocities: V = (Σ mᵢ vᵢ) / M.",
+    "the total mass M multiplied by the CM velocity V equals the sum of the individual momenta",
+    "CM acceleration is the weighted average of particle accelerations, A = (Σ mᵢ aᵢ) / M",
+    "Thus, the CM acceleration depends only on the net external force."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies complex systems into a single point for translation."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-062",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "M A⃗ = F⃗_ext",
+    "level": 50,
+    "why": "Treats any complex system as a single point mass for translation."
+   },
+   "level": 50,
+   "level_reason": "Advanced application of Newton's Laws to systems of particles",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-062.f1",
+     "text": "Mass M must be constant",
+     "peek": "Newton's second law for systems applies as long as total mass is constant",
+     "level": 45,
+     "level_reason": "Fundamental constraint for the MA = F version of the law",
+     "type": "condition",
+     "source_quote": "It applies as long as the mass M of the system remains constant.",
+     "source_card_id": "wc-phy11-soparm-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a necessary condition for the law."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-062.f2",
+     "text": "Point of application: any",
+     "peek": "CM acceleration is independent of where external forces are applied",
+     "level": 65,
+     "level_reason": "Crucial distinction between translation and rotation",
+     "type": "other",
+     "source_quote": "We do not need to know the specific point of application of the external forces to find the CM's acceleration",
+     "source_card_id": "wc-phy11-soparm-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that application point is irrelevant for CM acceleration."
+     }
+    }
+   ],
+   "lookalike_key": "newton-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-062"
+   ],
+   "source_quotes": [
+    "It applies as long as the mass M of the system remains constant.",
+    "We do not need to know the specific point of application of the external forces to find the CM's acceleration"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Treats any complex system as a single point mass for translation."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-063",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Σ F⃗_int = 0",
+    "level": 40,
+    "why": "Ensures that internal interactions do not affect the system's CM motion."
+   },
+   "level": 40,
+   "level_reason": "Explains why internal forces are ignored in CM acceleration",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-063.f1",
+     "text": "Cannot accelerate the CM",
+     "peek": "No internal force can change the total momentum of the system's CM",
+     "level": 35,
+     "level_reason": "Important for understanding non-external motion",
+     "type": "consequence",
+     "source_quote": "they sum to zero and cannot accelerate the CM.",
+     "source_card_id": "wc-phy11-soparm-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the kinematic consequence of internal cancellation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-063.f2",
+     "text": "Can do work internally",
+     "peek": "Internal forces can change kinetic energy even if they don't change momentum",
+     "level": 75,
+     "level_reason": "Subtle distinction between force cancellation and work done",
+     "type": "other",
+     "source_quote": "Internal forces can change the relative positions of parts and the kinetic energy",
+     "source_card_id": "wc-phy11-soparm-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies that internal forces can still do work."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-063"
+   ],
+   "source_quotes": [
+    "they sum to zero and cannot accelerate the CM.",
+    "Internal forces can change the relative positions of parts and the kinetic energy"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures that internal interactions do not affect the system's CM motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-065",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "I = Σ mᵢ rᵢ²",
+    "level": 45,
+    "why": "Calculates rotational inertia for a collection of point masses."
+   },
+   "level": 45,
+   "level_reason": "Starting point for rotational dynamics of discrete systems",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-065.f1",
+     "text": "Depends on the chosen axis",
+     "peek": "Moment of inertia is not intrinsic; it changes with the axis of rotation",
+     "level": 40,
+     "level_reason": "Fundamental difference from scalar mass",
+     "type": "condition",
+     "source_quote": "It is strictly defined with respect to a chosen axis.",
+     "source_card_id": "wc-phy11-soparm-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches dependence on axis choice"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-065.f2",
+     "text": "Unit: kg·m²",
+     "peek": "The SI unit for moment of inertia is kg·m²",
+     "level": 15,
+     "level_reason": "Basic dimensional unit",
+     "type": "unit",
+     "source_quote": "I = (2 × 1²) + (3 × 1²) = 2 + 3 = 5 kg m².",
+     "source_card_id": "wc-phy11-soparm-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the SI unit"
+     }
+    }
+   ],
+   "lookalike_key": "rotational-inertia",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-065"
+   ],
+   "source_quotes": [
+    "It is strictly defined with respect to a chosen axis.",
+    "I = (2 × 1²) + (3 × 1²) = 2 + 3 = 5 kg m²."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates rotational inertia for a collection of point masses."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-066",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "τ = I α",
+    "level": 40,
+    "why": "The rotational equivalent of F = ma for rigid body dynamics."
+   },
+   "level": 40,
+   "level_reason": "Relates torque to angular acceleration in rigid bodies",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-066.f1",
+     "text": "I is angular mass",
+     "peek": "Moment of inertia measures resistance to changes in angular velocity",
+     "level": 30,
+     "level_reason": "Analogy to linear inertia (mass)",
+     "type": "other",
+     "source_quote": "It quantifies how difficult it is to change the angular velocity of a rigid body",
+     "source_card_id": "wc-phy11-soparm-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches conceptual analogy for I"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-066.f2",
+     "text": "Large I needs more torque",
+     "peek": "A body with high I requires more torque for the same angular acceleration",
+     "level": 50,
+     "level_reason": "Practical implication for mechanical design",
+     "type": "consequence",
+     "source_quote": "A body with a larger moment of inertia requires more torque to achieve the same angular acceleration",
+     "source_card_id": "wc-phy11-soparm-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches physical consequence of large I"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-066"
+   ],
+   "source_quotes": [
+    "It quantifies how difficult it is to change the angular velocity of a rigid body",
+    "A body with a larger moment of inertia requires more torque to achieve the same angular acceleration"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The rotational equivalent of F = ma for rigid body dynamics."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-067",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "k = √(I/M)",
+    "level": 55,
+    "why": "Defines the effective distance for mass distribution in rotation."
+   },
+   "level": 55,
+   "level_reason": "Geometric property requiring derivation from moment of inertia",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-067.f1",
+     "text": "Is an RMS distance",
+     "peek": "k represents the root-mean-square distance of particles from the axis",
+     "level": 60,
+     "level_reason": "Deep conceptual understanding of the mathematical form",
+     "type": "other",
+     "source_quote": "It represents the root-mean-square distance of the body's particles from the axis.",
+     "source_card_id": "wc-phy11-soparm-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the statistical meaning of k"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-067.f2",
+     "text": "Dimension: [L]",
+     "peek": "Radius of gyration has the dimensions of length",
+     "level": 15,
+     "level_reason": "Dimensional analysis property",
+     "type": "dimension",
+     "source_quote": "having dimensions of length [L].",
+     "source_card_id": "wc-phy11-soparm-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the dimensional formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-067.f3",
+     "text": "Disc: k = R/√2",
+     "peek": "Radius of gyration for a solid disc about its central axis",
+     "level": 45,
+     "level_reason": "Standard geometric result used in exams",
+     "type": "example",
+     "source_quote": "A solid disc has I = ½MR² about its central axis. Its radius of gyration is k = √(½MR²/M) = R/√2.",
+     "source_card_id": "wc-phy11-soparm-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a specific standard result"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-067"
+   ],
+   "source_quotes": [
+    "It represents the root-mean-square distance of the body's particles from the axis.",
+    "having dimensions of length [L].",
+    "A solid disc has I = ½MR² about its central axis. Its radius of gyration is k = √(½MR²/M) = R/√2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the effective distance for mass distribution in rotation."
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-070",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(Fext)ₓ = 0 ⇒ Pₓ = constant",
+    "level": 30,
+    "why": "Explains how momentum is conserved along specific axes even if others have external forces."
+   },
+   "level": 30,
+   "level_reason": "Introduces vector component treatment of linear momentum.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-070.f1",
+     "text": "Holds for each axis alone",
+     "peek": "The conservation of momentum holds for each direction (x, y, z) independently.",
+     "level": 30,
+     "level_reason": "Fundamental property of vector components in mechanics.",
+     "type": "condition",
+     "source_quote": "The conservation holds for each direction independently. This allows solving complex 2D and 3D problems",
+     "source_card_id": "wc-phy11-soparm-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches independence of orthogonal axes"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-soparm-v3-070.f2",
+     "text": "Applies only in inertial frames",
+     "peek": "Momentum conservation equations apply only to observers in inertial frames of reference.",
+     "level": 40,
+     "level_reason": "Important constraint for applying conservation laws.",
+     "type": "condition",
+     "source_quote": "It applies only to inertial frames.",
+     "source_card_id": "wc-phy11-soparm-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches required frame of reference"
+     }
+    }
+   ],
+   "lookalike_key": "momentum-conservation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-soparm-v3-070"
+   ],
+   "source_quotes": [
+    "The conservation holds for each direction independently. This allows solving complex 2D and 3D problems",
+    "It applies only to inertial frames."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how momentum is conserved along specific axes even if others have external forces."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-febf0f34a228",
+  "at": "2026-12-21T05:04:14.434580+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 33,
+  "imported": 33,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+    "set_count": 33,
+    "content_ceiling": 70,
+    "content_hash": "sha256:50baa3277b0e94ceb8aaf0e29dd18584ef87da5859fd320cf2f1cc7640fbc6e5"
+   }
+  ],
+  "status": "ok"
+ }
+}

@@ -20,7 +20,9 @@ export type WitCard = {
   // Phase 61 (witcard.v3): a <= 160-character summary for the Important face; retired ids whose star this card carries
   gist?: string | null; aliases?: string[];
 };
-export type CardFigure = { key: string; kind: "free" | "ai" | "diagram" | "kit" | "owned"; w?: number; h?: number; credit?: string; licence?: string; source_url?: string; url?: string; source?: string; labels?: string[] };
+export type CardFigure = { key: string; kind: "free" | "ai" | "diagram" | "kit" | "owned"; w?: number; h?: number; credit?: string; licence?: string; source_url?: string; url?: string; source?: string; labels?: string[];
+  /** Phase 76: a key-fact card face ("cardface") carries its text, drawn live in the app (`spec`: term, chip, gist, subject) */
+  family?: string; spec?: unknown };
 /** Phase 59: one subject's saved (Important) cards, for the same viewer. */
 export async function loadImportant(exam: Exam, chapters: Chapter[], counts: Record<string, number> | null) {
   const withCards = chapters.filter((c) => (counts ?? {})[c.id]);

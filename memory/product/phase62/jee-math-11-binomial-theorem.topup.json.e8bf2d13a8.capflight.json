@@ -1,0 +1,55 @@
+{
+"specs": {
+"The binomial expansion for index n = 1 is simply (a + b)¹ = a + b.": {
+"family": "pascal",
+"n": 1,
+"r": 0,
+"caption": "Pascal's triangle coefficients for n=1"
+},
+"Pascal's triangle entries can be rewritten using combination notation nCr as shown in Fig 7.3.": {
+"family": "pascal",
+"n": 4,
+"r": 2,
+"caption": "Pascal's triangle entries in nCr combination notation"
+}
+},
+"report": {
+"template_planned": 2,
+"spec_written": 2,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 23,
+"template_coverage_after": 0.087
+},
+"why": {},
+"figplan": {
+"The binomial theorem provides a way to expand (a + b)ⁿ for integer or rational powers.": "concept",
+"Chapter 7 focuses specifically on the binomial theorem for positive integral indices only.": "concept",
+"The expansion (a + b)⁰ equals 1, provided the base a + b is non-zero.": "pascal",
+"The binomial expansion for index n = 1 is simply (a + b)¹ = a + b.": "pascal",
+"French mathematician Blaise Pascal, known for his triangle, lived from 1623 to 1662.": "photo:Blaise Pascal",
+"Adding the 1s in the row for index 1 yields 2 in the index 2 row.": "concept",
+"Adding pairs (1, 2) and (2, 1) in row 2 gives coefficients 3, 3 for index 3.": "pascal",
+"(2x + 3y)⁵ expands to 32x⁵ + 240x⁴y + 720x³y² + 1080x²y³ + 810xy⁴ + 243y⁵.": "concept",
+"Pascal's triangle entries can be rewritten using combination notation nCr as shown in Fig 7.3.": "pascal",
+"Binomial theorem: (a + b)ⁿ = nC0aⁿ + nC1aⁿ⁻¹b + ... + nCnbⁿ.": "concept",
+"In the expansion, the index of 'a' starts at n and decreases to 0.": "concept",
+"In the expansion, the index of 'b' starts at 0 and increases to n.": "seq",
+"In the expansion of (x - y)ⁿ, the terms feature alternating positive and negative signs.": "concept",
+"(x - y)ⁿ = nC0xⁿ - nC1xⁿ⁻¹y + nC2xⁿ⁻²y² - ... + (-1)ⁿ nCnyⁿ.": "concept",
+"Formula for (x-y)ⁿ: nC0xⁿ – nC1xⁿ⁻¹y + nC2xⁿ⁻²y² – ... + (–1)ⁿnCn yⁿ.": "concept",
+"(x – 2y)⁵ expansion equals x⁵ – 10x⁴y + 40x³y² – 80x²y³ + 80xy⁴ – 32y⁵.": "concept",
+"Setting x = 1 shows the sum of binomial coefficients equals 2ⁿ: nC0 + nC1 + ... + nCn.": "concept",
+"The expansion of (1 – x)ⁿ is nC0 – nC1x + nC2x² – ... + (–1)ⁿnCnxⁿ.": "concept",
+"For (1 – x)ⁿ, if x = 1, then nC0 – nC1 + nC2 – ... + (–1)ⁿnCn = 0.": "concept",
+"(x² + 3/x)⁴ = x⁸ + 12x⁵ + 54x² + 108/x + 81/x⁴; (98)⁵ = 9,039,207,968.": "concept",
+"The expression 6ⁿ – 5ⁿ always leaves a remainder of 1 when divided by 25.": "concept",
+"For distinct integers a and b, a – b is always a factor of aⁿ – bⁿ.": "concept",
+"Ancient Indian mathematicians knew the binomial coefficients for (x + y)ⁿ where 0 ≤ n ≤ 7.": "photo:Meru Prastara",
+"The triangular arrangement appears in Chinese mathematician Chu-shi-kie's work from the year 1303.": "photo:Chu-shi-kie triangle",
+"Michael Stipel (1486-1567) introduced the term 'binomial coefficients' approximately in 1544.": "concept",
+"Bombelli (1572) provided coefficients for the expansion of (a + b)ⁿ for n = 1 to 7.": "concept",
+"Oughtred (1631) calculated coefficients in the expansion of (a + b)ⁿ for n = 1 to 10.": "concept",
+"The modern form of the binomial theorem appeared in Pascal's 'Trate du triange arithmetic' (1665).": "concept"
+}
+}

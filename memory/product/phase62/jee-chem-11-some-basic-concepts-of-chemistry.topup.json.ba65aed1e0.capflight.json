@@ -1,0 +1,159 @@
+{
+"specs": {
+"In a balanced reaction, 16 g of CH4 (g) produces 44 g of CO2 (g).": {
+"family": "molemap",
+"mass": 16.0,
+"M": 16.04,
+"caption": "Mole conversion for 16 g of methane (CH4)"
+},
+"In Problem 1.5, 50.0 kg of N2 (g) converts to 17.86 × 10^2 moles.": {
+"family": "molemap",
+"mass": 50000.0,
+"M": 28.01,
+"caption": "Mole conversion for 50.0 kg of nitrogen (N2)"
+},
+"From 4.96 × 10^3 mol H2, the amount of NH3 (g) formed is 3.30 × 10^3 mol.": {
+"family": "molemap",
+"mass": 9999.36,
+"M": 2.016,
+"caption": "Mole conversion for 4.96 x 10^3 mol of hydrogen"
+},
+"A specific oxide of iron is composed of 69.9% iron and 30.1% dioxygen by mass.": {
+"family": "composition",
+"compounds": [
+{
+"name": "Iron Oxide",
+"parts": [
+[
+"Fe",
+69.9
+],
+[
+"O",
+30.1
+]
+]
+}
+],
+"caption": "Mass percentage of Fe and O in iron oxide"
+},
+"Nitrogen oxide compound (i): 14 g of dinitrogen reacts with 16 g of dioxygen.": {
+"family": "composition",
+"compounds": [
+{
+"name": "Nitrogen Oxide (i)",
+"parts": [
+[
+"N",
+14.0
+],
+[
+"O",
+16.0
+]
+]
+}
+],
+"caption": "Mass ratio of N to O in nitrogen oxide compound"
+},
+"In methane combustion, one mole of CH4 gas reacts with two moles of O2 gas.": {
+"family": "limiting",
+"A": [
+"CH4",
+1,
+1
+],
+"B": [
+"O2",
+2,
+2
+],
+"caption": "Stoichiometric ratio for methane combustion"
+}
+},
+"report": {
+"template_planned": 20,
+"spec_written": 19,
+"code_ok": 19,
+"judged_ok": 6,
+"ideas": 37,
+"template_coverage_after": 0.162
+},
+"why": {
+"Propane combustion Step 1: Write formulas; reactants are propane and oxygen, products are CO2 and water.": "Incomplete diagram, missing formulas and chemical equation setup.",
+"Laboratory chlorine preparation: 4 HCl (aq) + MnO2(s) → 2H2O(l) + MnCl2(aq) + Cl2(g).": "Shows chlorine molecule structure instead of laboratory preparation reaction.",
+"The mass percentage of hydrogen in water (H2O) is calculated as 11.18.": "Incomplete mass percentage breakdown bar, hydrogen missing text and label.",
+"The mass percentage of hydrogen in ethanol (C2H5OH) is 13.13%.": "Hydrogen percentage and segment missing from ethanol composition bar.",
+"Problem 1.2 compound: 4.07% hydrogen, 24.27% carbon, and 71.65% chlorine by mass.": "Hydrogen percentage text overlaps and is illegible.",
+"Methane combustion: CH4 (g) + 2O2 (g) → CO2 (g) + 2 H2O (g).": "Shows only methane formula instead of combustion reaction equation.",
+"Stoichiometric mass: 16 g of CH4 reacts with 64 g (2 × 32 g) of O2.": "Incorrect particle number for 2 mol of O2.",
+"A gross denotes 144 items; elementary entities include atoms, ions, or specified particles.": "Shows element, compound, mixture instead of a gross (144 items).",
+"The calculated Avogadro number of atoms per mole is 6.0221367 × 10^23.": "Diagram shows mole concept map instead of Avogadro number value.",
+"Hydrogen accounts for 11.18% of the total mass in a water molecule.": "Incomplete diagram, missing percentage bar or hydrogen percentage label.",
+"The mass percentage of hydrogen in ethanol is exactly 13.13%.": "Missing hydrogen percentage segment and label in the bar.",
+"Compound in Problem 1.2 contains 4.07% hydrogen, 24.27% carbon, and 71.65% chlorine.": "Missing hydrogen component in the percentage breakdown bar.",
+"Methane combustion balanced equation: CH4 (g) + 2O2 (g) → CO2 (g) + 2 H2O (g).": "Shows only methane formula instead of combustion equation."
+},
+"figplan": {
+"Convert non-whole number mole ratios to integers by multiplying by a suitable coefficient.": "concept",
+"Step 4 of empirical formula determination: write element symbols followed by their calculated ratios.": "concept",
+"The empirical formula for a compound with an H:C:Cl mole ratio of 2:1:1 is CH2Cl.": "composition",
+"Propane combustion Step 1: Write formulas; reactants are propane and oxygen, products are CO2 and water.": "concept",
+"In a balanced reaction, 16 g of CH4 (g) produces 44 g of CO2 (g).": "molemap",
+"In Problem 1.5, 50.0 kg of N2 (g) converts to 17.86 × 10^2 moles.": "molemap",
+"In Problem 1.5, 10.0 kg of H2 (g) converts to 4.96 × 10^3 moles.": "molemap",
+"From 4.96 × 10^3 mol H2, the amount of NH3 (g) formed is 3.30 × 10^3 mol.": "molemap",
+"The molar mass of ammonia (NH3) used for stoichiometry calculations is 17.0 g.": "concept",
+"Measurements in chemistry span a vast magnitude, ranging from 10^–31 to 10^+23 units.": "concept",
+"A specific oxide of iron is composed of 69.9% iron and 30.1% dioxygen by mass.": "composition",
+"The molar mass of sodium acetate (CH3COONa) is calculated as 82.0245 g mol–1.": "concept",
+"Pressure is defined as the force exerted per unit area of a surface.": "concept",
+"The unit 1 Pascal (Pa) is defined as exactly 1 N m–2.": "concept",
+"The metric prefix 'micro' indicates a decimal multiple of 10^–6.": "concept",
+"The metric prefix 'deca' indicates a decimal multiple of 10.": "concept",
+"The metric prefix 'mega' indicates a decimal multiple of 10^6.": "concept",
+"The metric prefix 'giga' indicates a decimal multiple of 10^9.": "concept",
+"The metric prefix 'femto' indicates a decimal multiple of 10^–15.": "concept",
+"Nitrogen oxide compound (i): 14 g of dinitrogen reacts with 16 g of dioxygen.": "composition",
+"Nitrogen oxide compound (ii): 14 g of dinitrogen reacts with 32 g of dioxygen.": "composition",
+"Nitrogen oxide compound (iii): 28 g of dinitrogen reacts with 32 g of dioxygen.": "composition",
+"Nitrogen oxide compound (iv): 28 g of dinitrogen reacts with 80 g of dioxygen.": "composition",
+"The speed of light is defined as 3.0 × 10^8 m s–1 for scientific calculations.": "concept",
+"Isotope 36Ar has an isotopic molar mass of 35.96755 g/mol and 0.337% abundance.": "concept",
+"Isotope 38Ar has an isotopic molar mass of 37.96272 g/mol and 0.063% abundance.": "composition",
+"Isotope 40Ar has an isotopic molar mass of 39.9624 g/mol and 99.600% abundance.": "composition",
+"A specific welding fuel gas is composed exclusively of carbon and hydrogen atoms.": "concept",
+"A 10.0 L volume of welding gas at STP has a mass of 11.6 g.": "molemap",
+"Laboratory chlorine preparation: 4 HCl (aq) + MnO2(s) → 2H2O(l) + MnCl2(aq) + Cl2(g).": "concept",
+"One dozen represents 12 items; one score represents 20 items.": "concept",
+"One gross represents 144 items; the molar mass of H2O is 18.02 g.": "concept",
+"The mass percentage of hydrogen in water (H2O) is calculated as 11.18.": "concept",
+"The mass percentage of oxygen in water (H2O) is calculated as 88.79.": "composition",
+"The mass percentage of hydrogen in ethanol (C2H5OH) is 13.13%.": "concept",
+"The mass percentage of oxygen in ethanol (C2H5OH) is 34.73%.": "composition",
+"Problem 1.2 compound: 4.07% hydrogen, 24.27% carbon, and 71.65% chlorine by mass.": "concept",
+"The molar mass of the compound in Problem 1.2 is 98.96 g.": "concept",
+"Step 1 of empirical formula calculation is converting element mass percentages into grams.": "concept",
+"The number of moles of hydrogen in the Problem 1.2 compound is 4.04.": "molemap",
+"The number of moles of carbon in the Problem 1.2 compound is 2.021.": "molemap",
+"The number of moles of chlorine in the Problem 1.2 compound is 2.021.": "molemap",
+"Methane combustion: CH4 (g) + 2O2 (g) → CO2 (g) + 2 H2O (g).": "concept",
+"Methane combustion reactants are methane and dioxygen; products are carbon dioxide and water.": "concept",
+"In methane combustion, 22.7 L of CH4 reacts exactly with 45.4 L of O2.": "molemap",
+"Stoichiometric mass: 16 g of CH4 reacts with 64 g (2 × 32 g) of O2.": "concept",
+"A dozen denotes 12 items; a score denotes 20 items.": "concept",
+"A gross denotes 144 items; elementary entities include atoms, ions, or specified particles.": "concept",
+"The calculated Avogadro number of atoms per mole is 6.0221367 × 10^23.": "concept",
+"The molar mass of water (H2O) is determined to be 18.02 g.": "concept",
+"Hydrogen accounts for 11.18% of the total mass in a water molecule.": "concept",
+"Oxygen accounts for 88.79% of the total mass in a water molecule.": "composition",
+"The mass percentage of hydrogen in ethanol is exactly 13.13%.": "concept",
+"The mass percentage of oxygen in ethanol is exactly 34.73%.": "composition",
+"Compound in Problem 1.2 contains 4.07% hydrogen, 24.27% carbon, and 71.65% chlorine.": "concept",
+"The molar mass of the compound described in Problem 1.2 is 98.96 g.": "concept",
+"In Problem 1.2, hydrogen moles = 4.04; carbon and chlorine moles = 2.021.": "molemap",
+"Methane combustion balanced equation: CH4 (g) + 2O2 (g) → CO2 (g) + 2 H2O (g).": "concept",
+"Reactants for methane combustion are methane and dioxygen; products are carbon dioxide and water.": "concept",
+"In methane combustion, one mole of CH4 gas reacts with two moles of O2 gas.": "limiting"
+}
+}

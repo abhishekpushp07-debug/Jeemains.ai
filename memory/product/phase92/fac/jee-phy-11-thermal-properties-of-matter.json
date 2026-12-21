@@ -1,0 +1,2576 @@
+{
+ "at": "2026-12-21T05:36:28.598847+00:00",
+ "chapter": "jee-phy-11-thermal-properties-of-matter",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-thermal-properties-of-matter",
+  "cards": 66,
+  "clusters": 63,
+  "skipped_by_model": 5,
+  "traps": 3,
+  "traps_verified": 5,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Pressure drops to zero [correct/teaches]: Lacks needed condition of ideal gas",
+   "l' = l(1 + αₗ ΔT) [teaches]: Pure algebraic restatement of anchor",
+   "αₐ = 2αₗ [this_anchor]: Better under coefficient relations anchor",
+   "αᵥ ≈ 3αₗ for solids [this_anchor]: Better under coefficient relations anchor",
+   "Ratio is 1 : 2 : 3 [teaches]: Pure algebra restatement of the anchor.",
+   "Higher terms like (Δl)² ≈ 0 [teaches]: Lacks the needed condition that delta l is very small.",
+   "Stress = YαΔT [teaches]: Lacks the needed condition of rigidly fixed ends.",
+   "Force = Y A α ΔT [teaches]: Lacks the needed condition of rigidly fixed ends.",
+   "Cₚ > Cᵥ [teaches]: Pure algebra restatement of the anchor.",
+   "γ = Cₚ/Cᵥ [this_anchor/teaches]: Defines gamma; unrelated to Mayer's relation anchor.",
+   "H ∝ A and H ∝ ΔT [teaches]: Pure algebra restatement of the anchor formula",
+   "Keq = (K₁A₁+K₂A₂) / (A₁+A₂) [teaches]: Lacks needed condition: same length L",
+   "λₘ ∝ 1/T [teaches]: Pure algebraic restatement of the anchor formula.",
+   "Heat causes expansion [this_anchor]: Thermal expansion requires its own specific anchor formula."
+  ],
+  "lint_examples": [
+   "Uses thermal expansion: label_tile",
+   "Shift with ambient pressure: label_tile",
+   "Valid at low densities: label_tile",
+   "Gases liquefy before reaching: label_tile",
+   "Valid for isotropic solids: label_tile",
+   "ANCHOR αᵥ = 1/T: worked_calc",
+   "Due to H-bond collapse: label_tile",
+   "Ice floats on water: label_tile",
+   "Independent of length L: label_tile",
+   "Extra heat for work: label_tile",
+   "Sea breeze occurs by day: label_tile",
+   "Land heats fast: label_tile",
+   "Breeze flows to warmer area: label_tile",
+   "Heat flows till T equalizes: label_tile",
+   "Vessel uses Cu or Al: label_tile",
+   "Stirrer ensures uniform T: label_tile",
+   "Coexist in equilibrium: label_tile",
+   "Function of external pressure: label_tile",
+   "Normal MP at P = 1 atm: ascii_subscript",
+   "Pressure ↑: water MP ↓: ascii_subscript",
+   "Refreezes at normal P: label_tile",
+   "Occurs in expanding solids: label_tile",
+   "Mt. Everest BP ≈ 71 °C: ascii_subscript",
+   "Pressure cooker BP > 100 °C: ascii_subscript",
+   "SI Unit: J/kg: ascii_subscript",
+   "Solid to gas directly: label_tile",
+   "dQ/dt = constant: ascii_subscript",
+   "Unique to liquids and gases: label_tile",
+   "Bulk transport of matter: label_tile",
+   "Caused by buoyancy forces: label_tile",
+   "Driven by pump, fan, or heart: label_tile",
+   "Higher heat transfer rates: label_tile",
+   "Works in a vacuum: label_tile",
+   "Absorbs all radiation: label_tile",
+   "Hollow cavity with small hole: label_tile",
+   "Emits maximum possible heat: label_tile",
+   "Thermal Rₜ = L/(KA): ascii_subscript",
+   "Usually T and state don't mix: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 30,
+   "anchor_worked_calc": 1,
+   "fact_ascii_subscript": 7
+  },
+  "reject": {
+   "tile_fit": 10,
+   "under_2_after_gates": 8,
+   "anchor_fit": 2,
+   "quote_not_verbatim": 5,
+   "no_source_card": 2,
+   "under_2_after_lint": 8,
+   "number_not_in_source": 2,
+   "verifier_correct": 1,
+   "verifier_teaches": 11,
+   "under_2_after_verify": 6,
+   "verifier_this_anchor": 4,
+   "ambiguous_across_anchors": 1,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-tpom-v3-005",
+    "fact": "Pressure drops to zero",
+    "quote": "theoretical temperature where the pressure of an ideal gas would drop to zero.",
+    "why": "Lacks needed condition of ideal gas"
+   }
+  ],
+  "notation": {
+   "changed": 5,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 35,
+  "traps_proposed": 4,
+  "verified_sets": 29,
+  "qa": 0,
+  "accepted_sets": 28,
+  "spent": 0.4428,
+  "ai_calls": 14,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-003",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(tF − 32)/180 = tC/100",
+    "level": 20,
+    "why": "Converts temperatures between the Fahrenheit and Celsius scales."
+   },
+   "level": 20,
+   "level_reason": "Standard temperature conversion formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-003.f1",
+     "text": "100 °C spans 180 °F",
+     "peek": "The Celsius scale spans 100 degrees between fixed points while Fahrenheit spans 180.",
+     "level": 20,
+     "level_reason": "Explains the ratio 100:180 in the formula.",
+     "type": "value",
+     "source_quote": "Celsius scale spans 100 degrees between fixed points and Fahrenheit spans 180",
+     "source_card_id": "wc-phy11-tpom-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the denominators"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-003.f2",
+     "text": "Intersect at −40",
+     "peek": "The two scales intersect at -40; at this point, -40 °C equals -40 °F.",
+     "level": 40,
+     "level_reason": "Common JEE numerical fact about scale intersection.",
+     "type": "value",
+     "source_quote": "The two scales intersect at -40; at this unique point, -40 °C is exactly equal to -40 °F.",
+     "source_card_id": "wc-phy11-tpom-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the intersection point"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-003.f3",
+     "text": "Offset: 0 °C is 32 °F",
+     "peek": "To convert, account for the offset where 0 °C corresponds to 32 °F.",
+     "level": 15,
+     "level_reason": "Explains the subtraction of 32 in the conversion formula.",
+     "type": "value",
+     "source_quote": "To convert, we first account for the offset: 0 °C corresponds to 32 °F.",
+     "source_card_id": "wc-phy11-tpom-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the formula offset"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-003"
+   ],
+   "source_quotes": [
+    "Celsius scale spans 100 degrees between fixed points and Fahrenheit spans 180",
+    "The two scales intersect at -40; at this unique point, -40 °C is exactly equal to -40 °F.",
+    "To convert, we first account for the offset: 0 °C corresponds to 32 °F."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts temperatures between the Fahrenheit and Celsius scales."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-006",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T = tC + 273.15",
+    "level": 25,
+    "why": "Conversion from Celsius scale to the absolute Kelvin scale."
+   },
+   "level": 25,
+   "level_reason": "Standard unit conversion for thermodynamic calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-006.f1",
+     "text": "ΔT = ΔtC",
+     "peek": "A temperature change of 10 °C is exactly equal to a change of 10 K.",
+     "level": 30,
+     "level_reason": "Crucial distinction between absolute points and differences.",
+     "type": "consequence",
+     "source_quote": "temperature change of 10°C is exactly equal to a change of 10 K.",
+     "source_card_id": "wc-phy11-tpom-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States equality of intervals"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-006.f2",
+     "text": "Unit is K, not °K",
+     "peek": "We write 'K' for Kelvin, not '°K'.",
+     "level": 10,
+     "level_reason": "Standard SI nomenclature.",
+     "type": "symbol",
+     "source_quote": "Note that we write 'K' for Kelvin, not '°K'.",
+     "source_card_id": "wc-phy11-tpom-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies proper unit notation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-006.f3",
+     "text": "Origin at absolute zero",
+     "peek": "The Kelvin scale is preferred because it starts at absolute zero.",
+     "level": 25,
+     "level_reason": "Justification for absolute scale in physics.",
+     "type": "condition",
+     "source_quote": "The Kelvin scale is preferred in thermodynamics because it starts at absolute zero",
+     "source_card_id": "wc-phy11-tpom-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the scale's origin"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-006"
+   ],
+   "source_quotes": [
+    "temperature change of 10°C is exactly equal to a change of 10 K.",
+    "Note that we write 'K' for Kelvin, not '°K'.",
+    "The Kelvin scale is preferred in thermodynamics because it starts at absolute zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Conversion from Celsius scale to the absolute Kelvin scale."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-008",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Δl = l αₗ ΔT",
+    "level": 30,
+    "why": "Calculates the change in length of a solid due to temperature changes."
+   },
+   "level": 30,
+   "level_reason": "Introduction to 1D thermal expansion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-008.f1",
+     "text": "Unit: K⁻¹ or °C⁻¹",
+     "peek": "The coefficient αₗ is measured in reciprocal Kelvin or reciprocal Celsius.",
+     "level": 15,
+     "level_reason": "Basic unit of expansivity.",
+     "type": "unit",
+     "source_quote": "constant of proportionality, αₗ, is the coefficient of linear expansion, measured in K⁻¹ or °C⁻¹.",
+     "source_card_id": "wc-phy11-tpom-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides correct SI units"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-008.f2",
+     "text": "Valid if Δl << l",
+     "peek": "Linear expansion formula is only valid when the change is much smaller than the original length.",
+     "level": 65,
+     "level_reason": "Identifies the mathematical limit of the first-order approximation.",
+     "type": "condition",
+     "source_quote": "This formula is valid only when Δl is much smaller than l.",
+     "source_card_id": "wc-phy11-tpom-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides essential validity condition"
+     }
+    }
+   ],
+   "lookalike_key": "thermal_exp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-008"
+   ],
+   "source_quotes": [
+    "constant of proportionality, αₗ, is the coefficient of linear expansion, measured in K⁻¹ or °C⁻¹.",
+    "This formula is valid only when Δl is much smaller than l."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the change in length of a solid due to temperature changes."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-010",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔV = V αᵥ ΔT",
+    "level": 40,
+    "why": "Describes the 3D volume increase of a substance upon heating."
+   },
+   "level": 40,
+   "level_reason": "General 3D expansion covering solids, liquids, and gases.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-010.f1",
+     "text": "αᵥ = 1/T for ideal gas",
+     "peek": "For an ideal gas at constant pressure, volume expansivity equals 1/T.",
+     "level": 85,
+     "level_reason": "Advanced gas property derived from PV=nRT.",
+     "type": "value",
+     "source_quote": "For gases, αᵥ is quite large and depends strongly on the initial temperature (αᵥ = 1/T for an ideal gas at constant pressure).",
+     "source_card_id": "wc-phy11-tpom-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides value for ideal gas"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-010.f2",
+     "text": "Liquids: only volume change",
+     "peek": "Liquids only exhibit volume expansion as they lack a fixed shape.",
+     "level": 30,
+     "level_reason": "Basic property of fluid expansion.",
+     "type": "condition",
+     "source_quote": "While liquids only have volume expansion (as they take the shape of their container)",
+     "source_card_id": "wc-phy11-tpom-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies physical behavior of liquids"
+     }
+    }
+   ],
+   "lookalike_key": "thermal_exp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-010"
+   ],
+   "source_quotes": [
+    "For gases, αᵥ is quite large and depends strongly on the initial temperature (αᵥ = 1/T for an ideal gas at constant pressure).",
+    "While liquids only have volume expansion (as they take the shape of their container)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the 3D volume increase of a substance upon heating."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-013",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Invar and Pyrex",
+    "level": 30,
+    "why": "Materials selected for exceptionally low thermal expansion coefficients."
+   },
+   "level": 30,
+   "level_reason": "Factual knowledge of specific material behaviors in thermal physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-013.f1",
+     "text": "Invar αᵥ ≈ 2 × 10⁻⁶ K⁻¹",
+     "peek": "Invar (iron-nickel alloy) has exceptionally low volume expansivity for precision instruments.",
+     "level": 30,
+     "level_reason": "Specific material property relevant for engineering applications.",
+     "type": "value",
+     "source_quote": "Invar (iron-nickel) has an exceptionally low αv (2 ×10⁻⁶ K–1), making it indispensable",
+     "source_card_id": "wc-phy11-tpom-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-013.f2",
+     "text": "Metals > Glass expansion",
+     "peek": "Metals generally have higher linear expansivities than substances like Pyrex glass.",
+     "level": 20,
+     "level_reason": "General comparison of material classes.",
+     "type": "consequence",
+     "source_quote": "Metals generally have high linear expansivities because their metallic bonds allow for greater atomic displacement",
+     "source_card_id": "wc-phy11-tpom-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-013.f3",
+     "text": "Low α prevents thermal shock",
+     "peek": "Pyrex survives rapid temperature changes because low expansion prevents internal cracking stress.",
+     "level": 40,
+     "level_reason": "Explains the practical benefit of low expansivity.",
+     "type": "consequence",
+     "source_quote": "Pyrex glass survives rapid temperature changes (thermal shock) because its low expansion prevents internal stresses",
+     "source_card_id": "wc-phy11-tpom-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-013"
+   ],
+   "source_quotes": [
+    "Invar (iron-nickel) has an exceptionally low αv (2 ×10⁻⁶ K–1), making it indispensable",
+    "Metals generally have high linear expansivities because their metallic bonds allow for greater atomic displacement",
+    "Pyrex glass survives rapid temperature changes (thermal shock) because its low expansion prevents internal stresses"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Materials selected for exceptionally low thermal expansion coefficients."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-019",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Specific Heat Capacity",
+    "level": 20,
+    "why": "Determines how much energy a unit mass needs to change temperature."
+   },
+   "level": 20,
+   "level_reason": "Foundation of thermal physics and calorimetry calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-019.f1",
+     "text": "Unit: J kg⁻¹ K⁻¹",
+     "peek": "The SI unit of specific heat capacity s is Joules per kilogram per Kelvin.",
+     "level": 15,
+     "level_reason": "Basic SI unit of a fundamental thermal property.",
+     "type": "unit",
+     "source_quote": "The SI unit is J kg⁻¹ K⁻¹.",
+     "source_card_id": "wc-phy11-tpom-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-019.f2",
+     "text": "Water: s ≈ 4200 J kg⁻¹ K⁻¹",
+     "peek": "Liquid water has a very high specific heat, approximately 4200 J kg⁻¹ K⁻¹.",
+     "level": 25,
+     "level_reason": "Standard constant used in most thermal physics problems.",
+     "type": "value",
+     "source_quote": "For water, s ≈ 4200 J kg⁻¹ K⁻¹ or 1 cal g⁻¹ °C⁻¹.",
+     "source_card_id": "wc-phy11-tpom-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-019.f3",
+     "text": "Needs single phase",
+     "peek": "The definition of specific heat capacity applies only when the substance stays in a single phase.",
+     "level": 40,
+     "level_reason": "Crucial limitation during phase transitions where heat does not change T.",
+     "type": "condition",
+     "source_quote": "This definition applies only when the substance stays in a single phase.",
+     "source_card_id": "wc-phy11-tpom-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-tpom-v3-035",
+      "correction": "Specific heat applies to temp changes; phase changes use latent heat where T is constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-019.f4",
+     "text": "S = ms",
+     "peek": "Heat capacity S of a body is its mass times its specific heat capacity s.",
+     "level": 30,
+     "level_reason": "Distinction between extensive and intensive thermal properties.",
+     "type": "other",
+     "source_quote": "Unlike specific heat, S describes the entire object rather than a unit mass.",
+     "source_card_id": "wc-phy11-tpom-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "heat_capacities",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-019",
+    "wc-phy11-tpom-v3-020"
+   ],
+   "source_quotes": [
+    "The SI unit is J kg⁻¹ K⁻¹.",
+    "For water, s ≈ 4200 J kg⁻¹ K⁻¹ or 1 cal g⁻¹ °C⁻¹.",
+    "This definition applies only when the substance stays in a single phase.",
+    "Unlike specific heat, S describes the entire object rather than a unit mass."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines how much energy a unit mass needs to change temperature."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-026",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Principle of Calorimetry",
+    "level": 25,
+    "why": "Conservation of energy applied to heat transfer in isolated systems."
+   },
+   "level": 25,
+   "level_reason": "Primary tool for solving mixture and temperature problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-026.f1",
+     "text": "Σ Qlost = Σ Qgained",
+     "peek": "In an isolated system, the total heat lost equals the total heat gained.",
+     "level": 20,
+     "level_reason": "Mathematical statement of energy conservation.",
+     "type": "consequence",
+     "source_quote": "the heat lost by the warmer body is exactly equal to the heat gained by the cooler body.",
+     "source_card_id": "wc-phy11-tpom-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-026.f2",
+     "text": "Isolated system: no ΔE",
+     "peek": "An isolated system allows no energy or mass exchange with its surroundings.",
+     "level": 40,
+     "level_reason": "Strict physical requirement for the law to hold.",
+     "type": "condition",
+     "source_quote": "An isolated system is one that allows no energy or mass exchange with its surroundings.",
+     "source_card_id": "wc-phy11-tpom-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-026.f3",
+     "text": "Tmix stays between limits",
+     "peek": "The final equilibrium temperature always lies between the initial minimum and maximum temperatures.",
+     "level": 30,
+     "level_reason": "Logical constraint for checking problem solutions.",
+     "type": "consequence",
+     "source_quote": "Tmix always lies strictly between the initial minimum and maximum temperatures.",
+     "source_card_id": "wc-phy11-tpom-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-026"
+   ],
+   "source_quotes": [
+    "the heat lost by the warmer body is exactly equal to the heat gained by the cooler body.",
+    "An isolated system is one that allows no energy or mass exchange with its surroundings.",
+    "Tmix always lies strictly between the initial minimum and maximum temperatures."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Conservation of energy applied to heat transfer in isolated systems."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-027",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Calorimeter",
+    "level": 45,
+    "why": "A device designed to measure heat while minimizing environmental loss."
+   },
+   "level": 45,
+   "level_reason": "Practical laboratory application of thermal physics principles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-027.f1",
+     "text": "Glass wool: heat shield",
+     "peek": "Insulating materials like glass wool reduce heat transfer to the surroundings.",
+     "level": 40,
+     "level_reason": "Understanding insulation in thermal experiments.",
+     "type": "site",
+     "source_quote": "wooden jacket filled with insulating materials like glass wool to act as a heat shield.",
+     "source_card_id": "wc-phy11-tpom-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly describes the function of glass wool."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-027.f2",
+     "text": "Water equivalent = mc sc",
+     "peek": "The product of the calorimeter's mass and its specific heat is often termed water equivalent.",
+     "level": 55,
+     "level_reason": "Key term for simplifying multi-body heat equations.",
+     "type": "symbol",
+     "source_quote": "The term (mc sc) is often called the 'water equivalent'",
+     "source_card_id": "wc-phy11-tpom-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly defines the water equivalent."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-027"
+   ],
+   "source_quotes": [
+    "wooden jacket filled with insulating materials like glass wool to act as a heat shield.",
+    "The term (mc sc) is often called the 'water equivalent'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A device designed to measure heat while minimizing environmental loss."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-029",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Phase Transition",
+    "level": 20,
+    "why": "Explains how matter changes state at constant temperature by absorbing or releasing energy."
+   },
+   "level": 20,
+   "level_reason": "Foundational concept in thermal properties of matter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-029.f1",
+     "text": "Temperature remains steady",
+     "peek": "During the actual transformation, the temperature of the system remains perfectly steady despite a continuous heat suppl",
+     "level": 15,
+     "level_reason": "Basic definition of isothermal phase change.",
+     "type": "condition",
+     "source_quote": "During the actual transformation, the temperature of the system remains perfectly steady despite a continuous heat supply.",
+     "source_card_id": "wc-phy11-tpom-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct concept of phase transition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-029.f2",
+     "text": "ΔT = 0: internal state change",
+     "peek": "Energy is not used to increase kinetic energy (temperature) but to change the internal state of the material.",
+     "level": 25,
+     "level_reason": "Distinguishes between kinetic and potential internal energy.",
+     "type": "cause",
+     "source_quote": "energy is not used to increase kinetic energy (temperature) but to overcome intermolecular forces and change the internal state",
+     "source_card_id": "wc-phy11-tpom-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains internal state change with constant T."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-029.f3",
+     "text": "Graph: horizontal plateaus",
+     "peek": "In a temperature-time graph, these changes appear as horizontal plateaus.",
+     "level": 20,
+     "level_reason": "Graphical interpretation of phase changes.",
+     "type": "consequence",
+     "source_quote": "In a temperature-time graph, these changes appear as horizontal plateaus.",
+     "source_card_id": "wc-phy11-tpom-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the feature on a heating curve."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-029"
+   ],
+   "source_quotes": [
+    "During the actual transformation, the temperature of the system remains perfectly steady despite a continuous heat supply.",
+    "energy is not used to increase kinetic energy (temperature) but to overcome intermolecular forces and change the internal state",
+    "In a temperature-time graph, these changes appear as horizontal plateaus."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how matter changes state at constant temperature by absorbing or releasing energy."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-030",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Melting and Freezing",
+    "level": 15,
+    "why": "Describes the equilibrium between solid and liquid phases of a pure substance."
+   },
+   "level": 15,
+   "level_reason": "Introductory level thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-030.f1",
+     "text": "Occur at same temperature",
+     "peek": "For a pure substance, these two processes occur at the same temperature under a given pressure.",
+     "level": 15,
+     "level_reason": "Establishes the fixed point for phase equilibrium.",
+     "type": "condition",
+     "source_quote": "For a pure substance, these two processes occur at the same temperature under a given pressure.",
+     "source_card_id": "wc-phy11-tpom-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Melting and freezing happen at the same temperature."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-030.f2",
+     "text": "H₂O at 1 atm: 0 °C",
+     "peek": "For water at 1 atm, this is 0 °C.",
+     "level": 10,
+     "level_reason": "Standard reference value for ice melting.",
+     "type": "value",
+     "source_quote": "For water at 1 atm, this is 0 °C.",
+     "source_card_id": "wc-phy11-tpom-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the standard freezing/melting point of water."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-030"
+   ],
+   "source_quotes": [
+    "For a pure substance, these two processes occur at the same temperature under a given pressure.",
+    "For water at 1 atm, this is 0 °C."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the equilibrium between solid and liquid phases of a pure substance."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-033",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Boiling Point",
+    "level": 35,
+    "why": "The temperature where liquid bulk turns to vapor as vapor pressure equals external pressure."
+   },
+   "level": 35,
+   "level_reason": "Fundamental thermodynamic property.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-033.f1",
+     "text": "Boiling is a bulk phenomenon",
+     "peek": "Boiling is a bulk phenomenon: bubbles of vapour form within the liquid and rise to the surface.",
+     "level": 30,
+     "level_reason": "Distinguishes boiling from evaporation.",
+     "type": "other",
+     "source_quote": "Boiling is a bulk phenomenon: bubbles of vapour form within the liquid and rise to the surface.",
+     "source_card_id": "wc-phy11-tpom-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly distinguishes boiling from evaporation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-033.f2",
+     "text": "Water at 1 atm: 100 °C",
+     "peek": "Water at 1 atm boils at 100 °C.",
+     "level": 10,
+     "level_reason": "Standard reference value.",
+     "type": "value",
+     "source_quote": "Water at 1 atm boils at 100 °C.",
+     "source_card_id": "wc-phy11-tpom-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the standard boiling point of water."
+     }
+    }
+   ],
+   "lookalike_key": "phase_points",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-033"
+   ],
+   "source_quotes": [
+    "Boiling is a bulk phenomenon: bubbles of vapour form within the liquid and rise to the surface.",
+    "Water at 1 atm boils at 100 °C."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The temperature where liquid bulk turns to vapor as vapor pressure equals external pressure."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-035",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Q = mL",
+    "level": 25,
+    "why": "Calculates the heat required for a phase change without temperature change."
+   },
+   "level": 25,
+   "level_reason": "Essential formula for calorimetry problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-035.f1",
+     "text": "Lf: solid-liquid changes",
+     "peek": "Latent heat of fusion (Lf) applies to solid-liquid changes.",
+     "level": 20,
+     "level_reason": "Nomenclature for specific phase transitions.",
+     "type": "symbol",
+     "source_quote": "Latent heat of fusion (Lf) applies to solid-liquid changes",
+     "source_card_id": "wc-phy11-tpom-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines latent heat of fusion."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-035.f2",
+     "text": "Lv: liquid-gas changes",
+     "peek": "Latent heat of vaporization (Lv) applies to liquid-gas transitions.",
+     "level": 20,
+     "level_reason": "Nomenclature for specific phase transitions.",
+     "type": "symbol",
+     "source_quote": "latent heat of vaporization (Lv) applies to liquid-gas transitions.",
+     "source_card_id": "wc-phy11-tpom-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines latent heat of vaporization."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-035.f3",
+     "text": "Water Lf = 3.33 × 10⁵ J/kg",
+     "peek": "Given Lf = 3.33 × 10⁵ J/kg for ice.",
+     "level": 35,
+     "level_reason": "Standard constant for water fusion.",
+     "type": "value",
+     "source_quote": "Given Lf = 3.33 × 10⁵ J/kg.",
+     "source_card_id": "wc-phy11-tpom-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the standard latent heat of fusion for water."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-035"
+   ],
+   "source_quotes": [
+    "Latent heat of fusion (Lf) applies to solid-liquid changes",
+    "latent heat of vaporization (Lv) applies to liquid-gas transitions.",
+    "Given Lf = 3.33 × 10⁵ J/kg."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the heat required for a phase change without temperature change."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-037",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Lᵥ of Water",
+    "level": 40,
+    "why": "Specific energy needed to vaporize water; critical for understanding steam burns."
+   },
+   "level": 40,
+   "level_reason": "Focused value for calorimetry and safety reasoning.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-037.f1",
+     "text": "Lv >> Lf for water",
+     "peek": "this value is significantly higher than the heat of fusion because the volume expansion from liquid to gas is massive.",
+     "level": 60,
+     "level_reason": "Conceptual understanding of the magnitude of vaporization energy.",
+     "type": "consequence",
+     "source_quote": "this value is significantly higher than the heat of fusion because the volume expansion from liquid to gas is massive.",
+     "source_card_id": "wc-phy11-tpom-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct comparison of latent heats for water."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-037.f2",
+     "text": "Steam holds more energy",
+     "peek": "Steam at 100 °C carries about 5.4 times more hidden heat per kg than heating water from 0 °C to 100 °C.",
+     "level": 55,
+     "level_reason": "Practical comparison of heat content.",
+     "type": "consequence",
+     "source_quote": "Steam at 100 °C carries about 5.4 times more hidden heat per kg than what is needed to heat water from 0 °C to 100 °C.",
+     "source_card_id": "wc-phy11-tpom-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains steam has more thermal energy."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-037"
+   ],
+   "source_quotes": [
+    "this value is significantly higher than the heat of fusion because the volume expansion from liquid to gas is massive.",
+    "Steam at 100 °C carries about 5.4 times more hidden heat per kg than what is needed to heat water from 0 °C to 100 °C."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Specific energy needed to vaporize water; critical for understanding steam burns."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-041",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Triple point of water",
+    "level": 30,
+    "why": "The triple point of water is precisely defined at a temperature of 273.16 K and a very low pressure of 611.2 Pa."
+   },
+   "level": 30,
+   "level_reason": "Fundamental constant and fixed point in thermometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-041.f1",
+     "text": "T = 273.16 K",
+     "peek": "The triple point temperature of water is exactly 273.16 K (0.01 °C).",
+     "level": 20,
+     "level_reason": "Standard defined temperature value.",
+     "type": "value",
+     "source_quote": "Its temperature is exactly 0.01 °C (or 273.16 K)",
+     "source_card_id": "wc-phy11-tpom-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid property and value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-041.f2",
+     "text": "P = 611.2 Pa",
+     "peek": "The triple point of water occurs at a low pressure of 611.2 Pa (approx 0.006 atm).",
+     "level": 35,
+     "level_reason": "Specific pressure requirement for triple point equilibrium.",
+     "type": "value",
+     "source_quote": "its pressure is 611.2 Pa (approximately 0.006 atm)",
+     "source_card_id": "wc-phy11-tpom-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid property and value"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-041"
+   ],
+   "source_quotes": [
+    "Its temperature is exactly 0.01 °C (or 273.16 K)",
+    "its pressure is 611.2 Pa (approximately 0.006 atm)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The triple point of water is precisely defined at a temperature of 273.16 K and a very low pressure of 611.2 Pa."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-046",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "H = (KA(Tc − Td))/L",
+    "level": 40,
+    "why": "The rate of heat flow H is proportional to area and temperature gradient, governed by the material constant K."
+   },
+   "level": 40,
+   "level_reason": "Standard formula for quantitative heat flow problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-046.f1",
+     "text": "Unit of K: W m⁻¹ K⁻¹",
+     "peek": "The SI unit of thermal conductivity K is Watts per meter per Kelvin.",
+     "level": 25,
+     "level_reason": "Standard SI units for thermal conductivity.",
+     "type": "unit",
+     "source_quote": "The SI unit of K is W m⁻¹ K⁻¹.",
+     "source_card_id": "wc-phy11-tpom-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches unit of a variable"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-046.f2",
+     "text": "Metals: high K values",
+     "peek": "High thermal conductivity K indicates a good conductor, typically a metal.",
+     "level": 20,
+     "level_reason": "Qualitative understanding of material constants.",
+     "type": "value",
+     "source_quote": "A high K value indicates a good conductor (like silver or copper)",
+     "source_card_id": "wc-phy11-tpom-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches material property"
+     }
+    }
+   ],
+   "lookalike_key": "heat-current",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-046"
+   ],
+   "source_quotes": [
+    "The SI unit of K is W m⁻¹ K⁻¹.",
+    "A high K value indicates a good conductor (like silver or copper)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The rate of heat flow H is proportional to area and temperature gradient, governed by the material constant K."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-048",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Thermal Resistance R = L/(KA)",
+    "level": 55,
+    "why": "Thermal resistance R quantifies a material's opposition to heat flow, analogous to electrical resistance R = V/I."
+   },
+   "level": 55,
+   "level_reason": "Connects thermal physics to electrical circuit analogies for JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-048.f1",
+     "text": "Unit: K/W or °C/W",
+     "peek": "Thermal resistance is measured in Kelvin per Watt or Degrees Celsius per Watt.",
+     "level": 35,
+     "level_reason": "Units derived from ΔT/H.",
+     "type": "unit",
+     "source_quote": "The unit of thermal resistance is K/W or °C/W.",
+     "source_card_id": "wc-phy11-tpom-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-048.f2",
+     "text": "Analogy: ΔT matches V",
+     "peek": "In the thermal-electric analogy, the temperature difference ΔT corresponds to potential difference V.",
+     "level": 50,
+     "level_reason": "Defining the core mapping for circuit analogies.",
+     "type": "other",
+     "source_quote": "temperature difference ΔT corresponds to potential difference V.",
+     "source_card_id": "wc-phy11-tpom-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches electrical analogy mapping"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-048"
+   ],
+   "source_quotes": [
+    "The unit of thermal resistance is K/W or °C/W.",
+    "temperature difference ΔT corresponds to potential difference V."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Thermal resistance R quantifies a material's opposition to heat flow, analogous to electrical resistance R = V/I."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-049",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Composite Rods in Series",
+    "level": 65,
+    "why": "For rods joined end-to-end, the total thermal resistance is the sum of individual resistances; heat current is uniform."
+   },
+   "level": 65,
+   "level_reason": "Involves multi-material systems and junction temperature calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-049.f1",
+     "text": "H is constant throughout",
+     "peek": "In a series combination, the same heat current H must pass through both rods in steady state.",
+     "level": 45,
+     "level_reason": "Key constraint for series heat flow.",
+     "type": "condition",
+     "source_quote": "the same heat current H must pass through both in steady state.",
+     "source_card_id": "wc-phy11-tpom-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches series circuit rule"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-tpom-v3-050",
+      "correction": "In parallel, heat currents (H) add up; H is only constant along a series path."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-049.f2",
+     "text": "Req = R₁ + R₂",
+     "peek": "The total equivalent thermal resistance for rods in series is the sum of individual resistances.",
+     "level": 50,
+     "level_reason": "Application of series resistance rule to heat.",
+     "type": "consequence",
+     "source_quote": "equivalent thermal resistance Req = R₁ + R₂.",
+     "source_card_id": "wc-phy11-tpom-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches equivalent resistance"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-049.f3",
+     "text": "ΔT = ΔT₁ + ΔT₂",
+     "peek": "The total temperature drop is the sum of the temperature drops across each individual rod.",
+     "level": 55,
+     "level_reason": "Superposition of temperature gradients in series.",
+     "type": "consequence",
+     "source_quote": "total temperature drop ΔT is the sum of the drops across each rod",
+     "source_card_id": "wc-phy11-tpom-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches temperature drop relation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-049"
+   ],
+   "source_quotes": [
+    "the same heat current H must pass through both in steady state.",
+    "equivalent thermal resistance Req = R₁ + R₂.",
+    "total temperature drop ΔT is the sum of the drops across each rod"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For rods joined end-to-end, the total thermal resistance is the sum of individual resistances; heat current is uniform."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-050",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Thermal Rods in Parallel",
+    "level": 35,
+    "why": "Explains how multiple heat paths reduce overall resistance, common in heat sink designs."
+   },
+   "level": 35,
+   "level_reason": "Introduction to equivalent thermal resistance and parallel heat flow laws.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-050.f1",
+     "text": "Htotal = H₁ + H₂ + ... + Hn",
+     "peek": "Total heat current entering the system is the sum of currents in individual rods.",
+     "level": 25,
+     "level_reason": "Basic summation of currents in parallel branches.",
+     "type": "consequence",
+     "source_quote": "The total heat current H(total) entering the system splits among the rods such that H(total) = H₁ + H₂ + ... + Hn",
+     "source_card_id": "wc-phy11-tpom-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches parallel heat current rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-050.f2",
+     "text": "ΔT is same for each rod",
+     "peek": "Each rod experiences the same temperature difference ΔT = Thot - Tcold in a parallel arrangement.",
+     "level": 20,
+     "level_reason": "Fundamental condition for parallel configurations.",
+     "type": "condition",
+     "source_quote": "When rods are arranged in parallel, each rod experiences the same temperature difference ΔT = Thot - T(cold).",
+     "source_card_id": "wc-phy11-tpom-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches parallel temperature rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-050.f3",
+     "text": "1/(Req) = 1/R₁ + 1/R₂",
+     "peek": "The reciprocal of equivalent thermal resistance is the sum of reciprocals of individual resistances.",
+     "level": 30,
+     "level_reason": "Standard formula for parallel resistance calculation.",
+     "type": "other",
+     "source_quote": "Since H = ΔT/R, the equivalent resistance is given by 1/Req = 1/R₁ + 1/R₂.",
+     "source_card_id": "wc-phy11-tpom-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches equivalent resistance"
+     }
+    }
+   ],
+   "lookalike_key": "thermal-resistor-circuits",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-050"
+   ],
+   "source_quotes": [
+    "The total heat current H(total) entering the system splits among the rods such that H(total) = H₁ + H₂ + ... + Hn",
+    "When rods are arranged in parallel, each rod experiences the same temperature difference ΔT = Thot - T(cold).",
+    "Since H = ΔT/R, the equivalent resistance is given by 1/Req = 1/R₁ + 1/R₂."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how multiple heat paths reduce overall resistance, common in heat sink designs."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-052",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Natural Convection",
+    "level": 40,
+    "why": "Drives environmental phenomena like sea breezes and trade winds via buoyancy."
+   },
+   "level": 40,
+   "level_reason": "Applies buoyancy and density concepts to atmospheric heat transfer.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-052.f1",
+     "text": "Sea breeze: day (Sea to Land)",
+     "peek": "Cooler air moves from sea to land during the day as land heats faster.",
+     "level": 30,
+     "level_reason": "Standard illustrative example of natural convection.",
+     "type": "example",
+     "source_quote": "Sea breeze happens during the day (Sea to Land); Land breeze happens at night (Land to Sea).",
+     "source_card_id": "wc-phy11-tpom-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides specific example of concept"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-052.f2",
+     "text": "Requires gravity to occur",
+     "peek": "In zero-gravity environments, buoyancy-driven natural convection cannot happen.",
+     "level": 45,
+     "level_reason": "Critical physical constraint for the process.",
+     "type": "condition",
+     "source_quote": "Gravity is essential for natural convection to occur.",
+     "source_card_id": "wc-phy11-tpom-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches required physical condition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-052"
+   ],
+   "source_quotes": [
+    "Sea breeze happens during the day (Sea to Land); Land breeze happens at night (Land to Sea).",
+    "Gravity is essential for natural convection to occur."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Drives environmental phenomena like sea breezes and trade winds via buoyancy."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-056",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = σ e A T⁴",
+    "level": 55,
+    "why": "Calculates the total power radiated by a body based on its temperature and area."
+   },
+   "level": 55,
+   "level_reason": "Quantitative law requiring absolute temperature and specific constants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-056.f1",
+     "text": "σ = 5.67 × 10⁻⁸ W/m²·K⁴",
+     "peek": "The Stefan-Boltzmann constant value and units.",
+     "level": 40,
+     "level_reason": "Standard physical constant for radiation.",
+     "type": "value",
+     "source_quote": "constant σ is the Stefan-Boltzmann constant, valued at 5.67 × 10⁻⁸ W m⁻² K⁻⁴.",
+     "source_card_id": "wc-phy11-tpom-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the value of the constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-056.f2",
+     "text": "T must be in Kelvin",
+     "peek": "The law only works with absolute temperature; Celsius will give incorrect results.",
+     "level": 50,
+     "level_reason": "Critical unit requirement to avoid errors.",
+     "type": "condition",
+     "source_quote": "The law only works with absolute temperature (Kelvin).",
+     "source_card_id": "wc-phy11-tpom-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial unit requirement."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-tpom-v3-062",
+      "correction": "Stefan-Boltzmann requires Kelvin for T⁴; Newton's Law works with Celsius differences."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-056.f3",
+     "text": "Pnet = σ e A (T⁴ − Tₛ⁴)",
+     "peek": "Net power loss accounts for radiation absorbed from the environment at Tₛ.",
+     "level": 60,
+     "level_reason": "Advanced application for net energy exchange.",
+     "type": "other",
+     "source_quote": "it also absorbs radiation, making the net power loss Pnet = σ e A (T⁴ - Tₛ⁴).",
+     "source_card_id": "wc-phy11-tpom-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Extends formula for net power."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-056.f4",
+     "text": "If T doubles, P → 16P",
+     "peek": "Radiated power increases by the fourth power of absolute temperature.",
+     "level": 45,
+     "level_reason": "Conceptual understanding of the T⁴ dependency.",
+     "type": "consequence",
+     "source_quote": "If T doubles, the radiated power increases by 2⁴ = 16 times.",
+     "source_card_id": "wc-phy11-tpom-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a practical scaling rule."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-056"
+   ],
+   "source_quotes": [
+    "constant σ is the Stefan-Boltzmann constant, valued at 5.67 × 10⁻⁸ W m⁻² K⁻⁴.",
+    "The law only works with absolute temperature (Kelvin).",
+    "it also absorbs radiation, making the net power loss Pnet = σ e A (T⁴ - Tₛ⁴).",
+    "If T doubles, the radiated power increases by 2⁴ = 16 times."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total power radiated by a body based on its temperature and area."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-057",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Emissivity (e)",
+    "level": 45,
+    "why": "Measures radiative efficiency compared to an ideal blackbody."
+   },
+   "level": 45,
+   "level_reason": "Introduction of dimensionless material properties in radiation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-057.f1",
+     "text": "Ratio: 0 to 1",
+     "peek": "A dimensionless value where 1 is a perfect blackbody.",
+     "level": 30,
+     "level_reason": "Basic numerical range of the property.",
+     "type": "value",
+     "source_quote": "A dimensionless ratio (0 to 1) comparing how well a real surface radiates heat relative to an ideal blackbody.",
+     "source_card_id": "wc-phy11-tpom-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the valid range."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-057.f2",
+     "text": "e = 1 for blackbodies",
+     "peek": "Ideal radiators have maximum emissivity equal to 1.",
+     "level": 25,
+     "level_reason": "Standard reference point.",
+     "type": "condition",
+     "source_quote": "For a perfect blackbody, e = 1, which represents the theoretical maximum.",
+     "source_card_id": "wc-phy11-tpom-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the ideal case limit."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-057.f3",
+     "text": "Reflective = Low e",
+     "peek": "Shiny or light surfaces are poor emitters and have low emissivity values.",
+     "level": 35,
+     "level_reason": "Connects surface appearance to radiative property.",
+     "type": "consequence",
+     "source_quote": "Reflective = Low e; Dull/Dark = High e.",
+     "source_card_id": "wc-phy11-tpom-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects visual property to value."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-057"
+   ],
+   "source_quotes": [
+    "A dimensionless ratio (0 to 1) comparing how well a real surface radiates heat relative to an ideal blackbody.",
+    "For a perfect blackbody, e = 1, which represents the theoretical maximum.",
+    "Reflective = Low e; Dull/Dark = High e."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures radiative efficiency compared to an ideal blackbody."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-060",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a_λ = e_λ",
+    "level": 20,
+    "why": "Relates the ability of a body to absorb and emit radiation at thermal equilibrium."
+   },
+   "level": 20,
+   "level_reason": "Basic law of thermal radiation studied in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-060.f1",
+     "text": "At equilibrium: a = e",
+     "peek": "At thermal equilibrium, the ability of a body to absorb radiation equals its ability to emit it (a = e).",
+     "level": 15,
+     "level_reason": "Fundamental statement of Kirchhoff's Law.",
+     "type": "condition",
+     "source_quote": "At thermal equilibrium, the ability of a body to absorb radiation equals its ability to emit it (a = e).",
+     "source_card_id": "wc-phy11-tpom-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies the required physical condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-060.f2",
+     "text": "Blackbody: a = 1 and e = 1",
+     "peek": "A perfect blackbody, which absorbs all incident radiation (a = 1), is also the most efficient radiator (e = 1).",
+     "level": 25,
+     "level_reason": "Specific case for ideal absorbers/emitters.",
+     "type": "value",
+     "source_quote": "A perfect blackbody, which absorbs all incident radiation (a = 1), is also the most efficient radiator (e = 1).",
+     "source_card_id": "wc-phy11-tpom-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides values for the ideal case."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-060.f3",
+     "text": "Shiny surface: low a and e",
+     "peek": "Shiny silvered surfaces are poor absorbers and poor emitters, used in thermos flasks to retain heat.",
+     "level": 30,
+     "level_reason": "Practical application of low emissivity/absorptivity.",
+     "type": "example",
+     "source_quote": "Conversely, shiny silvered surfaces are poor absorbers and poor emitters, used in thermos flasks to retain heat.",
+     "source_card_id": "wc-phy11-tpom-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects surface appearance to properties."
+     }
+    }
+   ],
+   "lookalike_key": "radiation_laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-060"
+   ],
+   "source_quotes": [
+    "At thermal equilibrium, the ability of a body to absorb radiation equals its ability to emit it (a = e).",
+    "A perfect blackbody, which absorbs all incident radiation (a = 1), is also the most efficient radiator (e = 1).",
+    "Conversely, shiny silvered surfaces are poor absorbers and poor emitters, used in thermos flasks to retain heat."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the ability of a body to absorb and emit radiation at thermal equilibrium."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-061",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "H = KA(T_C − T_D)/L",
+    "level": 30,
+    "why": "Defines the rate of heat flow through a material via conduction."
+   },
+   "level": 30,
+   "level_reason": "Standard conduction formula and its electronic basis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-061.f1",
+     "text": "H is constant in steady state",
+     "peek": "In steady state, heat current H = KA(TC – TD)/L is constant through the material.",
+     "level": 35,
+     "level_reason": "Defines the specific condition required for the formula's standard use.",
+     "type": "condition",
+     "source_quote": "In steady state, heat current H = KA(TC – TD)/L is constant through the material.",
+     "source_card_id": "wc-phy11-tpom-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the condition for constant H."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-061.f2",
+     "text": "High K: metals (free e⁻)",
+     "peek": "Metals possess high K because of free electrons, making them ideal for the base of cooking pots.",
+     "level": 15,
+     "level_reason": "Basic physical cause of high thermal conductivity.",
+     "type": "cause",
+     "source_quote": "Metals possess high K because of free electrons, making them ideal for the base of cooking pots",
+     "source_card_id": "wc-phy11-tpom-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains physical basis of high K."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-061"
+   ],
+   "source_quotes": [
+    "In steady state, heat current H = KA(TC – TD)/L is constant through the material.",
+    "Metals possess high K because of free electrons, making them ideal for the base of cooking pots"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the rate of heat flow through a material via conduction."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-062",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Newton's Law of Cooling",
+    "level": 40,
+    "why": "Approximates heat loss rate for small temperature differences."
+   },
+   "level": 40,
+   "level_reason": "A mix of basic application and specific validity limits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-062.f1",
+     "text": "Needs small ΔT",
+     "peek": "For the law to stay accurate, the difference in temperature between the body and surroundings should be small.",
+     "level": 35,
+     "level_reason": "Crucial limitation for the linear approximation to hold.",
+     "type": "condition",
+     "source_quote": "For the law to stay accurate, the difference in temperature between the body and surroundings should be small.",
+     "source_card_id": "wc-phy11-tpom-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the required approximation condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-062.f2",
+     "text": "Fails if state changes",
+     "peek": "The law fails if the cooling involves a change of state.",
+     "level": 45,
+     "level_reason": "Common trap where phase change overrides the cooling equation.",
+     "type": "condition",
+     "source_quote": "The law fails if the cooling involves a change of state.",
+     "source_card_id": "wc-phy11-tpom-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights an important limitation."
+     }
+    }
+   ],
+   "lookalike_key": "cooling_laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-062"
+   ],
+   "source_quotes": [
+    "For the law to stay accurate, the difference in temperature between the body and surroundings should be small.",
+    "The law fails if the cooling involves a change of state."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Approximates heat loss rate for small temperature differences."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-063",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "dT/dt = −K(T − Tₛ)",
+    "level": 45,
+    "why": "Describes how fast an object's temperature drops relative to its environment."
+   },
+   "level": 45,
+   "level_reason": "Calculus-based cooling rate often tested in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-063.f1",
+     "text": "K = k/(ms)",
+     "peek": "By defining a new constant K = k/(ms), we get the cooling equation dT/dt = -K(T - Tₛ).",
+     "level": 40,
+     "level_reason": "Crucial definition distinguishing heat loss k from temp fall K.",
+     "type": "symbol",
+     "source_quote": "By defining a new constant K = k/(ms), we get the cooling equation dT/dt = -K(T - Tₛ).",
+     "source_card_id": "wc-phy11-tpom-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the cooling constant K."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-063.f2",
+     "text": "High s → smaller K",
+     "peek": "A body with a higher heat capacity (like water) will cool more slowly (smaller K).",
+     "level": 50,
+     "level_reason": "Qualitative understanding of the inverse relationship with specific heat.",
+     "type": "consequence",
+     "source_quote": "a body with a higher heat capacity (like water) will cool more slowly (smaller K)",
+     "source_card_id": "wc-phy11-tpom-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains dependence of K on specific heat."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-063.f3",
+     "text": "Unit of K: s⁻¹",
+     "peek": "If k = 2 W/K and ms = 200 J/K, then K = 0.01 s⁻¹.",
+     "level": 20,
+     "level_reason": "Dimensional consistency for the rate constant.",
+     "type": "unit",
+     "source_quote": "K = 2 / (0.5 × 400) = 0.01 s⁻¹.",
+     "source_card_id": "wc-phy11-tpom-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the SI unit for the constant."
+     }
+    }
+   ],
+   "lookalike_key": "cooling_laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-063"
+   ],
+   "source_quotes": [
+    "By defining a new constant K = k/(ms), we get the cooling equation dT/dt = -K(T - Tₛ).",
+    "a body with a higher heat capacity (like water) will cool more slowly (smaller K)",
+    "K = 2 / (0.5 × 400) = 0.01 s⁻¹."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how fast an object's temperature drops relative to its environment."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-064",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T(t) = Ts + (T₀ − Ts)e^(−Kt)",
+    "level": 60,
+    "why": "Calculates the temperature of a cooling body at any specific time t."
+   },
+   "level": 60,
+   "level_reason": "Advanced integrated form used for time-based cooling problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-064.f1",
+     "text": "ln(T − Tₛ) vs t is linear",
+     "peek": "A plot of ln(T - Tₛ) against time yields a straight line with a negative slope equal to -K.",
+     "level": 55,
+     "level_reason": "Essential laboratory and graphical verification method.",
+     "type": "consequence",
+     "source_quote": "A plot of ln(T - Tₛ) against time yields a straight line with a negative slope equal to -K.",
+     "source_card_id": "wc-phy11-tpom-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how to linearize the exponential relation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-064.f2",
+     "text": "Decay is faster initially",
+     "peek": "The decay is faster initially when the temperature gradient is steep.",
+     "level": 30,
+     "level_reason": "Describes the qualitative behavior of the exponential curve.",
+     "type": "consequence",
+     "source_quote": "The decay is faster initially when the temperature gradient is steep.",
+     "source_card_id": "wc-phy11-tpom-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the nature of the exponential decay curve."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-064.f3",
+     "text": "t_half = ln2/K",
+     "peek": "In one 'half-life' of cooling (t = ln2/K), the temperature difference ΔT drops by exactly 50%.",
+     "level": 60,
+     "level_reason": "Shortcut for calculating time intervals in cooling problems.",
+     "type": "value",
+     "source_quote": "In one 'half-life' of cooling (t = ln2/K), the temperature difference ΔT drops by exactly 50%.",
+     "source_card_id": "wc-phy11-tpom-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the half-life expression for the decay."
+     }
+    }
+   ],
+   "lookalike_key": "cooling_laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-064"
+   ],
+   "source_quotes": [
+    "A plot of ln(T - Tₛ) against time yields a straight line with a negative slope equal to -K.",
+    "The decay is faster initially when the temperature gradient is steep.",
+    "In one 'half-life' of cooling (t = ln2/K), the temperature difference ΔT drops by exactly 50%."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the temperature of a cooling body at any specific time t."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-066",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Heat",
+    "level": 30,
+    "why": "The transient form of energy moving between systems due to temperature differences."
+   },
+   "level": 30,
+   "level_reason": "Fundamental concept of energy transfer in physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-066.f1",
+     "text": "Is energy in transit",
+     "peek": "Heat is energy specifically in the process of being transferred.",
+     "level": 10,
+     "level_reason": "Basic definition of heat in thermodynamics.",
+     "type": "other",
+     "source_quote": "Heat is not something a body 'contains' at rest; it is energy specifically in the process of being transferred.",
+     "source_card_id": "wc-phy11-tpom-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the fundamental definition of heat."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-066.f2",
+     "text": "SI unit: Joule",
+     "peek": "The SI unit for this transferred energy is the Joule (J).",
+     "level": 5,
+     "level_reason": "Basic unit knowledge.",
+     "type": "unit",
+     "source_quote": "The SI unit for this transferred energy is the Joule (J).",
+     "source_card_id": "wc-phy11-tpom-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the standard unit."
+     }
+    }
+   ],
+   "lookalike_key": "thermal_energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-066"
+   ],
+   "source_quotes": [
+    "Heat is not something a body 'contains' at rest; it is energy specifically in the process of being transferred.",
+    "The SI unit for this transferred energy is the Joule (J)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The transient form of energy moving between systems due to temperature differences."
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-067",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Thermal equilibrium",
+    "level": 15,
+    "why": "The state where two systems have the same temperature and no net heat flow."
+   },
+   "level": 15,
+   "level_reason": "Basic requirement for zeroth law and heat exchange.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-067.f1",
+     "text": "T₁ = T₂ implies Q_net = 0",
+     "peek": "At this point, net heat exchange becomes zero, and the systems are in thermal equilibrium.",
+     "level": 15,
+     "level_reason": "Primary condition for thermal equilibrium.",
+     "type": "condition",
+     "source_quote": "At this point, net heat exchange becomes zero, and the systems are in thermal equilibrium.",
+     "source_card_id": "wc-phy11-tpom-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the mathematical condition of the equilibrium."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-tpom-v3-067.f2",
+     "text": "Flow: High T → Low T",
+     "peek": "Energy migrates from the body at a higher temperature to the body at a lower temperature.",
+     "level": 10,
+     "level_reason": "Spontaneous direction of heat flow.",
+     "type": "consequence",
+     "source_quote": "Energy migrates from the body at a higher temperature to the body at a lower temperature.",
+     "source_card_id": "wc-phy11-tpom-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the mechanism to reach thermal equilibrium."
+     }
+    }
+   ],
+   "lookalike_key": "thermal_energy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-tpom-v3-067"
+   ],
+   "source_quotes": [
+    "At this point, net heat exchange becomes zero, and the systems are in thermal equilibrium.",
+    "Energy migrates from the body at a higher temperature to the body at a lower temperature."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The state where two systems have the same temperature and no net heat flow."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-05d59d793a53",
+  "at": "2026-12-21T05:36:28.580999+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 28,
+  "imported": 28,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+    "set_count": 28,
+    "content_ceiling": 65,
+    "content_hash": "sha256:b0decef2e8441ffe95ab082c1d4f6af74be3e6a45d076b40d68f6a25f265a7d7"
+   }
+  ],
+  "status": "ok"
+ }
+}

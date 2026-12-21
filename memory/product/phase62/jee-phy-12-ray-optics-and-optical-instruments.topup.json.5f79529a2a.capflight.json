@@ -1,0 +1,215 @@
+{
+"specs": {
+"The refractive index n21 equals sin[(A + Dm)/2] divided by sin(A/2).": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": null,
+"caption": "Minimum deviation in a 60 degree prism"
+},
+"Variables i, r′, and r denote angles of incidence, reflection, and refraction respectively.": {
+"family": "refraction",
+"kind": "snell",
+"n1": 1.0,
+"n2": 1.5,
+"i": 45,
+"caption": "Angles of incidence and refraction at an interface"
+},
+"Snell’s law implies an upper limit for sin i when n_refracting / n_incident < 1.": {
+"family": "refraction",
+"kind": "tir",
+"n1": 1.5,
+"n2": 1.0,
+"i": 41.8,
+"caption": "The upper limit of refraction (grazing ray)"
+},
+"The critical angle for a pair of media is defined by sin ic = n21.": {
+"family": "refraction",
+"kind": "tir",
+"n1": 1.5,
+"n2": 1.0,
+"i": 41.8,
+"caption": "Ray at the critical angle for glass-air interface"
+},
+"Light incident on an optical fibre end emerges after multiple internal reflections along the core.": {
+"family": "refraction",
+"kind": "tir",
+"n1": 1.5,
+"n2": 1.0,
+"i": 60,
+"caption": "Total internal reflection in an optical fibre core"
+},
+"For near-normal viewing, apparent depth h1 equals real depth h2 divided by refractive index n.": {
+"family": "refraction",
+"kind": "depth",
+"n": 1.33,
+"depth": 12,
+"caption": "Apparent depth of an object in water (n=1.33)"
+},
+"Visible light consists of electromagnetic radiation with wavelengths from 400 nm to 750 nm.": {
+"family": "graph",
+"x": {
+"label": "λ (nm)",
+"min": 300,
+"max": 850
+},
+"y": {
+"label": "Intensity",
+"min": 0,
+"max": 1.2
+},
+"shade": {
+"fn": "1",
+"from": 400,
+"to": 750,
+"label": "Visible"
+},
+"caption": "Wavelength range of the visible spectrum"
+},
+"A convex mirror (R=2m) sees a 5m/s jogger at u=-39m moving at 1/280 m/s.": {
+"family": "graph",
+"x": {
+"label": "u (m)",
+"min": 0,
+"max": 45
+},
+"y": {
+"label": "v_i (m/s)",
+"min": 0,
+"max": 0.01
+},
+"points": [
+{
+"x": 39,
+"y": 0.00357,
+"label": "1/280"
+}
+],
+"caption": "Image speed of a jogger at 39m from a convex mirror"
+},
+"At u = -29m, -19m, -9m, convex mirror image speeds are 1/150, 1/60, 1/10 m/s.": {
+"family": "graph",
+"x": {
+"label": "u (m)",
+"min": 0,
+"max": 35
+},
+"y": {
+"label": "v_i (m/s)",
+"min": 0,
+"max": 0.12
+},
+"points": [
+{
+"x": 29,
+"y": 0.0067,
+"label": "1/150"
+},
+{
+"x": 19,
+"y": 0.0167,
+"label": "1/60"
+},
+{
+"x": 9,
+"y": 0.1,
+"label": "1/10"
+}
+],
+"caption": "Image speeds at u=29m, 19m, and 9m"
+},
+"In a convex mirror, the image speed increases significantly as the object moves closer.": {
+"family": "graph",
+"x": {
+"label": "u (m)",
+"min": 0,
+"max": 40
+},
+"y": {
+"label": "v_i (m/s)",
+"min": 0,
+"max": 0.6
+},
+"curves": [
+{
+"fn": "5/(x+1)**2",
+"label": "v_i"
+}
+],
+"caption": "Rapid increase in image speed as u decreases (convex)"
+}
+},
+"report": {
+"template_planned": 22,
+"spec_written": 14,
+"code_ok": 11,
+"judged_ok": 10,
+"ideas": 53,
+"template_coverage_after": 0.189
+},
+"why": {
+"The principal axis of a mirror joins the pole and the centre of curvature.": "Shows a concave mirror instead of principal axis definition."
+},
+"figplan": {
+"A convex lens with f = 5 cm achieves a magnification of six (D = 25 cm).": "scope",
+"Large diameter lenses are necessary to make the tube length (L) of a microscope large.": "photo:compound microscope",
+"Stars separated by 1' appear 1.67° apart through a telescope with m = 100.": "concept",
+"Resolving power is the ability to distinctly observe two objects in nearly the same direction.": "concept",
+"The 40-inch diameter lens objective is housed at Yerkes Observatory in Wisconsin, USA.": "photo:Yerkes telescope",
+"A mirror of equivalent optical quality weighs significantly less than a glass lens.": "photo:telescope mirror",
+"Large telescopes, like the Mt. Palomar instrument, feature a 200-inch (5.08 m) diameter mirror.": "photo:Hale telescope",
+"In the Mt. Palomar telescope, the observer sits in a small cage near the focus.": "concept",
+"The Cassegrain design provides the advantage of a large focal length within a short telescope.": "concept",
+"The largest optical telescope in India is located in Kavalur, Tamil Nadu.": "photo:Vainu Bappu Observatory",
+"The Kavalur telescope is a 2.34 m diameter reflecting telescope using the Cassegrain design.": "photo:Vainu Bappu telescope",
+"The Indian Institute of Astrophysics, Bangalore, operates the reflecting telescope at Kavalur.": "concept",
+"The Keck telescopes in Hawaii, USA, are the largest reflecting telescopes in the world.": "photo:Keck Observatory",
+"The refractive index n21 equals sin[(A + Dm)/2] divided by sin(A/2).": "prism",
+"A glass lens (n = 1.47) disappears when immersed in glycerine of equal refractive index.": "photo:lens in glycerine",
+"The standard refractive index for an air-glass interface is taken as 1.5.": "concept",
+"In Figure 9.20, the final image of the three-lens system is 30 cm right of lens 3.": "concept",
+"The law of reflection for spherical surfaces is governed by the equation ∠i = ∠r′.": "concept",
+"Variables i, r′, and r denote angles of incidence, reflection, and refraction respectively.": "refraction",
+"In a Cassegrain telescope, light reflected from the secondary mirror passes through the objective hole.": "concept",
+"Snell’s law implies an upper limit for sin i when n_refracting / n_incident < 1.": "refraction",
+"The critical angle for a pair of media is defined by sin ic = n21.": "refraction",
+"The refractive index of medium 1 relative to medium 2 is n12 = 1/sin ic.": "refraction",
+"The refractive index of dense flint glass is approximately 1.62.": "concept",
+"The light beam path can be demonstrated using a laser pointer in turbid, milky water.": "photo:laser in turbid water",
+"Decorative lamps use fine plastic optical fibres to create bright dots at the tips.": "photo:fiber optic lamp",
+"Optical fibre fabrication requires materials with extremely low light absorption over long distances.": "concept",
+"Total internal reflection occurs in totally reflecting prisms and natural phenomena like mirages.": "photo:mirage",
+"Light incident on an optical fibre end emerges after multiple internal reflections along the core.": "refraction",
+"The refractive index n21 is not a constant; it depends on the wavelength of light.": "concept",
+"The reciprocal relationship between indices of two media is n12 = 1 / n21.": "concept",
+"For three media, the refractive index n32 equals the product n31 × n12.": "concept",
+"For near-normal viewing, apparent depth h1 equals real depth h2 divided by refractive index n.": "refraction",
+"The human retina is sensitive only to a narrow range of the electromagnetic spectrum.": "photo:human retina",
+"Visible light consists of electromagnetic radiation with wavelengths from 400 nm to 750 nm.": "graph",
+"Light propagates in a straight line at an enormous speed.": "concept",
+"The vacuum speed of light is precisely c = 2.99792458 × 10^8 m s–1.": "concept",
+"For calculation purposes, the speed of light c is approximated as 3 × 10^8 m s–1.": "concept",
+"The speed of light in a vacuum is the highest speed attainable in nature.": "concept",
+"Light travels in straight lines because its wavelength is tiny compared to ordinary objects.": "concept",
+"A ray is the straight-line path light travels between two points.": "concept",
+"The optical centre is defined as the geometric centre of a spherical lens.": "concept",
+"The principal axis of a mirror joins the pole and the centre of curvature.": "concept",
+"In lenses, the principal axis joins the optical centre and the principal focus.": "optics",
+"In paraxial ray derivations, angle MCP is θ while angle MFP is 2θ.": "concept",
+"An infinite number of rays emanate from every source point in all directions.": "concept",
+"Point A' is the image of A if all rays from A pass through A' after reflection.": "optics",
+"For paraxial rays, segment MP is approximated as a straight line perpendicular to CP.": "concept",
+"Triangles A'B'F and MPF are similar in concave mirror ray diagrams.": "concept",
+"By sign convention, B'P = -v, FP = -f, and BP = -u in Figure 9.5.": "concept",
+"Mirror and magnification formulas apply to all reflection cases for concave and convex mirrors.": "concept",
+"Covering the lower half of a mirror with opaque material does not remove image parts.": "photo:half-covered mirror",
+"Reducing the reflecting surface area by half reduces the image intensity by half.": "concept",
+"A mobile phone lying along the principal axis of a concave mirror produces a distorted image.": "photo:distorted phone image",
+"Parts on a plane perpendicular to the axis at C produce images of the same size.": "concept",
+"For R=15cm and u=-10cm, a concave mirror forms a real image at v=-30cm (m=-3).": "concept",
+"For R=15cm and u=-5cm, a concave mirror forms a virtual image at v=15cm (m=3).": "imagerays",
+"A convex mirror (R=2m) sees a 5m/s jogger at u=-39m moving at 1/280 m/s.": "graph",
+"At u = -29m, -19m, -9m, convex mirror image speeds are 1/150, 1/60, 1/10 m/s.": "graph",
+"In a convex mirror, the image speed increases significantly as the object moves closer.": "graph"
+}
+}

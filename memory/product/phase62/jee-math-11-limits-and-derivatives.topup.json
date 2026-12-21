@@ -1,0 +1,438 @@
+{
+ "plan": {
+  "s04": [
+   "For f(x) = 2x² + 3x – 5, the derivatives satisfy f′(0) + 3f′(–1) = 0",
+   "The derivative of f(x) = (x + 1) / x, simplified as 1 + 1/x, is -1/x²"
+  ],
+  "s03": [
+   "Theorem 5(ii) states the fundamental trigonometric limit: lim x→0 ((1 - cos x) / x) = 0",
+   "The function (sin x / x) is squeezed between cos x and the constant function 1"
+  ],
+  "s02": [
+   "For the function g(x) = |x|, x ≠ 0, the limit lim x→0 g(x) equals 0",
+   "For f(x) = 1 (x ≤ 0) and f(x) = 2 (x > 0), the limit at 0 fails",
+   "For f(x) = (x²+x)/x (x≠1) and f(x)=0 (x=1), the limit as x approaches 1 is 3",
+   "When g(a)=h(a)=0, functions are expressed as (x-a)^k g1(x) and (x-a)^l h1(x) for limit evaluation",
+   "If g(a)=h(a)=0: limit of g/h is 0 if k > l, else not defined if k < l"
+  ],
+  "s01": [
+   "In Table 12.2, the average velocity v for interval ending at t=2 with t1=0 is 9.8",
+   "In Fig 12.1, the distance C1B1 = s1 – s0 corresponds to the time interval h1 = AC1"
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s04",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s03",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 3
+  },
+  {
+   "sub": "s01",
+   "ideas": 2,
+   "cards": 1
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Derivative of f(x) = (x + 1) / x using Quotient Rule",
+   "why": [
+    "core 128 words",
+    "core 128 words (90-120)"
+   ]
+  },
+  {
+   "title": "The Limit of g(x) = |x| at x = 0 is Zero",
+   "why": [
+    "core 126 words",
+    "gist 162 chars",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Intuitive Derivative: Instantaneous Velocity",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Limits of Rational Functions: The 0/0 Case",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: L'Hôpital's rule formula is Class XII material, not found in NCERT XI section 12.3."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "core 128 words",
+  "core 128 words (90-120)",
+  "core 126 words",
+  "gist 162 chars",
+  "core 126 words (90-120)",
+  "formula is not an equation",
+  "core 131 words",
+  "core 131 words (90-120)"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 7,
+  "agreed": 6,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Limits of Rational Functions: The 0/0 Case",
+    "issues": [
+     "fact: L'Hôpital's rule in the formula box belongs to NCERT Class XII, not XI Section 12.3."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner is right: L'Hôpital's rule is Class XII material, so the NCERT citation is a fact error.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: L'Hôpital's rule formula is Class XII material, not found in NCERT XI section 12.3."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 0
+ },
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Derivative of f(x) = 2x² + 3x – 5 at a Point",
+   "key": "kit/61f8570e518fc8e1.webp",
+   "pass": false,
+   "why": "Diagram shows a cubic function instead of the quadratic function 2x\\u00b2 + 3x - 5.",
+   "round": 1
+  },
+  {
+   "title": "The Limit of (1 - cos x) / x as x → 0",
+   "key": "kit/9826446a8333be76.webp",
+   "pass": false,
+   "why": "The card states the limit is 0, but the diagram incorrectly shows the limit as 1.",
+   "round": 1
+  },
+  {
+   "title": "The Sandwich Theorem for sin x / x",
+   "key": "kit/87bfd88ed85aefbe.webp",
+   "pass": false,
+   "why": "Diagram shows a standard sine wave instead of the sandwich theorem curves cos x, 1, and sin x / x.",
+   "round": 1
+  },
+  {
+   "title": "Non-existence of Limits: Jump Discontinuity",
+   "key": "kit/1f70231a3d9a80d4.webp",
+   "pass": false,
+   "why": "Diagram shows differentiability at x=1 instead of the card's jump discontinuity at x=0.",
+   "round": 1
+  },
+  {
+   "title": "Limits at a Point: Left and Right Hand Limits",
+   "key": "kit/c799f6e824ca619a.webp",
+   "pass": true,
+   "why": "Accurately depicts the example with equal LHL and RHL and a hole at x=0.",
+   "round": 1
+  },
+  {
+   "title": "Instantaneous Velocity as a Limit of Average Velocity",
+   "key": "kit/7969e1bccf02fb0f.webp",
+   "pass": false,
+   "why": "The diagram contains incorrect calculus text about f(1) and limits instead of the card's physics example.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 6,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 6
+ },
+ "photos": [
+  [
+   "Derivative of f(x) = 2x² + 3x – 5 at a Point",
+   "Derivatives. Connecting point a with a point just beyond all",
+   "OpenStax"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 5,
+ "import": {
+  "checked": 6,
+  "imported": 6,
+  "added": 6,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math11-lad-v3-198",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-limits-and-derivatives",
+   "subtopic_id": "jee-math-11-limits-and-derivatives-s04",
+   "title": "Derivative of f(x) = 2x² + 3x – 5 at a Point",
+   "gist": "The derivative f'(a) measures the instantaneous rate of change of f(x) at x = a. For f(x) = 2x² + 3x – 5, f'(-1) = -1 and f'(0) = 3.",
+   "core": "The derivative at a point is defined as the limit of the ratio [f(a+h) - f(a)]/h as h approaches zero. This limit, denoted as f'(a), represents the slope of the tangent to the curve at that specific point. For a quadratic function like f(x) = 2x² + 3x – 5, the derivative results in a linear function. At x = -1, evaluating the limit shows the function is decreasing (negative slope), while at x = 0, it is increasing (positive slope). These values satisfy algebraic relationships like f'(0) + 3f'(-1) = 0. The derivative exists at a point only if the left-hand and right-hand limits of the difference quotient are equal.",
+   "formula": "f'(a) = \\lim_{h \\to 0} \\frac{f(a+h)-f(a)}{h}",
+   "example": "For f(x)=2x²+3x-5, f'(x)=4x+3. At x=-1, f'(-1)=4(-1)+3=-1. At x=0, f'(0)=4(0)+3=3. Testing the condition: f'(0)+3f'(-1) = 3 + 3(-1) = 0. \nCheck: units for f'(x) are [f]/[x], e.g., m/s if f is m and x is s.",
+   "shortcut": "Use the power rule: d/dx(xⁿ) = nxⁿ⁻¹. For 2x² + 3x - 5, the derivative is 2(2x) + 3(1) - 0 = 4x + 3. Then simply plug in the desired x-value.",
+   "insight": "The derivative transforms a position-like function into a velocity-like function. f'(-1) = -1 means the function value is dropping at that instant.",
+   "trap": "Mistaking the function value f(a) for the derivative value f'(a). f(-1) = -6, but the rate of change f'(-1) is -1.",
+   "ncert": "NCERT Mathematics XI, 12.5 Derivatives",
+   "figure": {
+    "key": "limits-and-d/a6ac0f8406a4703e.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, Precalculus 2E · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, Precalculus 2E",
+    "source_url": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m49455/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-lad-v3-199",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-limits-and-derivatives",
+   "subtopic_id": "jee-math-11-limits-and-derivatives-s03",
+   "title": "The Limit of (1 - cos x) / x as x → 0",
+   "gist": "As x approaches zero, the ratio of (1 - cos x) to x tends to 0, a vital result derived from trigonometric identities.",
+   "core": "This fundamental trigonometric limit is evaluated by using the identity 1 - cos x = 2 sin²(x/2). Substituting this into the expression gives the limit of [2 sin²(x/2)] / x. By rewriting the denominator to match the sine's argument, we get the limit of [sin(x/2) / (x/2)] multiplied by sin(x/2). Since lim θ→0 (sin θ / θ) = 1 and lim x→0 sin(x/2) = 0, the product is 1 × 0 = 0. This result implies that near zero, the function (1 - cos x) vanishes much faster than the linear function x. It is a key step in proving the derivative of the cosine function.",
+   "formula": "\\lim_{x\\to 0} \\frac{1 - \\cos x}{x} = 0",
+   "example": "Evaluate L = lim x→0 [(1 - cos 4x) / x]. Let θ = 4x. As x→0, θ→0. L = lim θ→0 [4(1 - cos θ) / θ]. Using the standard limit, L = 4 × 0 = 0. Check: Since 1-cos(x) ≈ x²/2 near 0, the ratio is ≈ x/2, which vanishes.",
+   "shortcut": "Whenever you see (1 - cos x) in a limit as x → 0, remember it behaves like x²/2, making the ratio with x go to zero.",
+   "insight": "On a unit circle, 1 - cos x is the horizontal distance from the point to the vertical tangent. This 'gap' closes quadratically, faster than the arc length x.",
+   "trap": "Confusing this with (sin x / x) and assuming the limit is 1. Always check if the numerator is (1 - cos x) or sin x.",
+   "ncert": "NCERT Mathematics XI, 12.4 Limits of Trigonometric Functions",
+   "figure": {
+    "key": "kit/82155f35f43f652d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Limit of / x as x → 0",
+      "limx→ 0 (1 - cos x)/x = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-lad-v3-200",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-limits-and-derivatives",
+   "subtopic_id": "jee-math-11-limits-and-derivatives-s03",
+   "title": "The Sandwich Theorem for sin x / x",
+   "gist": "The function (sin x / x) is squeezed between cos x and 1 for x near 0, proving its limit is exactly 1.",
+   "core": "Geometrically, for a unit circle with angle x in radians (0 < x < π/2), the area of ΔOAC < area of sector OAC < area of ΔOAB leads to the inequality sin x < x < tan x. Dividing by sin x gives 1 < x/sin x < 1/cos x. Taking reciprocals, we find cos x < (sin x / x) < 1. This inequality also holds for negative x because both cos x and (sin x / x) are even functions. As x approaches 0, the outer functions cos x and 1 both approach 1. By the Sandwich Theorem, the middle function (sin x / x) is forced to have the same limit, 1.",
+   "formula": "\\cos x < \\frac{\\sin x}{x} < 1",
+   "example": "Evaluate lim x→0 [sin(5x) / (2x)]. Multiply and divide by 5/2 to get (5/2) × lim x→0 [sin(5x) / (5x)]. Since the argument 5x → 0, the limit is (5/2) × 1 = 2.5. Check: For very small x, sin(5x) ≈ 5x, so 5x/2x = 2.5.",
+   "shortcut": "In limits as x → 0, the function sin x can be replaced by its argument x, provided x is in radians.",
+   "insight": "The Sandwich Theorem (or Squeeze Theorem) works like two police officers (cos x and 1) escorting a prisoner (sin x / x) to the same cell (the limit 1).",
+   "trap": "Applying this limit when x is in degrees. The theorem sin x / x → 1 is strictly valid only when x is measured in radians.",
+   "ncert": "NCERT Mathematics XI, 12.4 Limits of Trigonometric Functions",
+   "figure": {
+    "key": "kit/dc0b133467b966b7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Sandwich Theorem for sin x / x",
+      "cos x < (sin x)/x < 1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-lad-v3-201",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-limits-and-derivatives",
+   "subtopic_id": "jee-math-11-limits-and-derivatives-s02",
+   "title": "Non-existence of Limits: Jump Discontinuity",
+   "gist": "A limit exists only if the Left-Hand Limit (LHL) and Right-Hand Limit (RHL) are equal. If they differ at a point, the limit at that point does not exist.",
+   "core": "The limit of a function f(x) at x = a is defined only when the function approaches the same value from both sides of a. The Left-Hand Limit, denoted lim x→a⁻ f(x), is the value f(x) approaches for x < a. The Right-Hand Limit, lim x→a⁺ f(x), is the value approached for x > a. In the case of a piecewise function like f(x) = 1 for x ≤ 0 and f(x) = 2 for x > 0, the LHL at 0 is 1, while the RHL is 2. Because 1 ≠ 2, the function does not settle on a single expected value. Therefore, the limit at x = 0 does not exist, even if the function is defined there.",
+   "example": "For f(x) = {1 if x ≤ 0; 2 if x > 0}. At x = -0.0001, f(x) = 1. At x = 0.0001, f(x) = 2. The difference between these values is 1, which does not vanish as x gets closer to 0. Thus, the limit fails. Check: The gap of 1 unit shows a jump discontinuity.",
+   "shortcut": "Check LHL and RHL separately for piecewise functions. If LHL ≠ RHL, the limit does not exist (DNE).",
+   "insight": "Imagine two people driving toward a bridge from opposite sides. If the bridge is broken and the two sides don't meet at the same height, they can't agree on a single location.",
+   "trap": "Assuming the limit is the value where the 'dot' is (f(0)=1). The limit depends on both sides, not just the defined point.",
+   "ncert": "NCERT Mathematics XI, 12.3 Limits",
+   "figure": {
+    "key": "kit/c535dca841b3b07d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Non-existence of Limits: Jump Discontinuity",
+      "the limit at x = 0 does not exist"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-lad-v3-202",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-limits-and-derivatives",
+   "subtopic_id": "jee-math-11-limits-and-derivatives-s02",
+   "title": "Limits at a Point: Left and Right Hand Limits",
+   "gist": "A limit L exists at x=a if and only if both the left-hand and right-hand limits exist and are equal to L.",
+   "core": "The limit of a function f(x) as x approaches a is the value the function 'should' assume based on nearby values. We examine two paths: approaching a from the left (x < a) gives the Left Hand Limit (LHL), and from the right (x > a) gives the Right Hand Limit (RHL). For the limit to exist, the LHL and RHL must coincide. In many polynomials, the limit is simply f(a). However, in piecewise or rational functions where h(a)=0, the function's value at a might be different from the limit or even undefined. If the LHL and RHL differ, the limit at that point does not exist.",
+   "formula": "\\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = L",
+   "example": "Let f(x) = (x² + x)/x for x ≠ 0 and f(0) = 0. To find the limit at x → 0, simplify f(x) = x(x+1)/x = x+1. LHL: as x → 0⁻, x+1 → 1. RHL: as x → 0⁺, x+1 → 1. Both equal 1, so limx → 0 f(x) = 1. Note: f(0) = 0, so the limit is not the function value. Check: unitless limit value.",
+   "shortcut": "For a limit to exist, the graph must not have a 'jump' at that point. A 'hole' is fine, but the two sides must point to the same y-value.",
+   "insight": "Think of a limit as the meeting point of two paths. If the paths from left and right meet at the same height, the limit exists, even if the floor is missing at the point.",
+   "trap": "Assuming the limit at a point is always equal to the function's value f(a). They can be different or f(a) might not exist.",
+   "ncert": "NCERT Mathematics XI, 12.3 Limits",
+   "figure": {
+    "key": "kit/ac295a87e44094cb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Limits at a Point: Left and Right Hand Limits",
+      "limx→ a⁻ f(x) = limx→ a⁺ f(x) = L",
+      "the limit at that point does not exist"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math11-lad-v3-203",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-11-limits-and-derivatives",
+   "subtopic_id": "jee-math-11-limits-and-derivatives-s01",
+   "title": "Instantaneous Velocity as a Limit of Average Velocity",
+   "gist": "Velocity at a moment is the limit of average velocity as the time interval Δt approaches zero.",
+   "core": "When a body falls from a cliff, its distance s = 4.9t² depends on time t. Average velocity between t₁ and t₂ is the ratio of change in distance to change in time. To find the exact velocity at t = 2 s, we calculate average velocities over shrinking intervals. As the interval ending or starting at t = 2 becomes infinitesimally small (Δt → 0), these average values converge to a single numerical value called the instantaneous velocity. This process is the intuitive foundation of the derivative. Geometrically, this limit represents the slope of the tangent to the s-t curve at that specific point. The derivative fails if the function has a sharp break or discontinuity at the point.",
+   "formula": "v = \\lim_{\\Delta t \\to 0} \\frac{\\Delta s}{\\Delta t}",
+   "example": "For s = 4.9t², average velocity between t=1.99 and t=2 is [4.9(2)² - 4.9(1.99)²] / (2 - 1.99) = [19.6 - 19.40449] / 0.01 = 0.19551 / 0.01 = 19.551 m/s. Between t=2 and t=2.01, v = [4.9(2.01)² - 19.6] / 0.01 = 19.649 m/s. The true velocity at t=2 is the limit, 19.6 m/s.\nCheck: m/s unit matches velocity.",
+   "shortcut": "Instantaneous velocity is the derivative ds/dt. For s = kt², v = 2kt. Here v = 2(4.9)(2) = 19.6 m/s.",
+   "insight": "Think of a car's speedometer. It doesn't show your average speed over the last hour, but the 'limit' of your motion at that exact microsecond.",
+   "trap": "Confusing average velocity (over a gap) with instantaneous velocity (at a point). Always check if the time interval Δt is specified.",
+   "ncert": "NCERT Mathematics XI, 12.2 Intuitive Idea of Derivatives",
+   "figure": {
+    "key": "kit/74c558fc26076fa5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Instantaneous Velocity as a Limit of Average Velocity",
+      "v = limΔ t → 0 (Δ s)/(Δ t)"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math11-lad-v3-198": {
+   "family": "photo"
+  },
+  "wc-math11-lad-v3-199": {
+   "family": "flow",
+   "steps": [
+    "The Limit of / x as x → 0",
+    "limx→ 0 (1 - cos x)/x = 0"
+   ]
+  },
+  "wc-math11-lad-v3-200": {
+   "family": "flow",
+   "steps": [
+    "The Sandwich Theorem for sin x / x",
+    "cos x < (sin x)/x < 1"
+   ]
+  },
+  "wc-math11-lad-v3-201": {
+   "family": "flow",
+   "steps": [
+    "Non-existence of Limits: Jump Discontinuity",
+    "the limit at x = 0 does not exist"
+   ]
+  },
+  "wc-math11-lad-v3-202": {
+   "family": "flow",
+   "steps": [
+    "Limits at a Point: Left and Right Hand Limits",
+    "limx→ a⁻ f(x) = limx→ a⁺ f(x) = L",
+    "the limit at that point does not exist"
+   ]
+  },
+  "wc-math11-lad-v3-203": {
+   "family": "flow",
+   "steps": [
+    "Instantaneous Velocity as a Limit of Average Velocity",
+    "v = limΔ t → 0 (Δ s)/(Δ t)"
+   ]
+  }
+ }
+}

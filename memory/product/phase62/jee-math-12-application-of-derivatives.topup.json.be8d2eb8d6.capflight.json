@@ -1,0 +1,164 @@
+{
+"specs": {
+"Apache helicopter flight path is described by the curve $f(x) = x^2 + 7$.": {
+"family": "fplot",
+"f": "x**2 + 7",
+"x": [
+-5,
+5
+],
+"caption": "Apache helicopter flight path: f(x) = x^2 + 7"
+},
+"Fig 6.7 illustrates function graphs reaching maximum and minimum values at specific points.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+-3,
+0
+],
+"caption": "Graph showing local maximum and minimum points"
+},
+"Fig 6.8 displays the upward parabola graph of $f(x) = x^2$.": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-3,
+3
+],
+"caption": "Upward parabola: f(x) = x^2"
+},
+"Fig 6.9 shows the V-shaped graph of the absolute value function $f(x) = |x|$.": {
+"family": "fplot",
+"f": "abs(x)",
+"x": [
+-5,
+5
+],
+"caption": "Absolute value function V-shaped graph: f(x) = |x|"
+},
+"For $f(x) = x^3$, $f'(0) = 0$ but $x=0$ is not an extremum.": {
+"family": "extrema",
+"coeffs": [
+1,
+0,
+0,
+0
+],
+"caption": "Point of inflection for f(x) = x^3 at x = 0"
+},
+"At $x = -2$, $f''(-2) = 72 > 0$, indicating a local minimum $f(-2) = -20$.": {
+"family": "extrema",
+"coeffs": [
+1,
+42,
+156,
+132
+],
+"caption": "Local minimum at x = -2 with f''(-2) = 72"
+},
+"Shortest distance from $(0, c)$ to parabola $y = x^2$ for $1/2 \\le c \\le 5$.": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-3,
+3
+],
+"caption": "Distance from (0, c) to parabola y = x^2"
+},
+"Analyze $f(x) = 12x^{4/3} - 6x^{1/3}$ on the closed interval $[-1, 1]$.": {
+"family": "fplot",
+"f": "12*x**(4/3) - 6*x**(1/3)",
+"x": [
+-1,
+1
+],
+"caption": "Graph of f(x) = 12x^(4/3) - 6x^(1/3) on [-1, 1]"
+},
+"Example 29 curve $y = x^2 + 7$ models a helicopter's path.": {
+"family": "fplot",
+"f": "x**2 + 7",
+"x": [
+-5,
+5
+],
+"caption": "Parabola y = x^2 + 7 modeling helicopter path"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 13,
+"code_ok": 13,
+"judged_ok": 9,
+"ideas": 45,
+"template_coverage_after": 0.2
+},
+"why": {
+"Since $S''(15/2) = 4 > 0$, the sum of squares has a local minima.": "Shows a generic downward line instead of sum of squares minimum.",
+"$S'(x) = 4x - 40$; setting $S'(x) = 0$ yields the critical point $x = 10$.": "Shows a generic downward line instead of S'(x) function.",
+"$S''(10) = 4 > 0$, confirming $x = 10$ is the point of local minima.": "Shows a generic downward line instead of local minimum confirmation.",
+"Absolute extrema are found by checking points $x \\in \\{1, 2, 3, 5\\}$.": "Shows a parabola with local max instead of absolute extrema check points."
+},
+"figplan": {
+"Profit function for orange trees per acre is $P(x) = ax + bx^2$.": "concept",
+"Path of a ball from a 60m building is $h(x) = 60 + x - \\frac{82x^2}{60}$.": "concept",
+"Apache helicopter flight path is described by the curve $f(x) = x^2 + 7$.": "fplot",
+"Fig 6.7 illustrates function graphs reaching maximum and minimum values at specific points.": "extrema",
+"The function $f(x) = x^2$ for $x \\in \\mathbb{R}$ has no maximum value.": "fplot",
+"Fig 6.8 displays the upward parabola graph of $f(x) = x^2$.": "fplot",
+"Fig 6.9 shows the V-shaped graph of the absolute value function $f(x) = |x|$.": "fplot",
+"Function $f(x) = x$ on $(0, 1)$ has no maximum or minimum values.": "fplot",
+"For $f(x) = x^3$, $f'(0) = 0$ but $x=0$ is not an extremum.": "extrema",
+"Function $f(x) = x^3 - 3x + 3$ has critical points at $x = 1, -1$.": "extrema",
+"Function $f(x) = 3x^4 + 4x^3 - 12x^2 + 12$ has critical points $0, 1, -2$.": "extrema",
+"At $x = -2$, $f''(-2) = 72 > 0$, indicating a local minimum $f(-2) = -20$.": "extrema",
+"Problem setup: The sum of two positive numbers is given as 15.": "concept",
+"For the sum of squares problem, $S'(x) = 4x - 30$ and $S''(x) = 4$.": "extrema",
+"Since $S''(15/2) = 4 > 0$, the sum of squares has a local minima.": "concept",
+"Shortest distance from $(0, c)$ to parabola $y = x^2$ for $1/2 \\le c \\le 5$.": "fplot",
+"The derivative for parabola distance optimization is $D'(k) = 1 + 2(k - c)$.": "extrema",
+"Shortest distance from $(0, c)$ to $y = x^2$ is $\\sqrt{4c - 1}/2$.": "concept",
+"Two vertical poles $AP$ and $BQ$ are positioned at points $A$ and $B$.": "photo:vertical poles",
+"Poles $AP$ and $BQ$ are $16$m and $22$m high; $AB = 20$m.": "concept",
+"Distance $AR = x$ implies $RB = 20 - x$ for point $R$ on $AB$.": "concept",
+"Sum of squared distances is $S(x) = RP^2 + RQ^2 = 2x^2 - 40x + 1140$.": "concept",
+"$S'(x) = 4x - 40$; setting $S'(x) = 0$ yields the critical point $x = 10$.": "concept",
+"$S''(10) = 4 > 0$, confirming $x = 10$ is the point of local minima.": "concept",
+"A trapezium has three equal sides, each measuring 10 cm.": "concept",
+"The height of the trapezium is given by $h = \\sqrt{100 - x^2}$.": "concept",
+"Trapezium area function is $A(x) = (x + 10)\\sqrt{100 - x^2}$.": "concept",
+"Setting $A'(x) = 0$ gives $x = 5$ as the optimal base extension.": "concept",
+"The maximum area for the three-side-equal trapezium is $75\\sqrt{3}$ cm$^2$.": "concept",
+"Max CSA cylinder inscribed in a cone has half the cone's radius.": "concept",
+"Curved surface area of the inscribed cylinder is $S(x) = \\frac{2\\pi x h(r-x)}{r}$.": "concept",
+"Derivative $S'(x) = 0$ confirms the optimal radius $x = r/2$.": "concept",
+"Fig 6.16 depicts poles $AP$ and $BQ$ with point $R$ on $AB$.": "concept",
+"Fig 6.17 illustrates a trapezium with parallel sides and altitude segments $DP, CQ$.": "concept",
+"Evaluate $f(x) = 2x^3 - 15x^2 + 36x + 1$ on the interval $[1, 5]$.": "concept",
+"Derivative $f'(x) = 6x^2 - 30x + 36$ factors into $6(x - 3)(x - 2)$.": "concept",
+"Critical points for $f(x) = 2x^3 - 15x^2 + 36x + 1$ are $x=2, 3$.": "extrema",
+"Absolute extrema are found by checking points $x \\in \\{1, 2, 3, 5\\}$.": "concept",
+"Calculated values: $f(1)=24$, $f(2)=29$, $f(3)=28$, and $f(5)=56$.": "concept",
+"Analyze $f(x) = 12x^{4/3} - 6x^{1/3}$ on the closed interval $[-1, 1]$.": "fplot",
+"The derivative for Example 28 is $f'(x) = \\frac{16x - 2}{3x^{2/3}}$.": "concept",
+"Solving $f'(x) = 0$ gives the critical point $x = 1/8$.": "concept",
+"The derivative $f'(x) = \\frac{16x-2}{3x^{2/3}}$ is not defined at $x = 0$.": "extrema",
+"Critical and end values: $f(-1)=18, f(0)=0, f(1/8)=-9/4, f(1)=6$.": "concept",
+"Example 29 curve $y = x^2 + 7$ models a helicopter's path.": "fplot",
+"A soldier is stationed at $(3, 7)$ to target the helicopter.": "concept",
+"Distance-squared derivative is $f'(x) = 2(x - 1)(2x^2 + 2x + 3)$.": "concept",
+"$f'(x) = 0$ yields $x = 1$; the quadratic factor has no real roots.": "concept",
+"The minimum distance between the soldier and the helicopter is $\\sqrt{5}$.": "concept",
+"Problem start: A square tin sheet has side length 18 cm.": "photo:tin sheet",
+"Problem start: A rectangular tin sheet measures 45 cm by 24 cm.": "photo:tin sheet",
+"Max cone volume inscribed in a sphere is $8/27$ of sphere's volume.": "concept",
+"Semi-vertical angle for max cone volume with fixed surface area: $\\sin^{-1}(1/3)$.": "concept",
+"The point on $x^2 = 2y$ nearest to $(0, 5)$ is $(2\\sqrt{2}, 4)$.": "concept",
+"Minimum value of $\\frac{x^2 - x + 1}{x^2 + x + 1}$ for all real $x$ is $1/3$.": "concept",
+"Maximum value of $[x(x - 1) + 1]^{1/3}$ on $0 \\le x \\le 1$ is 1.": "fplot",
+"A car starts from point $P$ at $t=0$ and stops at $Q$.": "photo:car",
+"Car position is modeled by $x = t^2(2 - t/3)$ for time $t$.": "concept",
+"The total distance between points $P$ and $Q$ is $32/3$ metres.": "concept",
+"The semi-vertical angle $\\alpha$ for a specific water tank is $\\tan^{-1}(0.5)$.": "concept"
+}
+}

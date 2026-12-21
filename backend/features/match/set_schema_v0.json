@@ -1,0 +1,218 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "match-set-v0",
+ "title": "Match content set v0 (Phase 90 pilot)",
+ "type": "object",
+ "required": [
+  "set_id",
+  "chapter_id",
+  "subject",
+  "exams",
+  "kind",
+  "anchor",
+  "fact_pool",
+  "level",
+  "source_quotes",
+  "status"
+ ],
+ "properties": {
+  "set_id": {
+   "type": "string",
+   "pattern": "^m[dq3]-"
+  },
+  "chapter_id": {
+   "type": "string"
+  },
+  "subject": {
+   "type": "string"
+  },
+  "exams": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "kind": {
+   "enum": [
+    "formula",
+    "concept",
+    "process",
+    "structure",
+    "question",
+    "value"
+   ]
+  },
+  "anchor": {
+   "type": "object",
+   "required": [
+    "text",
+    "level"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "level": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 140
+    }
+   }
+  },
+  "level": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 100
+  },
+  "level_reason": {
+   "type": "string"
+  },
+  "fact_pool": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 10,
+   "items": {
+    "type": "object",
+    "required": [
+     "fact_id",
+     "text",
+     "level",
+     "type",
+     "source_quote"
+    ],
+    "properties": {
+     "fact_id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "peek": {
+      "type": "string",
+      "maxLength": 120
+     },
+     "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "level_reason": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "unit",
+       "dimension",
+       "symbol",
+       "condition",
+       "consequence",
+       "example",
+       "value",
+       "site",
+       "product",
+       "cause",
+       "answer",
+       "other"
+      ]
+     },
+     "trap": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "required": [
+       "anchor_set_id",
+       "correction"
+      ],
+      "properties": {
+       "anchor_set_id": {
+        "type": "string"
+       },
+       "correction": {
+        "type": "string",
+        "maxLength": 100
+       }
+      }
+     },
+     "source_quote": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "lookalike_key": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "source_card_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source_question_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source_quotes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "status": {
+   "const": "pilot"
+  },
+  "version": {
+   "const": 0
+  },
+  "learned_line": {
+   "type": "string",
+   "maxLength": 200,
+   "description": "served by the API: the line a completed set teaches (set's own, else anchor.why, else question → answer)"
+  },
+  "trap_key": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "deliberate trap pairing (owner decision B): sets sharing it are verified confusable-but-distinct; seated together from L31 and a fact pushed into the other anchor is a trap. lookalike_key alone always keeps sets apart."
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "question"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "fact_pool": {
+      "maxItems": 1
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "fact_pool": {
+      "minItems": 2
+     }
+    }
+   }
+  }
+ ]
+}

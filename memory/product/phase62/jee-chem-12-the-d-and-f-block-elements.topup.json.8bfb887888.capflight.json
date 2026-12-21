@@ -1,0 +1,144 @@
+{
+"specs": {
+"Converting Fe2+ to Fe3+ involves a d6 to d5 electronic transition.": {
+"family": "boxes",
+"Z": 26,
+"ion": "Fe²⁺",
+"caption": "Fe2+ ion (3d6) transitioning to Fe3+ (3d5)"
+},
+"Eu2+ possesses a stable f7 electronic configuration, which accounts for its formation.": {
+"family": "boxes",
+"Z": 63,
+"ion": "Eu²⁺",
+"caption": "Eu2+ ion with stable half-filled 4f7 configuration"
+},
+"Lutetium (Lu, 71) has configuration 4f14 5d1 6s2; its Lu3+ ion is 4f14.": {
+"family": "boxes",
+"Z": 71,
+"ion": "Lu³⁺",
+"caption": "Lu3+ ion with stable full 4f14 configuration"
+},
+"Ionic radii versus atomic number graph includes Ln3+, Ce4+, Pr4+, Tb4+, Yb2+, Tm2+, Sm2+, Eu2+.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number (Z)",
+"min": 57,
+"max": 72
+},
+"y": {
+"label": "Ionic Radius (pm)",
+"min": 80,
+"max": 130
+},
+"curves": [
+{
+"fn": "106 - 1.25*(x-57)",
+"label": "Ln3+"
+}
+],
+"points": [
+{
+"x": 58,
+"y": 87,
+"label": "Ce4+"
+},
+{
+"x": 63,
+"y": 117,
+"label": "Eu2+"
+},
+{
+"x": 70,
+"y": 102,
+"label": "Yb2+"
+}
+],
+"caption": "Ionic radii of lanthanoids and their various ions"
+},
+"The Mn2+ and Fe3+ transition metal ions both possess a d5 electronic configuration.": {
+"family": "boxes",
+"Z": 25,
+"ion": "Mn²⁺",
+"caption": "Stable d5 electronic configuration of Mn2+ and Fe3+"
+},
+"Mn2+ (3d5) has 5 unpaired electrons, 5.92 calculated BM, 5.96 observed BM.": {
+"family": "magmoment",
+"ion": "Mn²⁺",
+"d": 5,
+"caption": "Magnetic moment of Mn2+ (3d5, n=5, μ=5.92 BM)"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 8,
+"code_ok": 7,
+"judged_ok": 6,
+"ideas": 25,
+"template_coverage_after": 0.24
+},
+"why": {
+"Figure 4.5 radii order: V4+, V3+, Mn2+, Fe3+, Co2+, Ni2+, Cu2+.": "Ionic radii order and bar heights are completely incorrect."
+},
+"figplan": {
+"The standard electrode potential (E°) for the Mn2+/Mn couple is -1.2V.": "graph",
+"The standard electrode potential (E°) for the Fe2+/Fe couple is -0.4V.": "graph",
+"Converting Fe2+ to Fe3+ involves a d6 to d5 electronic transition.": "boxes",
+"The spin-only magnetic moment of the complex K4[Mn(CN)6] is 2.2 BM.": "magmoment",
+"The spin-only magnetic moment of the complex [Fe(H2O)6]2+ is 5.3 BM.": "magmoment",
+"The spin-only magnetic moment of the complex K2[MnCl4] is 5.9 BM.": "magmoment",
+"The standard electrode potential (E°) for the Ce4+/Ce3+ couple is +1.74 V.": "concept",
+"Eu2+ possesses a stable f7 electronic configuration, which accounts for its formation.": "boxes",
+"Lutetium (Lu, 71) has configuration 4f14 5d1 6s2; its Lu3+ ion is 4f14.": "boxes",
+"Acidic manganese(VI) disproportionates: 3 MnO4 2– + 4 H+ → 2 MnO4 – + MnO2 + 2H2O.": "concept",
+"Reacting with water, Mn2O7 yields HMnO4; CrO3 yields H2CrO4 and H2Cr2O7.": "concept",
+"Chromite ore fusion: 4 FeCr2O4 + 8 Na2CO3 + 7 O2 → 8 Na2CrO4 + 2 Fe2O3 + 8 CO2.": "photo:chromite fusion",
+"Ionic radii versus atomic number graph includes Ln3+, Ce4+, Pr4+, Tb4+, Yb2+, Tm2+, Sm2+, Eu2+.": "graph",
+"Niobium (Nb) metal adopts a body-centred cubic (bcc) lattice structure.": "photo:niobium metal",
+"Molybdenum (Mo) metal adopts a body-centred cubic (bcc) lattice structure.": "photo:molybdenum metal",
+"Technetium (Tc) metal adopts a hexagonal close-packed (hcp) lattice structure.": "photo:technetium sample",
+"Ruthenium (Ru) metal adopts a hexagonal close-packed (hcp) lattice structure.": "photo:ruthenium metal",
+"Rhodium (Rh) metal adopts a cubic close-packed (ccp) lattice structure.": "photo:rhodium metal",
+"Palladium (Pd) metal adopts a cubic close-packed (ccp) lattice structure.": "photo:palladium metal",
+"Silver (Ag) metal adopts a cubic close-packed (ccp) lattice structure.": "photo:silver coins",
+"Lanthanum (La) metal adopts a hexagonal close-packed (hcp) lattice structure.": "photo:lanthanum metal",
+"Tantalum (Ta) metal adopts a body-centred cubic (bcc) lattice structure.": "photo:tantalum metal",
+"Tungsten (W) metal adopts a body-centred cubic (bcc) lattice structure.": "photo:tungsten filament",
+"Rhenium (Re) metal adopts a hexagonal close-packed (hcp) lattice structure.": "photo:rhenium metal",
+"Osmium (Os) metal adopts a hexagonal close-packed (hcp) lattice structure.": "photo:osmium metal",
+"Iridium (Ir) metal adopts a cubic close-packed (ccp) lattice structure.": "photo:iridium metal",
+"Platinum (Pt) metal adopts a cubic close-packed (ccp) lattice structure.": "photo:platinum ring",
+"Gold (Au) metal adopts a cubic close-packed (ccp) lattice structure.": "photo:gold bar",
+"Iron (Fe): Density is 7.8 g cm-3; Enthalpy of atomisation is 416 kJ mol-1.": "graph",
+"Nickel (Ni): Density is 8.9 g cm-3; Enthalpy of atomisation is 430 kJ mol-1.": "graph",
+"Copper (Cu): Density is 8.9 g cm-3; Enthalpy of atomisation is 339 kJ mol-1.": "graph",
+"The Mn2+ and Fe3+ transition metal ions both possess a d5 electronic configuration.": "boxes",
+"Transition metal fluorides of low oxidation states are unstable, such as VX2 (X=Cl, Br, I).": "concept",
+"Stable halides of titanium and vanadium include TiX2-4 and VX2-5 (X=F-I).": "concept",
+"Stable halides of chromium include CrF5, CrF6, and CrX2-4 (X=F-I).": "concept",
+"Oxidizing power increases in the following series: VO2+ < Cr2O7 2- < MnO4-.": "concept",
+"Observed and calculated E° (M2+ → M) values for 3d elements follow Figure 4.4 trends.": "concept",
+"Reaction: 2 Cr2+(aq) + 2 H+(aq) → 2 Cr3+(aq) + H2(g).": "concept",
+"Ferromagnetic substances exhibit very strong attraction when placed in a magnetic field.": "concept",
+"Ferromagnetism represents an extreme, collective form of paramagnetic behavior.": "concept",
+"Orbital angular momentum is effectively quenched for the first series transition metals.": "concept",
+"Mn2+ (3d5) has 5 unpaired electrons, 5.92 calculated BM, 5.96 observed BM.": "magmoment",
+"Fe2+ (3d6) has 4 unpaired electrons, 4.90 calculated BM, 5.3–5.5 observed BM.": "magmoment",
+"Co2+ (3d7) has 3 unpaired electrons, 3.87 calculated BM, 4.4–5.2 observed BM.": "magmoment",
+"Ni2+ (3d8) has 2 unpaired electrons, 2.84 calculated BM, 2.9–3.4 observed BM.": "magmoment",
+"Cu2+ (3d9) has 1 unpaired electron, 1.73 calculated BM, 1.8–2.2 observed BM.": "magmoment",
+"Zn2+ (3d10) has 0 unpaired electrons and a calculated magnetic moment of 0 BM.": "magmoment",
+"Sc3+ (3d0) and Ti4+ (3d0) ions are colourless due to lack of d-electrons.": "concept",
+"The Ti3+ (3d1) transition metal ion typically appears purple in solution.": "photo:purple solution",
+"The V3+ (3d2) transition metal ion typically appears green in solution.": "photo:green solution",
+"The V2+ (3d3) and Cr3+ (3d3) transition metal ions appear violet.": "photo:violet solution",
+"Mn3+ (3d4) appears violet; Cr2+ (3d4) appears blue in solution.": "concept",
+"Mn2+ (3d5) is pink; Fe3+ (3d5) is yellow in transition metal complexes.": "concept",
+"Fe2+ (3d6) is green; Co3+ (3d6) appears blue in solution.": "concept",
+"The Co2+ (3d7) transition metal ion typically appears pink in solution.": "photo:pink solution",
+"The Ni2+ (3d8) transition metal ion typically appears green in solution.": "photo:green solution",
+"The Cu2+ (3d9) transition metal ion typically appears blue in solution.": "photo:blue solution",
+"The Zn2+ (3d10) ion is colourless due to its completely filled d-subshell.": "concept",
+"Figure 4.5 radii order: V4+, V3+, Mn2+, Fe3+, Co2+, Ni2+, Cu2+.": "concept",
+"Examples of complexes include [Fe(CN)6]3–, [Fe(CN)6]4–, [Cu(NH3)4]2+, and [PtCl4]2–.": "concept"
+}
+}

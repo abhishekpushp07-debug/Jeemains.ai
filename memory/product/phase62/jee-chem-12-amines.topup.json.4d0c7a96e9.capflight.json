@@ -1,0 +1,298 @@
+{
+"specs": {
+"Benzonitrile (C6H5CN) undergoes acid-catalyzed hydrolysis (H2O/H+) to form compound B: benzoic acid (C6H5COOH).": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)C#N"
+],
+"products": [
+"C1=CC=C(C=C1)C(=O)O"
+],
+"conditions": "H2O/H+",
+"caption": "Acid-catalyzed hydrolysis of benzonitrile"
+},
+"Propanenitrile (CH3CH2CN) reduction by LiAlH4 yields compound B: propan-1-amine (CH3CH2CH2NH2).": {
+"family": "scheme",
+"reactants": [
+"CCC#N"
+],
+"products": [
+"CCCN"
+],
+"conditions": "LiAlH4",
+"caption": "Reduction of propanenitrile by LiAlH4"
+},
+"Heating benzenediazonium chloride (C6H5N2Cl) in aqueous acid (H2O/H+) yields compound C: phenol (C6H5OH).": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)[N+]#N.[Cl-]"
+],
+"products": [
+"C1=CC=C(C=C1)O"
+],
+"conditions": "H2O/H+, heat",
+"caption": "Hydrolysis of benzenediazonium chloride to phenol"
+},
+"Ethanoic acid (CH3COOH) reacted with ammonia (NH3) and heated gives compound A: acetamide (CH3CONH2).": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"N"
+],
+"products": [
+"CC(N)=O"
+],
+"conditions": "heat",
+"caption": "Synthesis of acetamide from ethanoic acid"
+},
+"Benzenediazonium chloride (C6H5N2Cl) is reduced by H3PO2 and H2O to produce benzene (C6H6).": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)[N+]#N.[Cl-]",
+"P(=O)O"
+],
+"products": [
+"C1=CC=C(C=C1)"
+],
+"conditions": "H3PO2, H2O",
+"caption": "Reduction of benzenediazonium chloride to benzene"
+},
+"C6H5N2Cl reacts with C2H5OH yielding benzene (C6H6), ethanal (CH3CHO), HCl, and N2.": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)[N+]#N.[Cl-]",
+"CCO"
+],
+"products": [
+"C1=CC=C(C=C1)",
+"CC=O"
+],
+"conditions": "C2H5OH",
+"caption": "Reduction of benzenediazonium chloride by ethanol"
+},
+"Reduction of ethyl cyanide (CH3CH2CN) using LiAlH4 produces the primary amine B: propan-1-amine (CH3CH2CH2NH2).": {
+"family": "scheme",
+"reactants": [
+"CCC#N"
+],
+"products": [
+"CCCN"
+],
+"conditions": "LiAlH4",
+"caption": "Reduction of ethyl cyanide to propan-1-amine"
+},
+"Reaction of benzenediazonium chloride (C6H5N2Cl) with warm H2O/H+ forms compound C: phenol (C6H5OH).": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)[N+]#N.[Cl-]"
+],
+"products": [
+"C1=CC=C(C=C1)O"
+],
+"conditions": "warm H2O/H+",
+"caption": "Phenol formation from benzenediazonium chloride"
+},
+"Ammonolysis followed by heating of ethanoic acid (CH3COOH) produces compound A: ethanamide (CH3CONH2).": {
+"family": "scheme",
+"reactants": [
+"CC(=O)O",
+"N"
+],
+"products": [
+"CC(N)=O"
+],
+"conditions": "heat",
+"caption": "Ammonolysis and heating of ethanoic acid"
+},
+"The pKb value of N-ethylethanamine (diethylamine) in the aqueous phase is 3.00.": {
+"family": "graph",
+"x": {
+"label": "Amine",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "pKb",
+"min": 0,
+"max": 5
+},
+"bars": [
+{
+"x": 1,
+"y": 3.0,
+"label": "(C2H5)2NH"
+}
+],
+"caption": "pKb value of N-ethylethanamine in aqueous phase"
+},
+"Benzene can be converted to N,N-dimethylaniline; propanamine is a primary amine containing three carbons.": {
+"family": "skeletal",
+"smiles": "CN(C)C1=CC=CC=C1",
+"name": "N,N-dimethylaniline",
+"caption": "Structure of N,N-dimethylaniline"
+},
+"The electronegativity difference between nitrogen and hydrogen atoms makes amines chemically reactive.": {
+"family": "inductive",
+"group": "NH2",
+"effect": "-I",
+"caption": "Inductive effect of the amino group"
+},
+"Conversion of chloroethane (CH3–CH2–Cl) into propan-1-amine (CH3–CH2–CH2–NH2) involves intermediate nitrile formation.": {
+"family": "scheme",
+"reactants": [
+"CCCl"
+],
+"products": [
+"CCCN"
+],
+"conditions": "1. KCN, 2. LiAlH4",
+"caption": "Synthesis of propan-1-amine from chloroethane"
+},
+"Conversion of benzyl chloride (C6H5–CH2–Cl) into 2-phenylethanamine (C6H5–CH2–CH2–NH2) increases the chain length.": {
+"family": "scheme",
+"reactants": [
+"C1=CC=C(C=C1)CCl"
+],
+"products": [
+"C1=CC=C(C=C1)CCN"
+],
+"conditions": "1. KCN, 2. LiAlH4",
+"caption": "Synthesis of 2-phenylethanamine from benzyl chloride"
+},
+"Benzenamine (C6H5NH2), commonly called aniline, is the simplest example of an arylamine.": {
+"family": "skeletal",
+"smiles": "C1=CC=C(C=C1)N",
+"name": "benzenamine",
+"caption": "Structure of benzenamine (aniline)"
+},
+"CH3–CH2–CH2–NH2: The common name is n-propylamine; the IUPAC name is propan-1-amine.": {
+"family": "skeletal",
+"smiles": "CCCN",
+"name": "propan-1-amine",
+"caption": "Structure of propan-1-amine"
+},
+"The IUPAC name for trimethylamine, a tertiary amine, is N,N-dimethylmethanamine.": {
+"family": "skeletal",
+"smiles": "CN(C)C",
+"name": "N,N-dimethylmethanamine",
+"caption": "Structure of N,N-dimethylmethanamine"
+},
+"Aniline (C6H5NH2) represents the simplest structure among the arylamine class of compounds.": {
+"family": "skeletal",
+"smiles": "C1=CC=C(C=C1)N",
+"name": "aniline",
+"caption": "Simplest arylamine: Aniline"
+},
+"Structure CH3–CH2–CH2–NH2 is n-propylamine (common name) and propan-1-amine (IUPAC name).": {
+"family": "skeletal",
+"smiles": "CCCN",
+"name": "propan-1-amine",
+"caption": "Structure of n-propylamine"
+},
+"Trimethylamine is systematically named as N,N-dimethylmethanamine in the IUPAC system.": {
+"family": "skeletal",
+"smiles": "CN(C)C",
+"name": "N,N-dimethylmethanamine",
+"caption": "IUPAC structure of trimethylamine"
+},
+"Prop-2-en-1-amine is the IUPAC designation for the unsaturated amine commonly called allylamine.": {
+"family": "skeletal",
+"smiles": "C=CCN",
+"name": "prop-2-en-1-amine",
+"caption": "Structure of allylamine"
+},
+"o-Toluidine is the common name for the substituted arylamine 2-methylaniline.": {
+"family": "skeletal",
+"smiles": "CC1=CC=CC=C1N",
+"name": "2-methylaniline",
+"caption": "Structure of o-toluidine"
+},
+"Ammonolysis reaction mechanism involves the displacement of a halide ion by an amino group.": {
+"family": "scheme",
+"reactants": [
+"CCCl",
+"N"
+],
+"products": [
+"CN",
+"[Cl-]"
+],
+"conditions": "Nucleophilic substitution",
+"caption": "Mechanism of ammonolysis"
+}
+},
+"report": {
+"template_planned": 37,
+"spec_written": 36,
+"code_ok": 32,
+"judged_ok": 23,
+"ideas": 45,
+"template_coverage_after": 0.511
+},
+"why": {
+"Ammonolysis is the nucleophilic substitution of alkyl halides using an ethanolic solution of ammonia.": "Garbled product formula NH2+ Cl- instead of primary amine.",
+"During ammonolysis, a halogen atom of an alkyl halide is replaced by an amino (–NH2) group.": "Garbled product formula NH2+ Cl- instead of primary amine."
+},
+"figplan": {
+"Propanamide (CH3CH2CONH2) reacts with NaOH and Br2 via Hoffmann degradation to form compound C: ethanamine (CH3CH2NH2).": "concept",
+"Benzonitrile (C6H5CN) undergoes acid-catalyzed hydrolysis (H2O/H+) to form compound B: benzoic acid (C6H5COOH).": "scheme",
+"Benzoic acid (C6H5COOH) reacts with ammonia (NH3) followed by heating to produce compound C: benzamide (C6H5CONH2).": "scheme",
+"Propanenitrile (CH3CH2CN) reduction by LiAlH4 yields compound B: propan-1-amine (CH3CH2CH2NH2).": "scheme",
+"Propan-1-amine (CH3CH2CH2NH2) reacts with HNO2 at 0°C to form compound C: propan-1-ol (CH3CH2CH2OH).": "scheme",
+"Heating benzenediazonium chloride (C6H5N2Cl) in aqueous acid (H2O/H+) yields compound C: phenol (C6H5OH).": "scheme",
+"Ethanoic acid (CH3COOH) reacted with ammonia (NH3) and heated gives compound A: acetamide (CH3CONH2).": "scheme",
+"Methanamine (CH3NH2) reacts with NaNO2/HCl to yield compound C: methanol (CH3OH).": "scheme",
+"Benzenediazonium chloride (C6H5N2Cl) is reduced by H3PO2 and H2O to produce benzene (C6H6).": "scheme",
+"C6H5N2Cl reacts with C2H5OH yielding benzene (C6H6), ethanal (CH3CHO), HCl, and N2.": "scheme",
+"Aqueous basicity order: C6H5NH2 < NH3 < C6H5CH2NH2 < C2H5NH2 < (C2H5)2NH and C6H5NH2 < C2H5NH2 < (C2H5)3N < (C2H5)2NH.": "concept",
+"Aqueous basicity order: C6H5NH2 < C6H5CH2NH2 < (CH3)3N < CH3NH2 < (CH3)2NH.": "basicity",
+"Hofmann bromamide degradation of propanamide (CH3CH2CONH2) with NaOH/Br2 yields compound C: ethanamine (CH3CH2NH2).": "concept",
+"Complete hydrolysis of benzonitrile (C6H5CN) with H2O/H+ produces compound B: benzoic acid (C6H5COOH).": "concept",
+"Heating benzoic acid (C6H5COOH) with ammonia (NH3) produces the primary amide compound C: benzamide (C6H5CONH2).": "scheme",
+"Reduction of ethyl cyanide (CH3CH2CN) using LiAlH4 produces the primary amine B: propan-1-amine (CH3CH2CH2NH2).": "scheme",
+"Reaction of propan-1-amine (CH3CH2CH2NH2) with HNO2 at 273 K forms compound C: propan-1-ol (CH3CH2CH2OH).": "concept",
+"Reaction of benzenediazonium chloride (C6H5N2Cl) with warm H2O/H+ forms compound C: phenol (C6H5OH).": "scheme",
+"Ammonolysis followed by heating of ethanoic acid (CH3COOH) produces compound A: ethanamide (CH3CONH2).": "scheme",
+"Aliphatic primary amine methanamine (CH3NH2) reacts with NaNO2/HCl yielding compound C: methanol (CH3OH).": "concept",
+"Mild reduction of benzenediazonium chloride (C6H5N2Cl) using hypophospherous acid produces benzene (C6H6).": "concept",
+"Ethanol reduces C6H5N2Cl to yield benzene (C6H6), ethanal (CH3CHO), HCl, and N2.": "concept",
+"Relative aqueous basicities: C6H5NH2 < NH3 < C6H5CH2NH2 < C2H5NH2 < (C2H5)2NH and C6H5NH2 < C2H5NH2 < (C2H5)3N < (C2H5)2NH.": "concept",
+"Relative aqueous basicities (methyl series): C6H5NH2 < C6H5CH2NH2 < (CH3)3N < CH3NH2 < (CH3)2NH.": "basicity",
+"Benzenediazonium chloride exhibits low stability and decomposes easily when in the dry state.": "concept",
+"The pKb value of N-ethylethanamine (diethylamine) in the aqueous phase is 3.00.": "graph",
+"The pKb value of benzenamine (aniline) in the aqueous phase is 9.38.": "graph",
+"The pKb value of ammonia (NH3) in the aqueous phase is 4.75.": "graph",
+"In the general formula ArN2+X- for diazonium salts, X- includes Cl-, Br-, HSO4-, or BF4-.": "concept",
+"Benzene can be converted to N,N-dimethylaniline; propanamine is a primary amine containing three carbons.": "skeletal",
+"n-Butylamine (n-C4H9NH2) has a molar mass of 73 and a boiling point of 350.8 K.": "concept",
+"Isopentane (C2H5CH(CH3)2) has a molar mass of 72 and a boiling point of 300.8 K.": "concept",
+"The electronegativity difference between nitrogen and hydrogen atoms makes amines chemically reactive.": "inductive",
+"Conversion of chloroethane (CH3–CH2–Cl) into propan-1-amine (CH3–CH2–CH2–NH2) involves intermediate nitrile formation.": "scheme",
+"Conversion of benzyl chloride (C6H5–CH2–Cl) into 2-phenylethanamine (C6H5–CH2–CH2–NH2) increases the chain length.": "scheme",
+"Aniline and other arylamines are naturally colourless but acquire colour during storage.": "photo:aniline in bottle",
+"Arylamines undergo atmospheric oxidation during storage, which causes them to become coloured.": "concept",
+"For amines and alcohols, the electronegativities are 3.0 for nitrogen and 3.5 for oxygen.": "concept",
+"Amines show solubility in various organic solvents, specifically alcohol, ether, and benzene.": "concept",
+"Benzenamine (C6H5NH2), commonly called aniline, is the simplest example of an arylamine.": "skeletal",
+"CH3–CH2–CH2–NH2: The common name is n-propylamine; the IUPAC name is propan-1-amine.": "skeletal",
+"The IUPAC name for the secondary alkyl group amine Isopropylamine is propan-2-amine.": "skeletal",
+"The IUPAC name for trimethylamine, a tertiary amine, is N,N-dimethylmethanamine.": "skeletal",
+"The IUPAC name for N,N-diethylbutylamine is N,N-diethylbutan-1-amine.": "skeletal",
+"The IUPAC name of allylamine (CH2=CH-CH2-NH2) is prop-2-en-1-amine.": "skeletal",
+"The common name o-toluidine corresponds to the IUPAC name 2-methylaniline.": "skeletal",
+"Ammonolysis is the nucleophilic substitution of alkyl halides using an ethanolic solution of ammonia.": "concept",
+"During ammonolysis, a halogen atom of an alkyl halide is replaced by an amino (–NH2) group.": "concept",
+"To prevent the escape of ammonia, the ammonolysis reaction is carried out in a sealed tube.": "photo:sealed glass tube",
+"The ammonolysis of alkyl halides is conducted at a temperature of 373 K.": "concept",
+"Aniline (C6H5NH2) represents the simplest structure among the arylamine class of compounds.": "skeletal",
+"Structure CH3–CH2–CH2–NH2 is n-propylamine (common name) and propan-1-amine (IUPAC name).": "skeletal",
+"Prop-2-yl amine, known as isopropylamine, has the IUPAC name propan-2-amine.": "skeletal",
+"Trimethylamine is systematically named as N,N-dimethylmethanamine in the IUPAC system.": "skeletal",
+"N,N-Diethylbutylamine is systematically named as N,N-diethylbutan-1-amine in the IUPAC system.": "skeletal",
+"Prop-2-en-1-amine is the IUPAC designation for the unsaturated amine commonly called allylamine.": "skeletal",
+"o-Toluidine is the common name for the substituted arylamine 2-methylaniline.": "skeletal",
+"Ammonolysis of alkyl halides requires use of an ethanolic solution containing ammonia.": "scheme",
+"Ammonolysis reaction mechanism involves the displacement of a halide ion by an amino group.": "scheme",
+"Ammonolysis of alkyl halides is performed by heating the reactants in a sealed tube.": "photo:sealed glass tube"
+}
+}

@@ -7,6 +7,7 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { RubyWordmark } from "@/src/brand/RubyWordmark";
 import { GlassCard, PressScale, RoundButton } from "@/src/glass/Glass";
 import { GlossOverlay, LiquidMaterial } from "@/src/glass/liquid";
 import { Icon } from "@/src/icons/Icon";
@@ -25,7 +26,7 @@ export function useCompact() {
 
 /** Phase 36c: the account screens wear the Water Glass finish: the pearl-aqua page (Royal Navy in navy) and the form on
  *  one water-glass panel with its luminous hairline rim. Words, fields and actions are unchanged. */
-export function AuthShell({ testID, title, subtitle, children }: { testID: string; title: string; subtitle?: string; children: React.ReactNode }) {
+export function AuthShell({ testID, title, subtitle, brand, children }: { testID: string; title: string; subtitle?: string; brand?: boolean; children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   const hue = useWaterHue();
   const router = useRouter();
@@ -39,6 +40,12 @@ export function AuthShell({ testID, title, subtitle, children }: { testID: strin
         <View style={styles.backRow}>
           <RoundButton testID={`${testID}-back`} accessibilityLabel="Back" icon="chevronLeft" size={40} onPress={back} />
         </View>
+        {/* Phase 75: the sign-in screens wear the owner's ruby wordmark above the title */}
+        {brand ? (
+          <View testID={`${testID}-wordmark`} accessible accessibilityRole="image" accessibilityLabel="Wit Cards" style={styles.brand}>
+            <RubyWordmark height={compact ? 56 : 66} />
+          </View>
+        ) : null}
         <View style={{ gap: 6 }}>
           <T testID={`${testID}-title`} variant="title" accessibilityRole="header" style={compact ? { fontSize: 22, lineHeight: 28, fontFamily: "Geist-700" } : undefined}>{title}</T>
           {subtitle ? <T testID={`${testID}-subtitle`} variant="callout" tone="secondary">{subtitle}</T> : null}
@@ -184,6 +191,7 @@ export function Card({ children, testID }: { children: React.ReactNode; testID?:
 
 const styles = StyleSheet.create({
   backRow: { alignSelf: "flex-start" },
+  brand: { alignSelf: "flex-start", marginLeft: -6, marginTop: -2 },
   field: { flexDirection: "row", alignItems: "center", minHeight: 52, borderRadius: 16, borderWidth: 1, paddingHorizontal: 14 },
   prefix: { marginRight: 8 },
   input: { position: "relative", flex: 1, fontFamily: "Geist-500", fontSize: 17, paddingVertical: 12, letterSpacing: 0.5 },

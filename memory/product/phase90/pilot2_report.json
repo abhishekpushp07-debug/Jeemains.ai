@@ -1,0 +1,126 @@
+{
+ "match_pilot2_spent": 1.4976,
+ "cap": 1.5,
+ "match_parent_spent": 3.0056,
+ "match_parent_cap": 100.0,
+ "chapters": {
+  "jee-phy-11-laws-of-motion": {
+   "cards_used": 55,
+   "card_sets": 25,
+   "qa_pairs": 3,
+   "facts_per_set_avg": 2.52,
+   "spent": 0.2954,
+   "usd_per_set": 0.0118,
+   "lint": {
+    "fact_label_tile": 29,
+    "anchor_broken_subscript": 1,
+    "fact_ascii_subscript": 1
+   },
+   "reject": {
+    "tile_fit": 17,
+    "anchor_fit": 3,
+    "number_not_in_source": 6,
+    "under_2_after_gates": 8,
+    "under_2_after_lint": 10,
+    "quote_not_verbatim": 1,
+    "verifier_teaches": 3,
+    "verifier_this_anchor": 1,
+    "under_2_after_verify": 1,
+    "dup_fact_text": 1
+   },
+   "level_reason_empty": 0,
+   "verifier_rejected_examples": [
+    "Smooth surface: aₓ = 0 [teaches]: Lacks condition 'no horizontal force'.",
+    "Gentle slope: longer path [teaches]: Lacks the needed condition of reaching the same height.",
+    "Tension T = Weight mg [this_anchor]: Fact specifically describes the T = mg relationship",
+    "tanθ = P/mg [teaches]: Merely repeats the anchor exactly without adding information"
+   ],
+   "lint_examples": [
+    "Height independent of path: label_tile",
+    "Frictionless scenario: label_tile",
+    "Self-adjusting: label_tile",
+    "Electromagnetic origin: label_tile",
+    "Sparks fly tangentially: label_tile",
+    "ANCHOR F⃗ₚₛₑᵤ₀ = −m a⃗fᵣₐₘₑ: broken_subscript",
+    "Vector quantity: label_tile",
+    "k = 1 in SI units: ascii_subscript",
+    "Derived SI unit: label_tile",
+    "Vector unit: label_tile",
+    "Use vector sum for magnitude: label_tile",
+    "Local in time and space: label_tile",
+    "Velocity carries the 'memory': label_tile",
+    "Constant speed and direction: label_tile",
+    "Valid in inertial frames: label_tile"
+   ],
+   "qa_lint_flags": {}
+  },
+  "jee-chem-11-chemical-bonding-and-molecular-structure": {
+   "cards_used": 36,
+   "card_sets": 29,
+   "qa_pairs": 10,
+   "facts_per_set_avg": 2.55,
+   "spent": 0,
+   "usd_per_set": 0.0,
+   "lint": {
+    "fact_label_tile": 9,
+    "fact_ascii_subscript": 6
+   },
+   "reject": {
+    "tile_fit": 9,
+    "number_not_in_source": 2,
+    "quote_not_verbatim": 6,
+    "under_2_after_gates": 6,
+    "text_gate": 3,
+    "under_2_after_lint": 1,
+    "anchor_fit": 1,
+    "verifier_teaches": 1
+   },
+   "level_reason_empty": 0,
+   "verifier_rejected_examples": [
+    "Exception: NH₄⁺ cation [teaches]: Lacks the context of why it is an exception (non-metallic)."
+   ],
+   "lint_examples": [
+    "Invalid for expanded octets: label_tile",
+    "Four-electron sharing: label_tile",
+    "Stronger than single bonds: label_tile",
+    "Gas phase: IE + Δ_egH > 0: ascii_subscript",
+    "|Δ_latticeH| > |IE + Δ_egH|: ascii_subscript",
+    "Highly exothermic formation: label_tile",
+    "NaCl: net −641 kJ/mol: ascii_subscript",
+    "MX(s) → M⁺(g) + X⁻(g): ascii_subscript",
+    "NaCl value: 788 kJ/mol: ascii_subscript",
+    "Average in gaseous state: label_tile",
+    "Measured for single bonds: label_tile",
+    "Measured in solid crystal: label_tile",
+    "Covalent involves overlap: label_tile",
+    "Defined for gaseous state: label_tile",
+    "ψ(MO) = ψ(A) ± ψ(B): ascii_subscript"
+   ],
+   "qa_lint_flags": {},
+   "top_up": {
+    "cards": 40,
+    "accepted_sets": 14,
+    "appended": 14,
+    "spent": 0.0,
+    "lint": {
+     "fact_label_tile": 12,
+     "fact_ascii_subscript": 2,
+     "anchor_ascii_minus": 1
+    },
+    "reject": {
+     "tile_fit": 6,
+     "under_2_after_gates": 4,
+     "anchor_fit": 2,
+     "quote_not_verbatim": 4,
+     "text_gate": 1,
+     "under_2_after_lint": 3,
+     "number_not_in_source": 2,
+     "verifier_this_anchor": 7,
+     "under_2_after_verify": 2,
+     "dup_fact_text": 1,
+     "under_2_after_dedup": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,513 @@
+{
+ "plan": {
+  "s04": [
+   "In Example 16, the prior probability of selecting either Bag I or Bag II is 1/2.",
+   "An HIV test correctly identifies 99% of HIV-free people as being HIV-negative.",
+   "If the doctor is late, the posterior probability he came by train is exactly 1/2.",
+   "An insurance company's client base consists of 2000 scooter, 4000 car, and 6000 truck drivers.",
+   "The accident probabilities for scooter, car, and truck drivers are 0.01, 0.03, and 0.15 respectively.",
+   "Past data indicates that 80% of machine setups are performed correctly by the operator.",
+   "Box B is composed of 6 Red marbles, 2 White marbles, and 2 Black marbles.",
+   "In an electronic assembly, the probability that both components A and B fail is 0.15.",
+   "If P(A|B) > P(A), then the reciprocal relation P(B|A) > P(B) must also be true.",
+   "The conditional additive rule states P((E ∪ F)|G) = P(E|G) + P(F|G) – P((E ∩ F)|G)."
+  ],
+  "s03": [
+   "In Exercise 7, the probabilities are P(A) = 1/2, P(A ∪ B) = 3/5, and P(B) = p."
+  ],
+  "s01": [
+   "Pierre de Fermat, a co-founder of probability theory, lived from 1601 to 1665.",
+   "In a school of 1000 students, 430 are girls, providing the basis for conditional calculations.",
+   "In a triple-die throw experiment, Event A is defined by a 4 on the third throw.",
+   "In Example 7, the calculated conditional probability P(E|F) for the specific event is 2/9.",
+   "If P(A) = 1/2 and P(B) = 0, the conditional probability P(A|B) is not defined.",
+   "If P(A|B) = P(B|A), then the marginal probabilities P(A) and P(B) must be equal."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s04",
+   "ideas": 2,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 2
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Machine Setups: Prior Experience as Probability",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Compound Events: Simultaneous Component Failure",
+   "why": [
+    "copied 12+ words from NCERT: p a fails 0 2 p b fails alone 0 15 p"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure shows 0.33 ('0.33') - not in the card's text",
+  "figure shows 0.08 ('0.08') - not in the card's text",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "copied 12+ words from NCERT: p a fails 0 2 p b fails alone 0 15 p"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 8,
+  "agreed": 8,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "HIV Testing: Specificity and False Positives",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  },
+  {
+   "title": "Posterior Probability: Finding the Source of Latency",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Bayes' Theorem: Prior Probabilities in Bag Selection",
+   "key": "kit/ebe5f9cfd8cc6fd9.webp",
+   "pass": false,
+   "why": "Diagram shows probabilities 0.4 and 0.6 instead of 0.5 and 0.5 as required.",
+   "round": 1
+  },
+  {
+   "title": "Partition of Sample Space: Insurance Groups",
+   "key": "kit/e914c2dfc1041182.webp",
+   "pass": false,
+   "why": "Diagram shows intersecting sets, but a partition requires mutually exclusive disjoint sets.",
+   "round": 1
+  },
+  {
+   "title": "Law of Total Probability: Calculating Accident Risk",
+   "key": "kit/3ed3259953a16c35.webp",
+   "pass": false,
+   "why": "Bar chart incorrectly shows equal heights instead of driver proportions 1/6, 1/3, 1/2.",
+   "round": 1
+  },
+  {
+   "title": "Selecting Marbles: Bayes' in Multiple Boxes",
+   "key": "kit/a0a13e9aa3e56302.webp",
+   "pass": false,
+   "why": "Diagram shows a matrix determinant area instead of Bayes' theorem marble box probability trees.",
+   "round": 1
+  },
+  {
+   "title": "Conditional Probability: P(E|F) = P(E ∩ F) / P(F)",
+   "key": "kit/d629a9eeed4c2f6c.webp",
+   "pass": false,
+   "why": "The diagram is completely blank and contains no text or formula.",
+   "round": 1
+  },
+  {
+   "title": "Conditional Probability: P(A|B) = P(A ∩ B) / P(B)",
+   "key": "kit/8761cfc1b48cb313.webp",
+   "pass": false,
+   "why": "Diagram numbers and formula mismatch card's worked example and conditional probability concept.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 6,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 3,
+  "concept_planned": 3
+ },
+ "photos": [
+  [
+   "Partition of Sample Space: Insurance Groups",
+   "Partition_of_unity_illustration.svg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Selecting Marbles: Bayes' in Multiple Boxes",
+   "Box_of_Marbles.jpg",
+   "Wikimedia Commons"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 4,
+ "import": {
+  "checked": 6,
+  "imported": 6,
+  "added": 6,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-p-v3-179",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-probability",
+   "subtopic_id": "jee-math-12-probability-s04",
+   "title": "Bayes' Theorem: Prior Probabilities in Bag Selection",
+   "gist": "Prior probabilities P(Eᵢ) are the initial chances assigned to hypotheses before any specific experimental outcome is observed.",
+   "core": "In probability, we often deal with multiple possible 'causes' or bags, termed hypotheses E₁, E₂, ..., Eₙ. If we select a bag at random without any bias, the probabilities P(Eᵢ) are called prior probabilities. They represent the state of our knowledge before the result of a draw (like the color of a ball) is known. These events must form a partition, meaning they are mutually exclusive and exhaustive. In problems where bags are chosen randomly, P(E₁) = P(E₂) = 1/n. These priors are essential for Bayes' theorem, as they weight the likelihood of each cause when calculating the reverse or posterior probability. They must sum to exactly one.",
+   "formula": "P(E_1) = P(E_2) = \\frac{1}{2}",
+   "example": "Bag I has 3 red and 4 black balls. Bag II has 5 red and 6 black balls. One bag is chosen at random. Since there are 2 bags and the choice is random, the prior probability of selecting either bag is P(E₁) = P(E₂) = 1/2 = 0.5. Check: 0.5 + 0.5 = 1.0.",
+   "shortcut": "Always check that the sum of all prior probabilities P(Eᵢ) equals 1 before applying Bayes' Theorem.",
+   "insight": "Priors are like our 'starting bet' before we look at the evidence. The evidence then updates these to posterior probabilities.",
+   "trap": "Assuming all bags have equal prior probabilities even if the question specifies one is chosen twice as often as another.",
+   "ncert": "NCERT Mathematics XII, 13.5 Bayes' Theorem",
+   "figure": {
+    "key": "kit/5d0e9b496ee1e291.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Bayes' Theorem: Prior Probabilities in Bag Selection",
+      "P(E₁) = P(E₂) = 1/2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-p-v3-180",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-probability",
+   "subtopic_id": "jee-math-12-probability-s04",
+   "title": "Partition of Sample Space: Insurance Groups",
+   "gist": "A set of events E₁, E₂, ..., Eₙ forms a partition if they are mutually exclusive, exhaustive, and have non-zero probabilities.",
+   "core": "In the insurance example, the drivers are split into three groups: Scooter (E₁), Car (E₂), and Truck (E₃). These sets represent a partition of the total insured population S. For this to hold, a driver must belong to exactly one category (pairwise disjoint: Eᵢ ∩ Eⱼ = ∅) and every insured person must be in one of these categories (exhaustive: E₁ ∪ E₂ ∪ E₃ = S). Each group must have at least one member (P(Eᵢ) > 0). When these conditions are met, we can calculate the probability of an accident (Event A) using the Law of Total Probability by summing the weighted probabilities of each group.",
+   "formula": "\\sum_{j=1}^{n} P(E_j) = 1",
+   "example": "Total drivers = 2000 + 4000 + 6000 = 12,000. Prior probabilities: P(Scooter) = 2/12 = 1/6, P(Car) = 4/12 = 1/3, P(Truck) = 6/12 = 1/2. Check: 1/6 + 2/6 + 3/6 = 1.0.",
+   "shortcut": "Always normalize counts to probabilities by dividing by the total population size to get P(Eᵢ).",
+   "insight": "Think of a partition as slicing a pie; every piece is separate, and together they make the whole pie without any gaps.",
+   "trap": "Failing to ensure the groups are exhaustive. If there are 'other' drivers not counted, the partition is invalid.",
+   "ncert": "NCERT Mathematics XII, 13.5 Bayes' Theorem",
+   "figure": {
+    "key": "probability/371ca5bf85106abc.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Oleg Alexandrov · Public domain",
+    "licence": "Public domain",
+    "author": "Oleg Alexandrov",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Partition_of_unity_illustration.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-p-v3-181",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-probability",
+   "subtopic_id": "jee-math-12-probability-s04",
+   "title": "Law of Total Probability: Calculating Accident Risk",
+   "gist": "The total probability of an event is the sum of the probabilities of that event occurring under each possible distinct condition.",
+   "core": "When an event A can happen via several mutually exclusive 'paths' or hypotheses Eᵢ, its total probability P(A) is found by summing the products of the probability of each path P(Eᵢ) and the conditional probability of the event given that path P(A|Eᵢ). In the insurance model, an accident can happen to a scooter, car, or truck driver. We cannot simply average the accident rates (0.01, 0.03, 0.15) because the number of drivers in each group differs. We must weight each rate by the proportion of drivers in that specific category. This total probability forms the denominator of the Bayes' formula.",
+   "formula": "P(A) = \\sum P(E_j)P(A|E_j)",
+   "example": "P(Accident) = (1/6 × 0.01) + (1/3 × 0.03) + (1/2 × 0.15). P(A) = 0.01/6 + 0.01 + 0.075 = 0.00166 + 0.01 + 0.075 = 0.08666. For a scooter driver: P(E₁|A) = (0.00166) / 0.08666 ≈ 0.019. Check: Probability is between 0 and 1.",
+   "shortcut": "Total Probability = weighted average of conditional probabilities.",
+   "insight": "The Law of Total Probability 'spreads' the event A across the entire sample space S by looking at its intersection with each partition Eᵢ.",
+   "trap": "Using simple arithmetic mean of the probabilities P(A|Eᵢ) instead of the weighted sum.",
+   "ncert": "NCERT Mathematics XII, 13.5 Bayes' Theorem",
+   "figure": {
+    "key": "kit/dc9dd72d96ccdf7e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Law of Total Probability: Calculating Accident Risk",
+      "P(A) = Σ P(Eⱼ)P(A|Eⱼ)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-p-v3-182",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-probability",
+   "subtopic_id": "jee-math-12-probability-s04",
+   "title": "Selecting Marbles: Bayes' in Multiple Boxes",
+   "gist": "When multiple sources (Box A, B, C, D) exist, the probability of a specific source given a result is its share of the total probability.",
+   "core": "Consider four boxes with varying counts of red, white, and black marbles. If a red marble is drawn, we want to know the probability it came from a specific box, say Box B. We define E₁, E₂, E₃, E₄ as the events of choosing each box. Since the box selection is random, P(Eᵢ) = 1/4. The likelihood P(Red|Box B) is (Red Marbles in B) / (Total Marbles in B). Bayes' Theorem then takes the specific 'Red from B' path and divides it by the sum of all 'Red' paths from all boxes. This gives the probability that Box B was the cause.",
+   "formula": "P(E_i|A) = \\frac{P(E_i)P(A|E_i)}{\\sum P(E_j)P(A|E_j)}",
+   "example": "Box B: 6 Red, 2 White, 2 Black. Total = 10. P(Red|B) = 6/10 = 0.6. If other boxes have P(Red|A)=0.1, P(Red|C)=0.8, P(Red|D)=0, and all boxes are equally likely: P(B|Red) = 0.6 / (0.1+0.6+0.8+0) = 0.6 / 1.5 = 0.4. Check: 0.4 is a valid probability.",
+   "shortcut": "If all P(Eᵢ) are equal, the P(Eᵢ) terms cancel out, leaving just the likelihoods in the formula.",
+   "insight": "The probability of a cause is proportional to the likelihood of the effect times the prior frequency of that cause.",
+   "trap": "Dividing by the total number of red marbles in all boxes combined without accounting for the total marble count in each box.",
+   "ncert": "NCERT Mathematics XII, 13.5 Bayes' Theorem",
+   "figure": {
+    "key": "probability/b0a401503c7eff9f.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Saral Shots · CC0",
+    "licence": "CC0",
+    "author": "Saral Shots",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Box_of_Marbles.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-p-v3-183",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-probability",
+   "subtopic_id": "jee-math-12-probability-s01",
+   "title": "Conditional Probability: P(E|F) = P(E ∩ F) / P(F)",
+   "gist": "Conditional probability is the chance of event E occurring given that F has already happened, effectively restricting the sample space to F.",
+   "core": "Conditional probability measures the likelihood of an event E when the outcome is known to be within a specific subset F of the sample space. This known information F acts as a new sample space; outcomes in S but outside F are no longer possible. Thus, we only consider the outcomes in E that also lie in F, which is the intersection E ∩ F. The probability is calculated as the ratio of P(E ∩ F) to P(F), provided P(F) is not zero. If events are equally likely, it is simply the count of common outcomes divided by the count of outcomes in F. This formula is valid for both equally likely and non-equally likely elementary events.",
+   "formula": "P(E|F) = \\frac{P(E \\cap F)}{P(F)}",
+   "example": "In a coin toss experiment: if Head, toss again; if Tail, roll a die. Let F = 'at least one tail' and E = 'die > 4'. Possible tails are (H,T) with p=1/4 and (T,1-6) each p=1/12. So P(F) = 1/4 + 6(1/12) = 3/4. E ∩ F is {(T,5), (T,6)} with P(E ∩ F) = 1/12 + 1/12 = 1/6. P(E|F) = (1/6)/(3/4) = 2/9. Check: 2/9 is a valid probability < 1.",
+   "shortcut": "Think of it as 'favourable outcomes in the intersection' divided by 'total outcomes in the given condition'.",
+   "insight": "It is like looking through a magnifying glass at a specific part (F) of the Venn diagram; everything outside that glass is ignored.",
+   "trap": "Using P(E) in the denominator instead of the given condition P(F). The denominator is always the probability of the 'given' event.",
+   "ncert": "NCERT Mathematics XII, 13.2 Conditional Probability",
+   "figure": {
+    "key": "kit/d629a9eeed4c2f6c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "tree",
+     "nodes": [
+      {
+       "id": "root",
+       "label": "Start",
+       "children": [
+        {
+         "id": "H",
+         "label": "H (1/2)",
+         "children": [
+          {
+           "id": "HH",
+           "label": "H (1/4)"
+          },
+          {
+           "id": "HT",
+           "label": "T (1/4)"
+          }
+         ]
+        },
+        {
+         "id": "T",
+         "label": "T (1/2)",
+         "children": [
+          {
+           "id": "T1",
+           "label": "1 (1/12)"
+          },
+          {
+           "id": "T2",
+           "label": "2 (1/12)"
+          },
+          {
+           "id": "T3",
+           "label": "3 (1/12)"
+          },
+          {
+           "id": "T4",
+           "label": "4 (1/12)"
+          },
+          {
+           "id": "T5",
+           "label": "5 (1/12)"
+          },
+          {
+           "id": "T6",
+           "label": "6 (1/12)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-math12-p-v3-184",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-probability",
+   "subtopic_id": "jee-math-12-probability-s01",
+   "title": "Conditional Probability: P(A|B) = P(A ∩ B) / P(B)",
+   "gist": "Conditional probability is the chance of event A happening, given that event B has already occurred, by treating B as the new sample space.",
+   "core": "Conditional probability, denoted by P(A|B), measures how the occurrence of event B affects the likelihood of event A. This updates our knowledge: instead of the original sample space S, we now only consider outcomes in B. For the event A to happen within B, the outcome must belong to their intersection, A ∩ B. This ratio only makes sense if event B is possible. If P(B) = 0, meaning event B is an impossible event (empty set), the condition cannot be met and the probability P(A|B) is mathematically undefined. In general, P(A|B) can be higher, lower, or equal to the original P(A).",
+   "formula": "P(A|B) = \\frac{P(A \\cap B)}{P(B)}, P(B) \\neq 0",
+   "example": "In a sample of 1000 students, 430 are girls (event B). If 43 girls are in class XII (event A ∩ B), the probability that a randomly chosen girl is in class XII is P(A|B) = P(A ∩ B) / P(B) = (43/1000) / (430/1000) = 43/430 = 0.1. Check: 10% of girls are in XII, which is 0.1.",
+   "shortcut": "P(A|B) = n(A ∩ B) / n(B). Simply count how many elements of B are also in A and divide by the total count of B.",
+   "insight": "Think of it as a 'zoom-in' operation on a Venn diagram. You ignore everything outside the circle of B and look for the proportion of A inside it.",
+   "trap": "Dividing by P(A) instead of P(B) when calculating P(A|B). Always divide by the probability of the 'given' event.",
+   "ncert": "NCERT Mathematics XII, 13.2 Conditional Probability",
+   "figure": {
+    "key": "kit/8e2dd2542195ca83.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Conditional Probability: P(A|B) = P(A ∩ B) / P(B)",
+      "P(A|B) = P(A ∩ B)/P(B), P(B) ≠ 0",
+      "P(A|B) can be higher"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-p-v3-179": {
+   "family": "flow",
+   "steps": [
+    "Bayes' Theorem: Prior Probabilities in Bag Selection",
+    "P(E₁) = P(E₂) = 1/2"
+   ]
+  },
+  "wc-math12-p-v3-180": {
+   "family": "photo"
+  },
+  "wc-math12-p-v3-181": {
+   "family": "flow",
+   "steps": [
+    "Law of Total Probability: Calculating Accident Risk",
+    "P(A) = Σ P(Eⱼ)P(A|Eⱼ)"
+   ]
+  },
+  "wc-math12-p-v3-182": {
+   "family": "photo"
+  },
+  "wc-math12-p-v3-183": {
+   "family": "tree",
+   "nodes": [
+    {
+     "id": "root",
+     "label": "Start",
+     "children": [
+      {
+       "id": "H",
+       "label": "H (1/2)",
+       "children": [
+        {
+         "id": "HH",
+         "label": "H (1/4)"
+        },
+        {
+         "id": "HT",
+         "label": "T (1/4)"
+        }
+       ]
+      },
+      {
+       "id": "T",
+       "label": "T (1/2)",
+       "children": [
+        {
+         "id": "T1",
+         "label": "1 (1/12)"
+        },
+        {
+         "id": "T2",
+         "label": "2 (1/12)"
+        },
+        {
+         "id": "T3",
+         "label": "3 (1/12)"
+        },
+        {
+         "id": "T4",
+         "label": "4 (1/12)"
+        },
+        {
+         "id": "T5",
+         "label": "5 (1/12)"
+        },
+        {
+         "id": "T6",
+         "label": "6 (1/12)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "wc-math12-p-v3-184": {
+   "family": "flow",
+   "steps": [
+    "Conditional Probability: P(A|B) = P(A ∩ B) / P(B)",
+    "P(A|B) = P(A ∩ B)/P(B), P(B) ≠ 0",
+    "P(A|B) can be higher"
+   ]
+  }
+ }
+}

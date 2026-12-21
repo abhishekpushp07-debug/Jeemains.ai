@@ -1,0 +1,3333 @@
+{
+ "at": "2026-12-21T06:41:04.753680+00:00",
+ "chapter": "jee-phy-12-current-electricity",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-current-electricity",
+  "cards": 80,
+  "clusters": 77,
+  "skipped_by_model": 0,
+  "traps": 7,
+  "traps_verified": 8,
+  "traps_unresolved": 5,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "q = q₊ − q₋ [teaches]: Pure algebraic definition of numerator",
+   "I = lim Δt → 0 (ΔQ/Δt) [teaches]: Pure restatement of derivative definition",
+   "Mobility μ = e τ / m [this_anchor]: Defines mobility, fitting the Mobility anchor perfectly.",
+   "μ ∝ 1/m [this_anchor]: Relates to mobility, so belongs under the Mobility anchor.",
+   "Signal speed ≈ 10⁸ m/s [this_anchor]: States signal speed, which belongs under Field propagation.",
+   "j = σ E [this_anchor]: Belongs to its own anchor",
+   "ρ = m / (n e² τ) [this_anchor/teaches]: Matches another anchor; pure algebraic reciprocal",
+   "τ: relaxation time [entailed/teaches]: Relaxation time not mentioned in card",
+   "Thermal speed ≈ 10⁵ m/s [this_anchor]: Better under Drift vs Thermal Speed",
+   "Needs constant temperature [correct/entailed]: Ohmic deviation implies temperature is changing",
+   "n-type: needs Phosphorus [correct/entailed]: Can use other pentavalent dopants too",
+   "p-type: needs Boron [correct/entailed]: Can use other trivalent dopants too",
+   "ΔQ = I Δt [this_anchor/teaches]: Better under I = dQ/dt",
+   "v_drift remains constant [teaches]: Lacks condition 'for a steady current'",
+   "Series: use P = I²R [teaches]: It is a method tip",
+   "Parallel: use P = V²/R [teaches]: It is a method tip",
+   "Pc ∝ 1/V² [teaches]: Pure algebra restatement of the anchor",
+   "I = P/V [this_anchor/teaches]: Better under P = Vᵢ = I²R = V²/R",
+   "V remains the same [correct]: Terminal V changes with load; only EMF remains constant",
+   "req = r/n [teaches]: Pure restatement of the anchor",
+   "λ cancels in balance [this_anchor]: Refers to bridge balance, not wire general law",
+   "R₁/R₂ = R₃/R₄ [teaches]: Bare formula without required balancing condition",
+   "ρ is intrinsic [this_anchor]: Describes resistivity, belongs under ρ",
+   "Unit: Ωm [this_anchor]: Unit of resistivity, belongs under ρ"
+  ],
+  "lint_examples": [
+   "1 mA = 10⁻³ A: ascii_subscript",
+   "Independent of L and A: label_tile",
+   "Fundamental local relation: label_tile",
+   "Positive scalar quantity: label_tile",
+   "Currents add up: label_tile",
+   "Bulb glows instantly: label_tile",
+   "Scatter off fixed ions: label_tile",
+   "Graph curves towards V-axis: label_tile",
+   "Values given at room T: label_tile",
+   "Valid near room T: label_tile",
+   "Fails at extreme T: label_tile",
+   "Used in Potentiometers: label_tile",
+   "t uses Celsius scale: label_tile",
+   "High chemical stability: label_tile",
+   "Steady current required: label_tile",
+   "req limits max current: label_tile",
+   "Used for high current: label_tile",
+   "Fails at capacitor plates: label_tile",
+   "Valid for steady currents: label_tile",
+   "With current: ΔV = −IR: ascii_subscript",
+   "Against current: ΔV = +IR: ascii_subscript",
+   "Valid for steady state: label_tile",
+   "Four resistors in a loop: label_tile",
+   "Null-point method used: label_tile",
+   "Independent of supply EMF: label_tile",
+   "Sensitivity limits precision: label_tile",
+   "Derives from VB = VD: ascii_subscript",
+   "Intermediate node potential: label_tile",
+   "Affects low resistances: label_tile",
+   "Minimizes end errors: label_tile",
+   "Free electron gas: label_tile",
+   "Cells use chemical energy: label_tile",
+   "Assumes constant Area: label_tile"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 4,
+   "fact_label_tile": 29
+  },
+  "reject": {
+   "quote_not_verbatim": 8,
+   "tile_fit": 13,
+   "under_2_after_gates": 9,
+   "no_source_card": 7,
+   "under_2_after_lint": 8,
+   "number_not_in_source": 1,
+   "anchor_fit": 1,
+   "verifier_teaches": 12,
+   "under_2_after_verify": 11,
+   "verifier_this_anchor": 11,
+   "verifier_entailed": 4,
+   "verifier_correct": 4
+  },
+  "trap_sources": {
+   "writer": 4,
+   "card": 2,
+   "rf": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-ce-v3-029",
+    "fact": "Needs constant temperature",
+    "quote": "Ohm's law is therefore restricted to conditions where the physical state, like temperature, remains constant.",
+    "why": "Ohmic deviation implies temperature is changing"
+   },
+   {
+    "card": "wc-phy12-ce-v3-033",
+    "fact": "n-type: needs Phosphorus",
+    "quote": "adding phosphorus to silicon adds free electrons (n-type)",
+    "why": "Can use other pentavalent dopants too"
+   },
+   {
+    "card": "wc-phy12-ce-v3-033",
+    "fact": "p-type: needs Boron",
+    "quote": "while adding boron adds holes (p-type)",
+    "why": "Can use other trivalent dopants too"
+   },
+   {
+    "card": "wc-phy12-ce-v3-047",
+    "fact": "V remains the same",
+    "quote": "The potential difference across the parallel bank is simply the emf of a single cell, so εeq = ε.",
+    "why": "Terminal V changes with load; only EMF remains constant"
+   }
+  ],
+  "notation": {
+   "changed": 5,
+   "canon": 1
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 48,
+  "traps_proposed": 6,
+  "verified_sets": 37,
+  "qa": 1,
+  "accepted_sets": 37,
+  "spent": 0.6721,
+  "ai_calls": 17,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-ce-v3-001",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "I = (q₊ − q₋)/t",
+    "level": 15,
+    "why": "Electric current is the net amount of charge crossing a specific area held perpendicular to the flow direction per unit of time."
+   },
+   "level": 15,
+   "level_reason": "Introduction to net charge flow and current definition in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-001.f1",
+     "text": "Area is normal to flow",
+     "peek": "Current is measured across a cross-section perpendicular to the direction of charge flow.",
+     "level": 25,
+     "level_reason": "Geometric condition for defining current flux correctly.",
+     "type": "condition",
+     "source_quote": "It is important to define the area normal to the flow to ensure we measure the true flux of charge.",
+     "source_card_id": "wc-phy12-ce-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides crucial geometrical condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-001.f2",
+     "text": "I is a scalar quantity",
+     "peek": "Current has direction but does not follow vector addition laws at junctions.",
+     "level": 20,
+     "level_reason": "Crucial distinction between physical direction and vector algebra.",
+     "type": "consequence",
+     "source_quote": "Current is like a scalar flux; although we assign it a direction in a circuit, it does not follow vector addition laws at junctions.",
+     "source_card_id": "wc-phy12-ce-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States physical nature of quantity"
+     }
+    }
+   ],
+   "lookalike_key": "current-def",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-001"
+   ],
+   "source_quotes": [
+    "It is important to define the area normal to the flow to ensure we measure the true flux of charge.",
+    "Current is like a scalar flux; although we assign it a direction in a circuit, it does not follow vector addition laws at junctions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Electric current is the net amount of charge crossing a specific area held perpendicular to the flow direction per unit of time."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-002",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Steady Current",
+    "level": 10,
+    "why": "A steady current occurs when the rate of charge flow remains constant over time, analogous to the smooth flow of water in a river."
+   },
+   "level": 10,
+   "level_reason": "Fundamental state of current in simple resistive circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-002.f1",
+     "text": "I = q/t is constant",
+     "peek": "For steady current, the ratio of total charge to total time remains a constant value.",
+     "level": 10,
+     "level_reason": "Primary characteristic of steady flow.",
+     "type": "condition",
+     "source_quote": "In this case, the ratio of total charge to total time gives a constant value.",
+     "source_card_id": "wc-phy12-ce-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines condition for steady current"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-002.f2",
+     "text": "Q-t graph is linear",
+     "peek": "A steady current produces a charge vs time graph that is a straight line through the origin.",
+     "level": 15,
+     "level_reason": "Graphical interpretation of steady current.",
+     "type": "consequence",
+     "source_quote": "For steady current, the slope of a Q vs t graph is a constant straight line passing through the origin.",
+     "source_card_id": "wc-phy12-ce-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides graphical interpretation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-002.f3",
+     "text": "Net charge density is zero",
+     "peek": "Inside the bulk of a conductor carrying steady current, the net charge density remains zero.",
+     "level": 45,
+     "level_reason": "Advanced electrodynamic condition for steady state.",
+     "type": "condition",
+     "source_quote": "the net charge density at any point inside the bulk of the conductor remains zero over time.",
+     "source_card_id": "wc-phy12-ce-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches important physical consequence"
+     }
+    }
+   ],
+   "lookalike_key": "current-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-002"
+   ],
+   "source_quotes": [
+    "In this case, the ratio of total charge to total time gives a constant value.",
+    "For steady current, the slope of a Q vs t graph is a constant straight line passing through the origin.",
+    "the net charge density at any point inside the bulk of the conductor remains zero over time."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A steady current occurs when the rate of charge flow remains constant over time, analogous to the smooth flow of water in a river."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-004",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "1 A = 1 C/s",
+    "level": 5,
+    "why": "The Ampere (A) is the base SI unit for current"
+   },
+   "level": 5,
+   "level_reason": "Fundamental unit definition for electricity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-004.f1",
+     "text": "1 μA = 10⁻⁶ A",
+     "peek": "One microampere equals one millionth of an ampere.",
+     "level": 10,
+     "level_reason": "Common metric prefix for low-level current.",
+     "type": "value",
+     "source_quote": "1 mA = 10⁻³ A; 1 muA = 10⁻⁶ A. Use these prefixes to avoid power-of-ten errors",
+     "source_card_id": "wc-phy12-ce-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives common practical unit conversion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-004.f2",
+     "text": "Lightning: ~10⁴ A",
+     "peek": "Natural lightning discharges carry currents in the range of tens of thousands of amperes.",
+     "level": 30,
+     "level_reason": "Scale of natural high-current phenomena.",
+     "type": "example",
+     "source_quote": "an average lightning carries currents of the order of tens of thousands of amperes.",
+     "source_card_id": "wc-phy12-ce-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides real world order of magnitude"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-004"
+   ],
+   "source_quotes": [
+    "1 mA = 10⁻³ A; 1 muA = 10⁻⁶ A. Use these prefixes to avoid power-of-ten errors",
+    "an average lightning carries currents of the order of tens of thousands of amperes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Ampere (A) is the base SI unit for current"
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-005",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "σ = Σ nᵢ qᵢ μᵢ",
+    "level": 55,
+    "why": "Electric current is a flow of free charges: valence electrons in solid metals and both positive and negative ions in electrolytes."
+   },
+   "level": 55,
+   "level_reason": "Microscopic view of conduction involving multiple charge carriers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-005.f1",
+     "text": "Electrolytes: ions move",
+     "peek": "In solutions, both positive and negative ions are mobile and contribute to current.",
+     "level": 35,
+     "level_reason": "Mixed charge carriers in fluids.",
+     "type": "site",
+     "source_quote": "in electrolytic solutions, both positive and negative ions are mobile and contribute to the total current.",
+     "source_card_id": "wc-phy12-ce-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies carriers for the sum"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-005.f2",
+     "text": "Gases: e⁻ and ions move",
+     "peek": "In ionized gases or plasmas, current is transported by both electrons and ions.",
+     "level": 40,
+     "level_reason": "Carriers in gaseous state.",
+     "type": "site",
+     "source_quote": "In ionized gases (plasmas), both free electrons and positive ions carry charge.",
+     "source_card_id": "wc-phy12-ce-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies carriers for the sum"
+     }
+    }
+   ],
+   "lookalike_key": "carriers",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-005",
+    "wc-phy12-ce-v3-025"
+   ],
+   "source_quotes": [
+    "in electrolytic solutions, both positive and negative ions are mobile and contribute to the total current.",
+    "In ionized gases (plasmas), both free electrons and positive ions carry charge."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Electric current is a flow of free charges: valence electrons in solid metals and both positive and negative ions in electrolytes."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-008",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "j⃗ = I/A",
+    "level": 30,
+    "why": "Current density is a vector quantity representing the amount of current flowing per unit area through a surface normal to the flow."
+   },
+   "level": 30,
+   "level_reason": "Vector representation of current for microscopic Ohm's Law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-008.f1",
+     "text": "Unit: A/m²",
+     "peek": "Current density is measured in Amperes per square meter in SI units.",
+     "level": 15,
+     "level_reason": "Basic unit identification.",
+     "type": "unit",
+     "source_quote": "In SI units, it is measured in Ampere per square metre (A/m²).",
+     "source_card_id": "wc-phy12-ce-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides SI unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-008.f2",
+     "text": "j⃗ aligns with E⃗ field",
+     "peek": "The direction of current density is the same as the electric field inside the conductor.",
+     "level": 35,
+     "level_reason": "Directional relationship between j and E.",
+     "type": "consequence",
+     "source_quote": "It points in the direction of the electric field inside the conductor.",
+     "source_card_id": "wc-phy12-ce-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies vector direction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-008.f3",
+     "text": "I = j⃗ · A⃗",
+     "peek": "Current is the dot product of the current density vector and the area vector.",
+     "level": 40,
+     "level_reason": "Mathematical relationship for non-perpendicular flow.",
+     "type": "consequence",
+     "source_quote": "If the area vector makes an angle with the flow, then I = j·A (dot product).",
+     "source_card_id": "wc-phy12-ce-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches proper dot product relationship"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-008"
+   ],
+   "source_quotes": [
+    "In SI units, it is measured in Ampere per square metre (A/m²).",
+    "It points in the direction of the electric field inside the conductor.",
+    "If the area vector makes an angle with the flow, then I = j·A (dot product)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Current density is a vector quantity representing the amount of current flowing per unit area through a surface normal to the flow."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-010",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Vᵢ = vᵢ − eEtᵢ/m",
+    "level": 60,
+    "why": "An electron's velocity at any instant is its initial random velocity plus the gain from electric field acceleration over time elapsed since "
+   },
+   "level": 60,
+   "level_reason": "Advanced kinetic model of electron motion in conductors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-010.f1",
+     "text": "vᵢ is random thermal velocity",
+     "peek": "The initial velocity of an electron after a collision is chaotic and thermal in nature.",
+     "level": 50,
+     "level_reason": "Identifying components of electron velocity.",
+     "type": "symbol",
+     "source_quote": "Immediately after a collision with a heavy ion, an electron's velocity vᵢ is completely random.",
+     "source_card_id": "wc-phy12-ce-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the variable vᵢ in the anchor equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-010.f2",
+     "text": "ti is time since collision",
+     "peek": "t represents the time interval elapsed since the electron's last scattering event.",
+     "level": 45,
+     "level_reason": "Defining time parameter in drift model.",
+     "type": "symbol",
+     "source_quote": "tᵢ is the time since its last collision.",
+     "source_card_id": "wc-phy12-ce-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the variable tᵢ in the anchor equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-010.f3",
+     "text": "Thermal v ≈ 10⁵ m/s",
+     "peek": "The random thermal velocity of electrons is much larger than the systematic drift velocity.",
+     "level": 70,
+     "level_reason": "Scale comparison of thermal vs drift speeds.",
+     "type": "value",
+     "source_quote": "thermal velocity is actually very high (≈ 10⁵ m/s), only its average over all electrons is zero.",
+     "source_card_id": "wc-phy12-ce-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the physical magnitude of the vᵢ term."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ce-v3-027",
+      "correction": "10⁵ m/s is the random thermal speed; field propagation (signal) speed is near 10⁸ m/s."
+     }
+    }
+   ],
+   "lookalike_key": "drift",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-010"
+   ],
+   "source_quotes": [
+    "Immediately after a collision with a heavy ion, an electron's velocity vᵢ is completely random.",
+    "tᵢ is the time since its last collision.",
+    "thermal velocity is actually very high (≈ 10⁵ m/s), only its average over all electrons is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An electron's velocity at any instant is its initial random velocity plus the gain from electric field acceleration over time elapsed since "
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-011",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "1/N Σ v⃗ᵢ = 0",
+    "level": 15,
+    "why": "Explains why a conductor without an external field has no macroscopic current despite fast electron motion."
+   },
+   "level": 15,
+   "level_reason": "Introductory concept for current electricity and thermal motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-011.f1",
+     "text": "v⃗ᵢ sum is zero",
+     "peek": "The resultant vector of individual thermal velocities v⃗ᵢ of all N electrons is zero in the absence of a field.",
+     "level": 15,
+     "level_reason": "Fundamental definition of zero net transport in thermal equilibrium.",
+     "type": "condition",
+     "source_quote": "If we sum the velocity vectors vᵢ of all N electrons in a given volume, the resultant vector is zero.",
+     "source_card_id": "wc-phy12-ce-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Translates the equation into its physical meaning."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-011.f2",
+     "text": "I = 0 if E = 0",
+     "peek": "No macroscopic current flows through a wire unless an external potential difference or electric field is applied.",
+     "level": 12,
+     "level_reason": "Relates microscopic randomness to macroscopic current.",
+     "type": "consequence",
+     "source_quote": "Consequently, no macroscopic current flows through a wire unless a potential difference is applied.",
+     "source_card_id": "wc-phy12-ce-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the macroscopic consequence of the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-011.f3",
+     "text": "Speed v_rms is non-zero",
+     "peek": "The average velocity is zero due to direction, but individual thermal speeds (RMS) are very high.",
+     "level": 40,
+     "level_reason": "Critical distinction between velocity and speed for students.",
+     "type": "other",
+     "source_quote": "Zero average velocity does NOT mean zero speed. The average speed (RMS) is non-zero and high.",
+     "source_card_id": "wc-phy12-ce-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies a common misconception about the anchor."
+     }
+    }
+   ],
+   "lookalike_key": "electron-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-011"
+   ],
+   "source_quotes": [
+    "If we sum the velocity vectors vᵢ of all N electrons in a given volume, the resultant vector is zero.",
+    "Consequently, no macroscopic current flows through a wire unless a potential difference is applied.",
+    "Zero average velocity does NOT mean zero speed. The average speed (RMS) is non-zero and high."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why a conductor without an external field has no macroscopic current despite fast electron motion."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-012",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Relaxation time τ",
+    "level": 20,
+    "why": "Defines the average free time of an electron between lattice collisions, determining resistivity."
+   },
+   "level": 20,
+   "level_reason": "Key microscopic parameter for conduction models.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-012.f1",
+     "text": "τ is average free time",
+     "peek": "Relaxation time τ is the statistical average of the individual times tᵢ electrons spend between collisions.",
+     "level": 10,
+     "level_reason": "Basic definition of relaxation time.",
+     "type": "other",
+     "source_quote": "Relaxation time τ is the statistical average of these individual free times tᵢ.",
+     "source_card_id": "wc-phy12-ce-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the physical meaning of relaxation time."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-012.f2",
+     "text": "τ ≈ 10⁻¹⁴ s in metals",
+     "peek": "At room temperature, the typical time between collisions for electrons in metals is about 10⁻¹⁴ seconds.",
+     "level": 25,
+     "level_reason": "Order of magnitude awareness for JEE.",
+     "type": "value",
+     "source_quote": "Typical values for metals are of the order of 10⁻¹⁴ seconds at room temperature.",
+     "source_card_id": "wc-phy12-ce-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a standard typical value for the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-012.f3",
+     "text": "Temp ↑ leads to τ ↓",
+     "peek": "Increasing temperature increases ion vibrations, leading to more frequent collisions and smaller τ.",
+     "level": 45,
+     "level_reason": "Relates thermal properties to microscopic scattering.",
+     "type": "cause",
+     "source_quote": "As temperature increases, the thermal vibrations of ions increase, leading to more frequent collisions and thus a decrease in τ.",
+     "source_card_id": "wc-phy12-ce-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains temperature dependence of the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-012.f4",
+     "text": "Smaller τ → higher ρ",
+     "peek": "More frequent collisions (smaller relaxation time) result in higher electrical resistivity of the material.",
+     "level": 35,
+     "level_reason": "Connecting microscopic τ to macroscopic resistivity.",
+     "type": "consequence",
+     "source_quote": "A smaller τ leads to higher resistivity.",
+     "source_card_id": "wc-phy12-ce-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates the anchor to macroscopic resistivity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-012"
+   ],
+   "source_quotes": [
+    "Relaxation time τ is the statistical average of these individual free times tᵢ.",
+    "Typical values for metals are of the order of 10⁻¹⁴ seconds at room temperature.",
+    "As temperature increases, the thermal vibrations of ions increase, leading to more frequent collisions and thus a decrease in τ.",
+    "A smaller τ leads to higher resistivity."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the average free time of an electron between lattice collisions, determining resistivity."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-015",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Drift vs Thermal Speed",
+    "level": 40,
+    "why": "Distinguishes between slow net motion and rapid random motion of electrons."
+   },
+   "level": 40,
+   "level_reason": "Conceptual comparison of various speeds in a conductor.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-015.f1",
+     "text": "v(thermal) ≈ 10⁵ m/s",
+     "peek": "At room temperature (300 K), free electrons move randomly at speeds of approximately 100,000 m/s.",
+     "level": 25,
+     "level_reason": "Scale of random thermal motion.",
+     "type": "value",
+     "source_quote": "Free electrons in copper at 300 K have a thermal speed vrms ≈ √(3kT/m) ≈ 10⁵ m/s.",
+     "source_card_id": "wc-phy12-ce-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the typical value for one side of the comparison."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-015.f2",
+     "text": "v(thermal) / vd ≈ 10⁸",
+     "peek": "The random thermal speed is roughly 100 million times larger than the directed drift velocity.",
+     "level": 50,
+     "level_reason": "Comparative analysis of speeds.",
+     "type": "value",
+     "source_quote": "The ratio v(thermal)/v(drift) is roughly 10⁸.",
+     "source_card_id": "wc-phy12-ce-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Directly states the ratio of the two speeds compared."
+     }
+    }
+   ],
+   "lookalike_key": "electron-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-015"
+   ],
+   "source_quotes": [
+    "Free electrons in copper at 300 K have a thermal speed vrms ≈ √(3kT/m) ≈ 10⁵ m/s.",
+    "The ratio v(thermal)/v(drift) is roughly 10⁸."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes between slow net motion and rapid random motion of electrons."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-017",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "I = n e A vd",
+    "level": 30,
+    "why": "Connects microscopic electron drift to macroscopic current measured in circuits."
+   },
+   "level": 30,
+   "level_reason": "Core formula relating microscopic and macroscopic variables.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-017.f1",
+     "text": "I is zero if n is zero",
+     "peek": "Current depends on the available number density; in insulators where n is nearly zero, current cannot flow.",
+     "level": 15,
+     "level_reason": "Basic property of insulators vs conductors.",
+     "type": "condition",
+     "source_quote": "In insulators, n is nearly zero, so I is zero.",
+     "source_card_id": "wc-phy12-ce-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains a limiting case of the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-017.f2",
+     "text": "A ↓ → vd ↑ for same I",
+     "peek": "In a wire with varying cross-section, drift velocity must increase where area decreases to maintain constant current.",
+     "level": 55,
+     "level_reason": "Applying the continuity principle to drift velocity.",
+     "type": "consequence",
+     "source_quote": "If you stretch a wire, A decreases so vd must increase for same I.",
+     "source_card_id": "wc-phy12-ce-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the inverse relationship between variables for constant current."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-017"
+   ],
+   "source_quotes": [
+    "In insulators, n is nearly zero, so I is zero.",
+    "If you stretch a wire, A decreases so vd must increase for same I."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Connects microscopic electron drift to macroscopic current measured in circuits."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-020",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ρ = m/(ne²τ)",
+    "level": 30,
+    "why": "Explains resistivity through microscopic parameters: charge carrier density and collision time."
+   },
+   "level": 30,
+   "level_reason": "Core microscopic definition of resistivity in Class 12 Current Electricity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-020.f1",
+     "text": "Unit: Ω m",
+     "peek": "The SI unit of resistivity is ohm-meter (Ω m)",
+     "level": 10,
+     "level_reason": "Basic SI unit of a fundamental property.",
+     "type": "unit",
+     "source_quote": "The SI unit is ohm-meter (Ω m).",
+     "source_card_id": "wc-phy12-ce-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches SI unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-020.f2",
+     "text": "Metals: T ↑ → ρ ↑",
+     "peek": "For metals, as temperature increases, relaxation time τ decreases, causing resistivity ρ to rise",
+     "level": 40,
+     "level_reason": "Covers temperature dependence in conductors.",
+     "type": "consequence",
+     "source_quote": "For metals, as ions vibrate more at higher temperatures, τ decreases, causing ρ to rise.",
+     "source_card_id": "wc-phy12-ce-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches temperature dependence for metals"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-020.f3",
+     "text": "Semiconductors: T ↑ → ρ ↓",
+     "peek": "In semiconductors, the increase in carrier density n with temperature causes resistivity to fall",
+     "level": 45,
+     "level_reason": "Explains the inverse temperature behavior in semiconductors.",
+     "type": "consequence",
+     "source_quote": "In semiconductors, the increase in n with temperature usually outweighs the decrease in τ, causing ρ to fall.",
+     "source_card_id": "wc-phy12-ce-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches temperature dependence for semiconductors"
+     }
+    }
+   ],
+   "lookalike_key": "resistance_vs_resistivity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-020"
+   ],
+   "source_quotes": [
+    "The SI unit is ohm-meter (Ω m).",
+    "For metals, as ions vibrate more at higher temperatures, τ decreases, causing ρ to rise.",
+    "In semiconductors, the increase in n with temperature usually outweighs the decrease in τ, causing ρ to fall."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains resistivity through microscopic parameters: charge carrier density and collision time."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-021",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "j⃗ = σ E⃗",
+    "level": 35,
+    "why": "The vector/microscopic form of Ohm's law relating current density to electric field."
+   },
+   "level": 35,
+   "level_reason": "Introduces vector calculus concepts to electricity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-021.f1",
+     "text": "j⃗ points in direction of E⃗",
+     "peek": "Current density j is a vector that points in the direction of the electric field E",
+     "level": 20,
+     "level_reason": "Defines the vector nature and directionality of the law.",
+     "type": "consequence",
+     "source_quote": "j points in the direction of E.",
+     "source_card_id": "wc-phy12-ce-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches vector direction relationship"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-021.f2",
+     "text": "σ is independent of E⃗",
+     "peek": "For ohmic materials, conductivity σ remains constant regardless of the electric field strength",
+     "level": 35,
+     "level_reason": "Specifies the condition for linearity in Ohm's law.",
+     "type": "condition",
+     "source_quote": "the material is ohmic, meaning σ is independent of E.",
+     "source_card_id": "wc-phy12-ce-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches condition for Ohm's law"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ce-v3-031",
+      "correction": "Conductivity is constant for Ohmic materials; GaAs is non-Ohmic and σ varies with E."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-021"
+   ],
+   "source_quotes": [
+    "j points in the direction of E.",
+    "the material is ohmic, meaning σ is independent of E."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The vector/microscopic form of Ohm's law relating current density to electric field."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-022",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mobility (μ)",
+    "level": 40,
+    "why": "Defines how easily charge carriers move through a medium per unit electric field."
+   },
+   "level": 40,
+   "level_reason": "Standard property used in semiconductor and conductor physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-022.f1",
+     "text": "μ = vd / E",
+     "peek": "Mobility is defined as the magnitude of drift velocity acquired per unit electric field",
+     "level": 15,
+     "level_reason": "Basic definition formula.",
+     "type": "symbol",
+     "source_quote": "By definition, μ = vd / E.",
+     "source_card_id": "wc-phy12-ce-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches defining formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-022.f2",
+     "text": "T ↑ → μ ↓",
+     "peek": "Mobility typically decreases as temperature increases due to increased scattering",
+     "level": 40,
+     "level_reason": "Relates microscopic scattering to macroscopic mobility.",
+     "type": "consequence",
+     "source_quote": "Mobility values typically decrease as temperature increases due to increased scattering.",
+     "source_card_id": "wc-phy12-ce-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches temperature dependence"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-022"
+   ],
+   "source_quotes": [
+    "By definition, μ = vd / E.",
+    "Mobility values typically decrease as temperature increases due to increased scattering."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how easily charge carriers move through a medium per unit electric field."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-026",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "I = Iₑ + Iₕ",
+    "level": 50,
+    "why": "Calculates the total current in semiconductors from both electron and hole movement."
+   },
+   "level": 50,
+   "level_reason": "Integrates electron and hole physics into current electricity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-026.f1",
+     "text": "σ = e(nₑμₑ + nₕμₕ)",
+     "peek": "Conductivity in semiconductors depends on both electron and hole densities and mobilities",
+     "level": 60,
+     "level_reason": "Advanced formula combining density and mobility.",
+     "type": "other",
+     "source_quote": "we can write σ = e(ne μe + nh μh).",
+     "source_card_id": "wc-phy12-ce-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches conductivity expression for semiconductors"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-026.f2",
+     "text": "Usually μₑ > μₕ",
+     "peek": "Electrons generally have higher mobility than holes in most semiconductors",
+     "level": 45,
+     "level_reason": "Common comparative property in semiconductor devices.",
+     "type": "value",
+     "source_quote": "Usually, μe > μh.",
+     "source_card_id": "wc-phy12-ce-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches relative mobilities"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-026"
+   ],
+   "source_quotes": [
+    "we can write σ = e(ne μe + nh μh).",
+    "Usually, μe > μh."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total current in semiconductors from both electron and hole movement."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-027",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Field propagation",
+    "level": 30,
+    "why": "Explains why electricity appears to travel near the speed of light."
+   },
+   "level": 30,
+   "level_reason": "Common conceptual hurdle in understanding electrical circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-027.f1",
+     "text": "vfield ≈ 3 × 10⁸ m/s",
+     "peek": "The electric field is established at the speed of electromagnetic waves",
+     "level": 30,
+     "level_reason": "Defines the speed of signal transmission.",
+     "type": "value",
+     "source_quote": "the electric field is established throughout the circuit at the speed of electromagnetic waves (c ≈ 3 × 10⁸ m/s).",
+     "source_card_id": "wc-phy12-ce-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches field propagation speed"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-027.f2",
+     "text": "vd ≈ 10⁻⁴ m/s",
+     "peek": "Electron drift speed is extremely slow compared to the field propagation speed",
+     "level": 35,
+     "level_reason": "Provides scale for drift velocity.",
+     "type": "value",
+     "source_quote": "given that electron drift speed is only ~10⁻⁴ m/s.",
+     "source_card_id": "wc-phy12-ce-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches typical drift speed for comparison"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-027"
+   ],
+   "source_quotes": [
+    "the electric field is established throughout the circuit at the speed of electromagnetic waves (c ≈ 3 × 10⁸ m/s).",
+    "given that electron drift speed is only ~10⁻⁴ m/s."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why electricity appears to travel near the speed of light."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-031",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "GaAs V-I relation",
+    "level": 80,
+    "why": "Example of complex non-ohmic behavior with non-unique voltage values."
+   },
+   "level": 80,
+   "level_reason": "Special case in semiconductor physics often asked in advanced JEE levels.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-031.f1",
+     "text": "Rdiff = ΔV/ΔI < 0",
+     "peek": "Region where current decreases as voltage increases, known as negative resistance",
+     "level": 80,
+     "level_reason": "Advanced semiconductor behavior (Gallium Arsenide).",
+     "type": "other",
+     "source_quote": "it enters a 'negative resistance' region where the current actually decreases as voltage continues to rise.",
+     "source_card_id": "wc-phy12-ce-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Negative resistance condition correctly stated"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-031.f2",
+     "text": "Non-unique V for same I",
+     "peek": "A specific current value can correspond to multiple different voltage values",
+     "level": 75,
+     "level_reason": "Highlights non-invertible mapping in complex materials.",
+     "type": "consequence",
+     "source_quote": "if you pick a specific value of current I, there could be multiple corresponding values of V on the graph.",
+     "source_card_id": "wc-phy12-ce-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly describes GaAs V-I curve"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-031"
+   ],
+   "source_quotes": [
+    "it enters a 'negative resistance' region where the current actually decreases as voltage continues to rise.",
+    "if you pick a specific value of current I, there could be multiple corresponding values of V on the graph."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Example of complex non-ohmic behavior with non-unique voltage values."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-032",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Resistivity ρ",
+    "level": 15,
+    "why": "It defines a material's intrinsic ability to oppose current, ranging vastly across metals and insulators."
+   },
+   "level": 15,
+   "level_reason": "Foundational property of materials in current electricity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-032.f1",
+     "text": "Metal: 10⁻⁸ to 10⁻⁶ Ωm",
+     "peek": "Metals have very low resistivity, typically ranging from 10⁻⁸ Ωm to 10⁻⁶ Ωm.",
+     "level": 15,
+     "level_reason": "Basic typical values for conductors.",
+     "type": "value",
+     "source_quote": "Metals have very low resistivity, typically ranging from 10⁻⁸ Ωm to 10⁻⁶ Ωm",
+     "source_card_id": "wc-phy12-ce-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard metal resistivity range"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-032.f2",
+     "text": "Insulator: > 10¹² Ωm",
+     "peek": "Insulators exhibit high resistivities, often exceeding metal values by a factor of 10¹⁸.",
+     "level": 20,
+     "level_reason": "Order of magnitude comparison for insulators.",
+     "type": "value",
+     "source_quote": "insulators like rubber, ceramics, and plastics exhibit incredibly high resistivities",
+     "source_card_id": "wc-phy12-ce-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Matches card shortcut correctly"
+     }
+    }
+   ],
+   "lookalike_key": "resistivity-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-032"
+   ],
+   "source_quotes": [
+    "Metals have very low resistivity, typically ranging from 10⁻⁸ Ωm to 10⁻⁶ Ωm",
+    "insulators like rubber, ceramics, and plastics exhibit incredibly high resistivities"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines a material's intrinsic ability to oppose current, ranging vastly across metals and insulators."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-035",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Temp. coefficient α",
+    "level": 25,
+    "why": "Quantifies how sensitive a material's resistivity is to temperature changes."
+   },
+   "level": 25,
+   "level_reason": "Key parameter for thermal resistance problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-035.f1",
+     "text": "Unit: K⁻¹ or °C⁻¹",
+     "peek": "The SI unit for the temperature coefficient α involves the reciprocal of temperature.",
+     "level": 15,
+     "level_reason": "Basic unit identification.",
+     "type": "unit",
+     "source_quote": "The SI unit for α involves the reciprocal of temperature.",
+     "source_card_id": "wc-phy12-ce-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct SI units for coefficient"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-035.f2",
+     "text": "α > 0 for metals",
+     "peek": "For metallic conductors, resistivity increases with rise in temperature, making α positive.",
+     "level": 25,
+     "level_reason": "Sign convention for conductors.",
+     "type": "condition",
+     "source_quote": "For metallic conductors, resistivity increases with rise in temperature.",
+     "source_card_id": "wc-phy12-ce-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Metals have positive temperature coefficient"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-035.f3",
+     "text": "α varies with T",
+     "peek": "The coefficient α itself varies slightly with temperature and is assumed constant only over a limited range.",
+     "level": 60,
+     "level_reason": "Advanced nuance regarding the constancy of α.",
+     "type": "other",
+     "source_quote": "It is assumed constant only over a limited range of temperatures",
+     "source_card_id": "wc-phy12-ce-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Alpha depends slightly on temperature"
+     }
+    }
+   ],
+   "lookalike_key": "temp-resistivity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-035"
+   ],
+   "source_quotes": [
+    "The SI unit for α involves the reciprocal of temperature.",
+    "For metallic conductors, resistivity increases with rise in temperature.",
+    "It is assumed constant only over a limited range of temperatures"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies how sensitive a material's resistivity is to temperature changes."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-036",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Low T Resistivity",
+    "level": 70,
+    "why": "Describes the non-linear behavior and residual resistivity of metals near absolute zero."
+   },
+   "level": 70,
+   "level_reason": "Advanced topic involving deviations from ideal linear behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-036.f1",
+     "text": "ρ is non-linear near 0 K",
+     "peek": "As T approaches 0 K, the resistivity of a metal like copper deviates from a straight line.",
+     "level": 65,
+     "level_reason": "Deviation from the linear model at low temperatures.",
+     "type": "condition",
+     "source_quote": "As T approaches 0 K, the resistivity of a typical metal like copper does not follow the straight-line extrapolation",
+     "source_card_id": "wc-phy12-ce-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-036.f2",
+     "text": "Has residual ρ at 0 K",
+     "peek": "The curve flattens out, showing a residual resistivity even at absolute zero due to defects.",
+     "level": 75,
+     "level_reason": "Concept of residual resistivity in real crystals.",
+     "type": "value",
+     "source_quote": "showing a residual resistivity even at absolute zero, often due to impurities and lattice defects.",
+     "source_card_id": "wc-phy12-ce-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-036.f3",
+     "text": "ρ ∝ T⁵ in cryogenic regime",
+     "peek": "In the cryogenic regime, the resistivity varies more steeply than a linear function, often as T⁵.",
+     "level": 85,
+     "level_reason": "Specific power law for low-temperature resistivity.",
+     "type": "other",
+     "source_quote": "In this cryogenic regime, the resistivity varies more steeply than a linear function (often proportional to T⁵).",
+     "source_card_id": "wc-phy12-ce-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-036"
+   ],
+   "source_quotes": [
+    "As T approaches 0 K, the resistivity of a typical metal like copper does not follow the straight-line extrapolation",
+    "showing a residual resistivity even at absolute zero, often due to impurities and lattice defects.",
+    "In this cryogenic regime, the resistivity varies more steeply than a linear function (often proportional to T⁵)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the non-linear behavior and residual resistivity of metals near absolute zero."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-038",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ρ = m / (n e² τ)",
+    "level": 45,
+    "why": "Relates macroscopic resistivity to microscopic electron dynamics and collision time."
+   },
+   "level": 45,
+   "level_reason": "Standard microscopic model for Ohm's law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-038.f1",
+     "text": "τ: relaxation time",
+     "peek": "τ is the average time between successive collisions of drifting electrons with ions.",
+     "level": 30,
+     "level_reason": "Identification of the microscopic variable.",
+     "type": "symbol",
+     "source_quote": "the average time between successive collisions, known as the relaxation time τ",
+     "source_card_id": "wc-phy12-ce-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-038.f2",
+     "text": "Metals: n is constant",
+     "peek": "In a metal, the number of free electrons per unit volume (n) is virtually independent of temperature.",
+     "level": 50,
+     "level_reason": "Crucial distinction between metals and semiconductors.",
+     "type": "condition",
+     "source_quote": "the number of free electrons per unit volume (n) is determined by the atomic structure and is virtually independent of temperature.",
+     "source_card_id": "wc-phy12-ce-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-038.f3",
+     "text": "T ↑ → τ decreases",
+     "peek": "As temperature increases, ions vibrate more, decreasing the time between collisions (τ).",
+     "level": 45,
+     "level_reason": "Microscopic explanation of why resistance rises.",
+     "type": "cause",
+     "source_quote": "As a result, the average time between successive collisions, known as the relaxation time τ, decreases.",
+     "source_card_id": "wc-phy12-ce-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-038"
+   ],
+   "source_quotes": [
+    "the average time between successive collisions, known as the relaxation time τ",
+    "the number of free electrons per unit volume (n) is determined by the atomic structure and is virtually independent of temperature.",
+    "As a result, the average time between successive collisions, known as the relaxation time τ, decreases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates macroscopic resistivity to microscopic electron dynamics and collision time."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-042",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = Vᵢ = I²R = V²/R",
+    "level": 20,
+    "why": "Governs electrical energy conversion rate and heating losses in resistors."
+   },
+   "level": 20,
+   "level_reason": "Fundamental derivation and application of the power law in circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-042.f1",
+     "text": "Unit: Watt (W) = 1 J/s",
+     "peek": "The SI unit of power is the Watt (W), where 1 W = 1 J/s",
+     "level": 10,
+     "level_reason": "Basic definition and unit of electrical power.",
+     "type": "unit",
+     "source_quote": "The SI unit of power is the Watt (W), where 1 W = 1 J/s.",
+     "source_card_id": "wc-phy12-ce-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-042.f2",
+     "text": "Represents Joule heating",
+     "peek": "The equations represent the 'Ohmic loss' or 'Joule heating' in the resistor",
+     "level": 20,
+     "level_reason": "Physical meaning of dissipated electrical power.",
+     "type": "consequence",
+     "source_quote": "These equations represent the 'Ohmic loss' or 'Joule heating' in the resistor.",
+     "source_card_id": "wc-phy12-ce-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-042"
+   ],
+   "source_quotes": [
+    "The SI unit of power is the Watt (W), where 1 W = 1 J/s.",
+    "These equations represent the 'Ohmic loss' or 'Joule heating' in the resistor."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Governs electrical energy conversion rate and heating losses in resistors."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-045",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "εeq = Σ εi",
+    "level": 25,
+    "why": "Calculates the total electromotive force of cells in series."
+   },
+   "level": 25,
+   "level_reason": "Fundamental DC circuit analysis involving multiple sources.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-045.f1",
+     "text": "Aiding: εeq = ε₁ + ε₂",
+     "peek": "If the positive terminal of one cell is connected to the negative of the next, emfs add",
+     "level": 15,
+     "level_reason": "Basic series addition rule.",
+     "type": "condition",
+     "source_quote": "If the positive terminal of one cell is connected to the negative of the next, their emfs add up",
+     "source_card_id": "wc-phy12-ce-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches condition for addition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-045.f2",
+     "text": "Opposing: εeq = ε₁ − ε₂",
+     "peek": "If connected in opposition (positive to positive), the emfs subtract",
+     "level": 40,
+     "level_reason": "Handling polarity in voltage sources.",
+     "type": "condition",
+     "source_quote": "if they are connected in opposition (positive to positive), the emfs subtract",
+     "source_card_id": "wc-phy12-ce-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches condition for subtraction"
+     }
+    }
+   ],
+   "lookalike_key": "series_cells",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-045"
+   ],
+   "source_quotes": [
+    "If the positive terminal of one cell is connected to the negative of the next, their emfs add up",
+    "if they are connected in opposition (positive to positive), the emfs subtract"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total electromotive force of cells in series."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-046",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "req = r₁ + r₂ + ... + rn",
+    "level": 35,
+    "why": "Determines total internal resistance in a series cell bank."
+   },
+   "level": 35,
+   "level_reason": "Covers internal resistance properties in multi-cell circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-046.f1",
+     "text": "req is a scalar quantity",
+     "peek": "Internal resistance is a scalar and does not depend on the battery's polarity",
+     "level": 50,
+     "level_reason": "Crucial distinction between directed EMF and scalar resistance.",
+     "type": "other",
+     "source_quote": "Unlike emf, internal resistance is a scalar quantity and does not depend on the battery's polarity",
+     "source_card_id": "wc-phy12-ce-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains simple arithmetic addition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-046.f2",
+     "text": "r always adds in series",
+     "peek": "Even if a cell is connected in reverse, internal resistance still adds to total",
+     "level": 60,
+     "level_reason": "Common student trap involving reversed cells.",
+     "type": "consequence",
+     "source_quote": "even if a cell is connected in reverse (opposing emf), its internal resistance still adds to the total.",
+     "source_card_id": "wc-phy12-ce-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies independence from polarity"
+     }
+    }
+   ],
+   "lookalike_key": "series_cells",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-046"
+   ],
+   "source_quotes": [
+    "Unlike emf, internal resistance is a scalar quantity and does not depend on the battery's polarity",
+    "even if a cell is connected in reverse (opposing emf), its internal resistance still adds to the total."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines total internal resistance in a series cell bank."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-048",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "εeq/req = Σ εi/(ri)",
+    "level": 65,
+    "why": "The general solution for varied cells in parallel."
+   },
+   "level": 65,
+   "level_reason": "Advanced circuit theory for non-identical parallel sources.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-048.f1",
+     "text": "1/req = Σ(1/(ri))",
+     "peek": "Net internal resistance follows the reciprocal law",
+     "level": 50,
+     "level_reason": "Applying resistor laws to cell internal resistance.",
+     "type": "other",
+     "source_quote": "The net internal resistance req follows the reciprocal law: 1/req = Σ(1/ri).",
+     "source_card_id": "wc-phy12-ce-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides required formula for denominator"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ce-v3-046",
+      "correction": "The reciprocal sum formula applies to parallel combinations, not series circuits."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-048.f2",
+     "text": "Low r dominates εeq",
+     "peek": "A cell with very low internal resistance dominates the final equivalent emf",
+     "level": 75,
+     "level_reason": "Insight into weighted voltage averaging.",
+     "type": "consequence",
+     "source_quote": "a cell with very low internal resistance dominates the final equivalent emf.",
+     "source_card_id": "wc-phy12-ce-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives physical intuition"
+     }
+    }
+   ],
+   "lookalike_key": "parallel_cells",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-048"
+   ],
+   "source_quotes": [
+    "The net internal resistance req follows the reciprocal law: 1/req = Σ(1/ri).",
+    "a cell with very low internal resistance dominates the final equivalent emf."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The general solution for varied cells in parallel."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-050",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Σ Iin = Σ Iout",
+    "level": 15,
+    "why": "Ensures current balance at any circuit junction."
+   },
+   "level": 15,
+   "level_reason": "First law of circuit analysis for JEE students.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-050.f1",
+     "text": "Charge is conserved",
+     "peek": "Direct consequence of conservation of charge: charge cannot accumulate at a point",
+     "level": 20,
+     "level_reason": "Theoretical basis of the Junction Rule.",
+     "type": "cause",
+     "source_quote": "This is a direct consequence of the conservation of electric charge: since charge cannot accumulate or vanish at a point",
+     "source_card_id": "wc-phy12-ce-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies physical conservation principle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-050.f2",
+     "text": "Algebraic sum is zero",
+     "peek": "Currents entering are positive and leaving are negative, making the sum zero",
+     "level": 25,
+     "level_reason": "Mathematical convention for nodal analysis.",
+     "type": "condition",
+     "source_quote": "currents entering a junction are often taken as positive and those leaving as negative, making the algebraic sum zero.",
+     "source_card_id": "wc-phy12-ce-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides alternate formulation"
+     }
+    }
+   ],
+   "lookalike_key": "kirchhoff",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-050"
+   ],
+   "source_quotes": [
+    "This is a direct consequence of the conservation of electric charge: since charge cannot accumulate or vanish at a point",
+    "currents entering a junction are often taken as positive and those leaving as negative, making the algebraic sum zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures current balance at any circuit junction."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-051",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Σ Δ V = 0",
+    "level": 25,
+    "why": "Requires the net energy change in a closed circuit loop to be zero."
+   },
+   "level": 25,
+   "level_reason": "Second law of circuit analysis for JEE students.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-051.f1",
+     "text": "Energy is conserved",
+     "peek": "This rule is rooted in the conservation of energy",
+     "level": 20,
+     "level_reason": "Theoretical basis of the Loop Rule.",
+     "type": "cause",
+     "source_quote": "This rule is rooted in the conservation of energy.",
+     "source_card_id": "wc-phy12-ce-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies physical conservation principle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-051.f2",
+     "text": "Field is conservative",
+     "peek": "Net work done by electric fields must be zero because the field is conservative",
+     "level": 70,
+     "level_reason": "Relates circuit laws to potential field properties.",
+     "type": "cause",
+     "source_quote": "net work done by the electric fields must be zero because the electrostatic field is conservative.",
+     "source_card_id": "wc-phy12-ce-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains underlying field property"
+     }
+    }
+   ],
+   "lookalike_key": "kirchhoff",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-051"
+   ],
+   "source_quotes": [
+    "This rule is rooted in the conservation of energy.",
+    "net work done by the electric fields must be zero because the electrostatic field is conservative."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Requires the net energy change in a closed circuit loop to be zero."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-062",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "R/S = l₁/(100 − l₁)",
+    "level": 20,
+    "why": "Standard formula for finding unknown resistance using a meter bridge."
+   },
+   "level": 20,
+   "level_reason": "Fundamental Class 12 laboratory experiment and formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-062.f1",
+     "text": "Wire length = 1 meter",
+     "peek": "The meter bridge consists of a 1-meter long uniform wire.",
+     "level": 10,
+     "level_reason": "Basic physical specification of the bridge apparatus.",
+     "type": "condition",
+     "source_quote": "The meter bridge consists of a 1-meter long uniform wire.",
+     "source_card_id": "wc-phy12-ce-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies length of wire in formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-062.f2",
+     "text": "Galvanometer reads zero",
+     "peek": "At the null point, the galvanometer reads zero current.",
+     "level": 15,
+     "level_reason": "Defines the experimental balance condition.",
+     "type": "condition",
+     "source_quote": "the null point (where the galvanometer reads zero)",
+     "source_card_id": "wc-phy12-ce-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the required condition for formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-062.f3",
+     "text": "R ∝ length l₁",
+     "peek": "Resistance of each segment is proportional to its length in a uniform wire.",
+     "level": 25,
+     "level_reason": "Explains why lengths can substitute for resistances.",
+     "type": "consequence",
+     "source_quote": "the resistance of each segment is proportional to its length.",
+     "source_card_id": "wc-phy12-ce-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains foundation of the numerator"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-062.f4",
+     "text": "R sits in gap with l₁",
+     "peek": "The unknown resistance R must be paired with the adjacent length l₁.",
+     "level": 40,
+     "level_reason": "Crucial for correct formula setup and avoiding common traps.",
+     "type": "condition",
+     "source_quote": "R sits in the same gap as l₁, so R goes with l₁ in the numerator.",
+     "source_card_id": "wc-phy12-ce-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes setup topology for the formula"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ce-v3-063",
+      "correction": "R must be proportional to its adjacent length segment l₁."
+     }
+    }
+   ],
+   "lookalike_key": "meter_bridge",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-062"
+   ],
+   "source_quotes": [
+    "The meter bridge consists of a 1-meter long uniform wire.",
+    "the null point (where the galvanometer reads zero)",
+    "the resistance of each segment is proportional to its length.",
+    "R sits in the same gap as l₁, so R goes with l₁ in the numerator."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard formula for finding unknown resistance using a meter bridge."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-063",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "R_wire ∝ l",
+    "level": 40,
+    "why": "The uniformity assumption allowing length ratios to represent resistance ratios."
+   },
+   "level": 40,
+   "level_reason": "Focuses on the derivation assumptions of the meter bridge.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-063.f1",
+     "text": "λ = ρ/A is constant",
+     "peek": "Resistance per unit length λ remains constant throughout a uniform wire.",
+     "level": 30,
+     "level_reason": "Defines the physical meaning of a uniform wire.",
+     "type": "condition",
+     "source_quote": "assumption that the wire is perfectly uniform. If the resistance per unit length λ = ρ/A is constant",
+     "source_card_id": "wc-phy12-ce-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States condition for R proportional to l"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-063.f2",
+     "text": "Fails if wire is kinked",
+     "peek": "Non-uniformity from kinks or stretching leads to inaccurate results.",
+     "level": 55,
+     "level_reason": "Explains practical limitations of the uniformity assumption.",
+     "type": "condition",
+     "source_quote": "if the wire is kinked, worn out, or stretched unevenly, λ varies",
+     "source_card_id": "wc-phy12-ce-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides an explicit failure condition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-063"
+   ],
+   "source_quotes": [
+    "assumption that the wire is perfectly uniform. If the resistance per unit length λ = ρ/A is constant",
+    "if the wire is kinked, worn out, or stretched unevenly, λ varies"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The uniformity assumption allowing length ratios to represent resistance ratios."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-064",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "End Errors",
+    "level": 60,
+    "why": "Corrects for contact resistance at bridge wire joints."
+   },
+   "level": 60,
+   "level_reason": "Requires understanding of non-ideal effects in circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-064.f1",
+     "text": "Adds extra length α and β",
+     "peek": "End errors are equivalent to adding lengths α and β to the wire ends.",
+     "level": 50,
+     "level_reason": "Advanced correction factor for precision measurements.",
+     "type": "value",
+     "source_quote": "end resistances are equivalent to lengths α and β of the bridge wire",
+     "source_card_id": "wc-phy12-ce-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines what end errors add mathematically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-064.f2",
+     "text": "Shifted electrical zero",
+     "peek": "The true electrical zero does not coincide with the 0 cm mark.",
+     "level": 55,
+     "level_reason": "Explains the physical meaning of the error.",
+     "type": "consequence",
+     "source_quote": "actual electrical zero is not at the 0 cm mark",
+     "source_card_id": "wc-phy12-ce-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes physical consequence of the error"
+     }
+    }
+   ],
+   "lookalike_key": "meter_bridge",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-064"
+   ],
+   "source_quotes": [
+    "end resistances are equivalent to lengths α and β of the bridge wire",
+    "actual electrical zero is not at the 0 cm mark"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Corrects for contact resistance at bridge wire joints."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-066",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Conjugate Arms",
+    "level": 45,
+    "why": "Swapping source and detector does not change the bridge balance condition."
+   },
+   "level": 45,
+   "level_reason": "Concepts of symmetry and invariant conditions in circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-066.f1",
+     "text": "Ig = 0 stays invariant",
+     "peek": "If the bridge is balanced, swapping battery and galvanometer keeps it balanced.",
+     "level": 40,
+     "level_reason": "Fundamental symmetry property of Wheatstone bridges.",
+     "type": "consequence",
+     "source_quote": "swap the battery to BD and the galvanometer to AC, the bridge remains balanced.",
+     "source_card_id": "wc-phy12-ce-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States key property of conjugate arms swap"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-066.f2",
+     "text": "Ig = 0 depends on R only",
+     "peek": "Balance is independent of cell internal resistance or galvanometer sensitivity.",
+     "level": 50,
+     "level_reason": "Highlights independence from external circuit parameters.",
+     "type": "consequence",
+     "source_quote": "balance is purely a function of the four resistances.",
+     "source_card_id": "wc-phy12-ce-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies independence from cell/galvanometer properties"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-066"
+   ],
+   "source_quotes": [
+    "swap the battery to BD and the galvanometer to AC, the bridge remains balanced.",
+    "balance is purely a function of the four resistances."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Swapping source and detector does not change the bridge balance condition."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-069",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Transient Current",
+    "level": 30,
+    "why": "Temporary charge flow that exists until potentials are equalized."
+   },
+   "level": 30,
+   "level_reason": "Conceptual understanding of non-steady state current.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-069.f1",
+     "text": "Brief duration only",
+     "peek": "Transient current exists only until the driving charges are neutralized.",
+     "level": 20,
+     "level_reason": "Definition of the term 'transient' in circuits.",
+     "type": "condition",
+     "source_quote": "exists only for a very brief duration.",
+     "source_card_id": "wc-phy12-ce-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines core temporal property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-069.f2",
+     "text": "Stops when E = 0",
+     "peek": "Current vanishes once the internal electric field is neutralized.",
+     "level": 35,
+     "level_reason": "Link between electric field and current flow.",
+     "type": "cause",
+     "source_quote": "Once the potential difference disappears, the internal field becomes zero and the current stops.",
+     "source_card_id": "wc-phy12-ce-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the physical stopping condition"
+     }
+    }
+   ],
+   "lookalike_key": "steady_vs_transient",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-069"
+   ],
+   "source_quotes": [
+    "exists only for a very brief duration.",
+    "Once the potential difference disappears, the internal field becomes zero and the current stops."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Temporary charge flow that exists until potentials are equalized."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-071",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ohm's Analogy",
+    "level": 40,
+    "why": "Mathematical parallel between electrical current and heat flow."
+   },
+   "level": 40,
+   "level_reason": "Conceptual/Historical context for Ohm's Law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-071.f1",
+     "text": "I is like heat flow",
+     "peek": "Electric current corresponds to the rate of heat flow in thermal systems.",
+     "level": 40,
+     "level_reason": "Classic historical analogy used in current electricity.",
+     "type": "other",
+     "source_quote": "electric current (I) is analogous to the rate of heat flow.",
+     "source_card_id": "wc-phy12-ce-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the analogous current quantity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-071.f2",
+     "text": "E is like temp gradient",
+     "peek": "The electric field corresponds to the temperature gradient in thermal conduction.",
+     "level": 45,
+     "level_reason": "Linking driving forces in two different physical domains.",
+     "type": "other",
+     "source_quote": "electric field (E) acting within a conductor corresponds to the temperature gradient",
+     "source_card_id": "wc-phy12-ce-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the analogous driving force"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-071"
+   ],
+   "source_quotes": [
+    "electric current (I) is analogous to the rate of heat flow.",
+    "electric field (E) acting within a conductor corresponds to the temperature gradient"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mathematical parallel between electrical current and heat flow."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-073",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "R ∝ 1/A",
+    "level": 20,
+    "why": "Shows how wider pathways reduce opposition to electron flow."
+   },
+   "level": 20,
+   "level_reason": "Standard geometric factor in resistance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-073.f1",
+     "text": "R ∝ 1/r²",
+     "peek": "Since A = πr², resistance is inversely proportional to the square of the radius",
+     "level": 35,
+     "level_reason": "Translates area dependence to radius, common in numericals.",
+     "type": "other",
+     "source_quote": "Since A = π r², resistance is inversely proportional to the square of the radius.",
+     "source_card_id": "wc-phy12-ce-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives inverse square relation with radius"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-073.f2",
+     "text": "Needs uniform cross-section",
+     "peek": "This relation is strictly for uniform cross-sections",
+     "level": 40,
+     "level_reason": "Specifies geometric limitation of the simplified formula.",
+     "type": "condition",
+     "source_quote": "This relation is strictly for uniform cross-sections.",
+     "source_card_id": "wc-phy12-ce-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives necessary condition"
+     }
+    }
+   ],
+   "lookalike_key": "res-geom",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-073"
+   ],
+   "source_quotes": [
+    "Since A = π r², resistance is inversely proportional to the square of the radius.",
+    "This relation is strictly for uniform cross-sections."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Shows how wider pathways reduce opposition to electron flow."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-075",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = El",
+    "level": 30,
+    "why": "Relates potential difference to the internal electric field in a conductor."
+   },
+   "level": 30,
+   "level_reason": "Connects macroscopic V to microscopic E.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-075.f1",
+     "text": "Needs uniform field",
+     "peek": "This relationship assumes the electric field is perfectly uniform",
+     "level": 40,
+     "level_reason": "Critical assumption for the simplified algebraic form.",
+     "type": "condition",
+     "source_quote": "This equation assumes the electric field is perfectly uniform and the conductor has a constant cross-section",
+     "source_card_id": "wc-phy12-ce-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides necessary condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-075.f2",
+     "text": "E is voltage per meter",
+     "peek": "The electric field is essentially the 'voltage per meter' along the wire",
+     "level": 20,
+     "level_reason": "Conceptual definition of field strength in a wire.",
+     "type": "other",
+     "source_quote": "The electric field is essentially the 'voltage per meter' along the wire.",
+     "source_card_id": "wc-phy12-ce-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides practical interpretation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-075"
+   ],
+   "source_quotes": [
+    "This equation assumes the electric field is perfectly uniform and the conductor has a constant cross-section",
+    "The electric field is essentially the 'voltage per meter' along the wire."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates potential difference to the internal electric field in a conductor."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-077",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ε = V₊ + V₋",
+    "level": 35,
+    "why": "Defines the source voltage of a cell from its interface potentials."
+   },
+   "level": 35,
+   "level_reason": "Introduces the concept of chemical potential in cells.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-077.f1",
+     "text": "Open circuit: V = ε",
+     "peek": "EMF is the potential difference between cell terminals when no current is drawn",
+     "level": 20,
+     "level_reason": "Fundamental definition of EMF.",
+     "type": "condition",
+     "source_quote": "EMF is the potential difference between cell terminals when no current is drawn (open circuit).",
+     "source_card_id": "wc-phy12-ce-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States macroscopic open circuit condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-077.f2",
+     "text": "Size does not affect ε",
+     "peek": "EMF is independent of the cell's physical size",
+     "level": 45,
+     "level_reason": "Clarifies that EMF is intensive, not extensive.",
+     "type": "other",
+     "source_quote": "independent of the cell's physical size.",
+     "source_card_id": "wc-phy12-ce-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies independence from physical size"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-077.f3",
+     "text": "Potential, not force",
+     "peek": "Electromotive Force (ε) is a potential difference, not a force",
+     "level": 15,
+     "level_reason": "Clarifies terminology.",
+     "type": "other",
+     "source_quote": "The term Electromotive Force (ε) is a historical misnomer; it is a potential difference, not a force.",
+     "source_card_id": "wc-phy12-ce-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies historical misnomer"
+     }
+    }
+   ],
+   "lookalike_key": "cell-volts",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-077"
+   ],
+   "source_quotes": [
+    "EMF is the potential difference between cell terminals when no current is drawn (open circuit).",
+    "independent of the cell's physical size.",
+    "The term Electromotive Force (ε) is a historical misnomer; it is a potential difference, not a force."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the source voltage of a cell from its interface potentials."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-079",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = ε − Ir",
+    "level": 40,
+    "why": "Models the real-world terminal voltage of a discharging battery."
+   },
+   "level": 40,
+   "level_reason": "Essential for solving real-world circuit problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-079.f1",
+     "text": "V < ε during discharge",
+     "peek": "Terminal voltage V is less than the EMF by the amount Ir due to internal resistance r",
+     "level": 30,
+     "level_reason": "Core relationship for non-ideal cells.",
+     "type": "consequence",
+     "source_quote": "The terminal voltage V is less than the EMF by the amount Ir due to internal resistance r.",
+     "source_card_id": "wc-phy12-ce-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes relation during discharge"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-079.f2",
+     "text": "Ir is 'lost volts'",
+     "peek": "The 'lost volts' inside the electrolyte is simply Ir",
+     "level": 25,
+     "level_reason": "Common terminology in competitive physics.",
+     "type": "value",
+     "source_quote": "The 'lost volts' is simply Ir.",
+     "source_card_id": "wc-phy12-ce-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains term 'lost volts'"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-079.f3",
+     "text": "Charging: V = ε + Ir",
+     "peek": "The + sign for V = ε + Ir is only for a cell being charged",
+     "level": 65,
+     "level_reason": "Crucial distinction between charging/discharging states.",
+     "type": "other",
+     "source_quote": "The + sign is only for a cell being charged.",
+     "source_card_id": "wc-phy12-ce-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides equation for charging"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ce-v3-077",
+      "correction": "During charging, the terminal voltage must exceed the EMF to push current back in."
+     }
+    }
+   ],
+   "lookalike_key": "cell-volts",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-079"
+   ],
+   "source_quotes": [
+    "The terminal voltage V is less than the EMF by the amount Ir due to internal resistance r.",
+    "The 'lost volts' is simply Ir.",
+    "The + sign is only for a cell being charged."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Models the real-world terminal voltage of a discharging battery."
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-082",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Imax = ε/r",
+    "level": 50,
+    "why": "Determines the safety and performance limit of a battery."
+   },
+   "level": 50,
+   "level_reason": "Covers critical limits and safety in circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-082.f1",
+     "text": "Occurs when R = 0",
+     "peek": "The maximum theoretical current occurs when external resistance R is zero",
+     "level": 35,
+     "level_reason": "Definition of the short-circuit condition.",
+     "type": "condition",
+     "source_quote": "The maximum theoretical current from a cell is ε/r, occurring when external resistance R is zero.",
+     "source_card_id": "wc-phy12-ce-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States condition for short circuit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-082.f2",
+     "text": "Terminal V = 0",
+     "peek": "In a short-circuit, terminal voltage V drops to zero",
+     "level": 55,
+     "level_reason": "Often missed by students; all energy is lost internally.",
+     "type": "consequence",
+     "source_quote": "In this state, the terminal voltage V = IR drops to zero because all the EMF is 'consumed' by the internal resistance r.",
+     "source_card_id": "wc-phy12-ce-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States terminal voltage drops to zero"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ce-v3-077",
+      "correction": "Terminal voltage V=0 only during a short circuit; EMF ε remains a non-zero property of the cell."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-ce-v3-082.f3",
+     "text": "Causes heat: I²r",
+     "peek": "High power dissipation I²r generates excessive heat",
+     "level": 40,
+     "level_reason": "Explains physical consequences of shorting.",
+     "type": "cause",
+     "source_quote": "high power dissipation (I²r) inside the cell generates excessive heat",
+     "source_card_id": "wc-phy12-ce-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains danger of max current"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-ce-v3-026",
+      "correction": "P = VI = (IR)·I = I²R by Ohm's law."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-ce-v3-082"
+   ],
+   "source_quotes": [
+    "The maximum theoretical current from a cell is ε/r, occurring when external resistance R is zero.",
+    "In this state, the terminal voltage V = IR drops to zero because all the EMF is 'consumed' by the internal resistance r.",
+    "high power dissipation (I²r) inside the cell generates excessive heat"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the safety and performance limit of a battery."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-e3837737-83ac-",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "SI unit of conductance is",
+    "level": 25,
+    "why": "Conductance is measured in Siemens (S) = Ω⁻¹ = mho."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-e3837737-83ac-.a",
+     "text": "Siemens",
+     "peek": "SI unit of conductance is",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Siemens",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "e3837737-83ac-44a9-a3ac-8aaf7a6172c1"
+   ],
+   "source_quotes": [
+    "SI unit of conductance is",
+    "Siemens"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Conductance is measured in Siemens (S) = Ω⁻¹ = mho."
+  }
+ ],
+ "import": {
+  "batch_id": "b-a1e83e5a818f",
+  "at": "2026-12-21T06:41:04.729714+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 37,
+  "imported": 36,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy12-ce-v3-038",
+    "chapter_id": "jee-phy-12-current-electricity",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy12-ce-v3-020"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-current-electricity",
+    "set_count": 36,
+    "content_ceiling": 75,
+    "content_hash": "sha256:32f95b25e6a8816f009a778d078cc35b2777ceb8b4844a251fc29b676f697b99"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-221399d0133c",
+   "at": "2026-12-21T06:41:04.747711+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-current-electricity",
+     "set_count": 37,
+     "content_ceiling": 75,
+     "content_hash": "sha256:f0f763899c6a486b0ae6e2e0d85c3a7ef03a6dc64e627a1bf72f2f216b97f385"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

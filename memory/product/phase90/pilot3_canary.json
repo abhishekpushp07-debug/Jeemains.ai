@@ -1,0 +1,53 @@
+{
+ "declared_budget": 0.2,
+ "bucket_left_before": 1.4772,
+ "canary": {
+  "chapter": "jee-phy-11-laws-of-motion",
+  "cards": 10,
+  "skipped_by_model": 0,
+  "traps": 0,
+  "traps_unresolved": 0,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [],
+  "lint_examples": [
+   "Fails to distinguish Net Force: label_tile",
+   "Medium pushes back of projectile: label_tile",
+   "Stripping real-world friction: label_tile",
+   "Ideal cases as the foundation: label_tile",
+   "Symmetric non-contact forces: label_tile",
+   "Secondary macroscopic effects: label_tile",
+   "Self-adjusting push force: label_tile"
+  ],
+  "verdicts": {
+   "wc-phy11-lom-v3-039": {
+    "anchor": "Newton's Third Law Pairs",
+    "level_ok": false
+   }
+  },
+  "lookalikes": [],
+  "lint": {
+   "fact_label_tile": 7,
+   "fact_level_below_55": 0
+  },
+  "reject": {
+   "tile_fit": 3,
+   "under_2_after_gates": 3,
+   "anchor_fit": 1,
+   "under_2_after_lint": 1,
+   "text_gate": 1,
+   "quote_not_verbatim": 1,
+   "verifier_level_ok": 1
+  },
+  "drafted_sets": 1,
+  "verified_sets": 0,
+  "accepted_sets": 0,
+  "spent": 0.0245
+ },
+ "accepted": [],
+ "cost_per_card": 0.00245,
+ "estimate_full_run": 0.214,
+ "yield_sets_per_card": 0.0,
+ "bucket_spent": 0.0473,
+ "parent_spent": 3.0529
+}

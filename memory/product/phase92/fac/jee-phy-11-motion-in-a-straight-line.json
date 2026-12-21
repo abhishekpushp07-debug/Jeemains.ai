@@ -1,0 +1,1737 @@
+{
+ "at": "2026-12-21T04:41:15.219420+00:00",
+ "chapter": "jee-phy-11-motion-in-a-straight-line",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-motion-in-a-straight-line",
+  "cards": 62,
+  "clusters": 54,
+  "skipped_by_model": 0,
+  "traps": 3,
+  "traps_verified": 5,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "a = d²x/dt² [this_anchor]: Better placed under an acceleration anchor",
+   "vavg = (u + v) / 2 [correct/teaches]: Lacks the required constant acceleration condition",
+   "a = constant [teaches]: Mere translation of the word uniform",
+   "Area under v−t line is Δx [this_anchor]: General property of v-t graphs",
+   "Area unit: m (not m²) [this_anchor]: Refers to area, belongs under v-t graph area",
+   "x ∝ t² if v₀ = 0 [this_anchor]: Relates to displacement-time formula, not v-x",
+   "v = v₀ + at [this_anchor/teaches]: Pure formula restatement belonging to another anchor",
+   "x = v₀t + ½at² [this_anchor/teaches]: Pure formula restatement belonging to another anchor",
+   "∫t dt gives ½t² [this_anchor]: Belongs to position equation derivation, not velocity",
+   "a = −g [teaches]: Lacks required sign convention (if upward is positive)",
+   "v is proportional to t [this_anchor/teaches]: Describes velocity, not the position equation.",
+   "v at height: same in both [correct/entailed]: v means velocity, which reverses sign, so it is not the same.",
+   "If lands at H: Δy = −H [correct/entailed]: Quote says thrown from H. Landing at H means +H.",
+   "Δ x = 0 if return to start [this_anchor]: Describes a property of displacement, not the inequality.",
+   "Path length is scalar [this_anchor]: Basic definition belonging under the displacement anchor.",
+   "Holds for inertial frames [correct/teaches]: True for non-inertial frames too; misleading",
+   "Slope gives relative velocity [correct/teaches]: Lacks condition: slope of WHICH graph",
+   "t = 0 intercept: initial gap [correct/teaches]: Lacks condition: intercept of WHICH graph"
+  ],
+  "lint_examples": [
+   "Valid if size ≪ distance: label_tile",
+   "Ignores internal motions: label_tile",
+   "Uses a single coordinate: label_tile",
+   "Averages path variations: label_tile",
+   "U-shape → a > 0: ascii_minus",
+   "Sign describes direction: label_tile",
+   "ANCHOR x = const ⇒ v = 0: worked_calc",
+   "Bypasses acceleration a: label_tile",
+   "Fails for varying a: label_tile",
+   "Downward-opening parabola: label_tile",
+   "Momentary standstill: label_tile",
+   "Discard negative roots: label_tile",
+   "Includes stop time: label_tile",
+   "Biased toward slower speed: label_tile",
+   "vavg = |v⃗avg|: 1D no U-turn: ascii_minus",
+   "U-turn → vavg > |v⃗avg|: ascii_minus",
+   "Shown by car speedometers: label_tile",
+   "Valid for inertial frames: label_tile",
+   "vB,rel = 0: ascii_subscript",
+   "Opposite: vrel = |vA| + |vB|: ascii_subscript",
+   "Same: vrel = |vA − vB|: ascii_subscript",
+   "aA = aB → vrel is constant: ascii_subscript",
+   "Works for constant arel: label_tile",
+   "Assume aA = aB = 0: ascii_subscript",
+   "ANCHOR va = vβ ⇒ vaβ = 0: worked_calc"
+  ],
+  "lint": {
+   "fact_label_tile": 15,
+   "fact_ascii_minus": 3,
+   "anchor_worked_calc": 2,
+   "fixed_unicode_minus": 1,
+   "fact_ascii_subscript": 5
+  },
+  "reject": {
+   "under_2_after_lint": 12,
+   "tile_fit": 7,
+   "under_2_after_gates": 6,
+   "anchor_fit": 1,
+   "quote_not_verbatim": 1,
+   "verifier_this_anchor": 10,
+   "verifier_correct": 6,
+   "verifier_teaches": 9,
+   "under_2_after_verify": 8,
+   "verifier_entailed": 2,
+   "ambiguous_across_anchors": 1
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-miasl-v3-010",
+    "fact": "vavg = (u + v) / 2",
+    "quote": "If acceleration is constant, vavg over an interval [t₁, t₂] is simply the arithmetic mean: (v₁ + v₂) / 2.",
+    "why": "Lacks the required constant acceleration condition"
+   },
+   {
+    "card": "wc-phy11-miasl-v3-042",
+    "fact": "v at height: same in both",
+    "quote": "The speed at any specific height is identical during both phases, only the direction of velocity is reversed.",
+    "why": "v means velocity, which reverses sign, so it is not the same."
+   },
+   {
+    "card": "wc-phy11-miasl-v3-043",
+    "fact": "If lands at H: Δy = −H",
+    "quote": "If the object is thrown from a height H and lands on the ground, the displacement is -H.",
+    "why": "Quote says thrown from H. Landing at H means +H."
+   },
+   {
+    "card": "wc-phy11-miasl-v3-048",
+    "fact": "Holds for inertial frames",
+    "quote": "It holds for all inertial frames.",
+    "why": "True for non-inertial frames too; misleading"
+   },
+   {
+    "card": "wc-phy11-miasl-v3-062",
+    "fact": "Slope gives relative velocity",
+    "quote": "the slope of this graph at any point gives the instantaneous relative velocity vAB",
+    "why": "Lacks condition: slope of WHICH graph"
+   },
+   {
+    "card": "wc-phy11-miasl-v3-062",
+    "fact": "t = 0 intercept: initial gap",
+    "quote": "The intercept on the y-axis (at t=0) represents the initial separation.",
+    "why": "Lacks condition: intercept of WHICH graph"
+   }
+  ],
+  "cards_already_used": 0,
+  "drafted_sets": 28,
+  "traps_proposed": 6,
+  "verified_sets": 20,
+  "qa": 0,
+  "accepted_sets": 20,
+  "spent": 0.4125,
+  "ai_calls": 13,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-003",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Rectilinear motion",
+    "level": 10,
+    "why": "Describes motion along a straight line, reducing vector complexity to 1D scalars."
+   },
+   "level": 10,
+   "level_reason": "The simplest form of kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-003.f1",
+     "text": "Trajectory is a straight line",
+     "peek": "When an object's trajectory is a straight line, we call it rectilinear motion.",
+     "level": 5,
+     "level_reason": "Basic definition of the term.",
+     "type": "other",
+     "source_quote": "When an object's trajectory is a straight line, we call it rectilinear motion.",
+     "source_card_id": "wc-phy11-miasl-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the core property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-003.f2",
+     "text": "Calculated with ± signs",
+     "peek": "In rectilinear motion, vectors are simplified to scalars with positive or negative signs indicating direction.",
+     "level": 25,
+     "level_reason": "Core convention for solving JEE problems in 1D.",
+     "type": "consequence",
+     "source_quote": "vectors are simplified to scalars with positive or negative signs indicating direction",
+     "source_card_id": "wc-phy11-miasl-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful calculation rule"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-003"
+   ],
+   "source_quotes": [
+    "When an object's trajectory is a straight line, we call it rectilinear motion.",
+    "vectors are simplified to scalars with positive or negative signs indicating direction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes motion along a straight line, reducing vector complexity to 1D scalars."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-005",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = dx/dt",
+    "level": 25,
+    "why": "Defines instantaneous velocity as the time derivative of position."
+   },
+   "level": 25,
+   "level_reason": "Standard application of calculus to mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-005.f1",
+     "text": "Is the slope of the tangent",
+     "peek": "Geometrically, instantaneous velocity represents the slope of the tangent to the x-t graph.",
+     "level": 20,
+     "level_reason": "Geometric definition of instantaneous vs average velocity.",
+     "type": "other",
+     "source_quote": "represents the slope of the tangent to the x-t graph at that specific instant",
+     "source_card_id": "wc-phy11-miasl-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives geometric interpretation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-005.f2",
+     "text": "Is the limit as Δt → 0",
+     "peek": "Instantaneous velocity is the limit of average velocity as the time interval approaches zero.",
+     "level": 25,
+     "level_reason": "Formal calculus-based definition.",
+     "type": "other",
+     "source_quote": "take the limit of average velocity as the time interval approaches zero",
+     "source_card_id": "wc-phy11-miasl-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides limits definition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-005.f3",
+     "text": "v needs a smooth function",
+     "peek": "The derivative exists only if the position-time function is continuous and differentiable.",
+     "level": 60,
+     "level_reason": "Mathematical constraint often tested in theoretical questions.",
+     "type": "condition",
+     "source_quote": "derivative exists only if the function is continuous and differentiable at that point",
+     "source_card_id": "wc-phy11-miasl-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides necessary mathematical condition"
+     }
+    }
+   ],
+   "lookalike_key": "velocity-slopes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-005"
+   ],
+   "source_quotes": [
+    "represents the slope of the tangent to the x-t graph at that specific instant",
+    "take the limit of average velocity as the time interval approaches zero",
+    "derivative exists only if the function is continuous and differentiable at that point"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines instantaneous velocity as the time derivative of position."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-010",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Average Velocity",
+    "level": 10,
+    "why": "Average velocity ignores the path's details between two points, while instantaneous velocity describes the state of motion at every single m"
+   },
+   "level": 10,
+   "level_reason": "Fundamental definition of motion in kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-010.f1",
+     "text": "vavg = Δx / Δt",
+     "peek": "Average velocity is defined as the change in position or displacement divided by the time interval.",
+     "level": 10,
+     "level_reason": "Standard formula definition.",
+     "type": "symbol",
+     "source_quote": "Average velocity is a macro view, defined as the change in position or displacement divided by the time interval.",
+     "source_card_id": "wc-phy11-miasl-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the fundamental formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-010.f2",
+     "text": "vavg = v if motion is uniform",
+     "peek": "Average and instantaneous velocities are equal only when the object moves at a constant velocity.",
+     "level": 30,
+     "level_reason": "Identification of a special motion state.",
+     "type": "consequence",
+     "source_quote": "Only in uniform motion are the two values always equal.",
+     "source_card_id": "wc-phy11-miasl-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches relationship under a specific condition"
+     }
+    }
+   ],
+   "lookalike_key": "velocity-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-010"
+   ],
+   "source_quotes": [
+    "Average velocity is a macro view, defined as the change in position or displacement divided by the time interval.",
+    "Only in uniform motion are the two values always equal."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Average velocity ignores the path's details between two points, while instantaneous velocity describes the state of motion at every single m"
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-011",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "v(t) = dx/dt",
+    "level": 25,
+    "why": "A smooth, unbroken x-t graph implies that the velocity is continuous and well-defined at every point in time."
+   },
+   "level": 25,
+   "level_reason": "Introduction of calculus into kinematic definitions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-011.f1",
+     "text": "v is undefined at kinks",
+     "peek": "Instantaneous velocity cannot be uniquely defined at sharp corners in a position-time graph.",
+     "level": 75,
+     "level_reason": "Advanced graphical interpretation regarding differentiability.",
+     "type": "condition",
+     "source_quote": "At a kink, the instantaneous velocity is not uniquely defined.",
+     "source_card_id": "wc-phy11-miasl-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains failure condition for limits"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-011.f2",
+     "text": "v is slope of x-t graph",
+     "peek": "The derivative of position with respect to time gives the slope of the x-t curve at that point.",
+     "level": 20,
+     "level_reason": "Basic graphical meaning of a derivative.",
+     "type": "consequence",
+     "source_quote": "Calculus then gives velocity at every point of such a curve.",
+     "source_card_id": "wc-phy11-miasl-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives geometric meaning"
+     }
+    }
+   ],
+   "lookalike_key": "velocity-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-011"
+   ],
+   "source_quotes": [
+    "At a kink, the instantaneous velocity is not uniquely defined.",
+    "Calculus then gives velocity at every point of such a curve."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A smooth, unbroken x-t graph implies that the velocity is continuous and well-defined at every point in time."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-012",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a = Δv / Δt",
+    "level": 15,
+    "why": "Average acceleration is defined as the total change in velocity divided by the time interval over which the change occurs."
+   },
+   "level": 15,
+   "level_reason": "Basic definition of acceleration for finite intervals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-012.f1",
+     "text": "a is a vector",
+     "peek": "Average acceleration depends on change in velocity, which has both magnitude and direction.",
+     "level": 20,
+     "level_reason": "Identifying the vector nature of the quantity.",
+     "type": "symbol",
+     "source_quote": "Average acceleration measures the 'average' rate at which an object's velocity vector evolves.",
+     "source_card_id": "wc-phy11-miasl-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies physical quantity type"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-012.f2",
+     "text": "Direction: same as Δv⃗",
+     "peek": "The direction of average acceleration is identical to the direction of the velocity change vector.",
+     "level": 50,
+     "level_reason": "Important vector relation often tested in circular motion.",
+     "type": "consequence",
+     "source_quote": "The direction of average acceleration is the same as the direction of the change in velocity vector",
+     "source_card_id": "wc-phy11-miasl-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches direction rule"
+     }
+    }
+   ],
+   "lookalike_key": "acceleration-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-012"
+   ],
+   "source_quotes": [
+    "Average acceleration measures the 'average' rate at which an object's velocity vector evolves.",
+    "The direction of average acceleration is the same as the direction of the change in velocity vector"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Average acceleration is defined as the total change in velocity divided by the time interval over which the change occurs."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-013",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a = dv/dt",
+    "level": 30,
+    "why": "Instantaneous acceleration is the limit of average acceleration as the time interval becomes infinitesimally small."
+   },
+   "level": 30,
+   "level_reason": "Application of differentiation to find instantaneous rates.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-013.f1",
+     "text": "a = d²x / dt²",
+     "peek": "Instantaneous acceleration is the second derivative of position with respect to time.",
+     "level": 40,
+     "level_reason": "Relating position directly to acceleration via double differentiation.",
+     "type": "symbol",
+     "source_quote": "If you have an x-t equation, differentiate twice (d²x/dt²).",
+     "source_card_id": "wc-phy11-miasl-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects directly to position's second derivative"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-miasl-v3-005",
+      "correction": "Acceleration is the second derivative of position, not velocity itself."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-013.f2",
+     "text": "a = ainst = aavg if a is const",
+     "peek": "For uniform acceleration, the instantaneous and average values are perfectly identical.",
+     "level": 25,
+     "level_reason": "Basic property of uniform motion.",
+     "type": "condition",
+     "source_quote": "For constant acceleration, the instantaneous and average values are identical.",
+     "source_card_id": "wc-phy11-miasl-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides an equality under a condition"
+     }
+    }
+   ],
+   "lookalike_key": "acceleration-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-013"
+   ],
+   "source_quotes": [
+    "If you have an x-t equation, differentiate twice (d²x/dt²).",
+    "For constant acceleration, the instantaneous and average values are identical."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Instantaneous acceleration is the limit of average acceleration as the time interval becomes infinitesimally small."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-014",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Acceleration",
+    "level": 15,
+    "why": "The SI unit of acceleration is m/s², and it can arise from changes in speed, direction, or both."
+   },
+   "level": 15,
+   "level_reason": "Foundational physics units and properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-014.f1",
+     "text": "Unit: m/s²",
+     "peek": "The SI unit of acceleration is meters per second squared.",
+     "level": 5,
+     "level_reason": "Standard SI unit.",
+     "type": "unit",
+     "source_quote": "Its SI unit is meters per second squared (m/s²).",
+     "source_card_id": "wc-phy11-miasl-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the SI unit clearly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-014.f2",
+     "text": "Dimension: L T⁻²",
+     "peek": "The dimensional formula for acceleration is Length per Time squared.",
+     "level": 15,
+     "level_reason": "Standard dimensional analysis.",
+     "type": "dimension",
+     "source_quote": "[a] = L T⁻² (SI: m/s²)",
+     "source_card_id": "wc-phy11-miasl-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the dimensional formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-014"
+   ],
+   "source_quotes": [
+    "Its SI unit is meters per second squared (m/s²).",
+    "[a] = L T⁻² (SI: m/s²)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The SI unit of acceleration is m/s², and it can arise from changes in speed, direction, or both."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-015",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "v-t graph slope",
+    "level": 20,
+    "why": "The slope of a v-t graph represents acceleration: secant slope for average, tangent slope for instantaneous."
+   },
+   "level": 20,
+   "level_reason": "Primary graphical skill for 1D kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-015.f1",
+     "text": "a = tan θ",
+     "peek": "The acceleration at any point is given by the tangent of the angle of the v-t curve.",
+     "level": 25,
+     "level_reason": "Trigonometric representation of derivative.",
+     "type": "symbol",
+     "source_quote": "a = tan θ = dv/dt",
+     "source_card_id": "wc-phy11-miasl-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the trigonometric equivalent"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-015.f2",
+     "text": "Zero slope: a = 0",
+     "peek": "A horizontal line on a v-t graph indicates constant velocity and zero acceleration.",
+     "level": 15,
+     "level_reason": "Basic graphical interpretation.",
+     "type": "consequence",
+     "source_quote": "A zero slope means constant velocity (zero acceleration).",
+     "source_card_id": "wc-phy11-miasl-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains implication of zero slope"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-015.f3",
+     "text": "Secant slope is aavg",
+     "peek": "The slope of the line connecting two points on a v-t graph gives the average acceleration.",
+     "level": 40,
+     "level_reason": "Distinguishing average from instantaneous on a graph.",
+     "type": "consequence",
+     "source_quote": "the slope of that line is the average acceleration for that interval.",
+     "source_card_id": "wc-phy11-miasl-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Distinguishes secant from tangent"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-miasl-v3-013",
+      "correction": "Secant slope gives average acceleration; instantaneous 'a' is the tangent slope."
+     }
+    }
+   ],
+   "lookalike_key": "graph-slopes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-015"
+   ],
+   "source_quotes": [
+    "a = tan θ = dv/dt",
+    "A zero slope means constant velocity (zero acceleration).",
+    "the slope of that line is the average acceleration for that interval."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The slope of a v-t graph represents acceleration: secant slope for average, tangent slope for instantaneous."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-016",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "x-t graph curvature",
+    "level": 55,
+    "why": "The curvature of an x-t graph reveals acceleration: upward curve is positive, downward is negative."
+   },
+   "level": 55,
+   "level_reason": "Requires understanding of second derivatives and concavity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-016.f1",
+     "text": "Concave up: a > 0",
+     "peek": "An upward-opening curve (smile) on an x-t graph indicates positive acceleration.",
+     "level": 60,
+     "level_reason": "Graphical interpretation of positive second derivative.",
+     "type": "consequence",
+     "source_quote": "If the graph curves upward (concave up, like a 'smile'), the velocity is increasing, indicating positive acceleration.",
+     "source_card_id": "wc-phy11-miasl-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates positive concavity to acceleration"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-016.f2",
+     "text": "Concave down: a < 0",
+     "peek": "A downward-opening curve (frown) on an x-t graph indicates negative acceleration.",
+     "level": 60,
+     "level_reason": "Graphical interpretation of negative second derivative.",
+     "type": "consequence",
+     "source_quote": "If it curves downward (concave down, like a 'frown'), the velocity is decreasing, indicating negative acceleration.",
+     "source_card_id": "wc-phy11-miasl-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Relates negative concavity to acceleration"
+     }
+    }
+   ],
+   "lookalike_key": "graph-slopes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-016"
+   ],
+   "source_quotes": [
+    "If the graph curves upward (concave up, like a 'smile'), the velocity is increasing, indicating positive acceleration.",
+    "If it curves downward (concave down, like a 'frown'), the velocity is decreasing, indicating negative acceleration."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The curvature of an x-t graph reveals acceleration: upward curve is positive, downward is negative."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-019",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "v-t graph area",
+    "level": 35,
+    "why": "The area enclosed between the velocity-time curve and the time axis represents the total displacement of the object over that interval."
+   },
+   "level": 35,
+   "level_reason": "Integration applied to kinematic graphs.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-019.f1",
+     "text": "Δx = ∫ v(t) dt",
+     "peek": "Displacement is the integral of velocity with respect to time over the interval.",
+     "level": 40,
+     "level_reason": "Formal calculus definition of displacement.",
+     "type": "symbol",
+     "source_quote": "Δ x = intt₁^(t₂) v(t) dt",
+     "source_card_id": "wc-phy11-miasl-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the integral formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-019.f2",
+     "text": "Area below axis: Δx < 0",
+     "peek": "Region enclosed below the time axis represents negative displacement.",
+     "level": 45,
+     "level_reason": "Crucial distinction for displacement vs distance.",
+     "type": "consequence",
+     "source_quote": "areas below the axis (negative v) represent negative displacement.",
+     "source_card_id": "wc-phy11-miasl-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains sign of area below axis"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-019.f3",
+     "text": "Distance = sum of |Areas|",
+     "peek": "To find total distance traveled, add the absolute values of all areas under the v-t curve.",
+     "level": 55,
+     "level_reason": "Standard trap involving directional changes.",
+     "type": "consequence",
+     "source_quote": "To find total distance, take the magnitude of these areas",
+     "source_card_id": "wc-phy11-miasl-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines distance using area magnitudes"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-019"
+   ],
+   "source_quotes": [
+    "Δ x = intt₁^(t₂) v(t) dt",
+    "areas below the axis (negative v) represent negative displacement.",
+    "To find total distance, take the magnitude of these areas"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The area enclosed between the velocity-time curve and the time axis represents the total displacement of the object over that interval."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-020",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Δx = u × T",
+    "level": 15,
+    "why": "Calculates displacement for motion at a constant velocity u over a time interval T."
+   },
+   "level": 15,
+   "level_reason": "Introductory kinematics: uniform motion and basic area-displacement rules.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-020.f1",
+     "text": "v-t graph: horizontal line",
+     "peek": "When velocity is constant, the v-t graph is a horizontal straight line parallel to the time axis.",
+     "level": 15,
+     "level_reason": "Basics of graphical representation for uniform motion.",
+     "type": "condition",
+     "source_quote": "v-t graph is a horizontal straight line parallel to the time axis",
+     "source_card_id": "wc-phy11-miasl-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the graphical shape"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-020.f2",
+     "text": "u < 0 → Δx is negative",
+     "peek": "If velocity u is negative, the rectangle is below the axis, indicating displacement in the negative direction.",
+     "level": 30,
+     "level_reason": "Introduces directional/vector signs in graphical area calculations.",
+     "type": "condition",
+     "source_quote": "If u is negative, the rectangle is below the axis, indicating displacement in the negative direction.",
+     "source_card_id": "wc-phy11-miasl-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains implication of negative velocity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-020"
+   ],
+   "source_quotes": [
+    "v-t graph is a horizontal straight line parallel to the time axis",
+    "If u is negative, the rectangle is below the axis, indicating displacement in the negative direction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates displacement for motion at a constant velocity u over a time interval T."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-022",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Continuity of Motion",
+    "level": 45,
+    "why": "Ensures physical variables like velocity evolve smoothly without impossible infinite rates."
+   },
+   "level": 45,
+   "level_reason": "Concepts of realism vs. idealized models in classical mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-022.f1",
+     "text": "a = Δv/Δt ≠ ∞",
+     "peek": "An abrupt change in velocity would imply an infinite acceleration, which is impossible in nature.",
+     "level": 40,
+     "level_reason": "Requires understanding the physical limits on rates of change.",
+     "type": "condition",
+     "source_quote": "An abrupt change in velocity would imply an infinite acceleration, which requires an infinite force",
+     "source_card_id": "wc-phy11-miasl-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the limit behavior for continuity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-022.f2",
+     "text": "v(t) is differentiable",
+     "peek": "Because forces change over finite time, velocity and acceleration are differentiable functions in reality.",
+     "level": 50,
+     "level_reason": "Connects physical continuity to mathematical differentiability.",
+     "type": "other",
+     "source_quote": "Therefore, v(t) and a(t) are differentiable functions in reality.",
+     "source_card_id": "wc-phy11-miasl-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a direct consequence of continuity"
+     }
+    }
+   ],
+   "lookalike_key": "motion-smoothness",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-022"
+   ],
+   "source_quotes": [
+    "An abrupt change in velocity would imply an infinite acceleration, which requires an infinite force",
+    "Therefore, v(t) and a(t) are differentiable functions in reality."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures physical variables like velocity evolve smoothly without impossible infinite rates."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-029",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v² = v₀² + 2ax",
+    "level": 25,
+    "why": "Relates velocities and displacement without requiring time information."
+   },
+   "level": 25,
+   "level_reason": "Standard set of equations for uniformly accelerated motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-029.f1",
+     "text": "x is displacement",
+     "peek": "In kinematic equations, x represents displacement (x − x₀), not necessarily the current position.",
+     "level": 40,
+     "level_reason": "Clarifies vector meaning of 'x' in formulas.",
+     "type": "symbol",
+     "source_quote": "Using 'x' as position instead of displacement (x - x₀) when the starting point is not the origin.",
+     "source_card_id": "wc-phy11-miasl-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the precise meaning of x"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-029.f2",
+     "text": "Valid for constant a only",
+     "peek": "Kinematic equations strictly require that acceleration does not vary with time.",
+     "level": 35,
+     "level_reason": "Fundamental constraint for the derivation of these equations.",
+     "type": "condition",
+     "source_quote": "It assumes acceleration does not vary with time.",
+     "source_card_id": "wc-phy11-miasl-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a required condition for the formula"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-miasl-v3-013",
+      "correction": "Calculus definitions always hold, but kinematic equations require constant 'a'."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-029",
+    "wc-phy11-miasl-v3-031"
+   ],
+   "source_quotes": [
+    "Using 'x' as position instead of displacement (x - x₀) when the starting point is not the origin.",
+    "It assumes acceleration does not vary with time."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates velocities and displacement without requiring time information."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-037",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "g ≈ 9.8 m/s²",
+    "level": 15,
+    "why": "Standard magnitude of acceleration due to gravity near Earth's surface."
+   },
+   "level": 15,
+   "level_reason": "Fundamental physical constant",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-037.f1",
+     "text": "Points toward Earth center",
+     "peek": "This acceleration always points toward the center of the Earth (downward)",
+     "level": 15,
+     "level_reason": "Directional nature of gravity",
+     "type": "condition",
+     "source_quote": "This acceleration always points toward the center of the Earth (downward)",
+     "source_card_id": "wc-phy11-miasl-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the physical direction of g"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-037.f2",
+     "text": "a remains g at peak",
+     "peek": "At the peak of a projectile's path, even though velocity is zero, the acceleration remains 'g'",
+     "level": 55,
+     "level_reason": "Common trap for students: confusing zero v with zero a",
+     "type": "consequence",
+     "source_quote": "At the peak of a projectile's path, even though velocity is zero, the acceleration remains 'g'",
+     "source_card_id": "wc-phy11-miasl-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies non-zero acceleration at zero velocity"
+     }
+    }
+   ],
+   "lookalike_key": "gravity-motion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-037"
+   ],
+   "source_quotes": [
+    "This acceleration always points toward the center of the Earth (downward)",
+    "At the peak of a projectile's path, even though velocity is zero, the acceleration remains 'g'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard magnitude of acceleration due to gravity near Earth's surface."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-042",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "tup = tdown",
+    "level": 20,
+    "why": "Explains the time symmetry in free fall under constant gravity without air resistance."
+   },
+   "level": 20,
+   "level_reason": "Fundamental symmetry property in Kinematics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-042.f1",
+     "text": "t = v₀/g",
+     "peek": "Time to reach maximum height (v=0) is t = v₀/g.",
+     "level": 15,
+     "level_reason": "Basic kinematic derivation for vertical motion.",
+     "type": "consequence",
+     "source_quote": "the time to reach maximum height (v=0) is t = v₀/g",
+     "source_card_id": "wc-phy11-miasl-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the specific time value for each leg."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-042.f2",
+     "text": "Valid: air resistance is 0",
+     "peek": "This symmetry holds only when air resistance is negligible.",
+     "level": 40,
+     "level_reason": "Identifies the critical physical constraint for the formula.",
+     "type": "condition",
+     "source_quote": "This holds only when air resistance is negligible.",
+     "source_card_id": "wc-phy11-miasl-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a necessary condition for symmetry."
+     }
+    }
+   ],
+   "lookalike_key": "free-fall-time",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-042"
+   ],
+   "source_quotes": [
+    "the time to reach maximum height (v=0) is t = v₀/g",
+    "This holds only when air resistance is negligible."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains the time symmetry in free fall under constant gravity without air resistance."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-043",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "T = 2v₀/g",
+    "level": 25,
+    "why": "Calculates the total duration a vertical projectile stays in the air before landing at launch height."
+   },
+   "level": 25,
+   "level_reason": "Standard projectile motion formula for same-level landing.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-043.f1",
+     "text": "Net displacement = 0",
+     "peek": "When a projectile returns to its starting height, its net displacement is zero.",
+     "level": 25,
+     "level_reason": "Defines the physical condition for 'Total Time of Flight'.",
+     "type": "condition",
+     "source_quote": "When a projectile returns to its starting height, its net displacement is zero.",
+     "source_card_id": "wc-phy11-miasl-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the underlying condition for the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-043.f2",
+     "text": "t = 0 is moment of launch",
+     "peek": "The quadratic solution t = 0 represents the moment of launch.",
+     "level": 35,
+     "level_reason": "Interprets mathematical roots in a physical context.",
+     "type": "consequence",
+     "source_quote": "This quadratic has two solutions: t = 0 (the moment of launch)",
+     "source_card_id": "wc-phy11-miasl-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the other root of the quadratic."
+     }
+    }
+   ],
+   "lookalike_key": "free-fall-time",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-043"
+   ],
+   "source_quotes": [
+    "When a projectile returns to its starting height, its net displacement is zero.",
+    "This quadratic has two solutions: t = 0 (the moment of launch)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the total duration a vertical projectile stays in the air before landing at launch height."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-044",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "H = v₀²/2g",
+    "level": 20,
+    "why": "Determines the maximum height reached by a projectile based on launch speed."
+   },
+   "level": 20,
+   "level_reason": "Essential kinematic formula for vertical motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-044.f1",
+     "text": "Peak height: vertical v = 0",
+     "peek": "At the maximum height H, the vertical velocity v is 0.",
+     "level": 10,
+     "level_reason": "Fundamental definition of the peak in projectile motion.",
+     "type": "condition",
+     "source_quote": "At the maximum height H, the vertical velocity v is 0.",
+     "source_card_id": "wc-phy11-miasl-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical condition at maximum height."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-044.f2",
+     "text": "H ∝ kinetic energy",
+     "peek": "The height attained is proportional to the kinetic energy at launch.",
+     "level": 45,
+     "level_reason": "Relates kinematics to work-energy concepts.",
+     "type": "consequence",
+     "source_quote": "the height attained is proportional to the kinetic energy at launch.",
+     "source_card_id": "wc-phy11-miasl-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a conceptual proportionality insight."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-044.f3",
+     "text": "v₀ × 2 → H × 4",
+     "peek": "Doubling the launch speed quadruples the maximum height.",
+     "level": 30,
+     "level_reason": "Application of the square-law relationship.",
+     "type": "consequence",
+     "source_quote": "Doubling the launch speed quadruples the maximum height.",
+     "source_card_id": "wc-phy11-miasl-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the quadratic scaling of height with velocity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-044"
+   ],
+   "source_quotes": [
+    "At the maximum height H, the vertical velocity v is 0.",
+    "the height attained is proportional to the kinetic energy at launch.",
+    "Doubling the launch speed quadruples the maximum height."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the maximum height reached by a projectile based on launch speed."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-045",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "t = (−v₀ ± √(v₀² + 2ax))/a",
+    "level": 50,
+    "why": "Provides the two distinct times an object reaches the same position in 1D motion."
+   },
+   "level": 50,
+   "level_reason": "Requires algebraic solving and physical interpretation of motion equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-045.f1",
+     "text": "Two roots: up and down",
+     "peek": "An object passes a specific height once while going up (t₁) and once while coming down (t₂).",
+     "level": 40,
+     "level_reason": "Physical interpretation of quadratic solutions.",
+     "type": "consequence",
+     "source_quote": "passes a specific height once while going up (t₁) and once while coming down (t₂)",
+     "source_card_id": "wc-phy11-miasl-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical meaning of the two roots."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-045.f2",
+     "text": "Peak at: (t₁ + t₂)/2",
+     "peek": "The average of the two time roots (t₁ + t₂)/2 gives the time to reach the maximum height.",
+     "level": 65,
+     "level_reason": "Useful shortcut for JEE problems involving symmetric heights.",
+     "type": "consequence",
+     "source_quote": "The average of the two time roots (t₁ + t₂)/2 gives the time to reach the maximum height.",
+     "source_card_id": "wc-phy11-miasl-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful property of the roots' average."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-045"
+   ],
+   "source_quotes": [
+    "passes a specific height once while going up (t₁) and once while coming down (t₂)",
+    "The average of the two time roots (t₁ + t₂)/2 gives the time to reach the maximum height."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Provides the two distinct times an object reaches the same position in 1D motion."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-049",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "vavg = Path Length / Δ t",
+    "level": 10,
+    "why": "Defines average speed as total distance per unit time."
+   },
+   "level": 10,
+   "level_reason": "Foundational definition in motion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-049.f1",
+     "text": "Unit: m/s",
+     "peek": "In the SI system, average speed is measured in meters per second (m/s).",
+     "level": 5,
+     "level_reason": "Standard SI unit for speed.",
+     "type": "unit",
+     "source_quote": "In the SI system, it is measured in meters per second (m/s).",
+     "source_card_id": "wc-phy11-miasl-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-049.f2",
+     "text": "Always non-negative",
+     "peek": "Since path length and time are both non-negative scalars, average speed is always non-negative.",
+     "level": 15,
+     "level_reason": "Scalar property of speed.",
+     "type": "consequence",
+     "source_quote": "average speed is always non-negative and has no direction.",
+     "source_card_id": "wc-phy11-miasl-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a needed property"
+     }
+    }
+   ],
+   "lookalike_key": "avg-speed",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-049"
+   ],
+   "source_quotes": [
+    "In the SI system, it is measured in meters per second (m/s).",
+    "average speed is always non-negative and has no direction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines average speed as total distance per unit time."
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-053",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = |dx/dt|",
+    "level": 15,
+    "why": "Defines the speed at a specific moment as the magnitude of velocity."
+   },
+   "level": 15,
+   "level_reason": "Basic kinematic definition encountered early in 1D motion",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-053.f1",
+     "text": "Speed is always non-negative",
+     "peek": "Instantaneous speed is a non-negative scalar representing the magnitude of velocity.",
+     "level": 15,
+     "level_reason": "Scalar property of speed",
+     "type": "value",
+     "source_quote": "It is always a non-negative scalar",
+     "source_card_id": "wc-phy11-miasl-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States non-negativity condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-miasl-v3-053.f2",
+     "text": "Speed = |v⃗| at any instant",
+     "peek": "Instantaneous speed is defined as the magnitude of the instantaneous velocity vector at any given instant.",
+     "level": 10,
+     "level_reason": "Fundamental definition",
+     "type": "other",
+     "source_quote": "Instantaneous speed is defined as the magnitude of the instantaneous velocity vector at any given instant",
+     "source_card_id": "wc-phy11-miasl-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Equates 1D speed to 3D magnitude"
+     }
+    }
+   ],
+   "lookalike_key": "avg-vs-inst",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-miasl-v3-053"
+   ],
+   "source_quotes": [
+    "It is always a non-negative scalar",
+    "Instantaneous speed is defined as the magnitude of the instantaneous velocity vector at any given instant"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the speed at a specific moment as the magnitude of velocity."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-9e3c45ea63ea",
+  "at": "2026-12-21T04:41:15.204928+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 20,
+  "imported": 20,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+    "set_count": 30,
+    "content_ceiling": 60,
+    "content_hash": "sha256:a9ef880aa70b084745aeca60614a218f6db6b006b944340423c99434a67d19f3"
+   }
+  ],
+  "status": "ok"
+ }
+}

@@ -3286,50 +3286,69 @@
    "family": "photo"
   },
   "wc-bio12-rh-v3-005": {
-   "family": "compare",
-   "labels": [
-    "Ideal Contraceptive",
-    "Non-Ideal"
+   "family": "ctable",
+   "title": "Ideal Contraceptive Requirements",
+   "columns": [
+    "Feature",
+    "Requirement"
    ],
-   "items": [
-    {
-     "label": "Reversibility",
-     "left": "High",
-     "right": "Low"
-    },
-    {
-     "label": "Side Effects",
-     "left": "Minimal",
-     "right": "Severe"
-    },
-    {
-     "label": "Availability",
-     "left": "Easy",
-     "right": "Difficult"
-    }
+   "rows": [
+    [
+     "User-friendly",
+     "High"
+    ],
+    [
+     "Effectiveness",
+     "High"
+    ],
+    [
+     "Reversibility",
+     "High"
+    ],
+    [
+     "Side effects",
+     "Minimal"
+    ],
+    [
+     "Availability",
+     "Easy"
+    ]
    ],
-   "caption": "Comparison of Ideal vs Non-Ideal Contraceptive Traits"
+   "mark": "max"
   },
   "wc-bio12-rh-v3-006": {
    "family": "photo"
   },
   "wc-bio12-rh-v3-007": {
-   "family": "timeline",
-   "events": [
+   "family": "graph",
+   "x": {
+    "label": "Weeks",
+    "min": 0,
+    "max": 24
+   },
+   "y": {
+    "label": "Risk",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
     {
-     "t": "0",
-     "label": "Conception"
-    },
-    {
-     "t": "12",
-     "label": "1st Trimester (Safe)"
-    },
-    {
-     "t": "24",
-     "label": "2nd Trimester (Risky)"
+     "fn": "0.1*exp(0.2*x)",
+     "label": "MTP Risk"
     }
    ],
-   "caption": "Safety of MTP across Trimesters (weeks)"
+   "points": [
+    {
+     "x": 12,
+     "y": 1.1,
+     "label": "1st Tri (Safe)"
+    },
+    {
+     "x": 20,
+     "y": 5.5,
+     "label": "2nd Tri (Risky)"
+    }
+   ]
   },
   "wc-bio12-rh-v3-008": {
    "family": "flow",
@@ -3423,8 +3442,7 @@
   "wc-bio12-rh-v3-020": {
    "family": "femalerep",
    "highlight": "uterus",
-   "note": "Utility of In Vivo Embryo Transfer",
-   "seed": 87
+   "note": "Embryo Transfer Site"
   },
   "wc-bio12-rh-v3-021": {
    "family": "flow",
@@ -3891,32 +3909,171 @@
      "label": "15-24 Years"
     }
    ]
+  },
+  "wc-bio12-rh-v3-085": {
+   "family": "ctable",
+   "title": "Marriageable Age India",
+   "columns": [
+    "Gender",
+    "Legal Age"
+   ],
+   "rows": [
+    [
+     "Female",
+     "18 years"
+    ],
+    [
+     "Male",
+     "21 years"
+    ]
+   ]
+  },
+  "wc-bio12-rh-v3-100": {
+   "family": "ctable",
+   "title": "Types of IUDs",
+   "columns": [
+    "Category",
+    "Example",
+    "Mechanism"
+   ],
+   "rows": [
+    [
+     "Non-medicated",
+     "Lippes loop",
+     "Phagocytosis"
+    ],
+    [
+     "Copper-releasing",
+     "CuT, Multiload",
+     "Sperm motility"
+    ],
+    [
+     "Hormonal",
+     "Progestasert",
+     "Uterine changes"
+    ]
+   ]
+  },
+  "wc-bio12-rh-v3-112": {
+   "family": "malerep",
+   "highlight": "vas deferens"
+  },
+  "wc-bio12-rh-v3-116": {
+   "family": "graph",
+   "x": {
+    "label": "Success Rate (%)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "Reversibility (%)",
+    "min": 0,
+    "max": 100
+   },
+   "points": [
+    {
+     "x": 99.9,
+     "y": 1,
+     "label": "Surgical Sterilisation"
+    }
+   ]
+  },
+  "wc-bio12-rh-v3-124": {
+   "family": "foodchain",
+   "kind": "number",
+   "counts": [
+    100,
+    20
+   ],
+   "chain": [
+    "Couples",
+    "Failure Cases"
+   ]
+  },
+  "wc-bio12-rh-v3-138": {
+   "family": "ctable",
+   "title": "MTP Act 2017 Rules",
+   "columns": [
+    "Gestation",
+    "RMPs Required"
+   ],
+   "rows": [
+    [
+     "Up to 12 weeks",
+     "1 RMP"
+    ],
+    [
+     "12 to 24 weeks",
+     "2 RMPs"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio12-rh-v3-101": {
+   "family": "ctable",
+   "title": "Copper-Releasing IUDs",
+   "columns": [
+    "Model",
+    "Active Agent",
+    "Function"
+   ],
+   "rows": [
+    [
+     "CuT",
+     "Cu ions",
+     "Suppress motility"
+    ],
+    [
+     "Cu7",
+     "Cu ions",
+     "Inhibit fertilising"
+    ],
+    [
+     "Multiload 375",
+     "Cu ions",
+     "Prevent gamete meeting"
+    ]
+   ]
+  },
+  "wc-bio12-rh-v3-150": {
+   "family": "foodchain",
+   "kind": "number",
+   "counts": [
+    40,
+    35,
+    15,
+    10
+   ],
+   "chain": [
+    "Male Factor",
+    "Female Factor",
+    "Combined",
+    "Unexplained"
+   ],
+   "note": "Social Bias and Medical Reality of Infertility",
+   "seed": 18
   }
  },
  "refigure": {
   "replaced": [
+   "wc-bio12-rh-v3-005",
+   "wc-bio12-rh-v3-007",
+   "wc-bio12-rh-v3-085",
+   "wc-bio12-rh-v3-100",
+   "wc-bio12-rh-v3-112",
+   "wc-bio12-rh-v3-116",
+   "wc-bio12-rh-v3-124",
+   "wc-bio12-rh-v3-138",
    "wc-bio12-rh-v3-020",
-   "wc-bio12-rh-v3-079",
-   "wc-bio12-rh-v3-119",
-   "wc-bio12-rh-v3-096",
-   "wc-bio12-rh-v3-098",
-   "wc-bio12-rh-v3-108",
-   "wc-bio12-rh-v3-137",
-   "wc-bio12-rh-v3-145"
+   "wc-bio12-rh-v3-101",
+   "wc-bio12-rh-v3-150"
   ],
   "unresolved": {
    "wc-bio12-rh-v3-003": [
-    "judge: Graph lacks proper J-curve and S-curve, showing only nearly flat lines with random parameters."
-   ],
-   "wc-bio12-rh-v3-005": [
-    "text family again"
-   ],
-   "wc-bio12-rh-v3-007": [
-    "bad curve '(x<12)?10:10+(x-12)**2': bad function: (x<12)?10:10+(x-12)**2",
-    "bad curve '(x<12)?10:0': bad function: (x<12)?10:0"
+    "judge: The diagram shows logistic curve not leveling off properly near carrying capacity K."
    ],
    "wc-bio12-rh-v3-008": [
-    "judge: The diagram incorrectly uses an ecological pyramid format with unrelated ecological text at the bottom."
+    "text family again"
    ],
    "wc-bio12-rh-v3-009": [
     "text family again"
@@ -3928,29 +4085,28 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-014": [
-    "judge: Diagram shows mitosis stages, but card is about IVF gamete sources and ZIFT/IUT."
+    "text family again"
    ],
    "wc-bio12-rh-v3-016": [
-    "label (327.494140625, 277.94, 382.505859375, 294.06) overlaps label (363.0703125, 282.7, 460.0, 301.3)"
+    "text family again"
    ],
    "wc-bio12-rh-v3-019": [
     "text family again"
    ],
    "wc-bio12-rh-v3-023": [
-    "judge: Diagram shows recombinant DNA technology steps instead of ICSI fertilization process."
+    "judge: Diagram shows recombinant DNA technology steps, completely unrelated to ICSI reproduction card."
    ],
    "wc-bio12-rh-v3-026": [
-    "label (215.7421875, 277.94, 304.2578125, 294.06) overlaps label (270.58984375, 282.7, 460.0, 301.3)",
-    "label (203.97421874999998, 277.94, 319.82578125, 294.06) overlaps label (270.58984375, 282.7, 460.0, 301.3)"
+    "text family again"
    ],
    "wc-bio12-rh-v3-031": [
-    "judge: Diagram shows recombinant DNA technology steps instead of donor gametes and IUI process."
+    "text family again"
    ],
    "wc-bio12-rh-v3-032": [
     "text family again"
    ],
    "wc-bio12-rh-v3-033": [
-    "judge: Diagram shows cell cycle phases instead of blastomere stages (ZIFT vs IUT)."
+    "judge: Diagram shows cell cycle phases instead of embryo development, ZIFT, and IUT."
    ],
    "wc-bio12-rh-v3-034": [
     "text family again"
@@ -3959,23 +4115,22 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-048": [
-    "judge: Diagram shows cell division stages and mitosis instead of IVF, ZIFT, and blastomere stages."
+    "judge: Diagram shows cell cycle phases instead of IVF and embryo culture."
    ],
    "wc-bio12-rh-v3-052": [
-    "curve '30 + 10*x' uses 30 - not in the card's text (plot the card's own equation)",
-    "curve '30 + 10*x' uses 10 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio12-rh-v3-053": [
     "curve '1000*x' uses 1000 - not in the card's text (plot the card's own equation)"
    ],
-   "wc-bio12-rh-v3-070": [
+   "wc-bio12-rh-v3-053": [
     "text family again"
+   ],
+   "wc-bio12-rh-v3-070": [
+    "no spec"
    ],
    "wc-bio12-rh-v3-071": [
     "text family again"
    ],
    "wc-bio12-rh-v3-072": [
-    "text family again"
+    "label (276.4485677083333, 277.94, 370.2180989583333, 294.06) overlaps label (360.93359375, 282.7, 460.0, 301.3)"
    ],
    "wc-bio12-rh-v3-073": [
     "text family again"
@@ -3987,7 +4142,7 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-076": [
-    "text family again"
+    "judge: Diagram shows ecology pyramid of numbers instead of social responsibility and population awareness."
    ],
    "wc-bio12-rh-v3-077": [
     "text family again"
@@ -3996,27 +4151,23 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-080": [
-    "point (2011, 1210) is not on its curve",
-    "curve '350 * exp(0.02 * (x-1947))' uses 350 - not in the card's text (plot the card's own equation)"
+    "point (2000, 1000) is not on its curve",
+    "curve '350 * exp(0.019 * (x-1950))' uses 350 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-rh-v3-081": [
-    "curve '1200*exp(0.017*x)' uses 1200 - not in the card's text (plot the card's own equation)"
+    "curve '1.2 * exp(0.02 * x)' uses 0.02 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-rh-v3-082": [
-    "judge: Diagram shows population growth curves not mentioned in the card's specific 2011 census example."
+    "judge: The diagram shows generic population growth curves instead of the specific census values and example."
    ],
    "wc-bio12-rh-v3-083": [
-    "curve '80-5*x' uses 80 - not in the card's text (plot the card's own equation)",
-    "curve '20*exp(0.4*x)' uses 0.4 - not in the card's text (plot the card's own equation)"
-   ],
-   "wc-bio12-rh-v3-085": [
     "text family again"
    ],
    "wc-bio12-rh-v3-086": [
     "text family again"
    ],
    "wc-bio12-rh-v3-087": [
-    "duplicate figure"
+    "judge: Diagram shows menstrual cycle hormone levels instead of the fertile window / periodic abstinence focus."
    ],
    "wc-bio12-rh-v3-088": [
     "duplicate figure"
@@ -4025,7 +4176,7 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-091": [
-    "text family again"
+    "judge: The diagram shows DNA replication instead of condoms as physical barriers for contraception."
    ],
    "wc-bio12-rh-v3-093": [
     "text family again"
@@ -4039,12 +4190,6 @@
    "wc-bio12-rh-v3-097": [
     "text family again"
    ],
-   "wc-bio12-rh-v3-100": [
-    "text family again"
-   ],
-   "wc-bio12-rh-v3-101": [
-    "text family again"
-   ],
    "wc-bio12-rh-v3-103": [
     "text family again"
    ],
@@ -4052,21 +4197,17 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-107": [
-    "judge: Diagram shows menstrual cycle hormones instead of the oral contraceptive pill composition and working."
+    "cctime phases are G1, S, G2, M in that order",
+    "cctime: Active Pill = 21 h is not on the card"
    ],
    "wc-bio12-rh-v3-109": [
-    "text family again"
+    "cctime phases are G1, S, G2, M in that order"
    ],
    "wc-bio12-rh-v3-110": [
-    "text family again"
-   ],
-   "wc-bio12-rh-v3-112": [
-    "judge: Diagram shows male accessory duct path instead of sterilisation methods like vasectomy and tubectomy."
+    "figure shows 3 ('First 3 months') - not in the card's text",
+    "figure shows 3 ('After 3 months') - not in the card's text"
    ],
    "wc-bio12-rh-v3-113": [
-    "duplicate figure"
-   ],
-   "wc-bio12-rh-v3-116": [
     "text family again"
    ],
    "wc-bio12-rh-v3-117": [
@@ -4079,37 +4220,33 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-121": [
-    "judge: Diagram shows population growth curves (ecology), which mismatches the contraception and population control card."
+    "point (2011, 7.2) is not on its curve",
+    "curve '0.5 * exp(0.025 * (x-1900))' uses 0.5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-rh-v3-122": [
-    "text family again"
+    "curve '361 * exp(0.02 * (x-1951))' uses 0.02 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-rh-v3-123": [
     "text family again"
    ],
-   "wc-bio12-rh-v3-124": [
-    "judge: The diagram fails to clearly represent the 100 couples vs 20 failure statistical data accurately."
-   ],
    "wc-bio12-rh-v3-128": [
-    "text family again"
+    "cctime phases are G1, S, G2, M in that order",
+    "cctime: Post-Window = 24 h is not on the card"
    ],
    "wc-bio12-rh-v3-129": [
-    "bad curve 'x < 72 ? 0.9 : 0.1': bad function: x < 72 ? 0.9 : 0.1",
-    "curve 'x < 72 ? 0.9 : 0.1' cannot be evaluated"
+    "text family again"
    ],
    "wc-bio12-rh-v3-131": [
-    "curve '10*exp(-x/2)' uses 10 - not in the card's text (plot the card's own equation)"
+    "curve '8 * exp(-0.5 * (x-1))' uses 8 - not in the card's text (plot the card's own equation)",
+    "curve '8 * exp(-0.5 * (x-1))' uses 0.5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-rh-v3-133": [
-    "duplicate figure"
+    "judge: Diagram shows menstrual cycle hormones, not the card's topic of contraceptive side effects."
    ],
    "wc-bio12-rh-v3-134": [
-    "judge: Diagram shows ecology energy pyramid, mismatching the MTP legal status card content."
+    "judge: The diagram shows an ecological energy pyramid instead of MTP statistics and legal status in India."
    ],
    "wc-bio12-rh-v3-136": [
-    "judge: Biological topic is non-visual; graph misrepresents the worked example numbers."
-   ],
-   "wc-bio12-rh-v3-138": [
     "text family again"
    ],
    "wc-bio12-rh-v3-139": [
@@ -4119,25 +4256,23 @@
     "text family again"
    ],
    "wc-bio12-rh-v3-142": [
-    "label (385.48828125, 277.94, 514.51171875, 294.06) overlaps label (364.58984375, 282.7, 460.0, 301.3)"
+    "curve '0.2*x' uses 0.2 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-rh-v3-143": [
-    "judge: Labels overlap and are unreadable at the bottom axis."
+    "label (369.5703125, 277.94, 492.4296875, 294.06) overlaps label (368.58984375, 282.7, 460.0, 301.3)"
    ],
    "wc-bio12-rh-v3-144": [
     "text family again"
    ],
    "wc-bio12-rh-v3-146": [
-    "curve '(1 - (0.95**x))*100' uses 0.95 - not in the card's text (plot the card's own equation)"
+    "figure shows 0.95 ('P = 1 - 0.95ⁿ') - not in the card's text",
+    "curve '1-(0.95)**x' uses 0.95 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio12-rh-v3-147": [
     "text family again"
    ],
    "wc-bio12-rh-v3-148": [
-    "figure shows 100 ('Children per 100k Couples') - not in the card's text"
-   ],
-   "wc-bio12-rh-v3-150": [
-    "label (342.505859375, 277.94, 405.494140625, 294.06) overlaps label (400.08203125, 282.7, 460.0, 301.3)"
+    "figure shows 100 ('Two-Child Norm (100%)') - not in the card's text"
    ]
   },
   "stopped": null

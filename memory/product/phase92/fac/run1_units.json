@@ -1,0 +1,1452 @@
+{
+ "at": "2026-12-21T03:30:57.496418+00:00",
+ "chapter": "jee-phy-11-units-and-measurement",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-units-and-measurement",
+  "cards": 55,
+  "clusters": 53,
+  "skipped_by_model": 0,
+  "traps": 0,
+  "traps_verified": 1,
+  "traps_unresolved": 5,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Arc length equals radius [this_anchor/teaches]: Lacks the required condition 'for 1 radian'",
+   "T = k√(l/g) result [teaches]: Acts as a label for a result rather than a standalone teaching statement.",
+   "v² = u² + 2as consistency [teaches]: It is a label/heading, lacking a complete statement or condition."
+  ],
+  "lint_examples": [
+   "Larger unit, smaller n: label_tile",
+   "Product or ratio of base: label_tile",
+   "Base ∪ Derived units: label_tile",
+   "Force in dyne: label_tile",
+   "Energy in erg: label_tile",
+   "Non-decimal logic: label_tile",
+   "h defines the kilogram: label_tile",
+   "e defines the ampere: label_tile",
+   "k defines the kelvin: label_tile",
+   "Independent pillars: label_tile",
+   "Ratio of ds to r: label_tile",
+   "SI supplementary unit: label_tile",
+   "Purely numerical ratios: label_tile",
+   "Ignore rad in dim analysis: label_tile",
+   "Atoms, ions, or electrons: label_tile",
+   "How finely specified: label_tile",
+   "Smallest measurable unit: label_tile",
+   "Limits precision: label_tile",
+   "Unit change preserves SF: label_tile",
+   "Non-significant: label_tile",
+   "Constant sig figs: label_tile",
+   "All digits significant: label_tile",
+   "Ignored for sig figs: label_tile",
+   "Defines order of magnitude: label_tile",
+   "Infinite sig figs: label_tile",
+   "Inherits data coarseness: label_tile",
+   "Absolute precision matters: label_tile",
+   "Relative precision limited: label_tile",
+   "Ignores magnitude and units: label_tile",
+   "Standard tool for MCQ: label_tile",
+   "Identifies structural flaws: label_tile",
+   "Numerical factor limit: label_tile",
+   "[L]SI = [L]CGS = [L]: ascii_subscript",
+   "Valid across coherent systems: label_tile",
+   "Filters algebraic blunders: label_tile",
+   "Tool for consistency: label_tile",
+   "Check homogeneity: label_tile",
+   "Standard for comparison: label_tile",
+   "Fails for sin(x) or log(x): label_tile",
+   "Start with physical relation: label_tile",
+   "Basis for specific gravity: label_tile",
+   "Mass per unit volume: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 41,
+   "fact_ascii_subscript": 1
+  },
+  "reject": {
+   "tile_fit": 12,
+   "under_2_after_gates": 8,
+   "under_2_after_lint": 18,
+   "no_source_card": 2,
+   "anchor_fit": 4,
+   "quote_not_verbatim": 1,
+   "verifier_this_anchor": 1,
+   "verifier_teaches": 3,
+   "under_2_after_verify": 2,
+   "ambiguous_across_anchors": 2,
+   "under_2_after_ambiguity": 2
+  },
+  "trap_sources": {},
+  "cards_already_used": 0,
+  "drafted_sets": 21,
+  "verified_sets": 19,
+  "qa": 0,
+  "accepted_sets": 17,
+  "spent": 0.2895,
+  "ai_calls": 10,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-uam-v3-002",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "n₁ u₁ = n₂ u₂",
+    "level": 15,
+    "why": "Governs the conversion of a physical quantity between different systems of units."
+   },
+   "level": 15,
+   "level_reason": "Essential for dimensional analysis and unit transformation problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-002.f1",
+     "text": "n ∝ 1/u",
+     "peek": "The numerical value of a measurement is inversely proportional to the size of the unit chosen.",
+     "level": 15,
+     "level_reason": "Introduces the inverse relationship between unit size and magnitude.",
+     "type": "consequence",
+     "source_quote": "If the unit is changed, the numerical value changes inversely to keep the actual physical quantity constant.",
+     "source_card_id": "wc-phy11-uam-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-002.f2",
+     "text": "Quantity remains constant",
+     "peek": "Changing the unit only changes the representation, not the physical magnitude itself.",
+     "level": 10,
+     "level_reason": "Conceptual core of unit conversion.",
+     "type": "condition",
+     "source_quote": "the substance is identical, but the numbers differ because the scales at which we view them differ.",
+     "source_card_id": "wc-phy11-uam-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "measurement_basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-002"
+   ],
+   "source_quotes": [
+    "If the unit is changed, the numerical value changes inversely to keep the actual physical quantity constant.",
+    "the substance is identical, but the numbers differ because the scales at which we view them differ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Governs the conversion of a physical quantity between different systems of units."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-003",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Derived Units",
+    "level": 12,
+    "why": "Units formed by combining base units to describe complex physical properties."
+   },
+   "level": 12,
+   "level_reason": "Fundamental distinction between base and composite units in physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-003.f1",
+     "text": "1 N = 1 kg·m/s²",
+     "peek": "The Newton is a derived unit of force expressed in base units of mass, length, and time.",
+     "level": 15,
+     "level_reason": "Standard example of a derived unit in mechanics.",
+     "type": "example",
+     "source_quote": "For Force, the derived unit is kg m s⁻², also called a Newton.",
+     "source_card_id": "wc-phy11-uam-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-003.f2",
+     "text": "Speed: m/s",
+     "peek": "Speed is a derived quantity with the unit of length divided by time.",
+     "level": 8,
+     "level_reason": "Simplest example of a derived unit.",
+     "type": "example",
+     "source_quote": "For example, the unit for velocity is length divided by time.",
+     "source_card_id": "wc-phy11-uam-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "si_fundamentals",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-003"
+   ],
+   "source_quotes": [
+    "For Force, the derived unit is kg m s⁻², also called a Newton.",
+    "For example, the unit for velocity is length divided by time."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Units formed by combining base units to describe complex physical properties."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-006",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "FPS System",
+    "level": 20,
+    "why": "The British system using imperial units, still prevalent in engineering."
+   },
+   "level": 20,
+   "level_reason": "Less common in physics but required for comprehensive unit knowledge.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-006.f1",
+     "text": "1 ft = 12 inches",
+     "peek": "A basic conversion within the FPS system for length.",
+     "level": 15,
+     "level_reason": "Standard non-decimal conversion factor.",
+     "type": "value",
+     "source_quote": "remember factors like 12 (inches to feet) and 3 (feet to yards) for basic conversions.",
+     "source_card_id": "wc-phy11-uam-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-006.f2",
+     "text": "lb: mass or force",
+     "peek": "The pound (lb) can ambiguously refer to either mass or force depending on context.",
+     "level": 30,
+     "level_reason": "Identifies a common source of confusion in imperial units.",
+     "type": "other",
+     "source_quote": "A major source of confusion is the 'pound', which can represent either mass or force",
+     "source_card_id": "wc-phy11-uam-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "unit_systems",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-006"
+   ],
+   "source_quotes": [
+    "remember factors like 12 (inches to feet) and 3 (feet to yards) for basic conversions.",
+    "A major source of confusion is the 'pound', which can represent either mass or force"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The British system using imperial units, still prevalent in engineering."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-010",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "7 SI Base Units",
+    "level": 20,
+    "why": "The seven independent pillars of measurement from which all other units are derived."
+   },
+   "level": 20,
+   "level_reason": "Core knowledge for all science students; the 'alphabet' of physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-010.f1",
+     "text": "Candela: intensity",
+     "peek": "The candela (cd) is the base unit for luminous intensity.",
+     "level": 25,
+     "level_reason": "The least common base unit for beginners, used in photometry.",
+     "type": "unit",
+     "source_quote": "Their units—metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), and candela (cd)",
+     "source_card_id": "wc-phy11-uam-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-010.f2",
+     "text": "Kelvin: temperature",
+     "peek": "The kelvin (K) is the SI base unit for thermodynamic temperature.",
+     "level": 15,
+     "level_reason": "Standard base unit for temperature.",
+     "type": "unit",
+     "source_quote": "Their units—metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), and candela (cd)",
+     "source_card_id": "wc-phy11-uam-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "si_fundamentals",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-010"
+   ],
+   "source_quotes": [
+    "Their units—metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), and candela (cd)",
+    "Their units—metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), and candela (cd)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The seven independent pillars of measurement from which all other units are derived."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-011",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "dθ = ds/r",
+    "level": 15,
+    "why": "Defines the plane angle as a geometric ratio, linking linear arc distance to angular opening."
+   },
+   "level": 15,
+   "level_reason": "Standard class-11 introduction to measurement and geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-011.f1",
+     "text": "Unit: radian",
+     "peek": "Because it is a ratio of two lengths (L/L), it has no physical dimensions. However, it is assigned the supplementary uni",
+     "level": 12,
+     "level_reason": "Introductory SI unit categorization.",
+     "type": "unit",
+     "source_quote": "Because it is a ratio of two lengths (L/L), it has no physical dimensions. However, it is assigned the supplementary unit 'radian'.",
+     "source_card_id": "wc-phy11-uam-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-011.f2",
+     "text": "Requires radian unit",
+     "peek": "The formula holds only when the angle is expressed in radians.",
+     "level": 25,
+     "level_reason": "Common constraint for applying the arc-length formula.",
+     "type": "condition",
+     "source_quote": "The formula holds only when the angle is expressed in radians.",
+     "source_card_id": "wc-phy11-uam-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "plane-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-011"
+   ],
+   "source_quotes": [
+    "Because it is a ratio of two lengths (L/L), it has no physical dimensions. However, it is assigned the supplementary unit 'radian'.",
+    "The formula holds only when the angle is expressed in radians."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the plane angle as a geometric ratio, linking linear arc distance to angular opening."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-015",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Significant Figures",
+    "level": 20,
+    "why": "Indicates the precision of a measurement by counting reliable and estimated digits."
+   },
+   "level": 20,
+   "level_reason": "Basic experimental reporting rules in physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-015.f1",
+     "text": "Certain + 1 uncertain digit",
+     "peek": "We include all digits we are sure of, plus one final digit that carries some doubt.",
+     "level": 20,
+     "level_reason": "Core definition involving certainty and estimation.",
+     "type": "other",
+     "source_quote": "When we report a value, we include all digits we are sure of, plus one final digit that carries some doubt.",
+     "source_card_id": "wc-phy11-uam-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the composition of significant figures clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-015.f2",
+     "text": "All non-zero digits are sig",
+     "peek": "Every non-zero digit in a measured value is significant, representing both reliable digits and the first uncertain one.",
+     "level": 10,
+     "level_reason": "Primary rule for identifying significant figures.",
+     "type": "other",
+     "source_quote": "Every non-zero digit in a measured value is significant, representing both reliable digits and the first uncertain one.",
+     "source_card_id": "wc-phy11-uam-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a clear rule for non-zero digits."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-015.f3",
+     "text": "287.5 cm has 4 SF",
+     "peek": "In a length of 287.5 cm, the digits 2, 8, and 7 are certain, while 5 is the estimated uncertain digit. All four are sign",
+     "level": 25,
+     "level_reason": "Concrete example of identifying certain and uncertain digits.",
+     "type": "example",
+     "source_quote": "In a length of 287.5 cm, the digits 2, 8, and 7 are certain, while 5 is the estimated uncertain digit. All four are significant.",
+     "source_card_id": "wc-phy11-uam-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Example successfully demonstrates the concept."
+     }
+    }
+   ],
+   "lookalike_key": "sig-figs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-015",
+    "wc-phy11-uam-v3-019"
+   ],
+   "source_quotes": [
+    "When we report a value, we include all digits we are sure of, plus one final digit that carries some doubt.",
+    "Every non-zero digit in a measured value is significant, representing both reliable digits and the first uncertain one.",
+    "In a length of 287.5 cm, the digits 2, 8, and 7 are certain, while 5 is the estimated uncertain digit. All four are significant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Indicates the precision of a measurement by counting reliable and estimated digits."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-020",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Trapped Zeros",
+    "level": 15,
+    "why": "Identifies zeros between non-zero digits as significant part of the measurement."
+   },
+   "level": 15,
+   "level_reason": "Core rule in determining the number of significant digits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-020.f1",
+     "text": "Always significant",
+     "peek": "Zeros that appear between non-zero digits are called trapped zeros. These zeros are significant.",
+     "level": 15,
+     "level_reason": "Specific rule for zero significance.",
+     "type": "other",
+     "source_quote": "Zeros that appear between non-zero digits are called trapped zeros. These zeros are significant because they occupy a specific measured position",
+     "source_card_id": "wc-phy11-uam-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the universal rule for trapped zeros."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-020.f2",
+     "text": "40.07 g: 4 SF",
+     "peek": "A mass is measured as 40.07 g. The two zeros are trapped between the non-zero digits 4 and 7. Thus, all four digits are ",
+     "level": 20,
+     "level_reason": "Numerical application of the trapped zero rule.",
+     "type": "example",
+     "source_quote": "A mass is measured as 40.07 g. The two zeros are trapped between the non-zero digits 4 and 7. Thus, all four digits are significant.",
+     "source_card_id": "wc-phy11-uam-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Example successfully demonstrates trapped zeros."
+     }
+    }
+   ],
+   "lookalike_key": "sig-figs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-020"
+   ],
+   "source_quotes": [
+    "Zeros that appear between non-zero digits are called trapped zeros. These zeros are significant because they occupy a specific measured position",
+    "A mass is measured as 40.07 g. The two zeros are trapped between the non-zero digits 4 and 7. Thus, all four digits are significant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies zeros between non-zero digits as significant part of the measurement."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-021",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Leading Zeros",
+    "level": 15,
+    "why": "Determines which zeros in decimals less than unity contribute to a measurement's precision."
+   },
+   "level": 15,
+   "level_reason": "Introductory rule for precision in scientific measurements.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-021.f1",
+     "text": "Never significant",
+     "peek": "Zeros to the left of the first non-zero digit in numbers less than 1 are not significant.",
+     "level": 15,
+     "level_reason": "Basic foundational rule for significant figures in decimals.",
+     "type": "condition",
+     "source_quote": "zeros appearing after the decimal point but before the first non-zero digit are not significant",
+     "source_card_id": "wc-phy11-uam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the universal rule for leading zeros."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-021.f2",
+     "text": "Are only placeholders",
+     "peek": "Leading zeros indicate the position of the decimal point and magnitude, not precision.",
+     "level": 18,
+     "level_reason": "Explains the physical meaning of placeholders in notation.",
+     "type": "consequence",
+     "source_quote": "These zeros serve only to indicate the position of the decimal point and the magnitude of the number",
+     "source_card_id": "wc-phy11-uam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the role of leading zeros."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-021.f3",
+     "text": "0.00052 m: 2 sig figs",
+     "peek": "In 0.00052 m, the four zeros are placeholders; only '5' and '2' are significant.",
+     "level": 20,
+     "level_reason": "Practical application of the leading zero rule.",
+     "type": "example",
+     "source_quote": "A wire diameter is 0.00052 m. The four zeros (one before decimal, three after) are placeholders. Only '5' and '2' are significant.",
+     "source_card_id": "wc-phy11-uam-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Example successfully demonstrates the concept."
+     }
+    }
+   ],
+   "lookalike_key": "sig-fig-zeros",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-021"
+   ],
+   "source_quotes": [
+    "zeros appearing after the decimal point but before the first non-zero digit are not significant",
+    "These zeros serve only to indicate the position of the decimal point and the magnitude of the number",
+    "A wire diameter is 0.00052 m. The four zeros (one before decimal, three after) are placeholders. Only '5' and '2' are significant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines which zeros in decimals less than unity contribute to a measurement's precision."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-030",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Order of Magnitude",
+    "level": 30,
+    "why": "Provides a quick estimate of a quantity's scale for comparison across different physical realms."
+   },
+   "level": 30,
+   "level_reason": "A common estimation technique in JEE physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-030.f1",
+     "text": "a ≤ 5 → order is 10ᵇ",
+     "peek": "If the base 'a' is 5 or less, the order of magnitude is simply the power 10ᵇ.",
+     "level": 30,
+     "level_reason": "Specific rounding convention for order of magnitude.",
+     "type": "condition",
+     "source_quote": "If a ≤ 5, round a to 1, so the order is 10^b.",
+     "source_card_id": "wc-phy11-uam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the explicit condition and result."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-030.f2",
+     "text": "a > 5 → order is 10ᵇ⁺¹",
+     "peek": "If the base 'a' is greater than 5, round up to 10; order becomes 10ᵇ⁺¹.",
+     "level": 35,
+     "level_reason": "Crucial trap: many students forget to increment the power when a > 5.",
+     "type": "condition",
+     "source_quote": "If 5 < a ≤ 10, round a to 10, so the order becomes 10^b⁺¹.",
+     "source_card_id": "wc-phy11-uam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the explicit condition and result."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-030.f3",
+     "text": "Earth 1.28 × 10⁷: order 7",
+     "peek": "Earth's diameter (1.28 < 5) has an order of magnitude of 10⁷.",
+     "level": 32,
+     "level_reason": "Standard example showing a base less than 5.",
+     "type": "example",
+     "source_quote": "Earth's diameter (1.28 × 10⁷ m) has an order of magnitude of 10⁷ (since 1.28 < 5).",
+     "source_card_id": "wc-phy11-uam-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Example successfully demonstrates the order of magnitude calculation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-030"
+   ],
+   "source_quotes": [
+    "If a ≤ 5, round a to 1, so the order is 10^b.",
+    "If 5 < a ≤ 10, round a to 10, so the order becomes 10^b⁺¹.",
+    "Earth's diameter (1.28 × 10⁷ m) has an order of magnitude of 10⁷ (since 1.28 < 5)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Provides a quick estimate of a quantity's scale for comparison across different physical realms."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-038",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Rounding: < 5 Rule",
+    "level": 10,
+    "why": "Determines how to truncate numbers when the first insignificant digit is small."
+   },
+   "level": 10,
+   "level_reason": "Fundamental rounding technique.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-038.f1",
+     "text": "Digit < 5: Leave unchanged",
+     "peek": "If the insignificant digit to be dropped is less than 5, the preceding digit is left unchanged.",
+     "level": 10,
+     "level_reason": "Basic rounding convention taught at the start of Class 11.",
+     "type": "condition",
+     "source_quote": "the preceding digit is left unchanged if the digit to be dropped is less than 5.",
+     "source_card_id": "wc-phy11-uam-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the explicit rounding rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-038.f2",
+     "text": "1.743 → 1.74 (3 sig figs)",
+     "peek": "Since the dropped digit (3) is less than 5, the preceding 4 remains the same.",
+     "level": 15,
+     "level_reason": "Simple numerical application of the rounding rule.",
+     "type": "example",
+     "source_quote": "Round 1.743 to three significant figures. The digit to be dropped is 3. Since 3 < 5, the preceding digit 4 stays the same.",
+     "source_card_id": "wc-phy11-uam-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Example successfully demonstrates the rounding rule."
+     }
+    }
+   ],
+   "lookalike_key": "rounding_rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-038"
+   ],
+   "source_quotes": [
+    "the preceding digit is left unchanged if the digit to be dropped is less than 5.",
+    "Round 1.743 to three significant figures. The digit to be dropped is 3. Since 3 < 5, the preceding digit 4 stays the same."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines how to truncate numbers when the first insignificant digit is small."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-044",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dimensional Equivalence",
+    "level": 30,
+    "why": "Recognizing that physically similar quantities share identical dimensions regardless of context."
+   },
+   "level": 30,
+   "level_reason": "Understanding the qualitative nature of dimensions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-044.f1",
+     "text": "[u] = [v] = [Δ v] = [L T⁻¹]",
+     "peek": "Initial velocity, average speed, and change in velocity all share the same dimensions.",
+     "level": 25,
+     "level_reason": "Identifies that change in quantity has the same dimensions as the quantity.",
+     "type": "example",
+     "source_quote": "initial velocity, average speed, and the change in velocity all share the same dimensions [L T⁻¹].",
+     "source_card_id": "wc-phy11-uam-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the shared dimensions of velocity terms clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-044.f2",
+     "text": "[L] + [L] = [L]",
+     "peek": "Dimensions do not add like numbers; adding two lengths results in the dimension of length.",
+     "level": 35,
+     "level_reason": "Common conceptual hurdle in dimensional arithmetic.",
+     "type": "condition",
+     "source_quote": "Dimensions do not add like numbers; [L] + [L] = [L].",
+     "source_card_id": "wc-phy11-uam-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that dimensions do not add like numerical values."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-044.f3",
+     "text": "Work and Torque: same [ ]",
+     "peek": "The quality-based approach cannot distinguish between different quantities like work and torque.",
+     "level": 45,
+     "level_reason": "Identifies a key limitation of dimensional analysis.",
+     "type": "example",
+     "source_quote": "quality-based approach cannot distinguish between different quantities that share the same dimensions, such as work and torque.",
+     "source_card_id": "wc-phy11-uam-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a specific example of different quantities with identical dimensions."
+     }
+    }
+   ],
+   "lookalike_key": "dim_basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-044"
+   ],
+   "source_quotes": [
+    "initial velocity, average speed, and the change in velocity all share the same dimensions [L T⁻¹].",
+    "Dimensions do not add like numbers; [L] + [L] = [L].",
+    "quality-based approach cannot distinguish between different quantities that share the same dimensions, such as work and torque."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Recognizing that physically similar quantities share identical dimensions regardless of context."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-047",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dimensional Inconsistency",
+    "level": 35,
+    "why": "Definitively proves a formula is wrong if its terms have mismatched dimensions."
+   },
+   "level": 35,
+   "level_reason": "Logical application of dimensions to error detection.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-047.f1",
+     "text": "Inconsistency = Certain error",
+     "peek": "If the dimensions of terms in an equation do not match, the equation is fundamentally incorrect.",
+     "level": 35,
+     "level_reason": "Defines the 'fail-fast' nature of dimensional analysis.",
+     "type": "consequence",
+     "source_quote": "This is a definitive test: dimensional inconsistency is a certain proof of error.",
+     "source_card_id": "wc-phy11-uam-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that dimensional inconsistency guarantees an error."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-047.f2",
+     "text": "Cannot detect coefficients",
+     "peek": "Dimensional checks fail to detect errors in numerical factors like 2 or π.",
+     "level": 50,
+     "level_reason": "High-level understanding of the test's limits.",
+     "type": "condition",
+     "source_quote": "The test identifies structural flaws but cannot detect errors in numerical coefficients.",
+     "source_card_id": "wc-phy11-uam-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a specific limitation of dimensional checking."
+     }
+    }
+   ],
+   "lookalike_key": "homogeneity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-047"
+   ],
+   "source_quotes": [
+    "This is a definitive test: dimensional inconsistency is a certain proof of error.",
+    "The test identifies structural flaws but cannot detect errors in numerical coefficients."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Definitively proves a formula is wrong if its terms have mismatched dimensions."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-050",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "[M⁰ L⁰ T⁰] quantities",
+    "level": 25,
+    "why": "Ratios of identical physical quantities and pure numbers have no dimensions."
+   },
+   "level": 25,
+   "level_reason": "Focuses on common dimensionless ratios and the units vs dimensions trap.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-050.f1",
+     "text": "n = c/v: Dimensionless",
+     "peek": "Refractive index is a ratio of light speeds and has no dimensions.",
+     "level": 15,
+     "level_reason": "Standard example of a dimensionless ratio.",
+     "type": "value",
+     "source_quote": "ratios of identical physical quantities, such as refractive index (n = c/v) or strain (Δ L/L), possess no dimensions",
+     "source_card_id": "wc-phy11-uam-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that refractive index is a dimensionless ratio."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-050.f2",
+     "text": "Angle: rad unit, dim [1]",
+     "peek": "Plane angles have units (radians) but are dimensionless [M⁰ L⁰ T⁰].",
+     "level": 40,
+     "level_reason": "Crucial distinction between having a unit and having dimensions.",
+     "type": "other",
+     "source_quote": "While most dimensionless ratios are unitless, specific quantities like plane angles have units (radians) without having dimensions.",
+     "source_card_id": "wc-phy11-uam-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that angles have units but no dimensions."
+     }
+    }
+   ],
+   "lookalike_key": "dim-ratios",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-050"
+   ],
+   "source_quotes": [
+    "ratios of identical physical quantities, such as refractive index (n = c/v) or strain (Δ L/L), possess no dimensions",
+    "While most dimensionless ratios are unitless, specific quantities like plane angles have units (radians) without having dimensions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ratios of identical physical quantities and pure numbers have no dimensions."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-051",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "T = k · lˣ gʸ",
+    "level": 35,
+    "why": "Dimensional analysis finds functional dependencies but cannot determine numerical factors."
+   },
+   "level": 35,
+   "level_reason": "Application of dimensional analysis to derive simple functional dependencies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-051.f1",
+     "text": "Constant k: Not found",
+     "peek": "Dimensional analysis cannot determine the numerical value of proportionality constants like 2π.",
+     "level": 20,
+     "level_reason": "Key limitation when deducing formulas.",
+     "type": "consequence",
+     "source_quote": "While the method correctly finds the powers (x=1/2, y=-1/2), it cannot determine the value of the dimensionless constant k.",
+     "source_card_id": "wc-phy11-uam-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches that the dimensionless constant cannot be determined."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-051.f2",
+     "text": "Product-type relations only",
+     "peek": "This method is limited to finding relations that involve simple product-type dependencies between variables.",
+     "level": 40,
+     "level_reason": "Clarifies where the power-matching method fails (e.g., sums).",
+     "type": "condition",
+     "source_quote": "The method is powerful for identifying which variables matter but is limited to simple product-type dependencies.",
+     "source_card_id": "wc-phy11-uam-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the limitation to product-type dependencies."
+     }
+    }
+   ],
+   "lookalike_key": "derivation-meth",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-051"
+   ],
+   "source_quotes": [
+    "While the method correctly finds the powers (x=1/2, y=-1/2), it cannot determine the value of the dimensionless constant k.",
+    "The method is powerful for identifying which variables matter but is limited to simple product-type dependencies."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Dimensional analysis finds functional dependencies but cannot determine numerical factors."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-058",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dimensional Inconsistency",
+    "level": 22,
+    "why": "If the dimensions of the LHS and RHS do not match, the formula is definitively wrong."
+   },
+   "level": 22,
+   "level_reason": "Using dimension mismatch as a definitive tool to rule out wrong answers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-058.f1",
+     "text": "Definitively wrong if ≠",
+     "peek": "If the dimensions of the LHS and RHS do not match, the formula is physically impossible.",
+     "level": 20,
+     "level_reason": "Fundamental rule of formula elimination.",
+     "type": "consequence",
+     "source_quote": "If the dimensions of the LHS and RHS do not match, the formula is definitively wrong.",
+     "source_card_id": "wc-phy11-uam-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches implication of dimensional mismatch"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-058.f2",
+     "text": "K = ma is impossible",
+     "peek": "Kinetic Energy [ML²T⁻²] cannot equal Force [MLT⁻²]; dimensions do not match.",
+     "level": 25,
+     "level_reason": "Concrete example of rejecting an equation.",
+     "type": "example",
+     "source_quote": "Any proposed formula like K = ma gives [M][L T⁻²] = [M L T⁻²], which is the dimension of Force, not Energy.",
+     "source_card_id": "wc-phy11-uam-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a clear example of the concept"
+     }
+    }
+   ],
+   "lookalike_key": "dim-analysis",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-058"
+   ],
+   "source_quotes": [
+    "If the dimensions of the LHS and RHS do not match, the formula is definitively wrong.",
+    "Any proposed formula like K = ma gives [M][L T⁻²] = [M L T⁻²], which is the dimension of Force, not Energy."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "If the dimensions of the LHS and RHS do not match, the formula is definitively wrong."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-060",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dimensional Formula",
+    "level": 10,
+    "why": "It acts as a structural blueprint showing how a quantity depends on fundamental base dimensions like mass, length, and time."
+   },
+   "level": 10,
+   "level_reason": "Foundational concept of units and dimensions for class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-060.f1",
+     "text": "Speed: [L T⁻¹]",
+     "peek": "Speed is distance over time, so its dimensional formula is expressed as [L T⁻¹].",
+     "level": 10,
+     "level_reason": "Basic introduction to dimensional notation and speed.",
+     "type": "dimension",
+     "source_quote": "speed is distance over time, so its formula is [L T⁻¹]",
+     "source_card_id": "wc-phy11-uam-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a specific dimensional formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-060.f2",
+     "text": "Describes nature, not size",
+     "peek": "The dimensional formula describes the physical nature of the quantity, not its magnitude.",
+     "level": 25,
+     "level_reason": "Distinguishes between physical properties and numerical values.",
+     "type": "consequence",
+     "source_quote": "This formula describes the nature of the quantity, not its magnitude.",
+     "source_card_id": "wc-phy11-uam-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches property of dimensional formulas"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-060.f3",
+     "text": "Format: [Mᵃ Lᵇ Tᶜ]",
+     "peek": "Dimensions are defined by enclosing base symbols in square brackets with appropriate exponents.",
+     "level": 15,
+     "level_reason": "Standard representation of dimensional formulas in physics.",
+     "type": "other",
+     "source_quote": "enclosing base symbols in square brackets with appropriate exponents",
+     "source_card_id": "wc-phy11-uam-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the standard format"
+     }
+    }
+   ],
+   "lookalike_key": "dim-analysis",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-060"
+   ],
+   "source_quotes": [
+    "speed is distance over time, so its formula is [L T⁻¹]",
+    "This formula describes the nature of the quantity, not its magnitude.",
+    "enclosing base symbols in square brackets with appropriate exponents"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It acts as a structural blueprint showing how a quantity depends on fundamental base dimensions like mass, length, and time."
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-062",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Explicit [M L T] Notation",
+    "level": 30,
+    "why": "Using zero exponents ensures every base dimension is accounted for during complex algebraic manipulations."
+   },
+   "level": 30,
+   "level_reason": "Emphasis on rigorous notation to avoid errors in calculation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-062.f1",
+     "text": "Volume: [M⁰ L³ T⁰]",
+     "peek": "Volume is often represented as [M⁰ L³ T⁰] to explicitly show independence from mass and time.",
+     "level": 25,
+     "level_reason": "Standard rigorous format for volume in JEE-level physics.",
+     "type": "dimension",
+     "source_quote": "we often represent volume as [M⁰ L³ T⁰] rather than just [L³]",
+     "source_card_id": "wc-phy11-uam-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches explicit notation using volume"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-uam-v3-062.f2",
+     "text": "M⁰: Independent of mass",
+     "peek": "The zero power indicates that changes in mass scales will not affect the measurement of the quantity.",
+     "level": 45,
+     "level_reason": "Conceptual understanding of zero exponents in dimensions.",
+     "type": "consequence",
+     "source_quote": "The zero power indicates that any change in mass or time scales will not affect",
+     "source_card_id": "wc-phy11-uam-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical meaning of zero exponent"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-uam-v3-062"
+   ],
+   "source_quotes": [
+    "we often represent volume as [M⁰ L³ T⁰] rather than just [L³]",
+    "The zero power indicates that any change in mass or time scales will not affect"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Using zero exponents ensures every base dimension is accounted for during complex algebraic manipulations."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-47a3e15b7252",
+  "at": "2026-12-21T03:30:57.485495+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 17,
+  "imported": 16,
+  "rejected": [
+   {
+    "set_id": "mf-wc-phy11-uam-v3-058",
+    "chapter_id": "jee-phy-11-units-and-measurement",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-phy11-uam-v3-047"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-units-and-measurement",
+    "set_count": 16,
+    "content_ceiling": 50,
+    "content_hash": "sha256:763341c11852f88d4d0de25fc4ecd4bb2ec8117b8e764ff2665c33a380e4099c"
+   }
+  ],
+  "status": "ok"
+ }
+}

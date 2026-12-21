@@ -1,0 +1,6063 @@
+{
+ "generated": "2026-12-21T10:53:00.331Z",
+ "phase": "94b v4.2 squares & circles",
+ "rule": "An anchor is drawn as a perfect circle when its text fits the circle at 340 px wide screens (tile 61.6 px) at >= 12 px (Geist Bold, ~1.06 x the semibold width table; condensed >= 0.72 allowed), else as a rounded square with a ring badge. These anchors miss the circle at 340.",
+ "geometry": {
+  "screen": 340,
+  "tile_px": 61.6,
+  "circle": "diameter = tile; per line, width = chord of the circle at the line's ink band (line box inset 0.12 em top and bottom) minus 2 x 2.5 px rim",
+  "cap_row_px": 12.58,
+  "line_height": 1.18,
+  "sizes_px": [
+   15,
+   14,
+   13,
+   12
+  ],
+  "max_lines": 3,
+  "breaks": "spaces; after - – — − inside a word; soft hyphen only as a later fallback"
+ },
+ "anchors_total": 1085,
+ "misfit_count": 194,
+ "square_also_under_12px": 1,
+ "by_chapter": {
+  "jee-chem-11-chemical-bonding-and-molecular-structure": 17,
+  "jee-chem-11-thermodynamics": 12,
+  "jee-phy-11-gravitation": 7,
+  "jee-phy-11-kinetic-theory": 5,
+  "jee-phy-11-laws-of-motion": 8,
+  "jee-phy-11-mechanical-properties-of-fluids": 4,
+  "jee-phy-11-mechanical-properties-of-solids": 4,
+  "jee-phy-11-motion-in-a-plane": 4,
+  "jee-phy-11-motion-in-a-straight-line": 4,
+  "jee-phy-11-oscillations": 6,
+  "jee-phy-11-system-of-particles-and-rotational-motion": 2,
+  "jee-phy-11-thermal-properties-of-matter": 6,
+  "jee-phy-11-thermodynamics": 5,
+  "jee-phy-11-units-and-measurement": 6,
+  "jee-phy-11-waves": 5,
+  "jee-phy-11-work-energy-and-power": 7,
+  "jee-phy-12-alternating-current": 8,
+  "jee-phy-12-atoms": 2,
+  "jee-phy-12-current-electricity": 2,
+  "jee-phy-12-dual-nature-of-radiation-and-matter": 2,
+  "jee-phy-12-electric-charges-and-fields": 15,
+  "jee-phy-12-electromagnetic-induction": 5,
+  "jee-phy-12-electromagnetic-waves": 2,
+  "jee-phy-12-electrostatic-potential-and-capacitance": 13,
+  "jee-phy-12-experimental-skills": 15,
+  "jee-phy-12-magnetism-and-matter": 5,
+  "jee-phy-12-moving-charges-and-magnetism": 3,
+  "jee-phy-12-nuclei": 3,
+  "jee-phy-12-ray-optics-and-optical-instruments": 3,
+  "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits": 9,
+  "jee-phy-12-wave-optics": 5
+ },
+ "misfits": [
+  {
+   "set_id": "m3-wc-chem11-cbams-v3-029",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 70,
+   "text": "Average Bond Enthalpy",
+   "text_raw": "Average Bond Enthalpy",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.8,
+    "lines": [
+     "Average",
+     "Bond",
+     "Enthalpy"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Average",
+     "Bond",
+     "Enthalpy"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "m3-wc-chem11-cbams-v3-095",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 88,
+   "text": "C₂ Bonding Anomalies",
+   "text_raw": "C₂ Bonding Anomalies",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.86,
+    "lines": [
+     "C₂",
+     "Bonding",
+     "Anomalies"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.93,
+    "lines": [
+     "C₂",
+     "Bonding",
+     "Anomalies"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "m3-wc-chem11-cbams-v3-170",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 65,
+   "text": "Chemistry Dipole Notation",
+   "text_raw": "Chemistry Dipole Notation",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.81,
+    "lines": [
+     "Chemistry",
+     "Dipole",
+     "Notation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.94,
+    "lines": [
+     "Chemistry",
+     "Dipole",
+     "Notation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-016",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 30,
+   "text": "H₂O Lewis structure",
+   "text_raw": "H₂O Lewis structure",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.86,
+    "lines": [
+     "H₂O",
+     "Lewis",
+     "structure"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "H₂O",
+     "Lewis",
+     "structure"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-017",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 30,
+   "text": "CCl₄ Lewis structure",
+   "text_raw": "CCl₄ Lewis structure",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.86,
+    "lines": [
+     "CCl₄",
+     "Lewis",
+     "structure"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "CCl₄",
+     "Lewis",
+     "structure"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-018",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 45,
+   "text": "Ionic bond formation",
+   "text_raw": "Ionic bond formation",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.82,
+    "lines": [
+     "Ionic",
+     "bond",
+     "formation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.99,
+    "lines": [
+     "Ionic",
+     "bond",
+     "formation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-079",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 30,
+   "text": "Bond Order: H₂ vs He₂",
+   "text_raw": "Bond Order: H₂ vs He₂",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Bond",
+     "Order: H₂",
+     "vs He₂"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Bond",
+     "Order:",
+     "H₂ vs",
+     "He₂"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-143",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 15,
+   "text": "Trigonal planar geometry",
+   "text_raw": "Trigonal planar geometry",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.83,
+    "lines": [
+     "Trigonal",
+     "planar",
+     "geometry"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Trigonal",
+     "planar",
+     "geometry"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-172",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 65,
+   "text": "μ comparison: NH₃ vs NF₃",
+   "text_raw": "μ comparison: NH₃ vs NF₃",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "μ comparison: NH₃ vs NF₃"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.79,
+    "lines": [
+     "μ",
+     "comparison:",
+     "NH₃ vs",
+     "NF₃"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-09d6b09d-028c-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "Bond order of O₂²⁺ is __",
+   "text_raw": "Bond order of O₂²⁺ is __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Bond",
+     "order of",
+     "O₂²⁺ is __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Bond",
+     "order of",
+     "O₂²⁺ is",
+     "__"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-0c61e02b-2341-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "Hybridisation of B in BF₃?",
+   "text_raw": "Hybrid­isation of B in BF₃?",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Hybrid-",
+     "isation of",
+     "B in BF₃?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.73,
+    "lines": [
+     "Hybridisation",
+     "of B in",
+     "BF₃?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-22f4dfcd-7723-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "Number of lone pairs on S in SF₄?",
+   "text_raw": "Number of lone pairs on S in SF₄?",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Number of lone pairs on S in SF₄?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Number",
+     "of lone",
+     "pairs on S",
+     "in SF₄?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-4549c164-5870-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "Bond order of He₂⁺ is?",
+   "text_raw": "Bond order of He₂⁺ is?",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Bond",
+     "order of",
+     "He₂⁺ is?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Bond",
+     "order of",
+     "He₂⁺ is?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-4732662b-73ff-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "Which one is paramagnetic?",
+   "text_raw": "Which one is param­agnetic?",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Which one is paramagnetic?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Which",
+     "one is",
+     "param-",
+     "agnetic?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-5324fb89-7615-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "The VSEPR shape of PCl₃ is?",
+   "text_raw": "The VSEPR shape of PCl₃ is?",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "The VSEPR shape of PCl₃ is?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "The",
+     "VSEPR",
+     "shape of",
+     "PCl₃ is?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mq-55379ad2-25de-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "Shape of the ClO₃⁻ ion?",
+   "text_raw": "Shape of the ClO₃⁻ ion?",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Shape of",
+     "the ClO₃⁻",
+     "ion?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Shape",
+     "of the",
+     "ClO₃⁻",
+     "ion?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-64e03100-cdd4-",
+   "chapter_id": "jee-chem-11-chemical-bonding-and-molecular-structure",
+   "level": 25,
+   "text": "Hybridisation of C in HCN?",
+   "text_raw": "Hybrid­isation of C in HCN?",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Hybrid-",
+     "isation of C",
+     "in HCN?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.73,
+    "lines": [
+     "Hybridisation",
+     "of C in",
+     "HCN?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-005",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 20,
+   "text": "Thermodynamic Boundary",
+   "text_raw": "Thermo­dynamic Boundary",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.83,
+    "lines": [
+     "Thermo-",
+     "dynamic",
+     "Boundary"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.88,
+    "lines": [
+     "Thermo-",
+     "dynamic",
+     "Boundary"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-033",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 15,
+   "text": "ΔHreverse = −ΔHforward",
+   "text_raw": "ΔHreverse = −ΔHforward",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.81,
+    "lines": [
+     "ΔHreverse",
+     "= −",
+     "ΔHforward"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.88,
+    "lines": [
+     "ΔHreverse",
+     "= −",
+     "ΔHforward"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-036",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 20,
+   "text": "Thermochemical Equations",
+   "text_raw": "Thermo­chemical Equations",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.8,
+    "lines": [
+     "Thermo-",
+     "chemical",
+     "Equations"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.88,
+    "lines": [
+     "Thermo-",
+     "chemical",
+     "Equations"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-041",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 50,
+   "text": "ΔrH° (from bond enthalpies)",
+   "text_raw": "ΔrH° (from bond enthalpies)",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.81,
+    "lines": [
+     "ΔrH°",
+     "(from bond",
+     "enthalpies)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.8,
+    "lines": [
+     "ΔrH°",
+     "(from",
+     "bond",
+     "enthalpies)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-045",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 45,
+   "text": "ΔsolH° = ΔlatticeH° + ΔhydH°",
+   "text_raw": "ΔsolH° = ΔlatticeH° + ΔhydH°",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "ΔsolH° =",
+     "ΔlatticeH°",
+     "+ ΔhydH°"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.94,
+    "lines": [
+     "ΔsolH° =",
+     "ΔlatticeH°",
+     "+",
+     "ΔhydH°"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-053",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 40,
+   "text": "Thermodynamics vs Kinetics",
+   "text_raw": "Thermo­dynamics vs Kinetics",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Thermodynamics vs Kinetics"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Thermo-",
+     "dynamics",
+     "vs",
+     "Kinetics"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-069",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 40,
+   "text": "Third Law of Thermodynamics",
+   "text_raw": "Third Law of Thermo­dynamics",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Third Law",
+     "of Thermo-",
+     "dynamics"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.93,
+    "lines": [
+     "Third",
+     "Law of",
+     "Thermo-",
+     "dynamics"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-073",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 65,
+   "text": "ln K = −(ΔrH°/(RT)) + (ΔrS°/R)",
+   "text_raw": "ln K = −(ΔrH°/(RT)) + (ΔrS°/R)",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "ln K = −(ΔrH°/(RT)) + (ΔrS°/R)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.9,
+    "lines": [
+     "ln K = −",
+     "(ΔrH°/(RT))",
+     "+",
+     "(ΔrS°/R)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-076",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 35,
+   "text": "ΔrG° = ΣΔfG°(prod) − ΣΔfG°(react)",
+   "text_raw": "ΔrG° = ΣΔfG°(prod) − ΣΔfG°(react)",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "ΔrG° = ΣΔfG°(prod) − ΣΔfG°(react)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": true,
+    "size": 12,
+    "squeeze": 0.75,
+    "lines": [
+     "ΔrG° =",
+     "ΣΔfG°(prod)",
+     "−",
+     "ΣΔfG°(react)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mq-1afe5fb5-17ff-",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 25,
+   "text": "NOT a state function?",
+   "text_raw": "NOT a state function?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.84,
+    "lines": [
+     "NOT a",
+     "state",
+     "function?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "NOT a",
+     "state",
+     "function?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-81df52df-105f-",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 25,
+   "text": "An intensive property?",
+   "text_raw": "An intensive property?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.81,
+    "lines": [
+     "An",
+     "intensive",
+     "property?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.98,
+    "lines": [
+     "An",
+     "intensive",
+     "property?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-856725f8-f445-",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "level": 25,
+   "text": "An extensive property?",
+   "text_raw": "An extensive property?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.81,
+    "lines": [
+     "An",
+     "extensive",
+     "property?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.98,
+    "lines": [
+     "An",
+     "extensive",
+     "property?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-003",
+   "chapter_id": "jee-phy-11-gravitation",
+   "level": 20,
+   "text": "Independence of Medium",
+   "text_raw": "Indepen­dence of Medium",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.88,
+    "lines": [
+     "Indepen-",
+     "dence of",
+     "Medium"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Indepen-",
+     "dence",
+     "of",
+     "Medium"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-004",
+   "chapter_id": "jee-phy-11-gravitation",
+   "level": 25,
+   "text": "Symmetric Mass Centroid",
+   "text_raw": "Symmetric Mass Centroid",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.84,
+    "lines": [
+     "Symmetric",
+     "Mass",
+     "Centroid"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.89,
+    "lines": [
+     "Symmetric",
+     "Mass",
+     "Centroid"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-018",
+   "chapter_id": "jee-phy-11-gravitation",
+   "level": 50,
+   "text": "W = GMₑ m (1/r₁ − 1/r₂)",
+   "text_raw": "W = GMₑ m (1/r₁ − 1/r₂)",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "W = GMₑ",
+     "m (1/r₁ −",
+     "1/r₂)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "W = GMₑ",
+     "m (1/r₁",
+     "− 1/r₂)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-028",
+   "chapter_id": "jee-phy-11-gravitation",
+   "level": 30,
+   "text": "Moon's Atmosphere",
+   "text_raw": "Moon's Atmosphere",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.84,
+    "lines": [
+     "Moon's",
+     "Atmosphere"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.78,
+    "lines": [
+     "Moon's",
+     "Atmosphere"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-034",
+   "chapter_id": "jee-phy-11-gravitation",
+   "level": 35,
+   "text": "K = GMm / [2(Rₑ + h)]",
+   "text_raw": "K = GMm / [2(Rₑ + h)]",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "K = GMm /",
+     "[2(Rₑ + h)]"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "K = GMm",
+     "/ [2(Rₑ",
+     "+ h)]"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-041",
+   "chapter_id": "jee-phy-11-gravitation",
+   "level": 55,
+   "text": "W = GMm/2 (1/r₁ − 1/r₂)",
+   "text_raw": "W = GMm/2 (1/r₁ − 1/r₂)",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "W = GMm/2 (1/r₁ − 1/r₂)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "W =",
+     "GMm/2",
+     "(1/r₁ −",
+     "1/r₂)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-6fceb0b6-c20b-",
+   "chapter_id": "jee-phy-11-gravitation",
+   "level": 25,
+   "text": "Value of g at Earth's centre?",
+   "text_raw": "Value of g at Earth's centre?",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Value of",
+     "g at Earth's",
+     "centre?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Value",
+     "of g at",
+     "Earth's",
+     "centre?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-013",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "level": 45,
+   "text": "Ideal Gas conditions",
+   "text_raw": "Ideal Gas conditions",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.89,
+    "lines": [
+     "Ideal Gas",
+     "conditions"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.93,
+    "lines": [
+     "Ideal",
+     "Gas",
+     "conditions"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-021",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "level": 30,
+   "text": "Boyle's and Charles' Laws",
+   "text_raw": "Boyle's and Charles' Laws",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Boyle's and Charles' Laws"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Boyle's",
+     "and",
+     "Charles'",
+     "Laws"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-026",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "level": 20,
+   "text": "Kinetic Theory of Gases",
+   "text_raw": "Kinetic Theory of Gases",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Kinetic",
+     "Theory of",
+     "Gases"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Kinetic",
+     "Theory",
+     "of",
+     "Gases"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-053",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "level": 30,
+   "text": "γ for Rigid Diatomic Gas",
+   "text_raw": "γ for Rigid Diatomic Gas",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "γ for Rigid Diatomic Gas"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "γ for",
+     "Rigid",
+     "Diatomic",
+     "Gas"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-057",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "level": 55,
+   "text": "Frozen degrees of freedom",
+   "text_raw": "Frozen degrees of freedom",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Frozen",
+     "degrees of",
+     "freedom"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Frozen",
+     "degrees",
+     "of",
+     "freedom"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-phy11-lom-v3-044",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 35,
+   "text": "m a⃗stone = −M a⃗Earth",
+   "text_raw": "m a⃗stone = −M a⃗Earth",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "m a⃗stone",
+     "= −M",
+     "a⃗Earth"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "m",
+     "a⃗stone =",
+     "−M",
+     "a⃗Earth"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-phy11-lom-v3-048",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 55,
+   "text": "R − fcart = (mh + mc)a",
+   "text_raw": "R − fcart = (mh + mc)a",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "R − fcart",
+     "= (mh +",
+     "mc)a"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "R − fcart",
+     "= (mh",
+     "+ mc)a"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-phy11-lom-v3-053",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 20,
+   "text": "m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂",
+   "text_raw": "m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "m₁u₁",
+     "+ m₂u₂ =",
+     "m₁v₁ +",
+     "m₂v₂"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "md-wc-phy11-lom-v3-059",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 20,
+   "text": "a⃗ = 0 ⇒ v⃗ = constant",
+   "text_raw": "a⃗ = 0 ⇒ v⃗ = constant",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "a⃗ = 0 ⇒ v⃗ =",
+     "constant"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "a⃗ = 0 ⇒",
+     "v⃗ =",
+     "constant"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-lom-v3-097",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 40,
+   "text": "Non-uniform circular motion",
+   "text_raw": "Non-uniform circular motion",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Non-uniform circular motion"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Non-",
+     "uniform",
+     "circular",
+     "motion"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-a066187d-e31a-",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 25,
+   "text": "Inertia of a body depends on its __",
+   "text_raw": "Inertia of a body depends on its __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Inertia of a body depends on its __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Inertia",
+     "of a body",
+     "depends",
+     "on its __"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mq-c2a07f22-2f71-",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 25,
+   "text": "Action-reaction forces act on __",
+   "text_raw": "Action-reac­tion forces act on __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Action-reaction forces act on __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": true,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Action-",
+     "reaction",
+     "forces",
+     "act on __"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mq-fab643dc-43e3-",
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "level": 25,
+   "text": "Static friction is a __ force.",
+   "text_raw": "Static friction is a __ force.",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Static",
+     "friction is a",
+     "__ force."
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Static",
+     "friction",
+     "is a __",
+     "force."
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-003",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "level": 25,
+   "text": "Compressibility",
+   "text_raw": "Compress­ibility",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.84,
+    "lines": [
+     "Compress-",
+     "ibility"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.88,
+    "lines": [
+     "Compress-",
+     "ibility"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-mpof-v3-036",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "level": 45,
+   "text": "P + ½ρv² + ρgh = constant",
+   "text_raw": "P + ½ρv² + ρgh = constant",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.9,
+    "lines": [
+     "P + ½ρv²",
+     "+ ρgh =",
+     "constant"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "P + ½ρv²",
+     "+ ρgh =",
+     "constant"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-b81c0015-5c59-",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "level": 25,
+   "text": "Venturimeter measures __",
+   "text_raw": "Ventur­imeter measures __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Venturimeter measures __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.73,
+    "lines": [
+     "Venturimeter",
+     "measures",
+     "__"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mq-e1bad472-4cfb-",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-fluids",
+   "level": 25,
+   "text": "Surface tension T has SI unit __",
+   "text_raw": "Surface tension T has SI unit __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Surface tension T has SI unit __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Surface",
+     "tension T",
+     "has SI",
+     "unit __"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-016",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "level": 30,
+   "text": "k = Stress/Strain",
+   "text_raw": "k = Stress/Strain",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.81,
+    "lines": [
+     "k =",
+     "Stress/Strain"
+    ]
+   },
+   "square_at_340": {
+    "semibold": true,
+    "size": 12,
+    "squeeze": 0.76,
+    "lines": [
+     "k =",
+     "Stress/Strain"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-020",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "level": 55,
+   "text": "Ultimate tensile strength",
+   "text_raw": "Ultimate tensile strength",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.82,
+    "lines": [
+     "Ultimate",
+     "tensile",
+     "strength"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Ultimate",
+     "tensile",
+     "strength"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-025",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "level": 25,
+   "text": "Bsolid > Bliquid ≫ Bgas",
+   "text_raw": "Bsolid > Bliquid ≫ Bgas",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Bsolid >",
+     "Bliquid ≫",
+     "Bgas"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Bsolid",
+     "> Bliquid",
+     "≫ Bgas"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-029",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "level": 50,
+   "text": "Elastic Moduli Relations",
+   "text_raw": "Elastic Moduli Relations",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.85,
+    "lines": [
+     "Elastic",
+     "Moduli",
+     "Relations"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Elastic",
+     "Moduli",
+     "Relations"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-010",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "level": 30,
+   "text": "Rectangular components",
+   "text_raw": "Rectangular components",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.83,
+    "lines": [
+     "Rectangular",
+     "components"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.77,
+    "lines": [
+     "Rectangular",
+     "components"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-018",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "level": 65,
+   "text": "tan β = (B sin θ)/(A − B cos θ)",
+   "text_raw": "tan β = (B sin θ)/(A − B cos θ)",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "tan β = (B",
+     "sin θ)/(A −",
+     "B cos θ)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "tan β",
+     "= (B sin",
+     "θ)/(A − B",
+     "cos θ)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-miap-v3-056",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "level": 30,
+   "text": "tanα = (B sinθ)/(A + B cosθ)",
+   "text_raw": "tanα = (B sinθ)/(A + B cosθ)",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "tanα = (B",
+     "sinθ)/(A +",
+     "B cosθ)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "tanα = (B",
+     "sinθ)/(A +",
+     "B cosθ)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-7f55d99f-f1c7-",
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "level": 25,
+   "text": "The value of A·(A × B) is __",
+   "text_raw": "The value of A·(A × B) is __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "The value",
+     "of A·(A × B)",
+     "is __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "The",
+     "value of",
+     "A·(A × B)",
+     "is __"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-016",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "level": 55,
+   "text": "x-t graph curvature",
+   "text_raw": "x-t graph curvature",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "x-t graph",
+     "curvature"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.99,
+    "lines": [
+     "x-t",
+     "graph",
+     "curvature"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-038",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "level": 25,
+   "text": "Free Fall Sign Convention",
+   "text_raw": "Free Fall Sign Convention",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.85,
+    "lines": [
+     "Free Fall",
+     "Sign",
+     "Convention"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.84,
+    "lines": [
+     "Free",
+     "Fall Sign",
+     "Convention"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-039",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "level": 25,
+   "text": "Dropped from Rest: v₀ = 0",
+   "text_raw": "Dropped from Rest: v₀ = 0",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Dropped",
+     "from Rest:",
+     "v₀ = 0"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Dropped",
+     "from",
+     "Rest: v₀ =",
+     "0"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-049",
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "level": 10,
+   "text": "vavg = Path Length / Δ t",
+   "text_raw": "vavg = Path Length / Δ t",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "vavg = Path Length / Δ t"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "vavg",
+     "= Path",
+     "Length /",
+     "Δ t"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-028",
+   "chapter_id": "jee-phy-11-oscillations",
+   "level": 55,
+   "text": "x = a sin ωt + b cos ωt",
+   "text_raw": "x = a sin ωt + b cos ωt",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "x = a sin",
+     "ωt + b cos",
+     "ωt"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "x = a",
+     "sin ωt +",
+     "b cos ωt"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-039",
+   "chapter_id": "jee-phy-11-oscillations",
+   "level": 30,
+   "text": "v(t) = −ωA sin(ωt + φ)",
+   "text_raw": "v(t) = −ωA sin(ωt + φ)",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "v(t) = −ωA",
+     "sin(ωt + φ)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "v(t) =",
+     "−ωA",
+     "sin(ωt +",
+     "φ)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-048",
+   "chapter_id": "jee-phy-11-oscillations",
+   "level": 35,
+   "text": "Mass between two springs",
+   "text_raw": "Mass between two springs",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Mass between two springs"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Mass",
+     "between",
+     "two",
+     "springs"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-049",
+   "chapter_id": "jee-phy-11-oscillations",
+   "level": 20,
+   "text": "K = ½kA² sin²(ωt + φ)",
+   "text_raw": "K = ½kA² sin²(ωt + φ)",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "K = ½kA²",
+     "sin²(ωt +",
+     "φ)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "K = ½kA²",
+     "sin²(ωt",
+     "+ φ)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-o-v3-059",
+   "chapter_id": "jee-phy-11-oscillations",
+   "level": 20,
+   "text": "Fnet, radial = T − mg cos θ",
+   "text_raw": "Fnet, radial = T − mg cos θ",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Fnet,",
+     "radial = T −",
+     "mg cos θ"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Fnet,",
+     "radial =",
+     "T − mg",
+     "cos θ"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-d7d45fea-5e35-",
+   "chapter_id": "jee-phy-11-oscillations",
+   "level": 25,
+   "text": "X = sin(ωt) + sin(√2 ωt) is __",
+   "text_raw": "X = sin(ωt) + sin(√2 ωt) is __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "X = sin(ωt) + sin(√2 ωt) is __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "X =",
+     "sin(ωt) +",
+     "sin(√2",
+     "ωt) is __"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-039",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "level": 20,
+   "text": "Principle of Moments",
+   "text_raw": "Principle of Moments",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.85,
+    "lines": [
+     "Principle",
+     "of",
+     "Moments"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Principle",
+     "of",
+     "Moments"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-070",
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "level": 30,
+   "text": "(Fext)x = 0 ⇒ Px = constant",
+   "text_raw": "(Fext)x = 0 ⇒ Px = constant",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.9,
+    "lines": [
+     "(Fext)x =",
+     "0 ⇒ Px =",
+     "constant"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.99,
+    "lines": [
+     "(Fext)x =",
+     "0 ⇒ Px",
+     "=",
+     "constant"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-003",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "level": 20,
+   "text": "(tF − 32)/180 = tC/100",
+   "text_raw": "(tF − 32)/180 = tC/100",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "(tF −",
+     "32)/180 =",
+     "tC/100"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "(tF −",
+     "32)/180",
+     "= tC/100"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-019",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "level": 20,
+   "text": "Specific Heat Capacity",
+   "text_raw": "Specific Heat Capacity",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.9,
+    "lines": [
+     "Specific",
+     "Heat",
+     "Capacity"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Specific",
+     "Heat",
+     "Capacity"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-026",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "level": 25,
+   "text": "Principle of Calorimetry",
+   "text_raw": "Principle of Calorimetry",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.83,
+    "lines": [
+     "Principle",
+     "of",
+     "Calorimetry"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.82,
+    "lines": [
+     "Principle",
+     "of",
+     "Calorimetry"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-030",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "level": 15,
+   "text": "Melting and Freezing",
+   "text_raw": "Melting and Freezing",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.82,
+    "lines": [
+     "Melting",
+     "and",
+     "Freezing"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Melting",
+     "and",
+     "Freezing"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-048",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "level": 55,
+   "text": "Thermal Resistance R = L/(KA)",
+   "text_raw": "Thermal Resistance R = L/(KA)",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Thermal",
+     "Resistance",
+     "R = L/(KA)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.87,
+    "lines": [
+     "Thermal",
+     "Resistance",
+     "R =",
+     "L/(KA)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-tpom-v3-064",
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "level": 60,
+   "text": "T(t) = Ts + (T₀ − Ts)e^(−Kt)",
+   "text_raw": "T(t) = Ts + (T₀ − Ts)e^(−Kt)",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.84,
+    "lines": [
+     "T(t) = Ts",
+     "+ (T₀ −",
+     "Ts)e^(−Kt)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "T(t) =",
+     "Ts + (T₀ −",
+     "Ts)e^(−Kt)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-027",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "level": 40,
+   "text": "Internal energy U",
+   "text_raw": "Internal energy U",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Internal",
+     "energy U"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Internal",
+     "energy",
+     "U"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-029",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "level": 20,
+   "text": "Specific heat capacity",
+   "text_raw": "Specific heat capacity",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.83,
+    "lines": [
+     "Specific",
+     "heat",
+     "capacity"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Specific",
+     "heat",
+     "capacity"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-030",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "level": 30,
+   "text": "Molar specific heat C",
+   "text_raw": "Molar specific heat C",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Molar",
+     "specific",
+     "heat C"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Molar",
+     "specific",
+     "heat C"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-031",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "level": 30,
+   "text": "Dulong-Petit law",
+   "text_raw": "Du­long-Petit law",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Dulong-",
+     "Petit law"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Dulong-",
+     "Petit",
+     "law"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-t-v3-046",
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "level": 55,
+   "text": "W = μR(T₁ − T₂)/(γ − 1)",
+   "text_raw": "W = μR(T₁ − T₂)/(γ − 1)",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "W = μR(T₁",
+     "− T₂)/(γ − 1)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "W =",
+     "μR(T₁ −",
+     "T₂)/(γ −",
+     "1)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-028",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "level": 30,
+   "text": "Order of magnitude term",
+   "text_raw": "Order of magnitude term",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.92,
+    "lines": [
+     "Order of",
+     "magnitude",
+     "term"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.91,
+    "lines": [
+     "Order of",
+     "magnitude",
+     "term"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-044",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "level": 20,
+   "text": "Dimensional Equivalence",
+   "text_raw": "Dimensional Equivalence",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.8,
+    "lines": [
+     "Dimensional",
+     "Equivalence"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.79,
+    "lines": [
+     "Dimensional",
+     "Equivalence"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-047",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "level": 35,
+   "text": "Dimensional Inconsistency",
+   "text_raw": "Dimensional Incon­sistency",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.8,
+    "lines": [
+     "Dimensional",
+     "Incon-",
+     "sistency"
+    ]
+   },
+   "square_at_340": {
+    "semibold": true,
+    "size": 12,
+    "squeeze": 0.84,
+    "lines": [
+     "Dimensional",
+     "Incon-",
+     "sistency"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-048",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "level": 15,
+   "text": "Dimensional Consistency",
+   "text_raw": "Dimensional Consistency",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.83,
+    "lines": [
+     "Dimensional",
+     "Consistency"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.78,
+    "lines": [
+     "Dimensional",
+     "Consistency"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-060",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "level": 10,
+   "text": "Dimensional Formula",
+   "text_raw": "Dimensional Formula",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.8,
+    "lines": [
+     "Dimensional",
+     "Formula"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.79,
+    "lines": [
+     "Dimensional",
+     "Formula"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-062",
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "level": 30,
+   "text": "Explicit [M L T] Notation",
+   "text_raw": "Explicit [M L T] Notation",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.81,
+    "lines": [
+     "Explicit",
+     "[M L T]",
+     "Notation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Explicit",
+     "[M L T]",
+     "Notation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-005",
+   "chapter_id": "jee-phy-11-waves",
+   "level": 25,
+   "text": "Transverse vs Longitudinal",
+   "text_raw": "Transverse vs Longitudinal",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.79,
+    "lines": [
+     "Transverse",
+     "vs",
+     "Longitudinal"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.78,
+    "lines": [
+     "Transverse",
+     "vs",
+     "Longitudinal"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-011",
+   "chapter_id": "jee-phy-11-waves",
+   "level": 20,
+   "text": "y(x, t) = a sin(kx − ωt + φ)",
+   "text_raw": "y(x, t) = a sin(kx − ωt + φ)",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "y(x, t) =",
+     "a sin(kx −",
+     "ωt + φ)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "y(x, t) = a",
+     "sin(kx",
+     "− ωt + φ)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-050",
+   "chapter_id": "jee-phy-11-waves",
+   "level": 45,
+   "text": "νhigh filed: beats ↑",
+   "text_raw": "νhigh filed: beats ↑",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "νhigh",
+     "filed:",
+     "beats ↑"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "νhigh",
+     "filed:",
+     "beats ↑"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-069",
+   "chapter_id": "jee-phy-11-waves",
+   "level": 50,
+   "text": "y = 2a sin kx cos ωt",
+   "text_raw": "y = 2a sin kx cos ωt",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "y = 2a",
+     "sin kx",
+     "cos ωt"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 14,
+    "squeeze": 1,
+    "lines": [
+     "y = 2a",
+     "sin kx",
+     "cos ωt"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-071",
+   "chapter_id": "jee-phy-11-waves",
+   "level": 20,
+   "text": "Nodes in standing waves",
+   "text_raw": "Nodes in standing waves",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Nodes in",
+     "standing",
+     "waves"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Nodes in",
+     "standing",
+     "waves"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-004",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "level": 25,
+   "text": "A⃗ · (B⃗ + C⃗) = A⃗·B⃗ + A⃗·C⃗",
+   "text_raw": "A⃗ · (B⃗ + C⃗) = A⃗·B⃗ + A⃗·C⃗",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "A⃗ · (B⃗ + C⃗)",
+     "= A⃗·B⃗ +",
+     "A⃗·C⃗"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 14,
+    "squeeze": 1,
+    "lines": [
+     "A⃗ · (B⃗ +",
+     "C⃗) = A⃗·B⃗",
+     "+ A⃗·C⃗"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-050",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "level": 25,
+   "text": "η = Poutput / Pinput",
+   "text_raw": "η = Poutput / Pinput",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "η =",
+     "Poutput /",
+     "Pinput"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "η =",
+     "Poutput",
+     "/ Pinput"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-051",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "level": 15,
+   "text": "Momentum Conservation",
+   "text_raw": "Momentum Conser­vation",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.85,
+    "lines": [
+     "Momentum",
+     "Conser-",
+     "vation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.85,
+    "lines": [
+     "Momentum",
+     "Conser-",
+     "vation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-056",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "level": 35,
+   "text": "vf = m₁/(m₁ + m₂) v₁ᵢ",
+   "text_raw": "vf = m₁/(m₁ + m₂) v₁ᵢ",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "vf =",
+     "m₁/(m₁ +",
+     "m₂) v₁ᵢ"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "vf =",
+     "m₁/(m₁",
+     "+ m₂) v₁ᵢ"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-057",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "level": 55,
+   "text": "ΔK = [m₁m₂/2(m₁ + m₂)] v₁ᵢ²",
+   "text_raw": "ΔK = [m₁m₂/2(m₁ + m₂)] v₁ᵢ²",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.96,
+    "lines": [
+     "ΔK =",
+     "[m₁m₂/2(m₁",
+     "+ m₂)] v₁ᵢ²"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.8,
+    "lines": [
+     "ΔK =",
+     "[m₁m₂/2(m₁",
+     "+ m₂)] v₁ᵢ²"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-064",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "level": 50,
+   "text": "Collision Deformation",
+   "text_raw": "Collision Deformation",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.83,
+    "lines": [
+     "Collision",
+     "Deformation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.77,
+    "lines": [
+     "Collision",
+     "Deformation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-weap-v3-066",
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "level": 25,
+   "text": "Work = Area under F−x",
+   "text_raw": "Work = Area under F−x",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Work =",
+     "Area under",
+     "F−x"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Work",
+     "= Area",
+     "under",
+     "F−x"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-019",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 20,
+   "text": "Reactance: Xl and Xc",
+   "text_raw": "Reactance: Xl and Xc",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.81,
+    "lines": [
+     "Reactance:",
+     "Xl and Xc"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.85,
+    "lines": [
+     "Reactance:",
+     "Xl and",
+     "Xc"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-030",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 30,
+   "text": "Capacitor DC vs AC",
+   "text_raw": "Capacitor DC vs AC",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.94,
+    "lines": [
+     "Capacitor",
+     "DC vs AC"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.99,
+    "lines": [
+     "Capacitor",
+     "DC vs",
+     "AC"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-034",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 25,
+   "text": "Peak LCR Voltages",
+   "text_raw": "Peak LCR Voltages",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Peak LCR",
+     "Voltages"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Peak",
+     "LCR",
+     "Voltages"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-035",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 25,
+   "text": "LCR Phase Relations",
+   "text_raw": "LCR Phase Relations",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.85,
+    "lines": [
+     "LCR",
+     "Phase",
+     "Relations"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "LCR",
+     "Phase",
+     "Relations"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-048",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 65,
+   "text": "Half-Power Frequencies",
+   "text_raw": "Half-Power Frequencies",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.73,
+    "lines": [
+     "Half-",
+     "Power",
+     "Frequencies"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.79,
+    "lines": [
+     "Half-",
+     "Power",
+     "Frequencies"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-073",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 80,
+   "text": "d²q/dt² + (1/(LC))q = 0",
+   "text_raw": "d²q/dt² + (1/(LC))q = 0",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "d²q/dt²",
+     "+ (1/(LC))q",
+     "= 0"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "d²q/dt² +",
+     "(1/(LC))q",
+     "= 0"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-082",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 25,
+   "text": "Ideal Transformer",
+   "text_raw": "Ideal Transformer",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.84,
+    "lines": [
+     "Ideal",
+     "Transformer"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.78,
+    "lines": [
+     "Ideal",
+     "Transformer"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-084",
+   "chapter_id": "jee-phy-12-alternating-current",
+   "level": 20,
+   "text": "Step-up Transformer",
+   "text_raw": "Step-up Transformer",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.84,
+    "lines": [
+     "Step-up",
+     "Transformer"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.78,
+    "lines": [
+     "Step-up",
+     "Transformer"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-023",
+   "chapter_id": "jee-phy-12-atoms",
+   "level": 20,
+   "text": "Ratom ≈ 10⁵ Rnucleus",
+   "text_raw": "Ratom ≈ 10⁵ Rnucleus",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.87,
+    "lines": [
+     "Ratom ≈",
+     "10⁵",
+     "Rnucleus"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Ratom",
+     "≈ 10⁵",
+     "Rnucleus"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-a-v3-086",
+   "chapter_id": "jee-phy-12-atoms",
+   "level": 35,
+   "text": "Eₙ = −13.6 Z²/n² eV",
+   "text_raw": "Eₙ = −13.6 Z²/n² eV",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Eₙ = −13.6",
+     "Z²/n² eV"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Eₙ =",
+     "−13.6",
+     "Z²/n² eV"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ce-v3-027",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "level": 30,
+   "text": "Field propagation",
+   "text_raw": "Field propagation",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.81,
+    "lines": [
+     "Field",
+     "propagation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.8,
+    "lines": [
+     "Field",
+     "propagation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-e3837737-83ac-",
+   "chapter_id": "jee-phy-12-current-electricity",
+   "level": 25,
+   "text": "SI unit of conductance is __",
+   "text_raw": "SI unit of conduc­tance is __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "SI unit of conductance is __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.74,
+    "lines": [
+     "SI unit of",
+     "conductance",
+     "is __"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-dnoram-v3-013",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "level": 20,
+   "text": "Photoelectric vacuum tube",
+   "text_raw": "Photo­electric vacuum tube",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Photoelectric vacuum tube"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Photo-",
+     "electric",
+     "vacuum",
+     "tube"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-1ba20e9a-ce10-",
+   "chapter_id": "jee-phy-12-dual-nature-of-radiation-and-matter",
+   "level": 25,
+   "text": "Photon rest mass is?",
+   "text_raw": "Photon rest mass is?",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Photon",
+     "rest mass",
+     "is?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Photon",
+     "rest",
+     "mass is?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-019",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 20,
+   "text": "F⃗₂₁ = k(q₁q₂/r²₁₁)r̂₂₁",
+   "text_raw": "F⃗₂₁ = k(q₁q₂/r²₁₁)r̂₂₁",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.8,
+    "lines": [
+     "F⃗₂₁ =",
+     "k(q₁q₂/r²₁₁)r̂₂₁"
+    ]
+   },
+   "square_at_340": {
+    "semibold": true,
+    "size": 12,
+    "squeeze": 0.74,
+    "lines": [
+     "F⃗₂₁ =",
+     "k(q₁q₂/r²₁₁)r̂₂₁"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-022",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 25,
+   "text": "Principle of Superposition",
+   "text_raw": "Principle of Super­position",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.89,
+    "lines": [
+     "Principle",
+     "of Super-",
+     "position"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Principle",
+     "of",
+     "Super-",
+     "position"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-050",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 50,
+   "text": "Dipole in Uniform E field",
+   "text_raw": "Dipole in Uniform E field",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Dipole in",
+     "Uniform E",
+     "field"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Dipole in",
+     "Uniform",
+     "E field"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-057",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 45,
+   "text": "Φ is independent of size",
+   "text_raw": "Φ is independent of size",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.83,
+    "lines": [
+     "Φ is",
+     "independent",
+     "of size"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.77,
+    "lines": [
+     "Φ is",
+     "independent",
+     "of size"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-063",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 30,
+   "text": "Infinite plane sheet field",
+   "text_raw": "Infinite plane sheet field",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Infinite",
+     "plane sheet",
+     "field"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Infinite",
+     "plane",
+     "sheet",
+     "field"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-068",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 55,
+   "text": "Longitudinal E cancellation",
+   "text_raw": "Longitudinal E cancellation",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.79,
+    "lines": [
+     "Longitudinal",
+     "E",
+     "cancellation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.78,
+    "lines": [
+     "Longitudinal",
+     "E",
+     "cancellation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-069",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 40,
+   "text": "Wire Gaussian flux area",
+   "text_raw": "Wire Gaussian flux area",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Wire",
+     "Gaussian",
+     "flux area"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Wire",
+     "Gaussian",
+     "flux area"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-117",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 30,
+   "text": "Δφ ∝ Number of lines",
+   "text_raw": "Δφ ∝ Number of lines",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Δφ ∝",
+     "Number",
+     "of lines"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Δφ ∝",
+     "Number",
+     "of lines"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-145",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 70,
+   "text": "E(r) inside Thomson Atom",
+   "text_raw": "E(r) inside Thomson Atom",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "E(r) inside",
+     "Thomson",
+     "Atom"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "E(r)",
+     "inside",
+     "Thomson",
+     "Atom"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-160",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 25,
+   "text": "Gravity vs Electricity",
+   "text_raw": "Gravity vs Electricity",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Gravity vs",
+     "Electricity"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.95,
+    "lines": [
+     "Gravity",
+     "vs",
+     "Electricity"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-161",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 40,
+   "text": "Nuclear Scale Coulomb Force",
+   "text_raw": "Nuclear Scale Coulomb Force",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Nuclear Scale Coulomb Force"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Nuclear",
+     "Scale",
+     "Coulomb",
+     "Force"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-170",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 40,
+   "text": "F₂₁ = (k q₁q₂ / r₂₁²) r̂₂₁",
+   "text_raw": "F₂₁ = (k q₁q₂ / r₂₁²) r̂₂₁",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "F₂₁ = (k",
+     "q₁q₂ /",
+     "r₂₁²) r̂₂₁"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "F₂₁ = (k",
+     "q₁q₂ /",
+     "r₂₁²) r̂₂₁"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-180",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 20,
+   "text": "1 Coulomb of charge",
+   "text_raw": "1 Coulomb of charge",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "1 Coulomb",
+     "of charge"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "1",
+     "Coulomb",
+     "of",
+     "charge"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-196",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 60,
+   "text": "Eequatorial ≈ p/(4πε₀ r³)",
+   "text_raw": "Eequatorial ≈ p/(4πε₀ r³)",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.8,
+    "lines": [
+     "Eequatorial",
+     "≈ p/(4πε₀",
+     "r³)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.85,
+    "lines": [
+     "Eequatorial",
+     "≈ p/(4πε₀",
+     "r³)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-d268afd4-92e5-",
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "level": 25,
+   "text": "Dimension of electric field E?",
+   "text_raw": "Dimension of electric field E?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.84,
+    "lines": [
+     "Dimension",
+     "of electric",
+     "field E?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.85,
+    "lines": [
+     "Dimension",
+     "of",
+     "electric",
+     "field E?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-002",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "level": 22,
+   "text": "Induced Current Direction",
+   "text_raw": "Induced Current Direction",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.89,
+    "lines": [
+     "Induced",
+     "Current",
+     "Direction"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.97,
+    "lines": [
+     "Induced",
+     "Current",
+     "Direction"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-014",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "level": 50,
+   "text": "Lenz’s law (open circuit)",
+   "text_raw": "Lenz’s law (open circuit)",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Lenz’s",
+     "law (open",
+     "circuit)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Lenz’s",
+     "law",
+     "(open",
+     "circuit)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-026",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "level": 80,
+   "text": "∮ E⃗ · dl⃗ = −dΦB/dt",
+   "text_raw": "∮ E⃗ · dl⃗ = −dΦB/dt",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "∮ E⃗ · dl⃗ =",
+     "−dΦB/dt"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "∮ E⃗ · dl⃗",
+     "=",
+     "−dΦB/dt"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-029",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "level": 50,
+   "text": "Multi-spoke wheel emf",
+   "text_raw": "Multi-spoke wheel emf",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Multi-spoke wheel emf"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Multi-",
+     "spoke",
+     "wheel",
+     "emf"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-032",
+   "chapter_id": "jee-phy-12-electromagnetic-induction",
+   "level": 20,
+   "text": "Flux Linkage = NΦB",
+   "text_raw": "Flux Linkage = NΦB",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Flux",
+     "Linkage =",
+     "NΦB"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Flux",
+     "Linkage",
+     "= NΦB"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-029",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "level": 65,
+   "text": "B(2π r) = μ₀ id(enclosed)",
+   "text_raw": "B(2π r) = μ₀ id(enclosed)",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.92,
+    "lines": [
+     "B(2π r) = μ₀",
+     "id(enclosed)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.8,
+    "lines": [
+     "B(2π r)",
+     "= μ₀",
+     "id(enclosed)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ew-v3-076",
+   "chapter_id": "jee-phy-12-electromagnetic-waves",
+   "level": 30,
+   "text": "Biological EM Sensitivity",
+   "text_raw": "Biological EM Sensitivity",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.85,
+    "lines": [
+     "Biological",
+     "EM",
+     "Sensitivity"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.92,
+    "lines": [
+     "Biological",
+     "EM",
+     "Sensitivity"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-017",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 20,
+   "text": "Equipotential Surface",
+   "text_raw": "Equipo­tential Surface",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.9,
+    "lines": [
+     "Equipo-",
+     "tential",
+     "Surface"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.73,
+    "lines": [
+     "Equipotential",
+     "Surface"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-018",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 25,
+   "text": "E⃗ ⊥ Equipotential",
+   "text_raw": "E⃗ ⊥ Equipo­tential",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.88,
+    "lines": [
+     "E⃗ ⊥",
+     "Equipo-",
+     "tential"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.73,
+    "lines": [
+     "E⃗ ⊥",
+     "Equipotential"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-024",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 40,
+   "text": "Path Independence of U",
+   "text_raw": "Path Indepen­dence of U",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Path Independence of U"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Path",
+     "Indepen-",
+     "dence of",
+     "U"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-025",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 45,
+   "text": "Square Configuration Energy",
+   "text_raw": "Square Config­uration Energy",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Square Configuration Energy"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Square",
+     "Config-",
+     "uration",
+     "Energy"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-046",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 40,
+   "text": "Equipotential Conductor",
+   "text_raw": "Equipo­tential Conductor",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.84,
+    "lines": [
+     "Equipo-",
+     "tential",
+     "Conductor"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.91,
+    "lines": [
+     "Equipo-",
+     "tential",
+     "Conductor"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-057",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 30,
+   "text": "Emax = Dielectric Strength",
+   "text_raw": "Emax = Dielectric Strength",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.9,
+    "lines": [
+     "Emax =",
+     "Dielectric",
+     "Strength"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Emax =",
+     "Dielectric",
+     "Strength"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-061",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 50,
+   "text": "Fringing of Electric Field",
+   "text_raw": "Fringing of Electric Field",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Fringing",
+     "of Electric",
+     "Field"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Fringing",
+     "of",
+     "Electric",
+     "Field"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-094",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 25,
+   "text": "Unit normal vector n̂",
+   "text_raw": "Unit normal vector n̂",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Unit",
+     "normal",
+     "vector n̂"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Unit",
+     "normal",
+     "vector n̂"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-096",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 45,
+   "text": "Electrostatic shielding",
+   "text_raw": "Electro­static shielding",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.89,
+    "lines": [
+     "Electro-",
+     "static",
+     "shielding"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.75,
+    "lines": [
+     "Electrostatic",
+     "shielding"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-epac-v3-117",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 20,
+   "text": "p(total) = Nₐ × p(molecule)",
+   "text_raw": "p(total) = Nₐ × p(molecule)",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.84,
+    "lines": [
+     "p(total) =",
+     "Nₐ ×",
+     "p(molecule)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.84,
+    "lines": [
+     "p(total)",
+     "= Nₐ ×",
+     "p(molecule)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-bcc33097-be31-",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 25,
+   "text": "SI unit of capacitance __",
+   "text_raw": "SI unit of capacitance __",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.9,
+    "lines": [
+     "SI unit of",
+     "capacitance",
+     "__"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.79,
+    "lines": [
+     "SI unit of",
+     "capacitance",
+     "__"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-c2a4c92c-2ac2-",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 25,
+   "text": "SI unit of capacitance is?",
+   "text_raw": "SI unit of capacitance is?",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.9,
+    "lines": [
+     "SI unit of",
+     "capacitance",
+     "is?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.79,
+    "lines": [
+     "SI unit of",
+     "capacitance",
+     "is?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-e2daa80b-9377-",
+   "chapter_id": "jee-phy-12-electrostatic-potential-and-capacitance",
+   "level": 25,
+   "text": "Dimensions of capacitance __",
+   "text_raw": "Dimensions of capacitance __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Dimensions of capacitance __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.77,
+    "lines": [
+     "Dimensions",
+     "of",
+     "capacitance",
+     "__"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-003",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 20,
+   "text": "T = MSR + (N × LC)",
+   "text_raw": "T = MSR + (N × LC)",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "T = MSR",
+     "+ (N × LC)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 14,
+    "squeeze": 1,
+    "lines": [
+     "T =",
+     "MSR +",
+     "(N × LC)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-030",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 45,
+   "text": "Verification of v: t₂ = 2t₁",
+   "text_raw": "Verification of v: t₂ = 2t₁",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.79,
+    "lines": [
+     "Verification",
+     "of v: t₂ =",
+     "2t₁"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.83,
+    "lines": [
+     "Verification",
+     "of v: t₂",
+     "= 2t₁"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-037",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 25,
+   "text": "Heat lost = Heat gained",
+   "text_raw": "Heat lost = Heat gained",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Heat lost",
+     "= Heat",
+     "gained"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Heat",
+     "lost =",
+     "Heat",
+     "gained"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-042",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 50,
+   "text": "ΔS/S = Δl/l + Δl/(100−l)",
+   "text_raw": "ΔS/S = Δl/l + Δl/(100−l)",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.83,
+    "lines": [
+     "ΔS/S =",
+     "Δl/l +",
+     "Δl/(100−l)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "ΔS/S",
+     "= Δl/l +",
+     "Δl/(100−",
+     "l)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-069",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 60,
+   "text": "Zener diode regulator",
+   "text_raw": "Zener diode regulator",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.87,
+    "lines": [
+     "Zener",
+     "diode",
+     "regulator"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Zener",
+     "diode",
+     "regulator"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-081",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 30,
+   "text": "Req = (R · Rb)/(R + Rb)",
+   "text_raw": "Req = (R · Rb)/(R + Rb)",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Req = (R",
+     "· Rb)/(R +",
+     "Rb)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Req = (R",
+     "· Rb)/(R",
+     "+ Rb)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-091",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 25,
+   "text": "Variable Air Capacitor",
+   "text_raw": "Variable Air Capacitor",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.82,
+    "lines": [
+     "Variable",
+     "Air",
+     "Capacitor"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.99,
+    "lines": [
+     "Variable",
+     "Air",
+     "Capacitor"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-143",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 20,
+   "text": "Cartesian sign convention",
+   "text_raw": "Cartesian sign convention",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.8,
+    "lines": [
+     "Cartesian",
+     "sign",
+     "convention"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.87,
+    "lines": [
+     "Cartesian",
+     "sign",
+     "convention"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-193",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 30,
+   "text": "Specific Heat Capacity",
+   "text_raw": "Specific Heat Capacity",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.9,
+    "lines": [
+     "Specific",
+     "Heat",
+     "Capacity"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Specific",
+     "Heat",
+     "Capacity"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-194",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 35,
+   "text": "Method of Mixtures",
+   "text_raw": "Method of Mixtures",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.89,
+    "lines": [
+     "Method",
+     "of",
+     "Mixtures"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Method",
+     "of",
+     "Mixtures"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-213",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 55,
+   "text": "Environmental Exchange",
+   "text_raw": "Environ­mental Exchange",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.81,
+    "lines": [
+     "Environ-",
+     "mental",
+     "Exchange"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.97,
+    "lines": [
+     "Environ-",
+     "mental",
+     "Exchange"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-225",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 25,
+   "text": "Method of Mixtures solid",
+   "text_raw": "Method of Mixtures solid",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Method",
+     "of Mixtures",
+     "solid"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Method",
+     "of",
+     "Mixtures",
+     "solid"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-250",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 55,
+   "text": "Detergent Concentration",
+   "text_raw": "Detergent Concen­tration",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.82,
+    "lines": [
+     "Detergent",
+     "Concen-",
+     "tration"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.95,
+    "lines": [
+     "Detergent",
+     "Concen-",
+     "tration"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-257",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 40,
+   "text": "vₜ = (2r²(σ − ρ)g) / 9η",
+   "text_raw": "vₜ = (2r²(σ − ρ)g) / 9η",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "vₜ = (2r²(σ",
+     "− ρ)g) / 9η"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "vₜ =",
+     "(2r²(σ −",
+     "ρ)g) / 9η"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-275",
+   "chapter_id": "jee-phy-12-experimental-skills",
+   "level": 25,
+   "text": "Lamina Volume V = Area × t",
+   "text_raw": "Lamina Volume V = Area × t",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Lamina",
+     "Volume V =",
+     "Area × t"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Lamina",
+     "Volume",
+     "V =",
+     "Area × t"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-016",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "level": 40,
+   "text": "B = (μ₀/(4π))(2m/r³)",
+   "text_raw": "B = (μ₀/(4π))(2m/r³)",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.73,
+    "lines": [
+     "B =",
+     "(μ₀/(4π))(2m/r³)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 10,
+    "squeeze": 0.79,
+    "lines": [
+     "B =",
+     "(μ₀/(4π))(2m/r³)"
+    ],
+    "ok_12px": false
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-021",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "level": 40,
+   "text": "W = mB(cos θ₁ − cos θ₂)",
+   "text_raw": "W = mB(cos θ₁ − cos θ₂)",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "W =",
+     "mB(cos θ₁",
+     "− cos θ₂)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "W =",
+     "mB(cos",
+     "θ₁ − cos",
+     "θ₂)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-061",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "level": 55,
+   "text": "Curie Law Alignment",
+   "text_raw": "Curie Law Alignment",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 1,
+    "lines": [
+     "Curie Law",
+     "Alignment"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.94,
+    "lines": [
+     "Curie",
+     "Law",
+     "Alignment"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-23fb3528-03b5-",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "level": 25,
+   "text": "Which of these is diamagnetic?",
+   "text_raw": "Which of these is diamag­netic?",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Which of these is diamagnetic?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Which of",
+     "these is",
+     "diamag-",
+     "netic?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-fe24a8cb-87d1-",
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "level": 25,
+   "text": "Which of these is paramagnetic?",
+   "text_raw": "Which of these is param­agnetic?",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Which of these is paramagnetic?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Which",
+     "of these",
+     "is param-",
+     "agnetic?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-003",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "level": 10,
+   "text": "Dot and Cross Notation",
+   "text_raw": "Dot and Cross Notation",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.81,
+    "lines": [
+     "Dot and",
+     "Cross",
+     "Notation"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Dot and",
+     "Cross",
+     "Notation"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-mcam-v3-029",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "level": 20,
+   "text": "Loop Right-Hand Rule",
+   "text_raw": "Loop Right-Hand Rule",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Loop",
+     "Right-Hand",
+     "Rule"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Loop",
+     "Right-",
+     "Hand",
+     "Rule"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mq-7ecd392a-67f7-",
+   "chapter_id": "jee-phy-12-moving-charges-and-magnetism",
+   "level": 25,
+   "text": "SI unit tesla is equivalent to __",
+   "text_raw": "SI unit tesla is equivalent to __",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "SI unit tesla is equivalent to __"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.92,
+    "lines": [
+     "SI unit",
+     "tesla is",
+     "equivalent",
+     "to __"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-037",
+   "chapter_id": "jee-phy-12-nuclei",
+   "level": 45,
+   "text": "Nuclear Fission (A > 170)",
+   "text_raw": "Nuclear Fission (A > 170)",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Nuclear",
+     "Fission (A",
+     "> 170)"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Nuclear",
+     "Fission",
+     "(A >",
+     "170)"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-052",
+   "chapter_id": "jee-phy-12-nuclei",
+   "level": 50,
+   "text": "Q-value of fission",
+   "text_raw": "Q-value of fission",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "Q-value",
+     "of fission"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 13,
+    "squeeze": 1,
+    "lines": [
+     "Q-value",
+     "of",
+     "fission"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-077",
+   "chapter_id": "jee-phy-12-nuclei",
+   "level": 35,
+   "text": "Radioactive Decay Modes",
+   "text_raw": "Radioactive Decay Modes",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.83,
+    "lines": [
+     "Radioactive",
+     "Decay",
+     "Modes"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.82,
+    "lines": [
+     "Radioactive",
+     "Decay",
+     "Modes"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-003",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "level": 20,
+   "text": "Cartesian sign convention",
+   "text_raw": "Cartesian sign convention",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.8,
+    "lines": [
+     "Cartesian",
+     "sign",
+     "convention"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.87,
+    "lines": [
+     "Cartesian",
+     "sign",
+     "convention"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-021",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "level": 35,
+   "text": "Total Internal Reflection",
+   "text_raw": "Total Internal Reflection",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.87,
+    "lines": [
+     "Total",
+     "Internal",
+     "Reflection"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.94,
+    "lines": [
+     "Total",
+     "Internal",
+     "Reflection"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-roaoi-v3-032",
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "level": 45,
+   "text": "n₂/v − n₁/u = (n₂ − n₁)/R",
+   "text_raw": "n₂/v − n₁/u = (n₂ − n₁)/R",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 1,
+    "lines": [
+     "n₂/v −",
+     "n₁/u = (n₂",
+     "− n₁)/R"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "n₂/v −",
+     "n₁/u =",
+     "(n₂ −",
+     "n₁)/R"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-002",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 15,
+   "text": "Elemental Semiconductors",
+   "text_raw": "Elemental Semicon­ductors",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.83,
+    "lines": [
+     "Elemental",
+     "Semicon-",
+     "ductors"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.96,
+    "lines": [
+     "Elemental",
+     "Semicon-",
+     "ductors"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-020",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 55,
+   "text": "p-type Semiconductors",
+   "text_raw": "p-type Semicon­ductors",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.91,
+    "lines": [
+     "p-type",
+     "Semicon-",
+     "ductors"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "p-type",
+     "Semicon-",
+     "ductors"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-037",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 25,
+   "text": "Silicon vs Germanium V₀",
+   "text_raw": "Silicon vs Germanium V₀",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 1,
+    "lines": [
+     "Silicon vs",
+     "Germanium",
+     "V₀"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.84,
+    "lines": [
+     "Silicon vs",
+     "Germanium",
+     "V₀"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-046",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 55,
+   "text": "I ≈ Iₛ [exp(eV/(kT)) − 1]",
+   "text_raw": "I ≈ Iₛ [exp(eV/(kT)) − 1]",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.84,
+    "lines": [
+     "I ≈ Iₛ",
+     "[exp(eV/(kT))",
+     "− 1]"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.74,
+    "lines": [
+     "I ≈ Iₛ",
+     "[exp(eV/(kT))",
+     "− 1]"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-055",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 35,
+   "text": "Full-wave Rectifier",
+   "text_raw": "Full-wave Rectifier",
+   "circle_at_340": {
+    "size": 11.5,
+    "squeeze": 0.82,
+    "lines": [
+     "Full-",
+     "wave",
+     "Rectifier"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Full-",
+     "wave",
+     "Rectifier"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-70ba8dce-0f51-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 25,
+   "text": "Boolean identity: A + 1 = ?",
+   "text_raw": "Boolean identity: A + 1 = ?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity: A",
+     "+ 1 = ?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity:",
+     "A + 1 =",
+     "?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-d98d5ee3-28ca-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 25,
+   "text": "Boolean identity: A + 0 = ?",
+   "text_raw": "Boolean identity: A + 0 = ?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity: A",
+     "+ 0 = ?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity:",
+     "A + 0 =",
+     "?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-f16a077d-fbdd-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 25,
+   "text": "Boolean identity: A + A = ?",
+   "text_raw": "Boolean identity: A + A = ?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity: A",
+     "+ A = ?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity:",
+     "A + A =",
+     "?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mq-fad10ec6-3245-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "level": 25,
+   "text": "Boolean identity: A + Ā = ?",
+   "text_raw": "Boolean identity: A + Ā = ?",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity: A",
+     "+ Ā = ?"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Boolean",
+     "identity:",
+     "A + Ā =",
+     "?"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-023",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "level": 25,
+   "text": "Constructive Interference",
+   "text_raw": "Con­structive Interference",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.79,
+    "lines": [
+     "Con-",
+     "structive",
+     "Interference"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.75,
+    "lines": [
+     "Constructive",
+     "Interference"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-033",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "level": 65,
+   "text": "Hyperboloids of Revolution",
+   "text_raw": "Hyper­boloids of Revolution",
+   "circle_at_340": {
+    "size": 10.5,
+    "squeeze": 0.83,
+    "lines": [
+     "Hyper-",
+     "boloids of",
+     "Revolution"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 0.73,
+    "lines": [
+     "Hyperboloids",
+     "of",
+     "Revolution"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    390,
+    430
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-045",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "level": 35,
+   "text": "Angular width of central max",
+   "text_raw": "Angular width of central max",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Angular width of central max"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Angular",
+     "width of",
+     "central",
+     "max"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-046",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "level": 38,
+   "text": "Linear width of central max",
+   "text_raw": "Linear width of central max",
+   "circle_at_340": {
+    "size": 10,
+    "squeeze": 0.5,
+    "lines": [
+     "Linear width of central max"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Linear",
+     "width of",
+     "central",
+     "max"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": []
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-048",
+   "chapter_id": "jee-phy-12-wave-optics",
+   "level": 75,
+   "text": "Double-Slit Envelope",
+   "text_raw": "Double-Slit Envelope",
+   "circle_at_340": {
+    "size": 11,
+    "squeeze": 0.87,
+    "lines": [
+     "Double-",
+     "Slit",
+     "Envelope"
+    ]
+   },
+   "square_at_340": {
+    "semibold": false,
+    "size": 12,
+    "squeeze": 1,
+    "lines": [
+     "Double-",
+     "Slit",
+     "Envelope"
+    ],
+    "ok_12px": true
+   },
+   "circle_ok_at": [
+    360,
+    430
+   ]
+  }
+ ]
+}

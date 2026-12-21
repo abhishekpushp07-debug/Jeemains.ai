@@ -4577,24 +4577,8 @@
    ]
   },
   "wc-bio11-ak-v3-047": {
-   "family": "compare",
-   "left": {
-    "title": "Non-Chordate",
-    "labels": [
-     "Dorsal Heart",
-     "Ventral Nerve Cord",
-     "No Gill Slits"
-    ]
-   },
-   "right": {
-    "title": "Vertebrate",
-    "labels": [
-     "Ventral Heart",
-     "Dorsal Nerve Cord",
-     "Pharyngeal Gill Slits"
-    ]
-   },
-   "caption": "Fundamental Body Plan Comparison"
+   "family": "heart",
+   "highlight": "Ventricle"
   },
   "wc-bio11-ak-v3-048": {
    "family": "tree",
@@ -4895,11 +4879,41 @@
    "caption": "Four-Chambered Heart of Crocodiles (Reptilian Exception)"
   },
   "wc-bio11-ak-v3-067": {
-   "family": "flow",
-   "steps": [
-    "Diverse Representatives of Class Reptilia",
-    "All show direct development"
-   ]
+   "family": "ctable",
+   "title": "Survey of Reptilia Examples",
+   "columns": [
+    "Example",
+    "Type",
+    "Count",
+    "Skin Type"
+   ],
+   "rows": [
+    [
+     "Chelone",
+     "Marine Turtle",
+     "1",
+     "Dry/Scaly"
+    ],
+    [
+     "Testudo",
+     "Land Tortoise",
+     "1",
+     "Dry/Scaly"
+    ],
+    [
+     "Naja",
+     "Venomous Snake",
+     "1",
+     "Dry/Scaly"
+    ],
+    [
+     "Calotes",
+     "Garden Lizard",
+     "2",
+     "Dry/Scaly"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-ak-v3-068": {
    "family": "graph",
@@ -4942,11 +4956,35 @@
    "caption": "Avian Four-Chambered Heart and Double Circulation"
   },
   "wc-bio11-ak-v3-071": {
-   "family": "flow",
-   "steps": [
-    "Common Examples of Class Aves",
-    "All species lay eggs with hard calcareous shells"
-   ]
+   "family": "ctable",
+   "title": "Aves Observation Summary",
+   "columns": [
+    "Example",
+    "Heart Chambers",
+    "Beak",
+    "Flight"
+   ],
+   "rows": [
+    [
+     "Pavo",
+     "4",
+     "Present",
+     "Yes"
+    ],
+    [
+     "Columba",
+     "4",
+     "Present",
+     "Yes"
+    ],
+    [
+     "Struthio",
+     "4",
+     "Present",
+     "No"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-ak-v3-072": {
    "family": "mammary",
@@ -4960,16 +4998,68 @@
   "wc-bio11-ak-v3-120": {
    "family": "heart",
    "highlight": "4 Chambers"
+  },
+  "wc-bio11-ak-v3-087": {
+   "family": "ctable",
+   "title": "Pleurobrachia Locomotion",
+   "columns": [
+    "Feature",
+    "Count",
+    "Function"
+   ],
+   "rows": [
+    [
+     "Comb Plate Rows",
+     "8",
+     "Swimming"
+    ],
+    [
+     "Cilia",
+     "Many",
+     "Propulsion"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-ak-v3-123": {
+   "family": "ctable",
+   "title": "Common Mammalian Examples",
+   "columns": [
+    "Common Name",
+    "Scientific Name",
+    "Locomotion/Habitat"
+   ],
+   "rows": [
+    [
+     "Platypus",
+     "Ornithorhynchus",
+     "Aquatic/Egg-laying"
+    ],
+    [
+     "Kangaroo",
+     "Macropus",
+     "Terrestrial/Leaping"
+    ],
+    [
+     "Flying Fox",
+     "Pteropus",
+     "Aerial/Flying"
+    ],
+    [
+     "Blue Whale",
+     "Balaenoptera",
+     "Aquatic/Marine"
+    ]
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-ak-v3-054",
-   "wc-bio11-ak-v3-058",
-   "wc-bio11-ak-v3-063",
-   "wc-bio11-ak-v3-068",
-   "wc-bio11-ak-v3-079",
-   "wc-bio11-ak-v3-120"
+   "wc-bio11-ak-v3-047",
+   "wc-bio11-ak-v3-067",
+   "wc-bio11-ak-v3-071",
+   "wc-bio11-ak-v3-087",
+   "wc-bio11-ak-v3-123"
   ],
   "unresolved": {
    "wc-bio11-ak-v3-001": [
@@ -4979,19 +5069,19 @@
     "text family again"
    ],
    "wc-bio11-ak-v3-003": [
-    "judge: Bar chart uses incorrect representation for symmetry types; fails biology concept representation."
+    "text family again"
    ],
    "wc-bio11-ak-v3-004": [
     "text family again"
    ],
    "wc-bio11-ak-v3-005": [
-    "judge: Diagram shows a generic animal cell instead of Phylum Porifera."
+    "judge: Diagram shows a generic animal cell instead of Phylum Porifera / sponge structure."
    ],
    "wc-bio11-ak-v3-006": [
     "text family again"
    ],
    "wc-bio11-ak-v3-007": [
-    "judge: Diagram shows a generic animal cell instead of a choanocyte with collar and flagellum."
+    "text family again"
    ],
    "wc-bio11-ak-v3-008": [
     "text family again"
@@ -5014,30 +5104,23 @@
    "wc-bio11-ak-v3-014": [
     "text family again"
    ],
-   "wc-bio11-ak-v3-015": [
-    "text family again"
-   ],
    "wc-bio11-ak-v3-017": [
-    "text family again"
+    "judge: Incorrectly treats ctenophore bioluminescence as a trophic pyramid energy flow diagram."
    ],
    "wc-bio11-ak-v3-018": [
     "text family again"
-   ],
-   "wc-bio11-ak-v3-019": [
-    "label (121, 195, 219, 213) is wider than its box (126, 158, 214, 222)",
-    "label (259, 195, 361, 213) is wider than its box (266, 158, 354, 222)"
    ],
    "wc-bio11-ak-v3-020": [
     "text family again"
    ],
    "wc-bio11-ak-v3-021": [
-    "no spec"
+    "judge: Diagram shows mitosis stages instead of flatworm regeneration."
    ],
    "wc-bio11-ak-v3-022": [
     "text family again"
    ],
    "wc-bio11-ak-v3-023": [
-    "label (355.99609375, 277.94, 392.00390625, 294.06) overlaps label (366.22265625, 282.7, 460.0, 301.3)"
+    "text family again"
    ],
    "wc-bio11-ak-v3-024": [
     "text family again"
@@ -5046,24 +5129,15 @@
     "text family again"
    ],
    "wc-bio11-ak-v3-026": [
-    "curve '1+0.5*sin(pi*x)' uses 0.5 - not in the card's text (plot the card's own equation)"
+    "text family again"
    ],
    "wc-bio11-ak-v3-027": [
-    "judge: The diagram uses arbitrary vectors and angles instead of an anatomical diagram of annelid locomotion."
-   ],
-   "wc-bio11-ak-v3-028": [
     "text family again"
    ],
    "wc-bio11-ak-v3-029": [
     "text family again"
    ],
    "wc-bio11-ak-v3-030": [
-    "text family again"
-   ],
-   "wc-bio11-ak-v3-031": [
-    "judge: Diagram shows XX-XY sex determination, but the card is about Arthropod reproduction (dioecious and oviparous)."
-   ],
-   "wc-bio11-ak-v3-032": [
     "text family again"
    ],
    "wc-bio11-ak-v3-033": [
@@ -5073,9 +5147,6 @@
     "text family again"
    ],
    "wc-bio11-ak-v3-035": [
-    "judge: Diagram shows human digestive system instead of molluscs' radula."
-   ],
-   "wc-bio11-ak-v3-036": [
     "text family again"
    ],
    "wc-bio11-ak-v3-037": [
@@ -5105,59 +5176,38 @@
    "wc-bio11-ak-v3-046": [
     "text family again"
    ],
-   "wc-bio11-ak-v3-047": [
-    "text family again"
-   ],
-   "wc-bio11-ak-v3-048": [
-    "text family again"
-   ],
    "wc-bio11-ak-v3-049": [
     "text family again"
    ],
    "wc-bio11-ak-v3-050": [
-    "text family again"
-   ],
-   "wc-bio11-ak-v3-051": [
-    "text family again"
-   ],
-   "wc-bio11-ak-v3-052": [
     "no spec"
    ],
    "wc-bio11-ak-v3-053": [
     "text family again"
    ],
    "wc-bio11-ak-v3-055": [
-    "judge: Diagram shows human male reproductive tract instead of Chondrichthyes reproduction (claspers, vivipary)."
-   ],
-   "wc-bio11-ak-v3-056": [
     "text family again"
    ],
    "wc-bio11-ak-v3-057": [
-    "judge: Diagram shows human respiratory system flowchart instead of Osteichthyes bony fishes."
+    "text family again"
    ],
    "wc-bio11-ak-v3-059": [
-    "judge: Diagram shows spermatogenesis and oogenesis, completely unrelated to Osteichthyes circulatory and reproductive traits."
+    "text family again"
    ],
    "wc-bio11-ak-v3-060": [
     "text family again"
    ],
    "wc-bio11-ak-v3-061": [
-    "judge: Diagram shows human respiratory membrane instead of amphibian integument / cutaneous respiration."
+    "text family again"
    ],
    "wc-bio11-ak-v3-062": [
-    "judge: Diagram shows human digestive system enzymes instead of amphibian anatomy (tympanum, eyelids, cloaca)."
+    "text family again"
    ],
    "wc-bio11-ak-v3-064": [
     "text family again"
    ],
    "wc-bio11-ak-v3-065": [
     "text family again"
-   ],
-   "wc-bio11-ak-v3-067": [
-    "text family again"
-   ],
-   "wc-bio11-ak-v3-071": [
-    "judge: The diagram introduces ecological concepts like 'pyramid of numbers' not mentioned in the card."
    ],
    "wc-bio11-ak-v3-075": [
     "text family again"
@@ -5166,7 +5216,7 @@
     "text family again"
    ],
    "wc-bio11-ak-v3-078": [
-    "text family again"
+    "judge: The card asks for a sectional view, but a table is shown instead of a diagram."
    ],
    "wc-bio11-ak-v3-080": [
     "text family again"
@@ -5178,53 +5228,49 @@
     "text family again"
    ],
    "wc-bio11-ak-v3-085": [
-    "text family again"
-   ],
-   "wc-bio11-ak-v3-087": [
-    "text family again"
+    "judge: Diagram shows unrelated mechanical forces instead of extracellular and intracellular digestion steps in Ctenophora."
    ],
    "wc-bio11-ak-v3-090": [
     "text family again"
    ],
    "wc-bio11-ak-v3-091": [
-    "judge: Diagram shows human digestive system instead of roundworm pharynx and alimentary canal."
+    "text family again"
    ],
    "wc-bio11-ak-v3-092": [
-    "judge: Diagram shows human kidney anatomy instead of Aschelminthes excretory pore and tube."
+    "text family again"
    ],
    "wc-bio11-ak-v3-093": [
-    "label (54.171875, 20.560000000000002, 205.828125, 35.44) overlaps label (111.861328125, 11.18, 368.138671875, 24.82)",
-    "label (295.01953125, 20.560000000000002, 404.98046875, 35.44) overlaps label (111.861328125, 11.18, 368.138671875, 24.82)"
+    "no spec"
    ],
    "wc-bio11-ak-v3-095": [
-    "label (31.68359375, 9.8, 238.31640625, 22.2) overlaps label (132.98828125, 11.18, 347.01171875, 24.82)"
+    "no spec"
    ],
    "wc-bio11-ak-v3-096": [
-    "judge: Diagram shows a generic neuron instead of annelid paired ganglia and double ventral nerve cord."
+    "no spec"
    ],
    "wc-bio11-ak-v3-097": [
-    "judge: Diagram shows a genetics Punnett square instead of annelid dioecious vs monoecious reproduction strategies."
+    "no spec"
    ],
    "wc-bio11-ak-v3-099": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-ak-v3-100": [
-    "judge: Diagram shows human heart double circulation, but card is about arthropod open circulatory system."
+    "no spec"
    ],
    "wc-bio11-ak-v3-101": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-ak-v3-103": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-ak-v3-105": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-ak-v3-107": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-ak-v3-109": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-ak-v3-111": [
     "text family again"
@@ -5239,19 +5285,16 @@
     "text family again"
    ],
    "wc-bio11-ak-v3-118": [
-    "text family again"
+    "judge: Diagram shows human digestive system enzymes instead of avian skin and oil gland concept."
    ],
    "wc-bio11-ak-v3-119": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-ak-v3-121": [
     "text family again"
    ],
    "wc-bio11-ak-v3-122": [
-    "judge: Diagram shows an ecological energy pyramid, completely unrelated to viviparous mammals."
-   ],
-   "wc-bio11-ak-v3-123": [
-    "text family again"
+    "judge: Diagram shows an ecological energy pyramid, completely unrelated to the card's topic on viviparous mammals."
    ],
    "wc-bio11-ak-v3-124": [
     "text family again"
@@ -5275,7 +5318,8 @@
     "text family again"
    ],
    "wc-bio11-ak-v3-139": [
-    "text family again"
+    "figure shows 5 ('5-7 pairs') - not in the card's text",
+    "figure shows 7 ('5-7 pairs') - not in the card's text"
    ],
    "wc-bio11-ak-v3-140": [
     "text family again"

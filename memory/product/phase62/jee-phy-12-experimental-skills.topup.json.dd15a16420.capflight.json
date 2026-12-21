@@ -1,0 +1,117 @@
+{
+"specs": {
+"After the cut-in voltage, vary voltage in 0.1V steps due to rapid current increase.": {
+"family": "graph",
+"x": {
+"label": "V_f (V)",
+"min": 0,
+"max": 1.2
+},
+"y": {
+"label": "I_f (mA)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "0.1 * exp(5.2 * x)",
+"label": "Forward Bias"
+}
+],
+"points": [
+{
+"x": 0.7,
+"y": 3.8,
+"label": "0.7V"
+},
+{
+"x": 0.8,
+"y": 6.4,
+"label": "0.8V"
+},
+{
+"x": 0.9,
+"y": 10.7,
+"label": "0.9V"
+},
+{
+"x": 1.0,
+"y": 18.1,
+"label": "1.0V"
+}
+],
+"caption": "Forward bias I-V curve with 0.1V steps"
+}
+},
+"report": {
+"template_planned": 4,
+"spec_written": 2,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 43,
+"template_coverage_after": 0.023
+},
+"why": {},
+"figplan": {
+"Analog multimeters are preferably used instead of digital multimeters for component identification.": "photo:analog multimeter",
+"In digital multimeters, the term 'deflection' should be interpreted as 'reading'.": "photo:digital multimeter",
+"Fig. A 8.1 (a) illustrates the physical appearance of a Diode.": "photo:diode",
+"Fig. A 8.1 (b) illustrates the physical appearance of a LED.": "photo:LED",
+"Fig. A 8.1 (c) illustrates the physical appearance of a Transistor.": "photo:transistor",
+"Fig. A 8.1 (d) illustrates the physical appearance of an Integrated Circuit (IC).": "photo:integrated circuit",
+"Fig. A 8.1 (e) illustrates the physical appearance of a Resistor.": "photo:resistor",
+"Devices are categorized by having two, three, or more than three terminals.": "concept",
+"The 'Zero Adj knob' brings the analog multimeter pointer to zero resistance for accuracy.": "photo:zero adjust knob",
+"Carbon film resistors consist of a thin carbon film deposited on a ceramic rod.": "photo:carbon film resistor",
+"Wattage is the maximum power a resistor can safely dissipate without damage.": "concept",
+"Common power ratings for carbon resistors include 1/8, 1/2, 1, and 2 watts.": "concept",
+"In the resistor colour code, Black represents the numerical value 0.": "concept",
+"In the resistor colour code, Brown represents the numerical value 1.": "concept",
+"In the resistor colour code, Red represents the numerical value 2.": "concept",
+"In the resistor colour code, Orange represents the numerical value 3.": "concept",
+"In the resistor colour code, Yellow represents the numerical value 4.": "concept",
+"In the resistor colour code, Green represents the numerical value 5.": "concept",
+"In the resistor colour code, Blue represents the numerical value 6.": "concept",
+"In the resistor colour code, Violet represents the numerical value 7.": "concept",
+"In the resistor colour code, Grey represents the numerical value 8.": "concept",
+"In the resistor colour code, White represents the numerical value 9.": "concept",
+"The colour code mnemonic is BBROY GB VGW (Great Britain Very Good Wife).": "concept",
+"Carbon resistors feature specific colour bands for identification, as shown in Fig. A 8.2.": "photo:color coded resistor",
+"Paper capacitors have low capacitance, while electrolytic capacitors offer medium capacitance.": "photo:capacitors",
+"A silver ring on some semiconductor diodes identifies the n-side (cathode).": "photo:diode silver ring",
+"The terminal opposite to the silver ring on a diode is the p-side (anode).": "photo:diode p-side",
+"The arrow in a diode symbol points in the direction of conventional current flow.": "concept",
+"In the diode circuit symbol, the side where the arrow starts is the p-side.": "concept",
+"In the diode circuit symbol, the side the arrow points toward is the n-side.": "concept",
+"In bullet-shaped diodes, the flat end identifies the p-side.": "photo:bullet diode",
+"In bullet-shaped diodes, the cylindrical end identifies the n-side.": "photo:bullet diode",
+"Diodes are manufactured in various physical shapes as shown in Fig. A 8.3.": "photo:diode shapes",
+"Resistance values measured by a multimeter help distinguish between n-p-n and p-n-p transistors.": "concept",
+"Fig. A 8.4 illustrates the identification of emitter, base, and collector terminals on a transistor.": "photo:transistor terminals",
+"The experiment uses a p-n junction Zener diode identified by code IN 758.": "photo:Zener diode",
+"The variable DC power supply used ranges from 0-15 V with 0.1 V least count.": "photo:DC power supply",
+"A microammeter with a range of 0-100 µA is used for reverse current measurement.": "photo:microammeter",
+"A voltmeter with a range of 0-15 V is required for the Zener experiment.": "photo:voltmeter",
+"Avalanche breakdown occurs when carrier collisions disrupt covalent bonds, creating electron-hole pairs.": "concept",
+"The protective resistance is calculated as RP = [(V – VZ) * VZ] / PZ.": "concept",
+"For diode IN 758 (15V supply, 10V VZ), the required protective resistance is 125 Ω.": "concept",
+"Fig. E 17.1 illustrates the characteristic curve of a Zener diode in reverse bias.": "concept",
+"Fig. E 17.2 shows the circuit configuration for determining Zener diode characteristics.": "concept",
+"At low reverse bias, current is negligible, ranging from 10^–8 A to 10^–10 A.": "concept",
+"During testing, the reverse voltage Vr should be increased in increments of 0.1 V.": "concept",
+"Table E 17.1 records the variation of reverse current Ir with reverse voltage Vr.": "concept",
+"Connecting wire ends must be cleaned with sand paper to ensure low-resistance contact.": "photo:sand paper",
+"Breakdown voltages for various Zener diodes are found in electronic component manuals.": "concept",
+"Zener diodes are uniquely identified by specific manufacturer code numbers.": "photo:Zener diode code",
+"Reverse breakdown voltages differ among Zener diodes based on their specific code numbers.": "concept",
+"Apparatus includes a p-n junction diode such as OA-79 or 1N4007.": "photo:p-n diode",
+"A resistor rated at 3Ω and 1/2W is used in the circuit.": "photo:resistor",
+"The power supply and voltmeter used both have a range of 0-12V.": "photo:voltmeter",
+"A milliammeter (0-200 mA) is used to measure current in forward bias.": "photo:milliammeter",
+"A microammeter (0-200 µA) is used to measure current in reverse bias.": "photo:microammeter",
+"Reverse saturation current is a small, constant current (few µA) under reverse bias.": "concept",
+"Sand paper is used to remove insulating layers from connecting wire ends.": "photo:sand paper",
+"Fig. E 16.1 shows the circuit diagram for forward biasing a p-n junction diode.": "concept",
+"After the cut-in voltage, vary voltage in 0.1V steps due to rapid current increase.": "graph"
+}
+}

@@ -72,8 +72,9 @@ async def social_cap(uid: str, request: Optional[Request]) -> None:
     if await reserve(db, "social", uid):
         raise HTTPException(429, "Too many requests. Try again in a few minutes.")
     if uid.startswith("g:") and request is not None:
-        fwd = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
-        ip = fwd or (request.client.host if request.client else "")
+        from features.accounts.router import client_ip  # root (20 Dec): the real student address (Phase 71), never the spoofable left hop
+        fwd = bool(request.headers.get("x-forwarded-for") or request.headers.get("x-real-ip"))
+        ip = client_ip(request)
         if ip and (fwd or ip not in ("127.0.0.1", "::1")) and await reserve(db, "social_ip", ip):
             raise HTTPException(429, "Too many requests. Try again in a few minutes.")
 

@@ -1,0 +1,138 @@
+{
+"specs": {
+"In unit circle derivation Figure 3.14, angle P4OP1 measures x and angle P1OP2 measures y.": {
+"family": "unitcircle",
+"deg": 30,
+"caption": "Unit circle: P1 at x and P2 at x+y for cos(x+y) proof"
+},
+"The complementary angle identity states cos (π/2 – x) = sin x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": -1.57,
+"caption": "Identity: cos(pi/2 - x) = sin x"
+},
+"A half-turn shift in cosine results in a sign change: cos (π + x) = – cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 3.14,
+"caption": "Half-turn shift: cos(pi + x) = -cos x"
+},
+"A full rotation shift in cosine yields the same value: cos (2π – x) = cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": -6.28,
+"caption": "Full rotation shift: cos(2pi - x) = cos x"
+},
+"Periodicity of cosine: cos (2nπ + x) equals cos x for any integer n.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 6.28,
+"caption": "Periodicity: cos(2n*pi + x) = cos x"
+},
+"The shift identity sin (π/2 + x) equals cos x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 1.57,
+"caption": "Shift identity: sin(pi/2 + x) = cos x"
+},
+"Reflecting through the origin: cos (π + x) equals – cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": -1,
+"B": 1,
+"C": 0,
+"caption": "Origin reflection: cos(pi + x) = -cos x"
+},
+"Fourth quadrant reflection for cosine: cos (2π – x) equals cos x.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Fourth quadrant reflection: cos(2pi - x) = cos x"
+}
+},
+"report": {
+"template_planned": 9,
+"spec_written": 9,
+"code_ok": 9,
+"judged_ok": 8,
+"ideas": 32,
+"template_coverage_after": 0.25
+},
+"why": {
+"Reflecting across the x-axis in the fourth quadrant: sin (2π – x) = – sin x.": "Graph represents -sin(x) instead of sin(2pi - x)"
+},
+"figplan": {
+"The cosine function is even, meaning cos (– x) = cos x for all real x.": "concept",
+"In unit circle derivation Figure 3.14, angle P4OP1 measures x and angle P1OP2 measures y.": "unitcircle",
+"Combining angles x and y in Figure 3.14, the total angle P4OP2 is (x + y).": "concept",
+"In Figure 3.14, moving clockwise from P4 creates angle P4OP3 with a measure of (– y).": "concept",
+"Triangles P1OP3 and P2OP4 are congruent by SAS, as radii are equal and included angles match.": "concept",
+"Distance formula shows P1P3 squared equals 2 – 2 (cos x cos y – sin x sin y).": "concept",
+"Using coordinates of P2 and P4, distance squared P2P4^2 simplifies to 2 – 2 cos (x + y).": "concept",
+"The complementary angle identity states cos (π/2 – x) = sin x.": "trigplot",
+"The complementary angle identity states sin (π/2 – x) = cos x.": "trigplot",
+"The sine sum formula is sin (x + y) = sin x cos y + cos x sin y.": "concept",
+"The sine difference formula is sin (x – y) = sin x cos y – cos x sin y.": "concept",
+"Adding a right angle shifts sine: sin (π/2 + x) = cos x.": "trigplot",
+"A half-turn shift in cosine results in a sign change: cos (π + x) = – cos x.": "trigplot",
+"A half-turn shift in sine results in a sign change: sin (π + x) = – sin x.": "trigplot",
+"A full rotation shift in cosine yields the same value: cos (2π – x) = cos x.": "trigplot",
+"Reflecting across the x-axis in the fourth quadrant: sin (2π – x) = – sin x.": "concept",
+"The cotangent sum formula is cot (x + y) = (cot x cot y – 1) / (cot y + cot x).": "concept",
+"Basic double angle cosine identity: cos 2x = cos^2 x – sin^2 x.": "concept",
+"Cosine double angle in terms of tangent: cos 2x = (1 – tan^2 x) / (1 + tan^2 x).": "concept",
+"The triple angle identity for sine is sin 3x = 3 sin x – 4 sin^3 x.": "concept",
+"The triple angle identity for cosine is cos 3x = 4 cos^3 x – 3 cos x.": "concept",
+"By applying sum-difference formulas, the value of sin 15° is (√3 - 1) / (2√2).": "concept",
+"The exact value of sin 75° is calculated as (√3 + 1) / (2√2).": "concept",
+"Using double angle identities twice, cos 4x simplifies to 1 – 8 sin^2 x cos^2 x.": "concept",
+"Cos 6x expansion is 32 cos^6 x – 48 cos^4 x + 18 cos^2 x – 1.": "concept",
+"If tan x = 3/4 and x is in Quadrant III, then sin(x/2) = 3/√10.": "concept",
+"The fundamental identity states the sum of cos² x and sin² x is always 1.": "unitcircle",
+"The Pythagorean identity for cotangent states 1 + cot² x equals cosec² x.": "concept",
+"Periodicity of cosine: cos (2nπ + x) equals cos x for any integer n.": "trigplot",
+"Periodicity of sine: sin (2nπ + x) equals sin x for any integer n.": "trigplot",
+"Cosine is an even function; therefore cos (– x) equals cos x.": "unitcircle",
+"The cosine difference identity is cos (x – y) = cos x cos y + sin x sin y.": "concept",
+"The identity sin (π/2 – x) = cos x relates sine and cosine of complementary angles.": "trigplot",
+"The shift identity sin (π/2 + x) equals cos x.": "trigplot",
+"Reflecting through the origin: cos (π + x) equals – cos x.": "trigplot",
+"Reflecting through the origin: sin (π + x) equals – sin x.": "trigplot",
+"Fourth quadrant reflection for cosine: cos (2π – x) equals cos x.": "trigplot",
+"Fourth quadrant reflection for sine: sin (2π – x) equals – sin x.": "trigplot",
+"tan (x + y) formula is only valid if x, y, (x+y) are not odd multiples of π/2.": "concept",
+"The cotangent sum formula: cot (x + y) = (cot x cot y – 1) / (cot y + cot x).": "concept",
+"Double angle identity: cos 2x = (1 – tan² x) / (1 + tan² x).": "concept",
+"Triple angle expansion: sin 3x = 3 sin x – 4 sin³ x.": "concept",
+"Triple angle expansion: cos 3x = 4 cos³ x – 3 cos x.": "concept",
+"Triple angle tangent formula: tan 3x = (3 tan x – tan³ x) / (1 – 3 tan² x).": "concept",
+"Sum to product: cos x + cos y = 2 cos ((x+y)/2) cos ((x-y)/2).": "concept",
+"Difference to product: cos x – cos y = – 2 sin ((x+y)/2) sin ((x-y)/2).": "concept",
+"Product to sum: 2 cos x cos y = cos (x + y) + cos (x – y).": "concept",
+"Product to sum: – 2 sin x sin y = cos (x + y) – cos (x – y).": "concept",
+"Historical records show the formal study of trigonometry first originated in India.": "photo:ancient map India",
+"Aryabhatta (476 CE) was an ancient Indian mathematician who pioneered foundational trigonometric results.": "photo:Aryabhatta statue",
+"Brahmagupta (598) and Bhaskara I (600) significantly advanced ancient Indian trigonometric knowledge.": "concept",
+"Bhaskara II (1114) was a prominent ancient Indian mathematician contributing key trigonometric identities.": "concept",
+"Trigonometric concepts migrated from India to the Middle East and subsequently to Europe.": "concept",
+"The worldwide adoption of Indian trigonometry replaced the relatively clumsy Greek chord-based approach.": "concept",
+"Siddhantas are Sanskrit astronomical texts that introduced the sine function to mathematics.": "photo:Sanskrit manuscript",
+"Bhaskara I provided mathematical formulae to determine sine values for angles exceeding 90°.": "concept",
+"Yuktibhasa, a 16th-century Malayalam work, provides proofs for the expansion of sin(A + B).": "concept",
+"Bhaskara II derived exact expressions for sines and cosines of 18°, 36°, 54°, and 72°.": "concept",
+"Sir John F.W. Hersehel (1813) introduced the modern inverse symbols sin⁻¹ x and cos⁻¹ x.": "concept",
+"Thales (c. 600 B.C.) used geometric principles to solve early height and distance problems.": "photo:Thales of Miletus"
+}
+}

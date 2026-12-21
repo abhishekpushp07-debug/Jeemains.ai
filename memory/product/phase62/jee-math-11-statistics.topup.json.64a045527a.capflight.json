@@ -1,0 +1,49 @@
+{
+"specs": {},
+"report": {
+"template_planned": 5,
+"spec_written": 5,
+"code_ok": 5,
+"judged_ok": 0,
+"ideas": 9,
+"template_coverage_after": 0.0
+},
+"why": {
+"Example 10 Result: The Standard deviation (σ) for the given dataset is approximately 14.18.": "Standard deviation mismatch in text and prompt value (14.1 vs 14.18).",
+"Example 11 Result: The calculated Standard deviation (σ) for the specified data is exactly 6.12.": "Standard deviation mismatch in text and prompt value (6.64 vs 6.12).",
+"Example 2: The mean deviation about the mean for the 20 provided observations is 6.2.": "Standard deviation mismatch (14.5) shown instead of mean deviation (6.2).",
+"Question 11 distribution: The number of girls for marks in the 10-20 range is 8.": "Variance and standard deviation values do not match dataset.",
+"Question 12 distribution: The number of persons aged 21-25 is exactly 6.": "Variance and standard deviation values do not match dataset."
+},
+"figplan": {
+"Example 10 Result: The Standard deviation (σ) for the given dataset is approximately 14.18.": "concept",
+"Example 11 Result: The calculated Standard deviation (σ) for the specified data is exactly 6.12.": "concept",
+"Effect of scale change on Standard Deviation: σx = h * σy.": "concept",
+"Table 13.11 Totals: N = 50, Σ fi yi = -15, and Σ fi yi² = 105.": "concept",
+"Example 1: The mean deviation about the mean for {6, 7, 10, 12, 13, 4, 8, 12} is 2.75.": "stats",
+"Example 2: The mean deviation about the mean for the 20 provided observations is 6.2.": "concept",
+"Example 3: The mean deviation about the median for the 11 provided observations is 5.27.": "stats",
+"Table 13.1 Row 1: xi=2, fi=2, fixi=4, |xi-x̄|=5.5, and fi|xi-x̄|=11.": "concept",
+"Table 13.1 Row 2: xi=5, fi=8, fixi=40, |xi-x̄|=2.5, and fi|xi-x̄|=20.": "graph",
+"Table 13.1 Row 3: xi=6, fi=10, fixi=60, |xi-x̄|=1.5, and fi|xi-x̄|=15.": "graph",
+"Table 13.1 Row 4: xi=8, fi=7, fixi=56, |xi-x̄|=0.5, and fi|xi-x̄|=3.5.": "graph",
+"Table 13.1 Row 5: xi=10, fi=8, fixi=80, |xi-x̄|=2.5, and fi|xi-x̄|=20.": "graph",
+"Table 13.1 Row 6: xi=12, fi=5, fixi=60, |xi-x̄|=4.5, and fi|xi-x̄|=22.5.": "graph",
+"Example 4 Results: The mean x̄ is 7.5 and the Mean Deviation M.D.(x̄) is 2.3.": "stats",
+"Median (M) calculation for even frequency totals: M = (13 + 13) / 2 = 13.": "numline",
+"The formula for step-deviation di in frequency distributions is di = (xi - a) / h.": "concept",
+"Question 11 distribution: The number of girls for marks in the 10-20 range is 8.": "concept",
+"Question 11 distribution: The number of girls for marks in the 20-30 range is 14.": "stats",
+"Question 11 distribution: The number of girls for marks in the 30-40 range is 16.": "stats",
+"Question 11 distribution: The number of girls for marks in the 40-50 range is 4.": "stats",
+"Question 11 distribution: The number of girls for marks in the 50-60 range is 2.": "stats",
+"Question 12 distribution: The number of persons aged 21-25 is exactly 6.": "concept",
+"Question 12 distribution: The number of persons aged 26-30 is exactly 12.": "stats",
+"Question 12 distribution: The number of persons aged 31-35 is exactly 14.": "stats",
+"Question 12 distribution: The number of persons aged 36-40 is exactly 26.": "stats",
+"Question 12 distribution: The number of persons aged 41-45 is exactly 12.": "stats",
+"Question 12 distribution: The number of persons aged 46-50 is exactly 16.": "stats",
+"Question 12 distribution: The number of persons aged 51-55 is exactly 9.": "stats",
+"Arithmetic Mean formula for ungrouped data: x̄ = (1/n) Σ xi from i=1 to n.": "concept"
+}
+}

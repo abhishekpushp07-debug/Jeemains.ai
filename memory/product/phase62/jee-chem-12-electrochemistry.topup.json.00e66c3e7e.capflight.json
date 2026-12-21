@@ -1,0 +1,215 @@
+{
+"specs": {
+"Chemistry of corrosion is essentially an electrochemical phenomenon occurring on metal surfaces.": {
+"family": "halfrxn",
+"ox": [
+"Fe",
+"Fe²⁺",
+2
+],
+"red": [
+"O₂",
+"H₂O",
+4
+],
+"caption": "Electrochemical half-reactions of iron corrosion"
+},
+"Overall electrochemical cell potential for the corrosion of iron is 1.67 V.": {
+"family": "cell",
+"anode": "Fe",
+"cathode": "O₂",
+"E_anode": -0.44,
+"E_cathode": 1.23,
+"caption": "Cell potential for the corrosion of iron"
+},
+"During lead storage battery charging, PbSO₄ at the cathode is converted into PbO₂.": {
+"family": "halfrxn",
+"ox": [
+"PbSO₄",
+"PbO₂",
+2
+],
+"red": [
+"PbSO₄",
+"Pb",
+2
+],
+"caption": "Half-reactions during lead storage battery charging"
+},
+"Calcium chloride (CaCl₂) is classified as a 2-1 electrolyte.": {
+"family": "molarcond",
+"caption": "Molar conductivity of CaCl₂ (2-1 electrolyte)"
+},
+"Magnesium sulphate (MgSO₄) is classified as a 2-2 electrolyte.": {
+"family": "molarcond",
+"caption": "Molar conductivity of MgSO₄ (2-2 electrolyte)"
+},
+"At 0.000309 mol L⁻¹, KCl molar conductivity is 148.29 S cm² mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "√c / (mol/L)½",
+"min": 0,
+"max": 0.05
+},
+"y": {
+"label": "Λm / S cm² mol⁻¹",
+"min": 145,
+"max": 152
+},
+"curves": [
+{
+"fn": "150-97*x",
+"label": "KCl"
+}
+],
+"points": [
+{
+"x": 0.01758,
+"y": 148.29,
+"label": "0.000309 M"
+}
+],
+"caption": "KCl molar conductivity at c = 0.000309 mol/L"
+},
+"At 0.000989 mol L⁻¹, KCl molar conductivity is 147.09 S cm² mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "√c / (mol/L)½",
+"min": 0,
+"max": 0.05
+},
+"y": {
+"label": "Λm / S cm² mol⁻¹",
+"min": 145,
+"max": 152
+},
+"curves": [
+{
+"fn": "150-97*x",
+"label": "KCl"
+}
+],
+"points": [
+{
+"x": 0.03145,
+"y": 147.09,
+"label": "0.000989 M"
+}
+],
+"caption": "KCl molar conductivity at c = 0.000989 mol/L"
+},
+"Industrial copper purification: Impure copper is the anode; pure copper deposits at the cathode.": {
+"family": "apparatus",
+"kind": "electrolysis",
+"caption": "Industrial electrolytic purification of copper"
+},
+"Calculated cell potential (Ecell) for Mg|Mg²⁺||Ag⁺|Ag (Example 2.1) is 2.96 V.": {
+"family": "nernst",
+"E0": 3.17,
+"n": 2,
+"Q": 13000000,
+"caption": "Nernst equation application for Mg|Mg²⁺||Ag⁺|Ag"
+},
+"By standard convention, the emf of a galvanic cell is always positive.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Standard galvanic cell with positive emf"
+},
+"Cell potential is calculated as electrode potential of right minus left: Ecell = Eright – Eleft.": {
+"family": "cell",
+"anode": "Zn",
+"cathode": "Cu",
+"E_anode": -0.76,
+"E_cathode": 0.34,
+"caption": "Calculating cell potential as E_right - E_left"
+},
+"In Cu + 2Ag⁺ → Cu²⁺ + 2Ag, copper is anode and silver is cathode.": {
+"family": "halfrxn",
+"ox": [
+"Cu",
+"Cu²⁺",
+2
+],
+"red": [
+"Ag⁺",
+"Ag",
+1
+],
+"caption": "Oxidation and reduction half-reactions for Cu-Ag cell"
+}
+},
+"report": {
+"template_planned": 19,
+"spec_written": 16,
+"code_ok": 14,
+"judged_ok": 12,
+"ideas": 39,
+"template_coverage_after": 0.308
+},
+"why": {},
+"figplan": {
+"Corrosion causes massive damage to buildings, ships, bridges, and all metal objects.": "photo:corded bridge",
+"Chemistry of corrosion is essentially an electrochemical phenomenon occurring on metal surfaces.": "halfrxn",
+"Standard electrode potential for the iron oxidation half-reaction E°(Fe²⁺/Fe) is –0.44 V.": "eseries",
+"Standard reduction potential for oxygen in acidic medium E°(O₂|H⁺|H₂O) is 1.23 V.": "eseries",
+"Overall electrochemical cell potential for the corrosion of iron is 1.67 V.": "cell",
+"Simplest corrosion prevention is coating the surface with paint or chemicals like bisphenol.": "photo:painted metal",
+"Metals like Sn or Zn provide protection by covering the iron surface.": "photo:galvanized steel",
+"Iron(II) ions further oxidise to rust (Fe₂O₃) via atmospheric oxygen: 2Fe²⁺+2H₂O+½O₂→Fe₂O₃+4H⁺.": "concept",
+"During lead storage battery charging, PbSO₄ at the anode is converted back to Pb.": "halfrxn",
+"During lead storage battery charging, PbSO₄ at the cathode is converted into PbO₂.": "halfrxn",
+"Molar conductivity of 0.025 mol L⁻¹ methanoic acid is 46.1 S cm² mol⁻¹.": "concept",
+"Limiting molar conductivity of H⁺ ions (λ°H⁺) is 349.6 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity of HCOO⁻ ions (λ°HCOO⁻) is 54.6 S cm² mol⁻¹.": "concept",
+"Industrial currents of 50,000 amperes provide approximately 0.518 Faraday per second.": "concept",
+"Standard electrode potential (E°) for Na⁺(aq) + e⁻ → Na(s) is –2.71 V.": "eseries",
+"In dry cells, produced ammonia forms the complex [Zn(NH₃)₄]²⁺ with zinc ions.": "concept",
+"The ratio of length to area (l/A) defines the cell constant G*.": "concept",
+"At 298 K, the conductivity of iron is 1.0 × 10³ S m⁻¹.": "graph",
+"At 298 K, 0.01 M acetic acid (HAc) has a conductivity of 0.016 S m⁻¹.": "graph",
+"0.100 M KCl has conductivity 0.0129 S cm⁻¹ and molar conductivity 129.0 S cm² mol⁻¹.": "concept",
+"0.010 M KCl has conductivity 0.00141 S cm⁻¹ and molar conductivity 141.0 S cm² mol⁻¹.": "concept",
+"Reaction 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂ has E°cell = 0.236 V at 298 K.": "concept",
+"The Greek symbol Λm (lambda) is used to denote molar conductivity.": "concept",
+"Conductivity of 0.1 mol L⁻¹ KCl solution is measured as 1.29 S/m.": "concept",
+"Electrical resistance (R) for the specific KCl solution is 5.55 x 10³ ohm.": "concept",
+"Calcium chloride (CaCl₂) is classified as a 2-1 electrolyte.": "molarcond",
+"Magnesium sulphate (MgSO₄) is classified as a 2-2 electrolyte.": "molarcond",
+"At 0.000309 mol L⁻¹, KCl molar conductivity is 148.29 S cm² mol⁻¹.": "graph",
+"At 0.000989 mol L⁻¹, KCl molar conductivity is 147.09 S cm² mol⁻¹.": "graph",
+"Differences in Λ°m for NaBr-NaCl and KBr-KCl are approximately 1.8 S cm² mol⁻¹.": "concept",
+"Limiting molar conductivity λ° of Na⁺ ion in water is 50.1 S cm² mol⁻¹.": "concept",
+"Limiting molar conductivity λ° of K⁺ ion in water is 73.5 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity λ° of Ca²⁺ ion in water is 119.0 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity λ° of Mg²⁺ ion in water is 106.0 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity λ° of OH⁻ ion in water is 199.1 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity λ° of Cl⁻ ion in water is 76.3 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity λ° of Br⁻ ion in water is 78.1 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity λ° of CH₃COO⁻ ion in water is 40.9 S cm² mol⁻¹.": "eseries",
+"Limiting molar conductivity λ° of SO₄²⁻ ion in water is 160.0 S cm² mol⁻¹.": "eseries",
+"Industrial copper purification: Impure copper is the anode; pure copper deposits at the cathode.": "apparatus",
+"Aluminium production requires electrolysis of Al₂O₃ in the presence of cryolite.": "photo:electrolysis cell",
+"Michael Faraday’s fundamental results on electrolysis were published during 1833-34.": "concept",
+"Fluorine gas reduction (F₂(g) + 2e⁻ → 2F⁻) has E° = 2.87 V.": "concept",
+"Lithium ion reduction (Li⁺ + e⁻ → Li(s)) has E° = –3.05 V.": "concept",
+"For the Daniell cell, equilibrium constant Kc is 2 × 10³⁷ at 298 K.": "concept",
+"Calculated cell potential (Ecell) for Mg|Mg²⁺||Ag⁺|Ag (Example 2.1) is 2.96 V.": "nernst",
+"In SI base units, one ohm (Ω) equals (kg m²)/(s³ A²).": "concept",
+"IUPAC recommends using 'resistivity' instead of the term 'specific resistance'.": "concept",
+"Ohm centimetre (Ω cm) is a common submultiple unit for resistivity.": "concept",
+"One ohm metre (Ω m) is exactly equal to 100 Ω cm.": "concept",
+"One ohm centimetre (Ω cm) is exactly equal to 0.01 Ω m.": "concept",
+"IUPAC recommends using 'conductivity' instead of the term 'specific conductance'.": "concept",
+"One S cm⁻¹ is exactly equal to 100 S m⁻¹.": "concept",
+"By standard convention, the emf of a galvanic cell is always positive.": "cell",
+"Cell potential is calculated as electrode potential of right minus left: Ecell = Eright – Eleft.": "cell",
+"In Cu + 2Ag⁺ → Cu²⁺ + 2Ag, copper is anode and silver is cathode.": "halfrxn",
+"Individual half-cell potentials cannot be measured experimentally in isolation.": "concept",
+"Only the potential difference between two half-cells can be measured.": "concept",
+"The standard hydrogen electrode (SHE) reaction is H⁺(aq) + e⁻ → ½ H₂(g).": "halfrxn",
+"The standard electrode potential for the Cu²⁺/Cu half-cell is 0.34 V.": "eseries"
+}
+}

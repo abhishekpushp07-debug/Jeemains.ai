@@ -1,0 +1,217 @@
+{
+"specs": {
+"In function f, if (a, b) ∈ f, then a is the preimage of b under f.": {
+"family": "mapping",
+"A": [
+1,
+2
+],
+"B": [
+3,
+4
+],
+"pairs": [
+[
+1,
+3
+],
+[
+2,
+4
+]
+],
+"caption": "Function f where 1 is the preimage of 3"
+},
+"For f(x) = x², values include (-4, 16), (-3, 9), (-2, 4), and (-1, 1).": {
+"family": "fplot",
+"f": "x**2",
+"x": [
+-4.5,
+1
+],
+"caption": "Graph of f(x) = x^2 showing points like (-4, 16)"
+},
+"The graph of the function f(x) = x³ passes through the origin and (2, 8).": {
+"family": "fplot",
+"f": "x**3",
+"x": [
+-1,
+2.5
+],
+"caption": "Graph of f(x) = x^3 passing through (0,0) and (2,8)"
+},
+"The graph of f(x) = 1/x consists of two curves in the first and third quadrants.": {
+"family": "fplot",
+"f": "1/x",
+"x": [
+-4,
+4
+],
+"caption": "Reciprocal function f(x) = 1/x in Q1 and Q3"
+},
+"The graph of the signum function consists of y=1 (x>0), y=0 (x=0), and y=-1 (x<0).": {
+"family": "piecewise",
+"left": "-1",
+"right": "1",
+"a": 0,
+"at": 0,
+"caption": "Signum function f(x) with f(0)=0"
+},
+"If f(x) = x² and g(x) = 2x + 1, then (f + g)(x) = x² + 2x + 1.": {
+"family": "fplot",
+"f": [
+"x**2",
+"2*x + 1",
+"x**2 + 2*x + 1"
+],
+"x": [
+-3,
+2
+],
+"caption": "Sum of functions: (f+g)(x) = x^2 + 2x + 1"
+},
+"The function f(x) = (x² + 3x + 5) / (x² - 5x + 4) has domain R – {1, 4}.": {
+"family": "fplot",
+"f": "(x**2 + 3*x + 5) / (x**2 - 5*x + 4)",
+"x": [
+-2,
+6
+],
+"caption": "Function f(x) with domain R - {1, 4}"
+},
+"In Figure 2.6, the domain of the 'square of' relation is {4, 9, 25}.": {
+"family": "mapping",
+"A": [
+4,
+9,
+25
+],
+"B": [
+1,
+2,
+3,
+5
+],
+"pairs": [
+[
+4,
+2
+],
+[
+9,
+3
+],
+[
+25,
+5
+]
+],
+"caption": "Domain of 'square of' relation: {4, 9, 25}"
+},
+"Relation R = {(x, x³) : x is a prime number < 10} is {(2, 8), (3, 27), (5, 125), (7, 343)}.": {
+"family": "mapping",
+"A": [
+2,
+3,
+5,
+7
+],
+"B": [
+8,
+27,
+125,
+343
+],
+"pairs": [
+[
+2,
+8
+],
+[
+3,
+27
+],
+[
+5,
+125
+],
+[
+7,
+343
+]
+],
+"caption": "Mapping x to x^3 for prime x < 10"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 10,
+"code_ok": 9,
+"judged_ok": 9,
+"ideas": 41,
+"template_coverage_after": 0.22
+},
+"why": {},
+"figplan": {
+"In function f, if (a, b) ∈ f, then a is the preimage of b under f.": "mapping",
+"Relation R = {(x, y) : y = 2x, x, y ∈ N} has domain N.": "numline",
+"Relation R = {(x, y) : y = 2x, x, y ∈ N} has codomain N.": "numline",
+"The range of R = {(x, y) : y = 2x, x, y ∈ N} is even natural numbers.": "concept",
+"In the real valued function f(x) = 2x + 1, x = 1 gives y = 3.": "graph",
+"In the real valued function f(x) = 2x + 1, x = 2 gives y = 5.": "graph",
+"In the real valued function f(x) = 2x + 1, x = 3 gives y = 7.": "graph",
+"In the real valued function f(x) = 2x + 1, x = 4 gives y = 9.": "graph",
+"In the real valued function f(x) = 2x + 1, x = 5 gives y = 11.": "graph",
+"In the real valued function f(x) = 2x + 1, x = 6 gives y = 13.": "graph",
+"In the real valued function f(x) = 2x + 1, x = 7 gives y = 15.": "graph",
+"For f(x) = x², values include (-4, 16), (-3, 9), (-2, 4), and (-1, 1).": "fplot",
+"For f(x) = x², values include (0, 0), (1, 1), (2, 4), (3, 9), and (4, 16).": "fplot",
+"The graph of the function f(x) = x³ passes through the origin and (2, 8).": "fplot",
+"For f(x) = 1/x, coordinates include (-2, -0.5), (-1, -1), (0.5, 2), and (2, 0.5).": "fplot",
+"The graph of f(x) = 1/x consists of two curves in the first and third quadrants.": "fplot",
+"The graph of the signum function consists of y=1 (x>0), y=0 (x=0), and y=-1 (x<0).": "piecewise",
+"Greatest integer function: [x] = 0 for 0 ≤ x < 1 and [x] = 1 for 1 ≤ x < 2.": "piecewise",
+"Sum of real functions: (f + g)(x) = f(x) + g(x) for all x ∈ X.": "concept",
+"If f(x) = x² and g(x) = 2x + 1, then (f + g)(x) = x² + 2x + 1.": "fplot",
+"The graph of linear function f(x) = x + 10 is a straight line.": "line2d",
+"For f(x) = x + 10, f(0) = 10, f(1) = 11, and f(-10) = 0.": "concept",
+"Relation R on Q defined by a - b ∈ Z is reflexive as a - a = 0 ∈ Z.": "concept",
+"The function f(x) = (x² + 3x + 5) / (x² - 5x + 4) has domain R – {1, 4}.": "fplot",
+"Two ordered pairs (a, b) and (x, y) are equal if a = x and b = y.": "concept",
+"If n(A) = p and n(B) = q, then n(A × B) = pq.": "concept",
+"The word 'function' first appeared in a 1673 Latin manuscript by Leibnitz.": "photo:Latin manuscript",
+"Gottfried Wilhelm Leibnitz (1646-1716) introduced the term 'function' in mathematics.": "photo:Gottfried Wilhelm Leibnitz",
+"Initially, Leibnitz used the word 'function' in a non-analytical sense in his manuscripts.": "concept",
+"Leibnitz viewed a function as a 'mathematical job' performed by a curve 'employee'.": "concept",
+"Johan Bernoulli introduced a specialized analytical use for 'function' in 1698.": "photo:Johan Bernoulli",
+"Leibnitz approved Bernoulli's analytical definition of function in late July 1698.": "concept",
+"The term 'function' first appeared in English in 1779 in Chambers’ Cyclopaedia.": "photo:Chambers Cyclopaedia",
+"Chambers’ Cyclopaedia defined function as an expression of a variable and constant quantities.": "concept",
+"Sets P = {a, b, c} and Q = {Ali, Bhanu, Binoy, Chandra, Divya} relate by initial letters.": "concept",
+"A = {1, 2, 3, 4, 5, 6}; R = {(x, y) : y = x + 1} from A to A.": "concept",
+"The domain of relation R = {(x, y) : y = x + 1} on A = {1..6} is {1, 2, 3, 4, 5}.": "concept",
+"In Figure 2.6, the domain of the 'square of' relation is {4, 9, 25}.": "mapping",
+"In the 'square of' arrow diagram, 1 in codomain Q has no preimage in P.": "mapping",
+"Cardinality of Cartesian product: If n(A) = p and n(B) = q, then n(A × B) = pq.": "mapping",
+"For A = {1, 2, ..., 14}, R = {(x, y) : 3x – y = 0} defines a relation on A.": "concept",
+"R on N: y = x + 5, x < 4 gives Roster form {(1, 6), (2, 7), (3, 8)}.": "concept",
+"Relation R = {(x, x³) : x is a prime number < 10} is {(2, 8), (3, 27), (5, 125), (7, 343)}.": "mapping",
+"If A = {x, y, z} and B = {1, 2}, then n(A) = 3 and n(B) = 2.": "concept",
+"Relation R on Z defined by a – b being an integer has domain Z and range Z.": "concept",
+"Mathematics involves discovering patterns and links between changing quantities.": "concept",
+"The concept of function defines a mathematically precise correspondence between quantities.": "concept",
+"G. W. Leibnitz, a key figure in function theory, lived from 1646 to 1716.": "photo:Gottfried Wilhelm Leibnitz",
+"If either P or Q is the null set, their Cartesian product P × Q is empty (φ).": "concept",
+"In a plane, ordered pair (a1, b2) represents a point distinct from (b2, a1).": "graph",
+"Number of elements in Cartesian product A × B is pq if n(A)=p and n(B)=q.": "mapping",
+"If A and B are non-empty and either is infinite, A × B is an infinite set.": "concept",
+"The Cartesian product A × A × A consists of all ordered triplets (a, b, c) where a,b,c ∈ A.": "concept",
+"If equality (x + 1, y – 2) = (3, 1) holds, then x = 2 and y = 3.": "concept",
+"P × Q ≠ Q × P because individual ordered pairs like (a, r) and (r, a) are unequal.": "concept",
+"For P = {1, 2}, P × P × P results in exactly 8 distinct ordered triplets.": "concept",
+"Distributive law of Cartesian product over intersection: A × (B ∩ C) = (A × B) ∩ (A × C).": "concept",
+"If A ⊂ B and C ⊂ D, then the Cartesian product A × C is a subset of B × D.": "venn",
+"If n(A) = 3 and (x, 1), (y, 2), (z, 1) are in A × B, then A = {x, y, z}.": "concept",
+"If n(B) = 2 and (x, 1), (y, 2), (z, 1) are in A × B, then B = {1, 2}.": "concept"
+}
+}

@@ -1,0 +1,124 @@
+{
+"specs": {
+"With mean 4.4 and variance 8.24, observations 1, 2, 6 are completed by 4 and 9.": {
+"family": "stats",
+"data": [
+1,
+2,
+4,
+6,
+9
+],
+"caption": "Observations with mean 4.4 and variance 8.24"
+},
+"Continuous distribution example: 100 students' marks analyzed across six class intervals from 0-60.": {
+"family": "stats",
+"data": [
+10,
+15,
+25,
+30,
+12,
+8
+],
+"caption": "Frequency distribution of marks for 100 students"
+},
+"Frequency of boys for height ranges 95-105 to 145-155: 9, 13, 26, 30, 12, 10.": {
+"family": "stats",
+"data": [
+9,
+13,
+26,
+30,
+12,
+10
+],
+"caption": "Frequency of boys for height ranges 95-155 cm"
+},
+"The arithmetic mean of the runs scored by Batsman A is 53.": {
+"family": "stats",
+"data": [
+40,
+55,
+60,
+48,
+62
+],
+"caption": "Runs scored by Batsman A with arithmetic mean = 53"
+}
+},
+"report": {
+"template_planned": 12,
+"spec_written": 12,
+"code_ok": 12,
+"judged_ok": 4,
+"ideas": 25,
+"template_coverage_after": 0.16
+},
+"why": {
+"In Example 10, the standard deviation (σ) for the observations is approximately 14.18.": "Standard deviation value in diagram (14.1) does not match prompt (14.18).",
+"In Example 11, the calculated standard deviation (σ) for the given dataset is 6.12.": "Standard deviation value in diagram (5.76) does not match prompt (6.12).",
+"Table 13.11 summary: total frequency N = 50, Σ fi yi = -15, Σ fi yi² = 105.": "Summary parameters shown do not match Table 13.11 values.",
+"Example 1: Mean deviation about the mean for 6, 7, 10, 12, 13, 4, 8, 12 is 2.75.": "Mean deviation value in diagram does not match prompt (2.75).",
+"The median (M) for the data in Example 5 is calculated as (13 + 13)/2 = 13.": "Dataset shown does not match Example 5 median calculation."
+},
+"figplan": {
+"In Example 10, the standard deviation (σ) for the observations is approximately 14.18.": "concept",
+"In Example 11, the calculated standard deviation (σ) for the given dataset is 6.12.": "concept",
+"The formula for transforming standard deviation under scaling is given by σx = h * σy.": "concept",
+"Table 13.11 summary: total frequency N = 50, Σ fi yi = -15, Σ fi yi² = 105.": "concept",
+"With mean 4.4 and variance 8.24, observations 1, 2, 6 are completed by 4 and 9.": "stats",
+"Example 1: Mean deviation about the mean for 6, 7, 10, 12, 13, 4, 8, 12 is 2.75.": "concept",
+"In Example 2, the mean deviation about the mean for the 20 given observations is 6.2.": "stats",
+"In Example 3, the mean deviation about the median for the 11 provided observations is 5.27.": "stats",
+"Table 13.1 row 1: xi=2, fi=2, fixi=4, |xi-x̄|=5.5, and fi|xi-x̄|=11.": "concept",
+"Table 13.1 row 2: xi=5, fi=8, fixi=40, |xi-x̄|=2.5, and fi|xi-x̄|=20.": "stats",
+"Table 13.1 row 3: xi=6, fi=10, fixi=60, |xi-x̄|=1.5, and fi|xi-x̄|=15.": "stats",
+"Table 13.1 row 4: xi=8, fi=7, fixi=56, |xi-x̄|=0.5, and fi|xi-x̄|=3.5.": "stats",
+"Table 13.1 row 5: xi=10, fi=8, fixi=80, |xi-x̄|=2.5, and fi|xi-x̄|=20.": "stats",
+"Table 13.1 row 6: xi=12, fi=5, fixi=60, |xi-x̄|=4.5, and fi|xi-x̄|=22.5.": "stats",
+"Final results for Example 4: The mean x̄ = 7.5 and M.D.(x̄) = 2.3.": "stats",
+"The median (M) for the data in Example 5 is calculated as (13 + 13)/2 = 13.": "concept",
+"Table 13.2 xi row values: 3, 6, 9, 12, 13, 15, 21, 22.": "stats",
+"Table 13.2 fi row values: 3, 4, 5, 2, 4, 5, 4, 3.": "stats",
+"Table 13.2 cumulative frequency (c.f.) row values: 3, 7, 12, 14, 18, 23, 27, 30.": "stats",
+"Continuous distribution example: 100 students' marks analyzed across six class intervals from 0-60.": "stats",
+"In the frequency table 13.4, the total sum of fixi is 1800.": "stats",
+"In the frequency table 13.4, the total sum of fi|xi - x̄| is 400.": "concept",
+"The arithmetic mean (x̄) for the grouped data in Example 6 is 1800 / 40 = 45.": "concept",
+"The mean deviation about the mean M.D.(x̄) for Example 6 is 400 / 40 = 10.": "stats",
+"The formula used to calculate the step-deviation variable di is (xi - a) / h.": "concept",
+"The total frequency (N) for the continuous frequency distribution in Example 7 is 50.": "stats",
+"Frequency of boys for height ranges 95-105 to 145-155: 9, 13, 26, 30, 12, 10.": "stats",
+"In Question 11, the frequency of girls scoring 10-20 marks is 8.": "concept",
+"In Question 11, the frequency of girls scoring 20-30 marks is 14.": "stats",
+"In Question 11, the frequency of girls scoring 30-40 marks is 16.": "stats",
+"In Question 11, the frequency of girls scoring 40-50 marks is 4.": "stats",
+"In Question 11, the frequency of girls scoring 50-60 marks is 2.": "stats",
+"In Question 12, the number of persons in the 16-20 age group is 5.": "concept",
+"In Question 12, the number of persons in the 21-25 age group is 6.": "stats",
+"In Question 12, the number of persons in the 26-30 age group is 12.": "stats",
+"In Question 12, the number of persons in the 31-35 age group is 14.": "stats",
+"In Question 12, the number of persons in the 36-40 age group is 26.": "stats",
+"In Question 12, the number of persons in the 41-45 age group is 12.": "stats",
+"In Question 12, the number of persons in the 46-50 age group is 16.": "stats",
+"In Question 12, the number of persons in the 51-55 age group is 9.": "stats",
+"The median fails as a representative central tendency when data variability is extremely high.": "concept",
+"The mean deviation about the mean is technically described as not very scientific.": "concept",
+"The range of scores for Batsman B is calculated as 60 – 46 = 14.": "concept",
+"The Range of Batsman A is significantly greater than the Range of Batsman B.": "stats",
+"Statistics is the science of dealing with data collected for specific planned purposes.": "photo:data spread",
+"Scores for Batsman B: 53, 46, 48, 50, 53, 53, 58, 60, 57, 52.": "concept",
+"The arithmetic mean of the runs scored by Batsman A is 53.": "stats",
+"The arithmetic mean of the runs scored by Batsman B is 53.": "stats",
+"The median of the runs scored by Batsman A is 53.": "stats",
+"The median of the runs scored by Batsman B is 53.": "stats",
+"The mean formula for n observations xi is x̄ = (1/n) Σ xi.": "concept",
+"Karl Pearson (1857–1936) was a major contributor to the field of statistics.": "photo:Karl Pearson",
+"The variability in Batsman A's scores ranges from a minimum 0 to maximum 117.": "stats",
+"The spread of runs scored by Batsman B is constrained between 46 and 60.": "stats",
+"Figure 13.1 shows dots for Batsman A are relatively scattered and more spread out.": "concept",
+"Figure 13.2 shows dots for Batsman B clustering tightly around the central tendency measure.": "stats",
+"The study of variability is a fundamental requirement in the analysis of statistical data.": "concept"
+}
+}

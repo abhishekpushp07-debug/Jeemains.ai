@@ -1,0 +1,2140 @@
+{
+ "at": "2026-12-21T05:50:14.179129+00:00",
+ "chapter": "jee-phy-11-kinetic-theory",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-kinetic-theory",
+  "cards": 57,
+  "clusters": 56,
+  "skipped_by_model": 0,
+  "traps": 5,
+  "traps_verified": 5,
+  "traps_unresolved": 8,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "22.4 L at STP = 1 mole [this_anchor]: Fits perfectly under its dedicated molar volume anchor",
+   "N is same if P, V, T fixed [this_anchor]: Fact is literally the definition of Avogadro's Law",
+   "High ρ needs high M₀ [correct/entailed/teaches]: Misses strictly needed constant P and T condition",
+   "Pᵢ depends only on moles μᵢ [correct/entailed/teaches]: Omits temperature and total volume dependencies",
+   "1 mole has Nₐ molecules [this_anchor]: Better placed under Avogadro's Law or mole concept",
+   "P ∝ number density [this_anchor]: Directly translates to P = n k T formula",
+   "vᵣₘₛ ∝ 1/√M [this_anchor]: Explicit dependence of rms speed on mass belongs under its formula",
+   "vᵣₘₛ ∝ √T [teaches]: Pure algebraic restatement of the anchor formula",
+   "vᵣₘₛ ∝ 1/√m [teaches]: Pure algebraic restatement of the anchor formula",
+   "l ∝ 1 / P [teaches]: Pure restatement of part of the anchor formula",
+   "l ∝ 1 / d² [teaches]: Pure restatement of part of the anchor formula",
+   "l ∝ T [teaches]: Pure restatement of part of the anchor formula"
+  ],
+  "lint_examples": [
+   "Neglect inter-atomic forces: label_tile",
+   "P comes from wall collisions: label_tile",
+   "Valid at high T, low P: label_tile",
+   "Perpetual motion at balance: label_tile",
+   "Fixed mass ratio of elements: label_tile",
+   "Fixed number of atoms: label_tile",
+   "Excludes isotopic variations: label_tile",
+   "Small whole number ratios: label_tile",
+   "Evidence for indivisible atoms: label_tile",
+   "Constant T and P required: label_tile",
+   "Strictly for gaseous phase: label_tile",
+   "Ratio of small integers: label_tile",
+   "Negligible molecular volume: label_tile",
+   "ANCHOR λ = 1/(√2 n π d²): worked_calc",
+   "Negligible in gases: label_tile",
+   "Eternal and indivisible: label_tile",
+   "Assumes point particles: label_tile",
+   "kB = R / NA: ascii_subscript",
+   "PV / μRT ≠ 1 for real gas: ascii_subscript",
+   "Deviates at low T: label_tile",
+   "PV = constant: ascii_subscript",
+   "P(total) = (Σ μᵢ)RT / V: ascii_subscript",
+   "ANCHOR N = 1/2 n A vₓ Δ t: worked_calc",
+   "ANCHOR P = 1/3 n m ⟨ v² ⟩: worked_calc",
+   "ANCHOR ⟨ vₓ² ⟩ = 1/3 ⟨ v² ⟩: worked_calc",
+   "Close to speed of sound: label_tile",
+   "ANCHOR E = N × 1/2 m ⟨ v² ⟩: worked_calc",
+   "ANCHOR P = (2/3)(E/V): worked_calc",
+   "ANCHOR KEavg = (3/2) kB T: worked_calc",
+   "Enables isotope separation: label_tile",
+   "Energy & momentum conserved: label_tile",
+   "Steady state distribution: label_tile",
+   "Fails near liquefaction: label_tile",
+   "kB = 1.38 × 10⁻²³ J/K: ascii_subscript",
+   "Universal for any gas: label_tile",
+   "Bond axis rotation ignored: label_tile",
+   "U = (f/2)kB T per molecule: ascii_subscript",
+   "Assumes continuous energy: label_tile",
+   "Modes may freeze at low T: label_tile",
+   "ANCHOR εtrans/rot = 1/2 kB T: worked_calc",
+   "Uses fixed bond length: label_tile",
+   "Due to isobaric expansion: label_tile",
+   "Vib active at high T: label_tile",
+   "Valid for non-linear gas: label_tile",
+   "Fails for Carbon (diamond): label_tile",
+   "Includes potential energy: label_tile",
+   "Assumes hard spheres: label_tile",
+   "Accounts for moving targets: label_tile",
+   "Fails at high pressure: label_tile",
+   "Limited by container walls: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 36,
+   "anchor_worked_calc": 8,
+   "fact_ascii_subscript": 6
+  },
+  "reject": {
+   "under_2_after_lint": 8,
+   "tile_fit": 13,
+   "quote_not_verbatim": 2,
+   "under_2_after_gates": 7,
+   "anchor_fit": 2,
+   "verifier_this_anchor": 5,
+   "under_2_after_verify": 6,
+   "verifier_correct": 2,
+   "verifier_entailed": 2,
+   "verifier_teaches": 7
+  },
+  "trap_sources": {
+   "writer": 4,
+   "card": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-kt-v3-019",
+    "fact": "High ρ needs high M₀",
+    "quote": "At a constant P and T, a denser gas must have a higher molar mass (M₀)",
+    "why": "Misses strictly needed constant P and T condition"
+   },
+   {
+    "card": "wc-phy11-kt-v3-024",
+    "fact": "Pᵢ depends only on moles μᵢ",
+    "quote": "partial pressure Pᵢ depends only on the number of moles of that specific gas μᵢ, the temperature, and the total volume",
+    "why": "Omits temperature and total volume dependencies"
+   }
+  ],
+  "notation": {
+   "changed": 5,
+   "canon": 1
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 29,
+  "traps_proposed": 6,
+  "verified_sets": 23,
+  "qa": 0,
+  "accepted_sets": 23,
+  "spent": 0.4186,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-kt-v3-002",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Transport Properties",
+    "level": 55,
+    "why": "Measurable transport properties like viscosity and diffusion are linked to molecular sizes and masses through kinetic theory."
+   },
+   "level": 55,
+   "level_reason": "Advanced kinetic theory connecting mean free path to macroscopic transport constants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-002.f1",
+     "text": "Gas viscosity rises with T",
+     "peek": "In gases, viscosity rises with temperature because faster molecules transfer more momentum.",
+     "level": 70,
+     "level_reason": "Counter-intuitive trap; contrasts with liquid behavior.",
+     "type": "consequence",
+     "source_quote": "in gases it rises because faster molecules transfer more momentum",
+     "source_card_id": "wc-phy11-kt-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains specific temperature dependence for gases"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-002.f2",
+     "text": "η, κ, D ∝ mean free path λ",
+     "peek": "Transport properties (viscosity, conduction, diffusion) are proportional to the mean free path.",
+     "level": 60,
+     "level_reason": "Shows dependence on the average distance between collisions.",
+     "type": "consequence",
+     "source_quote": "Transport properties (η, κ, D) are proportional to the mean free path λ.",
+     "source_card_id": "wc-phy11-kt-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines proportionality for transport properties"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-002"
+   ],
+   "source_quotes": [
+    "in gases it rises because faster molecules transfer more momentum",
+    "Transport properties (η, κ, D) are proportional to the mean free path λ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measurable transport properties like viscosity and diffusion are linked to molecular sizes and masses through kinetic theory."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-003",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Atomic Hypothesis",
+    "level": 10,
+    "why": "All matter is composed of tiny atoms in constant motion, attracting at a distance but repelling when squeezed together."
+   },
+   "level": 10,
+   "level_reason": "Introductory concept regarding the discrete nature of matter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-003.f1",
+     "text": "Repel when squeezed",
+     "peek": "Atoms exert a strong repulsive force upon being squeezed into one another.",
+     "level": 15,
+     "level_reason": "Explains the resistance of matter to compression.",
+     "type": "cause",
+     "source_quote": "they exert a strong repulsive force upon being squeezed into one another, which explains the low compressibility",
+     "source_card_id": "wc-phy11-kt-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes behaviour at small intermolecular distances"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-003.f2",
+     "text": "Attract at small distance",
+     "peek": "Atoms attract each other when separated by a small distance, forming liquids and solids.",
+     "level": 15,
+     "level_reason": "Explains cohesion in condensed phases.",
+     "type": "cause",
+     "source_quote": "They attract each other when separated by a small distance (Van der Waals forces), which allows for the formation of liquids and solids.",
+     "source_card_id": "wc-phy11-kt-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States nature of long-range force"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-003"
+   ],
+   "source_quotes": [
+    "they exert a strong repulsive force upon being squeezed into one another, which explains the low compressibility",
+    "They attract each other when separated by a small distance (Van der Waals forces), which allows for the formation of liquids and solids."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "All matter is composed of tiny atoms in constant motion, attracting at a distance but repelling when squeezed together."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-007",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Avogadro's Law",
+    "level": 30,
+    "why": "Equal volumes of all gases at the same temperature and pressure contain an equal number of molecules."
+   },
+   "level": 30,
+   "level_reason": "Connects moles to volume; essential for the ideal gas law PV = nRT.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-007.f1",
+     "text": "Equal V, T, P → equal n",
+     "peek": "Equal volumes of all gases at the same T and P contain an equal number of molecules.",
+     "level": 15,
+     "level_reason": "Core statement of the law.",
+     "type": "consequence",
+     "source_quote": "Equal volumes of all gases at the same temperature and pressure contain an equal number of molecules.",
+     "source_card_id": "wc-phy11-kt-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the core physical meaning of the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-007.f2",
+     "text": "V₁/n₁ = V₂/n₂",
+     "peek": "The volume of a gas is directly proportional to the number of moles at constant T and P.",
+     "level": 20,
+     "level_reason": "Mathematical form used in stoichiometric calculations.",
+     "type": "symbol",
+     "source_quote": "V₁/n₁ = V₂/n₂",
+     "source_card_id": "wc-phy11-kt-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mathematical expression of Avogadro's Law"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-007"
+   ],
+   "source_quotes": [
+    "Equal volumes of all gases at the same temperature and pressure contain an equal number of molecules.",
+    "V₁/n₁ = V₂/n₂"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Equal volumes of all gases at the same temperature and pressure contain an equal number of molecules."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-011",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dalton's Atomic Theory",
+    "level": 20,
+    "why": "It defines atoms as the basic building blocks of elements and explains chemical laws of mass."
+   },
+   "level": 20,
+   "level_reason": "Foundational chemistry concept introduced in early Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-011.f1",
+     "text": "Atoms are indivisible",
+     "peek": "Atoms are the smallest, indivisible constituents of an element.",
+     "level": 15,
+     "level_reason": "Basic definition of the atomic model.",
+     "type": "consequence",
+     "source_quote": "He stated that atoms are the smallest, indivisible constituents of an element.",
+     "source_card_id": "wc-phy11-kt-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a postulate of the theory"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-011.f2",
+     "text": "Same element: identical mass",
+     "peek": "All atoms of a specific element are identical in mass and properties.",
+     "level": 20,
+     "level_reason": "Core postulate of Dalton's theory.",
+     "type": "condition",
+     "source_quote": "All atoms of a specific element are identical in mass and properties but differ from atoms of other elements.",
+     "source_card_id": "wc-phy11-kt-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a postulate regarding element masses"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-011.f3",
+     "text": "Small whole−number ratios",
+     "peek": "Compounds are formed when atoms of different elements combine in small whole-number ratios.",
+     "level": 25,
+     "level_reason": "Explains the Law of Definite Proportions.",
+     "type": "consequence",
+     "source_quote": "Compounds are formed when atoms of different elements combine in small whole-number ratios.",
+     "source_card_id": "wc-phy11-kt-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides rule for compound formation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-011"
+   ],
+   "source_quotes": [
+    "He stated that atoms are the smallest, indivisible constituents of an element.",
+    "All atoms of a specific element are identical in mass and properties but differ from atoms of other elements.",
+    "Compounds are formed when atoms of different elements combine in small whole-number ratios."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines atoms as the basic building blocks of elements and explains chemical laws of mass."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-013",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ideal Gas conditions",
+    "level": 45,
+    "why": "Defines the physical environment where real gases behave like point masses."
+   },
+   "level": 45,
+   "level_reason": "Requires understanding of molecular interactions and limits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-013.f1",
+     "text": "High T: KE ≫ PE",
+     "peek": "At high temperatures, the kinetic energy is much larger than the potential energy of interaction.",
+     "level": 40,
+     "level_reason": "Explains the energy requirement for ideal behavior.",
+     "type": "condition",
+     "source_quote": "At high temperatures, the kinetic energy is much larger than the potential energy of interaction.",
+     "source_card_id": "wc-phy11-kt-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why high T leads to ideality"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-013.f2",
+     "text": "Low P: negligible volume",
+     "peek": "At low pressures, molecules are far apart, making particle volume negligible compared to container volume.",
+     "level": 40,
+     "level_reason": "Explains the volume requirement for ideal behavior.",
+     "type": "condition",
+     "source_quote": "At low pressures, molecules are far apart, making the volume of the particles negligible compared to the container volume.",
+     "source_card_id": "wc-phy11-kt-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains why low P leads to ideality"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-013.f3",
+     "text": "P → 0: ideal behavior",
+     "peek": "All real gas curves converge toward ideal behavior as pressure approaches zero.",
+     "level": 55,
+     "level_reason": "Describes the limiting behavior of real gases.",
+     "type": "consequence",
+     "source_quote": "All real gas curves converge toward ideal behavior as pressure approaches zero.",
+     "source_card_id": "wc-phy11-kt-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the mathematical limit of ideal behavior"
+     }
+    }
+   ],
+   "lookalike_key": "gas-limits",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-013"
+   ],
+   "source_quotes": [
+    "At high temperatures, the kinetic energy is much larger than the potential energy of interaction.",
+    "At low pressures, molecules are far apart, making the volume of the particles negligible compared to the container volume.",
+    "All real gas curves converge toward ideal behavior as pressure approaches zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the physical environment where real gases behave like point masses."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-014",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "PV = μRT",
+    "level": 20,
+    "why": "The equation of state relating macroscopic variables for an ideal gas."
+   },
+   "level": 20,
+   "level_reason": "Standard formula for gas behavior in Class 11 physics/chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-014.f1",
+     "text": "R = 8.314 J mol⁻¹K⁻¹",
+     "peek": "Universal Gas Constant R is equal to 8.314 J mol⁻¹K⁻¹, same for every gas.",
+     "level": 10,
+     "level_reason": "Essential universal constant for all gas calculations.",
+     "type": "value",
+     "source_quote": "R is the Universal Gas Constant, equal to 8.314 J mol⁻¹K⁻¹, which is the same for every gas.",
+     "source_card_id": "wc-phy11-kt-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines universal gas constant value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-014.f2",
+     "text": "T must be in Kelvin",
+     "peek": "T is the absolute temperature in Kelvin.",
+     "level": 25,
+     "level_reason": "Common trap for beginners using Celsius.",
+     "type": "condition",
+     "source_quote": "T is the absolute temperature in Kelvin.",
+     "source_card_id": "wc-phy11-kt-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial requirement for the formula to work"
+     }
+    }
+   ],
+   "lookalike_key": "ideal-gas-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-014"
+   ],
+   "source_quotes": [
+    "R is the Universal Gas Constant, equal to 8.314 J mol⁻¹K⁻¹, which is the same for every gas.",
+    "T is the absolute temperature in Kelvin."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The equation of state relating macroscopic variables for an ideal gas."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-018",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = n kB T",
+    "level": 45,
+    "why": "Expresses pressure as a function of number density, vital for fluid environments."
+   },
+   "level": 45,
+   "level_reason": "Advanced form used in astrophysics and plasma physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-018.f1",
+     "text": "n = N / V",
+     "peek": "Number density n is defined as the total number of molecules N divided by the volume V.",
+     "level": 30,
+     "level_reason": "Defines number density.",
+     "type": "symbol",
+     "source_quote": "Number density (n) is defined as the total number of molecules (N) divided by the volume (V).",
+     "source_card_id": "wc-phy11-kt-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the number density clearly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-018.f2",
+     "text": "P ∝ n at constant T",
+     "peek": "If you double the molecules in the same volume at the same T, pressure doubles.",
+     "level": 45,
+     "level_reason": "Describes proportionality between pressure and density.",
+     "type": "consequence",
+     "source_quote": "If you double the number of molecules in the same volume at the same temperature, the pressure doubles.",
+     "source_card_id": "wc-phy11-kt-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct proportionality with condition"
+     }
+    }
+   ],
+   "lookalike_key": "ideal-gas-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-018"
+   ],
+   "source_quotes": [
+    "Number density (n) is defined as the total number of molecules (N) divided by the volume (V).",
+    "If you double the number of molecules in the same volume at the same temperature, the pressure doubles."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Expresses pressure as a function of number density, vital for fluid environments."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-019",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = ρRT / M₀",
+    "level": 50,
+    "why": "Relates pressure to mass density and molar mass for practical fluid analysis."
+   },
+   "level": 50,
+   "level_reason": "Frequently used in fluid mechanics and meteorology problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-019.f1",
+     "text": "ρ = M / V",
+     "peek": "Mass density ρ is the mass of the gas M divided by its volume V.",
+     "level": 20,
+     "level_reason": "Standard density definition.",
+     "type": "symbol",
+     "source_quote": "Mass density ρ is the mass of the gas M divided by its volume V.",
+     "source_card_id": "wc-phy11-kt-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct definition of mass density"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-019.f2",
+     "text": "M₀: molar mass in kg/mol",
+     "peek": "For calculation, molar mass M₀ must be in SI units (kg/mol).",
+     "level": 55,
+     "level_reason": "Critical unit conversion trap for JEE.",
+     "type": "condition",
+     "source_quote": "Forgetting to convert molar mass M₀ to kg/mol (e.g., using 32 instead of 0.032 for O₂).",
+     "source_card_id": "wc-phy11-kt-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Important unit warning for formula"
+     }
+    }
+   ],
+   "lookalike_key": "ideal-gas-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-019"
+   ],
+   "source_quotes": [
+    "Mass density ρ is the mass of the gas M divided by its volume V.",
+    "Forgetting to convert molar mass M₀ to kg/mol (e.g., using 32 instead of 0.032 for O₂)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates pressure to mass density and molar mass for practical fluid analysis."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-021",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Boyle's and Charles' Laws",
+    "level": 30,
+    "why": "The component empirical laws that form the Ideal Gas equation."
+   },
+   "level": 30,
+   "level_reason": "Combines two fundamental gas laws.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-021.f1",
+     "text": "P vs 1/V is straight line",
+     "peek": "The P vs 1/V graph is a straight line through the origin in Boyle's Law.",
+     "level": 40,
+     "level_reason": "Important graphical interpretation for JEE.",
+     "type": "consequence",
+     "source_quote": "The P vs 1/V graph is a straight line through the origin.",
+     "source_card_id": "wc-phy11-kt-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches correct graphical shape"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-021.f2",
+     "text": "V ∝ T at constant P",
+     "peek": "Charles' law: volume increases linearly with absolute temperature.",
+     "level": 20,
+     "level_reason": "Second major empirical gas law.",
+     "type": "condition",
+     "source_quote": "Charles' law states that at constant pressure, the volume of a gas sample is directly proportional to its temperature",
+     "source_card_id": "wc-phy11-kt-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct statement of Charles' Law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-021.f3",
+     "text": "V hits zero at 0 K",
+     "peek": "Extrapolated Charles' Law graph hits zero volume at 0 K (absolute zero).",
+     "level": 55,
+     "level_reason": "Defines the theoretical limit of absolute zero.",
+     "type": "consequence",
+     "source_quote": "On a V-T graph, this relationship is a straight line that, if extrapolated, hits zero volume at 0 K",
+     "source_card_id": "wc-phy11-kt-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct ideal gas extrapolation property"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-021",
+    "wc-phy11-kt-v3-022"
+   ],
+   "source_quotes": [
+    "The P vs 1/V graph is a straight line through the origin.",
+    "Charles' law states that at constant pressure, the volume of a gas sample is directly proportional to its temperature",
+    "On a V-T graph, this relationship is a straight line that, if extrapolated, hits zero volume at 0 K"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The component empirical laws that form the Ideal Gas equation."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-023",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = P₁ + P₂ + …",
+    "level": 40,
+    "why": "Calculates total pressure in a mixture of non-reactive gases."
+   },
+   "level": 40,
+   "level_reason": "Standard Class 11 law for multi-component systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-023.f1",
+     "text": "Gases must be non−reactive",
+     "peek": "This law holds strictly only for ideal gases where molecules do not react chemically.",
+     "level": 50,
+     "level_reason": "Critical constraint; reactions change the number of moles.",
+     "type": "condition",
+     "source_quote": "This law holds strictly only for ideal gases where molecules do not react chemically.",
+     "source_card_id": "wc-phy11-kt-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Crucial condition for Dalton's Law"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-kt-v3-013",
+      "correction": "Dalton's Law specifically requires non-reactivity to sum partial pressures independently."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-023.f2",
+     "text": "Each gas acts independently",
+     "peek": "In a mixture of ideal gases, each gas acts independently of the others.",
+     "level": 35,
+     "level_reason": "Conceptual basis for adding pressures.",
+     "type": "consequence",
+     "source_quote": "In a mixture of non-interacting ideal gases, each gas acts independently of the others.",
+     "source_card_id": "wc-phy11-kt-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains underlying physical principle"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-023"
+   ],
+   "source_quotes": [
+    "This law holds strictly only for ideal gases where molecules do not react chemically.",
+    "In a mixture of non-interacting ideal gases, each gas acts independently of the others."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates total pressure in a mixture of non-reactive gases."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-026",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Kinetic Theory of Gases",
+    "level": 20,
+    "why": "Models gases as particles in random motion to explain macroscopic properties."
+   },
+   "level": 20,
+   "level_reason": "Foundational assumptions of molecular gas behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-026.f1",
+     "text": "Motion is random and chaotic",
+     "peek": "Gases consist of numerous molecules in continuous, chaotic, and perpetual random motion.",
+     "level": 20,
+     "level_reason": "Core conceptual assumption of the kinetic model.",
+     "type": "condition",
+     "source_quote": "collection of molecules, typically ~10²³ in number, in perpetual random motion",
+     "source_card_id": "wc-phy11-kt-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core postulate of the Kinetic Theory"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-026.f2",
+     "text": "Separation ≈ 10 × diameter",
+     "peek": "At standard conditions, molecules are separated by distances roughly 10 times their own diameter.",
+     "level": 50,
+     "level_reason": "Quantifies the dilute nature of an ideal gas.",
+     "type": "value",
+     "source_quote": "molecules are separated by distances roughly 10 times their own diameter (~2 Å)",
+     "source_card_id": "wc-phy11-kt-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Quantitative insight into the assumptions of Kinetic Theory"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-026"
+   ],
+   "source_quotes": [
+    "collection of molecules, typically ~10²³ in number, in perpetual random motion",
+    "molecules are separated by distances roughly 10 times their own diameter (~2 Å)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Models gases as particles in random motion to explain macroscopic properties."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-042",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "kB = R/(Nₐ)",
+    "level": 20,
+    "why": "Converts macroscopic gas constant to the microscopic scale (per molecule)."
+   },
+   "level": 20,
+   "level_reason": "Introduction to statistical constant scaling.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-042.f1",
+     "text": "R is for moles",
+     "peek": "Universal gas constant R applies to bulk moles of gas.",
+     "level": 25,
+     "level_reason": "Distinction between molar and molecular variables.",
+     "type": "other",
+     "source_quote": "While R describes the behavior of a mole of gas, kB describes the behavior of a single molecule.",
+     "source_card_id": "wc-phy11-kt-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides an explicit heuristic distinguishing R from kB"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-042.f2",
+     "text": "kB is for molecules",
+     "peek": "Boltzmann constant kB applies to individual molecular energy calculations.",
+     "level": 25,
+     "level_reason": "Correct application in statistical mechanics.",
+     "type": "other",
+     "source_quote": "Use kB only when dealing with the number of individual molecules N.",
+     "source_card_id": "wc-phy11-kt-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides an explicit heuristic distinguishing kB from R"
+     }
+    }
+   ],
+   "lookalike_key": "gas_constants",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-042"
+   ],
+   "source_quotes": [
+    "While R describes the behavior of a mole of gas, kB describes the behavior of a single molecule.",
+    "Use kB only when dealing with the number of individual molecules N."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts macroscopic gas constant to the microscopic scale (per molecule)."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-044",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ftrans = 3",
+    "level": 30,
+    "why": "Every molecular species has exactly three translational degrees of freedom in 3D."
+   },
+   "level": 30,
+   "level_reason": "Unified property of all gases moving in 3D space.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-044.f1",
+     "text": "Energy = 1/2 kBT per f",
+     "peek": "Each translational coordinate (x, y, z) contributes 1/2 kBT to the total energy.",
+     "level": 30,
+     "level_reason": "Core tenet of equipartition of energy.",
+     "type": "product",
+     "source_quote": "the average energy in each direction is identical and equals ½kBT.",
+     "source_card_id": "wc-phy11-kt-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the energy per degree of freedom"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-044.f2",
+     "text": "Mass does not change f",
+     "peek": "Heavy molecules move slower but still have exactly 3 translational degrees of freedom.",
+     "level": 50,
+     "level_reason": "Clarifies the difference between speed and independence of motion.",
+     "type": "condition",
+     "source_quote": "Mass affects speed, but not the number of degrees (f = 3).",
+     "source_card_id": "wc-phy11-kt-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies independence of degrees of freedom from mass"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-044"
+   ],
+   "source_quotes": [
+    "the average energy in each direction is identical and equals ½kBT.",
+    "Mass affects speed, but not the number of degrees (f = 3)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Every molecular species has exactly three translational degrees of freedom in 3D."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-048",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "εvib = kB T",
+    "level": 50,
+    "why": "Vibrational energy is unique because it includes both kinetic and potential energy."
+   },
+   "level": 50,
+   "level_reason": "Advanced energy mode requiring understanding of potential energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-048.f1",
+     "text": "Has kinetic + potential energy",
+     "peek": "A vibrational mode includes both a kinetic energy term and a potential energy term.",
+     "level": 55,
+     "level_reason": "Crucial distinction between vibrational and other modes.",
+     "type": "cause",
+     "source_quote": "total energy for such an oscillator includes a kinetic energy term and a potential energy term.",
+     "source_card_id": "wc-phy11-kt-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical reason behind the magnitude of the energy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-048.f2",
+     "text": "Each mode adds kB T",
+     "peek": "Every single vibrational mode adds a total of kB T to the molecule's average energy.",
+     "level": 40,
+     "level_reason": "Quantifies vibrational contribution.",
+     "type": "value",
+     "source_quote": "Therefore, every single vibrational frequency or 'mode' adds a total of kB T to the molecule's average energy.",
+     "source_card_id": "wc-phy11-kt-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the per-mode energy contribution."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-kt-v3-044",
+      "correction": "Translational modes add (1/2)kB T each; only vibration modes contribute a full kB T per mode."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-048.f3",
+     "text": "Needs high temperature",
+     "peek": "Vibrational modes typically become significant only at high temperatures.",
+     "level": 65,
+     "level_reason": "Requirement for vibrational activation in real gases.",
+     "type": "condition",
+     "source_quote": "These modes typically become significant only at high temperatures where the thermal energy is sufficient",
+     "source_card_id": "wc-phy11-kt-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the condition required for the mode to be active."
+     }
+    }
+   ],
+   "lookalike_key": "mode-energies",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-048"
+   ],
+   "source_quotes": [
+    "total energy for such an oscillator includes a kinetic energy term and a potential energy term.",
+    "Therefore, every single vibrational frequency or 'mode' adds a total of kB T to the molecule's average energy.",
+    "These modes typically become significant only at high temperatures where the thermal energy is sufficient"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Vibrational energy is unique because it includes both kinetic and potential energy."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-050",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Cᵥ = dU/dT",
+    "level": 40,
+    "why": "Relates the change in internal energy to temperature at constant volume."
+   },
+   "level": 40,
+   "level_reason": "Fundamental thermodynamic property linking energy and temperature.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-050.f1",
+     "text": "Cᵥ = (f/2)R for any gas",
+     "peek": "For any gas with f degrees of freedom, the molar specific heat at constant volume Cᵥ = (f/2)R.",
+     "level": 30,
+     "level_reason": "General formula for molar heat capacity.",
+     "type": "other",
+     "source_quote": "For any gas with 'f' degrees of freedom, Cv = (f/2)R. Always use this to find internal energy change",
+     "source_card_id": "wc-phy11-kt-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the general formula for Cv based on degrees of freedom."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-050.f2",
+     "text": "ΔU = n Cᵥ ΔT",
+     "peek": "Internal energy change is calculated as n Cᵥ ΔT even if volume is not constant.",
+     "level": 50,
+     "level_reason": "Key application for internal energy calculations.",
+     "type": "consequence",
+     "source_quote": "Always use this to find internal energy change ΔU = nCvΔT.",
+     "source_card_id": "wc-phy11-kt-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the integrated form for internal energy change."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-050.f3",
+     "text": "No external work done",
+     "peek": "Cᵥ assumes volume remains fixed, meaning no external work is performed by the gas.",
+     "level": 40,
+     "level_reason": "Defines the condition for molar heat capacity at constant volume.",
+     "type": "condition",
+     "source_quote": "derivation assumes that the volume remains fixed, meaning no external work is performed by the gas.",
+     "source_card_id": "wc-phy11-kt-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the constraint under which Cv is defined."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-050"
+   ],
+   "source_quotes": [
+    "For any gas with 'f' degrees of freedom, Cv = (f/2)R. Always use this to find internal energy change",
+    "Always use this to find internal energy change ΔU = nCvΔT.",
+    "derivation assumes that the volume remains fixed, meaning no external work is performed by the gas."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the change in internal energy to temperature at constant volume."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-051",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Cₚ − Cᵥ = R",
+    "level": 40,
+    "why": "Mayer's relation showing the extra energy needed for expansion work."
+   },
+   "level": 40,
+   "level_reason": "Standard thermodynamic relationship for gas heat capacities.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-051.f1",
+     "text": "P ΔV = R ΔT for 1 mole",
+     "peek": "For one mole of ideal gas, the work done P ΔV is equal to R ΔT.",
+     "level": 55,
+     "level_reason": "Mathematical derivation step for Mayer's relation.",
+     "type": "consequence",
+     "source_quote": "For one mole of an ideal gas, PV = RT implies PΔV = RΔT.",
+     "source_card_id": "wc-phy11-kt-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the origin of the R term from isobaric expansion work."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-051.f2",
+     "text": "Only for ideal gases",
+     "peek": "Mayer's relation applies strictly to ideal gases, not to liquids or solids.",
+     "level": 60,
+     "level_reason": "Crucial limitation often tested in traps.",
+     "type": "condition",
+     "source_quote": "It is only valid for ideal gases where PΔV equals RΔT.",
+     "source_card_id": "wc-phy11-kt-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the validity condition for Mayer's relation."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-kt-v3-050",
+      "correction": "Mayer's relation (Cp-Cv=R) is for ideal gases; Cv=dU/dT is a general thermodynamic definition."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-051"
+   ],
+   "source_quotes": [
+    "For one mole of an ideal gas, PV = RT implies PΔV = RΔT.",
+    "It is only valid for ideal gases where PΔV equals RΔT."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mayer's relation showing the extra energy needed for expansion work."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-052",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "γ for Monatomic Gas",
+    "level": 20,
+    "why": "Values for the ratio of specific heats in noble gases."
+   },
+   "level": 20,
+   "level_reason": "Fundamental values for the simplest gas model.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-052.f1",
+     "text": "Cᵥ = 3/2 R",
+     "peek": "For monatomic gases, the molar specific heat at constant volume Cᵥ = 3/2 R.",
+     "level": 20,
+     "level_reason": "Specific Cᵥ value for f=3.",
+     "type": "value",
+     "source_quote": "Thus, U = (3/2)RT. This leads to Cv = (3/2)R",
+     "source_card_id": "wc-phy11-kt-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific heat at constant volume."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-052.f2",
+     "text": "Cₚ = 5/2 R",
+     "peek": "For monatomic gases, the molar specific heat at constant pressure Cₚ = 5/2 R.",
+     "level": 20,
+     "level_reason": "Specific Cₚ value for f=3.",
+     "type": "value",
+     "source_quote": "and, using Mayer's relation, Cp = (5/2)R.",
+     "source_card_id": "wc-phy11-kt-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific heat at constant pressure."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-052.f3",
+     "text": "γ = 5/3 ≈ 1.67",
+     "peek": "The ratio of specific heats γ = Cₚ/Cᵥ is 5/3 for monatomic gases.",
+     "level": 25,
+     "level_reason": "Key ratio used in adiabatic processes.",
+     "type": "value",
+     "source_quote": "The ratio of specific heats, γ = Cp/Cv, is 5/3, which is approximately 1.67.",
+     "source_card_id": "wc-phy11-kt-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific heat ratio."
+     }
+    }
+   ],
+   "lookalike_key": "gamma-values",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-052"
+   ],
+   "source_quotes": [
+    "Thus, U = (3/2)RT. This leads to Cv = (3/2)R",
+    "and, using Mayer's relation, Cp = (5/2)R.",
+    "The ratio of specific heats, γ = Cp/Cv, is 5/3, which is approximately 1.67."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Values for the ratio of specific heats in noble gases."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-053",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "γ for Rigid Diatomic Gas",
+    "level": 30,
+    "why": "Heat capacity ratio for diatomic molecules at room temperature."
+   },
+   "level": 30,
+   "level_reason": "Standard values for Nitrogen and Oxygen at room temperature.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-053.f1",
+     "text": "Cᵥ = 5/2 R",
+     "peek": "For rigid diatomic gases, the molar specific heat Cᵥ = 5/2 R.",
+     "level": 25,
+     "level_reason": "Specific Cᵥ value for f=5.",
+     "type": "value",
+     "source_quote": "Equipartition theory predicts a molar internal energy U = (5/2)RT. Consequently, Cv = (5/2)R",
+     "source_card_id": "wc-phy11-kt-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific heat at constant volume."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-053.f2",
+     "text": "Cₚ = 7/2 R",
+     "peek": "For rigid diatomic gases, the molar specific heat Cₚ = 7/2 R.",
+     "level": 25,
+     "level_reason": "Specific Cₚ value for f=5.",
+     "type": "value",
+     "source_quote": "and Cp = (7/2)R.",
+     "source_card_id": "wc-phy11-kt-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific heat at constant pressure."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-053.f3",
+     "text": "γ = 7/5 = 1.40",
+     "peek": "The ratio of specific heats γ = Cₚ/Cᵥ is 1.40 for rigid diatomic gases.",
+     "level": 30,
+     "level_reason": "Standard ratio for atmospheric gases.",
+     "type": "value",
+     "source_quote": "The ratio γ = 7/5 = 1.40. This model accurately describes most diatomic gases at room temperature",
+     "source_card_id": "wc-phy11-kt-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific heat ratio."
+     }
+    }
+   ],
+   "lookalike_key": "gamma-values",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-053"
+   ],
+   "source_quotes": [
+    "Equipartition theory predicts a molar internal energy U = (5/2)RT. Consequently, Cv = (5/2)R",
+    "and Cp = (7/2)R.",
+    "The ratio γ = 7/5 = 1.40. This model accurately describes most diatomic gases at room temperature"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Heat capacity ratio for diatomic molecules at room temperature."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-055",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "γ = (4 + f) / (3 + f)",
+    "level": 45,
+    "why": "Polyatomic molecules have 3 translational, 3 rotational, and 'f' vibrational degrees of freedom, determining their specific heats."
+   },
+   "level": 45,
+   "level_reason": "Extends basic kinetic theory to complex molecules and internal degrees of freedom.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-055.f1",
+     "text": "f: vibrational modes",
+     "peek": "The variable f represents the number of vibrational degrees of freedom in the molecule.",
+     "level": 20,
+     "level_reason": "Identifying components of polyatomic degrees of freedom.",
+     "type": "symbol",
+     "source_quote": "If it has 'f' vibrational modes, each vibrational mode contributes two terms",
+     "source_card_id": "wc-phy11-kt-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the variable 'f' in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-055.f2",
+     "text": "Cv = (3 + f)R",
+     "peek": "The molar specific heat at constant volume for a non-linear polyatomic gas.",
+     "level": 35,
+     "level_reason": "Relating the adiabatic ratio back to specific heat capacities.",
+     "type": "consequence",
+     "source_quote": "This yields Cv = (3 + f)R and Cp = (4 + f)R.",
+     "source_card_id": "wc-phy11-kt-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the Cv formula corresponding to this ratio."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-055.f3",
+     "text": "f = 0 → γ = 1.33",
+     "peek": "For a non-linear molecule with no vibration, the ratio is approximately 1.33.",
+     "level": 30,
+     "level_reason": "Common numerical result for polyatomic gases at room temperature.",
+     "type": "value",
+     "source_quote": "For a non-linear molecule with no vibration (f=0), Cv = 3R and γ = 4/3 = 1.33.",
+     "source_card_id": "wc-phy11-kt-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows the standard non-vibrating limit of the formula."
+     }
+    }
+   ],
+   "lookalike_key": "heat-capacity-ratio",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-055"
+   ],
+   "source_quotes": [
+    "If it has 'f' vibrational modes, each vibrational mode contributes two terms",
+    "This yields Cv = (3 + f)R and Cp = (4 + f)R.",
+    "For a non-linear molecule with no vibration (f=0), Cv = 3R and γ = 4/3 = 1.33."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Polyatomic molecules have 3 translational, 3 rotational, and 'f' vibrational degrees of freedom, determining their specific heats."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-056",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dulong−Petit Law",
+    "level": 35,
+    "why": "In solids, atoms act as 3D harmonic oscillators, leading to a molar specific heat of 3R, known as the Dulong-Petit law."
+   },
+   "level": 35,
+   "level_reason": "Fundamental law for solids based on the 3D harmonic oscillator model.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-056.f1",
+     "text": "Cp ≈ Cv ≈ 3R",
+     "peek": "Molar heat capacity of most solids is approximately 3R ≈ 25 J/(mol·K).",
+     "level": 20,
+     "level_reason": "Core numerical prediction of the law.",
+     "type": "value",
+     "source_quote": "molar heat capacity of most solids is roughly 3R ≈ 25 J/(mol·K).",
+     "source_card_id": "wc-phy11-kt-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific values for the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-056.f2",
+     "text": "Internal energy U = 3RT",
+     "peek": "Total internal energy for one mole of solid based on vibrational modes.",
+     "level": 30,
+     "level_reason": "Thermodynamic derivation from kinetic theory.",
+     "type": "consequence",
+     "source_quote": "For one mole of solid (NA atoms), the total internal energy is U = 3 RT.",
+     "source_card_id": "wc-phy11-kt-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the internal energy basis for the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-056.f3",
+     "text": "Atom is 3D oscillator",
+     "peek": "Treats each atom in the lattice as a three-dimensional harmonic oscillator.",
+     "level": 40,
+     "level_reason": "Underlying physical model for the energy calculation.",
+     "type": "condition",
+     "source_quote": "Each atom is treated as a three-dimensional harmonic oscillator.",
+     "source_card_id": "wc-phy11-kt-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the underlying physical model"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-056"
+   ],
+   "source_quotes": [
+    "molar heat capacity of most solids is roughly 3R ≈ 25 J/(mol·K).",
+    "For one mole of solid (NA atoms), the total internal energy is U = 3 RT.",
+    "Each atom is treated as a three-dimensional harmonic oscillator."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In solids, atoms act as 3D harmonic oscillators, leading to a molar specific heat of 3R, known as the Dulong-Petit law."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-057",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Frozen degrees of freedom",
+    "level": 55,
+    "why": "Experimental specific heats often exceed simple predictions because vibrational modes 'wake up' at higher temperatures."
+   },
+   "level": 55,
+   "level_reason": "Introduces quantization of energy levels and thermal excitation thresholds.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-057.f1",
+     "text": "Cv increases with T",
+     "peek": "As temperature rises, more degrees of freedom are excited, increasing heat capacity.",
+     "level": 25,
+     "level_reason": "Basic experimental observation contradicting classical theory.",
+     "type": "consequence",
+     "source_quote": "experiments show that for many gases (like Cl₂ or ethane), Cv and Cp increase with temperature.",
+     "source_card_id": "wc-phy11-kt-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the macroscopic consequence of frozen degrees unfreezing"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-057.f2",
+     "text": "Vibrations are quantized",
+     "peek": "Energy modes are not continuous; they require a minimum energy to activate.",
+     "level": 50,
+     "level_reason": "Microscopic reason for the temperature dependence.",
+     "type": "cause",
+     "source_quote": "This is because vibrational degrees of freedom are 'quantized'.",
+     "source_card_id": "wc-phy11-kt-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the quantum reason why degrees are frozen"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-057.f3",
+     "text": "Low T: kBT is insufficient",
+     "peek": "Thermal energy at low temperatures cannot excite higher-energy vibrational modes.",
+     "level": 45,
+     "level_reason": "Explains the 'frozen' state of molecules.",
+     "type": "condition",
+     "source_quote": "At low temperatures, the thermal energy kBT is insufficient to excite these vibrations",
+     "source_card_id": "wc-phy11-kt-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the condition for degrees being frozen"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-057.f4",
+     "text": "γ is not a constant",
+     "peek": "The ratio of specific heats varies over wide temperature ranges as modes activate.",
+     "level": 40,
+     "level_reason": "Practical consequence for thermodynamic processes.",
+     "type": "consequence",
+     "source_quote": "This transition explains why the ratio γ is not a perfect constant over wide temperature ranges.",
+     "source_card_id": "wc-phy11-kt-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches an important consequence on specific heat ratio"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-057"
+   ],
+   "source_quotes": [
+    "experiments show that for many gases (like Cl₂ or ethane), Cv and Cp increase with temperature.",
+    "This is because vibrational degrees of freedom are 'quantized'.",
+    "At low temperatures, the thermal energy kBT is insufficient to excite these vibrations",
+    "This transition explains why the ratio γ is not a perfect constant over wide temperature ranges."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Experimental specific heats often exceed simple predictions because vibrational modes 'wake up' at higher temperatures."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-058",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mean free path",
+    "level": 30,
+    "why": "The average distance a gas molecule travels between two consecutive collisions is called the mean free path."
+   },
+   "level": 30,
+   "level_reason": "Standard introductory concept in the kinetic theory of gases.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-058.f1",
+     "text": "l = 1 / (√2 n π d²)",
+     "peek": "The standard formula for the mean free path of a gas molecule.",
+     "level": 25,
+     "level_reason": "Primary formula for the concept.",
+     "type": "symbol",
+     "source_quote": "l = 1/(√2 n π d²)",
+     "source_card_id": "wc-phy11-kt-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the mathematical formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-058.f2",
+     "text": "Determines viscosity",
+     "peek": "Mean free path is a length scale that governs transport properties like viscosity.",
+     "level": 45,
+     "level_reason": "Links microscopic motion to macroscopic fluid properties.",
+     "type": "consequence",
+     "source_quote": "It is a microscopic length scale that determines macroscopic transport properties like viscosity",
+     "source_card_id": "wc-phy11-kt-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Connects microscopic length to macroscopic properties"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-kt-v3-002",
+      "correction": "Viscosity is a transport property, but its magnitude is determined by the Mean free path (l)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-058.f3",
+     "text": "l >> inter-atomic distance",
+     "peek": "The mean free path is typically 100 to 1000 times larger than the distance between neighbors.",
+     "level": 55,
+     "level_reason": "Important scale comparison to avoid common student misconceptions.",
+     "type": "value",
+     "source_quote": "l is typically much larger (about 100-1000 times) than the distance between neighbors.",
+     "source_card_id": "wc-phy11-kt-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides important physical scale intuition"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-kt-v3-003",
+      "correction": "Mean free path (l) is the distance between collisions, which is much larger than spacing."
+     }
+    }
+   ],
+   "lookalike_key": "mean-free-path-id",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-058"
+   ],
+   "source_quotes": [
+    "l = 1/(√2 n π d²)",
+    "It is a microscopic length scale that determines macroscopic transport properties like viscosity",
+    "l is typically much larger (about 100-1000 times) than the distance between neighbors."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The average distance a gas molecule travels between two consecutive collisions is called the mean free path."
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-059",
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Collision cylinder",
+    "level": 40,
+    "why": "A moving molecule of diameter d effectively sweeps a cylinder of radius d and volume πd²<v>Δt to find collision partners."
+   },
+   "level": 40,
+   "level_reason": "Intermediate derivation step for mean free path involving cross-sections.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-059.f1",
+     "text": "Vswept = π d² ⟨ v ⟩ Δ t",
+     "peek": "The volume of the cylinder a molecule sweeps out in time Δt.",
+     "level": 30,
+     "level_reason": "Key formula for the volume calculation.",
+     "type": "symbol",
+     "source_quote": "Vswept = π d² ⟨ v ⟩ Δ t",
+     "source_card_id": "wc-phy11-kt-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the formula for the concept"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-kt-v3-059.f2",
+     "text": "Assumes target points",
+     "peek": "For calculation, the projectile has radius d while target molecules are treated as points.",
+     "level": 45,
+     "level_reason": "Simplified geometric assumption for counting hits.",
+     "type": "condition",
+     "source_quote": "The model assumes the target molecules are points and the projectile has an effective radius d.",
+     "source_card_id": "wc-phy11-kt-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a key geometric assumption"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-kt-v3-059"
+   ],
+   "source_quotes": [
+    "Vswept = π d² ⟨ v ⟩ Δ t",
+    "The model assumes the target molecules are points and the projectile has an effective radius d."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A moving molecule of diameter d effectively sweeps a cylinder of radius d and volume πd²<v>Δt to find collision partners."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-c018f6bacfd1",
+  "at": "2026-12-21T05:50:14.169054+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 23,
+  "imported": 23,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-kinetic-theory",
+    "set_count": 23,
+    "content_ceiling": 65,
+    "content_hash": "sha256:2a1769c076ade2efef5a1d89c773711572ad79e89471b20d4feab0333c7958b6"
+   }
+  ],
+  "status": "ok"
+ }
+}

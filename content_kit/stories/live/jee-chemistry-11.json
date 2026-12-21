@@ -5,33 +5,13 @@
  "slides": [
   {
    "card_chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
-   "card_id": "wc-chem11-sbc-06",
-   "chapter": "Some Basic Concepts of Chemistry",
-   "id": "wc-chem11-sbc-06",
-   "kind": "formula",
-   "latex": "\\mathrm{H_2O : H_2O_2}\\;\\Rightarrow\\; 16\\,\\mathrm{g} : 32\\,\\mathrm{g\\ O} = 1:2",
-   "text": "When two elements form multiple compounds, the different masses of one that combine with a fixed mass of the other are in simple whole-number ratios.",
-   "title": "Law of multiple proportions"
-  },
-  {
-   "card_chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
-   "card_id": "wc-chem11-sbc-07",
-   "chapter": "Some Basic Concepts of Chemistry",
-   "id": "wc-chem11-sbc-07",
-   "kind": "formula",
-   "latex": "\\mathrm{2H_2(g) + O_2(g) \\rightarrow 2H_2O(g)}",
-   "text": "When gases react at constant temperature and pressure, their volumes bear a simple whole-number ratio to each other and to the gaseous products.",
-   "title": "Gases react in simple volume ratios"
-  },
-  {
-   "card_chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
    "card_id": "wc-chem11-sbc-02",
    "chapter": "Some Basic Concepts of Chemistry",
    "id": "wc-chem11-sbc-02",
    "kind": "formula",
-   "latex": "M(\\mathrm{H_2O}) = 2(1.008) + 16.00 = 18.02\\ \\mathrm{u}",
-   "text": "One atomic mass unit is exactly 1/12th the mass of a single Carbon-12 atom, equaling 1.66056 × 10⁻²⁴ g.",
-   "title": "Molecular mass is a simple sum"
+   "latex": "n_i = \\frac{\\text{Mass}_i}{\\text{Atomic Mass}_i}",
+   "text": "The empirical formula represents the simplest whole-number ratio of atoms in a compound, derived from mass percent and atomic masses.",
+   "title": "Empirical formula from mass percentage: Iron Oxide"
   },
   {
    "card_chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
@@ -39,9 +19,9 @@
    "chapter": "Some Basic Concepts of Chemistry",
    "id": "wc-chem11-sbc-03",
    "kind": "formula",
-   "latex": "\\text{mass }\\% = \\frac{\\text{mass of element in 1 mol}}{\\text{molar mass}}\\times 100",
-   "text": "The mass percentage represents the portion of a compound's total mass contributed by a specific element.",
-   "title": "Mass per cent of each element"
+   "latex": "n_C : n_H = \\frac{m_C}{12.01} : \\frac{m_H}{1.008}",
+   "text": "Multiply all mole ratios by the smallest common factor if they are not whole numbers to find the empirical formula.",
+   "title": "Converting non-integer mole ratios to integers"
   },
   {
    "card_chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
@@ -49,9 +29,29 @@
    "chapter": "Some Basic Concepts of Chemistry",
    "id": "wc-chem11-sbc-05",
    "kind": "formula",
-   "latex": "M=\\frac{n_{\\text{solute}}}{V_{\\text{solution}}(\\mathrm{L})},\\qquad m=\\frac{n_{\\text{solute}}}{W_{\\text{solvent}}(\\mathrm{kg})}",
-   "text": "The concentration expressed as the number of moles of solute dissolved in exactly 1 kg (1000 g) of the solvent.",
-   "title": "Molarity vs molality"
+   "latex": "M(NH_3) = M_N + 3 \\times M_H = 17.0\\,g/mol",
+   "text": "The molar mass of NH₃ is 17.0 g/mol, calculated by summing the atomic mass of Nitrogen (14.0) and three Hydrogens (3 × 1.0).",
+   "title": "Molar Mass of Ammonia (NH₃) in Stoichiometry"
+  },
+  {
+   "card_chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "card_id": "wc-chem11-sbc-06",
+   "chapter": "Some Basic Concepts of Chemistry",
+   "id": "wc-chem11-sbc-06",
+   "kind": "formula",
+   "latex": "\\mathrm{H_2O : H_2O_2}\\;\\Rightarrow\\; 16\\,\\mathrm{g} : 32\\,\\mathrm{g\\ O} = 1:2",
+   "text": "Small metal samples like Mg react in a 2:1 mole ratio with O₂ gas to form 2 moles of MgO, conserving atom counts for both elements.",
+   "title": "Magnesium Combustion: Balanced Mole Ratios"
+  },
+  {
+   "card_chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "card_id": "wc-chem11-sbc-07",
+   "chapter": "Some Basic Concepts of Chemistry",
+   "id": "wc-chem11-sbc-07",
+   "kind": "formula",
+   "latex": "n(\\text{N}_2) : n(\\text{H}_2) : n(\\text{NH}_3) = 1:3:2",
+   "text": "Ammonia production is limited by H₂; 3 moles of H₂ produce 2 moles of NH₃. 4.96 × 10³ mol H₂ yields 3.30 × 10³ mol NH₃.",
+   "title": "Determining Ammonia Yield from Limiting Reagent"
   },
   {
    "card_chapter": "jee-chem-11-structure-of-atom",
@@ -109,7 +109,7 @@
    "chapter": "Classification of Elements and Periodicity in Properties",
    "id": "wc-chem11-coeapip-v3-004",
    "kind": "formula",
-   "latex": "W_{middle} \\approx \\frac{W_1 + W_3}{2}",
+   "latex": "W_{\\mathrm{middle}} \\approx \\frac{W_1 + W_3}{2}",
    "text": "A group of three similar elements where the middle one has an atomic mass roughly equal to the average of the outer two.",
    "title": "Dobereiner's Law of Triads"
   },
@@ -149,7 +149,7 @@
    "chapter": "Classification of Elements and Periodicity in Properties",
    "id": "wc-chem11-coeapip-v3-013",
    "kind": "formula",
-   "latex": "n_{max} = \\text{Period Number}",
+   "latex": "n_{\\mathrm{max}} = \\text{Period Number}",
    "text": "The period number of an element in the Long Form of the Periodic Table equals the highest principal quantum number (n) of its electrons.",
    "title": "Period Number and Principal Quantum Number n"
   },
@@ -159,7 +159,7 @@
    "chapter": "Chemical Bonding and Molecular Structure",
    "id": "wc-chem11-cbams-v3-002",
    "kind": "formula",
-   "latex": "n_{valence} = 8",
+   "latex": "n_{\\mathrm{valence}} = 8",
    "text": "Atoms gain, lose, or share electrons to reach a stable configuration of eight valence electrons, mimicking noble gases.",
    "title": "Stable Octet: The Goal of Chemical Bonding"
   },
@@ -169,7 +169,7 @@
    "chapter": "Chemical Bonding and Molecular Structure",
    "id": "wc-chem11-cbams-v3-004",
    "kind": "formula",
-   "latex": "V = 8 - n_{dots} \\text{ (for } n > 4)",
+   "latex": "V = 8 - n_{\\mathrm{dots}} \\text{ (for } n > 4)",
    "text": "The common valence of an element is equal to the number of dots in its Lewis symbol or eight minus that number.",
    "title": "Group Valence from Lewis Symbols"
   },
@@ -249,7 +249,7 @@
    "chapter": "Equilibrium",
    "id": "wc-chem11-e-v3-006",
    "kind": "formula",
-   "latex": "r_{forward} = r_{backward}",
+   "latex": "r_{\\mathrm{forward}} = r_{\\mathrm{backward}}",
    "text": "Equilibrium is the state where the rates of the forward and reverse reactions are equal, causing no further change in reactant and product concentrations.",
    "title": "Attainment of Chemical Equilibrium: rf = rb"
   },
@@ -329,7 +329,7 @@
    "chapter": "Organic Chemistry – Some Basic Principles and Techniques",
    "id": "wc-chem11-ocsbpat-v3-004",
    "kind": "formula",
-   "latex": "N_{hybrid} = \\sigma + \\text{lone pairs}",
+   "latex": "N_{\\mathrm{hybrid}} = \\sigma + \\text{lone pairs}",
    "text": "Carbon's sp³, sp², and sp hybrid orbitals determine the tetrahedral, trigonal planar, and linear shapes of organic molecules.",
    "title": "Carbon Hybridization and Molecular Geometry"
   },

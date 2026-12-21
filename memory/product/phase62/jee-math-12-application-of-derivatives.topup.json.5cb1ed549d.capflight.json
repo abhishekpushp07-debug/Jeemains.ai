@@ -1,0 +1,160 @@
+{
+"specs": {
+"Graph of f(x) = |x| shows a minimum value 0 at x = 0.": {
+"family": "fplot",
+"f": "abs(x)",
+"x": [
+-2,
+2
+],
+"caption": "Graph of f(x) = |x| showing minimum value 0 at x = 0"
+},
+"Water is poured into a tank at a constant rate dV/dt = 5 m³/h.": {
+"family": "rates",
+"shape": "cube",
+"x": 2.5,
+"dxdt": 0.267,
+"caption": "Water poured into a tank at constant rate dV/dt = 5 m^3/h"
+},
+"f(x) = x³ – 3x² + 4x increases on R as f'(x) = 3(x – 1)² + 1 > 0.": {
+"family": "fplot",
+"f": "x**3 - 3*x**2 + 4*x",
+"x": [
+-1,
+3
+],
+"caption": "f(x) = x^3 - 3x^2 + 4x increases on R"
+},
+"y = log(1+x) - 2x/(2+x) and f(x) = log sin x increase on domains.": {
+"family": "fplot",
+"f": [
+"log(1+x) - 2*x/(2+x)",
+"log(sin(x))"
+],
+"x": [
+0.1,
+1.5
+],
+"caption": "f(x) = log(1+x)-2x/(2+x) and log(sin x) increasing"
+},
+"f(x) = x³ - 3x² + 3x - 100 is increasing on the entire set R.": {
+"family": "fplot",
+"f": "x**3 - 3*x**2 + 3*x - 100",
+"x": [
+-2,
+4
+],
+"caption": "f(x) = x^3 - 3x^2 + 3x - 100 is increasing on R"
+},
+"If dV/dt = 9 cm³/s and x = 10 cm, dS/dt = 3.6 cm²/s.": {
+"family": "rates",
+"shape": "cube",
+"x": 10,
+"dxdt": 0.03,
+"caption": "Volume rate dV/dt = 9 and surface rate dS/dt = 3.6"
+},
+"If dr/dt = 4 cm/s and r = 10 cm, dA/dt = 80π cm²/s.": {
+"family": "rates",
+"shape": "circle",
+"x": 10,
+"dxdt": 4,
+"caption": "Area rate dA/dt = 80pi when dr/dt = 4 and r = 10"
+},
+"If dx/dt = -3 and dy/dt = 2, perimeter change dP/dt = -2 cm/min.": {
+"family": "rates",
+"shape": "rectangle",
+"x": 10,
+"dxdt": -3,
+"y": 5,
+"dydt": 2,
+"caption": "Perimeter rate dP/dt = -2 for a changing rectangle"
+},
+"A particle moves along a path defined by the curve 6y = x³ + 2.": {
+"family": "fplot",
+"f": "(x**3 + 2)/6",
+"x": [
+-3,
+5
+],
+"caption": "Particle path defined by the curve 6y = x^3 + 2"
+}
+},
+"report": {
+"template_planned": 18,
+"spec_written": 17,
+"code_ok": 15,
+"judged_ok": 9,
+"ideas": 41,
+"template_coverage_after": 0.22
+},
+"why": {
+"Function f(x) = x on (0, 1) has neither maximum nor minimum values.": "Shows y = x with open endpoints, but title/setup mismatch.",
+"S''(15/2) = 4 > 0 confirms x = 15/2 is a point of local minima.": "Graph shows a decreasing straight line instead of a local minimum.",
+"In Example 26, S'(x) = 0 results in the critical point x = r/2.": "Graph shows a decreasing straight line instead of critical point setup.",
+"Evaluating f(x) at endpoints and critical points: f(1)=24, f(2)=29, f(3)=28, f(5)=56.": "Curve and points do not correctly represent the absolute extrema values.",
+"The distance between optimal point P and point Q is 32/3 metres.": "Graph is completely blank except for origin and axes.",
+"Since l = 2s, the shadow length increases at rate ds/dt = 5/2 km/h.": "Diagram shows rectangle area/perimeter rates, not shadow length."
+},
+"figplan": {
+"Function f(x) = x² has a minimum value 0 at x = 0 but no maximum.": "fplot",
+"Graph of f(x) = |x| shows a minimum value 0 at x = 0.": "fplot",
+"Function f(x) = x on (0, 1) has neither maximum nor minimum values.": "concept",
+"For S(x) = x² + (15-x)², S'(x) = 4x - 30 and S''(x) = 4.": "concept",
+"S''(15/2) = 4 > 0 confirms x = 15/2 is a point of local minima.": "concept",
+"Minimizing distance squared between (c, c²) and (0, 5) yields D'(k) = 1 + 2(k - c).": "concept",
+"Problem setup: Pole heights 16m, 22m; road length 20m; find point minimizing distance sum.": "photo:power poles",
+"For distance sum square S(x), S'(x) = 4x - 40; S'(x) = 0 gives x = 10.": "concept",
+"S''(10) = 4 > 0 confirms x = 10 is the point of local minima.": "extrema",
+"In Example 26, S'(x) = 0 results in the critical point x = r/2.": "concept",
+"For f(x) = 2x³ – 15x² + 36x + 1, f′(x) = 0 gives x = 2, 3.": "concept",
+"Evaluating f(x) at endpoints and critical points: f(1)=24, f(2)=29, f(3)=28, f(5)=56.": "concept",
+"For f(x) = 12x^(4/3) – 6x^(1/3), the derivative f′(x) = 0 gives x = 1/8.": "extrema",
+"For f(x) = (x-1)⁴(x+1)³, the derivative is f′(x) = 2(x – 1)(2x² + 2x + 3).": "concept",
+"Largest inscribed cone volume is exactly 8/27 of the sphere's total volume.": "photo:cone in sphere",
+"Max volume cone with fixed surface area has semi-vertical angle α = sin⁻¹(1/3).": "photo:conical funnel",
+"The function (x² – x + 1) / (x² + x + 1) has minimum value 1/3.": "fplot",
+"The maximum value of [x(x – 1) + 1]^(1/3) on [0, 1] is 1.": "fplot",
+"The distance between optimal point P and point Q is 32/3 metres.": "concept",
+"Water is poured into a tank at a constant rate dV/dt = 5 m³/h.": "rates",
+"At depth h = 4 m, the water level rises at 35/88 m/h.": "concept",
+"A 2m man walks at 5 km/h away from a 6m lamp post.": "photo:man walking shadow",
+"In shadow geometry, AB is the 6m lamp post and MN is 2m man.": "graph",
+"Variables: AM is distance from post l, MS is shadow length s.": "concept",
+"Similar triangles MSN and ASB yield the relationship AS = 3s.": "concept",
+"From similarity, l + s = 3s, leading to the relation l = 2s.": "concept",
+"Since l = 2s, the shadow length increases at rate ds/dt = 5/2 km/h.": "concept",
+"The derivative of f(x) = 3x⁴/10 - 4x³/5 - 3x² + 36x/5 + 11 is 6(x-1)(x+2)(x-3)/5.": "extrema",
+"A circular disc radius increases at 0.05 cm/s due to thermal expansion.": "concept",
+"When radius is 3.2 cm, the disc area increases at 0.320π cm²/s.": "concept",
+"Maximum profit is achieved when exactly 240 items are sold by the manufacturer.": "extrema",
+"Isosceles triangle with fixed base b and decreasing sides has specific area decrease rate.": "concept",
+"Altitude of the maximum volume cone inscribed in radius r sphere is 4r/3.": "photo:cone in sphere",
+"Parametric rate formula: dy/dx = (dy/dt) / (dx/dt) where dx/dt ≠ 0.": "concept",
+"f(x) = x³ – 3x² + 4x increases on R as f'(x) = 3(x – 1)² + 1 > 0.": "fplot",
+"For f(x) = 4x³ – 6x² – 72x + 30, f'(x) = 0 at x = -2, 3.": "concept",
+"Function f(x) = 4x³ – 6x² – 72x + 30 increases on (-∞, -2) and (3, ∞).": "numline",
+"For f(x) = sin 3x on [0, π/2], f'(x) = 0 at x = π/6, π/2.": "trigplot",
+"f(x) = sin 3x increases on [0, π/6] and decreases on [π/6, π/2].": "trigplot",
+"The equation f'(x) = 0 for x - sin x yields x = π/4, 5π/4.": "concept",
+"sin x increases in (0, π/2) and decreases in (π/2, π).": "trigplot",
+"y = log(1+x) - 2x/(2+x) and f(x) = log sin x increase on domains.": "fplot",
+"Function f(x) = log sin x is decreasing on the interval (π/2, π).": "fplot",
+"f(x) = x³ - 3x² + 3x - 100 is increasing on the entire set R.": "fplot",
+"The interval where the function y = x² e⁻ˣ is increasing is (0, 2).": "fplot",
+"Derivatives are used to calculate equations of tangent and normal to curves.": "concept",
+"Calculus allows finding the approximate value of various mathematical quantities.": "concept",
+"If dV/dt = 9 cm³/s and x = 10 cm, dS/dt = 3.6 cm²/s.": "rates",
+"If dr/dt = 4 cm/s and r = 10 cm, dA/dt = 80π cm²/s.": "rates",
+"If dx/dt = -3 and dy/dt = 2, perimeter change dP/dt = -2 cm/min.": "rates",
+"At x=10, y=6, dx/dt=-3, dy/dt=2, area change dA/dt = 2 cm²/min.": "rates",
+"Marginal cost C'(x) for C(x) = 0.005x³ – 0.02x² + 30x + 5000 is ₹ 30.02.": "graph",
+"Marginal revenue R'(x) for R(x) = 3x² + 36x + 5 at x=5 is ₹ 66.": "concept",
+"A 5m ladder leans against a wall with its foot 4m away.": "concept",
+"A particle moves along a path defined by the curve 6y = x³ + 2.": "fplot",
+"Find curve points where y-coordinate changes 8 times as fast as x-coordinate.": "concept",
+"The radius of an air bubble increases at a rate of 1/2 cm/s.": "photo:air bubble",
+"Calculate air bubble volume increase rate when the radius reaches 1 cm.": "rates",
+"A balloon described in the textbook always maintains a spherical shape.": "photo:spherical balloon",
+"The variable diameter of the spherical balloon is expressed as 3/2(2x + 1).": "concept"
+}
+}

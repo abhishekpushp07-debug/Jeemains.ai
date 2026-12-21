@@ -1,0 +1,277 @@
+// Phase 94b/94c: one Match round's life on the REAL rules 2.0.0 engine. Start a server round (POST /sessions with
+// rules_version 2.0.0: the server's rotation picks the deck and returns its sets as the round content) or, with no
+// server, an offline practice round from the cached pack with a local deck pick (never submitted, no level change).
+// Every entry (U/D/L/R swipes - no-ops included - Z undo, H hint) goes through engine `step` with the running-time delta
+// since the previous entry (>= 80 ms: a faster entry is held until it is due); a 250 ms `tick` fires due time-outs.
+// The log (moves, ms, tail_ms, timeouts) is exactly what was passed to the engine; finish submits it and shows the
+// server-verified score, stars, best and next level (saved via levels.ts).
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { useAccount } from "@/src/account/AccountProvider";
+import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, type Round, type RoundConfig, type RoundEvent, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
+import { finishRound2, loadCatalog, loadPack, startRound2, acceptsChapterIds, ApiError, type Best } from "@/src/match/state/api";
+import { getLevel, setLevel } from "@/src/match/state/levels";
+import { localDeck, type RoundOutcome, type Status, type StatusKind, statusOf, useAppActive, useRunClock } from "@/src/match/state/round";
+
+export type Toast = { key: number; kind: "trap" | "rescue"; title: string; lines: string[] };
+export type Learned = { set: string; anchor: string; facts: string[]; why: string; cards: string[] };
+export type Result = { summary: Summary; practice: boolean; error?: string; levels: { chapter: string; from: number; to: number }[]; round: RoundOutcome };
+export type Fx = { events: Event[]; prev: Session; seq: number };
+type Phase = "loading" | "playing" | "finishing" | "results" | "error";
+type G = { content: SetDef[]; byId: Map<string, SetDef>; config: RoundConfig; sid: string | null; moves: string; ms: number[]; timeouts: number[]; lastE: number; played: string[]; pack?: SetDef[] }; // pack: dev only (the Force-trap search)
+const LETTER: Record<Dir, Entry> = { up: "U", down: "D", left: "L", right: "R" };
+const engineEvents = (ev: RoundEvent[]) => ev.filter((e) => e.t !== "timeout" && e.t !== "undo" && e.t !== "hint" && e.t !== "round") as Event[];
+
+export function useMatchGame(chapterIds: string[], level: number, hold = false) {
+  const { token, guestId } = useAccount();
+  const whoRef = useRef({ token, guestId }); whoRef.current = { token, guestId };
+  const [idReady, setIdReady] = useState(!!(token || guestId)); // wait for the app's identity (a guest id arrives a moment after launch), at most 3 s
+  useEffect(() => { if (token || guestId) { setIdReady(true); return; } const t = setTimeout(() => setIdReady(true), 3000); return () => clearTimeout(t); }, [token, guestId]);
+  const run = useRef(0);
+  const [phase, setPhase] = useState<Phase>("loading");
+  const [err, setErr] = useState("");
+  const [r, setR] = useState<Round | null>(null);
+  const rRef = useRef<Round | null>(null); // the latest round (ticks land here first; state follows when something shows)
+  const [fx, setFx] = useState<Fx | null>(null);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const [learned, setLearned] = useState<Learned[]>([]);
+  const learnedAt = useRef(0); // the learned strip's length before the last entry (an undo rolls it back)
+  const [result, setResult] = useState<Result | null>(null);
+  const [practice, setPractice] = useState(false);
+  const [single, setSingle] = useState(false); // REQ-9435: several chosen, the first played
+  const [ceiling, setCeiling] = useState(100);
+  const [best, setBest] = useState<Best>(null);
+  const [hint, setHint] = useState<{ fact: number; anchor: number } | null>(null);
+  const [status, setStatus] = useState<Status>({ key: 0, kind: "start", title: "" });
+  const g = useRef<G | null>(null);
+  const seq = useRef(0), toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null), ended = useRef(false);
+  const key = chapterIds.join(",");
+  const dealRef = useRef<string[] | null>(null); // v5.1: the chapters the NEXT round deals from (a subject tab); null = all chosen
+  const active = useAppActive();
+  const running = phase === "playing" && !hold && active && !!r && !r.over;
+  const clock = useRunClock(running);
+  const say = useCallback((kind: StatusKind) => setStatus((x) => ({ key: x.key + 1, kind, title: "" })), []);
+  const put = useCallback((nr: Round, force: boolean) => { // state only when something visible changed (not on every tick)
+    const old = rRef.current; rRef.current = nr;
+    if (force || !old || old.session !== nr.session || Math.ceil((old.limitMs - old.elapsedMs) / 1000) !== Math.ceil((nr.limitMs - nr.elapsedMs) / 1000) || old.over !== nr.over) setR(nr);
+  }, []);
+
+  const show = useCallback((t: Toast) => {
+    setToast(t);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), t.kind === "trap" ? 3000 : 2600); // REQ-9428: >= 2.5 s
+  }, []);
+
+  const begin = useCallback(async (lv: number) => {
+    const me = ++run.current, stale = () => me !== run.current; // a newer start wins; an older one never lands
+    setPhase("loading"); setErr(""); setR(null); rRef.current = null; setFx(null); setLearned([]); setResult(null); setToast(null); setHint(null); ended.current = false;
+    setStatus({ key: 0, kind: "start", title: "" });
+    const ids = dealRef.current?.length ? dealRef.current : key.split(",").filter(Boolean); // v5.1: a subject tab can narrow the next deal
+    const [many, cat] = await Promise.all([ids.length > 1 ? acceptsChapterIds() : Promise.resolve(false), loadCatalog()]);
+    const play = many ? ids : ids.slice(0, 1);
+    setSingle(ids.length > 1 && !many);
+    let config: RoundConfig, sid: string | null = null, content: SetDef[] = [], b: Best = null;
+    try {
+      const st = await startRound2(whoRef.current, play, lv, many);
+      if (stale()) return;
+      config = st.config; sid = st.session_id; content = st.sets; b = st.best;
+    } catch (e) {
+      if (stale()) return;
+      const status = (e as ApiError).status;
+      if (status && status < 500 && status !== 401) { setErr("This chapter can't be played yet."); setPhase("error"); return; }
+      const pks = await Promise.all(play.map((c) => loadPack(c))); // REQ-9422: no server -> practice from the cached pack
+      if (stale()) return;
+      if (pks.some((p) => !p)) { setErr("You're offline and this chapter isn't saved on this phone yet."); setPhase("error"); return; }
+      content = pks.flatMap((p) => p!.sets);
+      const seed = (Math.random() * 4294967296) >>> 0;
+      config = makeRoundConfig({ seed, level: lv, chapter_id: play[0], deck_set_ids: localDeck(content, lv, seed), round_no: 0, content_hash: pks[0]!.version });
+    }
+    const deck = deckContent(config, content);
+    g.current = { content: deck, byId: new Map(content.map((x) => [x.set_id, x])), config, sid, moves: "", ms: [], timeouts: [], lastE: 0, played: play };
+    setCeiling(Math.min(...play.map((c) => cat?.[c]?.content_ceiling ?? 100)));
+    if (__DEV__) void loadPack(play[0]).then((pk) => { if (g.current && pk) g.current.pack = pk.sets; });
+    setPractice(!sid); setBest(b);
+    const st = startRound(config, content);
+    seq.current += 1;
+    setFx({ events: engineEvents(st.events), prev: st.round.session, seq: seq.current });
+    clock.reset(); put(st.round, true);
+    setPhase("playing");
+  }, [key, clock, put]);
+
+  useEffect(() => { if (idReady) void begin(level); }, [begin, level, idReady]);
+
+  /** End of round (cleared, out of lives, or quit): close the clock, submit the exact log, show the verified result. */
+  const end = useCallback(async (quit: boolean) => {
+    const cur = g.current, r0 = rRef.current;
+    if (!cur || !r0 || ended.current) return;
+    ended.current = true;
+    let fin = r0;
+    if (!r0.over) { const f = finishRound(r0, Math.max(0, clock.now() - r0.elapsedMs)); fin = f.round; f.events.forEach((e) => { if (e.t === "timeout") cur.timeouts.push(cur.moves.length); }); }
+    put(fin, true);
+    setPhase("finishing");
+    const log = { rules_version: cur.config.rules_version, config: cur.config, moves: cur.moves, ms: cur.ms, tail_ms: Math.max(0, fin.elapsedMs - cur.lastE), timeouts: cur.timeouts };
+    const sum = summary(fin.session, cur.content);
+    const client = { score: fin.score, stars: fin.stars };
+    const leftS = Math.floor(Math.max(0, fin.limitMs - fin.elapsedMs) / 1000), lost = fin.lives0 - fin.session.lives;
+    let out: RoundOutcome = { outcome: fin.over === "cleared" ? "cleared" : "failed", stars: fin.stars, score: fin.score, timeBonus: fin.timeBonus, best: Math.max(best?.score ?? 0, fin.score), nextLevel: cur.config.level, livesLost: lost, leftS, verified: false, client };
+    const levels: Result["levels"] = [];
+    if (cur.sid) {
+      try {
+        const v = await finishRound2(whoRef.current, cur.sid, log);
+        out = { ...out, outcome: v.cleared ? "cleared" : "failed", stars: v.stars as RoundOutcome["stars"], score: v.score, timeBonus: v.time_bonus, best: v.best?.score ?? Math.max(best?.score ?? 0, v.score), nextLevel: v.next_level, verified: v.verified };
+        if (!quit) for (const ch of cur.played) { levels.push({ chapter: ch, from: (await getLevel(ch)) ?? cur.config.level, to: v.next_level }); await setLevel(ch, v.next_level); }
+      } catch (e) { out = { ...out, error: e instanceof ApiError ? `Not verified (${e.code})` : "Couldn't reach the server to verify this round." }; }
+    }
+    if (quit) return;
+    setResult({ summary: sum, practice: !cur.sid, error: out.error, levels, round: out });
+    setPhase("results");
+  }, [clock, put, best]);
+
+  /** One entry through the engine with its running-time delta; returns false if it must wait (delta < 80 ms). */
+  const queued = useRef<Entry | null>(null), qTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const apply = useCallback((entry: Entry, quiet = false): boolean => {
+    const cur = g.current, r0 = rRef.current;
+    if (!cur || !r0 || r0.over || ended.current) return true;
+    const n = clock.now(), delta = n - cur.lastE;
+    if (delta < MIN_DELTA_MS) return false;
+    const res = step(r0, entry, n - r0.elapsedMs, cur.content);
+    res.events.forEach((e) => { if (e.t === "timeout") cur.timeouts.push(cur.moves.length); }); // fired BEFORE this entry
+    cur.moves += entry; cur.ms.push(delta); cur.lastE = n;
+    const ev = engineEvents(res.events);
+    if (!quiet) {
+      if (res.events.some((e) => e.t === "timeout")) say("time");
+      const u = res.events.find((e) => e.t === "undo"), h = res.events.find((e) => e.t === "hint");
+      if (u?.t === "undo" && u.ok) { setLearned((l) => l.slice(0, learnedAt.current)); setFx(null); say("undo"); }
+      else if (h?.t === "hint") { if (h.ok && h.fact !== undefined && h.anchor !== undefined) { setHint({ fact: h.fact, anchor: h.anchor }); say("hint"); } }
+      else if (ev.length && ev[0].t !== "noop") say(statusOf(ev));
+      if (entry !== "Z" && entry !== "H" && ev[0]?.t !== "noop") learnedAt.current = learned.length;
+      for (const e of ev) {
+        if (e.t === "complete") setLearned((l) => [...l, learnedOf(cur.byId, e.set, res.round.session)]);
+        else if (e.t === "merge" && hint && e.fact === hint.fact) setHint(null);
+        else if (e.t === "trap") {
+          const f = cur.byId.get(e.set)?.fact_pool.find((x) => x.fact_id === e.factId);
+          show({ key: ++seq.current, kind: "trap", title: `"${f?.text ?? ""}" isn't ${cur.byId.get(e.trapSet)?.anchor.text ?? "that anchor"}`, lines: trapLines(e.correction, cur.byId.get(e.set)?.anchor.text ?? "") });
+        } else if (e.t === "rescue") {
+          show({ key: ++seq.current, kind: "rescue", title: `Board stuck · −1 life (${e.lives} left)`, lines: e.sets.slice(0, 3).map((id) => `${cur.byId.get(id)?.anchor.text ?? ""} ← ${(res.round.session.facts[id] ?? []).map((f) => cur.byId.get(id)?.fact_pool.find((x) => x.fact_id === f)?.text ?? "").join(" · ")}`) });
+        }
+      }
+      if (ev.length && ev[0].t !== "noop") { seq.current += 1; setFx({ events: ev, prev: r0.session, seq: seq.current }); }
+    }
+    put(res.round, true);
+    if (res.round.over) void end(false);
+    return true;
+  }, [clock, put, say, show, end, learned.length, hint]);
+  const applyRef = useRef(apply);
+  useEffect(() => { applyRef.current = apply; }, [apply]);
+  const enter = useCallback((entry: Entry) => { // hold an early entry until its delta reaches 80 ms (at most 1 queued)
+    if (phase !== "playing") return;
+    if (apply(entry)) return;
+    queued.current = entry;
+    if (qTimer.current) return;
+    const retry = () => { qTimer.current = null; const q = queued.current; if (!q) return; if (applyRef.current(q)) queued.current = null; else qTimer.current = setTimeout(retry, 20); };
+    qTimer.current = setTimeout(retry, 20);
+  }, [apply, phase]);
+  useEffect(() => () => { if (qTimer.current) clearTimeout(qTimer.current); }, []);
+
+  useEffect(() => { // the 250 ms clock: due time-outs fire (-1 life, +15 s each; 0 lives ends the round)
+    if (!running) return;
+    const id = setInterval(() => {
+      const cur = g.current, r0 = rRef.current;
+      if (!cur || !r0 || r0.over) return;
+      const d = clock.now() - r0.elapsedMs;
+      if (d <= 0) return;
+      const res = tick(r0, d);
+      res.events.forEach((e) => { if (e.t === "timeout") cur.timeouts.push(cur.moves.length); });
+      if (res.events.some((e) => e.t === "timeout")) say("time");
+      put(res.round, res.events.length > 0);
+      if (res.round.over) void end(false);
+    }, 250);
+    return () => clearInterval(id);
+  }, [running, clock, put, say, end]);
+
+  const swipe = useCallback((d: Dir) => enter(LETTER[d]), [enter]);
+  useEffect(() => { enterRef.current = enter; }, [enter]);
+  const undo = useCallback(() => { const x = rRef.current; if (!x || !x.undoLeft || !x.undoable || !x.prev) return false; enter("Z"); return true; }, [enter]);
+  const useHint = useCallback(() => { const x = rRef.current; if (!x || !x.hintLeft) return false; enter("H"); return true; }, [enter]);
+  useEffect(() => { if (!hint) return; const t = setTimeout(() => setHint(null), 6000); return () => clearTimeout(t); }, [hint]);
+  const quit = useCallback(async () => { await end(true); }, [end]);
+
+  /** DEV ONLY (exposed by the play screen when dev routes are on, never in production): n seeded-random swipes through
+   *  the normal entry path in REAL time, 85 ms apart (the server checks the round clock against the wall clock). */
+  const autoT = useRef<ReturnType<typeof setTimeout> | null>(null), enterRef = useRef<(e: Entry) => void>(() => {});
+  const auto = useCallback((n: number) => {
+    if (!__DEV__) return;
+    let x = (Math.random() * 4294967296) >>> 0, i = 0;
+    const go = () => { if (i++ >= n || !rRef.current || rRef.current.over || ended.current) return; x = (Math.imul(x, 1664525) + 1013904223) >>> 0; enterRef.current((["U", "L", "D", "R"] as const)[x >>> 30]); autoT.current = setTimeout(go, 85); };
+    if (autoT.current) clearTimeout(autoT.current);
+    go();
+  }, []);
+  /** DEV ONLY: run the clock to the next time-out now (adds the missing round time). The log stays self-consistent, but
+   *  its clock then runs ahead of the wall clock, so the server rejects it (bad_timer) - the tampered-timer test seam. */
+  const devTimeout = useCallback(() => {
+    if (!__DEV__) return;
+    const x = rRef.current; if (!x || x.over) return;
+    clock.add(Math.max(0, x.limitMs - clock.now()) + 1);
+  }, [clock]);
+  /** DEV ONLY (Metro folds it away in production): a practice round seeded just before a trap (searched on rounds of this
+   *  pack's own deck picks), then the trap entry through the normal path so the trap toast shows. */
+  const pendTrap = useRef<Entry | null>(null);
+  const forceTrap = useCallback((): boolean => {
+    if (__DEV__) {
+      const cur = g.current;
+      if (!cur) return false;
+      const all = cur.pack ?? [...cur.byId.values()];
+      const groups = new Map<string, string[]>(); // look-alike sets (a trap needs a fact next to its look-alike anchor)
+      all.forEach((x) => { if (x.lookalike_key) groups.set(x.lookalike_key, [...(groups.get(x.lookalike_key) ?? []), x.set_id]); });
+      const pairs = [...groups.values()].filter((v) => v.length > 1);
+      for (const lv of [45, 60, 30]) for (let seed = 1; seed <= 30; seed++) {
+        const pair = pairs.length ? pairs[seed % pairs.length].slice(0, 2) : [];
+        const deck = [...pair, ...localDeck(all.filter((x) => !pair.includes(x.set_id)), lv, seed)].slice(0, Math.max(pair.length, capFor(lv)));
+        const config = makeRoundConfig({ seed, level: lv, chapter_id: cur.config.chapter_id, deck_set_ids: deck, round_no: 0 });
+        const content = deckContent(config, all);
+        let rr = startRound(config, all).round, y = seed;
+        const es: Entry[] = [];
+        for (let i = 0; i < 220 && !rr.over; i++) {
+          y = (Math.imul(y, 1664525) + 1013904223) >>> 0;
+          const e = (["U", "L", "D", "R"] as const)[y >>> 30], res = step(rr, e, 100, content);
+          if (res.events.some((v) => v.t === "trap")) {
+            let s0 = startRound(config, all).round;
+            for (const p of es) s0 = step(s0, p, 100, content).round;
+            g.current = { ...cur, byId: new Map(all.map((v) => [v.set_id, v])), content, config, sid: null, moves: es.join(""), ms: es.map(() => 100), timeouts: [], lastE: 100 * es.length };
+            clock.reset(); clock.add(100 * es.length);
+            pendTrap.current = e; ended.current = false;
+            setPractice(true); setLearned([]); setResult(null); setToast(null); setFx(null); put(s0, true); setPhase("playing");
+            return true;
+          }
+          es.push(e); rr = res.round;
+        }
+      }
+    }
+    return false;
+  }, [clock, put]);
+  useEffect(() => { if (__DEV__ && pendTrap.current && r && phase === "playing") { const e = pendTrap.current; pendTrap.current = null; enter(e); } }, [r, phase, enter]);
+
+  const x = r;
+  const round = {
+    baseMs: x?.baseMs ?? 0, limitMs: x?.limitMs ?? 0, leftMs: x ? Math.max(0, x.limitMs - x.elapsedMs) : 0, running, timeouts: x?.timeouts ?? 0, lives: x?.session.lives ?? 5,
+    undoLeft: x?.undoLeft ?? 0, canUndo: !!x && x.undoLeft === 1 && x.undoable && !!x.prev && running, hintLeft: x?.hintLeft ?? 0, hint,
+    tiles: { total: x?.tilesTotal ?? 0, left: x?.tilesLeft ?? 0, cleared: x?.over === "cleared" }, score: x?.score ?? 0,
+    best: Math.max(best?.score ?? 0, 0), status, outcome: result?.round ?? null, source: practice ? "practice" : "server",
+  };
+  return { phase, err, s: x?.session ?? null, fx, toast, learned, result, practice, single, ceiling, game: g, swipe, auto, forceTrap, quit, again: begin, setDeal: (ids: string[] | null) => { dealRef.current = ids; }, dismissToast: () => setToast(null), round, undo, hint: useHint, devTimeout };
+}
+
+function learnedOf(byId: Map<string, SetDef>, set: string, s: Session): Learned {
+  const d0 = byId.get(set);
+  return { set, anchor: d0?.anchor.text ?? "", facts: (s.facts[set] ?? []).map((f) => d0?.fact_pool.find((x) => x.fact_id === f)?.text ?? ""),
+    why: d0?.learned_line || d0?.anchor.why || "", cards: (d0 as { source_card_ids?: string[] } | undefined)?.source_card_ids ?? [] };
+}
+
+const norm = (x: string) => x.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+/** v2 (trap toast): the correction once; "It belongs to ..." only when the correction doesn't already name the right anchor. */
+export function trapLines(correction: string, right: string): string[] {
+  const c = (correction ?? "").trim();
+  if (!c) return right ? [`It belongs to ${right}.`] : [];
+  if (!right || /\bbelongs?\b/i.test(c) || norm(c).includes(norm(right))) return [c];
+  return [c, `It belongs to ${right}.`];
+}

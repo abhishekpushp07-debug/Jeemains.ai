@@ -1,0 +1,185 @@
+{
+"specs": {
+"Stock notation: Aurous chloride is written as Au(I)Cl and auric chloride as Au(III)Cl3.": {
+"family": "oxnum",
+"formula": "AuCl₃",
+"charge": 0,
+"caption": "Oxidation Numbers in Auric Chloride (AuCl3)"
+},
+"Stock notation: Stannous chloride is Sn(II)Cl2 and stannic chloride is Sn(IV)Cl4.": {
+"family": "oxnum",
+"formula": "SnCl₄",
+"charge": 0,
+"caption": "Oxidation Numbers in Stannic Chloride (SnCl4)"
+},
+"In the compound HAuCl4, the oxidation number of gold (Au) is 3.": {
+"family": "oxnum",
+"formula": "HAuCl₄",
+"charge": 0,
+"caption": "Oxidation State of Gold in Chloroauric Acid"
+},
+"In ferric oxide (Fe2O3), iron (Fe) has an oxidation number of 3.": {
+"family": "oxnum",
+"formula": "Fe₂O₃",
+"charge": 0,
+"caption": "Oxidation Numbers in Ferric Oxide (Fe2O3)"
+},
+"In manganous oxide (MnO), manganese (Mn) has an oxidation number of 2.": {
+"family": "oxnum",
+"formula": "MnO",
+"charge": 0,
+"caption": "Oxidation Numbers in Manganous Oxide (MnO)"
+},
+"Ionic displacement of iodide by chlorine: Cl2 (g) + 2I– (aq) → 2Cl– (aq) + I2 (s).": {
+"family": "halfrxn",
+"ox": [
+"2I⁻",
+"I₂",
+2
+],
+"red": [
+"Cl₂",
+"2Cl⁻",
+2
+],
+"caption": "Half-Reactions: Displacement of Iodide by Chlorine"
+},
+"In the dioxygen cation species O2+, the oxidation state of oxygen is +1/2.": {
+"family": "oxnum",
+"formula": "O₂⁺",
+"charge": 1,
+"caption": "Oxidation State of Oxygen in Dioxygen Cation"
+},
+"In the superoxide species O2–, the oxidation state of oxygen is –1/2.": {
+"family": "oxnum",
+"formula": "O₂⁻",
+"charge": -1,
+"caption": "Oxidation State of Oxygen in Superoxide Ion"
+},
+"In lead dioxide (PbO2), lead is present in the +4 oxidation state.": {
+"family": "oxnum",
+"formula": "PbO₂",
+"charge": 0,
+"caption": "Oxidation State of Lead in Lead Dioxide (PbO2)"
+},
+"The stable oxidation state of lead in lead monoxide (PbO) is +2.": {
+"family": "oxnum",
+"formula": "PbO",
+"charge": 0,
+"caption": "Oxidation State of Lead in Lead Monoxide (PbO)"
+},
+"In the K2Cr2O7-Na2SO3 reaction, chromium's oxidation state changes from +6 to +3.": {
+"family": "oxnum",
+"formula": "Cr₂O₇²⁻",
+"charge": -2,
+"caption": "Oxidation State of Chromium in Dichromate Ion"
+},
+"Balanced K2Cr2O7 and Na2SO3 in acid requires 8H+ (left) and 4H2O (right).": {
+"family": "halfrxn",
+"ox": [
+"SO₃²⁻",
+"SO₄²⁻",
+2
+],
+"red": [
+"Cr₂O₇²⁻",
+"2Cr³⁺",
+6
+],
+"caption": "Half-Reactions for Dichromate and Sulphite"
+},
+"Step 6: Add two half-reactions to obtain the overall reaction and cancel electrons.": {
+"family": "halfrxn",
+"ox": [
+"Zn",
+"Zn²⁺",
+2
+],
+"red": [
+"Cu²⁺",
+"Cu",
+2
+],
+"caption": "Combining Half-Reactions and Cancelling Electrons"
+}
+},
+"report": {
+"template_planned": 33,
+"spec_written": 30,
+"code_ok": 22,
+"judged_ok": 13,
+"ideas": 49,
+"template_coverage_after": 0.265
+},
+"why": {
+"Disproportionation of phosphorus in alkali: P4(s) + 3OH–(aq)+ 3H2O(l) → PH3(g) + 3H2PO2 – (aq).": "Shows H2PO2 oxidation state, not phosphorus disproportionation in alkali.",
+"Disproportionation of sulfur in alkali: S8(s) + 12 OH– (aq) → 4S2– (aq) + 2S2O3 2–(aq) + 6H2O(l).": "Shows S2O3 2- oxidation state, not sulfur disproportionation in alkali.",
+"Reaction of fluorine with alkali: 2 F2(g) + 2OH–(aq) → 2 F–(aq) + OF2(g) + H2O(l).": "Shows OF2 oxidation numbers, not fluorine reaction with alkali.",
+"Disproportionation of chlorite ion: 6 ClO2 – → 4ClO3 – + 2Cl–.": "Shows chlorite oxidation state, not chlorite ion disproportionation.",
+"Disproportionation of chlorate ion: 4ClO3 – → Cl– + 3 ClO4 –.": "Shows chlorate oxidation state, not chlorate ion disproportionation.",
+"In tetrathionate (S4O6 2–), the two extreme sulphurs are +5 and the middle sulphurs are 0.": "Shows average oxidation state +5/2 instead of +5 and 0.",
+"Reaction PbO2 + 4HCl → PbCl2 + Cl2 + 2H2O is a redox reaction.": "Shows PbCl2 oxidation calculation instead of the redox reaction."
+},
+"figplan": {
+"In the modified experiment, a copper strip is placed in copper sulphate solution to create a couple.": "concept",
+"Table 7.1: Fluorine gas reduction (F2 + 2e– → 2F–) has a standard potential E0 of 2.87 V.": "concept",
+"Table 7.1: Hydrogen peroxide reduction (H2O2 + 2H+ + 2e– → 2H2O) has E0 of 1.78 V.": "concept",
+"Table 7.1: Permanganate ion reduction (MnO4– + 8H+ + 5e– → Mn2+ + 4H2O) has E0 of 1.51 V.": "concept",
+"Table 7.1: Dichromate ion reduction (Cr2O7 2– + 14H+ + 6e– → 2Cr3+ + 7H2O) has E0 of 1.33 V.": "concept",
+"Table 7.1: Oxygen reduction in acidic medium (O2 + 4H+ + 4e– → 2H2O) has E0 of 1.23 V.": "concept",
+"Table 7.1: Nitrate ion reduction (NO3– + 4H+ + 3e– → NO + 2H2O) has E0 of 0.97 V.": "concept",
+"Table 7.1: Cuprous ion reduction to metallic copper (Cu+ + e– → Cu) has E0 of 0.52 V.": "eseries",
+"Table 7.1: Ferrous ion reduction to metallic iron (Fe2+ + 2e– → Fe) has E0 of -0.44 V.": "concept",
+"Table 7.1: Water reduction to hydrogen and hydroxide (2H2O + 2e– → H2 + 2OH–) has E0 of -0.83 V.": "concept",
+"Stock notation: Aurous chloride is written as Au(I)Cl and auric chloride as Au(III)Cl3.": "oxnum",
+"Stock notation: Stannous chloride is Sn(II)Cl2 and stannic chloride is Sn(IV)Cl4.": "oxnum",
+"In the compound HAuCl4, the oxidation number of gold (Au) is 3.": "oxnum",
+"In thallium(I) oxide (Tl2O), thallium (Tl) has an oxidation number of 1.": "oxnum",
+"In ferric oxide (Fe2O3), iron (Fe) has an oxidation number of 3.": "oxnum",
+"In manganous oxide (MnO), manganese (Mn) has an oxidation number of 2.": "oxnum",
+"In manganese dioxide (MnO2), manganese (Mn) has an oxidation number of 4.": "oxnum",
+"A reducing agent (reductant) is a reagent which lowers the oxidation number of an element.": "concept",
+"The reaction 2H2O + 2F2 → 4HF + O2 shows water being oxidized by fluorine.": "concept",
+"Chlorine gas reacts with potassium iodide: Cl2 (g) + 2KI (aq) → 2 KCl (aq) + I2 (s).": "concept",
+"Ionic displacement of iodide by chlorine: Cl2 (g) + 2I– (aq) → 2Cl– (aq) + I2 (s).": "halfrxn",
+"Disproportionation of phosphorus in alkali: P4(s) + 3OH–(aq)+ 3H2O(l) → PH3(g) + 3H2PO2 – (aq).": "concept",
+"Disproportionation of sulfur in alkali: S8(s) + 12 OH– (aq) → 4S2– (aq) + 2S2O3 2–(aq) + 6H2O(l).": "concept",
+"Reaction of fluorine with alkali: 2 F2(g) + 2OH–(aq) → 2 F–(aq) + OF2(g) + H2O(l).": "concept",
+"Disproportionation of hypochlorite: 3ClO– → 2Cl– + ClO3 –.": "oxnum",
+"Disproportionation of chlorite ion: 6 ClO2 – → 4ClO3 – + 2Cl–.": "concept",
+"Disproportionation of chlorate ion: 4ClO3 – → Cl– + 3 ClO4 –.": "concept",
+"In tetrathionate (S4O6 2–), the two extreme sulphurs are +5 and the middle sulphurs are 0.": "concept",
+"Structure of carbon suboxide (C3O2) is O = C = C* = C = O.": "photo:C3O2 structure",
+"In the dioxygen cation species O2+, the oxidation state of oxygen is +1/2.": "oxnum",
+"In the superoxide species O2–, the oxidation state of oxygen is –1/2.": "oxnum",
+"Hydrogen displacement from water by a hydride ion into dihydrogen gas is a redox reaction.": "concept",
+"Pb3O4 is a stoichiometric mixture containing 2 mol of PbO and 1 mol of PbO2.": "photo:Pb3O4 powder",
+"In lead dioxide (PbO2), lead is present in the +4 oxidation state.": "oxnum",
+"The stable oxidation state of lead in lead monoxide (PbO) is +2.": "oxnum",
+"PbO2 acts as an oxidant, oxidising chloride ions (Cl–) from HCl into chlorine gas.": "concept",
+"Lead monoxide (PbO) is a basic oxide and does not act as an oxidant.": "concept",
+"Reaction 2PbO + 4HCl → 2PbCl2 + 2H2O is a non-redox acid-base reaction.": "concept",
+"Reaction PbO2 + 4HCl → PbCl2 + Cl2 + 2H2O is a redox reaction.": "concept",
+"PbO2 is passive against HNO3 because HNO3 is itself a strong oxidising agent.": "concept",
+"The reaction between PbO and HNO3 is 2PbO + 4HNO3 → 2Pb(NO3)2 + 2H2O.": "concept",
+"Redox equations are balanced using the Oxidation Number Method or the Half Reaction Method.": "concept",
+"Oxidation Number Method Step 5: Equalize hydrogen atoms by adding water (H2O) molecules.": "concept",
+"In K2Cr2O7 reacting with Na2SO3, dichromate ion is the oxidant and sulphite is the reductant.": "concept",
+"In the K2Cr2O7-Na2SO3 reaction, chromium's oxidation state changes from +6 to +3.": "oxnum",
+"In the K2Cr2O7-Na2SO3 reaction, sulfur's oxidation state changes from +4 to +6.": "oxnum",
+"Balanced K2Cr2O7 and Na2SO3 in acid requires 8H+ (left) and 4H2O (right).": "halfrxn",
+"Permanganate reacts with bromide in basic medium to produce MnO2 and bromate (BrO3–).": "concept",
+"In basic medium MnO4– + Br–, permanganate is the oxidant and bromide is the reductant.": "concept",
+"Balanced MnO4–/Br– basic reaction requires 2OH– on the right and one H2O on left.": "halfrxn",
+"Step 6: Add two half-reactions to obtain the overall reaction and cancel electrons.": "halfrxn",
+"Step 7: Final verification that atoms and charges are balanced on both sides.": "concept",
+"Dichromate ions (Cr2O7 2-) oxidize Fe2+ ions to Fe3+ ions in acidic medium.": "concept",
+"During Fe2+ oxidation, Cr2O7 2- ions are reduced to Cr3+ ions.": "halfrxn",
+"In basic solution, MnO4- oxidizes iodide (I-) to iodine (I2) and MnO2.": "concept",
+"Equivalence point: where reductant and oxidant quantities match their specific mole stoichiometry.": "concept",
+"Titration determines reagent strength using an indicator sensitive to redox potential changes.": "concept",
+"MnO4- is a self-indicator because it is intensely colored and changes at the endpoint.": "photo:permanganate solution",
+"The titration end point is signaled by the appearance of the first lasting pink tinge.": "concept",
+"The pink tinge appears at MnO4- concentrations as low as 10^-6 mol dm^-3.": "concept"
+}
+}

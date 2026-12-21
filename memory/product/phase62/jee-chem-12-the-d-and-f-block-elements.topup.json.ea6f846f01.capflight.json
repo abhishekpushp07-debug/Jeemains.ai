@@ -1,0 +1,134 @@
+{
+"specs": {
+"The conversion of Fe²⁺ to Fe³⁺ involves a d⁶ to d⁵ electronic transition.": {
+"family": "boxes",
+"Z": 26,
+"caption": "Iron electronic configuration (Z=26) for d6 to d5 transition"
+},
+"Nickel (Ni): Density 8.9 g cm⁻³; Enthalpy of atomisation (ΔaH°) 430 kJ mol⁻¹.": {
+"family": "dtrend",
+"property": "atomisation",
+"highlight": [
+"Ni"
+],
+"caption": "Enthalpy of atomisation of Nickel in the 3d series"
+},
+"Ionization energies across the 3d transition series show only a slight, non-steep increase.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 20,
+"max": 31
+},
+"y": {
+"label": "IE1 (kJ/mol)",
+"min": 600,
+"max": 1000
+},
+"curves": [
+{
+"fn": "631 + 30.5*(x-21)",
+"label": "IE1 trend"
+}
+],
+"caption": "Slight increase of ionization energy across the 3d series"
+},
+"Manganese(II) (Mn²⁺) and Iron(III) (Fe³⁺) ions both possess a stable d⁵ configuration.": {
+"family": "boxes",
+"Z": 25,
+"caption": "Manganese (Z=25) showing stable d5 configuration"
+},
+"Stable species post-Mn include Fe II,III, Co II,III, Ni II, Cu I,II, and Zn II.": {
+"family": "ptable",
+"elements": [
+"Fe",
+"Co",
+"Ni",
+"Cu",
+"Zn"
+],
+"caption": "Stable transition elements following Manganese"
+}
+},
+"report": {
+"template_planned": 22,
+"spec_written": 22,
+"code_ok": 14,
+"judged_ok": 5,
+"ideas": 33,
+"template_coverage_after": 0.152
+},
+"why": {
+"The E° value for the Ce⁴⁺/Ce³⁺ redox couple is +1.74 V.": "Bar chart of redox potential is not a standard diagram here.",
+"Eu²⁺ is formed due to the extra stability of its half-filled f⁷ electronic configuration.": "Electron configuration diagram is incorrect for Europium f-orbitals.",
+"Manganese(VI) disproportionates in acidic solution: 3 MnO₄²⁻ + 4 H⁺ → 2 MnO₄⁻ + MnO₂ + 2H₂O.": "Shows oxidation number calculation, not the disproportionation reaction.",
+"In acidic medium, 2 moles of permanganate react with 5 moles of sulphide to yield sulphur.": "Shows general KMnO4 reactions, not specifically sulphide reaction.",
+"Copper (Cu) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "Copper is a d-block element, incorrectly highlighted in periodic table.",
+"Hafnium (Hf) metal crystallizes in an hcp structure (bcc at high temperatures).": "Hafnium is hcp crystal structure, not periodic table position",
+"Titanium commonly exhibits oxidation states of +2, +3, and +4 (most stable).": "Shows +4 oxidation state only, idea needs +2, +3, +4",
+"Metals have zero oxidation state in Ni(CO)₄ and Fe(CO)₅ due to pi-acceptor ligands.": "Calculates oxidation number as +2 instead of zero.",
+"Low Sc³⁺/Sc²⁺ E° reflects d⁰ stability; low Fe³⁺/Fe²⁺ E° reflects d⁵ stability.": "Shows neutral Sc configuration instead of Sc3+/Sc2+ redox/E°."
+},
+"figplan": {
+"The standard electrode potential (E°) for the Mn²⁺/Mn couple is approximately -1.2 V.": "graph",
+"The standard electrode potential (E°) for the Fe²⁺/Fe couple is approximately -0.4 V.": "graph",
+"Ti³⁺, V³⁺, Mn²⁺, Fe³⁺, and Co²⁺ ions are distinctively colored in aqueous solutions.": "photo:colored solutions",
+"The conversion of Fe²⁺ to Fe³⁺ involves a d⁶ to d⁵ electronic transition.": "boxes",
+"The magnetic moment of the low-spin complex K₄[Mn(CN)₆] is 2.2 BM.": "magmoment",
+"The magnetic moment of the high-spin complex [Fe(H₂O)₆]²⁺ is 5.3 BM.": "magmoment",
+"The magnetic moment of the high-spin complex K₂[MnCl₄] is 5.9 BM.": "magmoment",
+"5f electrons are more effectively shielded from nuclear charge than 4f electrons.": "concept",
+"The E° value for the Ce⁴⁺/Ce³⁺ redox couple is +1.74 V.": "concept",
+"Eu²⁺ is formed due to the extra stability of its half-filled f⁷ electronic configuration.": "concept",
+"Lutetium (Lu, 71): ground state 4f¹⁴ 5d¹ 6s²; Lu³⁺ ion is 4f¹⁴.": "dconfig",
+"Manganese(VI) disproportionates in acidic solution: 3 MnO₄²⁻ + 4 H⁺ → 2 MnO₄⁻ + MnO₂ + 2H₂O.": "concept",
+"Reaction with water: Mn₂O₇ yields HMnO₄; CrO₃ yields H₂CrO₄ and H₂Cr₂O₇.": "photo:acidic oxides",
+"Fusion reaction: 4 FeCr₂O₄ + 8 Na₂CO₃ + 7 O₂ → 8 Na₂CrO₄ + 2 Fe₂O₃ + 8 CO₂.": "concept",
+"In acidic medium, 2 moles of permanganate react with 5 moles of sulphide to yield sulphur.": "concept",
+"Ionic radii vs atomic number: Lanthanoid contraction affects radii of Ln³⁺, M⁴⁺, and M²⁺ ions.": "graph",
+"Copper (Cu) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "concept",
+"Niobium (Nb) metal crystallizes in a bcc (body-centred cubic) lattice structure.": "ptable",
+"Molybdenum (Mo) metal crystallizes in a bcc (body-centred cubic) lattice structure.": "ptable",
+"Technetium (Tc) metal crystallizes in an hcp (hexagonal close-packed) lattice structure.": "ptable",
+"Ruthenium (Ru) metal crystallizes in an hcp (hexagonal close-packed) lattice structure.": "ptable",
+"Rhodium (Rh) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "ptable",
+"Palladium (Pd) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "ptable",
+"Silver (Ag) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "ptable",
+"Lanthanum (La) metal crystallizes in an hcp (hexagonal close-packed) lattice structure.": "ptable",
+"Hafnium (Hf) metal crystallizes in an hcp structure (bcc at high temperatures).": "concept",
+"Tantalum (Ta) metal crystallizes in a bcc (body-centred cubic) lattice structure.": "ptable",
+"Tungsten (W) metal crystallizes in a bcc (body-centred cubic) lattice structure.": "ptable",
+"Rhenium (Re) metal crystallizes in an hcp (hexagonal close-packed) lattice structure.": "ptable",
+"Osmium (Os) metal crystallizes in an hcp (hexagonal close-packed) lattice structure.": "ptable",
+"Iridium (Ir) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "ptable",
+"Platinum (Pt) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "ptable",
+"Gold (Au) metal crystallizes in a ccp (cubic close-packed) lattice structure.": "ptable",
+"Titanium (Ti): Density 4.1 g cm⁻³; Enthalpy of atomisation (ΔaH°) 473 kJ mol⁻¹.": "dtrend",
+"Vanadium (V): Density 6.07 g cm⁻³; Enthalpy of atomisation (ΔaH°) 515 kJ mol⁻¹.": "dtrend",
+"Iron (Fe): Density 7.8 g cm⁻³; Enthalpy of atomisation (ΔaH°) 416 kJ mol⁻¹.": "dtrend",
+"Nickel (Ni): Density 8.9 g cm⁻³; Enthalpy of atomisation (ΔaH°) 430 kJ mol⁻¹.": "dtrend",
+"Copper (Cu): Density 8.9 g cm⁻³; Enthalpy of atomisation (ΔaH°) 339 kJ mol⁻¹.": "dtrend",
+"Zinc (Zn): Density 7.1 g cm⁻³; Enthalpy of atomisation (ΔaH°) 126 kJ mol⁻¹.": "dtrend",
+"Ionization energies across the 3d transition series show only a slight, non-steep increase.": "graph",
+"Manganese(II) (Mn²⁺) and Iron(III) (Fe³⁺) ions both possess a stable d⁵ configuration.": "boxes",
+"Titanium commonly exhibits oxidation states of +2, +3, and +4 (most stable).": "concept",
+"Stable species post-Mn include Fe II,III, Co II,III, Ni II, Cu I,II, and Zn II.": "ptable",
+"Transition oxidation states differ by unity; non-transition states normally differ by two units.": "concept",
+"In groups 4–10, heavier members of the d-block favor higher oxidation states.": "concept",
+"In Group 6, the higher states Mo(VI) and W(VI) are more stable than Cr(VI).": "concept",
+"Metals have zero oxidation state in Ni(CO)₄ and Fe(CO)₅ due to pi-acceptor ligands.": "concept",
+"Ti: ΔaH° 469, ΔiH₁° 656, ΔiH₂° 1309, ΔhydH° -1866, E° -1.63V.": "concept",
+"V: ΔaH° 515, ΔiH₁° 650, ΔiH₂° 1414, ΔhydH° -1895, E° -1.18V.": "concept",
+"Cr: ΔaH° 398, ΔiH₁° 653, ΔiH₂° 1592, ΔhydH° -1925, E° -0.90V.": "concept",
+"Mn: ΔaH° 279, ΔiH₁° 717, ΔiH₂° 1509, ΔhydH° -1862, E° -1.18V.": "concept",
+"Fe: ΔaH° 418, ΔiH₁° 762, ΔiH₂° 1561, ΔhydH° -1998, E° -0.44V.": "concept",
+"Co: ΔaH° 427, ΔiH₁° 758, ΔiH₂° 1644, ΔhydH° -2079, E° -0.28V.": "concept",
+"Ni: ΔaH° 431, ΔiH₁° 736, ΔiH₂° 1752, ΔhydH° -2121, E° -0.25V.": "concept",
+"Zn: ΔaH° 130, ΔiH₁° 906, ΔiH₂° 1734, ΔhydH° -2059, E° -0.76V.": "concept",
+"Low Sc³⁺/Sc²⁺ E° reflects d⁰ stability; low Fe³⁺/Fe²⁺ E° reflects d⁵ stability.": "concept",
+"The low E° (M³⁺/M²⁺) for Vanadium is due to the stable half-filled t₂g level.": "concept",
+"Highest oxidation numbers in 3d halides: TiX₄ (tetrahalides), VF₅ (pentafluoride), and CrF₆ (hexafluoride).": "concept",
+"The Manganese +7 state is stable as the oxohalide MnO₃F rather than a simple halide.": "concept",
+"Beyond Manganese, only FeX₃ and CoF₃ are known trihalides among 3d transition metals.": "concept"
+}
+}

@@ -1,0 +1,177 @@
+{
+ "changed": [
+  {
+   "set_id": "mf-wc-phy11-miasl-v3-013",
+   "tile": "mf-wc-phy11-miasl-v3-013.f2",
+   "from": "a = ainst = aavg if a is const",
+   "to": "a = a(inst) = aavg if a is const"
+  },
+  {
+   "set_id": "mf-wc-phy11-uam-v3-012",
+   "tile": "anchor",
+   "from": "θrad = θdeg × π/180",
+   "to": "θ(rad) = θ(deg) × π/180"
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-023",
+   "tile": "mf-wc-phy11-soparm-v3-023.f1",
+   "from": "τ = rperp × F",
+   "to": "τ = r(perp) × F"
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-023",
+   "tile": "mf-wc-phy11-soparm-v3-023.f2",
+   "from": "l = p × rperp",
+   "to": "l = p × r(perp)"
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-049",
+   "tile": "anchor",
+   "from": "W = ΔKrot",
+   "to": "W = ΔK(rot)"
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-063",
+   "tile": "anchor",
+   "from": "Σ F⃗int = 0",
+   "to": "Σ F⃗(int) = 0"
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-044",
+   "tile": "anchor",
+   "from": "ftrans = 3",
+   "to": "f(trans) = 3"
+  },
+  {
+   "set_id": "mf-wc-phy11-kt-v3-048",
+   "tile": "anchor",
+   "from": "εvib = kB T",
+   "to": "ε(vib) = kB T"
+  },
+  {
+   "set_id": "mf-wc-phy12-ei-v3-023",
+   "tile": "mf-wc-phy12-ei-v3-023.f1",
+   "from": "Fmag = qvB if v ⊥ B",
+   "to": "F(mag) = qvB if v ⊥ B"
+  },
+  {
+   "set_id": "mf-wc-phy12-wo-v3-056",
+   "tile": "mf-wc-phy12-wo-v3-056.f2",
+   "from": "Etrans = E₀ cos θ",
+   "to": "E(trans) = E₀ cos θ"
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-017",
+   "tile": "anchor",
+   "from": "Vnuc ≈ 10⁻¹² V(atom)",
+   "to": "V(nuc) ≈ 10⁻¹² V(atom)"
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-017",
+   "tile": "mf-wc-phy12-n-v3-017.f2",
+   "from": "rnuc ≈ 10⁻⁴ r(atom)",
+   "to": "r(nuc) ≈ 10⁻⁴ r(atom)"
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-030",
+   "tile": "mf-wc-phy12-n-v3-030.f1",
+   "from": "ΔM = [Z mp + N mn] − Mnuc",
+   "to": "ΔM = [Z mp + N mn] − M(nuc)"
+  },
+  {
+   "set_id": "mf-wc-phy12-n-v3-030",
+   "tile": "mf-wc-phy12-n-v3-030.f2",
+   "from": "Mnuc = M(atom) − Z me",
+   "to": "M(nuc) = M(atom) − Z me"
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-036",
+   "tile": "anchor",
+   "from": "fres = nv/(4(l+e))",
+   "to": "f(res) = nv/(4(l+e))"
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-086",
+   "tile": "mf-wc-phy12-es-v3-086.f3",
+   "from": "R(actual) = Rnom ± Tol",
+   "to": "R(actual) = R(nom) ± Tol"
+  },
+  {
+   "set_id": "mf-wc-phy12-es-v3-146",
+   "tile": "anchor",
+   "from": "x(true) = xobs + e",
+   "to": "x(true) = x(obs) + e"
+  },
+  {
+   "set_id": "mf-wc-chem11-coeapip-v3-040",
+   "tile": "mf-wc-chem11-coeapip-v3-040.f1",
+   "from": "Zeff < Z",
+   "to": "Z(eff) < Z"
+  },
+  {
+   "set_id": "mf-wc-chem11-coeapip-v3-047",
+   "tile": "anchor",
+   "from": "ΔiH ∝ Zeff",
+   "to": "ΔiH ∝ Z(eff)"
+  },
+  {
+   "set_id": "mf-wc-chem12-akaca-v3-090",
+   "tile": "anchor",
+   "from": "pKₐ(HCl) = -7.0",
+   "to": "pKₐ(HCl) = −7.0"
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-005",
+   "tile": "mf-wc-chem12-ck-v3-005.f1",
+   "from": "rinst = −d[R] / dt",
+   "to": "r(inst) = −d[R] / dt"
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-006",
+   "tile": "mf-wc-chem12-ck-v3-006.f1",
+   "from": "rinst = −slope of tangent",
+   "to": "r(inst) = −slope of tangent"
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-052",
+   "tile": "anchor",
+   "from": "Eₐ = ETS − EReactants",
+   "to": "Eₐ = E(TS) − E(reactants)"
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-083",
+   "tile": "anchor",
+   "from": "P = kobs / k(calc)",
+   "to": "P = k(obs) / k(calc)"
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-099",
+   "tile": "mf-wc-chem12-ck-v3-099.f1",
+   "from": "ΔG(cat) = ΔGuncat",
+   "to": "ΔG(cat) = ΔG(uncat)"
+  },
+  {
+   "set_id": "mf-wc-chem12-pbe-v3-039",
+   "tile": "mf-wc-chem12-pbe-v3-039.f3",
+   "from": "P: -3 in PH₃, +1 in NaH₂PO₂",
+   "to": "P: −3 in PH₃, +1 in NaH₂PO₂"
+  }
+ ],
+ "kept_original": [
+  {
+   "set_id": "mf-wc-chem12-cc-v3-042",
+   "from": "d⁴ Strong field: -1.6 Δₒ + P",
+   "would_be": "d⁴ Strong field: −1.6 Δₒ + P",
+   "why": "no fit"
+  }
+ ],
+ "circle_misfits_before": 383,
+ "circle_misfits_after": 383,
+ "import": {
+  "mf": {
+   "imported": 23,
+   "rejected": [],
+   "status": "ok"
+  }
+ }
+}

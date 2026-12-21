@@ -1,0 +1,246 @@
+{
+"specs": {
+"The carbon-carbon double bond length in alkenes is approximately 133 pm.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Sigma and pi bonding in ethene (C=C length 133 pm)"
+},
+"Friedel-Crafts alkylation: Benzene reacts with an alkyl halide using anhydrous aluminium chloride catalyst.": {
+"family": "skeletal",
+"smiles": "Cc1ccccc1",
+"name": "toluene",
+"caption": "Toluene produced by Friedel-Crafts alkylation"
+},
+"Hydrogen atoms in ethyne are bonded to sp hybridised carbon atoms.": {
+"family": "sigmapi",
+"molecule": "C2H2",
+"caption": "sp hybridised carbon atoms in ethyne (acetylene)"
+},
+"The IUPAC name for the four-carbon alkene CH3–CH2–CH=CH2 is But-1-ene.": {
+"family": "skeletal",
+"smiles": "CCC=C",
+"name": "but-1-ene",
+"caption": "But-1-ene molecular structure"
+},
+"Cis-but-2-ene possesses a dipole moment of 0.33 Debye due to its molecular geometry.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 0.33,
+"label": "μ",
+"components": false,
+"angle_label": "θ"
+}
+],
+"resultant": null,
+"caption": "Dipole moment of cis-but-2-ene (0.33 D)"
+},
+"Fig 9.5b depicts the electron pi-cloud situated above and below the plane in ethene.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Electron pi-cloud in ethene (above and below the plane)"
+},
+"Alkene boiling points increase by 20–30 K for each additional –CH2 group in the chain.": {
+"family": "graph",
+"x": {
+"label": "Carbon atoms",
+"min": 2,
+"max": 6
+},
+"y": {
+"label": "BP (K)",
+"min": 150,
+"max": 350
+},
+"curves": [
+{
+"fn": "169 + 45*(x-2)",
+"label": "Boiling Point"
+}
+],
+"caption": "Alkene boiling points vs number of carbon atoms"
+},
+"C-C and C-H sigma bonds form via head-on overlap of sp3 carbon and 1s hydrogen orbitals.": {
+"family": "sigmapi",
+"molecule": "C2H6",
+"caption": "sp3-sp3 and sp3-s sigma bonds in ethane"
+},
+"Methane, ethane, and propane exist as only one structural arrangement each.": {
+"family": "skeletal",
+"smiles": "CCC",
+"name": "propane",
+"caption": "Single structural arrangement of propane"
+},
+"The boiling point of n-butane is 273 K.": {
+"family": "alkanebp",
+"kind": "chain",
+"caption": "Boiling point of n-butane (273 K)"
+},
+"Isobutane boils at 261 K; the heptane formula C7H16 corresponds to nine structural isomers.": {
+"family": "alkanebp",
+"kind": "branching",
+"caption": "Boiling point of isobutane (261 K)"
+},
+"The molecular formula C5H11 represents eight distinct isomeric alkyl groups.": {
+"family": "skeletal",
+"smiles": "CCCC[CH2]",
+"name": "n-pentyl group",
+"caption": "n-pentyl group, one of eight isomers of C5H11"
+},
+"Hydrogenation is the catalytic addition of dihydrogen to unsaturated alkenes and alkynes.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"[H][H]"
+],
+"products": [
+"CC"
+],
+"conditions": "Ni, Δ",
+"arrows": [],
+"caption": "Catalytic hydrogenation of ethene to ethane"
+},
+"Pentane, the continuous chain isomer, has a boiling point of 309.1 K.": {
+"family": "alkanebp",
+"kind": "chain",
+"caption": "Boiling point of n-pentane (309.1 K)"
+},
+"2,2-dimethylpropane has a lower boiling point of 282.5 K due to increased branching.": {
+"family": "alkanebp",
+"kind": "branching",
+"caption": "Boiling point of 2,2-dimethylpropane (282.5 K)"
+},
+"Substitution reactions involve replacing alkane hydrogens with halogens, nitro, or sulphonic acid groups.": {
+"family": "scheme",
+"reactants": [
+"C",
+"ClCl"
+],
+"products": [
+"CCl",
+"[H]Cl"
+],
+"conditions": "hv",
+"arrows": [],
+"caption": "Chlorination of methane (substitution reaction)"
+},
+"Chloromethane reacts with chlorine gas to produce dichloromethane (CH2Cl2).": {
+"family": "scheme",
+"reactants": [
+"CCl",
+"ClCl"
+],
+"products": [
+"ClCCl",
+"[H]Cl"
+],
+"conditions": "hv",
+"arrows": [],
+"caption": "Formation of dichloromethane from chloromethane"
+},
+"Dichloromethane further reacts with chlorine to form trichloromethane (chloroform, CHCl3).": {
+"family": "scheme",
+"reactants": [
+"ClCCl",
+"ClCl"
+],
+"products": [
+"ClC(Cl)Cl",
+"[H]Cl"
+],
+"conditions": "hv",
+"arrows": [],
+"caption": "Formation of chloroform from dichloromethane"
+},
+"Trichloromethane reacts with chlorine to yield tetrachloromethane (carbon tetrachloride, CCl4).": {
+"family": "scheme",
+"reactants": [
+"ClC(Cl)Cl",
+"ClCl"
+],
+"products": [
+"ClC(Cl)(Cl)Cl",
+"[H]Cl"
+],
+"conditions": "hv",
+"arrows": [],
+"caption": "Formation of carbon tetrachloride from chloroform"
+}
+},
+"report": {
+"template_planned": 25,
+"spec_written": 24,
+"code_ok": 24,
+"judged_ok": 19,
+"ideas": 50,
+"template_coverage_after": 0.38
+},
+"why": {
+"Reacting ethyne with one equivalent of sodium metal produces monosodium ethynide.": "Missing sodium-carbon bond, shows separate Na+ and acetylide ions incorrectly.",
+"Acidic potassium permanganate or dichromate oxidises alkenes into ketones, carboxylic acids, or both.": "Reaction equation stoichiometry/reactants incorrect for general alkene oxidation.",
+"But-2-ene undergoes oxidation with acidic KMnO4 to produce ethanoic acid (CH3COOH).": "Reaction product shown as single ethanoic acid molecule instead of two."
+},
+"figplan": {
+"The carbon-carbon double bond length in alkenes is approximately 133 pm.": "sigmapi",
+"Benzene is commercially obtained through isolation from coal tar.": "photo:coal tar",
+"Friedel-Crafts alkylation: Benzene reacts with an alkyl halide using anhydrous aluminium chloride catalyst.": "skeletal",
+"Calcium carbide reacts with water to produce calcium hydroxide and ethyne (acetylene) gas.": "scheme",
+"Hydrogen atoms in ethyne are bonded to sp hybridised carbon atoms.": "sigmapi",
+"Reacting ethyne with one equivalent of sodium metal produces monosodium ethynide.": "concept",
+"Benzene serves as the precursor for synthesizing derivatives, dyes, drugs, and various organic compounds.": "photo:organic dyes",
+"The IUPAC name for the four-carbon alkene CH3–CH2–CH=CH2 is But-1-ene.": "skeletal",
+"The IUPAC name for the diene CH2=CH–CH=CH2 is Buta-1,3-diene.": "skeletal",
+"Structure (i) in Problem 9.7 consists of 33 sigma bonds and 2 pi bonds.": "concept",
+"Structure (ii) in Problem 9.7 consists of 17 sigma bonds and 4 pi bonds.": "sigmapi",
+"Structure (iii) in Problem 9.7 consists of 23 sigma bonds and 1 pi bond.": "sigmapi",
+"Structure (iv) in Problem 9.7 consists of 41 sigma bonds and 1 pi bond.": "sigmapi",
+"Cis-but-2-ene possesses a dipole moment of 0.33 Debye due to its molecular geometry.": "vectors",
+"Fig 9.5a illustrates the sideways overlap of p-orbitals to form a pi-bond.": "sigmapi",
+"Fig 9.5b depicts the electron pi-cloud situated above and below the plane in ethene.": "sigmapi",
+"The dipole moment (μ) of the cis-But-2-ene isomer is measured as 0.33D.": "vectors",
+"Ethene is a colourless gas characterized by a faint, sweet odour.": "photo:ethene gas cylinder",
+"Alkene boiling points increase by 20–30 K for each additional –CH2 group in the chain.": "graph",
+"The bond strength of H–Br is measured at 363.7 kJ mol–1.": "concept",
+"Alkenes react with water in the presence of concentrated sulphuric acid to yield alcohols.": "skeletal",
+"The acid-catalyzed addition of water to unsymmetrical alkenes follows the Markovnikov rule.": "skeletal",
+"Acidic potassium permanganate or dichromate oxidises alkenes into ketones, carboxylic acids, or both.": "concept",
+"But-2-ene undergoes oxidation with acidic KMnO4 to produce ethanoic acid (CH3COOH).": "concept",
+"Polymerisation involves combining many ethene molecules under high temperature, pressure, and catalyst.": "concept",
+"Monomers are the fundamental simple compounds used to synthesize large polymer molecules.": "concept",
+"Polymers are essential for manufacturing plastic bags, squeeze bottles, toys, and electronic cabinets.": "photo:plastic products",
+"Polypropene is specifically utilized to manufacture milk crates, plastic buckets, and moulded articles.": "photo:plastic buckets",
+"C-C and C-H sigma bonds form via head-on overlap of sp3 carbon and 1s hydrogen orbitals.": "sigmapi",
+"Alkanes are generally inert, showing no reaction with acids, bases, or common reagents normally.": "concept",
+"Methane, ethane, and propane exist as only one structural arrangement each.": "skeletal",
+"The boiling point of n-butane is 273 K.": "alkanebp",
+"Isobutane boils at 261 K; the heptane formula C7H16 corresponds to nine structural isomers.": "alkanebp",
+"The alkane C10H22 can theoretically exist as 75 different structural isomers.": "concept",
+"The molecular formula C5H11 represents eight distinct isomeric alkyl groups.": "skeletal",
+"In IUPAC naming, 'sec' is ignored for alphabetizing, but 'isopropyl' is treated as one word.": "concept",
+"Hydrogenation is the catalytic addition of dihydrogen to unsaturated alkenes and alkynes.": "scheme",
+"Finely divided platinum, palladium, or nickel serve as catalysts for hydrocarbon hydrogenation.": "photo:palladium on carbon",
+"Pt/Pd catalysts enable room-temperature hydrogenation; nickel requires higher temperature and pressure.": "concept",
+"Hydrogenation catalysts adsorb H2 gas on their surface to weaken the H-H bond.": "concept",
+"Alkanes are nearly non-polar due to low C-H electronegativity differences and covalent bonding.": "concept",
+"Alkanes from C1 to C4 are in the gaseous state at 298 K.": "concept",
+"Alkanes from C5 to C17 exist as liquids at 298 K.": "concept",
+"Alkanes containing 18 or more carbon atoms are solids at 298 K.": "concept",
+"Alkanes are characterized as being both colourless and odourless.": "concept",
+"Petrol is a hydrocarbon mixture used as fuel and for grease-stain removal in dry cleaning.": "photo:petrol pump",
+"Grease, a mixture of higher alkanes, is non-polar and hydrophobic in nature.": "photo:grease stain",
+"Solubility follows the 'like dissolves like' principle: non-polar substances dissolve in non-polar solvents.": "concept",
+"Pentane, the continuous chain isomer, has a boiling point of 309.1 K.": "alkanebp",
+"2,2-dimethylpropane has a lower boiling point of 282.5 K due to increased branching.": "alkanebp",
+"Alkanes show high resistance to chemical attack by oxidising and reducing agents.": "concept",
+"2-Ethylpentane is named incorrectly; the longest chain has six carbons, making it 3-Methylhexane.": "concept",
+"The correct IUPAC name for the structure (CH3)2C(C2H5)2 is 3,3-Dimethylpentane.": "concept",
+"The IUPAC name for (CH3)3C CH2C(CH3)3 is 2,2,4,4-Tetramethylpentane.": "skeletal",
+"Substitution reactions involve replacing alkane hydrogens with halogens, nitro, or sulphonic acid groups.": "scheme",
+"Lower alkanes typically do not undergo nitration or sulphonation reactions.": "concept",
+"Chloromethane reacts with chlorine gas to produce dichloromethane (CH2Cl2).": "scheme",
+"Dichloromethane further reacts with chlorine to form trichloromethane (chloroform, CHCl3).": "scheme",
+"Trichloromethane reacts with chlorine to yield tetrachloromethane (carbon tetrachloride, CCl4).": "scheme",
+"Methane (CH4) properties: molecular mass 16 u, B.P. 111.0 K, M.P. 90.5 K.": "concept"
+}
+}

@@ -1,0 +1,253 @@
+{
+"specs": {
+"1,2-Dimethylbenzene is commonly known as o-Xylene.": {
+"family": "skeletal",
+"smiles": "Cc1ccccc1C",
+"name": "o-Xylene"
+},
+"Hydrogen atoms in ethyne are attached to sp hybridised carbon atoms.": {
+"family": "sigmapi",
+"molecule": "C2H2"
+},
+"The IUPAC name for CH3–CH2–CH=CH2 is But-1-ene.": {
+"family": "skeletal",
+"smiles": "CCC=C",
+"name": "But-1-ene"
+},
+"C5H10 structural isomers: Pent-1-ene, Pent-2-ene, 2-Methylbut-2-ene, 3-Methylbut-1-ene, and 2-Methylbut-1-ene.": {
+"family": "skeletal",
+"smiles": "CCCC=C",
+"name": "Pent-1-ene"
+},
+"Formation of a pi-bond involves lateral overlapping of two unhybridised p-orbitals.": {
+"family": "sigmapi",
+"molecule": "C2H4"
+},
+"Dehydrohalogenation rate: iodine > bromine > chlorine (halogens); tertiary > secondary > primary (alkyl groups).": {
+"family": "graph",
+"x": {
+"label": "Halogen",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Relative Rate",
+"min": 0,
+"max": 100
+},
+"curves": [],
+"bars": [
+{
+"x": 1,
+"y": 90,
+"label": "I"
+},
+{
+"x": 2,
+"y": 50,
+"label": "Br"
+},
+{
+"x": 3,
+"y": 20,
+"label": "Cl"
+}
+]
+},
+"Alkene boiling points increase by 20–30 K for every additional –CH2 group.": {
+"family": "alkanebp",
+"kind": "chain"
+},
+"The addition of halogens to alkenes proceeds via a cyclic halonium ion intermediate.": {
+"family": "skeletal",
+"smiles": "C1C[Br+]1",
+"name": "Cyclic bromonium ion"
+},
+"The addition of hydrogen halides (HX) to alkenes is an electrophilic addition reaction.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"Br[H]"
+],
+"products": [
+"CCBr"
+],
+"conditions": "Electrophilic Addition",
+"arrows": []
+},
+"In the addition of HBr to propene, 2-bromopropane is the major product.": {
+"family": "skeletal",
+"smiles": "CC(Br)C",
+"name": "2-bromopropane"
+},
+"In the presence of peroxide, HBr adds to unsymmetrical alkenes anti to Markovnikov rule.": {
+"family": "scheme",
+"reactants": [
+"CC=C",
+"Br[H]"
+],
+"products": [
+"CCCBr"
+],
+"conditions": "Peroxide",
+"arrows": []
+},
+"The peroxide effect operates through a free radical chain mechanism.": {
+"family": "scheme",
+"reactants": [
+"CC=C",
+"[Br]"
+],
+"products": [
+"C[CH]CBr"
+],
+"conditions": "Radical Chain",
+"arrows": []
+},
+"The H–Cl bond possesses a bond strength of 430.5 kJ mol–1.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Strength (kJ/mol)",
+"min": 0,
+"max": 500
+},
+"curves": [],
+"bars": [
+{
+"x": 1,
+"y": 430.5,
+"label": "H-Cl"
+}
+]
+},
+"Iodine free radicals tend to combine into molecules rather than add to double bonds.": {
+"family": "scheme",
+"reactants": [
+"[I]",
+"[I]"
+],
+"products": [
+"II"
+],
+"conditions": "Recombination",
+"arrows": []
+},
+"Alkenes react with cold concentrated sulfuric acid to produce alkyl hydrogen sulphates.": {
+"family": "skeletal",
+"smiles": "CCOS(=O)(=O)O",
+"name": "Ethyl hydrogen sulphate"
+},
+"Reaction of alkenes with Baeyer’s reagent produces vicinal glycols.": {
+"family": "skeletal",
+"smiles": "OCCO",
+"name": "Ethane-1,2-diol"
+},
+"Acidic KMnO4 or K2Cr2O7 oxidises alkenes into ketones and/or carboxylic acids.": {
+"family": "scheme",
+"reactants": [
+"CC(C)=C"
+],
+"products": [
+"CC(C)=O"
+],
+"conditions": "KMnO4, H+",
+"arrows": []
+},
+"But-2-ene reacts with acidic KMnO4 to produce ethanoic acid (CH3COOH).": {
+"family": "skeletal",
+"smiles": "CC(=O)O",
+"name": "Ethanoic acid"
+},
+"Ozonolysis adds O3 to form an ozonide, followed by cleavage with Zn-H2O.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"O=[O+][O-]"
+],
+"products": [
+"C=O"
+],
+"conditions": "1. O3, 2. Zn/H2O",
+"arrows": []
+}
+},
+"report": {
+"template_planned": 27,
+"spec_written": 26,
+"code_ok": 24,
+"judged_ok": 19,
+"ideas": 42,
+"template_coverage_after": 0.452
+},
+"why": {
+"Monosodium ethynide forms by reacting ethyne with one equivalent of sodium metal.": "Reaction shows radical H instead of H2 gas evolution.",
+"Alkenes with the molecular formula C4H8 have three distinct structural isomers.": "Shows only one isomer instead of three distinct isomers."
+},
+"figplan": {
+"1,2-Dimethylbenzene is commonly known as o-Xylene.": "skeletal",
+"1,3-Dimethylbenzene is commonly known as m-Xylene.": "skeletal",
+"1,4-Dimethylbenzene is commonly known as p-Xylene.": "skeletal",
+"The C—C double bond length in unsaturated hydrocarbons like alkenes is 133 pm.": "sigmapi",
+"Benzene is commercially isolated from coal tar.": "photo:coal tar",
+"Friedel-Crafts alkylation: Benzene treated with alkyl halide using anhydrous aluminium chloride catalyst.": "scheme",
+"Calcium carbide reacts with water to form calcium hydroxide and ethyne (acetylene).": "scheme",
+"Hydrogen atoms in ethyne are attached to sp hybridised carbon atoms.": "sigmapi",
+"Monosodium ethynide forms by reacting ethyne with one equivalent of sodium metal.": "concept",
+"Benzene serves as the starting molecule for dyes, drugs, and benzene derivatives.": "concept",
+"The IUPAC name for CH3–CH2–CH=CH2 is But-1-ene.": "skeletal",
+"The IUPAC name for CH2=CH–CH=CH2 is Buta-1,3-diene.": "skeletal",
+"Structure (i) in Problem 9.7 contains 33 sigma bonds and 2 pi bonds.": "concept",
+"Structure (ii) in Problem 9.7 contains 17 sigma bonds and 4 pi bonds.": "sigmapi",
+"Structure (iii) in Problem 9.7 contains 23 sigma bonds and 1 pi bond.": "sigmapi",
+"Structure (iv) in Problem 9.7 contains 41 sigma bonds and 1 pi bond.": "sigmapi",
+"Alkenes with the molecular formula C4H8 have three distinct structural isomers.": "concept",
+"C5H10 structural isomers: Pent-1-ene, Pent-2-ene, 2-Methylbut-2-ene, 3-Methylbut-1-ene, and 2-Methylbut-1-ene.": "skeletal",
+"Cis-but-2-ene possesses a dipole moment of 0.33 Debye.": "concept",
+"Formation of a pi-bond involves lateral overlapping of two unhybridised p-orbitals.": "sigmapi",
+"The pi-cloud in ethene is located above and below the plane of atoms.": "sigmapi",
+"The dipole moment (μ) of the cis-isomer of But-2-ene is 0.33D.": "vectors",
+"Dehydrohalogenation rate: iodine > bromine > chlorine (halogens); tertiary > secondary > primary (alkyl groups).": "graph",
+"Ethene is a colourless gas characterized by a faint sweet smell.": "photo:ethene gas cylinder",
+"Alkenes are water-insoluble but dissolve in non-polar solvents like benzene or petroleum ether.": "concept",
+"Alkene boiling points increase by 20–30 K for every additional –CH2 group.": "alkanebp",
+"Alkenes add H2 with Ni, Pd, or Pt catalysts to form corresponding alkanes.": "concept",
+"Iodine does not undergo addition reactions with alkenes under normal conditions.": "concept",
+"Reddish orange bromine in CCl4 is decolorized when added to an unsaturation site.": "photo:bromine test",
+"The discharge of bromine's reddish-orange colour is a standard test for unsaturation.": "concept",
+"The addition of halogens to alkenes proceeds via a cyclic halonium ion intermediate.": "skeletal",
+"Order of reactivity for hydrogen halide addition to alkenes: HI > HBr > HCl.": "concept",
+"The addition of hydrogen halides (HX) to alkenes is an electrophilic addition reaction.": "scheme",
+"Russian chemist Markovnikov established a rule for unsymmetrical alkene addition in 1869.": "concept",
+"Markovnikov rule: Negative addendum part attaches to carbon with fewer hydrogen atoms.": "concept",
+"Secondary carbocations are more stable and form faster than primary carbocations.": "concept",
+"In the addition of HBr to propene, 2-bromopropane is the major product.": "skeletal",
+"In the presence of peroxide, HBr adds to unsymmetrical alkenes anti to Markovnikov rule.": "scheme",
+"The peroxide effect (Kharash effect) is specific to HBr; HCl and HI exclude it.": "concept",
+"Kharash and Mayo observed the peroxide effect in 1933 at the University of Chicago.": "photo:University of Chicago",
+"Anti-Markovnikov addition of HBr to alkenes is called the peroxide or Kharash effect.": "concept",
+"Propene reacts with HBr and (C6H5CO)2O2 to yield 1-Bromopropane as the major product.": "skeletal",
+"The peroxide effect operates through a free radical chain mechanism.": "scheme",
+"In peroxide-mediated addition, the secondary free radical is more stable than the primary.": "concept",
+"HCl and HI do not exhibit the peroxide effect during alkene addition.": "concept",
+"The H–Cl bond possesses a bond strength of 430.5 kJ mol–1.": "graph",
+"The H–Br bond possesses a bond strength of 363.7 kJ mol–1.": "graph",
+"The H–I bond possesses a bond strength of 296.8 kJ mol–1.": "graph",
+"Iodine free radicals tend to combine into molecules rather than add to double bonds.": "scheme",
+"Alkenes react with cold concentrated sulfuric acid to produce alkyl hydrogen sulphates.": "skeletal",
+"Sulphuric acid addition follows the Markovnikov rule and is an electrophilic addition.": "concept",
+"Alkenes react with water and catalytic concentrated sulphuric acid to form alcohols.": "scheme",
+"The addition of water (hydration) to alkenes follows the Markovnikov rule.": "concept",
+"Baeyer’s reagent is a cold, dilute, aqueous solution of potassium permanganate.": "photo:potassium permanganate",
+"Reaction of alkenes with Baeyer’s reagent produces vicinal glycols.": "skeletal",
+"Decolorisation of purple KMnO4 solution serves as a laboratory test for unsaturation.": "photo:KMnO4 test",
+"Acidic KMnO4 or K2Cr2O7 oxidises alkenes into ketones and/or carboxylic acids.": "scheme",
+"But-2-ene reacts with acidic KMnO4 to produce ethanoic acid (CH3COOH).": "skeletal",
+"Ozonolysis adds O3 to form an ozonide, followed by cleavage with Zn-H2O.": "scheme",
+"Ozonolysis is a key method for locating double bond positions in alkenes.": "concept"
+}
+}

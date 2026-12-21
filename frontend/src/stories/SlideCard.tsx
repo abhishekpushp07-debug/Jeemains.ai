@@ -7,13 +7,15 @@
 // matches it. Text is never cut: it wraps. Its room: 72 below the top inset to 144 above the bottom inset.
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from "react-native";
 import Animated, { Keyframe } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { StorySubject } from "@/src/home/homeConfig";
 import { Icon } from "@/src/icons/Icon";
+import { faceSpec } from "@/src/keyfact/fit";
+import { KeyFactFace } from "@/src/keyfact/KeyFactFace";
 import { Shine } from "@/src/jl/analysis/Shine";
 import { useMotion } from "@/src/motion/MotionProvider";
 import { radius, space, useTheme } from "@/src/theme";
@@ -39,6 +41,8 @@ export const SlideCard = React.memo(function SlideCard({ slide, look, subject, f
   const w = f ? parseFloat(String(f.width)) * ex : 0, h = f ? parseFloat(String(f.height)) * ex : 0;
   const scale = w && room ? Math.min(1, room / w) : 1;
   const onFormulaRoom = (e: LayoutChangeEvent) => setRoom(Math.floor(e.nativeEvent.layout.width));
+  const face = useMemo(() => faceSpec(slide.figure), [slide.figure]);
+  const [faceW, setFaceW] = useState(0);
   return (
     <View testID={testID} style={[styles.body, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 144 }]}>
       <View style={styles.room} onLayout={(e) => setSpace(Math.floor(e.nativeEvent.layout.height))}>
@@ -52,6 +56,11 @@ export const SlideCard = React.memo(function SlideCard({ slide, look, subject, f
             </View>
             <T testID="story-slide-kind" variant="eyebrow" style={[styles.eyebrow, { color: colors.textTertiary }]}>{`${subject} · ${slide.chapter}`.toUpperCase()}</T>
           </View>
+          {face ? ( // Phase 76 (REQ-7602): a slide whose Wit Card is a key-fact face shows it live (only if the ring sends the figure)
+            <View testID="story-slide-face" pointerEvents="none" onLayout={(e) => setFaceW(Math.floor(e.nativeEvent.layout.width))}>
+              {faceW ? <KeyFactFace spec={face} w={faceW} h={Math.round(faceW / 1.5)} sheen={front} testID={front ? "keyfact-face" : undefined} fallback={null} /> : <View style={{ height: 1 }} />}
+            </View>
+          ) : null}
           {f ? (
             <View testID="story-slide-formula" onLayout={onFormulaRoom} style={styles.formula}>
               {room ? <Image source={{ uri: `${BASE}${f.url}` }} accessibilityLabel={slide.latex} contentFit="contain" transition={0} style={{ width: w * scale, height: h * scale }} /> : <View style={{ height: h }} />}

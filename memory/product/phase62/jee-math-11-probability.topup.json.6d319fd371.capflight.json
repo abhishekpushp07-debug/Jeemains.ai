@@ -1,0 +1,56 @@
+{
+"specs": {
+"Example values: (i) P(A)=1/3, P(B)=1/5, P(A∩B)=1/15; (ii) P(A)=0.35, P(A∩B)=0.25, P(A∪B)=0.6": {
+"family": "venn2",
+"op": "intersection",
+"nA": 5,
+"nB": 3,
+"nAB": 1,
+"nU": 15,
+"caption": "Example: P(A)=1/3, P(B)=1/5, P(A ∩ B)=1/15"
+}
+},
+"report": {
+"template_planned": 7,
+"spec_written": 6,
+"code_ok": 4,
+"judged_ok": 1,
+"ideas": 20,
+"template_coverage_after": 0.05
+},
+"why": {
+"P(A) and P(B) are consistent only if P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B)": "Intersection value 25 exceeds P(B) total (40).",
+"In Example 13 row (iii): P(A)=0.5, P(B)=0.35, and P(A ∪ B)=0.7": "Total union value does not match 0.7 given.",
+"General Addition Rule: P(A or B) = P(A) + P(B) – P(A and B)": "P(A) given as 45 in formula does not match diagram sum 35+10=45."
+},
+"figplan": {
+"In two coin tosses, if P(HH)=1/4 and P(TT)=9/28, then P('same result') = 4/7": "concept",
+"A ∪ B is the union of mutually exclusive sets (A–B), (A ∩ B), and (B–A)": "venn2",
+"Fundamental complement relations: A ∩ A′ = φ and A ∪ A′ = S": "concept",
+"The probability of a complement: P(A′) = P(not A) = 1 – P(A)": "concept",
+"Case study: A bag contains 9 discs—4 red, 3 blue, and 2 yellow": "photo:colored discs",
+"Sample Space S for exercise 1 is the set {ω1, ω2, ω3, ω4, ω5, ω6, ω7}": "concept",
+"P(A) and P(B) are consistent only if P(A ∩ B) ≤ P(A) and P(A ∩ B) ≤ P(B)": "concept",
+"Example values: (i) P(A)=1/3, P(B)=1/5, P(A∩B)=1/15; (ii) P(A)=0.35, P(A∩B)=0.25, P(A∪B)=0.6": "venn2",
+"In Example 13 row (iii): P(A)=0.5, P(B)=0.35, and P(A ∪ B)=0.7": "concept",
+"In five city visits, the number of orders where A precedes B and B precedes C is 4": "concept",
+"P(A∪B∪C) = P(A)+P(B)+P(C) - P(A∩B)-P(A∩C)-P(B∩C) + P(A∩B∩C)": "concept",
+"Distributive property: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)": "venn",
+"Miscellaneous exercise box: 10 red marbles, 20 blue marbles, and 30 green marbles": "photo:marbles",
+"Employee record: Rohan (Employee 2) is a 33-year-old Male": "concept",
+"Employee record: Sheetal (Employee 3) is a 46-year-old Female": "concept",
+"Employee record: Alis (Employee 4) is a 28-year-old Female": "concept",
+"Employee record: Salim (Employee 5) is a 41-year-old Male": "concept",
+"Suitcase locks: 4 wheels, each labeled with ten digits from 0 to 9": "photo:combination lock",
+"General Addition Rule: P(A or B) = P(A) + P(B) – P(A and B)": "concept",
+"Probability of non-occurrence: P(not A) = 1 – P(A)": "concept",
+"Christian Huygenes (1629–1665) was a Dutch mathematician who contributed to probability theory": "photo:Christian Huygenes",
+"Pierre Laplace and A.A. Markov made outstanding historical contributions to probability theory": "photo:Pierre Laplace",
+"2-coin tossing: 'Exactly 2 tails' is A={TT}; 'At least one tail' is B={HT, TH, TT}": "concept",
+"2-coin tossing: 'At most one head' is C={HT, TH, TT}; 'Second toss not head' is D={HT, TT}": "concept",
+"Impossible event in 2 coin tosses: 'Number of tails > 2' is the empty set φ": "concept",
+"Definition of complementary event: A′ = {ω : ω ∈ S and ω ∉ A} = S – A": "venn",
+"Two-dice experiment: The event 'sum is greater than 11' is the subset D = {(6, 6)}": "concept",
+"Sum < 4 (C) and sum > 11 (D) are mutually exclusive as C ∩ D = φ": "matrix"
+}
+}

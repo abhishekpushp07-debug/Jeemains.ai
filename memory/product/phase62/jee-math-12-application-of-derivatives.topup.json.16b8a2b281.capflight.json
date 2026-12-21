@@ -1,0 +1,113 @@
+{
+"specs": {
+"Graph of f(x) = |x| shows a minimum at x=0 where the function is non-differentiable.": {
+"family": "piecewise",
+"left": "-x",
+"right": "x",
+"a": 0,
+"at": null,
+"caption": "Non-differentiable minimum of f(x) = |x| at x = 0"
+},
+"The function f(x) = x defined on the open interval (0, 1) possesses no absolute extrema.": {
+"family": "fplot",
+"f": "x",
+"x": [
+0,
+1
+],
+"caption": "Function f(x) = x with no extrema on the interval (0, 1)"
+},
+"Thermal expansion of a disc results in the radius increasing at a constant rate of 0.05 cm/s.": {
+"family": "rates",
+"shape": "circle",
+"x": 10,
+"dxdt": 0.05,
+"caption": "Thermal expansion of a disc: dr/dt = 0.05 cm/s"
+},
+"The function f(x) = (log x)/x reaches its absolute maximum value at x = e.": {
+"family": "fplot",
+"f": "log(x)/x",
+"x": [
+0.1,
+10
+],
+"caption": "Absolute maximum of f(x) = (log x)/x at x = e"
+}
+},
+"report": {
+"template_planned": 12,
+"spec_written": 10,
+"code_ok": 8,
+"judged_ok": 4,
+"ideas": 44,
+"template_coverage_after": 0.091
+},
+"why": {
+"Since f″(–2) = 72 > 0, the point x = –2 is a local minimum with f(–2) = –20.": "Parabola shown does not match local minimum at x=-2 with f(-2)=-20.",
+"Water level related rates problem assumes a constant volume inflow rate of 5 m³/h.": "Rectangle area derivatives shown instead of water tank volume rate.",
+"Define l as the distance from the post and s as the man's shadow length.": "Lamp post shadow diagram text talks about lines, angles and points incorrectly.",
+"Profit maximization P(x) = S(x) - C(x) occurs when the manufacturer sells exactly 240 items.": "Shows a linear function instead of profit maximization curve."
+},
+"figplan": {
+"Height path h(x) = 60 + x - 82x²/60 models a ball's vertical position over horizontal distance x.": "concept",
+"The function f(x) = x² on the domain of all real numbers R has no maximum value.": "fplot",
+"Graph of f(x) = x² illustrates a global minimum at the origin (0, 0).": "concept",
+"Graph of f(x) = |x| shows a minimum at x=0 where the function is non-differentiable.": "piecewise",
+"The function f(x) = x defined on the open interval (0, 1) possesses no absolute extrema.": "fplot",
+"For f(x) = x³, f′(0) = 0 but x = 0 is a point of inflection, not local extrema.": "graph",
+"Critical points for f(x) = x³ – 3x + 3 occur at x = 1 and x = –1.": "concept",
+"For f(x) = 3x⁴ + 4x³ – 12x² + 12, the critical points are located at x = 0, 1, –2.": "concept",
+"Since f″(–2) = 72 > 0, the point x = –2 is a local minimum with f(–2) = –20.": "concept",
+"For sum S(x), the first derivative is S'(x) = 4x - 30 and second derivative is S''(x) = 4.": "graph",
+"S''(15/2) = 4 > 0 confirms that x = 15/2 is a point of local minimum.": "concept",
+"The derivative of the squared distance function D(k)² relative to k is 1 + 2(k - c).": "concept",
+"Shortest distance from point (c, 0) to parabola y² = x is given by sqrt(4c - 1)/2.": "photo:parabola",
+"Problem setup involves two poles AP = 16 m and BQ = 22 m separated by distance AB = 20 m.": "photo:two poles",
+"Setting the derivative S'(x) = 4x - 40 to zero identifies the critical point at x = 10.": "incline",
+"Second derivative S''(10) = 4 > 0 confirms that x = 10 is the point of local minima.": "graph",
+"In Example 25, A'(x) = 0 yields x = 5, rejecting the non-physical negative distance x = -10.": "concept",
+"For the surface area S(x) of a cylinder, setting S'(x) = 0 yields the optimal height x = r/2.": "graph",
+"Setting f′(x) = 0 for the function in Example 27 yields stationary points at x = 2 and x = 3.": "concept",
+"Absolute extrema are found by evaluating f at critical points {2, 3} and interval endpoints {1, 5}.": "concept",
+"Comparing f(1)=24, f(2)=29, f(3)=28, f(5)=56 identifies 56 as max and 24 as min.": "concept",
+"For f(x) = 12x^(4/3) – 6x^(1/3), the derivative f′(x) vanishes at the critical point x = 1/8.": "concept",
+"In Example 28, the derivative f′(x) is not defined at x = 0, making it a critical point.": "concept",
+"Evaluating f at critical/endpoints gives f(-1)=18, f(0)=0, f(1/8)=-9/4, and f(1)=6.": "concept",
+"Factoring f′(x) as 2(x – 1)(2x² + 2x + 3) shows only one real critical point at x = 1.": "concept",
+"To maximize box volume, squares of side x are removed from a 45cm by 24cm tin sheet.": "photo:tin sheet",
+"The maximum volume of a cone inscribed in a sphere of radius R is 8/27 the sphere's volume.": "photo:cone in sphere",
+"Maximum volume cone with fixed surface area has a semi-vertical angle α = sin⁻¹(1/3).": "incline",
+"For all real x, the minimum value attained by the ratio (x² – x + 1) / (x² + x + 1) is 1/3.": "concept",
+"Maximum value of [x(x – 1) + 1]^(1/3) over the interval [0, 1] is exactly 1.": "graph",
+"A car's motion from P to Q starts and ends with instantaneous velocity v = 0.": "photo:car",
+"Car displacement x is modeled as a cubic function of time t: x = t²(2 - t/3).": "concept",
+"Calculating displacement at t=4 seconds (when v=0) gives the total distance PQ as 32/3 metres.": "concept",
+"The conical water tank's geometry is defined by the semi-vertical angle α = tan⁻¹(0.5).": "photo:conical tank",
+"Water level related rates problem assumes a constant volume inflow rate of 5 m³/h.": "concept",
+"Semi-vertical angle tan α = 0.5 establishes the direct geometric relation r = h/2.": "concept",
+"At depth h = 4 m, the rate of increase of the water level dh/dt is 35/88 m/h.": "concept",
+"A 2m tall man walking away from a 6m lamp post at 5 km/h creates dynamic shadow lengths.": "photo:lamp post man",
+"Similar triangles MSN and ASB represent the geometry of a man's height and his shadow length.": "concept",
+"Define l as the distance from the post and s as the man's shadow length.": "concept",
+"Triangles MSN and ASB similarity leads to the geometric relation AS = 3s.": "concept",
+"The linear relationship between the man's distance l and his shadow length s is l = 2s.": "concept",
+"Differentiating l = 2s shows the man's shadow length increases at a rate of 5/2 km/h.": "concept",
+"Factoring f'(x) for a quartic polynomial yields critical points at x = 1, x = -2, and x = 3.": "concept",
+"Thermal expansion of a disc results in the radius increasing at a constant rate of 0.05 cm/s.": "rates",
+"At radius r = 3.2 cm, the circular disc's area increases at a rate of 0.320π cm²/s.": "rates",
+"Open box volume V(x) = x(8-2x)(3-2x) is derived from an 8m by 3m metal sheet.": "graph",
+"Volume V(x) of the open box is maximized at the critical point x = 2/3 metre.": "concept",
+"Substituting x = 2/3 into the volume function gives the maximum value of 200/27 m³.": "concept",
+"Total revenue S(x) for x items sold at (100 - x/5) each is S(x) = 100x - x²/5.": "concept",
+"Total cost C(x) for producing x items is modeled as a linear function x/5 + 500.": "concept",
+"Profit maximization P(x) = S(x) - C(x) occurs when the manufacturer sells exactly 240 items.": "concept",
+"The function f(x) = (log x)/x reaches its absolute maximum value at x = e.": "fplot",
+"Related rates in an isosceles triangle: fixed base b with equal sides decreasing at 3 cm/s.": "concept",
+"Maximum area of an isosceles triangle inscribed in an ellipse occurs at a specific vertical height.": "concept",
+"Least expensive cost for a square-based tank with volume 8m³ and fixed depth 2m.": "concept",
+"Minimum hypotenuse length for a triangle passing through (a, b) is (a^(2/3) + b^(2/3))^(3/2).": "concept",
+"Maximum volume cone inscribed in a sphere of radius r has an altitude of 4r/3.": "photo:cone in sphere",
+"The slope dy/dx is calculated as (dy/dt) / (dx/dt), assuming dx/dt is non-zero.": "concept",
+"A function f is strictly decreasing on (a, b) if x1 < x2 implies f(x1) > f(x2).": "concept"
+}
+}

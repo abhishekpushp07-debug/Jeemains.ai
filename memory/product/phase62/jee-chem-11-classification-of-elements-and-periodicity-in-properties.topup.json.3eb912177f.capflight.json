@@ -1,0 +1,382 @@
+{
+"specs": {
+"Period II atomic radii (pm): Li(152), Be(111), B(88), C(77), N(74), O(66), F(64).": {
+"family": "trend",
+"elements": [
+"Li",
+"Be",
+"B",
+"C",
+"N",
+"O",
+"F"
+],
+"values": [
+152,
+111,
+88,
+77,
+74,
+66,
+64
+],
+"property": "Atomic Radius (pm)",
+"caption": "Atomic radii of Period 2 elements"
+},
+"Period III atomic radii (pm): Na(186), Mg(160), Al(143), Si(117), P(110), S(104), Cl(99).": {
+"family": "trend",
+"elements": [
+"Na",
+"Mg",
+"Al",
+"Si",
+"P",
+"S",
+"Cl"
+],
+"values": [
+186,
+160,
+143,
+117,
+110,
+104,
+99
+],
+"property": "Atomic Radius (pm)",
+"caption": "Atomic radii of Period 3 elements"
+},
+"Group 1 atomic radii (pm): Li(152), Na(186), K(231), Rb(244), Cs(262).": {
+"family": "trend",
+"elements": [
+"Li",
+"Na",
+"K",
+"Rb",
+"Cs"
+],
+"values": [
+152,
+186,
+231,
+244,
+262
+],
+"property": "Atomic Radius (pm)",
+"caption": "Atomic radii of Group 1 elements"
+},
+"Group 17 atomic radii (pm): F(64), Cl(99), Br(114), I(133), At(140).": {
+"family": "trend",
+"elements": [
+"F",
+"Cl",
+"Br",
+"I",
+"At"
+],
+"values": [
+64,
+99,
+114,
+133,
+140
+],
+"property": "Atomic Radius (pm)",
+"caption": "Atomic radii of Group 17 elements"
+},
+"The ionic radius of the fluoride ion (F⁻) is 136 pm.": {
+"family": "trend",
+"elements": [
+"F⁻"
+],
+"values": [
+136
+],
+"property": "Ionic Radius (pm)",
+"caption": "Ionic radius of Fluoride ion"
+},
+"The atomic radius of neutral fluorine is 64 pm.": {
+"family": "trend",
+"elements": [
+"F"
+],
+"values": [
+64
+],
+"property": "Atomic Radius (pm)",
+"caption": "Atomic radius of Fluorine"
+},
+"Among the species Mg, Mg²⁺, Al, and Al³⁺, the largest is Mg.": {
+"family": "trend",
+"elements": [
+"Mg",
+"Mg²⁺",
+"Al",
+"Al³⁺"
+],
+"values": [
+160,
+72,
+143,
+54
+],
+"property": "Radius (pm)",
+"caption": "Radii of Mg, Al and their ions"
+},
+"First ionization enthalpies (kJ mol⁻¹): Na (496), Mg (737), and Si (786).": {
+"family": "trend",
+"elements": [
+"Na",
+"Mg",
+"Si"
+],
+"values": [
+496,
+737,
+786
+],
+"property": "IE₁ (kJ/mol)",
+"caption": "First ionization enthalpies of Na, Mg, and Si"
+},
+"Al's ∆iH (575 kJ mol⁻¹) is lower than Mg's due to 3p electron shielding by 3s-electrons.": {
+"family": "trend",
+"elements": [
+"Mg",
+"Al"
+],
+"values": [
+737,
+575
+],
+"property": "IE₁ (kJ/mol)",
+"caption": "IE1 comparison: Magnesium vs Aluminium"
+},
+"The relationship between ∆egH and Ae at temperature T is ∆egH = –Ae – 5/2 RT.": {
+"family": "graph",
+"x": {
+"label": "Ae (kJ/mol)",
+"min": 0,
+"max": 400
+},
+"y": {
+"label": "ΔegH (kJ/mol)",
+"min": -450,
+"max": 50
+},
+"curves": [
+{
+"fn": "-x-6.2",
+"label": "ΔegH = -Ae - 5/2RT"
+}
+],
+"caption": "Relationship between ΔegH and Electron Affinity"
+},
+"Group 0 ∆egH (kJ/mol): He(+48), Ne(+116), Ar(+96), Kr(+96), Xe(+77), Rn(+68).": {
+"family": "trend",
+"elements": [
+"He",
+"Ne",
+"Ar",
+"Kr",
+"Xe",
+"Rn"
+],
+"values": [
+48,
+116,
+96,
+96,
+77,
+68
+],
+"property": "ΔegH (kJ/mol)",
+"caption": "Electron gain enthalpies of Noble Gases"
+},
+"Electronegativity generally increases as you move across a period from left to right.": {
+"family": "ptrend",
+"property": "EN",
+"series": "period2",
+"caption": "Electronegativity trend across Period 2"
+},
+"Period 2 electronegativity: Li(1.0), Be(1.5), B(2.0), C(2.5), N(3.0), O(3.5), F(4.0).": {
+"family": "trend",
+"elements": [
+"Li",
+"Be",
+"B",
+"C",
+"N",
+"O",
+"F"
+],
+"values": [
+1.0,
+1.5,
+2.0,
+2.5,
+3.0,
+3.5,
+4.0
+],
+"property": "Electronegativity",
+"caption": "Electronegativity of Period 2 elements"
+},
+"Fluorine has the ground state electronic configuration 2s² 2p⁵.": {
+"family": "aufbau",
+"Z": 9,
+"caption": "Electron configuration of Fluorine (Z=9)"
+},
+"Sodium has a 3s¹ configuration and shows a +1 oxidation state in Na₂O.": {
+"family": "aufbau",
+"Z": 11,
+"caption": "Electron configuration of Sodium (Z=11)"
+},
+"Bromine belongs to the halogen family and has a valence of 1.": {
+"family": "ptable",
+"Z": 35,
+"caption": "Position of Bromine in the Periodic Table"
+},
+"Table 3.9: The metallic radius is 152 pm for Li and 186 pm for Na.": {
+"family": "trend",
+"elements": [
+"Li",
+"Na"
+],
+"values": [
+152,
+186
+],
+"property": "Metallic Radius (pm)",
+"caption": "Metallic radii of Lithium and Sodium"
+},
+"Table 3.9: The ionic radius is 76 pm for Li⁺ and 102 pm for Na⁺.": {
+"family": "trend",
+"elements": [
+"Li⁺",
+"Na⁺"
+],
+"values": [
+76,
+102
+],
+"property": "Ionic Radius (pm)",
+"caption": "Ionic radii of Li⁺ and Na⁺"
+},
+"Table 3.9: The metallic radius is 111 pm for Be and 160 pm for Mg.": {
+"family": "trend",
+"elements": [
+"Be",
+"Mg"
+],
+"values": [
+111,
+160
+],
+"property": "Metallic Radius (pm)",
+"caption": "Metallic radii of Beryllium and Magnesium"
+},
+"Atomic radii changes are smaller in 3d transition metals and even smaller in 4f series.": {
+"family": "trend",
+"elements": [
+"Sc",
+"Ti",
+"V",
+"Cr",
+"Mn",
+"Fe",
+"Co",
+"Ni",
+"Cu",
+"Zn"
+],
+"values": [
+162,
+147,
+134,
+128,
+127,
+126,
+125,
+124,
+128,
+137
+],
+"property": "Atomic Radius (pm)",
+"caption": "Atomic radii of 3d transition metals"
+}
+},
+"report": {
+"template_planned": 28,
+"spec_written": 26,
+"code_ok": 26,
+"judged_ok": 20,
+"ideas": 48,
+"template_coverage_after": 0.417
+},
+"why": {
+"The variation in electron gain enthalpies across elements is less systematic than for ionization enthalpies.": "Incomplete Period 3 elements shown on x-axis.",
+"The acidic nature of dichlorine heptoxide: Cl₂O₇ + H₂O → 2HClO₄.": "Shows period 3 oxide trends, not specifically the reaction of Cl2O7."
+},
+"figplan": {
+"In representative metal groups like alkali metals, chemical reactivity increases moving down the group.": "concept",
+"In groups of non-metals like halogens, chemical reactivity decreases down the group.": "ptrend",
+"The radius of an atom is very small, approximately 1.2 Å (1.2 × 10⁻¹⁰ m).": "concept",
+"The bond distance measured in the chlorine molecule (Cl₂) is 198 pm.": "photo:chlorine molecule",
+"The atomic radius of chlorine is 99 pm, calculated as half its bond distance.": "photo:chlorine atoms",
+"The metallic radius of copper is assigned a value of 128 pm.": "photo:copper crystal",
+"Atomic radii are measured using X-ray diffraction or other spectroscopic methods.": "photo:x-ray diffraction",
+"Period II atomic radii (pm): Li(152), Be(111), B(88), C(77), N(74), O(66), F(64).": "trend",
+"Period III atomic radii (pm): Na(186), Mg(160), Al(143), Si(117), P(110), S(104), Cl(99).": "trend",
+"Group 1 atomic radii (pm): Li(152), Na(186), K(231), Rb(244), Cs(262).": "trend",
+"Group 17 atomic radii (pm): F(64), Cl(99), Br(114), I(133), At(140).": "trend",
+"The ionic radius of the fluoride ion (F⁻) is 136 pm.": "trend",
+"The atomic radius of neutral fluorine is 64 pm.": "trend",
+"The atomic radius of neutral sodium is 186 pm.": "trend",
+"The ionic radius of the sodium ion (Na⁺) is 95 pm.": "trend",
+"Among the species Mg, Mg²⁺, Al, and Al³⁺, the largest is Mg.": "trend",
+"Among the species Mg, Mg²⁺, Al, and Al³⁺, the smallest is Al³⁺.": "trend",
+"Unless qualified, the term “ionization enthalpy” refers specifically to the first ionization enthalpy.": "concept",
+"Shielding is effective when inner shells are completely filled, as seen in alkali metals.": "concept",
+"First ionization enthalpies (kJ mol⁻¹): Na (496), Mg (737), and Si (786).": "trend",
+"Al's ∆iH (575 kJ mol⁻¹) is lower than Mg's due to 3p electron shielding by 3s-electrons.": "trend",
+"The reaction for electron gain enthalpy is represented as X(g) + e⁻ → X⁻(g).": "concept",
+"The variation in electron gain enthalpies across elements is less systematic than for ionization enthalpies.": "concept",
+"Electron affinity (Ae) is defined as the negative of the enthalpy change for electron gain.": "concept",
+"Ae is positive if energy is released; Ae is negative if energy is supplied during addition.": "concept",
+"The relationship between ∆egH and Ae at temperature T is ∆egH = –Ae – 5/2 RT.": "graph",
+"Group 1 ∆egH (kJ/mol): H(-73), Li(-60), Na(-53), K(-48), Rb(-47), Cs(-46).": "trend",
+"Group 0 ∆egH (kJ/mol): He(+48), Ne(+116), Ar(+96), Kr(+96), Xe(+77), Rn(+68).": "trend",
+"Scales for electronegativity include the Pauling scale, Mulliken-Jaffe scale, and Allred-Rochow scale.": "concept",
+"Electronegativity is not constant; it varies based on the element an atom is bound to.": "concept",
+"Electronegativity generally increases as you move across a period from left to right.": "ptrend",
+"Period 2 electronegativity: Li(1.0), Be(1.5), B(2.0), C(2.5), N(3.0), O(3.5), F(4.0).": "trend",
+"Period 3 electronegativity: Na(0.9), Mg(1.2), Al(1.5), Si(1.8), P(2.1), S(2.5), Cl(3.0).": "trend",
+"Group 1 electronegativity: Li(1.0), Na(0.9), K(0.8), Rb(0.8), Cs(0.7).": "trend",
+"Group 17 electronegativity: F(4.0), Cl(3.0), Br(2.8), I(2.5), At(2.2).": "trend",
+"The term oxidation state is now frequently used to represent the valence of an element.": "concept",
+"In OF₂ and Na₂O, the order of electronegativity for the elements is F > O > Na.": "concept",
+"Fluorine has the ground state electronic configuration 2s² 2p⁵.": "aufbau",
+"In the OF₂ molecule, fluorine shares exactly one electron with oxygen.": "concept",
+"In Na₂O, oxygen accepts two electrons and exhibits an oxidation state of –2.": "concept",
+"Sodium has a 3s¹ configuration and shows a +1 oxidation state in Na₂O.": "aufbau",
+"Bromine belongs to the halogen family and has a valence of 1.": "ptable",
+"The formula of the compound formed by silicon and bromine is SiBr₄.": "concept",
+"The formula of the compound formed by aluminium and sulphur is Al₂S₃.": "concept",
+"Variable valence is a characteristic feature of transition elements and actinoids.": "concept",
+"Lithium shows a diagonal relationship with magnesium; beryllium shows one with aluminium.": "concept",
+"Anomalous behavior in first-period members is due to small size, large charge/radius ratio, and high electronegativity.": "concept",
+"Second-member elements in groups have nine valence orbitals available (3s, 3p, 3d).": "concept",
+"Aluminium forms [AlF₆]³⁻ by expanding its valence shell beyond four electron pairs.": "concept",
+"First members of p-block elements display a high ability to form pπ–pπ multiple bonds.": "photo:multiple bonds",
+"In [AlCl(H₂O)₅]²⁺, the oxidation state of Al is +3 and its covalency is 6.": "concept",
+"Table 3.9: The metallic radius is 152 pm for Li and 186 pm for Na.": "trend",
+"Table 3.9: The ionic radius is 76 pm for Li⁺ and 102 pm for Na⁺.": "trend",
+"Table 3.9: The metallic radius is 111 pm for Be and 160 pm for Mg.": "trend",
+"Table 3.9: The ionic radius is 31 pm for Be²⁺ and 72 pm for Mg²⁺.": "trend",
+"Table 3.9: The metallic radius is 88 pm for B and 143 pm for Al.": "trend",
+"The basic nature of sodium oxide: Na₂O + H₂O → 2NaOH.": "concept",
+"The acidic nature of dichlorine heptoxide: Cl₂O₇ + H₂O → 2HClO₄.": "concept",
+"The basic or acidic nature of oxides can be qualitatively tested using litmus paper.": "photo:litmus test",
+"Atomic radii changes are smaller in 3d transition metals and even smaller in 4f series.": "trend"
+}
+}

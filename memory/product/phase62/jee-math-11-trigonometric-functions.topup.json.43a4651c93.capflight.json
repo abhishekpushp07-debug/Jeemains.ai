@@ -1,0 +1,114 @@
+{
+"specs": {
+"The reduction formula sin (π/2 + x) = cos x relates sine and cosine across quadrants.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 1.571,
+"caption": "sin(x + π/2) showing equivalence to cos(x)"
+},
+"The identity cos (π + x) = – cos x reflects cosine into the third quadrant.": {
+"family": "trigplot",
+"fn": "cos",
+"A": 1,
+"B": 1,
+"C": 3.142,
+"caption": "cos(x + π) showing reflection as -cos(x)"
+},
+"Sine is periodic with 2π: sin (2nπ + x) equals sin x for any integer n.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 6.283,
+"caption": "Periodicity: sin(x + 2π) maps back to sin(x)"
+},
+"Reduction identity for supplementary-related angles: sin (π/2 + x) equals cos x.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 1.571,
+"caption": "Graph of sin(π/2 + x) resulting in cos x"
+},
+"Range limits: for all real x, -1 ≤ sin x ≤ 1 and -1 ≤ cos x ≤ 1.": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 0,
+"caption": "Sine curve bound within range [-1, 1]"
+},
+"Large angle period reduction: sin (31π/3) equals sin (10π + π/3).": {
+"family": "trigplot",
+"fn": "sin",
+"A": 1,
+"B": 1,
+"C": 31.416,
+"caption": "sin(31π/3) after removing 5 full periods (10π)"
+},
+"In a circle (r=100cm, arc=22cm), the central angle θ is 22/100 radians.": {
+"family": "unitcircle",
+"deg": 12.6,
+"caption": "Central angle θ = 0.22 radians (12.6°)"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 7,
+"ideas": 19,
+"template_coverage_after": 0.368
+},
+"why": {
+"Reduction identity for complementary angles: sin (π/2 – x) equals cos x.": "Mismatched angle text and diagram description."
+},
+"figplan": {
+"In Figure 3.14, angle P4OP3 represents a clockwise rotation of measure -y.": "concept",
+"The co-function identity states that cos (π/2 – x) is equal to sin x.": "concept",
+"The co-function identity states that sin (π/2 – x) is equal to cos x.": "unitcircle",
+"Sum identity for sine: sin (x + y) = sin x cos y + cos x sin y.": "concept",
+"Difference identity for sine: sin (x – y) = sin x cos y – cos x sin y.": "concept",
+"The reduction formula sin (π/2 + x) = cos x relates sine and cosine across quadrants.": "trigplot",
+"The identity cos (π + x) = – cos x reflects cosine into the third quadrant.": "trigplot",
+"The identity sin (π + x) = – sin x reflects sine into the third quadrant.": "trigplot",
+"The identity sin (2π – x) = – sin x reflects sine into the fourth quadrant.": "trigplot",
+"Double angle cosine formula: cos 2x = (1 – tan^2 x) / (1 + tan^2 x), x ≠ nπ + π/2.": "concept",
+"Triple angle sine identity: sin 3x = 3 sin x – 4 sin^3 x.": "graph",
+"The exact value of sin 15° is (sqrt(3) - 1) / (2 * sqrt(2)).": "concept",
+"The exact value of sin 75° is (sqrt(3) + 1) / (2 * sqrt(2)).": "concept",
+"Multiple angle expansion: cos 4x = 1 – 8sin^2(x) cos^2(x).": "concept",
+"Sextuple angle expansion: cos 6x = 32 cos^6(x) – 48cos^4(x) + 18 cos^2(x) – 1.": "graph",
+"If tan x = 3/4 and π < x < 3π/2, then sin(x/2) = 3/sqrt(10).": "concept",
+"The fundamental Pythagorean identity for any angle x is cos² x + sin² x = 1.": "unitcircle",
+"Sine is periodic with 2π: sin (2nπ + x) equals sin x for any integer n.": "trigplot",
+"Reduction identity for complementary angles: sin (π/2 – x) equals cos x.": "concept",
+"Reduction identity for supplementary-related angles: sin (π/2 + x) equals cos x.": "trigplot",
+"Reduction identity for third quadrant angles: sin (π + x) equals – sin x.": "trigplot",
+"Reduction identity for fourth quadrant angles: sin (2π – x) equals – sin x.": "trigplot",
+"Expansion formula for triple angles: sin 3x equals 3 sin x – 4 sin³ x.": "concept",
+"Expansion formula for triple angles: cos 3x equals 4 cos³ x – 3 cos x.": "graph",
+"Expansion formula for triple angles: tan 3x equals (3 tan x – tan³ x) / (1 – 3 tan² x).": "graph",
+"Sum to product identity: cos x + cos y equals 2 cos ((x+y)/2) cos ((x-y)/2).": "concept",
+"Difference to product identity: cos x – cos y equals – 2 sin ((x+y)/2) sin ((x-y)/2).": "concept",
+"Product to sum identity: 2 cos x cos y equals cos (x + y) + cos (x – y).": "concept",
+"Product to sum identity: – 2 sin x sin y equals cos (x + y) – cos (x – y).": "concept",
+"At π/6 (30°), sin x is 1/2, cos x is √3/2, and tan x is 1/√3.": "concept",
+"At π/4 (45°), sin x is 1/√2, cos x is 1/√2, and tan x is 1.": "unitcircle",
+"At π/3 (60°), sin x is √3/2, cos x is 1/2, and tan x is √3.": "unitcircle",
+"At π (180°), sin x is 0, cos x is -1, and tan x is 0.": "unitcircle",
+"Parity identities: cos (-x) equals cos x (even) and sin (-x) equals -sin x (odd).": "concept",
+"Range limits: for all real x, -1 ≤ sin x ≤ 1 and -1 ≤ cos x ≤ 1.": "trigplot",
+"Example 6: In quadrant III, if cos x = -3/5, then tan x equals 4/3.": "concept",
+"Example 7: In quadrant II, if sin x = 12/13, then tan x equals -12/5.": "concept",
+"Example 7: In quadrant II, with sin x = 12/13, cos x equals -5/13.": "concept",
+"Example 7: Given sin x = 12/13 for an angle in the second quadrant.": "concept",
+"Large angle period reduction: sin (31π/3) equals sin (10π + π/3).": "trigplot",
+"Exercise 3.1 Q1(iv) requires converting 520° into its radian measure equivalents.": "concept",
+"A wheel completing 360 revolutions per minute sweeps 12π radians every second.": "photo:spinning wheel",
+"In a circle (r=100cm, arc=22cm), the central angle θ is 22/100 radians.": "unitcircle",
+"For a pendulum of length 75 cm, the angle θ equals arc length divided by 75.": "photo:pendulum clock"
+}
+}

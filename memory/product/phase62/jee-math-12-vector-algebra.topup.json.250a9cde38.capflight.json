@@ -1,0 +1,102 @@
+{
+"specs": {
+"As θ varies from 0 to 2π, point P(cos θ, sin θ) traces the unit circle counterclockwise.": {
+"family": "unitcircle",
+"deg": 60,
+"caption": "Point P(cos theta, sin theta) traces the unit circle"
+},
+"Wessel and Argand interpreted complex numbers a + ib geometrically using directed line segments.": {
+"family": "argand",
+"a": 3,
+"b": 4,
+"conjugate": false,
+"caption": "Complex number z = 3 + 4i as a directed line segment"
+},
+"Vector sum (a+b) equals (a1+b1)î + (a2+b2)ĵ + (a3+b3)k̂ in component form.": {
+"family": "vecalg",
+"kind": "add",
+"a": [
+2,
+1,
+3
+],
+"b": [
+1,
+4,
+2
+],
+"caption": "Vector sum (a+b) in component form"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 11,
+"code_ok": 6,
+"judged_ok": 3,
+"ideas": 51,
+"template_coverage_after": 0.059
+},
+"why": {},
+"figplan": {
+"For parallel vectors where θ = 0, the scalar product a.b equals |a||b|.": "concept",
+"For anti-parallel vectors where θ = π, the scalar product a.b equals -|a||b|.": "vec2d",
+"The scalar product of a vector with its negative at θ = π is -|a|².": "concept",
+"In component form, a.b equals the sum of products of corresponding components: a1b1 + a2b2 + a3b3.": "concept",
+"If θ = 0, the projection vector of AB on a line is AB itself.": "concept",
+"If θ = π, the projection vector of AB on a line is BA.": "vec2d",
+"The right-hand thumb rule determines the z-axis direction relative to the x and y axes.": "photo:right hand thumb",
+"The vector product of two nonzero vectors a and b is denoted by a × b.": "concept",
+"Unlike the dot product, the vector product a × b is always a vector.": "concept",
+"For any vector a, the vector product a × a equals the zero vector 0.": "concept",
+"At angle θ = π, the vector product a × (-a) equals 0.": "vec2d",
+"When θ = π/2, the magnitude of the vector product |a × b| equals |a||b|.": "vec3d",
+"The cross products of identical basis unit vectors î×î, ĵ×ĵ, and k̂×k̂ all equal 0.": "vec3d",
+"Unit vector cyclic products: î × ĵ = k̂, ĵ × k̂ = î, and k̂ × î = ĵ.": "concept",
+"The vector product is not commutative; reversing order changes sign: a × b = -(b × a).": "concept",
+"Vectors a × b and b × a point in opposite directions along the normal n̂.": "concept",
+"Reversed unit vector products: ĵ × î = -k̂, k̂ × ĵ = -î, and î × k̂ = -ĵ.": "vec3d",
+"Vector product is distributive over addition: a × (b + c) = a × b + a × c.": "concept",
+"Scalar λ associates with a cross product: λ(a × b) = (λa) × b = a × (λb).": "concept",
+"Example 22: The magnitude of (2î+ĵ+3k̂) × (3î+5ĵ-2k̂) is √507.": "concept",
+"Every plane has exactly two perpendicular unit vectors, represented as ±n̂.": "concept",
+"Example 24: Triangle area with vertices A(1,1,1), B(1,2,3), C(2,3,1) is (√21)/2.": "concept",
+"The vector product a × b equals zero if vector a or vector b is zero.": "vec3d",
+"If a × b = 0, a or b need not be zero; they could be collinear.": "concept",
+"A unit vector in the XY-plane is expressed as r = cos θ i + sin θ j.": "concept",
+"As θ varies from 0 to 2π, point P(cos θ, sin θ) traces the unit circle counterclockwise.": "unitcircle",
+"The magnitude of a vector with components (1, 4, -1) is √18, which is 3√2.": "concept",
+"External division position vector: r = (m*vec(q) - n*vec(p)) / (m - n).": "concept",
+"Vectors a, b, and their cross product a × b form a right-handed coordinate system.": "concept",
+"The result of the scalar operation i.(j x k) + j.(i x k) + k.(i x j) is 1.": "concept",
+"Unit vectors a and b sum to a unit vector only if their angle θ is 2π/3.": "concept",
+"The term 'vector' is derived from the Latin word 'vectus'.": "concept",
+"The Latin word 'vectus', the origin of 'vector', means 'to carry'.": "concept",
+"The core ideas of modern vector theory emerged around the year 1800.": "concept",
+"Wessel and Argand interpreted complex numbers a + ib geometrically using directed line segments.": "argand",
+"Irish mathematician William Rowen Hamilton was the first to use the term 'vector'.": "photo:Hamilton mathematician",
+"Hamilton first used 'vector' for directed segments in 'Lectures on Quaternions' (1853).": "photo:Hamilton book cover",
+"A quaternion is an ordered set of four real numbers: a + bi + cj + dk.": "concept",
+"Quaternions were Hamilton's solution for multiplying vectors in three-dimensional space.": "concept",
+"Vector addition concepts date back to Aristotle (384-322 B.C.).": "photo:Aristotle statue",
+"Aristotle was a Greek philosopher and a student of Plato.": "photo:Aristotle and Plato",
+"Stevin-Simon discovered the correct composition law for mutually perpendicular forces.": "photo:Stevin-Simon",
+"Stevin-Simon analyzed geometric force addition in 'DeBeghinselen der Weeghconst' (1586 A.D.).": "photo:treatise manuscript",
+"The treatise title 'DeBeghinselen der Weeghconst' translates to 'Principles of the Art of Weighing'.": "concept",
+"American scientist Josiah Willard Gibbs significantly contributed to the creation of vector analysis.": "photo:Josiah Willard Gibbs",
+"English engineer Oliver Heaviside helped develop vector analysis during the 1880s.": "photo:Oliver Heaviside",
+"Vector analysis emerged by separating the scalar and vector components of quaternions.": "concept",
+"Gibbs printed the systematic treatise 'Element of Vector Analysis' in 1881 and 1884.": "concept",
+"'Element of Vector Analysis' provided a concise and systematic account of vector theory.": "concept",
+"Heaviside and P.G. Tait deserve significant credit for demonstrating practical vector applications.": "photo:Peter Guthrie Tait",
+"Multiplying the zero vector 0 by any scalar k results in 0.": "concept",
+"Vector sum (a+b) equals (a1+b1)î + (a2+b2)ĵ + (a3+b3)k̂ in component form.": "vecalg",
+"Distributive law for scalars: (km)a = k(ma).": "vec3d",
+"Two vectors are collinear if their components are proportional: b1/a1 = b2/a2 = b3/a3 = λ.": "concept",
+"Magnitude of vector P1P2 is √[(x2-x1)² + (y2-y1)² + (z2-z1)²].": "concept",
+"Point R divides segment PQ externally in ratio m:n if PR/QR = m/n.": "concept",
+"The position vector for external division in ratio m:n is r = (mb - na)/(m - n).": "concept",
+"Example 11: R dividing P and Q externally in ratio 2:1 has position vector 2b - a.": "concept",
+"Example 12: Vertices A(2,-1,1), B(1,-3,-5), and C(3,-4,-4) form a right-angled triangle.": "concept",
+"Example 12 verified: |AB|² = 41, |BC|² = 6, and |CA|² = 35 satisfy Pythagoras.": "concept"
+}
+}

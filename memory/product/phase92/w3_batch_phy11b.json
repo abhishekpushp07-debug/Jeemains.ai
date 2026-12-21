@@ -1,0 +1,495 @@
+{
+ "since": "2026-12-21T04:31:34",
+ "at": "2026-12-21T06:05:00.491948+00:00",
+ "batch": "phy11b",
+ "run": {
+  "estimate": {
+   "per_card": 0.0068,
+   "chapters": {
+    "jee-phy-11-mechanical-properties-of-solids": {
+     "cards": 59,
+     "usd": 0.4012
+    },
+    "jee-phy-11-mechanical-properties-of-fluids": {
+     "cards": 78,
+     "usd": 0.5304
+    },
+    "jee-phy-11-thermal-properties-of-matter": {
+     "cards": 66,
+     "usd": 0.4488
+    },
+    "jee-phy-11-thermodynamics": {
+     "cards": 68,
+     "usd": 0.4624
+    },
+    "jee-phy-11-kinetic-theory": {
+     "cards": 57,
+     "usd": 0.3876
+    },
+    "jee-phy-11-oscillations": {
+     "cards": 56,
+     "usd": 0.3808
+    },
+    "jee-phy-11-waves": {
+     "cards": 78,
+     "usd": 0.5304
+    }
+   },
+   "usd": 3.1416
+  },
+  "chapters": {
+   "jee-phy-11-thermodynamics": {
+    "cards": 68,
+    "clusters": 66,
+    "drafted_sets": 30,
+    "verified_sets": 23,
+    "accepted_sets": 23,
+    "traps": 2,
+    "qa": 0,
+    "spent": 0.5319,
+    "ai_calls": 13,
+    "cached_ai": 0,
+    "reject_top": {
+     "tile_fit": 20,
+     "under_2_after_gates": 10,
+     "under_2_after_lint": 10,
+     "verifier_teaches": 10,
+     "verifier_this_anchor": 9,
+     "under_2_after_verify": 7
+    },
+    "imported": [
+     23,
+     []
+    ]
+   },
+   "jee-phy-11-kinetic-theory": {
+    "cards": 57,
+    "clusters": 56,
+    "drafted_sets": 29,
+    "verified_sets": 23,
+    "accepted_sets": 23,
+    "traps": 5,
+    "qa": 0,
+    "spent": 0.4186,
+    "ai_calls": 12,
+    "cached_ai": 0,
+    "reject_top": {
+     "tile_fit": 13,
+     "under_2_after_lint": 8,
+     "under_2_after_gates": 7,
+     "verifier_teaches": 7,
+     "under_2_after_verify": 6,
+     "verifier_this_anchor": 5
+    },
+    "imported": [
+     23,
+     []
+    ]
+   },
+   "jee-phy-11-oscillations": {
+    "cards": 56,
+    "clusters": 56,
+    "drafted_sets": 35,
+    "verified_sets": 27,
+    "accepted_sets": 24,
+    "traps": 3,
+    "qa": 1,
+    "spent": 0.5311,
+    "ai_calls": 13,
+    "cached_ai": 0,
+    "reject_top": {
+     "tile_fit": 13,
+     "verifier_teaches": 9,
+     "under_2_after_verify": 8,
+     "verifier_this_anchor": 8,
+     "under_2_after_gates": 5,
+     "under_2_after_lint": 5
+    },
+    "imported": [
+     24,
+     []
+    ]
+   },
+   "jee-phy-11-waves": {
+    "cards": 78,
+    "clusters": 72,
+    "drafted_sets": 41,
+    "verified_sets": 29,
+    "accepted_sets": 28,
+    "traps": 1,
+    "qa": 0,
+    "spent": 0.6161,
+    "ai_calls": 16,
+    "cached_ai": 0,
+    "reject_top": {
+     "verifier_this_anchor": 12,
+     "under_2_after_verify": 12,
+     "under_2_after_lint": 11,
+     "tile_fit": 10,
+     "verifier_teaches": 9,
+     "anchor_fit": 6
+    },
+    "imported": [
+     28,
+     []
+    ]
+   }
+  },
+  "bucket_spent": 9.4266
+ },
+ "report": [
+  {
+   "chapter": "jee-phy-11-mechanical-properties-of-solids",
+   "live_cards": 59,
+   "cited_cards": 25,
+   "coverage": 0.424,
+   "sets": 23,
+   "card_sets": 23,
+   "qa": 0,
+   "bands": {
+    "L1-30": 10,
+    "L31-70": 13
+   },
+   "content_ceiling": 70,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 10,
+    "50": 13,
+    "85": 0
+   },
+   "traps": 4,
+   "rejects": {
+    "under_2_after_lint": 9,
+    "tile_fit": 9,
+    "under_2_after_gates": 10,
+    "quote_not_verbatim": 5,
+    "anchor_fit": 1,
+    "verifier_this_anchor": 9,
+    "under_2_after_verify": 7,
+    "verifier_teaches": 2,
+    "ambiguous_across_anchors": 1,
+    "under_2_after_ambiguity": 1
+   },
+   "spent": 0.3284
+  },
+  {
+   "chapter": "jee-phy-11-mechanical-properties-of-fluids",
+   "live_cards": 78,
+   "cited_cards": 44,
+   "coverage": 0.564,
+   "sets": 44,
+   "card_sets": 42,
+   "qa": 2,
+   "bands": {
+    "L1-30": 24,
+    "L31-70": 19,
+    "L71-100": 1
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 24,
+    "50": 22,
+    "85": 1
+   },
+   "traps": 7,
+   "rejects": {
+    "under_2_after_lint": 8,
+    "tile_fit": 6,
+    "under_2_after_gates": 3,
+    "quote_not_verbatim": 2,
+    "anchor_fit": 1,
+    "verifier_this_anchor": 11,
+    "under_2_after_verify": 11,
+    "verifier_correct": 2,
+    "verifier_teaches": 13,
+    "ambiguous_across_anchors": 2,
+    "under_2_after_ambiguity": 1
+   },
+   "spent": 0.7175
+  },
+  {
+   "chapter": "jee-phy-11-thermal-properties-of-matter",
+   "live_cards": 66,
+   "cited_cards": 29,
+   "coverage": 0.439,
+   "sets": 28,
+   "card_sets": 28,
+   "qa": 0,
+   "bands": {
+    "L1-30": 14,
+    "L31-70": 14
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 14,
+    "50": 12,
+    "85": 0
+   },
+   "traps": 3,
+   "rejects": {
+    "tile_fit": 10,
+    "under_2_after_gates": 8,
+    "anchor_fit": 2,
+    "quote_not_verbatim": 5,
+    "no_source_card": 2,
+    "under_2_after_lint": 8,
+    "number_not_in_source": 2,
+    "verifier_correct": 1,
+    "verifier_teaches": 11,
+    "under_2_after_verify": 6,
+    "verifier_this_anchor": 4,
+    "ambiguous_across_anchors": 1,
+    "under_2_after_ambiguity": 1
+   },
+   "spent": 0.4428
+  },
+  {
+   "chapter": "jee-phy-11-thermodynamics",
+   "live_cards": 68,
+   "cited_cards": 24,
+   "coverage": 0.353,
+   "sets": 23,
+   "card_sets": 23,
+   "qa": 0,
+   "bands": {
+    "L1-30": 11,
+    "L31-70": 12
+   },
+   "content_ceiling": 70,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 11,
+    "50": 12,
+    "85": 1
+   },
+   "traps": 2,
+   "rejects": {
+    "tile_fit": 20,
+    "under_2_after_gates": 10,
+    "anchor_fit": 5,
+    "quote_not_verbatim": 3,
+    "under_2_after_lint": 10,
+    "no_source_card": 1,
+    "number_not_in_source": 1,
+    "verifier_teaches": 10,
+    "verifier_this_anchor": 9,
+    "under_2_after_verify": 7,
+    "verifier_correct": 5,
+    "verifier_entailed": 1,
+    "ambiguous_across_anchors": 2
+   },
+   "spent": 0.5319
+  },
+  {
+   "chapter": "jee-phy-11-kinetic-theory",
+   "live_cards": 57,
+   "cited_cards": 24,
+   "coverage": 0.421,
+   "sets": 23,
+   "card_sets": 23,
+   "qa": 0,
+   "bands": {
+    "L1-30": 11,
+    "L31-70": 12
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 11,
+    "50": 15,
+    "85": 0
+   },
+   "traps": 5,
+   "rejects": {
+    "under_2_after_lint": 8,
+    "tile_fit": 13,
+    "quote_not_verbatim": 2,
+    "under_2_after_gates": 7,
+    "anchor_fit": 2,
+    "verifier_this_anchor": 5,
+    "under_2_after_verify": 6,
+    "verifier_correct": 2,
+    "verifier_entailed": 2,
+    "verifier_teaches": 7
+   },
+   "spent": 0.4186
+  },
+  {
+   "chapter": "jee-phy-11-oscillations",
+   "live_cards": 56,
+   "cited_cards": 24,
+   "coverage": 0.429,
+   "sets": 25,
+   "card_sets": 24,
+   "qa": 1,
+   "bands": {
+    "L1-30": 15,
+    "L31-70": 10
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 15,
+    "50": 12,
+    "85": 0
+   },
+   "traps": 3,
+   "rejects": {
+    "tile_fit": 13,
+    "under_2_after_gates": 5,
+    "under_2_after_lint": 5,
+    "quote_not_verbatim": 3,
+    "number_not_in_source": 1,
+    "no_source_card": 2,
+    "anchor_fit": 2,
+    "verifier_teaches": 9,
+    "verifier_correct": 2,
+    "under_2_after_verify": 8,
+    "verifier_this_anchor": 8,
+    "verifier_entailed": 1,
+    "ambiguous_across_anchors": 3,
+    "under_2_after_ambiguity": 3
+   },
+   "spent": 0.5311
+  },
+  {
+   "chapter": "jee-phy-11-waves",
+   "live_cards": 78,
+   "cited_cards": 30,
+   "coverage": 0.385,
+   "sets": 28,
+   "card_sets": 28,
+   "qa": 0,
+   "bands": {
+    "L1-30": 16,
+    "L31-70": 11,
+    "L71-100": 1
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 16,
+    "50": 10,
+    "85": 2
+   },
+   "traps": 1,
+   "rejects": {
+    "under_2_after_lint": 11,
+    "anchor_fit": 6,
+    "tile_fit": 10,
+    "no_source_card": 2,
+    "quote_not_verbatim": 2,
+    "under_2_after_gates": 4,
+    "verifier_this_anchor": 12,
+    "verifier_teaches": 9,
+    "under_2_after_verify": 12,
+    "verifier_correct": 3,
+    "ambiguous_across_anchors": 1,
+    "under_2_after_ambiguity": 1
+   },
+   "spent": 0.6161
+  }
+ ],
+ "booked_since_plan": 6.8193,
+ "card_review": [
+  {
+   "card": "wc-phy11-mpof-v3-024",
+   "fact": "Force acts at 2/3 H depth",
+   "quote": "the centroid of this triangular pressure diagram lies at a depth of 2/3 H from the top",
+   "why": "Lacks condition: assumes rectangular wall from free surface."
+  },
+  {
+   "card": "wc-phy11-mpof-v3-024",
+   "fact": "Torque about base is F × H/3",
+   "quote": "the wall must be strongest at the bottom because the torque about the base is F × (H/3).",
+   "why": "Lacks condition: only true for rectangle from free surface."
+  },
+  {
+   "card": "wc-phy11-tpom-v3-005",
+   "fact": "Pressure drops to zero",
+   "quote": "theoretical temperature where the pressure of an ideal gas would drop to zero.",
+   "why": "Lacks needed condition of ideal gas"
+  },
+  {
+   "card": "wc-phy11-t-v3-038",
+   "fact": "Isotherm: P vs V plot",
+   "quote": "A plot of P versus V at a constant temperature is called an isotherm",
+   "why": "Lacks the core condition 'at constant temperature'."
+  },
+  {
+   "card": "wc-phy11-t-v3-044",
+   "fact": "Q = W",
+   "quote": "According to the First Law (ΔQ = ΔU + ΔW), all heat entering the gas is converted into work",
+   "why": "Lacks the needed 'ideal gas' condition; not universally true."
+  },
+  {
+   "card": "wc-phy11-t-v3-045",
+   "fact": "γ = Cₚ/Cᵤ",
+   "quote": "For an ideal gas undergoing a quasi-static adiabatic change, pressure and volume follow PV^γ = constant, where γ = Cp/Cv.",
+   "why": "Contains a typo: Cᵤ instead of the correct Cᵥ."
+  },
+  {
+   "card": "wc-phy11-t-v3-045",
+   "fact": "Adiabatic slope is steeper",
+   "quote": "the adiabatic P-V curve is steeper than an isothermal one at the same point.",
+   "why": "Lacks the comparative 'than isothermal' to be a complete statement."
+  },
+  {
+   "card": "wc-phy11-t-v3-073",
+   "fact": "Property must vary linearly",
+   "quote": "choosing a thermometric property (like the volume of a liquid or pressure of a gas) that changes linearly",
+   "why": "Thermometric properties can be non-linear (e.g., RTD resistance)"
+  },
+  {
+   "card": "wc-phy11-kt-v3-019",
+   "fact": "High ρ needs high M₀",
+   "quote": "At a constant P and T, a denser gas must have a higher molar mass (M₀)",
+   "why": "Misses strictly needed constant P and T condition"
+  },
+  {
+   "card": "wc-phy11-kt-v3-024",
+   "fact": "Pᵢ depends only on moles μᵢ",
+   "quote": "partial pressure Pᵢ depends only on the number of moles of that specific gas μᵢ, the temperature, and the total volume",
+   "why": "Omits temperature and total volume dependencies"
+  },
+  {
+   "card": "wc-phy11-o-v3-003",
+   "fact": "Potential energy is minimum",
+   "quote": "It is the point of minimum potential energy in stable equilibrium.",
+   "why": "Lacks required condition of stable equilibrium"
+  },
+  {
+   "card": "wc-phy11-o-v3-052",
+   "fact": "E repeats every T/2",
+   "quote": "Consequently, the period of energy oscillation is T/2.",
+   "why": "'E' signifies total energy, which is constant and does not oscillate"
+  },
+  {
+   "card": "wc-phy11-w-v3-049",
+   "fact": "Filing B → νB increases",
+   "quote": "If the lower frequency fork B is filed, its frequency νB increases.",
+   "why": "Relies on undefined card-specific variable B"
+  },
+  {
+   "card": "wc-phy11-w-v3-049",
+   "fact": "νB = νA → beats vanish",
+   "quote": "This continues until νB equals νA, at which point beats vanish.",
+   "why": "Relies on undefined card-specific variables A and B"
+  },
+  {
+   "card": "wc-phy11-w-v3-072",
+   "fact": "Same frequency and phase",
+   "quote": "all parts of the medium vibrate with the same frequency and phase, though amplitudes differ.",
+   "why": "Particles in adjacent loops vibrate in opposite phase (differ by π)."
+  }
+ ]
+}

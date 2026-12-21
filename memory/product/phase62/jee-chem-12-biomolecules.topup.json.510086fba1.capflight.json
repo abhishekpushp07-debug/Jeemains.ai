@@ -1,0 +1,165 @@
+{
+"specs": {
+"Arginine is an essential amino acid with side chain HN=C-NH-(CH2)3-, symbol Arg, and code R.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CCCNC(N)=N)C(=O)O",
+"name": "Arginine (Arg, R)"
+},
+"Glutamic acid has the side chain HOOC-CH2-CH2-, symbol Glu, and code E.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+"name": "Glutamic acid (Glu, E)"
+},
+"Glutamine has the side chain H2N-C(=O)-CH2-CH2-, symbol Gln, and code Q.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CCC(N)=O)C(=O)O",
+"name": "Glutamine (Gln, Q)"
+},
+"Threonine is an essential amino acid with side chain H3C-CHOH-, symbol Thr, and code T.": {
+"family": "skeletal",
+"smiles": "N[C@@H]([C@H](O)C)C(=O)O",
+"name": "Threonine (Thr, T)"
+},
+"Serine has the side chain HO-CH2-, symbol Ser, and code S.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CO)C(=O)O",
+"name": "Serine (Ser, S)"
+},
+"Cysteine has the side chain HS-CH2-, symbol Cys, and code C.": {
+"family": "skeletal",
+"smiles": "N[C@@H](CS)C(=O)O",
+"name": "Cysteine (Cys, C)"
+},
+"Tyrosine has the side chain (p)HO-C6H4-CH2-, symbol Tyr, and code Y.": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1ccc(O)cc1)C(=O)O",
+"name": "Tyrosine (Tyr, Y)"
+},
+"Tryptophan is an essential amino acid with symbol Trp and code W.": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",
+"name": "Tryptophan (Trp, W)"
+},
+"Histidine is an essential amino acid with symbol His and code H.": {
+"family": "skeletal",
+"smiles": "N[C@@H](Cc1c[nH]cn1)C(=O)O",
+"name": "Histidine (His, H)"
+},
+"Proline has symbol Pro and code P.": {
+"family": "skeletal",
+"smiles": "C1C[C@H](NC1)C(=O)O",
+"name": "Proline (Pro, P)"
+},
+"Activation energy for acid hydrolysis of sucrose is 6.22 kJ mol–1.": {
+"family": "graph",
+"x": {
+"label": "Reaction Progress",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Potential Energy (kJ/mol)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "6.22*exp(-(x-2.5)**2) + 2",
+"label": "Reaction Path"
+}
+],
+"points": [
+{
+"x": 2.5,
+"y": 8.22,
+"label": "TS (Ea=6.22)"
+}
+],
+"caption": "Ea for acid hydrolysis of sucrose"
+},
+"Glyceraldehyde contains one asymmetric carbon atom and exists in two enantiomeric forms.": {
+"family": "skeletal",
+"smiles": "OCC(O)C=O",
+"name": "Glyceraldehyde (general structure)"
+},
+"The (+) isomer of glyceraldehyde has the 'D' configuration.": {
+"family": "skeletal",
+"smiles": "OC[C@@H](O)C=O",
+"name": "D-(+)-Glyceraldehyde"
+}
+},
+"report": {
+"template_planned": 20,
+"spec_written": 20,
+"code_ok": 17,
+"judged_ok": 13,
+"ideas": 52,
+"template_coverage_after": 0.25
+},
+"why": {
+"Glycylalanine is a dipeptide formed from the glycine carboxyl group and alanine amino group.": "Glycylalanine structure is drawn backwards with wrong amino/carboxyl ends.",
+"Insulin and albumins are common examples of globular proteins.": "Hb (Quaternary) is not a globular protein example for single chain."
+},
+"figplan": {
+"Hypothyroidism is characterized by lethargyness and obesity.": "concept",
+"Addison’s disease is fatal unless treated by glucocorticoids and mineralocorticoids.": "concept",
+"DNA fingerprinting is used in forensic laboratories for identification of criminals.": "photo:forensic fingerprinting",
+"Har Gobind Khorana worked with Professor Vladimir Prelog, Professor G.W. Kenner, and Professor A.R. Todd.": "photo:Har Gobind Khorana",
+"The 1968 Nobel Prize was awarded for cracking the genetic code.": "photo:Nobel Prize medal",
+"Vitamin B1 (Thiamine) sources include yeast, milk, green vegetables, and cereals.": "photo:milk and cereals",
+"Vitamin B1 deficiency causes Beri beri, characterized by loss of appetite and retarded growth.": "concept",
+"Vitamin B2 deficiency causes Cheilosis, digestive disorders, and burning skin sensation.": "photo:cheilosis symptoms",
+"Vitamin B6 deficiency causes convulsions.": "concept",
+"Vitamin B12 sources include meat, fish, egg, and curd.": "photo:meat and eggs",
+"Vitamin B12 deficiency causes Pernicious anaemia, where RBCs are deficient in haemoglobin.": "photo:red blood cells",
+"Vitamin E sources include vegetable oils like wheat germ oil and sunflower oil.": "photo:sunflower oil",
+"Vitamin pills should not be taken without the advice of a doctor.": "photo:vitamin pills",
+"Arginine is an essential amino acid with side chain HN=C-NH-(CH2)3-, symbol Arg, and code R.": "skeletal",
+"Lysine is an essential amino acid with side chain H2N-(CH2)4-, symbol Lys, and code K.": "skeletal",
+"Glutamic acid has the side chain HOOC-CH2-CH2-, symbol Glu, and code E.": "skeletal",
+"Aspartic acid has the side chain HOOC-CH2-, symbol Asp, and code D.": "skeletal",
+"Glutamine has the side chain H2N-C(=O)-CH2-CH2-, symbol Gln, and code Q.": "skeletal",
+"Asparagine has the side chain H2N-C(=O)-CH2-, symbol Asn, and code N.": "skeletal",
+"Threonine is an essential amino acid with side chain H3C-CHOH-, symbol Thr, and code T.": "skeletal",
+"Serine has the side chain HO-CH2-, symbol Ser, and code S.": "skeletal",
+"Cysteine has the side chain HS-CH2-, symbol Cys, and code C.": "skeletal",
+"Methionine is an essential amino acid with side chain H3C-S-CH2-CH2-, symbol Met, and code M.": "skeletal",
+"Phenylalanine is an essential amino acid with side chain C6H5-CH2-, symbol Phe, and code F.": "skeletal",
+"Tyrosine has the side chain (p)HO-C6H4-CH2-, symbol Tyr, and code Y.": "skeletal",
+"Tryptophan is an essential amino acid with symbol Trp and code W.": "skeletal",
+"Histidine is an essential amino acid with symbol His and code H.": "skeletal",
+"Proline has symbol Pro and code P.": "skeletal",
+"Amino acids are usually colourless, crystalline, water-soluble, high melting solids.": "concept",
+"Glycylalanine is a dipeptide formed from the glycine carboxyl group and alanine amino group.": "concept",
+"A tripeptide contains three amino acids linked by two peptide linkages.": "concept",
+"Keratin (hair, wool, silk) and myosin (muscles) are examples of fibrous proteins.": "photo:hair and muscles",
+"Insulin and albumins are common examples of globular proteins.": "concept",
+"Coagulation of egg white on boiling is a common example of protein denaturation.": "photo:boiled egg",
+"Curdling of milk is caused by the formation of lactic acid by bacteria.": "photo:curdled milk",
+"Melting points and solubility in water of amino acids exceed those of corresponding halo acids.": "concept",
+"The enzyme maltase catalyses the hydrolysis of maltose into glucose.": "concept",
+"Maltase reaction: C12H22O11 (Maltose) yields 2 molecules of C6H12O6 (Glucose).": "concept",
+"Oxidoreductase enzymes catalyse the oxidation of one substrate with simultaneous reduction of another.": "concept",
+"Enzymes are needed only in small quantities for the progress of a reaction.": "concept",
+"Activation energy for acid hydrolysis of sucrose is 6.22 kJ mol–1.": "graph",
+"Activation energy for sucrose hydrolysis by the enzyme sucrase is 2.15 kJ mol–1.": "graph",
+"Plants can synthesise almost all vitamins.": "photo:green plants",
+"Bacteria of the gut can produce some vitamins required by the human body.": "photo:intestinal bacteria",
+"Carbohydrate in milk is known as lactose.": "photo:glass of milk",
+"Carbohydrates are also called saccharides, derived from Greek 'sakcharon' meaning sugar.": "concept",
+"Polysaccharides are called non-sugars because they are not sweet in taste.": "photo:starch powder",
+"Table 10.1: 4 Carbon atoms are termed Tetrose (Aldotetrose/Ketotetrose).": "concept",
+"Table 10.1: 7 Carbon atoms are termed Heptose (Aldoheptose/Ketoheptose).": "concept",
+"Glucose occurs freely in nature in sweet fruits and honey.": "photo:honey jar",
+"Ripe grapes contain glucose in large amounts.": "photo:ripe grapes",
+"Commercial glucose is obtained by hydrolysis of starch with dilute H2SO4 at 393 K.": "concept",
+"Conditions for commercial glucose production are 393 K temperature and 2-3 atm pressure.": "concept",
+"Glucose is probably the most abundant organic compound on earth.": "photo:green forest",
+"Fischer assigned the exact spatial arrangement of –OH groups in glucose.": "photo:Emil Fischer",
+"Glucose is correctly named as D(+)-glucose.": "concept",
+"D and L notations are not related to the letters 'd' and 'l'.": "concept",
+"Glyceraldehyde contains one asymmetric carbon atom and exists in two enantiomeric forms.": "skeletal",
+"The (+) isomer of glyceraldehyde has the 'D' configuration.": "skeletal",
+"Structures are written with the most oxidized carbon (–CHO) at the top.": "concept"
+}
+}

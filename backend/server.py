@@ -25,6 +25,7 @@ from features.rank import router as rank_mod
 from features.colleges.router import router as colleges_router  # Phase 31: Colleges pipeline (read API)
 from features.colleges import errorlog as college_errorlog, release as college_release  # Phase 43c: error log + release loader
 from features.stories.router import router as stories_router  # Phase 34: Stories content (read API)
+from features.match.router import router as match_router  # Phase 90: Match API v1 (read-only pilot sets)
 from features.health.router import router as health_router
 from features.home.router import router as home_router
 from features.home.service import seed_home_config
@@ -45,6 +46,8 @@ async def lifespan(_: FastAPI):
     await trophy_mod.ensure_indexes(get_db())
     cups_mod.start_loop()  # Knockout Cups move on and Cup Night is drawn with no app open
     college_release.start()  # Phase 43c: apply the checked college release bundle once (background; skips if applied)
+    from features.storage import backup74
+    backup74.start_loop()  # Phase 74e: daily 03:00 IST Mongo backup to Supabase `backups` (locked, retried; skips if unconfigured)
     yield
     close_client()
 
@@ -94,6 +97,7 @@ app.include_router(home_router, prefix="/api")
 app.include_router(content_router, prefix="/api")
 app.include_router(accounts_router, prefix="/api")
 app.include_router(witcards_router, prefix="/api")
+app.include_router(match_router, prefix="/api")  # Phase 90
 app.include_router(rapid_router, prefix="/api")
 app.include_router(social_mod.router, prefix="/api")
 app.include_router(gangs_mod.router, prefix="/api")

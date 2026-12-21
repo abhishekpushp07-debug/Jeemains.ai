@@ -59,9 +59,11 @@ def test_no_internal_fields(cid):
 
 # Hidden ex-AI cards stay hidden
 def test_laws_of_motion_117():
+    # root 21 Dec: the 117 pin predates the iteration-99/100 dedup (13 retired, aliased) - compare with the phase baseline
+    from features.witcards.engine import countgate
     d = chapter("jee-phy-11-laws-of-motion")
     ids = [c["id"] for c in d["cards"]]
-    assert len(ids) == 117, len(ids)
+    assert not countgate.invariant("jee-phy-11-laws-of-motion"), countgate.invariant("jee-phy-11-laws-of-motion")
     assert len(set(ids)) == len(ids)
     for x in ("wc-phy11-lom-s01-02", "wc-phy11-lom-s01-04", "wc-phy11-lom-s03-01", "wc-phy11-lom-s03-07"):
         assert x not in ids
@@ -70,15 +72,27 @@ def test_laws_of_motion_117():
 def test_counts_match_lom():
     r = requests.get(f"{BASE}/api/witcards/counts?exam=JEE", timeout=30)
     assert r.status_code == 200
-    assert r.json()["jee-phy-11-laws-of-motion"] == 117
-    assert r.json()["jee-math-11-probability"] == 72
+    # root 21 Dec: no hard-coded count - LoM live equals the phase countgate baseline, and every hidden LoM card is explained
+    from features.witcards.engine import countgate
+    from pymongo import MongoClient
+    load_dotenv("/app/backend/.env")
+    assert r.json()["jee-phy-11-laws-of-motion"] >= countgate.baseline()["counts"]["jee-phy-11-laws-of-motion"]
+    assert not countgate.invariant("jee-phy-11-laws-of-motion"), countgate.invariant("jee-phy-11-laws-of-motion")
+    W = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]["witcards"]
+    live = {d["id"]: d.get("aliases") or [] for d in W.find({"chapter_id": "jee-phy-11-laws-of-motion", "hidden": {"$ne": True}}, {"id": 1, "aliases": 1})}
+    bad = [(h["id"], h.get("alias_of")) for h in W.find({"chapter_id": "jee-phy-11-laws-of-motion", "hidden": True}, {"id": 1, "alias_of": 1})
+           if h.get("alias_of") not in live or h["id"] not in live[h["alias_of"]]]
+    assert not bad, bad
+    assert not countgate.invariant("jee-math-11-probability")
 
 
 # Probability renamed ids with aliases
 def test_probability_renamed():
     d = chapter("jee-math-11-probability")
     ids = [c["id"] for c in d["cards"]]
-    assert len(ids) == 72
+    from features.witcards.engine import countgate  # root 21 Dec: baseline invariant, not a count pin
+    load_dotenv("/app/backend/.env")
+    assert not countgate.invariant("jee-math-11-probability"), countgate.invariant("jee-math-11-probability")
     assert all(i.startswith("wc-math11-p-v3-") for i in ids), [i for i in ids if not i.startswith("wc-math11-p-v3-")]
     c1 = next(c for c in d["cards"] if c["id"] == "wc-math11-p-v3-001")
     assert c1.get("aliases") == ["wc-phy11-p-v3-001"]

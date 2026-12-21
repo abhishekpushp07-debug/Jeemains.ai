@@ -1,0 +1,2188 @@
+{
+ "at": "2026-12-21T08:03:43.063095+00:00",
+ "chapter": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+  "cards": 54,
+  "clusters": 54,
+  "skipped_by_model": 1,
+  "traps": 4,
+  "traps_verified": 5,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Atoms split into 8N levels [correct/entailed/teaches]: Atoms do not split; states split to form energy bands.",
+   "Low T causes freeze out [this_anchor]: Describes low T, not intrinsic T",
+   "Ef­fec­tive barrier: V₀ − V [this_anchor]: Specifically describes effective barrier, matching another anchor perfectly.",
+   "Veff: ef­fec­tive barrier [teaches]: It is merely a label defining a variable, not teaching physics.",
+   "Vtotal = V₀ + V [this_anchor]: Describes the reverse bias voltage barrier, not the saturation current itself.",
+   "PIV must exceed 2Vpeak [correct/teaches]: Only true for center-tap; bridge rectifier PIV is Vpeak."
+  ],
+  "lint_examples": [
+   "ANCHOR σ = 1/ρ: worked_calc",
+   "Eg ≈ 5.4 eV: ascii_subscript",
+   "In­su­la­tor: Eg > 3 eV: ascii_subscript",
+   "Valid for pure crystals: label_tile",
+   "Sum of drift com­po­nents: label_tile",
+   "Differs from metal current: label_tile",
+   "Re­com­bi­na­tion destroys pairs: label_tile",
+   "Eion ≈ 0.05 eV for Si: ascii_subscript",
+   "Eion ≈ 0.01 eV for Ge: ascii_subscript",
+   "True at thermal equi­lib­ri­um: label_tile",
+   "nh ≈ Na for p-type: ascii_minus",
+   "Doping sup­press­es minority: label_tile",
+   "Valid for doped crystals: label_tile",
+   "n-type: σ ≈ e nₑ μₑ: ascii_minus",
+   "Si: Ec − Ed ≈ 0.05 eV: ascii_subscript",
+   "kT ionizes most dopants: label_tile",
+   "nᵢ ≫ Nd at high T: label_tile",
+   "In­di­vid­u­al carriers cross: label_tile",
+   "Forward bias lowers hill: label_tile",
+   "ρ = +eNᵈ on n side: unsafe_glyph",
+   "W extends into light side: label_tile",
+   "Driven by diffusion: label_tile",
+   "Current in mA range: label_tile",
+   "OFF below Vₖ: label_tile",
+   "In­de­pen­dent of voltage: label_tile",
+   "Thermal runaway: label_tile",
+   "Low rd in forward bias: label_tile",
+   "High rd in reverse bias: label_tile",
+   "Uni­di­rec­tion­al current flow: label_tile",
+   "Blocks half input energy: label_tile",
+   "Diodes conduct al­ter­nate­ly: label_tile",
+   "Connect C in parallel: label_tile",
+   "Connect L in series: label_tile",
+   "Ensures slow dis­charge: label_tile"
+  ],
+  "lint": {
+   "anchor_worked_calc": 1,
+   "fact_ascii_subscript": 5,
+   "fact_label_tile": 25,
+   "fact_ascii_minus": 2,
+   "fact_unsafe_glyph": 1,
+   "fixed_unicode_minus": 1
+  },
+  "reject": {
+   "number_not_in_source": 1,
+   "under_2_after_lint": 11,
+   "tile_fit": 2,
+   "under_2_after_gates": 3,
+   "quote_not_verbatim": 2,
+   "anchor_fit": 1,
+   "verifier_correct": 2,
+   "verifier_entailed": 1,
+   "verifier_teaches": 3,
+   "verifier_this_anchor": 3,
+   "under_2_after_verify": 3,
+   "ambiguous_across_anchors": 2,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 4
+  },
+  "card_review": [
+   {
+    "card": "wc-phy12-semdasc-v3-004",
+    "fact": "Atoms split into 8N levels",
+    "quote": "these electrons have 8N available states in the n=3 shell.",
+    "why": "Atoms do not split; states split to form energy bands."
+   },
+   {
+    "card": "wc-phy12-semdasc-v3-055",
+    "fact": "PIV must exceed 2Vpeak",
+    "quote": "in a center-tap rectifier each diode sees the whole secondary peak voltage in reverse bias, so its PIV must exceed twice",
+    "why": "Only true for center-tap; bridge rectifier PIV is Vpeak."
+   }
+  ],
+  "notation": {
+   "changed": 70,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 26,
+  "traps_proposed": 6,
+  "verified_sets": 23,
+  "qa": 5,
+  "accepted_sets": 22,
+  "spent": 0.3637,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-002",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "El­e­men­tal Semi­con­duc­tors",
+    "level": 15,
+    "why": "Pure chemical elements from Group IV that form the basis of electronics."
+   },
+   "level": 15,
+   "level_reason": "Core materials used in modern semiconductor physics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-002.f1",
+     "text": "Ex­am­ples: Si and Ge",
+     "peek": "Silicon and Germanium are the most common elemental semiconductors",
+     "level": 10,
+     "level_reason": "Basic identification of materials",
+     "type": "example",
+     "source_quote": "Silicon and Germanium are the most common examples.",
+     "source_card_id": "wc-phy12-semdasc-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly gives standard examples of the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-002.f2",
+     "text": "Have 4 valence elec­trons",
+     "peek": "Each atom has four valence electrons in its outer shell",
+     "level": 15,
+     "level_reason": "Fundamental chemistry of Group IV elements",
+     "type": "other",
+     "source_quote": "Each atom has four valence electrons, which it shares",
+     "source_card_id": "wc-phy12-semdasc-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the valence electron count."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-002"
+   ],
+   "source_quotes": [
+    "Silicon and Germanium are the most common examples.",
+    "Each atom has four valence electrons, which it shares"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Pure chemical elements from Group IV that form the basis of electronics."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-004",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Energy Band",
+    "level": 45,
+    "why": "Explains how electron energy levels merge into bands in a solid lattice."
+   },
+   "level": 45,
+   "level_reason": "Quantum behavior of electrons in crystals",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-004.f1",
+     "text": "Follows Pauli Principle",
+     "peek": "Band formation is dictated by the Pauli Exclusion Principle",
+     "level": 40,
+     "level_reason": "Quantum mechanical basis for bands",
+     "type": "cause",
+     "source_quote": "According to the Pauli Exclusion Principle, no two electrons can have the same",
+     "source_card_id": "wc-phy12-semdasc-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Band formation obeys the Pauli exclusion principle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-004.f2",
+     "text": "Eg is the for­bid­den range",
+     "peek": "Energy gap (Eg) is the range of energies electrons are forbidden to occupy",
+     "level": 25,
+     "level_reason": "Basic definition of band gaps",
+     "type": "other",
+     "source_quote": "The range of energies that electrons are forbidden to occupy is called the energy gap",
+     "source_card_id": "wc-phy12-semdasc-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly defines the energy gap between bands."
+     }
+    }
+   ],
+   "lookalike_key": "band-theory",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-004"
+   ],
+   "source_quotes": [
+    "According to the Pauli Exclusion Principle, no two electrons can have the same",
+    "The range of energies that electrons are forbidden to occupy is called the energy gap"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how electron energy levels merge into bands in a solid lattice."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-007",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Semi­con­duc­tor at 0 K",
+    "level": 35,
+    "why": "Describes the perfect insulating state of semiconductors at absolute zero."
+   },
+   "level": 35,
+   "level_reason": "Fundamental limit of semiconductor behavior",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-007.f1",
+     "text": "Valence Band is full",
+     "peek": "At 0 K, the valence band is completely filled with electrons",
+     "level": 30,
+     "level_reason": "Description of the ground state",
+     "type": "condition",
+     "source_quote": "all 4N valence electrons occupy the 4N states of the lower valence band, filling it completely.",
+     "source_card_id": "wc-phy12-semdasc-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurately describes the valence band at absolute zero."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-007.f2",
+     "text": "Con­duc­tion Band is empty",
+     "peek": "At 0 K, the upper conduction band remains entirely empty",
+     "level": 30,
+     "level_reason": "Description of the ground state",
+     "type": "condition",
+     "source_quote": "The upper conduction band, which also contains 4N states, remains entirely empty.",
+     "source_card_id": "wc-phy12-semdasc-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurately describes the conduction band at absolute zero."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-007.f3",
+     "text": "Con­duc­tiv­i­ty σ = 0 S/m",
+     "peek": "The conductivity of a pure semiconductor at 0 K is zero",
+     "level": 45,
+     "level_reason": "Mathematical consequence of zero carrier density",
+     "type": "value",
+     "source_quote": "the conductivity σ = ni e μe + nh e μh = 0 S/m.",
+     "source_card_id": "wc-phy12-semdasc-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states zero conductivity at absolute zero."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-007"
+   ],
+   "source_quotes": [
+    "all 4N valence electrons occupy the 4N states of the lower valence band, filling it completely.",
+    "The upper conduction band, which also contains 4N states, remains entirely empty.",
+    "the conductivity σ = ni e μe + nh e μh = 0 S/m."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the perfect insulating state of semiconductors at absolute zero."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-009",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Diamond Lattice",
+    "level": 50,
+    "why": "The tetrahedral 3D crystal structure of Silicon and Germanium."
+   },
+   "level": 50,
+   "level_reason": "Detailed crystalline structure required for JEE physics and chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-009.f1",
+     "text": "Co­or­di­na­tion number is 4",
+     "peek": "Each atom is surrounded by four equidistant nearest neighbors",
+     "level": 30,
+     "level_reason": "Geometry of the lattice",
+     "type": "value",
+     "source_quote": "every atom is positioned at the center of a tetrahedron, surrounded by four equidistant nearest neighbors.",
+     "source_card_id": "wc-phy12-semdasc-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the coordination number for diamond lattice."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-009.f2",
+     "text": "Si constant a = 5.43 Å",
+     "peek": "The lattice constant for Silicon is 5.43 Angstroms",
+     "level": 55,
+     "level_reason": "Specific structural parameters",
+     "type": "value",
+     "source_quote": "The lattice constants for Carbon, Silicon, and Germanium are 3.56, 5.43 and 5.66 Å",
+     "source_card_id": "wc-phy12-semdasc-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the correct lattice constant for silicon."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-009.f3",
+     "text": "8 atoms per unit cell",
+     "peek": "A single unit cell of the diamond lattice contains 8 atoms",
+     "level": 60,
+     "level_reason": "Advanced solid state geometry",
+     "type": "value",
+     "source_quote": "With 8 atoms per unit cell, the atomic density is 8/V",
+     "source_card_id": "wc-phy12-semdasc-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the number of atoms per unit cell."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-009"
+   ],
+   "source_quotes": [
+    "every atom is positioned at the center of a tetrahedron, surrounded by four equidistant nearest neighbors.",
+    "The lattice constants for Carbon, Silicon, and Germanium are 3.56, 5.43 and 5.66 Å",
+    "With 8 atoms per unit cell, the atomic density is 8/V"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The tetrahedral 3D crystal structure of Silicon and Germanium."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-012",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Charge of a hole",
+    "level": 20,
+    "why": "Treats bond vacancies as positive particles to simplify current calculations in semiconductors."
+   },
+   "level": 20,
+   "level_reason": "Fundamental concept of charge transport in semiconductors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-012.f1",
+     "text": "qhole = +1.6 × 10⁻¹⁹ C",
+     "peek": "The charge of a hole is +e, exactly equal and opposite to the electron charge.",
+     "level": 15,
+     "level_reason": "Basic definition of the charge carrier's fundamental property.",
+     "type": "value",
+     "source_quote": "qhole = +e = 1.6 × 10⁻¹⁹ C",
+     "source_card_id": "wc-phy12-semdasc-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the correct elementary positive charge of a hole."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-012.f2",
+     "text": "Acts as a positive charge",
+     "peek": "A hole behaves like a particle with charge +q, contributing to current in the valence band.",
+     "level": 20,
+     "level_reason": "Explains the physical behavior of the vacancy.",
+     "type": "consequence",
+     "source_quote": "A vacancy in a covalent bond behaves like a particle with charge +q, contributing to current",
+     "source_card_id": "wc-phy12-semdasc-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly explains the effective charge behavior."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-012.f3",
+     "text": "Moves along Electric Field",
+     "peek": "In an electric field, holes move in the direction of the field, opposite to electron flow.",
+     "level": 35,
+     "level_reason": "Relates carrier motion to external field direction.",
+     "type": "condition",
+     "source_quote": "Effectively, the 'hole' has moved in the direction of the field, opposite to the electron flow.",
+     "source_card_id": "wc-phy12-semdasc-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly describes the direction of hole drift."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-semdasc-v3-018",
+      "correction": "Holes move with the field; electrons in n-type move against it."
+     }
+    }
+   ],
+   "lookalike_key": "charge-carriers",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-012"
+   ],
+   "source_quotes": [
+    "qhole = +e = 1.6 × 10⁻¹⁹ C",
+    "A vacancy in a covalent bond behaves like a particle with charge +q, contributing to current",
+    "Effectively, the 'hole' has moved in the direction of the field, opposite to the electron flow."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Treats bond vacancies as positive particles to simplify current calculations in semiconductors."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-013",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "nₑ = nₕ = nᵢ",
+    "level": 25,
+    "why": "Defines the carrier balance in pure semiconductors where heat is the only source of carriers."
+   },
+   "level": 25,
+   "level_reason": "Foundational law for intrinsic semiconductors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-013.f1",
+     "text": "nᵢ depends on Tem­per­a­ture",
+     "peek": "Intrinsic carrier concentration is a strong function of temperature and the bandgap energy.",
+     "level": 40,
+     "level_reason": "Explains the thermal nature of carrier generation.",
+     "type": "consequence",
+     "source_quote": "This concentration is a strong function of temperature and the bandgap energy of the material.",
+     "source_card_id": "wc-phy12-semdasc-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states the dependence on temperature."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-013.f2",
+     "text": "Total carriers = 2nᵢ",
+     "peek": "In an intrinsic semiconductor, the total number of charge carriers per unit volume is n_e + n_h = 2n_i.",
+     "level": 30,
+     "level_reason": "Simple arithmetic consequence of the intrinsic equality.",
+     "type": "value",
+     "source_quote": "the total number of charge carriers per cm³ is nₑ + nₕ = 2nᵢ",
+     "source_card_id": "wc-phy12-semdasc-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly introduces and calculates total intrinsic carrier concentration."
+     }
+    }
+   ],
+   "lookalike_key": "carrier-density",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-013"
+   ],
+   "source_quotes": [
+    "This concentration is a strong function of temperature and the bandgap energy of the material.",
+    "the total number of charge carriers per cm³ is nₑ + nₕ = 2nᵢ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the carrier balance in pure semiconductors where heat is the only source of carriers."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-018",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "n-type Energy Bands",
+    "level": 60,
+    "why": "Visualizes how donor impurities create a 'shallow' path for electron conduction."
+   },
+   "level": 60,
+   "level_reason": "Requires understanding of band theory and thermal excitation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-018.f1",
+     "text": "Ed is below Ec",
+     "peek": "The donor energy level E_d is located in the forbidden gap, just below the conduction band edge.",
+     "level": 55,
+     "level_reason": "Core band-diagram concept for n-type materials.",
+     "type": "site",
+     "source_quote": "new energy level Eₚ appears in the forbidden gap, situated extremely close to the conduction band bottom Ec.",
+     "source_card_id": "wc-phy12-semdasc-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states donor level position"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-semdasc-v3-020",
+      "correction": "Ed (donor) is near Ec in n-type; p-type uses Ea (acceptor) levels near Ev."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-018.f2",
+     "text": "ne ≈ Nd at room Temp",
+     "peek": "At room temperature, thermal energy is enough to ionize almost all donor atoms, so n_e approximately equals N_d.",
+     "level": 60,
+     "level_reason": "Standard approximation used in semiconductor problems.",
+     "type": "condition",
+     "source_quote": "At room temperature, thermal energy is sufficient to shift almost all electrons from Eₚ into the conduction band.",
+     "source_card_id": "wc-phy12-semdasc-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard approximation for n-type"
+     }
+    }
+   ],
+   "lookalike_key": "band-structure",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-018"
+   ],
+   "source_quotes": [
+    "new energy level Eₚ appears in the forbidden gap, situated extremely close to the conduction band bottom Ec.",
+    "At room temperature, thermal energy is sufficient to shift almost all electrons from Eₚ into the conduction band."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visualizes how donor impurities create a 'shallow' path for electron conduction."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-020",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "p-type Semi­con­duc­tors",
+    "level": 55,
+    "why": "Explains how trivalent doping creates a surplus of mobile holes."
+   },
+   "level": 55,
+   "level_reason": "Essential conceptual knowledge for extrinsic semiconductors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-020.f1",
+     "text": "Total net charge is zero",
+     "peek": "Despite having more holes than electrons, p-type crystals are electrically neutral because ion and carrier charges cance",
+     "level": 75,
+     "level_reason": "Common trap; students often assume p-type is positive.",
+     "type": "condition",
+     "source_quote": "The crystal remains electrically neutral despite nh >> ne.",
+     "source_card_id": "wc-phy12-semdasc-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Bulk semiconductor is electrically neutral"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-semdasc-v3-012",
+      "correction": "Holes are positive, but the bulk p-type crystal remains electrically neutral."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-020.f2",
+     "text": "Ea is above Ev",
+     "peek": "The acceptor energy level E_a lies just above the valence band edge E_v.",
+     "level": 55,
+     "level_reason": "Location of the acceptor level in the bandgap.",
+     "type": "site",
+     "source_quote": "These acceptor atoms create an energy level EA just above the valence band EV.",
+     "source_card_id": "wc-phy12-semdasc-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly positions the acceptor level"
+     }
+    }
+   ],
+   "lookalike_key": "extrinsic-semiconductors",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-020"
+   ],
+   "source_quotes": [
+    "The crystal remains electrically neutral despite nh >> ne.",
+    "These acceptor atoms create an energy level EA just above the valence band EV."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how trivalent doping creates a surplus of mobile holes."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-025",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "σ = e(nₑμₑ + nₕμₕ)",
+    "level": 40,
+    "why": "Calculates total electrical conductivity from both electron and hole contributions."
+   },
+   "level": 40,
+   "level_reason": "Combines electrodynamics concepts with semiconductor carrier statistics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-025.f1",
+     "text": "μ = vd / E",
+     "peek": "Mobility μ is defined as the drift velocity of a carrier per unit electric field.",
+     "level": 20,
+     "level_reason": "Standard definition of mobility in transport theory.",
+     "type": "symbol",
+     "source_quote": "The drift velocity of a carrier per unit electric field is called mobility (μ = v^d/E).",
+     "source_card_id": "wc-phy12-semdasc-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines mobility used in formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-025.f2",
+     "text": "μₑ > μₕ in Silicon",
+     "peek": "Electron mobility is typically higher than hole mobility because holes involve bound electrons.",
+     "level": 45,
+     "level_reason": "Important physical insight into carrier transport differences.",
+     "type": "value",
+     "source_quote": "Generally, electron mobility μₑ is higher than hole mobility μₕ because holes represent the movement of bound electrons.",
+     "source_card_id": "wc-phy12-semdasc-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States relative mobility values"
+     }
+    }
+   ],
+   "lookalike_key": "conductivity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-025"
+   ],
+   "source_quotes": [
+    "The drift velocity of a carrier per unit electric field is called mobility (μ = v^d/E).",
+    "Generally, electron mobility μₑ is higher than hole mobility μₕ because holes represent the movement of bound electrons."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates total electrical conductivity from both electron and hole contributions."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-032",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Diffusion in p−n junction",
+    "level": 20,
+    "why": "It is the primary mechanism that initiates the formation of the depletion region."
+   },
+   "level": 20,
+   "level_reason": "Introduces the statistical nature of junction formation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-032.f1",
+     "text": "Holes move: p → n",
+     "peek": "Holes naturally diffuse from the p-side to the n-side due to high concentration.",
+     "level": 15,
+     "level_reason": "Basic direction of carrier flow due to gradients.",
+     "type": "consequence",
+     "source_quote": "holes naturally diffuse from the p-side to the n-side, and electrons diffuse from the n-side to the p-side",
+     "source_card_id": "wc-phy12-semdasc-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States direction of hole diffusion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-032.f2",
+     "text": "Elec­trons move: n → p",
+     "peek": "Electrons naturally diffuse from the n-side to the p-side due to thermal motion.",
+     "level": 15,
+     "level_reason": "Fundamental carrier motion in junction formation.",
+     "type": "consequence",
+     "source_quote": "electrons diffuse from the n-side to the p-side. This process is purely statistical",
+     "source_card_id": "wc-phy12-semdasc-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States direction of electron diffusion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-032.f3",
+     "text": "Needs no external E field",
+     "peek": "Diffusion is driven purely by concentration gradients and does not require an external electric field.",
+     "level": 40,
+     "level_reason": "Distinguishes diffusion from drift early on.",
+     "type": "condition",
+     "source_quote": "This process is purely statistical and does not require an external electric field",
+     "source_card_id": "wc-phy12-semdasc-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies diffusion driving force"
+     }
+    }
+   ],
+   "lookalike_key": "junction-currents",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-032"
+   ],
+   "source_quotes": [
+    "holes naturally diffuse from the p-side to the n-side, and electrons diffuse from the n-side to the p-side",
+    "electrons diffuse from the n-side to the p-side. This process is purely statistical",
+    "This process is purely statistical and does not require an external electric field"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It is the primary mechanism that initiates the formation of the depletion region."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-033",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "De­ple­tion Region",
+    "level": 30,
+    "why": "A charge-free zone that prevents significant conduction until barrier potential is overcome."
+   },
+   "level": 30,
+   "level_reason": "Central structural concept of p-n junction physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-033.f1",
+     "text": "Thick­ness d ≈ 10⁻⁷ m",
+     "peek": "The thickness of the depletion region is typically on the order of 10⁻⁷ m.",
+     "level": 25,
+     "level_reason": "Standard order of magnitude for depletion width.",
+     "type": "value",
+     "source_quote": "Its thickness is typically on the order of 10⁻⁷ m",
+     "source_card_id": "wc-phy12-semdasc-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Stated in card and teaches typical thickness."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-033.f2",
+     "text": "Contains only fixed ions",
+     "peek": "The region is depleted of mobile charge carriers and contains only fixed, immobile ions.",
+     "level": 20,
+     "level_reason": "Definition of why it is called 'depleted'.",
+     "type": "condition",
+     "source_quote": "leaves a region near the junction containing only fixed, immobile ions",
+     "source_card_id": "wc-phy12-semdasc-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the specific charge composition of the depletion region."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-033.f3",
+     "text": "Overall crystal is neutral",
+     "peek": "The depletion region has space charge, but the overall semiconductor crystal remains neutral.",
+     "level": 55,
+     "level_reason": "Common conceptual trap regarding macroscopic neutrality.",
+     "type": "condition",
+     "source_quote": "the region has space charge, but the overall semiconductor crystal remains neutral",
+     "source_card_id": "wc-phy12-semdasc-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Addresses a common misconception about the overall neutrality."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-033"
+   ],
+   "source_quotes": [
+    "Its thickness is typically on the order of 10⁻⁷ m",
+    "leaves a region near the junction containing only fixed, immobile ions",
+    "the region has space charge, but the overall semiconductor crystal remains neutral"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A charge-free zone that prevents significant conduction until barrier potential is overcome."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-034",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "I(diff) = I(drift)",
+    "level": 45,
+    "why": "Defines the thermal equilibrium state where net current across the junction is zero."
+   },
+   "level": 45,
+   "level_reason": "Requires understanding two opposing physical mechanisms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-034.f1",
+     "text": "Inet = 0 at equi­lib­ri­um",
+     "peek": "Equilibrium is reached when diffusion and drift currents balance, resulting in zero net current.",
+     "level": 30,
+     "level_reason": "Definition of the steady state in a diode.",
+     "type": "condition",
+     "source_quote": "Equilibrium is reached when the magnitudes of these two currents are equal, resulting in zero net current",
+     "source_card_id": "wc-phy12-semdasc-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the consequence of the equilibrium condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-034.f2",
+     "text": "I(drift) needs E field",
+     "peek": "Drift current is created by the built-in electric field pushing minority carriers.",
+     "level": 40,
+     "level_reason": "Distinguishes the mechanism of drift current.",
+     "type": "cause",
+     "source_quote": "the built-in electric field in the depletion region pushes minority carriers in the opposite direction",
+     "source_card_id": "wc-phy12-semdasc-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical cause of the drift current."
+     }
+    }
+   ],
+   "lookalike_key": "junction-currents",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-034"
+   ],
+   "source_quotes": [
+    "Equilibrium is reached when the magnitudes of these two currents are equal, resulting in zero net current",
+    "the built-in electric field in the depletion region pushes minority carriers in the opposite direction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the thermal equilibrium state where net current across the junction is zero."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-035",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V₀ = Vₙ − Vₚ",
+    "level": 40,
+    "why": "The built-in potential that acts as a hill preventing majority carriers from crossing."
+   },
+   "level": 40,
+   "level_reason": "Introduces the quantitative side of the barrier.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-035.f1",
+     "text": "n side potential is higher",
+     "peek": "The n-side is always at a higher potential than the p-side in a p-n junction at equilibrium.",
+     "level": 40,
+     "level_reason": "Essential for drawing potential profile graphs correctly.",
+     "type": "consequence",
+     "source_quote": "The n-side is always at a higher potential than the p-side in a p-n junction at equilibrium",
+     "source_card_id": "wc-phy12-semdasc-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the relative potentials in the junction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-035.f2",
+     "text": "Cannot use a volt­meter",
+     "peek": "Barrier potential is 'built-in' and cannot be measured directly with a voltmeter across terminals.",
+     "level": 75,
+     "level_reason": "Subtle experimental limit involving contact potentials.",
+     "type": "condition",
+     "source_quote": "cannot be measured directly with a voltmeter across the terminals",
+     "source_card_id": "wc-phy12-semdasc-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Addresses a practical measurement misconception."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-035.f3",
+     "text": "V₀ depends on Tem­per­a­ture",
+     "peek": "The barrier potential depends on the material, doping concentration, and temperature.",
+     "level": 50,
+     "level_reason": "Lists the variables affecting the barrier height.",
+     "type": "other",
+     "source_quote": "This potential depends on the semiconductor material, doping concentration, and temperature",
+     "source_card_id": "wc-phy12-semdasc-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights the temperature dependency."
+     }
+    }
+   ],
+   "lookalike_key": "barrier-physics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-035"
+   ],
+   "source_quotes": [
+    "The n-side is always at a higher potential than the p-side in a p-n junction at equilibrium",
+    "cannot be measured directly with a voltmeter across the terminals",
+    "This potential depends on the semiconductor material, doping concentration, and temperature"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The built-in potential that acts as a hill preventing majority carriers from crossing."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-036",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ebarrier = e V₀",
+    "level": 40,
+    "why": "The energy hill majority carriers must climb to cross the junction."
+   },
+   "level": 40,
+   "level_reason": "Connects electrical potential to energy band diagrams.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-036.f1",
+     "text": "Energy in eV equals V₀",
+     "peek": "The energy barrier in electron-volts (eV) is numerically equal to the barrier potential in Volts.",
+     "level": 20,
+     "level_reason": "Basic conversion between potential and energy for electrons.",
+     "type": "value",
+     "source_quote": "Energy barrier in eV is numerically equal to the barrier potential in Volts",
+     "source_card_id": "wc-phy12-semdasc-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a numerical equivalence helpful for calculations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-036.f2",
+     "text": "Not the same as Band Gap",
+     "peek": "Do not confuse barrier height (eV₀) with band gap (Eg); Eg is a material property.",
+     "level": 60,
+     "level_reason": "Crucial distinction between intrinsic and junction properties.",
+     "type": "other",
+     "source_quote": "Confusing barrier height (eV₀) with band gap (Eg). Band gap is a material property",
+     "source_card_id": "wc-phy12-semdasc-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies confusion between barrier height and band gap."
+     }
+    }
+   ],
+   "lookalike_key": "barrier-physics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-036"
+   ],
+   "source_quotes": [
+    "Energy barrier in eV is numerically equal to the barrier potential in Volts",
+    "Confusing barrier height (eV₀) with band gap (Eg). Band gap is a material property"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The energy hill majority carriers must climb to cross the junction."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-037",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Silicon vs Ger­ma­ni­um V₀",
+    "level": 25,
+    "why": "Defines the 'turn on' voltage required for standard diodes."
+   },
+   "level": 25,
+   "level_reason": "Required for basic circuit calculations involving diodes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-037.f1",
+     "text": "V₀ for Si is 0.7 V",
+     "peek": "For Silicon (Si), the typical barrier potential at room temperature is 0.7 V.",
+     "level": 10,
+     "level_reason": "Standard empirical value for Silicon diodes.",
+     "type": "value",
+     "source_quote": "0.7 V for Si, 0.3 V for Ge. Si is much more common in modern electronics",
+     "source_card_id": "wc-phy12-semdasc-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific value for Silicon."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-037.f2",
+     "text": "V₀ for Ge is 0.3 V",
+     "peek": "For Germanium (Ge), the typical barrier potential at room temperature is 0.3 V.",
+     "level": 10,
+     "level_reason": "Standard empirical value for Germanium diodes.",
+     "type": "value",
+     "source_quote": "0.7 V for Si, 0.3 V for Ge. Si is much more common in modern electronics",
+     "source_card_id": "wc-phy12-semdasc-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the specific value for Germanium."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-037.f3",
+     "text": "V₀ drops as T in­creas­es",
+     "peek": "Barrier potential values decrease slightly as temperature increases.",
+     "level": 55,
+     "level_reason": "Effect of temperature on diode threshold.",
+     "type": "condition",
+     "source_quote": "These values decrease slightly as temperature increases",
+     "source_card_id": "wc-phy12-semdasc-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the temperature dependence of V0."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-037"
+   ],
+   "source_quotes": [
+    "0.7 V for Si, 0.3 V for Ge. Si is much more common in modern electronics",
+    "0.7 V for Si, 0.3 V for Ge. Si is much more common in modern electronics",
+    "These values decrease slightly as temperature increases"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the 'turn on' voltage required for standard diodes."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-040",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W ∝ 1/√N",
+    "level": 60,
+    "why": "Explains how doping concentration controls the width of the depletion region."
+   },
+   "level": 60,
+   "level_reason": "Advanced proportional reasoning in semiconductor physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-040.f1",
+     "text": "Heavy doping → Thin W",
+     "peek": "Heavy doping shrinks the depletion width because fewer atomic layers provide the needed charge.",
+     "level": 50,
+     "level_reason": "Key proportionality for device design.",
+     "type": "consequence",
+     "source_quote": "Heavy doping → Thin depletion layer → Stronger electric field for the same V₀",
+     "source_card_id": "wc-phy12-semdasc-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Interprets the inverse relationship conceptually."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-040.f2",
+     "text": "Doping × 4 → W / 2",
+     "peek": "If doping concentration increases by 4, the depletion width W decreases by a factor of 2.",
+     "level": 60,
+     "level_reason": "Numerical application of the square root relationship.",
+     "type": "example",
+     "source_quote": "If the doping concentration is increased by a factor of 4, W decreases by √4 = 2",
+     "source_card_id": "wc-phy12-semdasc-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a numerical application of the square root proportionality."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-040"
+   ],
+   "source_quotes": [
+    "Heavy doping → Thin depletion layer → Stronger electric field for the same V₀",
+    "If the doping concentration is increased by a factor of 4, W decreases by √4 = 2"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how doping concentration controls the width of the depletion region."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-046",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "I ≈ Iₛ [exp(eV/(kT)) − 1]",
+    "level": 55,
+    "why": "Total diode current is the sum of hole and electron diffusion currents, typically measured in milliamperes (mA)."
+   },
+   "level": 55,
+   "level_reason": "Requires knowledge of exponential current characteristics and thermal voltage (kT/e).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-046.f1",
+     "text": "I is sum of dif­fu­sions",
+     "peek": "Total diode current equals the sum of hole and electron diffusion currents.",
+     "level": 50,
+     "level_reason": "Understanding the two-component nature of total current.",
+     "type": "consequence",
+     "source_quote": "This current is the sum of the hole diffusion current and the electron diffusion current.",
+     "source_card_id": "wc-phy12-semdasc-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical composition of the total diode current."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-046.f2",
+     "text": "I rises sharply after knee",
+     "peek": "Once the threshold voltage is crossed, the current increases rapidly.",
+     "level": 30,
+     "level_reason": "Basic shape of the I-V characteristic.",
+     "type": "consequence",
+     "source_quote": "Once the threshold is crossed, the current rises sharply.",
+     "source_card_id": "wc-phy12-semdasc-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the behavior of the current relative to a voltage condition."
+     }
+    }
+   ],
+   "lookalike_key": "diode-current",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-046"
+   ],
+   "source_quotes": [
+    "This current is the sum of the hole diffusion current and the electron diffusion current.",
+    "Once the threshold is crossed, the current rises sharply."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Total diode current is the sum of hole and electron diffusion currents, typically measured in milliamperes (mA)."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-047",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Knee Voltage Vₖ",
+    "level": 25,
+    "why": "The specific forward voltage (~0.7V for Si, ~0.2V for Ge) at which the diode current begins to increase rapidly."
+   },
+   "level": 25,
+   "level_reason": "Standard values for Si and Ge are essential for circuit problem solving.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-047.f1",
+     "text": "Si ≈ 0.7 V",
+     "peek": "Silicon diodes typically have a knee voltage of approximately 0.7 V.",
+     "level": 15,
+     "level_reason": "Core constant for electronics students.",
+     "type": "value",
+     "source_quote": "For Silicon, it is approximately 0.7 V",
+     "source_card_id": "wc-phy12-semdasc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a specific material constant value."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-047.f2",
+     "text": "Ge ≈ 0.2 V",
+     "peek": "Germanium diodes typically have a knee voltage of approximately 0.2 V.",
+     "level": 15,
+     "level_reason": "Core constant for electronics students.",
+     "type": "value",
+     "source_quote": "while for Germanium, it is around 0.2 V.",
+     "source_card_id": "wc-phy12-semdasc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a specific material constant value."
+     }
+    }
+   ],
+   "lookalike_key": "pn-threshold",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-047"
+   ],
+   "source_quotes": [
+    "For Silicon, it is approximately 0.7 V",
+    "while for Germanium, it is around 0.2 V."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The specific forward voltage (~0.7V for Si, ~0.2V for Ge) at which the diode current begins to increase rapidly."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-051",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ideal Diode",
+    "level": 30,
+    "why": "An ideal diode acts as a perfect conductor (R=0) when forward biased and a perfect insulator (R=∞) when reverse biased."
+   },
+   "level": 30,
+   "level_reason": "Fundamental simplification for solving introductory circuits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-051.f1",
+     "text": "Forward: R = 0 Ω",
+     "peek": "An ideal diode acts as a perfect conductor (closed switch) when forward biased.",
+     "level": 20,
+     "level_reason": "Definition of the ideal model in forward bias.",
+     "type": "condition",
+     "source_quote": "it acts as a closed switch with zero resistance.",
+     "source_card_id": "wc-phy12-semdasc-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the theoretical resistance in the forward condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-051.f2",
+     "text": "Reverse: R = ∞ Ω",
+     "peek": "An ideal diode acts as a perfect insulator (open switch) when reverse biased.",
+     "level": 20,
+     "level_reason": "Definition of the ideal model in reverse bias.",
+     "type": "condition",
+     "source_quote": "it acts as an open switch with infinite resistance, allowing zero current.",
+     "source_card_id": "wc-phy12-semdasc-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the theoretical resistance in the reverse condition."
+     }
+    }
+   ],
+   "lookalike_key": "diode-models",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-051"
+   ],
+   "source_quotes": [
+    "it acts as a closed switch with zero resistance.",
+    "it acts as an open switch with infinite resistance, allowing zero current."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An ideal diode acts as a perfect conductor (R=0) when forward biased and a perfect insulator (R=∞) when reverse biased."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-052",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Rec­ti­fi­ca­tion",
+    "level": 45,
+    "why": "A rectifier is a circuit that uses the unidirectional conduction property of a p-n junction diode to turn alternating voltage into a single-"
+   },
+   "level": 45,
+   "level_reason": "Application of diode characteristics in power electronics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-052.f1",
+     "text": "Output is pul­sat­ing DC",
+     "peek": "The rectified output is not smooth and consists of pulses of one polarity.",
+     "level": 40,
+     "level_reason": "Important distinction for filtering requirements.",
+     "type": "product",
+     "source_quote": "The output is not a steady DC but consists of pulses that always have the same polarity.",
+     "source_card_id": "wc-phy12-semdasc-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the specific nature of the output signal."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-052.f2",
+     "text": "Vbr must exceed Vpeak",
+     "peek": "The diode's breakdown voltage must be higher than the peak input voltage to avoid damage.",
+     "level": 60,
+     "level_reason": "Safety criteria for circuit design.",
+     "type": "condition",
+     "source_quote": "reverse breakdown voltage must exceed the peak secondary voltage of the transformer.",
+     "source_card_id": "wc-phy12-semdasc-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives a crucial operational safety condition for rectification circuits."
+     }
+    }
+   ],
+   "lookalike_key": "power-conversion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-052"
+   ],
+   "source_quotes": [
+    "The output is not a steady DC but consists of pulses that always have the same polarity.",
+    "reverse breakdown voltage must exceed the peak secondary voltage of the transformer."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A rectifier is a circuit that uses the unidirectional conduction property of a p-n junction diode to turn alternating voltage into a single-"
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-055",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Full-wave Rectifier",
+    "level": 35,
+    "why": "Converts both halves of the AC cycle into unidirectional current for higher efficiency."
+   },
+   "level": 35,
+   "level_reason": "Fundamental Class 12 electronics circuit used in power supplies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-055.f1",
+     "text": "fout = 2 fin",
+     "peek": "The output frequency is twice the input frequency because there are two pulses for every one AC cycle",
+     "level": 40,
+     "level_reason": "Core relationship between input and output frequencies.",
+     "type": "consequence",
+     "source_quote": "The output frequency is twice the input frequency because there are two pulses for every one AC cycle.",
+     "source_card_id": "wc-phy12-semdasc-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurate for full-wave."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy12-semdasc-v3-052",
+      "correction": "Frequency doubles only in full-wave; half-wave rectification keeps fout = fin."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-055.f2",
+     "text": "Il flows in same direction",
+     "peek": "The current through the load resistor flows in the same direction in both halves of the AC cycle",
+     "level": 30,
+     "level_reason": "Definition of the rectification result.",
+     "type": "consequence",
+     "source_quote": "the current through the load resistor RL flows in the same direction in both cases.",
+     "source_card_id": "wc-phy12-semdasc-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states load current is unidirectional."
+     }
+    }
+   ],
+   "lookalike_key": "rectifier-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-055"
+   ],
+   "source_quotes": [
+    "The output frequency is twice the input frequency because there are two pulses for every one AC cycle.",
+    "the current through the load resistor RL flows in the same direction in both cases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts both halves of the AC cycle into unidirectional current for higher efficiency."
+  },
+  {
+   "set_id": "mf-wc-phy12-semdasc-v3-059",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Rl C >> T/2",
+    "level": 60,
+    "why": "Condition for low ripple voltage in a full-wave rectifier power supply."
+   },
+   "level": 60,
+   "level_reason": "Quantitative condition for selecting filter components.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-059.f1",
+     "text": "τ = Rl C",
+     "peek": "The rate of voltage decay is governed by the product of load resistance and filter capacitance",
+     "level": 25,
+     "level_reason": "Basic definition of the RC time constant.",
+     "type": "symbol",
+     "source_quote": "The effectiveness of a capacitor filter depends on the time constant τ = RₗC.",
+     "source_card_id": "wc-phy12-semdasc-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard definition of time constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy12-semdasc-v3-059.f2",
+     "text": "Low Rl → high ripple",
+     "peek": "If the load resistance decreases (drawing more current), the time constant decreases and ripple increases",
+     "level": 70,
+     "level_reason": "Analyzes how load affects supply quality; common conceptual question.",
+     "type": "consequence",
+     "source_quote": "if the load Rₗ decreases (more current drawn), the time constant decreases, and the output ripple increases.",
+     "source_card_id": "wc-phy12-semdasc-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Lower Rl decreases time constant, increasing ripple."
+     }
+    }
+   ],
+   "lookalike_key": "power-filters",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy12-semdasc-v3-059"
+   ],
+   "source_quotes": [
+    "The effectiveness of a capacitor filter depends on the time constant τ = RₗC.",
+    "if the load Rₗ decreases (more current drawn), the time constant decreases, and the output ripple increases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Condition for low ripple voltage in a full-wave rectifier power supply."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-48419ba4-4b74-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "De Morgan's theorem: (A·B)' = ?",
+    "level": 25,
+    "why": "NAND of A,B equals OR of individual complements: (AB)' = Ā + B̄."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-48419ba4-4b74-.a",
+     "text": "Ā + B̄",
+     "peek": "De Morgan's theorem: (A·B)' = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Ā + B̄",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "48419ba4-4b74-48a0-b3c7-2908158a3cc0"
+   ],
+   "source_quotes": [
+    "De Morgan's theorem: (A·B)' = ?",
+    "Ā + B̄"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "NAND of A,B equals OR of individual complements: (AB)' = Ā + B̄."
+  },
+  {
+   "set_id": "mq-70ba8dce-0f51-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Boolean identity: A + 1 = ?",
+    "level": 25,
+    "why": "OR-ing any variable with 1 always gives 1 (domination law)."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-70ba8dce-0f51-.a",
+     "text": "1",
+     "peek": "Boolean identity: A + 1 = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "1",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "70ba8dce-0f51-40ef-9ce1-feaae8919e99"
+   ],
+   "source_quotes": [
+    "Boolean identity: A + 1 = ?",
+    "1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "OR-ing any variable with 1 always gives 1 (domination law)."
+  },
+  {
+   "set_id": "mq-d98d5ee3-28ca-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Boolean identity: A + 0 = ?",
+    "level": 25,
+    "why": "OR-ing any variable with 0 returns the variable itself (identity law)."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-d98d5ee3-28ca-.a",
+     "text": "A",
+     "peek": "Boolean identity: A + 0 = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "A",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "d98d5ee3-28ca-4ecf-a152-8fafe7ffe2f1"
+   ],
+   "source_quotes": [
+    "Boolean identity: A + 0 = ?",
+    "A"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "OR-ing any variable with 0 returns the variable itself (identity law)."
+  },
+  {
+   "set_id": "mq-f16a077d-fbdd-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Boolean identity: A + A = ?",
+    "level": 25,
+    "why": "Idempotent law: A OR A = A in Boolean algebra (not 2A as in normal algebra)."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-f16a077d-fbdd-.a",
+     "text": "A",
+     "peek": "Boolean identity: A + A = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "A",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "f16a077d-fbdd-4ea8-a19b-44b19f81a490"
+   ],
+   "source_quotes": [
+    "Boolean identity: A + A = ?",
+    "A"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Idempotent law: A OR A = A in Boolean algebra (not 2A as in normal algebra)."
+  },
+  {
+   "set_id": "mq-fad10ec6-3245-",
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subject": "Physics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Boolean identity: A + Ā = ?",
+    "level": 25,
+    "why": "A OR NOT-A is always 1; this is a fundamental Boolean complementary law."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-fad10ec6-3245-.a",
+     "text": "1",
+     "peek": "Boolean identity: A + Ā = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "1",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "fad10ec6-3245-475f-b871-ffec3b48103b"
+   ],
+   "source_quotes": [
+    "Boolean identity: A + Ā = ?",
+    "1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "A OR NOT-A is always 1; this is a fundamental Boolean complementary law."
+  }
+ ],
+ "import": {
+  "batch_id": "b-ab510fbd74c4",
+  "at": "2026-12-21T08:03:43.040719+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 22,
+  "imported": 22,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+    "set_count": 22,
+    "content_ceiling": 70,
+    "content_hash": "sha256:ceff1f181817ab06e79399858ba23d780e4630ea8836d3a5b3375225d504937b"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-832a1a4a5922",
+   "at": "2026-12-21T08:03:43.056905+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 5,
+   "imported": 4,
+   "rejected": [
+    {
+     "set_id": "mq-48419ba4-4b74-",
+     "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+     "reasons": [
+      "lint: ['unsafe_glyph']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+     "set_count": 26,
+     "content_ceiling": 70,
+     "content_hash": "sha256:b0e57f1595c7454f2c4955731f46b94a05d92fb47b4a69a106b08d07cac77b58"
+    }
+   ],
+   "status": "ok"
+  }
+ }
+}

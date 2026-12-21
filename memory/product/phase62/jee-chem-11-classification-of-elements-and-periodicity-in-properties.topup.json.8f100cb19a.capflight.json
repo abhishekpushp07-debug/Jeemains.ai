@@ -1,0 +1,311 @@
+{
+"specs": {
+"The bond distance in a chlorine molecule (Cl2) is measured as 198 pm.": {
+"family": "trend",
+"elements": [
+"Cl-Cl"
+],
+"values": [
+198
+],
+"property": "Bond Distance (pm)",
+"caption": "Bond distance of the Cl2 molecule"
+},
+"The metallic radius of copper is assigned a value of 128 pm.": {
+"family": "trend",
+"elements": [
+"Cu"
+],
+"values": [
+128
+],
+"property": "Metallic Radius (pm)",
+"caption": "Metallic radius of copper"
+},
+"Period II atomic radii: Li(152), Be(111), B(88), C(77), N(74), O(66), F(64) in pm.": {
+"family": "ptrend",
+"property": "radius",
+"series": "period2",
+"caption": "Atomic radii of Period 2 elements"
+},
+"Group 1 atomic radii: Li(152), Na(186), K(231), Rb(244), Cs(262) in pm.": {
+"family": "ptrend",
+"property": "radius",
+"series": "group1",
+"caption": "Atomic radii of Group 1 elements"
+},
+"First ionization enthalpies: Na (496), Mg (737), and Si (786) kJ mol–1.": {
+"family": "trend",
+"elements": [
+"Na",
+"Mg",
+"Si"
+],
+"values": [
+496,
+737,
+786
+],
+"property": "IE₁ (kJ/mol)",
+"caption": "First ionization enthalpies of Na, Mg, and Si"
+},
+"Period 3 electronegativity: Na(0.9), Mg(1.2), Al(1.5), Si(1.8), P(2.1), S(2.5), Cl(3.0).": {
+"family": "ptrend",
+"property": "EN",
+"series": "period3",
+"caption": "Electronegativity values of Period 3"
+},
+"Metallic radii: Lithium is 152 pm and Sodium is 186 pm.": {
+"family": "trend",
+"elements": [
+"Li",
+"Na"
+],
+"values": [
+152,
+186
+],
+"property": "Metallic Radius (pm)",
+"caption": "Metallic radii of Lithium and Sodium"
+},
+"Ionic radii: Be2+ is 31 pm and Mg2+ is 72 pm.": {
+"family": "trend",
+"elements": [
+"Be2+",
+"Mg2+"
+],
+"values": [
+31,
+72
+],
+"property": "Ionic Radius (pm)",
+"caption": "Ionic radii of Be2+ and Mg2+"
+},
+"Metallic radii: Boron is 88 pm and Aluminium is 143 pm.": {
+"family": "trend",
+"elements": [
+"B",
+"Al"
+],
+"values": [
+88,
+143
+],
+"property": "Metallic Radius (pm)",
+"caption": "Metallic radii of Boron and Aluminium"
+},
+"Transition elements show a reverse trend for metallic/non-metallic character compared to main group elements.": {
+"family": "ptable",
+"highlight": "d",
+"caption": "The d-block transition elements"
+},
+"Metals comprise more than seventy-eight per cent of all known elements.": {
+"family": "ptable",
+"highlight": "metals",
+"caption": "Metals (highlighted) make up over 78% of elements"
+},
+"Non-metals are few in number, being less than twenty in total.": {
+"family": "ptable",
+"highlight": "nonmetals",
+"caption": "Non-metals in the periodic table"
+},
+"The ground state energy of an electron in a hydrogen atom is –2.18 × 10^–18 J.": {
+"family": "graph",
+"x": {
+"label": "n",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "E (10⁻¹⁸ J)",
+"min": -2.5,
+"max": 0
+},
+"curves": [
+{
+"fn": "-2.18/(x**2)",
+"label": "E_n"
+}
+],
+"points": [
+{
+"x": 1,
+"y": -2.18,
+"label": "n=1"
+}
+],
+"caption": "Energy levels of the hydrogen atom"
+},
+"Second period IE1 order: Li < B < Be < C < O < N < F < Ne.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "period2",
+"caption": "IE₁ trend across the second period"
+},
+"Beryllium has a higher first ionization enthalpy than Boron due to penetration.": {
+"family": "boxes",
+"Z": 4,
+"caption": "Orbital diagram of Beryllium (Z=4)"
+},
+"The general outer electronic configuration of p-block elements is ns2np1-6.": {
+"family": "ptable",
+"highlight": "p",
+"caption": "The p-block elements"
+},
+"The p-block contains 6 columns because the p-subshell can hold maximum 6 electrons.": {
+"family": "ptable",
+"highlight": "p",
+"caption": "The six columns of the p-block"
+},
+"The correct decreasing order of oxidizing property is F > O > Cl > N.": {
+"family": "trend",
+"elements": [
+"F",
+"O",
+"Cl",
+"N"
+],
+"values": [
+3.98,
+3.44,
+3.16,
+3.04
+],
+"property": "Electronegativity",
+"caption": "Oxidizing property trend (by EN values)"
+},
+"The 3d transition series begins at scandium (Z = 21) with configuration 3d1 4s2.": {
+"family": "aufbau",
+"Z": 21,
+"caption": "Electronic configuration of Scandium (Z=21)"
+},
+"The fifth period starts with rubidium and includes the 4d series starting at yttrium.": {
+"family": "ptable",
+"highlight": "period:5",
+"caption": "Elements of the fifth period"
+},
+"The fifth period ends at xenon upon the filling of the 5p orbitals.": {
+"family": "ptable",
+"elements": [
+"Xe"
+],
+"caption": "Xenon at the end of the 5th period"
+},
+"Inner transition series (4f, 5f) are placed separately to maintain the periodic table's structure.": {
+"family": "ptable",
+"highlight": "f",
+"caption": "Inner transition series (f-block)"
+},
+"For n = 5, the energy order of orbitals is 5s < 4d < 5p.": {
+"family": "graph",
+"x": {
+"label": "Orbital",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Energy (n+l proxy)",
+"min": 0,
+"max": 7
+},
+"bars": [
+{
+"x": 1,
+"y": 5,
+"label": "5s"
+},
+{
+"x": 2,
+"y": 6,
+"label": "4d"
+},
+{
+"x": 3,
+"y": 6.2,
+"label": "5p"
+}
+],
+"caption": "Energy order of 5s, 4d, and 5p orbitals"
+}
+},
+"report": {
+"template_planned": 42,
+"spec_written": 42,
+"code_ok": 41,
+"judged_ok": 23,
+"ideas": 54,
+"template_coverage_after": 0.426
+},
+"why": {
+"Atomic numbers of elements in a period are always consecutive.": "Period 3 has 8 elements shown, but text/caption misaligns concept.",
+"Elements in the same period have different valencies due to increasing valence electrons.": "Period 2 is shown with 8 elements instead of 2 elements.",
+"Palladium (Pd) has an exceptional electronic configuration of 4d10 5s0.": "Palladium configuration shown as 4d8 instead of 4d10 5s0",
+"The f-block outer electronic configuration is (n-2)f1-14 (n-1)d0–1 ns2.": "Periodic table is empty and f-block is not highlighted",
+"Elements with atomic numbers greater than Uranium are called Transuranium Elements.": "Transuranium elements not highlighted in the periodic table",
+"Element Z=117 is a halogen (Group 17) with configuration [Rn] 5f14 6d10 7s2 7p5.": "Red box highlights group 18 instead of group 17",
+"Element Z=120 is an alkaline earth metal (Group 2) with configuration [Uuo] 8s2.": "Z=120 text says period 7, group 20, p-block incorrectly",
+"Metals constitute more than 78% of all known chemical elements.": "Metals highlight is incorrect, misses transition and main blocks"
+},
+"figplan": {
+"The bond distance in a chlorine molecule (Cl2) is measured as 198 pm.": "trend",
+"The metallic radius of copper is assigned a value of 128 pm.": "trend",
+"Atomic radii are measured using X-ray diffraction or other spectroscopic methods.": "photo:X-ray diffractometer",
+"Period II atomic radii: Li(152), Be(111), B(88), C(77), N(74), O(66), F(64) in pm.": "ptrend",
+"Group 1 atomic radii: Li(152), Na(186), K(231), Rb(244), Cs(262) in pm.": "ptrend",
+"Group 17 atomic radii: F(64), Cl(99), Br(114), I(133), At(140) in pm.": "concept",
+"The ionic radius of the fluoride ion (F–) is 136 pm.": "concept",
+"The ionic radius of the sodium ion (Na+) is 95 pm.": "trend",
+"First ionization enthalpies: Na (496), Mg (737), and Si (786) kJ mol–1.": "trend",
+"The reaction for electron gain enthalpy is represented as X(g) + e– → X–(g).": "concept",
+"Group 1 electron gain enthalpies (kJ/mol): H(-73), Li(-60), Na(-53), K(-48), Rb(-47), Cs(-46).": "concept",
+"Group 0 electron gain enthalpies (kJ/mol): He(+48), Ne(+116), Ar(+96), Kr(+96), Xe(+77), Rn(+68).": "ptrend",
+"Electronegativity generally increases from left to right across a period.": "ptable",
+"Period 3 electronegativity: Na(0.9), Mg(1.2), Al(1.5), Si(1.8), P(2.1), S(2.5), Cl(3.0).": "ptrend",
+"Group 1 electronegativity values: Li(1.0), Na(0.9), K(0.8), Rb(0.8), Cs(0.7).": "concept",
+"The term oxidation state is now frequently used instead of valence.": "concept",
+"The formula of the binary compound formed by aluminium and sulphur is Al2S3.": "concept",
+"Metallic radii: Lithium is 152 pm and Sodium is 186 pm.": "trend",
+"Ionic radii: Be2+ is 31 pm and Mg2+ is 72 pm.": "trend",
+"Metallic radii: Boron is 88 pm and Aluminium is 143 pm.": "trend",
+"Sodium oxide reacts with water to form sodium hydroxide: Na2O + H2O → 2NaOH.": "oxides",
+"Dichlorine heptoxide reacts with water to form perchloric acid: Cl2O7 + H2O → 2HClO4.": "oxides",
+"Transition elements show a reverse trend for metallic/non-metallic character compared to main group elements.": "ptable",
+"Atomic numbers of elements in a period are always consecutive.": "concept",
+"Elements in the same period have different valencies due to increasing valence electrons.": "concept",
+"Metals comprise more than seventy-eight per cent of all known elements.": "ptable",
+"Non-metals are few in number, being less than twenty in total.": "ptable",
+"Highly reactive elements occur in combined forms rather than a free state in nature.": "photo:mineral ore",
+"The ground state energy of an electron in a hydrogen atom is –2.18 × 10^–18 J.": "graph",
+"Second period IE1 order: Li < B < Be < C < O < N < F < Ne.": "ptrend",
+"Beryllium has a higher first ionization enthalpy than Boron due to penetration.": "boxes",
+"Group 13 IE1 (kJ/mol): B(801), Al(577), Ga(579), In(558), Tl(589).": "concept",
+"First ionization enthalpies for two isotopes of the same element are expected to be identical.": "concept",
+"The general outer electronic configuration of p-block elements is ns2np1-6.": "ptable",
+"The stable binary compound formed by Aluminium and Iodine is AlI3.": "concept",
+"Phosphorus and Fluorine form stable binary compounds PF3 or PF5.": "concept",
+"The p-block contains 6 columns because the p-subshell can hold maximum 6 electrons.": "ptable",
+"Nuclear mass does not affect valence shell electrons or the chemical properties of elements.": "concept",
+"The correct decreasing order of oxidizing property is F > O > Cl > N.": "trend",
+"Lithium (Z = 3) has the electronic configuration [He] 2s1.": "concept",
+"Sodium (Z = 11) has the electronic configuration [Ne] 3s1.": "concept",
+"Potassium (Z = 19) has the electronic configuration [Ar] 4s1.": "concept",
+"Rubidium (Z = 37) has the electronic configuration [Kr] 5s1.": "concept",
+"Caesium (Z = 55) has the electronic configuration [Xe] 6s1.": "concept",
+"Francium (Z = 87) has the electronic configuration [Rn] 7s1.": "concept",
+"s-block elements are never found pure in nature due to their high chemical reactivity.": "photo:alkali metal oil",
+"Palladium (Pd) has an exceptional electronic configuration of 4d10 5s0.": "concept",
+"The f-block outer electronic configuration is (n-2)f1-14 (n-1)d0–1 ns2.": "concept",
+"All actinoid elements are radioactive in nature.": "photo:radiation symbol",
+"Elements with atomic numbers greater than Uranium are called Transuranium Elements.": "concept",
+"Element Z=117 is a halogen (Group 17) with configuration [Rn] 5f14 6d10 7s2 7p5.": "concept",
+"Element Z=120 is an alkaline earth metal (Group 2) with configuration [Uuo] 8s2.": "concept",
+"Metals constitute more than 78% of all known chemical elements.": "concept",
+"Mercury is liquid; Gallium (303K) and Caesium (302K) have exceptionally low melting points.": "photo:liquid mercury",
+"Boron and carbon are non-metals that possess high melting and boiling points.": "photo:diamond",
+"The 3d transition series begins at scandium (Z = 21) with configuration 3d1 4s2.": "aufbau",
+"The fifth period starts with rubidium and includes the 4d series starting at yttrium.": "ptable",
+"The fifth period ends at xenon upon the filling of the 5p orbitals.": "ptable",
+"Inner transition series (4f, 5f) are placed separately to maintain the periodic table's structure.": "ptable",
+"For n = 5, the energy order of orbitals is 5s < 4d < 5p.": "graph"
+}
+}

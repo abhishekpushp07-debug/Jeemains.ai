@@ -2974,11 +2974,9 @@
    ]
   },
   "wc-math11-bt-v3-004": {
-   "family": "flow",
-   "steps": [
-    "Binomial Expansion for Index n = 1",
-    "the binomial (a + b)¹ results in exactly two terms"
-   ]
+   "family": "pascal",
+   "n": 1,
+   "r": 1
   },
   "wc-math11-bt-v3-005": {
    "family": "pascal",
@@ -3080,11 +3078,9 @@
    "caption": "Pascal's Triangle structure in nCr notation"
   },
   "wc-math11-bt-v3-022": {
-   "family": "flow",
-   "steps": [
-    "The Coefficients of the Seventh Power Expansion",
-    "The sum of these eight coefficients is 2⁷ = 128"
-   ]
+   "family": "pascal",
+   "n": 7,
+   "r": 3
   },
   "wc-math11-bt-v3-023": {
    "family": "flow",
@@ -3143,11 +3139,9 @@
    ]
   },
   "wc-math11-bt-v3-032": {
-   "family": "flow",
-   "steps": [
-    "The First Term Boundary: kC0 = C0 = 1",
-    "The leading coefficient is always 1"
-   ]
+   "family": "pascal",
+   "n": 6,
+   "r": 0
   },
   "wc-math11-bt-v3-033": {
    "family": "pascal",
@@ -3156,11 +3150,9 @@
    "caption": "Boundary identity: 5C5 = 4C4 = 1"
   },
   "wc-math11-bt-v3-034": {
-   "family": "flow",
-   "steps": [
-    "Completion of the Induction Proof",
-    "proving it for all natural numbers"
-   ]
+   "family": "pascal",
+   "n": 2,
+   "r": 2
   },
   "wc-math11-bt-v3-035": {
    "family": "pascal",
@@ -3220,8 +3212,7 @@
   "wc-math11-bt-v3-044": {
    "family": "pascal",
    "n": 5,
-   "r": 4,
-   "caption": "Finding the 2nd term from the end of (a + b)^5"
+   "r": 1
   },
   "wc-math11-bt-v3-045": {
    "family": "flow",
@@ -3361,11 +3352,9 @@
    "caption": "Greatest coefficients 5C2, 5C3 = 10 for odd n=5"
   },
   "wc-math11-bt-v3-060": {
-   "family": "flow",
-   "steps": [
-    "Divisibility of Product of r Consecutive Integers",
-    "fails if r is not a positive integer"
-   ]
+   "family": "pascal",
+   "n": 3,
+   "r": 2
   },
   "wc-math11-bt-v3-061": {
    "family": "flow",
@@ -3375,11 +3364,174 @@
    ]
   },
   "wc-math11-bt-v3-062": {
-   "family": "flow",
-   "steps": [
-    "Terms in ⁿ: Divisibility by the second quantity",
-    "rule applies only for positive integral indices n"
-   ]
+   "family": "pascal",
+   "n": 5,
+   "r": 1,
+   "note": "Terms in (a + b)ⁿ: Divisibility by the second",
+   "seed": 64
+  },
+  "wc-math11-bt-v3-078": {
+   "family": "pascal",
+   "n": 3,
+   "r": 0,
+   "note": "The Definitive Pascal's Triangle (1665)",
+   "seed": 13
+  },
+  "wc-math11-bt-v3-082": {
+   "family": "pascal",
+   "n": 2,
+   "r": 1,
+   "note": "Origin of the term 'Binomial Coefficients'",
+   "seed": 90
+  },
+  "wc-math11-bt-v3-083": {
+   "family": "pascal",
+   "n": 7,
+   "r": 3,
+   "note": "Bombelli's Coefficients for n=1 to 7",
+   "seed": 79
+  },
+  "wc-math11-bt-v3-084": {
+   "family": "pascal",
+   "n": 1,
+   "r": 1,
+   "note": "Binomial Expansion for Unit Index: (a + b)¹",
+   "seed": 10
+  },
+  "wc-math11-bt-v3-076": {
+   "family": "pascal",
+   "n": 3,
+   "r": 0,
+   "note": "Meru Prastara: Ancient Indian Binomial Origins",
+   "seed": 32
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-math11-bt-v3-004",
+   "wc-math11-bt-v3-022",
+   "wc-math11-bt-v3-032",
+   "wc-math11-bt-v3-034",
+   "wc-math11-bt-v3-044",
+   "wc-math11-bt-v3-060",
+   "wc-math11-bt-v3-062",
+   "wc-math11-bt-v3-078",
+   "wc-math11-bt-v3-082",
+   "wc-math11-bt-v3-083",
+   "wc-math11-bt-v3-084",
+   "wc-math11-bt-v3-076"
+  ],
+  "unresolved": {
+   "wc-math11-bt-v3-001": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-003": [
+    "judge: Diagram shows Pascal triangle row 1 instead of power zero and card's example values."
+   ],
+   "wc-math11-bt-v3-009": [
+    "judge: Diagram shows geometric progression instead of binomial expansion powers."
+   ],
+   "wc-math11-bt-v3-010": [
+    "judge: Diagram shows vector addition instead of the binomial theorem constant index property."
+   ],
+   "wc-math11-bt-v3-017": [
+    "judge: The card focuses on n=12 limitations, but the image shows n=8."
+   ],
+   "wc-math11-bt-v3-023": [
+    "fplot cannot draw this idea"
+   ],
+   "wc-math11-bt-v3-024": [
+    "judge: The card is about binomial summation index bounds, but the diagram shows a number line with 'x'."
+   ],
+   "wc-math11-bt-v3-028": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-029": [
+    "judge: Diagram shows polynomial curves y=x^2 and y=x^3, irrelevant to binomial theorem expansion scaling."
+   ],
+   "wc-math11-bt-v3-030": [
+    "judge: Diagram shows vector addition instead of binomial coefficients and Pascal's triangle from the card."
+   ],
+   "wc-math11-bt-v3-031": [
+    "duplicate figure"
+   ],
+   "wc-math11-bt-v3-036": [
+    "judge: Diagram shows permutations and combinations instead of the term position vs index r offset."
+   ],
+   "wc-math11-bt-v3-037": [
+    "judge: The diagram uses Pascal's triangle instead of showing the explicit binomial expansion formula and terms."
+   ],
+   "wc-math11-bt-v3-045": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-046": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-047": [
+    "judge: Diagram shows Pascal's triangle instead of comparing large powers via binomial approximation."
+   ],
+   "wc-math11-bt-v3-048": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-049": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-050": [
+    "judge: Diagram shows Pascal's triangle, not the formula and expansion for (a+b)^n - (a-b)^n."
+   ],
+   "wc-math11-bt-v3-051": [
+    "no spec"
+   ],
+   "wc-math11-bt-v3-052": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-053": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-054": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-055": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-056": [
+    "seq cannot draw this idea"
+   ],
+   "wc-math11-bt-v3-061": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-063": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-068": [
+    "duplicate figure"
+   ],
+   "wc-math11-bt-v3-070": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-071": [
+    "text family again"
+   ],
+   "wc-math11-bt-v3-074": [
+    "judge: Diagram shows a generic polynomial curve instead of the binomial expansion and numerical computation."
+   ],
+   "wc-math11-bt-v3-075": [
+    "judge: Diagram shows a Venn diagram for set theory, unrelated to the factorization theorem."
+   ],
+   "wc-math11-bt-v3-077": [
+    "duplicate figure"
+   ],
+   "wc-math11-bt-v3-079": [
+    "figure shows 6 ('6**x - 5*x') - not in the card's text"
+   ],
+   "wc-math11-bt-v3-081": [
+    "figure shows 9 ('x**3 - 9*x**2 + 27*x - 27') - not in the card's text",
+    "figure shows 27 ('x**3 - 9*x**2 + 27*x - 27') - not in the card's text"
+   ],
+   "wc-math11-bt-v3-086": [
+    "no spec"
+   ]
+  },
+  "stopped": null
  }
 }

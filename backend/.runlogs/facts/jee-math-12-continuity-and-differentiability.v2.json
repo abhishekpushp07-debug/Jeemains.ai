@@ -1,0 +1,2036 @@
+[
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The second order derivative of y with respect to x is obtained by differentiating dy/dx again with respect to x.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The second order derivative of y = f(x) is denoted by d\u00b2y/dx\u00b2, f''(x), D\u00b2y, y'', or y\u2082.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "Higher order derivatives can be defined similarly to the second order derivative.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "If y = x\u00b3 + tan x, the first derivative dy/dx is 3x\u00b2 + sec\u00b2 x.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "If y = x\u00b3 + tan x, the second derivative d\u00b2y/dx\u00b2 is 6x + 2 sec\u00b2 x tan x.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For y = A sin x + B cos x, the second derivative d\u00b2y/dx\u00b2 satisfies the equation d\u00b2y/dx\u00b2 + y = 0.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For y = 3e\u00b2\u02e3 + 2e\u00b3\u02e3, the first derivative dy/dx is 6e\u00b2\u02e3 + 6e\u00b3\u02e3.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For y = 3e\u00b2\u02e3 + 2e\u00b3\u02e3, the second derivative d\u00b2y/dx\u00b2 is 12e\u00b2\u02e3 + 18e\u00b3\u02e3.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For y = sin\u207b\u00b9 x, the first derivative dy/dx is 1/\u221a(1 - x\u00b2).",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For y = sin\u207b\u00b9 x, the second order derivative satisfies (1 - x\u00b2)y\u2082 - xy\u2081 = 0.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The function y = log\u2087(log x) is defined for all real numbers x > 1.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of log\u2087(log x) is 1/(x log 7 log x).",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The function f(x) = cos\u207b\u00b9(sin x) simplifies to \u03c0/2 - x.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of f(x) = cos\u207b\u00b9(sin x) is -1.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "f(x) = tan\u207b\u00b9[sin x / (1 + cos x)] is defined for all real numbers where cos x \u2260 -1.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "f(x) = tan\u207b\u00b9[sin x / (1 + cos x)] is defined at all values except odd multiples of \u03c0.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of f(x) = tan\u207b\u00b9[sin x / (1 + cos x)] is 1/2.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The function f(x) = sin\u207b\u00b9[2\u02e3\u207a\u00b9 / (1 + 4\u02e3)] is defined at every real number.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For f(x) = sin\u207b\u00b9[2\u02e3\u207a\u00b9 / (1 + 4\u02e3)], the substitution 2\u02e3 = tan \u03b8 simplifies the function to 2\u03b8.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of f(x) = sin\u207b\u00b9[2\u02e3\u207a\u00b9 / (1 + 4\u02e3)] is (2\u02e3\u207a\u00b9 log 2) / (1 + 4\u02e3).",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The function f(x) = (sin x)^(sin x) is defined for all 0 < x < \u03c0.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of (sin x)^(sin x) is (sin x)^(sin x) cos x (1 + log(sin x)).",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For x = a^(t + 1/t) and y = (t + 1/t)\u1d43, the derivatives are defined for all real t \u2260 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "In parametric differentiation, dy/dx = (dy/dt) / (dx/dt) provided dx/dt \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For the parametric functions in Example 42, dx/dt \u2260 0 only if t \u2260 \u00b11.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of sin\u00b2 x with respect to e^(cos x) is -2 cos x / e^(cos x).",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For Exercise 5.7, item 15: If y = 500e\u2077\u02e3 + 600e\u207b\u2077\u02e3, then d\u00b2y/dx\u00b2 = 49y.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For Exercise 5.7, item 16: If e\u02b8(x + 1) = 1, then d\u00b2y/dx\u00b2 = (dy/dx)\u00b2.",
+  "type": "step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "Miscellaneous Exercise item 4: sin\u207b\u00b9(x\u221ax) is defined for 0 \u2264 x \u2264 1.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "Miscellaneous Exercise item 12: dy/dx for y = 12(1 - cos t) and x = 10(t - sin t) is defined for -\u03c0/2 < t < \u03c0/2.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "A real valued function is continuous at a point if its limit at that point equals the function's value at that point.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "A function is continuous if it is continuous on the whole of its domain.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "If f and g are continuous functions, their sum (f + g)(x) is continuous.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "If f and g are continuous functions, their difference (f - g)(x) is continuous.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "If f and g are continuous functions, their product (f . g)(x) is continuous.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "If f and g are continuous functions, their quotient (f/g)(x) is continuous wherever g(x) \u2260 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "Every differentiable function is continuous.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The converse of the statement 'every differentiable function is continuous' is not true.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "Chain rule is the rule used to differentiate composites of functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "If f = v o u and t = u(x), then df/dx = (dv/dt) * (dt/dx), provided both derivatives exist.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of sin\u207b\u00b9 x is 1 / \u221a(1 - x\u00b2).",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of cos\u207b\u00b9 x is -1 / \u221a(1 - x\u00b2).",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of tan\u207b\u00b9 x is 1 / (1 + x\u00b2).",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of e\u02e3 is e\u02e3.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of log x is 1/x.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "Logarithmic differentiation is used for functions of the form f(x) = [u(x)]^v(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "In logarithmic differentiation, both f(x) and u(x) must be positive to make sense.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "For the function f(x) = |x|\u00b3, the second derivative f\u2033(x) exists for all real x.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "The derivative of a determinant y where one row contains functions and others are constants involves differentiating only the functional row.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "5.7",
+  "fact": "A function can be continuous everywhere but not differentiable at exactly two points.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "A third variable linking two variables x and y separately establishes a relation between x and y.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "The third variable linking two variables x and y is called the parameter.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "A relation expressed in the form x = f(t), y = g(t) is said to be in parametric form with parameter t.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "The derivative dy/dt is equal to (dy/dx) multiplied by (dx/dt) by the chain rule.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "The derivative dy/dx equals (dy/dt) divided by (dx/dt) whenever dx/dt is not equal to 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "The formula for dy/dx in parametric form is g'(t) divided by f'(t), provided f'(t) is not 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "If x = a cos \u03b8 and y = a sin \u03b8, then dx/d\u03b8 = \u2013 a sin \u03b8.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "If x = a cos \u03b8 and y = a sin \u03b8, then dy/d\u03b8 = a cos \u03b8.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "For x = a cos \u03b8 and y = a sin \u03b8, dy/dx equals \u2013 cot \u03b8.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "If x = at^2 and y = 2at, then dx/dt = 2at and dy/dt = 2a.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "For x = at^2 and y = 2at, dy/dx equals 1/t.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "If x = a (\u03b8 + sin \u03b8) and y = a (1 \u2013 cos \u03b8), then dx/d\u03b8 = a(1 + cos \u03b8).",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "If x = a (\u03b8 + sin \u03b8) and y = a (1 \u2013 cos \u03b8), then dy/d\u03b8 = a sin \u03b8.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "For x = a (\u03b8 + sin \u03b8) and y = a (1 \u2013 cos \u03b8), dy/dx equals tan(\u03b8/2).",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "The derivative dy/dx is expressed in terms of the parameter only, without directly involving main variables x and y.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "The equation x^(2/3) + y^(2/3) = a^(2/3) has parametric equations x = a cos^3 \u03b8 and y = a sin^3 \u03b8.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "For x = a cos^3 \u03b8, dx/d\u03b8 equals \u2013 3a cos^2 \u03b8 sin \u03b8.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "For y = a sin^3 \u03b8, dy/d\u03b8 equals 3a sin^2 \u03b8 cos \u03b8.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "For the curve x^(2/3) + y^(2/3) = a^(2/3), dy/dx equals \u2013 tan \u03b8 or \u2013cube root of (y/x).",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "Exercise 1: x = 2at^2, y = at^4; derivative dy/dx is found without eliminating the parameter.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "Exercise 3: x = sin t, y = cos 2t defines x and y parametrically.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "Exercise 4: x = 4t, y = 4/t defines a parametric relation.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "Exercise 7: x and y are defined by terms involving sin^3 t, cos^3 t, and square root of cos 2t.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "Exercise 8: x = a(cos t + log tan(t/2)) and y = a sin t defines a parametric form.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "5.6",
+  "fact": "Exercise 11: If x = sqrt(a^sin\u207b\u00b9 t) and y = sqrt(a^cos\u207b\u00b9 t), then dy/dx = \u2013y/x.",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "Logarithmic differentiation is used to differentiate functions of the form y = f(x) = [u(x)]^v(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "Taking logarithm to base e converts y = [u(x)]^v(x) into log y = v(x) log [u(x)].",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The derivative of log y with respect to x is (1/y) * (dy/dx).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The formula for dy/dx in logarithmic differentiation is y * [(v(x)/u(x)) * u'(x) + v'(x) * log u(x)].",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "In logarithmic differentiation, functions f(x) and u(x) must always be positive for logarithms to be defined.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The derivative of a^x with respect to x is a^x log a, where a is a positive constant.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "Example 28 shows d/dx(a^x) can be calculated as d/dx(e^(x log a)).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The derivative of x^(sin x) for x > 0 is x^(sin x) * [(sin x / x) + cos x * log x].",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "For y = x^(sin x), taking logarithms results in log y = sin x log x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "If y^x + x^y + x^x = a^b, the derivative is found by setting u = y^x, v = x^y, and w = x^x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The derivative of x^x is x^x (1 + log x).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The derivative du/dx for u = y^x is y^x * [(x/y)(dy/dx) + log y].",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The derivative dv/dx for v = x^y is x^y * [(y/x) + (log x)(dy/dx)].",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The sum of derivatives du/dx + dv/dx + dw/dx equals 0 when u + v + w = a^b.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "Exercise 5.5 question 16 requires finding the derivative of f(x) = (1 + x)(1 + x^2)(1 + x^4)(1 + x^8).",
+  "type": "example organism"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "Product rule, polynomial expansion, and logarithmic differentiation yield the same answer for differentiating (x^2 - 5x + 8)(x^3 + 7x + 9).",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "The derivative of the product u.v.w is (du/dx)vw + u(dv/dx)w + uv(dw/dx).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "5.5",
+  "fact": "Logarithmic differentiation is illustrated as a method for functions where the base and exponent both depend on x.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Curves of functions like y = x, y = x^2, y = x^3, and y = x^4 get steeper as the power of x increases.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The steeper a curve is, the faster the rate of growth of the function.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "For fixed increment in x > 1, the increment in y = x^n increases as n increases.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The graph of y = x^n leans more towards the y-axis as n increases.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The growth of polynomial functions is dependent on the degree; higher degree means greater growth.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The function y = 10^x grows faster than any polynomial function x^n for any positive integer n.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "For x = 10^3, the polynomial f100(x) equals 10^300, while the exponential f(x) equals 10^1000.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "For all x > 10^3, the function 10^x is greater than x^100.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Definition 3: The exponential function with positive base b > 1 is defined as y = f(x) = b^x.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Fig 5.9 displays sketches of y = x, y = x^2, y = x^3, y = x^4, and y = 10^x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The domain of the exponential function is R, the set of all real numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The range of the exponential function is the set of all positive real numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The point (0, 1) is always on the graph of the exponential function because b^0 = 1 for any b > 1.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The exponential function is ever increasing; the graph rises as it moves from left to right.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "In the second quadrant, the exponential graph approaches the x-axis but never meets it for large negative x values.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "An exponential function with base 10 is called the common exponential function.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The sum of the series 1 + 1/1! + 1/2! + ... is denoted by e and is between 2 and 3.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The natural exponential function is defined using base e as y = e^x.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Definition 4: Logarithm of a to base b is x if b^x = a, for real number b > 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The expression 2^3 = 8 is equivalent to the logarithmic form log2 8 = 3.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The expression 10^4 = 10000 is equivalent to log10 10000 = 4.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The number 625 can be expressed as 5^4 or 25^2, equivalent to log5 625 = 4 or log25 625 = 2.",
+  "type": "example"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The logarithmic function logb maps positive real numbers (R+) to all real numbers (R).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Logarithms with base 10 are common logarithms; logarithms with base e are natural logarithms.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "In Chapter 5, log x denotes the natural logarithm function to base e, often denoted as ln x.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Fig 5.10 displays plots of the logarithm function for base 2, e, and 10.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The domain of the log function is R+; logarithm of non-positive numbers cannot be meaningfully defined.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The range of the log function is the set of all real numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The point (1, 0) is always on the graph of the log function.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The log function is ever increasing; the graph rises as it moves from left to right.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "In the fourth quadrant, the log graph approaches the y-axis but never meets it as x nears zero.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Fig 5.11 shows that y = e^x and y = ln x are mirror images reflected in the line y = x.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The change of base rule states loga p = (logb p) / (logb a).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The product rule for logarithms states logb (pq) = logb p + logb q.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The power rule logb p^n = n logb p is true for any real number n.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The division rule for logarithms is logb (x / y) = logb x - logb y.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The identity x = e^log x is true for all positive real x but not for non-positive real numbers.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Natural exponential functions and logarithms are defined for positive values of x.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The natural exponential function does not change during the process of differentiation.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Theorem 5 (1) states the derivative of e^x w.r.t. x is e^x.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Theorem 5 (2) states the derivative of log x w.r.t. x is 1/x.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The derivative of e^-x is calculated using the chain rule as -e^-x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The derivative of sin (log x), where x > 0, is cos (log x) / x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The derivative of cos^-1 (e^x) is -e^x / sqrt(1 - e^2x).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "The derivative of e^cos x is -sin x * e^cos x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Supplementary material for Theorem 5 is provided on Page 222.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Exercise 5.4 Question 6 involves the function sum e^x + e^x^2 + ... + e^x^5.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Exercise 5.4 Question 7 requires x > 0 for the function sqrt(e^sqrt(x)).",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Exercise 5.4 Question 8 requires x > 1 for the function log (log x).",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Exercise 5.4 Question 9 requires x > 0 for the function cos x / log x.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "5.4",
+  "fact": "Exercise 5.4 Question 10 requires x > 0 for the function cos (log x + e^x).",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative of a real function f at point c in its domain is defined as the limit of [f(c + h) - f(c)] / h as h approaches 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative of f at c is denoted by f\u2032(c) or d/dx(f(x)) at x = c.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The function f'(x) is defined by the limit of [f(x + h) - f(x)] / h as h approaches 0, wherever the limit exists.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative of f is denoted by f\u2032(x), d/dx(f(x)), dy/dx, or y\u2032 if y = f(x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Differentiation is the process of finding the derivative of a function.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The phrase 'differentiate f(x) with respect to x' means to find f\u2032(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Algebra of derivatives rule 1: (u \u00b1 v)\u2032 = u\u2032 \u00b1 v\u2032.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Algebra of derivatives rule 2: (uv)\u2032 = u\u2032v + uv\u2032, also known as the Leibnitz or product rule.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Algebra of derivatives rule 3: (u/v)\u2032 = (u\u2032v - uv\u2032) / v\u00b2, provided v \u2260 0, known as the Quotient rule.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Table 5.3: The derivative of f(x) = x\u207f is f\u2032(x) = nx\u207f\u207b\u00b9.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Table 5.3: The derivative of f(x) = sin x is f\u2032(x) = cos x.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Table 5.3: The derivative of f(x) = cos x is f\u2032(x) = -sin x.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Table 5.3: The derivative of f(x) = tan x is f\u2032(x) = sec\u00b2 x.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "If the limit of [f(c + h) - f(c)] / h as h approaches 0 does not exist, f is not differentiable at c.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Function f is differentiable at c if both left hand and right hand derivatives at c are finite and equal.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "A function is differentiable in interval [a, b] if it is differentiable at every point, using one-sided derivatives at end points a and b.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "A function is differentiable in an interval (a, b) if it is differentiable at every point of (a, b).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Theorem 3 states: If a function f is differentiable at a point c, then it is also continuous at that point.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Corollary 1 states: Every differentiable function is continuous.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The converse of Theorem 3 is not true; continuous functions may not be differentiable.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The function f(x) = |x| is a continuous function but is not differentiable at x = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "At x = 0 for f(x) = |x|, the left hand limit is -1 and the right hand limit is 1.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Theorem 4 (Chain Rule): If f = v o u, t = u(x), and dt/dx and dv/dt exist, then df/dx = (dv/dt) * (dt/dx).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Extended Chain Rule: If f = (w o u) o v, t = v(x), and s = u(t), then df/dx = (dw/ds) * (ds/dt) * (dt/dx).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Example 21: The derivative of f(x) = sin (x\u00b2) is 2x cos(x\u00b2).",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Exercise 5.2, Item 9: The function f(x) = |x \u2013 1| is not differentiable at x = 1.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Exercise 5.2, Item 10: The greatest integer function f(x) = [x] is not differentiable at x = 1 and x = 2.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Explicit function: A relationship where y is easily solved for x as y = f(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Implicit function: A relationship between x and y where y is not easily solved in terms of x.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "In differentiating implicit functions like x \u2013 y = \u03c0, d/dx(\u03c0) equals 0 because \u03c0 is a constant.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Inverse trigonometric functions are continuous functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The proof for the continuity of inverse trigonometric functions is not provided in this text.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Chain rule is used to find derivatives of inverse trigonometric functions.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "To find the derivative of f(x) = sin\u20131 x, assume the derivative exists.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Let y = sin\u20131 x, then x = sin y.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Differentiating x = sin y with respect to x gives 1 = cos y (dy/dx).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative dy/dx = 1/cos y is defined only when cos y \u2260 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative of sin\u20131 x is defined only when sin\u20131 x \u2260 \u2013\u03c0/2 or \u03c0/2.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "For the derivative of sin\u20131 x to be defined, x must not equal \u20131 or 1.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative of sin\u20131 x exists for x belonging to the open interval (\u20131, 1).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "For x \u2208 (\u20131, 1), sin (sin\u20131 x) = x.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The identity cos^2 y = 1 \u2013 (sin y)^2 is used to find the derivative of sin\u20131 x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Since y \u2208 (\u2013\u03c0/2, \u03c0/2), cos y is positive.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "For x \u2208 (\u20131, 1), cos y is equal to \u221a(1 \u2013 x^2).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative of sin\u20131 x for x \u2208 (\u2013 1, 1) is 1 / \u221a(1 \u2013 x^2).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The domain of the derivative of sin\u20131 x is (-1, 1).",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative f'(x) for f(x) = sin\u20131 x is 1 / \u221a(1 \u2013 x^2).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The domain of the derivative of cos-1 x is (-1, 1).",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative f'(x) for f(x) = cos-1 x is \u20131 / \u221a(1 \u2013 x^2).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The domain of the derivative of tan-1 x is R (the set of real numbers).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "The derivative f'(x) for f(x) = tan-1 x is 1 / (1 + x^2).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Equation 7 in Exercise 5.3 is sin^2 y + cos xy = \u03ba.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Equation 8 in Exercise 5.3 is sin^2 x + cos^2 y = 1.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Equation 10 in Exercise 5.3 is y = tan\u20131((3x \u2013 x^3)/(1 \u2013 3x^2)) for \u20131/\u221a3 < x < 1/\u221a3.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Equation 11 in Exercise 5.3 is y = cos\u20131((1 \u2013 x^2)/(1 + x^2)) for 0 < x < 1.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Equation 14 in Exercise 5.3 is y = sin\u20131(2x\u221a(1 \u2013 x^2)) for \u20131/\u221a2 < x < 1/\u221a2.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "5.3",
+  "fact": "Equation 15 in Exercise 5.3 is y = sec\u20131(1 / (2x^2 \u2013 1)) for 0 < x < 1/\u221a2.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Sir Issac Newton lived from 1642 to 1727.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Continuity, differentiability, and their relations are continuation concepts of differentiation of functions from Class XI.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Inverse trigonometric functions, exponential functions, and logarithmic functions are introduced for differentiation techniques.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) = 1 if x \u2264 0 and f(x) = 2 if x > 0 is defined at every point of the real line.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "In Fig 5.1, the left hand limit of f at 0 is 1 and the right hand limit is 2.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "A function is not continuous at a point if the graph cannot be drawn without lifting the pen from the paper.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) = 1 if x \u2260 0 and f(x) = 2 if x = 0 has left and right hand limits equal to 1 at x = 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) = 1 if x \u2260 0 and f(x) = 2 if x = 0 is not continuous at x = 0 because f(0) equals 2.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Fig 5.2 illustrates a function that is not continuous at x = 0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Definition 1: A real function f is continuous at c if lim x\u2192c f(x) = f(c).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "A function is continuous at x = c if it is defined at c and the value at c equals the limit at c.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Continuity at x = c requires the left hand limit, right hand limit, and value of the function to exist and be equal.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If f is not continuous at c, c is called a point of discontinuity of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Example 1: f(x) = 2x + 3 is continuous at x = 1 because lim x\u21921 f(x) = 5 = f(1).",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Example 2: f(x) = x^2 is continuous at x = 0 because lim x\u21920 f(x) = 0 = f(0).",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Example 3: f(x) = |x| is continuous at x = 0 because left limit, right limit, and f(0) all equal 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "|x| is defined as -x if x < 0 and x if x \u2265 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Example 4: f(x) = x^3 + 3 if x \u2260 0 and f(x) = 1 if x = 0 is not continuous at x = 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "In Example 4, x = 0 is the only point of discontinuity for the function.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Example 5: The constant function f(x) = k is continuous at every real number.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Example 6: The identity function f(x) = x is continuous at every real number.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Definition 2: A real function f is continuous if it is continuous at every point in its domain.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f to be continuous on [a, b], it must be continuous at every point in (a, b).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Continuity at the left endpoint 'a' of [a, b] means lim x\u2192a+ f(x) = f(a).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Continuity at the right endpoint 'b' of [a, b] means lim x\u2192b- f(x) = f(b).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "At endpoint 'a', the left hand limit lim x\u2192a- f(x) does not make sense if the domain is [a, b].",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "At endpoint 'b', the right hand limit lim x\u2192b+ f(x) does not make sense if the domain is [a, b].",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If the domain of f is a singleton, f is a continuous function.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The modulus function f(x) = |x| is continuous at x = 0.",
+  "type": "Example 3 reference"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) = |x|, if c < 0, f(c) = -c and lim x\u2192c f(x) = -c.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The modulus function f(x) = |x| is continuous at all negative real numbers.",
+  "type": "property"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) = |x|, if c > 0, f(c) = c and lim x\u2192c f(x) = c.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The modulus function f(x) = |x| is continuous at all positive real numbers.",
+  "type": "property"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = |x| is continuous at all points.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = x^3 + x^2 - 1 is defined at every real number c.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The value of f(x) = x^3 + x^2 - 1 at c is c^3 + c^2 - 1.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The limit of f(x) = x^3 + x^2 - 1 as x approaches c is c^3 + c^2 - 1.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "A function is continuous if lim x\u2192c f(x) = f(c) for every real number.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = 1/x is defined for all x \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) = 1/x, if c \u2260 0, f(c) = 1/c.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The limit of f(x) = 1/x as x approaches non-zero c is 1/c.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = 1/x is continuous at every point in its domain.",
+  "type": "property"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Concept of infinity is analyzed using f(x) = 1/x near x = 0.",
+  "type": "method"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.1: If x = 1, f(x) = 1.",
+  "type": "Table 5.1"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.1: If x = 0.3, f(x) = 3.333...",
+  "type": "Table 5.1"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.1: If x = 0.2, f(x) = 5.",
+  "type": "Table 5.1"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.1: If x = 0.1 (10^-1), f(x) = 10.",
+  "type": "Table 5.1"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.1: If x = 0.01 (10^-2), f(x) = 100 (10^2).",
+  "type": "Table 5.1"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.1: If x = 0.001 (10^-3), f(x) = 1000 (10^3).",
+  "type": "Table 5.1"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.1: If x = 10^-n, f(x) = 10^n.",
+  "type": "Table 5.1"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "As x approaches 0 from the right, the value of f(x) = 1/x shoots up higher.",
+  "type": "observation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The right hand limit of f(x) = 1/x at 0 is plus infinity (+\u221e).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Plus infinity (+\u221e) is NOT a real number.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The right hand limit of f at 0 does not exist as a real number.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.2: If x = -1, f(x) = -1.",
+  "type": "Table 5.2"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.2: If x = -0.3, f(x) = -3.333...",
+  "type": "Table 5.2"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.2: If x = -0.2, f(x) = -5.",
+  "type": "Table 5.2"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.2: If x = -10^-1, f(x) = -10.",
+  "type": "Table 5.2"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.2: If x = -10^-2, f(x) = -10^2.",
+  "type": "Table 5.2"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.2: If x = -10^-3, f(x) = -10^3.",
+  "type": "Table 5.2"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Table 5.2: If x = -10^-n, f(x) = -10^n.",
+  "type": "Table 5.2"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The left hand limit of f(x) = 1/x at 0 is minus infinity (-\u221e).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Minus infinity (-\u221e) is NOT a real number.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The left hand limit of f at 0 does not exist as a real number.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Fig 5.3 is the geometric representation of the reciprocal function.",
+  "type": "Figure label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If f(x) = x+2 for x\u22641 and x-2 for x>1, then f is continuous for c<1.",
+  "type": "Case analysis"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If f(x) = x+2 for x\u22641 and x-2 for x>1, then f is continuous for x>1.",
+  "type": "Case analysis"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) = x+2 (x\u22641) and x-2 (x>1), the LHL at x=1 is 3.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) = x+2 (x\u22641) and x-2 (x>1), the RHL at x=1 is -1.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "f is not continuous at x=1 because LHL and RHL do not coincide.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "x=1 is the only point of discontinuity for the function in Example 10.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Fig 5.4 represents the graph of the function in Example 10.",
+  "type": "Figure label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If f(x) = x+2 (x<1), 0 (x=1), x-2 (x>1), f is continuous for x\u22601.",
+  "type": "property"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) in Example 11, the LHL at x=1 is 3 and RHL is -1.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) in Example 11, x=1 is the only point of discontinuity.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Fig 5.5 represents the graph of the function in Example 11.",
+  "type": "Figure label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) = x+2 (x<0) and -x+2 (x>0) is defined for all real numbers except 0.",
+  "type": "domain"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The domain of f(x) in Example 12 is D1 \u222a D2 where D1={x<0} and D2={x>0}.",
+  "type": "domain"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = x+2 (x<0), -x+2 (x>0) is continuous at all points in its domain.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Fig 5.6 represents the graph of the function in Example 12.",
+  "type": "Figure label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Graphing the function in Fig 5.6 requires lifting the pen only at points where the function is not defined.",
+  "type": "note"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) = x^2 (x\u22650) and x (x<0) is defined at every real number.",
+  "type": "domain"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Fig 5.7 represents the graph of the function in Example 13.",
+  "type": "Figure label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For f(x) in Example 13, f(0) = 0, LHL at 0 is 0, and RHL at 0 is 0.",
+  "type": "calculation"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = x^2 (x\u22650) and x (x<0) is a continuous function.",
+  "type": "conclusion"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "A polynomial function p is p(x) = a0 + a1x + ... + anx^n, where n is a natural number and an \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "In a polynomial function, ai \u2208 R.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Every polynomial function is continuous at every real number.",
+  "type": "property"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The greatest integer function f(x) = [x] denotes the greatest integer less than or equal to x.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The greatest integer function f(x) = [x] is defined for all real numbers.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Figure 5.8 shows the graph of the greatest integer function f(x) = [x].",
+  "type": "figure caption"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = [x] is discontinuous at every integral point.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For any real number c not equal to any integer, f(x) = [x] is continuous.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If c is an integer and r > 0 is sufficiently small, [c - r] = c - 1.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If c is an integer and r > 0 is sufficiently small, [c + r] = c.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For an integer c, the left-hand limit of [x] is c - 1.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "For an integer c, the right-hand limit of [x] is c.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Theorem 1 states if f and g are two real functions continuous at c, f + g is continuous at x = c.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Theorem 1 states if f and g are two real functions continuous at c, f - g is continuous at x = c.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Theorem 1 states if f and g are two real functions continuous at c, f . g is continuous at x = c.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Theorem 1 states if f and g are two real functions continuous at c, f/g is continuous at x = c provided g(c) \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If f is a constant function f(x) = \u03bb, then the function (\u03bb . g) is continuous if g is continuous.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If \u03bb = -1, the continuity of f implies the continuity of -f.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "If f is the constant function f(x) = \u03bb, then \u03bb/g is continuous wherever g(x) \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The continuity of g implies the continuity of 1/g.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "A rational function f is given by f(x) = p(x)/q(x), where p and q are polynomial functions and q(x) \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Every rational function is continuous in its domain.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Polynomial functions are continuous (referenced from Example 14).",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The limit of sin x as x approaches 0 is 0.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The sine function f(x) = sin x is a continuous function defined for every real number.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The cosine function is a continuous function.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = tan x is continuous wherever it is defined.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = tan x is defined for all real numbers except x = (2n + 1)\u03c0/2.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The composition (f o g)(x) = f(g(x)) is defined when the range of g is a subset of the domain of f.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Theorem 2: If g is continuous at c and f is continuous at g(c), then (f o g) is continuous at c.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = sin (x^2) is a continuous function.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The modulus function h(x) = |x| is a continuous function (referenced from Example 7).",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = |1 - x + |x|| is continuous as a composite of continuous functions.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = 5x - 3 is continuous at x = 0, x = -3, and x = 5.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = x^n is continuous at x = n, where n is a positive integer.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "[x] denotes the greatest integer less than or equal to x.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function g(x) = x \u2013 [x] is discontinuous at all integral points.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = cos (x^2) is a continuous function.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = |cos x| is a continuous function.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = sin |x| is a continuous function.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals ax + 1 if x \u2264 3 and bx + 3 if x > 3.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals \u03bb(x^2 \u2013 2x) if x \u2264 0 and 4x + 1 if x > 0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals (sin x)/x if x < 0 and x + 1 if x \u2265 0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals x^2 sin(1/x) if x \u2260 0 and 0 if x = 0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals sin x \u2013 cos x if x \u2260 0 and \u20131 if x = 0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals (k cos x)/(\u03c0 \u2013 2x) if x \u2260 \u03c0/2 and 3 if x = \u03c0/2.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals kx^2 if x \u2264 2 and 3 if x > 2.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals kx + 1 if x \u2264 \u03c0 and cos x if x > \u03c0.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals kx + 1 if x \u2264 5 and 3x \u2013 5 if x > 5.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "Function f(x) equals 5 if x \u2264 2, ax + b if 2 < x < 10, and 21 if x \u2265 10.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The function f(x) = |x| \u2013 |x + 1| is evaluated for points of discontinuity.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The cosine, cosecant, secant and cotangent functions are discussed for continuity.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "5.2",
+  "fact": "The text originates from Reprint 2026-27 MATHEMATICS, page 118.",
+  "type": "number"
+ }
+]

@@ -1540,6 +1540,8 @@ from . import kit_mech2  # noqa: E402,F401  -- Phase 62 mechanics / gravitation 
 from . import kit_chem  # noqa: E402,F401  -- Chemistry families (RDKit skeletal, schemes, energy, boxes, MO, cells, titration ...)
 from . import kit_thermo  # noqa: E402,F401  -- Phase 62 batch 3: fluids, thermal, thermodynamics, kinetic theory, oscillations
 from . import kit_p12, kit_chem2, kit_chem3, kit_chem4, kit_math, kit_bio, kit_chem5, kit_chem6, kit_chem7, kit_chem8, kit_chem9, kit_math2, kit_phy10, kit_math3, kit_bio2, kit_bio3, kit_chem10, kit_bio4, kit_bio5, kit_bio6  # noqa: E402,F401  -- Phase 62 template-first: EMI, AC, EM waves, wave optics, atoms, nuclei, semiconductors
+from . import kit_p74  # noqa: E402,F401  -- root (20 Dec): ctable, epyramid, biocycle
+from . import kit_bio7  # noqa: E402,F401  -- root (20 Dec): $0 Biology kits (floral, inflorescence, aestivation, placentation, ...)
 from . import figgate  # noqa: E402,F401  -- Phase 62 figure number / curve / LaTeX-leak gates
 from . import geomgate  # noqa: E402,F401  -- Phase 62 geometry gate (root iteration 89): vectors to scale, card-tied geometry
 from . import figgate2  # noqa: E402,F401  -- root iteration 90: molecule identity, repel/attract, E vs B field type, sig-fig value

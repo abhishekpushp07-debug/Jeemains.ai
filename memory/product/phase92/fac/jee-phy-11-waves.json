@@ -1,0 +1,2488 @@
+{
+ "at": "2026-12-21T06:05:00.391429+00:00",
+ "chapter": "jee-phy-11-waves",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-waves",
+  "cards": 78,
+  "clusters": 72,
+  "skipped_by_model": 4,
+  "traps": 1,
+  "traps_verified": 6,
+  "traps_unresolved": 7,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Needs non-zero Rigidity [this_anchor/teaches]: Refers to transverse waves, not the anchor 'shear strength'",
+   "Fluids: no bulk S-waves [this_anchor]: Fact is about transverse/S-waves, better placed under wave types",
+   "k = ω/v [this_anchor/teaches]: Algebraic rearrangement of another anchor formula",
+   "v depends on T and μ [teaches]: Merely states what the anchor formula shows",
+   "T remains constant [teaches]: Lacks the needed condition of small displacement",
+   "v = √(1 / Kρ) [this_anchor]: Directly substitutes into wave speed formula",
+   "ν remains constant [teaches]: Lacks required condition across boundaries",
+   "φ / 2π = Δx / λ [teaches]: Pure algebraic rearrangement of the anchor",
+   "I_max ∝ (a₁ + a₂)² [this_anchor]: Better placed under beat envelope than frequency formula",
+   "I_min ∝ (a₁ − a₂)² [this_anchor]: Better placed under beat envelope than frequency formula",
+   "Filing B → νB increases [correct]: Relies on undefined card-specific variable B",
+   "νB = νA → beats vanish [correct]: Relies on undefined card-specific variables A and B",
+   "νlow loaded: beats ↑ [teaches]: Identical to the anchor itself; provides no new information.",
+   "Beats are |f₂ − f₁| [this_anchor]: Defines beat frequency, better placed under the beat frequency formula anchor.",
+   "Imax is 4a² [teaches]: Pure substitution restatement replacing I₀ with proportional a².",
+   "v depends on density [this_anchor]: Explicitly mentions density, making it a perfect fit for v = √(B/ρ).",
+   "Loudness pulses at Δν [this_anchor]: Describes the beat frequency phenomenon, belongs under the beat formula.",
+   "Beat is Large f − Small f [teaches]: Pure algebraic restatement in words of the absolute value operation.",
+   "Distance between nodes: λ/2 [this_anchor]: More specific anchor exists",
+   "Same frequency and phase [correct/this_anchor]: Particles in adjacent loops vibrate in opposite phase (differ by π).",
+   "v depends on Tension [this_anchor]: Fact is about wave speed, not the frequency mode formula."
+  ],
+  "lint_examples": [
+   "Transfers E and p: label_tile",
+   "Oscillating E and B fields: label_tile",
+   "Significant at atomic scales: label_tile",
+   "Supports Longitudinal waves: label_tile",
+   "Circular particle paths: label_tile",
+   "Mix of T and L motions: label_tile",
+   "a = half peak-to-peak: ascii_minus",
+   "SI unit: kg/m: ascii_subscript",
+   "Valid for thin rods: label_tile",
+   "v constant with amplitude: label_tile",
+   "Waves retain identity: label_tile",
+   "Result of linear response: label_tile",
+   "Redistributes energy: label_tile",
+   "Occurs at fixed location: label_tile",
+   "Identical pipes used: label_tile",
+   "ANCHOR f = (1/(2L))√(T/μ): worked_calc",
+   "Tighten + beats ↓: fB < fA: ascii_subscript",
+   "Tighten + beats ↑: fB > fA: ascii_subscript",
+   "Displacement antinode: label_tile",
+   "Formed by superposition: label_tile",
+   "Between consecutive nodes: label_tile",
+   "Node-to-Antinode = λ/4: ascii_minus",
+   "Nodes at both ends: label_tile",
+   "One antinode in middle: label_tile",
+   "Vector sum of displacements: label_tile",
+   "Plucking location shapes shape: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 20,
+   "fact_ascii_minus": 2,
+   "fact_ascii_subscript": 3,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "under_2_after_lint": 11,
+   "anchor_fit": 6,
+   "tile_fit": 10,
+   "no_source_card": 2,
+   "quote_not_verbatim": 2,
+   "under_2_after_gates": 4,
+   "verifier_this_anchor": 12,
+   "verifier_teaches": 9,
+   "under_2_after_verify": 12,
+   "verifier_correct": 3,
+   "ambiguous_across_anchors": 1,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-phy11-w-v3-049",
+    "fact": "Filing B → νB increases",
+    "quote": "If the lower frequency fork B is filed, its frequency νB increases.",
+    "why": "Relies on undefined card-specific variable B"
+   },
+   {
+    "card": "wc-phy11-w-v3-049",
+    "fact": "νB = νA → beats vanish",
+    "quote": "This continues until νB equals νA, at which point beats vanish.",
+    "why": "Relies on undefined card-specific variables A and B"
+   },
+   {
+    "card": "wc-phy11-w-v3-072",
+    "fact": "Same frequency and phase",
+    "quote": "all parts of the medium vibrate with the same frequency and phase, though amplitudes differ.",
+    "why": "Particles in adjacent loops vibrate in opposite phase (differ by π)."
+   }
+  ],
+  "notation": {
+   "changed": 6,
+   "canon": 0
+  },
+  "cards_already_used": 0,
+  "drafted_sets": 41,
+  "traps_proposed": 7,
+  "verified_sets": 29,
+  "qa": 0,
+  "accepted_sets": 28,
+  "spent": 0.6161,
+  "ai_calls": 16,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-w-v3-001",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Wave motion",
+    "level": 10,
+    "why": "Waves propagate disturbances and energy through a medium without the permanent bulk transport of its constituent particles."
+   },
+   "level": 10,
+   "level_reason": "Fundamental definition of wave behavior in mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-001.f1",
+     "text": "Matter does not flow",
+     "peek": "In a wave, the medium's matter does not flow with the wave.",
+     "level": 15,
+     "level_reason": "Distinguishes wave motion from particle streams.",
+     "type": "condition",
+     "source_quote": "the medium's matter does not flow with the wave.",
+     "source_card_id": "wc-phy11-w-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clear and accurately describes wave motion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-001.f2",
+     "text": "Average displacement is zero",
+     "peek": "The average displacement of medium particles over one cycle is zero.",
+     "level": 25,
+     "level_reason": "Connects macroscopic wave travel to microscopic particle SHM.",
+     "type": "consequence",
+     "source_quote": "the average displacement of medium particles over one cycle is zero.",
+     "source_card_id": "wc-phy11-w-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Accurate property of particles in wave motion"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-001"
+   ],
+   "source_quotes": [
+    "the medium's matter does not flow with the wave.",
+    "the average displacement of medium particles over one cycle is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Waves propagate disturbances and energy through a medium without the permanent bulk transport of its constituent particles."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-002",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mechanical waves",
+    "level": 15,
+    "why": "Mechanical waves require a physical material with elastic and inertial properties to propagate; they cannot exist in a vacuum."
+   },
+   "level": 15,
+   "level_reason": "Introduces the role of medium properties in wave travel.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-002.f1",
+     "text": "Needs material medium",
+     "peek": "Mechanical waves require a physical material with elastic and inertial properties to propagate.",
+     "level": 10,
+     "level_reason": "Primary requirement for mechanical waves.",
+     "type": "condition",
+     "source_quote": "Mechanical waves require a physical material with elastic and inertial properties to propagate",
+     "source_card_id": "wc-phy11-w-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines core requirement of mechanical waves"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-002.f2",
+     "text": "Cannot exist in vacuum",
+     "peek": "Mechanical waves cannot exist in a vacuum because there are no particles to exert forces.",
+     "level": 15,
+     "level_reason": "Logical consequence of needing a medium.",
+     "type": "condition",
+     "source_quote": "they cannot exist in a vacuum.",
+     "source_card_id": "wc-phy11-w-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct consequence of needing a medium"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-002.f3",
+     "text": "Speed depends on medium",
+     "peek": "The speed of these waves is strictly determined by the medium's properties.",
+     "level": 30,
+     "level_reason": "Crucial distinction from light speed which is constant in vacuum.",
+     "type": "other",
+     "source_quote": "The speed of these waves is strictly determined by the medium's properties.",
+     "source_card_id": "wc-phy11-w-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states speed dependence"
+     }
+    }
+   ],
+   "lookalike_key": "wave-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-002"
+   ],
+   "source_quotes": [
+    "Mechanical waves require a physical material with elastic and inertial properties to propagate",
+    "they cannot exist in a vacuum.",
+    "The speed of these waves is strictly determined by the medium's properties."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mechanical waves require a physical material with elastic and inertial properties to propagate; they cannot exist in a vacuum."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-003",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Electromagnetic waves",
+    "level": 20,
+    "why": "Electromagnetic waves consist of oscillating electric and magnetic fields and do not require any material medium for travel."
+   },
+   "level": 20,
+   "level_reason": "Standard physics concept for light and radiation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-003.f1",
+     "text": "c = 299,792,458 m s⁻¹",
+     "peek": "In a vacuum, electromagnetic waves travel at a constant speed of 299,792,458 m s⁻¹.",
+     "level": 10,
+     "level_reason": "Fundamental constant of nature.",
+     "type": "value",
+     "source_quote": "c = 299,792,458 m s⁻¹",
+     "source_card_id": "wc-phy11-w-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States standard speed of EM waves in vacuum"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-003.f2",
+     "text": "No medium required",
+     "peek": "Electromagnetic waves do not require any material medium for travel.",
+     "level": 15,
+     "level_reason": "Defining characteristic of EM waves.",
+     "type": "condition",
+     "source_quote": "do not require any material medium for travel.",
+     "source_card_id": "wc-phy11-w-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core property of EM waves"
+     }
+    }
+   ],
+   "lookalike_key": "wave-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-003"
+   ],
+   "source_quotes": [
+    "c = 299,792,458 m s⁻¹",
+    "do not require any material medium for travel."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Electromagnetic waves consist of oscillating electric and magnetic fields and do not require any material medium for travel."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-005",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Transverse vs Longitudinal",
+    "level": 25,
+    "why": "In transverse waves, the medium particles oscillate in a direction perpendicular to the path of wave propagation."
+   },
+   "level": 25,
+   "level_reason": "Core distinction for all mechanical waves in the syllabus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-005.f1",
+     "text": "Transverse: Perpendicular",
+     "peek": "In transverse waves, the medium particles oscillate in a direction perpendicular to wave propagation.",
+     "level": 15,
+     "level_reason": "Basic definition of transverse motion.",
+     "type": "condition",
+     "source_quote": "medium particles oscillate in a direction perpendicular to the path",
+     "source_card_id": "wc-phy11-w-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly maps transverse to perpendicular"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-005.f2",
+     "text": "Longitudinal: Parallel",
+     "peek": "In longitudinal waves, medium particles oscillate back and forth along the same direction as the wave.",
+     "level": 15,
+     "level_reason": "Basic definition of longitudinal motion.",
+     "type": "condition",
+     "source_quote": "particles oscillate back and forth along the same direction",
+     "source_card_id": "wc-phy11-w-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly maps longitudinal to parallel"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-005.f3",
+     "text": "Sound in air is longitudinal",
+     "peek": "Sound in air is strictly longitudinal and cannot be transverse.",
+     "level": 30,
+     "level_reason": "Common trap; sound waves are often mistakenly drawn as transverse.",
+     "type": "example",
+     "source_quote": "sound in air is strictly longitudinal.",
+     "source_card_id": "wc-phy11-w-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Classic application example"
+     }
+    }
+   ],
+   "lookalike_key": "oscillation-mode",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-005",
+    "wc-phy11-w-v3-006"
+   ],
+   "source_quotes": [
+    "medium particles oscillate in a direction perpendicular to the path",
+    "particles oscillate back and forth along the same direction",
+    "sound in air is strictly longitudinal."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In transverse waves, the medium particles oscillate in a direction perpendicular to the path of wave propagation."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-011",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "y(x, t) = a sin(kx − ωt + φ)",
+    "level": 20,
+    "why": "The general equation for a harmonic travelling wave in a non-dispersive medium."
+   },
+   "level": 20,
+   "level_reason": "Foundational equation for all wave mechanics in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-011.f1",
+     "text": "y(x, t) is displacement",
+     "peek": "The displacement y(x, t) of a medium element depends on its position x and the time t.",
+     "level": 10,
+     "level_reason": "Basic definition of variables in the wave equation.",
+     "type": "symbol",
+     "source_quote": "The displacement y(x, t) of a medium element depends on its position x and the time t.",
+     "source_card_id": "wc-phy11-w-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical meaning of the variable y"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-011.f2",
+     "text": "k is angular wave number",
+     "peek": "The term (kx - ωt + φ) is the phase, where k is the angular wave number.",
+     "level": 15,
+     "level_reason": "Identification of constants in the harmonic wave formula.",
+     "type": "symbol",
+     "source_quote": "k is the angular wave number and ω is the angular frequency.",
+     "source_card_id": "wc-phy11-w-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical meaning of the variable k"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-011.f3",
+     "text": "Medium must be elastic",
+     "peek": "The model assumes the medium is perfectly elastic and continuous for the wave to propagate.",
+     "level": 40,
+     "level_reason": "Physical assumptions required for the harmonic model.",
+     "type": "condition",
+     "source_quote": "The model assumes the medium is perfectly elastic and continuous.",
+     "source_card_id": "wc-phy11-w-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a necessary assumption for this mechanical wave model"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-011.f4",
+     "text": "Wave shape remains constant",
+     "peek": "This equation assumes a non-dispersive medium where the wave shape remains constant as it travels.",
+     "level": 55,
+     "level_reason": "Advanced condition regarding non-dispersive media.",
+     "type": "condition",
+     "source_quote": "assumes a non-dispersive medium where the wave shape remains constant as it travels.",
+     "source_card_id": "wc-phy11-w-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the non-dispersive nature of the basic wave equation"
+     }
+    }
+   ],
+   "lookalike_key": "wave-eq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-011"
+   ],
+   "source_quotes": [
+    "The displacement y(x, t) of a medium element depends on its position x and the time t.",
+    "k is the angular wave number and ω is the angular frequency.",
+    "The model assumes the medium is perfectly elastic and continuous.",
+    "assumes a non-dispersive medium where the wave shape remains constant as it travels."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The general equation for a harmonic travelling wave in a non-dispersive medium."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-013",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Amplitude (a)",
+    "level": 15,
+    "why": "Defines the maximum disturbance and energy carried by a wave."
+   },
+   "level": 15,
+   "level_reason": "Basic wave parameter introduced early in the chapter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-013.f1",
+     "text": "a is always positive",
+     "peek": "Amplitude 'a' is conventionally treated as a positive constant, even if displacement is negative.",
+     "level": 25,
+     "level_reason": "Clarifies that amplitude is a magnitude, not a vector component.",
+     "type": "value",
+     "source_quote": "the amplitude 'a' is conventionally treated as a positive constant.",
+     "source_card_id": "wc-phy11-w-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines sign convention correctly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-013.f2",
+     "text": "Energy ∝ a²",
+     "peek": "The energy carried by the wave is proportional to the square of the amplitude.",
+     "level": 45,
+     "level_reason": "Relates kinematic amplitude to dynamic energy content.",
+     "type": "consequence",
+     "source_quote": "energy is proportional to the square of the amplitude.",
+     "source_card_id": "wc-phy11-w-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important physical proportionality"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-013"
+   ],
+   "source_quotes": [
+    "the amplitude 'a' is conventionally treated as a positive constant.",
+    "energy is proportional to the square of the amplitude."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the maximum disturbance and energy carried by a wave."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-015",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Wave Direction",
+    "level": 30,
+    "why": "Determining the direction of propagation from the signs of kx and ωt."
+   },
+   "level": 30,
+   "level_reason": "Crucial for interpreting wave functions in JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-015.f1",
+     "text": "Opposite signs → +x",
+     "peek": "If the coefficients of x and t have opposite signs (kx - ωt), the wave travels in the +x direction.",
+     "level": 35,
+     "level_reason": "Standard rule for identifying wave travel direction.",
+     "type": "condition",
+     "source_quote": "If the coefficients of x and t have opposite signs, it's a +x wave",
+     "source_card_id": "wc-phy11-w-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives clear condition for positive direction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-015.f2",
+     "text": "Same signs → −x",
+     "peek": "If the coefficients of x and t have the same signs (kx + ωt), the wave travels in the -x direction.",
+     "level": 35,
+     "level_reason": "Standard rule for identifying wave travel direction.",
+     "type": "condition",
+     "source_quote": "same signs, it's a -x wave.",
+     "source_card_id": "wc-phy11-w-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives clear condition for negative direction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-015.f3",
+     "text": "φ does not set direction",
+     "peek": "The initial phase constant φ does not determine the direction of wave travel.",
+     "level": 50,
+     "level_reason": "Corrects a common misconception about phase constants.",
+     "type": "other",
+     "source_quote": "Only the signs of kx and ωt matter for direction.",
+     "source_card_id": "wc-phy11-w-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies common misconception"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-015"
+   ],
+   "source_quotes": [
+    "If the coefficients of x and t have opposite signs, it's a +x wave",
+    "same signs, it's a -x wave.",
+    "Only the signs of kx and ωt matter for direction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determining the direction of propagation from the signs of kx and ωt."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-018",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = ω/k",
+    "level": 25,
+    "why": "Calculates the phase velocity of a travelling harmonic wave."
+   },
+   "level": 25,
+   "level_reason": "Core kinematic relation for wave propagation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-018.f1",
+     "text": "v is speed of fixed phase",
+     "peek": "Wave speed is the velocity at which a point of constant phase, like a crest, moves through space.",
+     "level": 30,
+     "level_reason": "Defines what 'wave speed' actually measures.",
+     "type": "other",
+     "source_quote": "speed of a wave is the velocity at which a point of constant phase, like a crest, moves",
+     "source_card_id": "wc-phy11-w-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies physical meaning of wave speed"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-018.f2",
+     "text": "v is constant in medium",
+     "peek": "Wave speed remains constant for a uniform medium, unlike particle speed.",
+     "level": 45,
+     "level_reason": "Distinguishes wave speed from variable particle speed.",
+     "type": "condition",
+     "source_quote": "wave speed is constant for a uniform medium.",
+     "source_card_id": "wc-phy11-w-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important physical property"
+     }
+    }
+   ],
+   "lookalike_key": "wave-speed",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-018"
+   ],
+   "source_quotes": [
+    "speed of a wave is the velocity at which a point of constant phase, like a crest, moves",
+    "wave speed is constant for a uniform medium."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the phase velocity of a travelling harmonic wave."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-020",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = √(T/μ)",
+    "level": 40,
+    "why": "Determines the speed of a transverse wave on a stretched string."
+   },
+   "level": 40,
+   "level_reason": "First specific physical speed formula taught in the waves chapter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-020.f1",
+     "text": "T is string tension",
+     "peek": "In the wave speed formula for a string, T represents the tension providing elasticity.",
+     "level": 15,
+     "level_reason": "Identification of the elastic property in strings.",
+     "type": "symbol",
+     "source_quote": "For a string, tension provides elasticity",
+     "source_card_id": "wc-phy11-w-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines symbol T in context"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-020.f2",
+     "text": "μ is linear mass density",
+     "peek": "The symbol μ represents the mass per unit length of the string (inertia).",
+     "level": 20,
+     "level_reason": "Identification of the inertial property in strings.",
+     "type": "symbol",
+     "source_quote": "linear mass density provides inertia.",
+     "source_card_id": "wc-phy11-w-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines symbol mu in context"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-020.f3",
+     "text": "v is independent of a",
+     "peek": "For a linear elastic medium, wave speed does not depend on the amplitude of the wave.",
+     "level": 60,
+     "level_reason": "Important independence property often tested in conceptual JEE questions.",
+     "type": "condition",
+     "source_quote": "wave speed does not depend on the frequency, wavelength, or the amplitude",
+     "source_card_id": "wc-phy11-w-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches independence from amplitude"
+     }
+    }
+   ],
+   "lookalike_key": "v-medium",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-020"
+   ],
+   "source_quotes": [
+    "For a string, tension provides elasticity",
+    "linear mass density provides inertia.",
+    "wave speed does not depend on the frequency, wavelength, or the amplitude"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the speed of a transverse wave on a stretched string."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-022",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "μ = m/L",
+    "level": 15,
+    "why": "Defines the linear inertia of a string, crucial for wave speed calculations."
+   },
+   "level": 15,
+   "level_reason": "Basic definition of mass distribution in 1D systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-022.f1",
+     "text": "μ is constant for uniform",
+     "peek": "For a uniform string, μ is constant at every point",
+     "level": 25,
+     "level_reason": "Defines the property for the most common problem type.",
+     "type": "condition",
+     "source_quote": "For a uniform string, μ is constant at every point",
+     "source_card_id": "wc-phy11-w-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a key property of uniform strings"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-022.f2",
+     "text": "μ = ρ × (πr²)",
+     "peek": "For a wire of radius r and density ρ, μ = ρ × (πr²)",
+     "level": 55,
+     "level_reason": "Relates linear density to volume density and cross-section.",
+     "type": "other",
+     "source_quote": "For a wire of radius r and density ρ, μ = ρ × (πr²)",
+     "source_card_id": "wc-phy11-w-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Introduces physical quantities density and radius"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-022"
+   ],
+   "source_quotes": [
+    "For a uniform string, μ is constant at every point",
+    "For a wire of radius r and density ρ, μ = ρ × (πr²)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the linear inertia of a string, crucial for wave speed calculations."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-023",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = √(B/ρ)",
+    "level": 35,
+    "why": "Determines the speed of sound in fluids like water and air."
+   },
+   "level": 35,
+   "level_reason": "Requires understanding of Bulk Modulus and fluid properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-023.f1",
+     "text": "Only longitudinal in fluids",
+     "peek": "In fluids (liquids and gases), only longitudinal waves can propagate",
+     "level": 30,
+     "level_reason": "Conceptual limit of wave types in fluid media.",
+     "type": "condition",
+     "source_quote": "In fluids (liquids and gases), only longitudinal waves can propagate",
+     "source_card_id": "wc-phy11-w-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important limitation for fluid media"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-023.f2",
+     "text": "v(liquid) > v(gas)",
+     "peek": "Sound travels significantly faster in liquids, even though they are denser",
+     "level": 40,
+     "level_reason": "Counter-intuitive result where elasticity dominates density.",
+     "type": "other",
+     "source_quote": "sound travels significantly faster in liquids, even though they are denser",
+     "source_card_id": "wc-phy11-w-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a useful comparative fact"
+     }
+    }
+   ],
+   "lookalike_key": "wave-speed-medium",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-023"
+   ],
+   "source_quotes": [
+    "In fluids (liquids and gases), only longitudinal waves can propagate",
+    "sound travels significantly faster in liquids, even though they are denser"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the speed of sound in fluids like water and air."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-025",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "B = −ΔP / (ΔV/V)",
+    "level": 40,
+    "why": "Measures incompressibility, dictating how media respond to pressure."
+   },
+   "level": 40,
+   "level_reason": "Core definition of an elastic modulus for fluids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-025.f1",
+     "text": "B is always positive",
+     "peek": "The negative sign ensures that B is a positive quantity",
+     "level": 20,
+     "level_reason": "Explains the necessity of the negative sign in the definition.",
+     "type": "condition",
+     "source_quote": "The negative sign ensures that B is a positive quantity",
+     "source_card_id": "wc-phy11-w-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the sign and value of B"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-025.f2",
+     "text": "B = 1 / K",
+     "peek": "B is the reciprocal of Compressibility (K)",
+     "level": 40,
+     "level_reason": "Connects Bulk Modulus to the property of compressibility.",
+     "type": "other",
+     "source_quote": "B is the reciprocal of Compressibility (K)",
+     "source_card_id": "wc-phy11-w-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Introduces compressibility relationship"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-025"
+   ],
+   "source_quotes": [
+    "The negative sign ensures that B is a positive quantity",
+    "B is the reciprocal of Compressibility (K)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures incompressibility, dictating how media respond to pressure."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-027",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "v = ν λ",
+    "level": 25,
+    "why": "Fundamental link between frequency, wavelength, and wave speed."
+   },
+   "level": 25,
+   "level_reason": "Universal wave equation used in all wave chapters.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-027.f1",
+     "text": "v is fixed by medium",
+     "peek": "The wave speed v is a property of the medium's elastic and inertial characteristics",
+     "level": 20,
+     "level_reason": "Clarifies that speed is an extrinsic property of the medium.",
+     "type": "condition",
+     "source_quote": "wave speed v is a property of the medium's elastic and inertial characteristics",
+     "source_card_id": "wc-phy11-w-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies v is a medium property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-027.f2",
+     "text": "λ depends on ν and v",
+     "peek": "frequency of the source uniquely dictates the resulting wavelength in that medium",
+     "level": 30,
+     "level_reason": "Shows wavelength is a dependent variable.",
+     "type": "consequence",
+     "source_quote": "frequency of the source uniquely dictates the resulting wavelength in that medium",
+     "source_card_id": "wc-phy11-w-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains causality between the variables"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-027"
+   ],
+   "source_quotes": [
+    "wave speed v is a property of the medium's elastic and inertial characteristics",
+    "frequency of the source uniquely dictates the resulting wavelength in that medium"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental link between frequency, wavelength, and wave speed."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-030",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = 2a cos(φ/2)",
+    "level": 35,
+    "why": "Calculates the resultant amplitude of two interfering harmonic waves based on their phase difference."
+   },
+   "level": 35,
+   "level_reason": "Core wave interference principle for JEE Mains.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-030.f1",
+     "text": "A depends on phase shift φ",
+     "peek": "The resultant amplitude A = 2a cos(φ/2) depends on the phase difference φ between the waves.",
+     "level": 25,
+     "level_reason": "Basic definition of interference amplitude.",
+     "type": "consequence",
+     "source_quote": "The term [2a cos(φ/2)] represents the new amplitude, which depends on the phase difference φ.",
+     "source_card_id": "wc-phy11-w-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains dependency on phase difference"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-030.f2",
+     "text": "ν and λ remain unchanged",
+     "peek": "The resultant wave retains the same frequency and wavelength as the original interfering waves.",
+     "level": 40,
+     "level_reason": "Understanding frequency/wavelength stability in linear interference.",
+     "type": "condition",
+     "source_quote": "the particles of the medium continue to oscillate with the original frequency, and the spatial pattern repeats over the same original distance",
+     "source_card_id": "wc-phy11-w-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies properties preserved in interference"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-030.f3",
+     "text": "φnet = average of φ₁ and φ₂",
+     "peek": "The resultant wave has a phase that is the average of the two individual phases.",
+     "level": 45,
+     "level_reason": "Specific property of the resultant phase in symmetric superposition.",
+     "type": "consequence",
+     "source_quote": "The resultant wave always has a phase that is the average of the two individual phases.",
+     "source_card_id": "wc-phy11-w-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the resulting phase of superposition"
+     }
+    }
+   ],
+   "lookalike_key": "wave-superposition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-030",
+    "wc-phy11-w-v3-033"
+   ],
+   "source_quotes": [
+    "The term [2a cos(φ/2)] represents the new amplitude, which depends on the phase difference φ.",
+    "the particles of the medium continue to oscillate with the original frequency, and the spatial pattern repeats over the same original distance",
+    "The resultant wave always has a phase that is the average of the two individual phases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the resultant amplitude of two interfering harmonic waves based on their phase difference."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-032",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Δx = nλ",
+    "level": 20,
+    "why": "Condition for constructive interference where waves reinforce each other to produce maximum amplitude."
+   },
+   "level": 20,
+   "level_reason": "Fundamental criteria for wave maxima.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-032.f1",
+     "text": "n = 0, 1, 2...",
+     "peek": "Constructive interference occurs when path difference is an integer multiple of the wavelength.",
+     "level": 10,
+     "level_reason": "Basic condition for maxima.",
+     "type": "condition",
+     "source_quote": "Δ x = nλ, where n = 0, 1, 2...",
+     "source_card_id": "wc-phy11-w-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-032.f2",
+     "text": "φ = 0, 2π, 4π...",
+     "peek": "Phase difference for constructive interference must be zero or an even multiple of π.",
+     "level": 15,
+     "level_reason": "Equivalent phase condition for constructive interference.",
+     "type": "condition",
+     "source_quote": "phase difference between them must be zero or an even multiple of π",
+     "source_card_id": "wc-phy11-w-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-032.f3",
+     "text": "Anet = a₁ + a₂",
+     "peek": "At constructive interference, the resulting amplitude is the sum of the individual amplitudes.",
+     "level": 25,
+     "level_reason": "Relates interference condition to physical amplitude outcome.",
+     "type": "consequence",
+     "source_quote": "The resulting amplitude is the sum of the individual amplitudes, creating a point of maximum displacement.",
+     "source_card_id": "wc-phy11-w-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "interference-extrema",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-032"
+   ],
+   "source_quotes": [
+    "Δ x = nλ, where n = 0, 1, 2...",
+    "phase difference between them must be zero or an even multiple of π",
+    "The resulting amplitude is the sum of the individual amplitudes, creating a point of maximum displacement."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Condition for constructive interference where waves reinforce each other to produce maximum amplitude."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-037",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Reflected pulse shape",
+    "level": 30,
+    "why": "Determines the vertical orientation of a wave pulse after reflection."
+   },
+   "level": 30,
+   "level_reason": "Visual conceptualization of wave physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-037.f1",
+     "text": "Fixed: pulse is inverted",
+     "peek": "A wave pulse reflects upside down when hitting a rigid boundary.",
+     "level": 20,
+     "level_reason": "Basic visual consequence of reflection type.",
+     "type": "consequence",
+     "source_quote": "For a rigid boundary, the pulse is inverted (flipped across the horizontal axis).",
+     "source_card_id": "wc-phy11-w-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-037.f2",
+     "text": "Free: pulse is upright",
+     "peek": "A wave pulse reflects with the same orientation when hitting an open or free boundary.",
+     "level": 20,
+     "level_reason": "Basic visual consequence of reflection type.",
+     "type": "consequence",
+     "source_quote": "For an open or free boundary, the pulse is reflected upright (same orientation).",
+     "source_card_id": "wc-phy11-w-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "wave-reflection",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-037"
+   ],
+   "source_quotes": [
+    "For a rigid boundary, the pulse is inverted (flipped across the horizontal axis).",
+    "For an open or free boundary, the pulse is reflected upright (same orientation)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the vertical orientation of a wave pulse after reflection."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-048",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Filing a Tuning Fork",
+    "level": 40,
+    "why": "Explains how removing mass from a fork alters its vibration frequency."
+   },
+   "level": 40,
+   "level_reason": "Standard lab-based reasoning often tested in JEE entrance exams.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-048.f1",
+     "text": "ν ∝ 1/√mass",
+     "peek": "Natural frequency of the fork is inversely proportional to the square root of its mass.",
+     "level": 35,
+     "level_reason": "Relates physical mass changes to frequency shifts.",
+     "type": "cause",
+     "source_quote": "frequency is inversely proportional to the square root of the mass (inertia) of the prongs",
+     "source_card_id": "wc-phy11-w-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-048.f2",
+     "text": "Mass ↓ → Frequency ↑",
+     "peek": "Removing metal by filing reduces mass and increases the vibration frequency.",
+     "level": 40,
+     "level_reason": "Key logic for solving 'filing vs loading' JEE problems.",
+     "type": "consequence",
+     "source_quote": "reduction in mass allows the prongs to vibrate more rapidly",
+     "source_card_id": "wc-phy11-w-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "beat_physics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-048"
+   ],
+   "source_quotes": [
+    "frequency is inversely proportional to the square root of the mass (inertia) of the prongs",
+    "reduction in mass allows the prongs to vibrate more rapidly"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how removing mass from a fork alters its vibration frequency."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-050",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "νhigh filed: beats ↑",
+    "level": 45,
+    "why": "Filing the already higher fork always increases the frequency gap."
+   },
+   "level": 45,
+   "level_reason": "Logic for identifying forks using beats is a common 11th grade topic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-050.f1",
+     "text": "Δν' = (ν₁ + δ) − ν₂ > Δν",
+     "peek": "Filing the higher frequency fork increases its frequency, widening the gap and increasing the beat frequency.",
+     "level": 40,
+     "level_reason": "Standard application of beat frequency logic for higher forks.",
+     "type": "consequence",
+     "source_quote": "When the higher frequency fork (A) is filed, its frequency νA increases further.",
+     "source_card_id": "wc-phy11-w-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-050.f2",
+     "text": "No crossover for νhigh",
+     "peek": "There is no 'crossover' point when you increase the already higher value; the gap grows indefinitely.",
+     "level": 60,
+     "level_reason": "Distinguishes between ambiguous lower-fork cases and definitive higher-fork cases.",
+     "type": "condition",
+     "source_quote": "There is no 'crossover' point when you increase the already higher value; the gap simply grows indefinitely.",
+     "source_card_id": "wc-phy11-w-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "tuning-fork-tuning",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-050"
+   ],
+   "source_quotes": [
+    "When the higher frequency fork (A) is filed, its frequency νA increases further.",
+    "There is no 'crossover' point when you increase the already higher value; the gap simply grows indefinitely."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Filing the already higher fork always increases the frequency gap."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-053",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Imax = 4I₀",
+    "level": 50,
+    "why": "Peak intensity of beats for equal-amplitude waves is four times the original intensity."
+   },
+   "level": 50,
+   "level_reason": "Connects wave superposition to energy/intensity observables.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-053.f1",
+     "text": "I ∝ (amplitude)²",
+     "peek": "The intensity of a sound wave is proportional to the square of its amplitude.",
+     "level": 20,
+     "level_reason": "Fundamental wave intensity property.",
+     "type": "condition",
+     "source_quote": "Since the intensity of a sound wave is proportional to the square of its amplitude",
+     "source_card_id": "wc-phy11-w-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the core physical principle underlying the intensity relationship."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-053.f2",
+     "text": "I varies as cos²[π(f₁−f₂)t]",
+     "peek": "Resultant intensity follows a squared cosine envelope based on the frequency difference.",
+     "level": 75,
+     "level_reason": "Mathematical description of intensity variation over time.",
+     "type": "other",
+     "source_quote": "the intensity of the beats varies as 4a² cos²[π(f₁-f₂)t].",
+     "source_card_id": "wc-phy11-w-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the explicit time-dependent intensity function for beats."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-053"
+   ],
+   "source_quotes": [
+    "Since the intensity of a sound wave is proportional to the square of its amplitude",
+    "the intensity of the beats varies as 4a² cos²[π(f₁-f₂)t]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Peak intensity of beats for equal-amplitude waves is four times the original intensity."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-057",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Beat envelope",
+    "level": 75,
+    "why": "The slow-varying amplitude term that constrains the high-frequency vibration."
+   },
+   "level": 75,
+   "level_reason": "Advanced wave analysis involving modulation and envelopes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-057.f1",
+     "text": "A(t) = 2a cos(2π fb t)",
+     "peek": "The amplitude term acts as an 'envelope' that constrains high-frequency vibrations.",
+     "level": 60,
+     "level_reason": "Mathematical definition of amplitude modulation in beats.",
+     "type": "other",
+     "source_quote": "The term [2a cos(2π fb t)] is called the 'envelope'.",
+     "source_card_id": "wc-phy11-w-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the mathematical form of the beat envelope."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-057.f2",
+     "text": "fb = |f₁ − f₂|/2",
+     "peek": "The envelope frequency is half the beat frequency.",
+     "level": 70,
+     "level_reason": "Common trap for students; clarifies frequency vs. beat rate.",
+     "type": "value",
+     "source_quote": "The 'envelope' frequency is half the beat frequency.",
+     "source_card_id": "wc-phy11-w-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the modulation/envelope frequency explicitly."
+     }
+    }
+   ],
+   "lookalike_key": "beat-frequencies",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-057"
+   ],
+   "source_quotes": [
+    "The term [2a cos(2π fb t)] is called the 'envelope'.",
+    "The 'envelope' frequency is half the beat frequency."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The slow-varying amplitude term that constrains the high-frequency vibration."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-063",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Echo",
+    "level": 30,
+    "why": "Demonstrates sound reflection and the temporal limit of human auditory persistence."
+   },
+   "level": 30,
+   "level_reason": "Introductory wave reflection and human hearing limits",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-063.f1",
+     "text": "Needs time lag Δt ≥ 0.1 s",
+     "peek": "The listener hears an echo only if the reflected sound reaches them at least 0.1 s after the original",
+     "level": 25,
+     "level_reason": "Standard physiological constant for human hearing persistence",
+     "type": "condition",
+     "source_quote": "listener hears an echo only if the reflected sound reaches them at least 0.1 s after the original sound",
+     "source_card_id": "wc-phy11-w-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct condition for echo"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-063.f2",
+     "text": "Path distance = 2d",
+     "peek": "The total distance traveled by the sound in an echo is twice the distance to the reflector",
+     "level": 20,
+     "level_reason": "Geometric definition of echo pathing",
+     "type": "value",
+     "source_quote": "distance d in v = 2d/t is the one-way distance to the reflector, not the total path",
+     "source_card_id": "wc-phy11-w-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correctly states path for echo"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-063"
+   ],
+   "source_quotes": [
+    "listener hears an echo only if the reflected sound reaches them at least 0.1 s after the original sound",
+    "distance d in v = 2d/t is the one-way distance to the reflector, not the total path"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Demonstrates sound reflection and the temporal limit of human auditory persistence."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-066",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sin θᵢ / sin θᵣ = v₁ / v₂",
+    "level": 40,
+    "why": "Snell's Law: Relates wave speeds and propagation angles across medium interfaces."
+   },
+   "level": 40,
+   "level_reason": "Standard refraction law applicable to all wave types",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-066.f1",
+     "text": "v ↓ → bends toward normal",
+     "peek": "For a wave entering a medium where it travels slower, it bends toward the normal",
+     "level": 30,
+     "level_reason": "Qualitative rule for refraction behavior",
+     "type": "consequence",
+     "source_quote": "wave entering a medium where it travels slower, it bends toward the normal",
+     "source_card_id": "wc-phy11-w-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Direct consequence of Snell's law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-066.f2",
+     "text": "Crests stay continuous",
+     "peek": "Snell's Law arises from the requirement that wave crests remain continuous across boundaries",
+     "level": 65,
+     "level_reason": "Physical origin of the mathematical law",
+     "type": "cause",
+     "source_quote": "consequence of the requirement that the wave crests must stay continuous across the boundary",
+     "source_card_id": "wc-phy11-w-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains physical basis of the law"
+     }
+    }
+   ],
+   "lookalike_key": "snells-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-066"
+   ],
+   "source_quotes": [
+    "wave entering a medium where it travels slower, it bends toward the normal",
+    "consequence of the requirement that the wave crests must stay continuous across the boundary"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Snell's Law: Relates wave speeds and propagation angles across medium interfaces."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-067",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "θᵢ = θᵣ",
+    "level": 10,
+    "why": "The Law of Reflection: Ensures symmetry in wave behavior at boundaries."
+   },
+   "level": 10,
+   "level_reason": "Basic physics law taught across multiple grades",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-067.f1",
+     "text": "i, r, normal are coplanar",
+     "peek": "The incident ray, the reflected ray, and the normal to the surface all lie in the same plane",
+     "level": 15,
+     "level_reason": "Foundational geometric law of reflection",
+     "type": "condition",
+     "source_quote": "incident ray, the reflected ray, and the normal to the surface all lie in the same plane",
+     "source_card_id": "wc-phy11-w-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard coplanar reflection law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-067.f2",
+     "text": "Holds for all wave types",
+     "peek": "Laws of reflection apply to any wave—transverse or longitudinal",
+     "level": 25,
+     "level_reason": "Generalization beyond light to all waves",
+     "type": "condition",
+     "source_quote": "These laws hold for any wave—transverse or longitudinal",
+     "source_card_id": "wc-phy11-w-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Universal property of reflection"
+     }
+    }
+   ],
+   "lookalike_key": "reflection-laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-067"
+   ],
+   "source_quotes": [
+    "incident ray, the reflected ray, and the normal to the surface all lie in the same plane",
+    "These laws hold for any wave—transverse or longitudinal"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Law of Reflection: Ensures symmetry in wave behavior at boundaries."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-069",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "y = 2a sin kx cos ωt",
+    "level": 50,
+    "why": "Mathematical description of a standing wave showing separated space and time variables."
+   },
+   "level": 50,
+   "level_reason": "Mathematical treatment of wave superposition",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-069.f1",
+     "text": "Amplitude = |2a sin kx|",
+     "peek": "The term 2a sin kx represents the position-dependent amplitude of the standing wave",
+     "level": 40,
+     "level_reason": "Interpretation of variables in the standing wave equation",
+     "type": "symbol",
+     "source_quote": "term '2a sin kx' represents the position-dependent amplitude",
+     "source_card_id": "wc-phy11-w-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies amplitude term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-069.f2",
+     "text": "Nodes: sin kx = 0",
+     "peek": "Nodes in a standing wave occur at positions where the spatial sine term equals zero",
+     "level": 45,
+     "level_reason": "Mathematical condition for zero displacement points",
+     "type": "condition",
+     "source_quote": "The nodes occur where sin kx = 0",
+     "source_card_id": "wc-phy11-w-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Mathematical condition for nodes"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-069.f3",
+     "text": "x and t are separated",
+     "peek": "In standing waves, the spatial and temporal variables appear in separate trigonometric functions",
+     "level": 60,
+     "level_reason": "Key structural difference from traveling waves",
+     "type": "other",
+     "source_quote": "In standing waves, 'x' and 't' are in separate trig functions",
+     "source_card_id": "wc-phy11-w-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains equation structure"
+     }
+    }
+   ],
+   "lookalike_key": "wave-equations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-069"
+   ],
+   "source_quotes": [
+    "term '2a sin kx' represents the position-dependent amplitude",
+    "The nodes occur where sin kx = 0",
+    "In standing waves, 'x' and 't' are in separate trig functions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Mathematical description of a standing wave showing separated space and time variables."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-070",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Standing Wave Phase",
+    "level": 70,
+    "why": "Explains how particles synchronize their motion in stationary wave patterns."
+   },
+   "level": 70,
+   "level_reason": "Focuses on phase and frequency nuances often tested in JEE",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-070.f1",
+     "text": "Same ω for all points",
+     "peek": "Every particle of the medium (except nodes) vibrates with the same angular frequency ω",
+     "level": 45,
+     "level_reason": "Core frequency property of standing waves",
+     "type": "condition",
+     "source_quote": "every particle of the medium (except nodes) vibrates with the same angular frequency ω",
+     "source_card_id": "wc-phy11-w-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct phase property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-070.f2",
+     "text": "One loop: same phase",
+     "peek": "All particles between two consecutive nodes reach their maximum displacement simultaneously",
+     "level": 65,
+     "level_reason": "Deep insight into phase synchronization in a single loop",
+     "type": "consequence",
+     "source_quote": "All points in one loop (between two nodes) are in the same phase",
+     "source_card_id": "wc-phy11-w-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct loop phase property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-070.f3",
+     "text": "Adjacent loops: 180° apart",
+     "peek": "Points in adjacent loops of a standing wave are 180 degrees out of phase",
+     "level": 75,
+     "level_reason": "Advanced phase relationship across nodes",
+     "type": "consequence",
+     "source_quote": "points in adjacent loops are 180° out of phase",
+     "source_card_id": "wc-phy11-w-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Correct adjacent loop property"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-w-v3-071",
+      "correction": "Points in adjacent loops oscillate in antiphase (180°), whereas nodes do not oscillate at all."
+     }
+    }
+   ],
+   "lookalike_key": "wave-phase",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-070"
+   ],
+   "source_quotes": [
+    "every particle of the medium (except nodes) vibrates with the same angular frequency ω",
+    "All points in one loop (between two nodes) are in the same phase",
+    "points in adjacent loops are 180° out of phase"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how particles synchronize their motion in stationary wave patterns."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-071",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Nodes in standing waves",
+    "level": 20,
+    "why": "Identifies points of zero motion in a wave where energy is not transferred."
+   },
+   "level": 20,
+   "level_reason": "Introduces essential spatial constraints of stationary waves.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-071.f1",
+     "text": "Displacement is always zero",
+     "peek": "Nodes are fixed points in a standing wave where the displacement is zero at all times.",
+     "level": 15,
+     "level_reason": "Basic definition of a node in wave mechanics.",
+     "type": "condition",
+     "source_quote": "Nodes are fixed points in a standing wave where the displacement is zero at all times",
+     "source_card_id": "wc-phy11-w-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the core property of a node."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-071.f2",
+     "text": "Position: x = nλ/2",
+     "peek": "The positions of nodes occur at x = nλ/2 for n = 0, 1, 2...",
+     "level": 25,
+     "level_reason": "Standard formula for node positions relative to the origin.",
+     "type": "value",
+     "source_quote": "the positions of nodes are x = nλ/2 for n = 0, 1, 2...",
+     "source_card_id": "wc-phy11-w-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the spatial condition for nodes."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-071.f3",
+     "text": "Distance between nodes: λ/2",
+     "peek": "The distance between any two consecutive nodes is exactly half a wavelength (λ/2).",
+     "level": 30,
+     "level_reason": "Fundamental spatial property of standing waves.",
+     "type": "consequence",
+     "source_quote": "the distance between any two consecutive nodes is exactly half a wavelength (λ/2).",
+     "source_card_id": "wc-phy11-w-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives the node-to-node spacing."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-071.f4",
+     "text": "Kinetic energy is zero",
+     "peek": "At these points, there is no kinetic energy at a node.",
+     "level": 45,
+     "level_reason": "Energy implications of zero displacement at nodes.",
+     "type": "consequence",
+     "source_quote": "Consequently, there is no kinetic energy at a node.",
+     "source_card_id": "wc-phy11-w-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Points permanently at rest have no kinetic energy."
+     }
+    }
+   ],
+   "lookalike_key": "wave-points",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-071"
+   ],
+   "source_quotes": [
+    "Nodes are fixed points in a standing wave where the displacement is zero at all times",
+    "the positions of nodes are x = nλ/2 for n = 0, 1, 2...",
+    "the distance between any two consecutive nodes is exactly half a wavelength (λ/2).",
+    "Consequently, there is no kinetic energy at a node."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies points of zero motion in a wave where energy is not transferred."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-072",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "νₙ = n v/(2L)",
+    "level": 35,
+    "why": "Determines the allowed frequencies of vibration for systems with specific boundary conditions."
+   },
+   "level": 35,
+   "level_reason": "Core formula for standing waves in fixed strings and open pipes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-072.f1",
+     "text": "Lowest mode: fundamental",
+     "peek": "The lowest frequency is the fundamental mode (first harmonic), and higher ones are integer or odd multiples.",
+     "level": 20,
+     "level_reason": "Defines the hierarchy of normal modes.",
+     "type": "consequence",
+     "source_quote": "The lowest frequency is the fundamental mode (first harmonic), and higher ones are integer or odd multiples.",
+     "source_card_id": "wc-phy11-w-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies the base case for the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-072.f2",
+     "text": "Condition: L = nλ/2",
+     "peek": "Normal modes persist only when frequencies satisfy boundary conditions like L = nλ/2.",
+     "level": 40,
+     "level_reason": "Relates length to wavelength for mode stability.",
+     "type": "condition",
+     "source_quote": "only those satisfying boundary conditions (L = nλ/2 or L = (2n-1)λ/4) persist.",
+     "source_card_id": "wc-phy11-w-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the boundary condition producing the modes."
+     }
+    }
+   ],
+   "lookalike_key": "standing-freq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-072"
+   ],
+   "source_quotes": [
+    "The lowest frequency is the fundamental mode (first harmonic), and higher ones are integer or odd multiples.",
+    "only those satisfying boundary conditions (L = nλ/2 or L = (2n-1)λ/4) persist."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the allowed frequencies of vibration for systems with specific boundary conditions."
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-078",
+   "chapter_id": "jee-phy-11-waves",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ν₁ = v/(2L)",
+    "level": 20,
+    "why": "Defines the fundamental frequency, the lowest resonance of the system."
+   },
+   "level": 20,
+   "level_reason": "Foundation for understanding all higher harmonics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-w-v3-078.f1",
+     "text": "Lowest frequency: ν₁",
+     "peek": "The smallest of the natural frequencies is the fundamental frequency (ν₁).",
+     "level": 15,
+     "level_reason": "Definition of the first harmonic.",
+     "type": "value",
+     "source_quote": "The smallest of these frequencies is the fundamental frequency (ν₁).",
+     "source_card_id": "wc-phy11-w-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines what the fundamental frequency represents."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-w-v3-078.f2",
+     "text": "λ = 2L",
+     "peek": "For the fundamental mode of a string fixed at both ends, λ = 2L.",
+     "level": 25,
+     "level_reason": "Relates wavelength to string length in the simplest mode.",
+     "type": "value",
+     "source_quote": "Here, λ = 2L and ν₁ = v/2L.",
+     "source_card_id": "wc-phy11-w-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the wavelength condition for fundamental mode."
+     }
+    }
+   ],
+   "lookalike_key": "harmonic-freq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-w-v3-078"
+   ],
+   "source_quotes": [
+    "The smallest of these frequencies is the fundamental frequency (ν₁).",
+    "Here, λ = 2L and ν₁ = v/2L."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the fundamental frequency, the lowest resonance of the system."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-8f8493d307fe",
+  "at": "2026-12-21T06:05:00.379166+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 28,
+  "imported": 28,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-waves",
+    "set_count": 28,
+    "content_ceiling": 65,
+    "content_hash": "sha256:0125daa54a5031cf139fbb5f216bf63059ed09f14141d9219b8c7b3db4e5feb6"
+   }
+  ],
+  "status": "ok"
+ }
+}

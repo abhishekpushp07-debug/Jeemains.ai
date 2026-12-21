@@ -1,0 +1,143 @@
+{
+"specs": {
+"Figure 4.5 plots ionic radii (pm) against atomic number for diversas Ln ions.": {
+"family": "graph",
+"x": {
+"label": "Atomic Number (Z)",
+"min": 56,
+"max": 72
+},
+"y": {
+"label": "Ionic Radius (pm)",
+"min": 80,
+"max": 110
+},
+"curves": [
+{
+"fn": "103 - 1.21*(x-57)",
+"label": "Ln³⁺"
+}
+],
+"caption": "Ionic radii of lanthanide(III) ions vs atomic number"
+},
+"Interstitial compounds possess melting points higher than those of the pure metals.": {
+"family": "graph",
+"x": {
+"label": "Substance",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Melting Point (K)",
+"min": 0,
+"max": 4000
+},
+"bars": [
+{
+"x": 1,
+"y": 1941,
+"label": "Pure Ti"
+},
+{
+"x": 2,
+"y": 3413,
+"label": "TiC"
+}
+],
+"caption": "Melting points of Titanium and its carbide"
+},
+"Tungsten (W) has the highest melting point among the elements in Figure 4.1.": {
+"family": "graph",
+"x": {
+"label": "Group",
+"min": 3,
+"max": 11
+},
+"y": {
+"label": "Melting Point (K)",
+"min": 0,
+"max": 4500
+},
+"curves": [
+{
+"fn": "-180*(x-6)**2 + 3695",
+"label": "5d series"
+}
+],
+"points": [
+{
+"x": 6,
+"y": 3695,
+"label": "W"
+}
+],
+"caption": "Melting point peak at Tungsten (W) in the 5d series"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 6,
+"code_ok": 5,
+"judged_ok": 3,
+"ideas": 12,
+"template_coverage_after": 0.25
+},
+"why": {},
+"figplan": {
+"The standard electrode potential (E°) for the Mn²⁺/Mn couple is –1.2 V.": "graph",
+"The standard electrode potential (E°) for the Fe²⁺/Fe couple is –0.4 V.": "graph",
+"The complex K₄[Mn(CN)₆] has a spin-only magnetic moment of 2.2 BM.": "magmoment",
+"The complex [Fe(H₂O)₆]²⁺ has a spin-only magnetic moment of 5.3 BM.": "magmoment",
+"The standard electrode potential (E°) for the Ce⁴⁺/Ce³⁺ couple is +1.74 V.": "lanthanoid",
+"Lutetium (Z=71): atom configuration [Xe] 4f¹⁴ 5d¹ 6s²; Lu³⁺ ion configuration is [Xe] 4f¹⁴.": "dconfig",
+"3 MnO₄²⁻ + 4 H⁺ → 2 MnO₄⁻ + MnO₂ + 2H₂O (manganese(VI) disproportionation in acid).": "concept",
+"Mn₂O₇ reacts with water to form HMnO₄; CrO₃ forms H₂CrO₄ and H₂Cr₂O₇.": "photo:acidic oxides reaction",
+"Fusion: 4 FeCr₂O₄ + 8 Na₂CO₃ + 7 O₂ → 8 Na₂CrO₄ + 2 Fe₂O₃ + 8 CO₂.": "photo:chromite fusion",
+"Figure 4.5 plots ionic radii (pm) against atomic number for diversas Ln ions.": "graph",
+"Niobium (Nb) adopts a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Molybdenum (Mo) adopts a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Technetium (Tc) adopts a hexagonal close-packed (hcp) lattice structure.": "photo:hcp lattice",
+"Ruthenium (Ru) adopts a hexagonal close-packed (hcp) lattice structure.": "photo:hcp lattice",
+"Rhodium (Rh) adopts a cubic close-packed (ccp) lattice structure.": "photo:ccp lattice",
+"Palladium (Pd) adopts a cubic close-packed (ccp) lattice structure.": "photo:ccp lattice",
+"Silver (Ag) adopts a cubic close-packed (ccp) lattice structure.": "photo:ccp lattice",
+"Lanthanum (La) adopts a hexagonal close-packed (hcp) lattice structure.": "photo:hcp lattice",
+"Tantalum (Ta) adopts a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Tungsten (W) adopts a body-centred cubic (bcc) lattice structure.": "photo:bcc lattice",
+"Rhenium (Re) adopts a hexagonal close-packed (hcp) lattice structure.": "photo:hcp lattice",
+"Osmium (Os) adopts a hexagonal close-packed (hcp) lattice structure.": "photo:hcp lattice",
+"Iridium (Ir) adopts a cubic close-packed (ccp) lattice structure.": "photo:ccp lattice",
+"Platinum (Pt) adopts a cubic close-packed (ccp) lattice structure.": "photo:ccp lattice",
+"Gold (Au) adopts a cubic close-packed (ccp) lattice structure.": "photo:ccp lattice",
+"Iron (Fe): Density is 7.8 g cm⁻³; Enthalpy of atomisation is 416 kJ mol⁻¹.": "graph",
+"Nickel (Ni): Density is 8.9 g cm⁻³; Enthalpy of atomisation is 430 kJ mol⁻¹.": "graph",
+"Copper (Cu): Density is 8.9 g cm⁻³; Enthalpy of atomisation is 339 kJ mol⁻¹.": "graph",
+"Manganese(II) and Iron(III) ions both possess a stable d⁵ electronic configuration.": "concept",
+"Stable titanium halides: TiX₄, TiX₃, TiX₂; Vanadium: VF₅, VX₄, VX₃, VX₂ (X=F-I).": "photo:metal halides",
+"Stable chromium halides include CrF₆, CrF₅, and CrX₄, CrX₃, CrX₂ (X=F-I).": "photo:chromium halides",
+"Figure 4.4 displays observed and calculated E° (M²⁺/M) values for 3d series elements.": "concept",
+"Hydrated cobalt(II) ions (Co²⁺, 3d⁷) are characterized by a pink color.": "photo:pink solution",
+"Hydrated nickel(II) ions (Ni²⁺, 3d⁸) are characterized by a green color.": "photo:green solution",
+"Hydrated copper(II) ions (Cu²⁺, 3d⁹) are characterized by a blue color.": "photo:blue solution",
+"Ionic radii decrease order (left-to-right): V⁴⁺, V³⁺, Mn²⁺, Fe³⁺, Co²⁺, Ni²⁺, Cu²⁺.": "concept",
+"Transition metal complexes include [Fe(CN)₆]³⁻, [Fe(CN)₆]⁴⁻, [Cu(NH₃)₄]²⁺, and [PtCl₄]²⁻.": "photo:complex salts",
+"Examples of interstitial compounds: TiC, Mn₄N, Fe₃H, VH₀.₅₆, and TiH₁.₇.": "photo:interstitial solid",
+"Interstitial compounds possess melting points higher than those of the pure metals.": "graph",
+"Cobalt (Z=27) has the outer electronic configuration 3d⁷ 4s².": "concept",
+"Nickel (Z=28) has the outer electronic configuration 3d⁸ 4s².": "dconfig",
+"Yttrium (Z=39) has the outer electronic configuration 4d¹ 5s².": "dconfig",
+"Zirconium (Z=40) has the outer electronic configuration 4d² 5s².": "dconfig",
+"Niobium (Z=41) has the outer electronic configuration 4d⁴ 5s¹.": "dconfig",
+"Molybdenum (Z=42) has the outer electronic configuration 4d⁵ 5s¹.": "dconfig",
+"Technetium (Z=43) has the outer electronic configuration 4d⁶ 5s¹.": "dconfig",
+"Ruthenium (Z=44) has the outer electronic configuration 4d⁷ 5s¹.": "dconfig",
+"Rhodium (Z=45) has the outer electronic configuration 4d⁸ 5s¹.": "dconfig",
+"Palladium (Z=46) has the outer electronic configuration 4d¹⁰ 5s⁰.": "dconfig",
+"Silver (Z=47) has the outer electronic configuration 4d¹⁰ 5s¹.": "dconfig",
+"Lanthanum (Z=57) has the outer electronic configuration 5d¹ 6s².": "dconfig",
+"Hafnium (Z=72) has the outer electronic configuration 5d² 6s².": "dconfig",
+"Platinum (Z=78) has the outer electronic configuration 5d⁹ 6s¹.": "dconfig",
+"Gold (Z=79) has the outer electronic configuration 5d¹⁰ 6s¹.": "dconfig",
+"Tungsten (W) has the highest melting point among the elements in Figure 4.1.": "graph"
+}
+}

@@ -1,0 +1,1746 @@
+{
+ "jee-phy-11-laws-of-motion": {
+  "chapter": "jee-phy-11-laws-of-motion",
+  "cards": 55,
+  "skipped_by_model": 0,
+  "traps": 2,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Smooth surface: aₓ = 0 [teaches]: Lacks condition 'no horizontal force'.",
+   "Gentle slope: longer path [teaches]: Lacks the needed condition of reaching the same height.",
+   "Tension T = Weight mg [this_anchor]: Fact specifically describes the T = mg relationship",
+   "tanθ = P/mg [teaches]: Merely repeats the anchor exactly without adding information"
+  ],
+  "lint_examples": [
+   "Height independent of path: label_tile",
+   "Frictionless scenario: label_tile",
+   "Self-adjusting: label_tile",
+   "Electromagnetic origin: label_tile",
+   "Sparks fly tangentially: label_tile",
+   "ANCHOR F⃗ₚₛₑᵤ₀ = −m a⃗fᵣₐₘₑ: broken_subscript",
+   "Vector quantity: label_tile",
+   "k = 1 in SI units: ascii_subscript",
+   "Derived SI unit: label_tile",
+   "Vector unit: label_tile",
+   "Use vector sum for magnitude: label_tile",
+   "Local in time and space: label_tile",
+   "Velocity carries the 'memory': label_tile",
+   "Constant speed and direction: label_tile",
+   "Valid in inertial frames: label_tile",
+   "Act on different bodies: label_tile",
+   "Simultaneous occurrence: label_tile",
+   "Propelled by ground reaction: label_tile",
+   "Static friction required: label_tile",
+   "Fails on frictionless ice: label_tile",
+   "Vector sum invariant: label_tile",
+   "Universal law: label_tile",
+   "Driven by internal forces: label_tile",
+   "F_int ≫ F_ext during impact: label_tile",
+   "Independent components: label_tile",
+   "Rest or uniform velocity: label_tile",
+   "Equivalent to Law of Sines: label_tile",
+   "Closed n-sided polygon: label_tile",
+   "Vectors drawn head-to-tail: label_tile",
+   "Independent degrees of freedom: label_tile",
+   "Pulls equally on both ends: label_tile"
+  ],
+  "verdicts": {
+   "wc-phy11-lom-03": {
+    "anchor": "Impulse J = ∫ F dt",
+    "anchor_recognisable": true,
+    "facts": {
+     "Unit: N·s": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the unit compactly."
+     },
+     "J = Δp": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches impulse-momentum theorem."
+     },
+     "Area under F−t graph": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches graphical calculation."
+     },
+     "Δv = J / m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches velocity change calculation."
+     }
+    }
+   },
+   "wc-phy11-lom-06": {
+    "anchor": "Lami’s Theorem",
+    "anchor_recognisable": true,
+    "facts": {
+     "F₁/sinα = F₂/sinβ = F₃/sinγ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the core formula."
+     },
+     "Σ F = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the required equilibrium condition."
+     },
+     "Forms a closed triangle": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches geometric representation."
+     },
+     "α is angle between F₂ and F₃": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clarifies angle definitions."
+     }
+    }
+   },
+   "wc-phy11-lom-08": {
+    "anchor": "N = m(g ± a)",
+    "anchor_recognisable": true,
+    "facts": {
+     "Upward accel ↑: N = m(g + a)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States formula with its condition."
+     },
+     "Free fall (a = g): N = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States free fall condition."
+     },
+     "N = scale reading": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Identifies N in a practical context."
+     }
+    }
+   },
+   "wc-phy11-lom-09": {
+    "anchor": "tanθ = v²/(rg)",
+    "anchor_recognisable": true,
+    "facts": {
+     "N sinθ = mv²/r": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches horizontal force component."
+     },
+     "N cosθ = mg": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches vertical force component."
+     },
+     "Ideal speed: friction = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the condition for ideal speed."
+     }
+    }
+   },
+   "wc-phy11-lom-10": {
+    "anchor": "Atwood Machine",
+    "anchor_recognisable": true,
+    "facts": {
+     "a = (m₁ − m₂)g / (m₁ + m₂)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches acceleration formula."
+     },
+     "T = 2m₁m₂g / (m₁ + m₂)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches tension formula."
+     },
+     "m₂g − T = m₂a (downward)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches force equation with condition."
+     },
+     "Light string: T is uniform": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides assumption for uniform tension."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-008": {
+    "anchor": "Inertial Motion",
+    "anchor_recognisable": true,
+    "facts": {
+     "Smooth surface: aₓ = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Lacks condition 'no horizontal force'."
+     },
+     "v = constant if no F_ext": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches core condition for constant velocity."
+     },
+     "Rest ≡ Uniform linear motion": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches equivalence of rest and uniform motion."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-010": {
+    "anchor": "d = h / sinθ",
+    "anchor_recognisable": true,
+    "facts": {
+     "d ∝ 1/sinθ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "θ → 0 ⇒ d → ∞": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Gentle slope: longer path": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Lacks the needed condition of reaching the same height."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-012": {
+    "anchor": "Inertia",
+    "anchor_recognisable": true,
+    "facts": {
+     "Inertia ∝ Mass": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Not a force": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-phy11-lom-v3-013": {
+    "anchor": "Newton’s first law",
+    "anchor_recognisable": true,
+    "facts": {
+     "Σ F⃗ext = 0 ⇒ v⃗ = constant": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Applies in inertial frames": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-phy11-lom-v3-016": {
+    "anchor": "Inertial frame",
+    "anchor_recognisable": true,
+    "facts": {
+     "a⃗frame = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "No pseudo forces": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-phy11-lom-v3-019": {
+    "anchor": "F⃗ext = M a⃗cm",
+    "anchor_recognisable": true,
+    "facts": {
+     "Internal forces sum to zero": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Cannot lift self by hair": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-phy11-lom-v3-022": {
+    "anchor": "Non-Inertial Frame",
+    "anchor_recognisable": true,
+    "facts": {
+     "Newton's laws do not hold": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Requires pseudo force": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Earth: Non-inertial": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-phy11-lom-v3-024": {
+    "anchor": "p⃗ = m v⃗",
+    "anchor_recognisable": true,
+    "facts": {
+     "Unit: kg·m/s": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the correct unit for momentum."
+     },
+     "System p: Vector sum": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches how to calculate momentum for a system."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-025": {
+    "anchor": "p̂ = v̂",
+    "anchor_recognisable": true,
+    "facts": {
+     "Mass is positive scalar": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches why the momentum vector aligns with velocity."
+     },
+     "Dir change requires force": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches that changing direction requires force."
+     },
+     "Circle: p is not constant": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches that p is not constant in circular motion."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-028": {
+    "anchor": "F⃗ = ma⃗",
+    "anchor_recognisable": true,
+    "facts": {
+     "Condition: dm/dt = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the necessary condition for the F=ma form."
+     },
+     "F is NET external force": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches that F must be the net external force."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-033": {
+    "anchor": "F⃗ₑₓₜ = M a⃗cm",
+    "anchor_recognisable": true,
+    "facts": {
+     "M: Total mass of system": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the meaning of M in the formula."
+     },
+     "Tension: Internal force": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches that tension between parts is an internal force."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-034": {
+    "anchor": "Impulse (I⃗)",
+    "anchor_recognisable": true,
+    "facts": {
+     "Unit: N·s": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the standard unit for impulse."
+     },
+     "Formula: ∫ F⃗ dt": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the integral formula for impulse."
+     },
+     "Same direction as force": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the direction of the impulse vector."
+     },
+     "Δt ↑: F_avg ↓": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the inverse relation between impact time and average force."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-035": {
+    "anchor": "I⃗ = Δp⃗",
+    "anchor_recognisable": true,
+    "facts": {
+     "I⃗ = mv⃗f − mv⃗ᵢ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the expanded formula for change in momentum."
+     },
+     "Bounce: Δp = 2mv": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the impulse magnitude for a full bounce."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-044": {
+    "anchor": "m a⃗stone = −M a⃗Earth",
+    "anchor_recognisable": true,
+    "facts": {
+     "Forces are equal": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the physical principle behind the equation."
+     },
+     "a ∝ 1/m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the consequence of the formula clearly."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-048": {
+    "anchor": "R − fcart = (mₕ + mc)a",
+    "anchor_recognisable": true,
+    "facts": {
+     "Tension (T) cancels": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains why tension is absent from the system equation."
+     },
+     "R: Ground reaction on horse": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines a specific variable in the anchor equation."
+     },
+     "f: Friction on cart": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines a specific variable in the anchor equation."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-052": {
+    "anchor": "MV⃗ + mv⃗ = 0",
+    "anchor_recognisable": true,
+    "facts": {
+     "Initial momentum: 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains why the sum of momenta equals zero."
+     },
+     "Recoil V = −(m/M)v": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Derives the specific recoil velocity from the anchor equation."
+     },
+     "Heavier gun: smaller recoil V": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides a conceptual consequence of the mass ratio."
+     },
+     "Assumes F_ext ≈ 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the necessary condition for the anchor to hold."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-053": {
+    "anchor": "m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂",
+    "anchor_recognisable": true,
+    "facts": {
+     "Holds for all collision types": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the universal applicability of the anchor."
+     },
+     "Sticking: v = Σ p / Σ m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides a useful special case of the anchor."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-054": {
+    "anchor": "P⃗ᵢ = P⃗f (Always)",
+    "anchor_recognisable": true,
+    "facts": {
+     "Elastic: KE is conserved": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Clarifies energy conservation in relation to momentum."
+     },
+     "v₂ − v₁ = e(u₁ − u₂)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the supplementary equation needed for collision problems."
+     },
+     "Momentum is a vector": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Reinforces the vector nature of the anchor equation."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-058": {
+    "anchor": "Σ F⃗ext = 0",
+    "anchor_recognisable": true,
+    "facts": {
+     "Acceleration a = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the direct kinematic consequence of the anchor."
+     },
+     "Requires inertial frame": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the essential reference frame condition."
+     }
+    }
+   },
+   "wc-phy11-lom-v3-059": {
+    "anchor": "a⃗ = 0 ⇒ v⃗ = constant",
+    "anchor_recognisable": true,
+    "facts": {
+     "Static: at rest": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines the condition for static equilibrium"
+     },
+     "Terminal v: F_drag = Weight": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides a practical example of dynamic equilibrium"
+     }
+    }
+   },
+   "wc-phy11-lom-v3-060": {
+    "anchor": "F⃗₁ = −F⃗₂",
+    "anchor_recognisable": true,
+    "facts": {
+     "Must be collinear": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the line of action condition for the forces"
+     },
+     "Tension T = Weight mg": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "T = mg",
+      "why": "Fact specifically describes the T = mg relationship"
+     }
+    }
+   },
+   "wc-phy11-lom-v3-062": {
+    "anchor": "Lami's Theorem",
+    "anchor_recognisable": true,
+    "facts": {
+     "Forces must be coplanar": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the required coplanar condition for the theorem"
+     },
+     "P/sinα = Q/sinβ = R/sinγ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the exact formula for Lami's theorem"
+     }
+    }
+   },
+   "wc-phy11-lom-v3-065": {
+    "anchor": "T = mg",
+    "anchor_recognisable": true,
+    "facts": {
+     "At rest: T = mg": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the rest condition for the formula"
+     },
+     "Light string: uniform tension": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a necessary property for uniform tension"
+     }
+    }
+   },
+   "wc-phy11-lom-v3-066": {
+    "anchor": "tanθ = P/mg",
+    "anchor_recognisable": true,
+    "facts": {
+     "tanθ = P/mg": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Merely repeats the anchor exactly without adding information"
+     },
+     "T = √(P² + (mg)²)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the related equation for tension magnitude"
+     },
+     "θ is independent of length": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a geometric property of the system"
+     }
+    }
+   }
+  },
+  "lint": {
+   "fact_label_tile": 29,
+   "anchor_broken_subscript": 1,
+   "fact_ascii_subscript": 1
+  },
+  "reject": {
+   "tile_fit": 17,
+   "anchor_fit": 3,
+   "number_not_in_source": 6,
+   "under_2_after_gates": 8,
+   "under_2_after_lint": 10,
+   "quote_not_verbatim": 1,
+   "verifier_teaches": 3,
+   "verifier_this_anchor": 1,
+   "under_2_after_verify": 1,
+   "dup_fact_text": 1
+  },
+  "drafted_sets": 29,
+  "verified_sets": 28,
+  "accepted_sets": 28,
+  "spent": 0.2954,
+  "stored": true
+ },
+ "jee-chem-11-chemical-bonding-and-molecular-structure": {
+  "chapter": "jee-chem-11-chemical-bonding-and-molecular-structure",
+  "cards": 36,
+  "skipped_by_model": 1,
+  "traps": 1,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Exception: NH₄⁺ cation [teaches]: Lacks the context of why it is an exception (non-metallic)."
+  ],
+  "lint_examples": [
+   "Invalid for expanded octets: label_tile",
+   "Four-electron sharing: label_tile",
+   "Stronger than single bonds: label_tile",
+   "Gas phase: IE + Δ_egH > 0: ascii_subscript",
+   "|Δ_latticeH| > |IE + Δ_egH|: ascii_subscript",
+   "Highly exothermic formation: label_tile",
+   "NaCl: net −641 kJ/mol: ascii_subscript",
+   "MX(s) → M⁺(g) + X⁻(g): ascii_subscript",
+   "NaCl value: 788 kJ/mol: ascii_subscript",
+   "Average in gaseous state: label_tile",
+   "Measured for single bonds: label_tile",
+   "Measured in solid crystal: label_tile",
+   "Covalent involves overlap: label_tile",
+   "Defined for gaseous state: label_tile",
+   "ψ(MO) = ψ(A) ± ψ(B): ascii_subscript"
+  ],
+  "verdicts": {
+   "wc-chem11-cbams-v3-002": {
+    "anchor": "Octet rule",
+    "anchor_recognisable": true,
+    "facts": {
+     "Target: ns²np⁶ configuration": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the target electron configuration of the octet rule"
+     },
+     "Helium: stable duplet": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the main exception to the octet rule"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-004": {
+    "anchor": "Group valence",
+    "anchor_recognisable": true,
+    "facts": {
+     "Groups 1−4: Valence = dots": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches how to calculate valence for groups 1-4"
+     },
+     "Oxygen: Group valence 2": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides a specific example of group valence"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-010": {
+    "anchor": "Electrovalence",
+    "anchor_recognisable": true,
+    "facts": {
+     "Metal: Positive electrovalence": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the sign of electrovalence for metals"
+     },
+     "Σ nᵢ zᵢ = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the mathematical condition for neutrality"
+     },
+     "Mg value: +2": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the specific electrovalence value for Magnesium"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-012": {
+    "anchor": "Covalent bond",
+    "anchor_recognisable": true,
+    "facts": {
+     "Link via shared e⁻ pair": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines the fundamental nature of a covalent bond"
+     },
+     "Kernel: non-participatory": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches that inner electrons do not participate"
+     },
+     "H₂: each contributes 1 e⁻": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the electron contribution per atom in H2"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-016": {
+    "anchor": "H₂O Lewis structure",
+    "anchor_recognisable": true,
+    "facts": {
+     "Total valence e⁻ = 8": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the total valence electrons in water"
+     },
+     "Oxygen: 2 lone pairs": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the number of lone pairs on the central atom"
+     },
+     "Geometry: Bent (VSEPR)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the molecular geometry of water"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-017": {
+    "anchor": "CCl₄ Lewis structure",
+    "anchor_recognisable": true,
+    "facts": {
+     "Total valence e⁻ = 32": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the total valence electrons in CCl4"
+     },
+     "4 single covalent bonds": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches the bonding pattern in CCl4"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-018": {
+    "anchor": "Ionic bond formation",
+    "anchor_recognisable": true,
+    "facts": {
+     "Favors: Low IE metals": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Favors: High negative Δ_egH": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Exception: NH₄⁺ cation": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": false,
+      "better": null,
+      "why": "Lacks the context of why it is an exception (non-metallic)."
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-022": {
+    "anchor": "Bond length",
+    "anchor_recognisable": true,
+    "facts": {
+     "Unit: pm": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "R = r(A) + r(B)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Multiple bonds are shorter": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-025": {
+    "anchor": "r_vdW > r_cov",
+    "anchor_recognisable": true,
+    "facts": {
+     "No orbital overlap in r_vdW": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Noble gases: only r_vdW": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-027": {
+    "anchor": "Bond enthalpy (ΔₐHᶿ)",
+    "anchor_recognisable": true,
+    "facts": {
+     "Unit: kJ mol⁻¹": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "Stronger bond = higher ΔₐHᶿ": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-028": {
+    "anchor": "Bond order",
+    "anchor_recognisable": true,
+    "facts": {
+     "N₂: bond order 3": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "B.O. ↑: Bond enthalpy ↑": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-036": {
+    "anchor": "μ⃗net = Σ μ⃗ᵢ",
+    "anchor_recognisable": true,
+    "facts": {
+     "Symmetry: μ = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     },
+     "NH₃ vs NF₃: NH₃ more polar": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": ""
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-061": {
+    "anchor": "PCl₅ Structure",
+    "anchor_recognisable": true,
+    "facts": {
+     "Hybridisation: sp³d": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated in text and teaches the hybridisation."
+     },
+     "Equatorial angles: 120°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated in text and teaches equatorial angle."
+     },
+     "Axial angles: 90°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated in text and teaches axial angle."
+     },
+     "Solid state: Exists as ions": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated in text and teaches solid state behaviour."
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-062": {
+    "anchor": "SF₆ Structure",
+    "anchor_recognisable": true,
+    "facts": {
+     "Hybridisation: sp³d²": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated and teaches hybridisation."
+     },
+     "All S−F bonds: Equivalent": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated and teaches bond equivalence."
+     },
+     "Bond angles: All 90°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated and teaches bond angle."
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-063": {
+    "anchor": "PCl₅ Bond Lengths",
+    "anchor_recognisable": true,
+    "facts": {
+     "r(axial) > r(equatorial)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly entails relative bond lengths."
+     },
+     "Equatorial: 2 ax pairs at 90°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Accurately represents repulsive environment."
+     },
+     "Axial bonds: Weaker": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States relative bond strength."
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-064": {
+    "anchor": "Hybridisation Conditions",
+    "anchor_recognisable": true,
+    "facts": {
+     "E(orbital 1) ≈ E(orbital 2)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Shows the energy condition for hybridisation."
+     },
+     "Promotion: Not mandatory": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Dispels misconception about promotion."
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-067": {
+    "anchor": "LCAO Method",
+    "anchor_recognisable": true,
+    "facts": {
+     "Bonding: ψ(A) + ψ(B)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated and teaches bonding MO."
+     },
+     "Antibonding: ψ(A) − ψ(B)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Stated and teaches antibonding MO."
+     },
+     "Node in σ*": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Identifies the node characteristic."
+     }
+    }
+   }
+  },
+  "lint": {
+   "fact_label_tile": 9,
+   "fact_ascii_subscript": 6
+  },
+  "reject": {
+   "tile_fit": 9,
+   "number_not_in_source": 2,
+   "quote_not_verbatim": 6,
+   "under_2_after_gates": 6,
+   "text_gate": 3,
+   "under_2_after_lint": 1,
+   "anchor_fit": 1,
+   "verifier_teaches": 1
+  },
+  "drafted_sets": 17,
+  "verified_sets": 17,
+  "accepted_sets": 17,
+  "spent": 0.0,
+  "stored": true
+ },
+ "jee-chem-11-chemical-bonding-and-molecular-structure:top": {
+  "chapter": "jee-chem-11-chemical-bonding-and-molecular-structure",
+  "cards": 40,
+  "skipped_by_model": 0,
+  "traps": 0,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "He₂: Unstable (N_b = N_a) [this_anchor]: Specific example is better placed under its dedicated anchor",
+   "Odd e⁻: Always paramagnetic [this_anchor]: Concept of paramagnetism belongs under the paramagnetism anchor",
+   "Bond Order ∝ 1/(Bond Length) [this_anchor]: General relationship, not specific to iodine bond",
+   "C=O length: 121 pm [this_anchor]: Describes standard C=O, not CO2 specific bond",
+   "C≡O length: 110 pm [this_anchor]: Describes standard C triple bond O, not CO2 specific",
+   "2 < Bond Order < 3 [this_anchor]: Describes bond order, not bond length",
+   "μ = Q × r [this_anchor]: Formula for dipole moment, not specific to the Debye unit"
+  ],
+  "lint_examples": [
+   "Diamagnetic: label_tile",
+   "Diamagnetic: label_tile",
+   "Energy: 10−40 kJ/mol: ascii_subscript",
+   "Electrostatic dipole: label_tile",
+   "H linked to F, O, or N: label_tile",
+   "Two unpaired electrons: label_tile",
+   "Attracted to magnetic field: label_tile",
+   "ANCHOR AB₂E V-shape / Bent: ascii_minus",
+   "ΔH_diss: 151 kJ/mol: ascii_subscript",
+   "Identical symmetry: label_tile",
+   "Comparable energy: label_tile",
+   "Cross at positive end: label_tile",
+   "Head at negative end: label_tile",
+   "Vector representation: label_tile",
+   "Bent V-shape: label_tile"
+  ],
+  "verdicts": {
+   "wc-chem11-cbams-v3-069": {
+    "anchor": "ψ* = ψ_A − ψ_B",
+    "anchor_recognisable": true,
+    "facts": {
+     "Feature: Nodal plane": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Compact format correctly teaches property of the anchor"
+     },
+     "Effect: Destabilizes molecule": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Compact format correctly teaches effect of the anchor"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-073": {
+    "anchor": "B.O. = ½(N_b − N_a)",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. ∝ 1 / Bond Length": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states relationship taught by the formula"
+     },
+     "B.O. = 3: Triple bond": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly explains the physical meaning of B.O. = 3"
+     },
+     "Fractional B.O. is possible": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Valid teaching point about fractional bond orders"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-074": {
+    "anchor": "N_b > N_a ⇒ Stable",
+    "anchor_recognisable": true,
+    "facts": {
+     "N_b ≤ N_a: Unstable": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly provides the complement condition to the anchor"
+     },
+     "He₂: Unstable (N_b = N_a)": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "He₂ Stability",
+      "why": "Specific example is better placed under its dedicated anchor"
+     },
+     "Odd e⁻: Always paramagnetic": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "n > 0 ⇒ Paramagnetic",
+      "why": "Concept of paramagnetism belongs under the paramagnetism anchor"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-075": {
+    "anchor": "n > 0 ⇒ Paramagnetic",
+    "anchor_recognisable": true,
+    "facts": {
+     "n = 0: Diamagnetic": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the complementary condition to the anchor"
+     },
+     "O₂: Even but Paramagnetic": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a crucial example of the anchor's principle"
+     },
+     "N₂: Diamagnetic": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Teaches a classic example of diamagnetism"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-077": {
+    "anchor": "MO Order: Z ≤ 7",
+    "anchor_recognisable": true,
+    "facts": {
+     "E(π2p_x,y) < E(σ2p_z)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the specific orbital energy inequality"
+     },
+     "Cause: Significant s-p mixing": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the underlying cause of the anchor's order"
+     },
+     "Applies to: B₂, C₂, N₂": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Specifies the domain of applicability for the rule"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-079": {
+    "anchor": "Bond Order: H₂ vs He₂",
+    "anchor_recognisable": true,
+    "facts": {
+     "H₂: B.O. = 1": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly teaches part of the comparison in the anchor"
+     },
+     "He₂: B.O. = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly teaches part of the comparison in the anchor"
+     },
+     "He₂⁺: B.O. = 0.5": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Relevant additional species to contrast with He2"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-081": {
+    "anchor": "C₂ Bond Structure",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 2": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the bond order value clearly"
+     },
+     "Two π bonds, zero σ bonds": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Details the specific bond composition"
+     },
+     "Condition: Vapor phase": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the required physical state condition"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-082": {
+    "anchor": "N₂ Bond Order",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 3": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Gives the exact bond order"
+     },
+     "1 σ bond and 2 π bonds": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the orbital composition of the triple bond"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-091": {
+    "anchor": "He₂ Stability",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Defines the bond order indicating instability"
+     },
+     "Nb = 2, Na = 2": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Gives the exact electron distribution causing B.O. = 0"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-092": {
+    "anchor": "Be₂ Bond Order",
+    "anchor_recognisable": true,
+    "facts": {
+     "B.O. = 0": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the bond order value"
+     },
+     "Nb = 4, Na = 4": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the electron counts that result in zero bond order"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-101": {
+    "anchor": "Orbital Conservation",
+    "anchor_recognisable": true,
+    "facts": {
+     "Number of MOs = Number of AOs": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the core conservation principle"
+     },
+     "BMO: additive overlap": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains how BMOs are formed"
+     },
+     "ABMO: higher energy": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the energy characteristic of ABMOs"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-143": {
+    "anchor": "Trigonal planar geometry",
+    "anchor_recognisable": true,
+    "facts": {
+     "θ = 120°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the specific bond angle"
+     },
+     "0 lone pairs": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the necessary condition for this geometry"
+     },
+     "Example: BF₃": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides a standard example"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-153": {
+    "anchor": "Iodine (I₂) bond",
+    "anchor_recognisable": true,
+    "facts": {
+     "Bond length: 267 pm": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the bond length"
+     },
+     "Valence shell: n = 5": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Relevant atomic property that explains the bond length"
+     },
+     "Bond Order ∝ 1/(Bond Length)": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond order",
+      "why": "General relationship, not specific to iodine bond"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-166": {
+    "anchor": "CO₂ bond length",
+    "anchor_recognisable": true,
+    "facts": {
+     "CO₂ length: 115 pm": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the specific bond length"
+     },
+     "C=O length: 121 pm": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond length",
+      "why": "Describes standard C=O, not CO2 specific bond"
+     },
+     "C≡O length: 110 pm": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond length",
+      "why": "Describes standard C triple bond O, not CO2 specific"
+     },
+     "2 < Bond Order < 3": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": "Bond order",
+      "why": "Describes bond order, not bond length"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-168": {
+    "anchor": "1 Debye (D)",
+    "anchor_recognisable": true,
+    "facts": {
+     "1 D = 3.33564 × 10⁻³⁰ C m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Directly provides the unit conversion"
+     },
+     "μ = Q × r": {
+      "entailed": true,
+      "this_anchor": false,
+      "teaches": true,
+      "better": null,
+      "why": "Formula for dipole moment, not specific to the Debye unit"
+     },
+     "Typical range: 0 to 4 D": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the typical utility and scale of the unit"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-171": {
+    "anchor": "H₂O dipole moment",
+    "anchor_recognisable": true,
+    "facts": {
+     "Net μ: 1.85 D": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the net dipole moment"
+     },
+     "Bond angle: 104.5°": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides the structural cause for the dipole moment"
+     },
+     "6.17 × 10⁻³⁰ C m": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "States the dipole moment value in SI units"
+     }
+    }
+   },
+   "wc-chem11-cbams-v3-172": {
+    "anchor": "μ comparison: NH₃ vs NF₃",
+    "anchor_recognisable": true,
+    "facts": {
+     "μ(NH₃) > μ(NF₃)": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Correctly states the primary comparison"
+     },
+     "NF₃: lp & bp oppose": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Explains the physical reason for NF3's lower dipole"
+     },
+     "NH₃ value: 1.47 D": {
+      "entailed": true,
+      "this_anchor": true,
+      "teaches": true,
+      "better": null,
+      "why": "Provides quantitative backing for the comparison"
+     }
+    }
+   }
+  },
+  "lint": {
+   "fact_label_tile": 12,
+   "fact_ascii_subscript": 2,
+   "anchor_ascii_minus": 1
+  },
+  "reject": {
+   "tile_fit": 6,
+   "under_2_after_gates": 4,
+   "anchor_fit": 2,
+   "quote_not_verbatim": 4,
+   "text_gate": 1,
+   "under_2_after_lint": 3,
+   "number_not_in_source": 2,
+   "verifier_this_anchor": 7,
+   "under_2_after_verify": 2,
+   "dup_fact_text": 1,
+   "under_2_after_dedup": 1
+  },
+  "drafted_sets": 17,
+  "verified_sets": 15,
+  "accepted_sets": 14,
+  "spent": 0.0,
+  "appended": 14,
+  "total_card_sets": 31
+ }
+}

@@ -4297,11 +4297,8 @@
    "caption": "Constructive interference forming a sigma bond"
   },
   "wc-chem11-cbams-v3-069": {
-   "family": "flow",
-   "steps": [
-    "Antibonding Molecular Orbitals",
-    "ψ^* = ψA - ψB"
-   ]
+   "family": "mooverlap",
+   "kind": "negative"
   },
   "wc-chem11-cbams-v3-070": {
    "family": "flow",
@@ -4398,6 +4395,612 @@
     "Intermolecular vs Intramolecular",
     "The requirement is a small"
    ]
+  },
+  "wc-chem11-cbams-v3-093": {
+   "family": "mo",
+   "Z": 3
+  },
+  "wc-chem11-cbams-v3-096": {
+   "family": "mo",
+   "Z": 8
+  },
+  "wc-chem11-cbams-v3-097": {
+   "family": "mo",
+   "Z": 8,
+   "note": "Paramagnetism of O₂: A Success of MO Theory",
+   "seed": 19
+  },
+  "wc-chem11-cbams-v3-115": {
+   "family": "hybrid",
+   "kind": "sp3"
+  },
+  "wc-chem11-cbams-v3-116": {
+   "family": "vsepr",
+   "bp": 2,
+   "lp": 2,
+   "A": "O",
+   "X": "H",
+   "formula": "H₂O"
+  },
+  "wc-chem11-cbams-v3-122": {
+   "family": "sigmapi",
+   "molecule": "C2H4",
+   "note": "Ethene π Bond: Unhybridised p Orbital Overlap",
+   "seed": 67
+  },
+  "wc-chem11-cbams-v3-128": {
+   "family": "sigmapi",
+   "molecule": "C2H4",
+   "note": "sp² Hybridisation and Bond Angles in Ethene",
+   "seed": 24
+  },
+  "wc-chem11-cbams-v3-130": {
+   "family": "hybrid",
+   "kind": "sp3d"
+  },
+  "wc-chem11-cbams-v3-133": {
+   "family": "graph",
+   "x": {
+    "label": "r (pm)",
+    "min": 0,
+    "max": 300
+   },
+   "y": {
+    "label": "E (kJ/mol)",
+    "min": -500,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "435.8*((74/x)**12 - 2*(74/x)**6)",
+     "label": "H2 Potential"
+    }
+   ],
+   "points": [
+    {
+     "x": 74,
+     "y": -435.8,
+     "label": "74 pm, -435.8 kJ"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-142": {
+   "family": "vsepr",
+   "bp": 4,
+   "lp": 0,
+   "A": "C",
+   "X": "H",
+   "formula": "CH₄"
+  },
+  "wc-chem11-cbams-v3-145": {
+   "family": "vsepr",
+   "bp": 6,
+   "lp": 0,
+   "A": "S",
+   "X": "F",
+   "formula": "SF₆"
+  },
+  "wc-chem11-cbams-v3-146": {
+   "family": "vsepr",
+   "bp": 2,
+   "lp": 2,
+   "A": "O",
+   "X": "H",
+   "formula": "H₂O",
+   "note": "Theoretical Limitations of VSEPR Theory",
+   "seed": 92
+  },
+  "wc-chem11-cbams-v3-148": {
+   "family": "graph",
+   "x": {
+    "label": "r (pm)",
+    "min": 0,
+    "max": 300
+   },
+   "y": {
+    "label": "U (kJ/mol)",
+    "min": -500,
+    "max": 500
+   },
+   "curves": [
+    {
+     "fn": "463*((96/x)**12 - 2*(96/x)**6)",
+     "label": "O-H Potential"
+    }
+   ],
+   "points": [
+    {
+     "x": 96,
+     "y": -463,
+     "label": "Equilibrium (96 pm)"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-150": {
+   "family": "lewis",
+   "molecule": "F2"
+  },
+  "wc-chem11-cbams-v3-155": {
+   "family": "vsepr",
+   "bp": 3,
+   "lp": 0,
+   "A": "N",
+   "X": "O",
+   "formula": "NO₃⁻"
+  },
+  "wc-chem11-cbams-v3-157": {
+   "family": "graph",
+   "x": {
+    "label": "Bond Type",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "Bond Length (pm)",
+    "min": 100,
+    "max": 160
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 143,
+     "label": "C-N"
+    },
+    {
+     "x": 2,
+     "y": 128,
+     "label": "C=N"
+    },
+    {
+     "x": 3,
+     "y": 116,
+     "label": "C≡N"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-166": {
+   "family": "graph",
+   "x": {
+    "label": "Bond",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "R (pm)",
+    "min": 100,
+    "max": 130
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 121,
+     "label": "C=O"
+    },
+    {
+     "x": 2,
+     "y": 115,
+     "label": "CO₂"
+    },
+    {
+     "x": 3,
+     "y": 110,
+     "label": "C≡O"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-172": {
+   "family": "dipole",
+   "molecule": "NH3"
+  },
+  "wc-chem11-cbams-v3-092": {
+   "family": "mo",
+   "Z": 4,
+   "note": "Be2: (σ1s)²(σ*1s)²(σ2s)²(σ*2s)²"
+  },
+  "wc-chem11-cbams-v3-099": {
+   "family": "mo",
+   "Z": 8,
+   "note": "O2: 16e- (σ1s to π*2p)"
+  },
+  "wc-chem11-cbams-v3-123": {
+   "family": "sigmapi",
+   "molecule": "C2H4",
+   "note": "C=C: 134 pm (σ + π)"
+  },
+  "wc-chem11-cbams-v3-124": {
+   "family": "sigmapi",
+   "molecule": "C2H4",
+   "note": "C-H: 108 pm (sp2-s)"
+  },
+  "wc-chem11-cbams-v3-139": {
+   "family": "lami",
+   "forces": [
+    {
+     "label": "p_x",
+     "angle": 0
+    },
+    {
+     "label": "p_y",
+     "angle": 90
+    },
+    {
+     "label": "p_z",
+     "angle": 180
+    }
+   ],
+   "note": "90° predicted angles"
+  },
+  "wc-chem11-cbams-v3-149": {
+   "family": "graph",
+   "x": {
+    "label": "r (pm)",
+    "min": 0,
+    "max": 150
+   },
+   "y": {
+    "label": "U (kJ/mol)",
+    "min": -500,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "435.8*((74/x)**12 - 2*(74/x)**6)",
+     "label": "H-H Potential"
+    }
+   ],
+   "points": [
+    {
+     "x": 74,
+     "y": -435.8,
+     "label": "74 pm, 435.8 kJ"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-156": {
+   "family": "graph",
+   "x": {
+    "label": "r (pm)",
+    "min": 0,
+    "max": 200
+   },
+   "y": {
+    "label": "U",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "(107/x)**12 - 2*(107/x)**6",
+     "label": "C-H potential"
+    }
+   ],
+   "points": [
+    {
+     "x": 107,
+     "y": -1,
+     "label": "107 pm"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-158": {
+   "family": "graph",
+   "x": {
+    "label": "r (pm)",
+    "min": 0,
+    "max": 150
+   },
+   "y": {
+    "label": "U",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "(74/x)**12 - 2*(74/x)**6",
+     "label": "H-H potential"
+    }
+   ],
+   "points": [
+    {
+     "x": 74,
+     "y": -1,
+     "label": "74 pm"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-159": {
+   "family": "graph",
+   "x": {
+    "label": "r (pm)",
+    "min": 0,
+    "max": 250
+   },
+   "y": {
+    "label": "U",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "(127/x)**12 - 2*(127/x)**6",
+     "label": "H-Cl potential"
+    }
+   ],
+   "points": [
+    {
+     "x": 127,
+     "y": -1,
+     "label": "127 pm"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-160": {
+   "family": "graph",
+   "x": {
+    "label": "r (pm)",
+    "min": 0,
+    "max": 250
+   },
+   "y": {
+    "label": "U",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "(127/x)**12 - 2*(127/x)**6",
+     "label": "H-Cl"
+    },
+    {
+     "fn": "(141/x)**12 - 2*(141/x)**6",
+     "label": "H-Br"
+    }
+   ],
+   "points": [
+    {
+     "x": 127,
+     "y": -1,
+     "label": "127pm"
+    },
+    {
+     "x": 141,
+     "y": -1,
+     "label": "141pm"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-162": {
+   "family": "graph",
+   "x": {
+    "label": "Bonds broken",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Energy (kJ)",
+    "min": 0,
+    "max": 600
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 502,
+     "label": "1st O-H (502)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.5,
+     "y": 251,
+     "label": "0.5 mol (251 kJ)"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-164": {
+   "family": "skeletal",
+   "resonance": [
+    "O=[O+][O-]",
+    "[O-][O+]=O"
+   ]
+  },
+  "wc-chem11-cbams-v3-168": {
+   "family": "graph",
+   "x": {
+    "label": "μ (D)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "μ (10⁻³⁰ C m)",
+    "min": 0,
+    "max": 7
+   },
+   "curves": [
+    {
+     "fn": "3.33564*x",
+     "label": "1 D = 3.336e-30"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.6,
+     "y": 5.337,
+     "label": "1.6 D"
+    }
+   ]
+  },
+  "wc-chem11-cbams-v3-174": {
+   "family": "graph",
+   "x": {
+    "label": "Cation",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Polarising Power",
+    "min": 0,
+    "max": 10
+   },
+   "bars": [
+    {
+     "x": 0.5,
+     "y": 4,
+     "label": "Na+ (Noble)"
+    },
+    {
+     "x": 1.5,
+     "y": 8,
+     "label": "Cu+ (Pseudo)"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-chem11-cbams-v3-069",
+   "wc-chem11-cbams-v3-093",
+   "wc-chem11-cbams-v3-096",
+   "wc-chem11-cbams-v3-097",
+   "wc-chem11-cbams-v3-115",
+   "wc-chem11-cbams-v3-116",
+   "wc-chem11-cbams-v3-122",
+   "wc-chem11-cbams-v3-128",
+   "wc-chem11-cbams-v3-130",
+   "wc-chem11-cbams-v3-133",
+   "wc-chem11-cbams-v3-142",
+   "wc-chem11-cbams-v3-145",
+   "wc-chem11-cbams-v3-146",
+   "wc-chem11-cbams-v3-148",
+   "wc-chem11-cbams-v3-150",
+   "wc-chem11-cbams-v3-155",
+   "wc-chem11-cbams-v3-157",
+   "wc-chem11-cbams-v3-166",
+   "wc-chem11-cbams-v3-172",
+   "wc-chem11-cbams-v3-092",
+   "wc-chem11-cbams-v3-099",
+   "wc-chem11-cbams-v3-123",
+   "wc-chem11-cbams-v3-124",
+   "wc-chem11-cbams-v3-139",
+   "wc-chem11-cbams-v3-149",
+   "wc-chem11-cbams-v3-156",
+   "wc-chem11-cbams-v3-158",
+   "wc-chem11-cbams-v3-159",
+   "wc-chem11-cbams-v3-160",
+   "wc-chem11-cbams-v3-162",
+   "wc-chem11-cbams-v3-164",
+   "wc-chem11-cbams-v3-168",
+   "wc-chem11-cbams-v3-174"
+  ],
+  "unresolved": {
+   "wc-chem11-cbams-v3-005": [
+    "text family again"
+   ],
+   "wc-chem11-cbams-v3-024": [
+    "judge: Diagram uses an abstract graph instead of showing two adjacent atomic spheres."
+   ],
+   "wc-chem11-cbams-v3-025": [
+    "text family again"
+   ],
+   "wc-chem11-cbams-v3-029": [
+    "text family again"
+   ],
+   "wc-chem11-cbams-v3-031": [
+    "text family again"
+   ],
+   "wc-chem11-cbams-v3-033": [
+    "point (50, 450) is not on its curve",
+    "curve '436*((74/x)**12 - 2*(74/x)**6)' uses 436 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem11-cbams-v3-046": [
+    "judge: Diagram shows orbital overlap instead of the H2 potential energy curve required by the card."
+   ],
+   "wc-chem11-cbams-v3-051": [
+    "figure: boxes: Z = 6 is not the card's number"
+   ],
+   "wc-chem11-cbams-v3-064": [
+    "text family again"
+   ],
+   "wc-chem11-cbams-v3-065": [
+    "no spec"
+   ],
+   "wc-chem11-cbams-v3-070": [
+    "judge: Diagram shows two p-orbitals instead of a 1s orbital overlapping with a 2px orbital."
+   ],
+   "wc-chem11-cbams-v3-071": [
+    "judge: The y-axis labels have a duplicate 'N 2s' error at different heights."
+   ],
+   "wc-chem11-cbams-v3-074": [
+    "judge: Diagram shows incorrect orbital filling and configuration for H2, mismatching the card text."
+   ],
+   "wc-chem11-cbams-v3-079": [
+    "judge: Incorrect MO levels shown for He2; should only show 1s orbitals and electrons."
+   ],
+   "wc-chem11-cbams-v3-087": [
+    "judge: The diagram lacks the molecular orbital energy level diagram described in the card."
+   ],
+   "wc-chem11-cbams-v3-088": [
+    "judge: Diagram shows incorrect MO energy level labels and weird text like \\"
+   ],
+   "wc-chem11-cbams-v3-089": [
+    "judge: Incorrect orbital energy levels and confusing text regarding H2 configuration and electrons."
+   ],
+   "wc-chem11-cbams-v3-091": [
+    "judge: Diagram shows incorrect MO levels like 2s and 2p instead of just 1s for He2."
+   ],
+   "wc-chem11-cbams-v3-098": [
+    "label (60.642578125, 16.560000000000002, 419.357421875, 31.439999999999998) overlaps label (115.640625, 11.18, 364.359375, 24.82)"
+   ],
+   "wc-chem11-cbams-v3-100": [
+    "label (60.642578125, 16.560000000000002, 419.357421875, 31.439999999999998) overlaps label (177.615234375, 11.18, 302.384765625, 24.82)"
+   ],
+   "wc-chem11-cbams-v3-102": [
+    "figure: mo: Z = 7 is not the card's number"
+   ],
+   "wc-chem11-cbams-v3-106": [
+    "figure: mo: Z = 7 is not the card's number"
+   ],
+   "wc-chem11-cbams-v3-107": [
+    "figure shows 8 ('O2 (Z=8) sequence vs N2 (Z=7)') - not in the card's text",
+    "figure: mo: Z = 8 is not the card's number"
+   ],
+   "wc-chem11-cbams-v3-110": [
+    "label (60.642578125, 16.560000000000002, 419.357421875, 31.439999999999998) overlaps label (131.501953125, 11.18, 348.498046875, 24.82)"
+   ],
+   "wc-chem11-cbams-v3-114": [
+    "judge: Diagram shows C2H2 structure instead of BeCl2 axial overlap required by the card."
+   ],
+   "wc-chem11-cbams-v3-137": [
+    "judge: Diagram shows ground state instead of excited state configuration."
+   ],
+   "wc-chem11-cbams-v3-138": [
+    "judge: Diagram shows s-p overlap and sigma bond, whereas card discusses 2s spherical symmetry and s-1s overlap."
+   ],
+   "wc-chem11-cbams-v3-151": [
+    "label (207.833984375, 157.94, 274.166015625, 174.06) overlaps label (225.8546875, 157.94, 292.2453125, 174.06)"
+   ],
+   "wc-chem11-cbams-v3-152": [
+    "judge: Card is about Br2, but diagram shows Cl2 molecule with Cl labels."
+   ],
+   "wc-chem11-cbams-v3-161": [
+    "label (354.482421875, 277.94, 393.517578125, 294.06) overlaps label (305.921875, 282.7, 460.0, 301.3)"
+   ],
+   "wc-chem11-cbams-v3-163": [
+    "point (1, 502) is not on its curve",
+    "point (2, 427) is not on its curve"
+   ],
+   "wc-chem11-cbams-v3-165": [
+    "figure shows 110 ('C≡O (110)') - not in the card's text"
+   ],
+   "wc-chem11-cbams-v3-169": [
+    "judge: Missing the crossed arrow dipole notation for HCl and has unicode box character error."
+   ],
+   "wc-chem11-cbams-v3-170": [
+    "figure shows 1.91 ('μ = 1.91 D (Chemistry: H → F)') - not in the card's text"
+   ],
+   "wc-chem11-cbams-v3-175": [
+    "label (339, 163, 460, 181) touches a line"
+   ]
+  },
+  "stopped": null
  }
 }

@@ -1,0 +1,1610 @@
+[
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Reservoir maintainers use water depth at several instances to find the rate of change and predict when a reservoir will overflow.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Rocket Scientists compute satellite velocity using the height of the rocket at various times.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Financial institutions predict changes in stock value by knowing its present value and rate of change.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f at a is defined as the limit as h approaches 0 of [f(a+h) - f(a)] / h, provided the limit exists.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) at a is denoted by f\u2032(a).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "f\u2032(a) quantifies the change in f(x) at a with respect to x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of the function f(x) = 3x at x = 2 is 3.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 2x^2 + 3x \u2013 5 at x = \u20131 is \u20131.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 2x^2 + 3x \u2013 5 at x = 0 is 3.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "For f(x) = 2x^2 + 3x \u2013 5, f\u2032(0) + 3f\u2032(\u20131) = 0.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of sin x at x = 0 is 1.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of a constant function must be zero at every point.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 3 at x = 0 is 0.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 3 at x = 3 is 0.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "In Figure 12.11, P is defined as (a, f(a)) and Q is defined as (a + h, f(a + h)).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "In Figure 12.11, the ratio [f(a + h) - f(a)] / h equals tan(QPR), which is the slope of chord PQ.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "As h tends to 0, point Q tends to P and chord PQ tends to the tangent at P of curve y = f(x).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The limit of the slope of the chord PQ as h tends to 0 equals the slope of the tangent.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative f\u2032(a) equals tan \u03c8, where tan \u03c8 is the slope of the tangent at point P.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f at x is defined by f\u2032(x) = lim (h\u21920) [f(x+h) - f(x)] / h.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The formal definition of f\u2032(x) using the limit as h approaches 0 is called the first principle of derivative.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Alternative notation for f\u2032(x) includes d/dx(f(x)), dy/dx (if y=f(x)), or D(f(x)).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Derivative of f at x = a is denoted as f\u2032(a), d/dx f(x) at x=a, or df/dx at x=a.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 10x is 10.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = x^2 is 2x.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of the constant function f(x) = a (for a fixed real number a) is 0.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 1/x is -1/x^2.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Theorem 5 (i): The derivative of the sum of two functions is the sum of the derivatives of the functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Theorem 5 (ii): The derivative of the difference of two functions is the difference of the derivatives of the functions.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Theorem 5 (iii): The product rule states d/dx [f(x)g(x)] = f\u2032(x)g(x) + f(x)g\u2032(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Theorem 5 (iv): The quotient rule states d/dx [f(x)/g(x)] = [g(x)f\u2032(x) - f(x)g\u2032(x)] / [g(x)]^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Leibnitz rule for differentiating product of functions states (uv)' = u'v + uv'.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The product rule for differentiating u = f(x) and v = g(x) is (uv)' = u'v + uv'.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The quotient rule for differentiation is (u/v)' = (u'v - uv') / v^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of the function f(x) = x is the constant function 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "f'(x) is defined as the limit as h approaches 0 of [f(x + h) - f(x)] / h.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 10x is 10.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of a constant function u is 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = x^2 is 2x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Theorem 6: Derivative of f(x) = x^n is nx^(n-1) for any positive integer n.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Binomial theorem states (x + h)^n = nC0 x^n + nC1 x^(n-1)h + ... + nCn h^n.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Theorem 6 is true for all real number powers of x.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Theorem 7: Derivative of polynomial a_n x^n + a_(n-1) x^(n-1) + ... + a_0 is n a_n x^(n-1) + (n-1) a_(n-1) x^(n-2) + ... + a_1.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "In a polynomial function, a_i are real numbers and a_n is not equal to 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of 6x^100 - x^55 + x is 600x^99 - 55x^54 + 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 1 + x + x^2 + ... + x^50 at x = 1 is 1275.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The sum of integers 1 + 2 + 3 + ... + 50 is calculated as (50 * 51) / 2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The function f(x) = (x + 1) / x is defined everywhere except at x = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = (x + 1) / x is -1 / x^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of sin x is cos x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of tan x is sec^2 x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of sin^2 x is sin 2x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of sin^2 x equals 2 sin x cos x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The function f(x) = (x + 3) / (x - 2) is not defined at x = 2.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = (x + 3) / (x - 2) is -5 / (x - 2)^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative function f'(x) for (x + 3) / (x - 2) is not defined at x = 2.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The function f(x) = 1/x is not defined at x = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of f(x) = 1/x is -1 / x^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative function f'(x) for 1/x is not defined at x = 0.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The limit of (sin h) / h as h approaches 0 equals 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The limit of (cos h - 1) / h as h approaches 0 equals 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of sin x is cos x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of cos x is -sin x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The trigonometric formula for sin 2x is 2 sin x cos x.",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of sin 2x is 2(cos^2 x - sin^2 x).",
+  "type": "calculation"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of cot x is -cosec^2 x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of tan x is sec^2 x.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of a constant function is 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The expected value from points to the left of a point defines the left hand limit.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The expected value from points to the right of a point defines the right hand limit.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The limit of a function at a point exists if left and right hand limits coincide.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The limit of f(x) as x approaches a and f(a) may not be the same.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Limit of (f(x) \u00b1 g(x)) equals limit of f(x) \u00b1 limit of g(x).",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Limit of (f(x) . g(x)) equals limit of f(x) . limit of g(x).",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Limit of f(x)/g(x) equals limit f(x) / limit g(x), provided limit g(x) is non-zero.",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The standard limit (x^n - a^n)/(x - a) as x approaches a equals n * a^(n-1).",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The standard limit (sin x)/x as x approaches 0 equals 1.",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The standard limit (1 - cos x)/x as x approaches 0 equals 0.",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative f'(a) is defined as limit of [f(a+h) - f(a)]/h as h approaches 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative f'(x) is defined as limit of [f(x+h) - f(x)]/h as h approaches 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "For functions u and v, (u \u00b1 v)' equals u' \u00b1 v'.",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The product rule (uv)' equals u'v + uv'.",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The quotient rule (u/v)' equals (u'v - uv') / v^2.",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "The derivative of x^n is n * x^(n-1).",
+  "type": "formula"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Isaac Newton (1642\u20131727) and G.W. Leibnitz (1646\u20131717) share credit for inventing calculus.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Newton and Leibnitz independently invented calculus around the seventeenth century.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Rigorous calculus concepts are attributed to A.L. Cauchy, J.L. Lagrange, and Karl Weierstrass.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "A.L. Cauchy gave the foundation of calculus as generally accepted in modern textbooks.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Cauchy used D\u2019 Alembert\u2019s limit concept to define the derivative of a function.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Cauchy defined the derivative using the expression [f(x + i) - f(x)] / i.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Cauchy called the limit for i approaching 0 the 'function derive\u2019e', y' for f'(x).",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "John Perry propagated in 1900 that essential calculus methods could be taught in schools.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "F.L. Griffin pioneered the teaching of calculus to first year students.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s04",
+  "section": "12.5",
+  "fact": "Calculus is utilized in Physics, Chemistry, Economics, and Biological Sciences.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Theorem 3 states if f(x) \u2264 g(x) for all x and their limits exist at a, then lim x\u2192a f(x) \u2264 lim x\u2192a g(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Fig 12.8 illustrates the comparison of limits for two functions where f(x) \u2264 g(x).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Theorem 4 (Sandwich Theorem) applies when real functions f, g, and h satisfy f(x) \u2264 g(x) \u2264 h(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "If lim x\u2192a f(x) = l = lim x\u2192a h(x), then by Sandwich Theorem, lim x\u2192a g(x) = l.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Fig 12.9 illustrates the geometric representation of the Sandwich Theorem.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "The trigonometric inequality cos x < sin x / x < 1 holds for 0 < |x| < \u03c0/2.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "The identity sin(\u2013 x) = \u2013 sin x is used in the proof of trigonometric limits.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "The identity cos(\u2013 x) = cos x is used in the proof of trigonometric limits.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "In Fig 12.10, O is the centre of the unit circle.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "In Fig 12.10, the angle AOC is x radians and 0 < x < \u03c0/2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "In Fig 12.10, line segment BA is perpendicular to OA.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "In Fig 12.10, line segment CD is perpendicular to OA.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Area of \u0394 OAC < Area of sector OAC < Area of \u0394 OAB.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Area of \u0394 OAC is 1/2 * OA * CD.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Area of sector OAC is 1/2 * (OA)^2 * x.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Area of \u0394 OAB is 1/2 * OA * AB.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "In triangle OCD, sin x = CD / OA.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "In triangle OAB, tan x = AB / OA.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Length OA is positive.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "For 0 < x < \u03c0/2, the inequality sin x < x < tan x is derived.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Dividing sin x < x < tan x by sin x yields 1 < x / sin x < 1 / cos x.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Theorem 5(i) states that lim x\u21920 (sin x / x) = 1.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Theorem 5(ii) states that lim x\u21920 ((1 - cos x) / x) = 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "The function (sin x / x) is sandwiched between cos x and the constant function 1.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "lim x\u21920 cos x = 1.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "The trigonometric identity 1 \u2013 cos x = 2 sin^2(x/2) is used to prove Theorem 5(ii).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "In calculating limits, the condition x \u2192 0 is equivalent to x/2 \u2192 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Example 4(i) shows lim x\u21920 (sin 4x / sin 2x) = 2.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "Example 4(ii) shows lim x\u21920 (tan x / x) = 1.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "If f(a) = 0 and g(a) = 0, find and cancel the vanishing factor to evaluate the limit.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "12.4",
+  "fact": "The factor causing terms to vanish is typically (x - a) when f(a) = 0 and g(a) = 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In the function f(x) = x^2, as x takes values very close to 0, f(x) moves towards 0.",
+  "type": "observation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit of f(x) as x tends to zero is written as lim x\u21920 f(x) = 0.",
+  "type": "notation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit of f(x) as x tends to a is the value f(x) should assume at x = a.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "If as x \u2192 a, f(x) \u2192 l, then l is called the limit of the function f(x), written as lim x\u2192a f(x) = l.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For the function g(x) = |x| where x \u2260 0, the value g(0) is not defined.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For g(x) = |x|, x \u2260 0, the limit lim x\u21920 g(x) equals 0.",
+  "type": "observation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For h(x) = (x^2 - 4)/(x - 2) where x \u2260 2, values of h(x) near x = 2 are near 4.",
+  "type": "observation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Fig 12.2 shows the graph of the function y = h(x) = (x^2 - 4)/(x - 2).",
+  "type": "figure label"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "There are essentially two ways x can approach a number a: from the left or from the right.",
+  "type": "process"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Right hand limit of f(x) is the value dictated by f(x) when x tends to a from the right.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Left hand limit of f(x) is the value dictated by f(x) when x tends to a from the left.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Consider f(x) = 1 if x \u2264 0 and f(x) = 2 if x > 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Fig 12.3 displays the graph of the piecewise function f(x) = 1 (x \u2264 0) and f(x) = 2 (x > 0).",
+  "type": "figure label"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In the piecewise function f(x), the left hand limit at 0 is lim x\u21920- f(x) = 1.",
+  "type": "calculation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In the piecewise function f(x), the right hand limit at 0 is lim x\u21920+ f(x) = 2.",
+  "type": "calculation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "If the right and left hand limits are different, the limit of f(x) as x tends to the point does not exist.",
+  "type": "rule"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "lim x\u2192a- f(x) is the expected value of f at x = a given values of f near x to the left of a.",
+  "type": "summary definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "lim x\u2192a+ f(x) is the expected value of f at x = a given values of f near x to the right of a.",
+  "type": "summary definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "If right and left hand limits coincide, the common value is the limit of f(x) at x = a, denoted lim x\u2192a f(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = x + 10, the limit at x = 5 is sought.",
+  "type": "illustration"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.4 x values to the left of 5: 4.9, 4.95, 4.99, 4.995.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.4 f(x) values for x left of 5: 14.9, 14.95, 14.99, 14.995.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.4 x values to the right of 5: 5.001, 5.01, 5.1.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.4 f(x) values for x right of 5: 15.001, 15.01, 15.1.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = x + 10 at x = 5, lim x\u21925- f(x) = 15 and lim x\u21925+ f(x) = 15.",
+  "type": "calculation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "As x approaches 5, the graph of f(x) = x + 10 approaches the point (5, 15).",
+  "type": "graph observation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = x^3, the limit is calculated at x = 1.",
+  "type": "illustration"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.5 x values near 1: 0.9, 0.99, 0.999, 1.001, 1.01, 1.1.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.5 f(x) values for x near 1: 0.729, 0.970299, 0.997002999, 1.003003001, 1.030301, 1.331.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = x^3 at x = 1, lim x\u21921- f(x) = 1 and lim x\u21921+ f(x) = 1.",
+  "type": "calculation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "As x approaches 1, the graph of f(x) = x^3 approaches the point (1, 1).",
+  "type": "graph observation"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = 3x, the limit is calculated at x = 2.",
+  "type": "illustration"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.6 x values near 2: 1.9, 1.95, 1.99, 1.999, 2.001, 2.01, 2.1.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Table 12.6 f(x) values for x near 2: 5.7, 5.85, 5.97, 5.997, 6.003, 6.03, 6.3.",
+  "type": "table value"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Fig 12.4 shows the graph of f(x) = 3x.",
+  "type": "figure label"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For the constant function f(x) = 3, the limit at x = 2 is 3.",
+  "type": "illustration"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The graph of f(x) = 3 is a line parallel to the x-axis passing through (0, 3).",
+  "type": "structure"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For the function f(x) = x^2 + x, the limit as x approaches 1 is 2.",
+  "type": "Illustration 5"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.7, when x is 0.9, f(x) is 1.71.",
+  "type": "Table 12.7"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.7, when x is 0.99, f(x) is 1.9701.",
+  "type": "Table 12.7"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.7, when x is 0.999, f(x) is 1.997001.",
+  "type": "Table 12.7"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.7, when x is 1.01, f(x) is 2.0301.",
+  "type": "Table 12.7"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.7, when x is 1.1, f(x) is 2.31.",
+  "type": "Table 12.7"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.7, when x is 1.2, f(x) is 2.64.",
+  "type": "Table 12.7"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Fig 12.5, as x approaches 1, the graph of f(x) = x^2 + x approaches the point (1, 2).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 1 of x^2 is 1.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 1 of x is 1.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 1 of (x^2 + x) is 1 + 1 = 2.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For the function f(x) = sin x, where the angle is in radians, the limit as x approaches \u03c0/2 is 1.",
+  "type": "Illustration 6"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.8, when x is \u03c0/2 - 0.1, f(x) is 0.9950.",
+  "type": "Table 12.8"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.8, when x is \u03c0/2 - 0.01, f(x) is 0.9999.",
+  "type": "Table 12.8"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.8, when x is \u03c0/2 + 0.01, f(x) is 0.9999.",
+  "type": "Table 12.8"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.8, when x is \u03c0/2 + 0.1, f(x) is 0.9950.",
+  "type": "Table 12.8"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The graph of f(x) = sin x is provided in Fig 3.8 (Chapter 3).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = x + cos x, the limit as x approaches 0 is f(0) = 1.",
+  "type": "Illustration 7"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.9, when x is -0.1, f(x) is 0.9850.",
+  "type": "Table 12.9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.9, when x is -0.01, f(x) is 0.98995.",
+  "type": "Table 12.9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.9, when x is -0.001, f(x) is 0.9989995.",
+  "type": "Table 12.9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.9, when x is 0.001, f(x) is 1.0009995.",
+  "type": "Table 12.9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.9, when x is 0.01, f(x) is 1.00995.",
+  "type": "Table 12.9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.9, when x is 0.1, f(x) is 1.0950.",
+  "type": "Table 12.9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = 1/x^2 where x > 0, it does not make sense to talk of x approaching 0 from the left.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "As x tends to 0 for f(x) = 1/x^2 (x > 0), f(x) becomes larger than any given number.",
+  "type": "Illustration 8"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Table 12.10, when x is 10^-n, f(x) is 10^2n.",
+  "type": "Table 12.10"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Mathematically, the limit of 1/x^2 as x approaches 0 is +\u221e.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For the piecewise function f(x) = x-2 (x<0), 0 (x=0), x+2 (x>0), the left hand limit at 0 is -2.",
+  "type": "Illustration 9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For the piecewise function in Illustration 9, the right hand limit at 0 is 2.",
+  "type": "Illustration 9"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "If left and right hand limits do not coincide, the limit of the function at that point does not exist.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In Fig 12.6, the value of the function at x=0 is 0, but the limit is not defined.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For f(x) = (x^2+x)/x (x\u22601) and f(x)=0 (x=1), the limit as x approaches 1 is 3.",
+  "type": "Illustration 10"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The value of a function and its limit at a given point may be different even when both are defined.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Theorem 1: The limit of a sum is the sum of the limits.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Theorem 1: The limit of a difference is the difference of the limits.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Theorem 1: The limit of a product is the product of the limits.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Theorem 1: The limit of a quotient is the quotient of the limits, provided the denominator limit is non-zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For a constant \u03bb, the limit as x approaches a of [\u03bb.f(x)] equals \u03bb times the limit of f(x).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "A polynomial function of degree n is f(x) = a0 + a1x + ... + anxn where an \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches a of x^n is a^n for any natural number n.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For any polynomial function f(x), the limit as x approaches a is f(a).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "A rational function is f(x) = g(x)/h(x) where g(x) and h(x) are polynomials and h(x) \u2260 0.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "If h(a) = 0 and g(a) \u2260 0 in a rational function g(x)/h(x), the limit at a does not exist.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "If g(a) = 0 and h(a) = 0, g(x) is written as (x-a)^k g1(x) and h(x) as (x-a)^l h1(x).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In the case g(a)=h(a)=0, if k > l, the limit of g(x)/h(x) as x approaches a is 0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "In the case g(a)=h(a)=0, if k < l, the limit of g(x)/h(x) as x approaches a is not defined.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit of a polynomial function at a prescribed point is the value of the function at that point.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "For rational functions, if evaluation at a point results in 0/0, factors causing this form are cancelled before re-evaluation.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 1 of [x^3 - x^2 + 1] equals 1.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 3 of [x(x+1)] equals 12.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches -1 of [1 + x + x^2 + ... + x^10] equals 1.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 1 of [x^2 + 1] / [x + 100] equals 2/101.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 2 of [x^3 - 4x^2 + 4x] / [x^2 - 4] equals 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 2 of [x^2 - 4] / [x^3 - 4x^2 + 4x] is not defined.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 2 of [x^3 - 2x^2] / [x^2 - 5x + 6] equals -4.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The term (x - 1) can be cancelled in limit evaluations at x approaching 1 because x is not equal to 1.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "Theorem 2 states for any positive integer n, the limit as x approaches a of (x^n - a^n)/(x - a) equals n * a^(n-1).",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The expression n * a^(n-1) remains true if n is any rational number and a is positive.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The expansion of (x^n - a^n) is (x-a)(x^(n-1) + x^(n-2)a + x^(n-3)a^2 + ... + x a^(n-2) + a^(n-1)).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 1 of (x^15 - 1)/(x^10 - 1) equals 3/2.",
+  "type": "example organism"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "To evaluate the limit of (sqrt(1+x) - 1)/x as x approaches 0, the substitution y = 1+x is used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "12.3",
+  "fact": "The limit as x approaches 0 of (sqrt(1+x) - 1)/x equals 1/2.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Calculus is the branch of mathematics dealing with the study of change in function value as domain points change.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Sir Isaac Newton lived from 1642 to 1727.",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Physical experiments confirm a body dropped from a tall cliff covers distance s = 4.9t^2 metres in t seconds.",
+  "type": "experiment"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In the formula s = 4.9t^2, distance s is in metres and time t is in seconds.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Average velocity between t1 and t2 equals distance travelled between t1 and t2 divided by (t2 - t1).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Average velocity in the first two seconds is 9.8 m/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Average velocity between t = 1 and t = 2 is 14.7 m/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 0 seconds, distance s = 0 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 1 seconds, distance s = 4.9 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 1.5 seconds, distance s = 11.025 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 1.8 seconds, distance s = 15.876 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 1.9 seconds, distance s = 17.689 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 1.95 seconds, distance s = 18.63225 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 2 seconds, distance s = 19.6 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 2.05 seconds, distance s = 20.59225 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 2.1 seconds, distance s = 21.609 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 2.2 seconds, distance s = 23.716 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 2.5 seconds, distance s = 30.625 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 3 seconds, distance s = 44.1 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.1, at time t = 4 seconds, distance s = 78.4 metres.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.2, for t1 = 0, average velocity v = 9.8.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.2, for t1 = 1, average velocity v = 14.7.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.2, for t1 = 1.5, average velocity v = 17.15.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.2, for t1 = 1.8, average velocity v = 18.62.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.2, for t1 = 1.9, average velocity v = 19.11.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.2, for t1 = 1.95, average velocity v = 19.355.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.2, for t1 = 1.99, average velocity v = 19.551.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Average velocity at t = 2 seconds is concluded to be just above 19.551 m/s.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Average velocity v between t = 2 and t2 equals (Distance in t2 seconds - 19.6) / (t2 - 2).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.3, for t2 = 4, average velocity v = 29.4.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.3, for t2 = 3, average velocity v = 24.5.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.3, for t2 = 2.5, average velocity v = 22.05.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.3, for t2 = 2.2, average velocity v = 20.58.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.3, for t2 = 2.1, average velocity v = 20.09.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.3, for t2 = 2.05, average velocity v = 19.845.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Table 12.3, for t2 = 2.01, average velocity v = 19.649.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Instantaneous velocity at t = 2 is between 19.551 m/s and 19.649 m/s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Velocity is defined as the rate of change of displacement.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "The derivative of s = 4.9t^2 at t = 2 is between 19.551 and 19.649.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Fig 12.1 is a plot of distance s versus time t elapsed.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "In Fig 12.1, C1B1 = s1 \u2013 s0 is the distance travelled in time interval h1 = AC1.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Sequence of average velocities approaches the slope of the tangent to the curve at point A.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "12.2",
+  "fact": "Instantaneous velocity v(t) at t = 2 equals the slope of the tangent of the curve s = 4.9t^2 at t = 2.",
+  "type": "comparison"
+ }
+]

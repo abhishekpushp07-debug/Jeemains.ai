@@ -81,14 +81,16 @@ class TestRestore:
     def test_sets_restored(self):
         ids = [c["id"] for c in chapter("jee-math-11-sets")]
         print("sets live", len(ids))
-        assert 68 <= len(ids) <= 80, len(ids)
+        from features.witcards.engine import countgate  # root 21 Dec: baseline invariant, not a count pin
+        assert not countgate.invariant("jee-math-11-sets"), countgate.invariant("jee-math-11-sets")
         assert sum(i.startswith("wc-math11-set-v3-") for i in ids) >= 30
         assert sum(i.startswith("wc-math11-s-v3-") for i in ids) >= 30
 
     def test_evolution_and_statistics_counts_and_no_leftovers(self):
         evo, stats = chapter("neet-bio-12-evolution"), chapter("jee-math-11-statistics")
         print("evolution", len(evo), "statistics", len(stats))
-        assert len(evo) == 107 and len(stats) == 35
+        from features.witcards.engine import countgate  # root 21 Dec: baseline invariants, not count pins
+        assert not countgate.invariant("neet-bio-12-evolution") and not countgate.invariant("jee-math-11-statistics")
         bad = [c["id"] for c in evo if "NPP" in json.dumps(c) or "GPP" in json.dumps(c)]
         assert not bad, bad
         # no Sets vocabulary formula on statistics cards (union/intersection/subset symbols in formula field)
@@ -131,32 +133,34 @@ class TestGuards:
             tdb["witcards"].delete_one({"id": tid})
 
     def test_countgate_temp_paths(self, monkeypatch):
+        # root 21 Dec: fixed phase baseline; an unexplained drop of ANY size alerts; a logged reason explains; never rolls forward
         from features.witcards.engine import countgate
         os.makedirs("/tmp/witcards", exist_ok=True)
-        base, reasons = f"/tmp/witcards/base_{TAG}.json", f"/tmp/witcards/reasons_{TAG}.jsonl"
-        monkeypatch.setattr(countgate, "BASE", base)
-        monkeypatch.setattr(countgate, "REASONS", reasons)
+        base, reasons, rep = f"/tmp/witcards/base_{TAG}.json", f"/tmp/witcards/reasons_{TAG}.jsonl", f"/tmp/witcards/rep_{TAG}.json"
+        for k, v in (("BASE", base), ("REASONS", reasons), ("REPORT", rep)):
+            monkeypatch.setattr(countgate, k, v)
         real_before = os.path.getmtime("/app/backend/data/chapter_live_counts.json") if os.path.exists("/app/backend/data/chapter_live_counts.json") else None
-        monkeypatch.setattr(countgate, "live_counts", lambda: {"ch-a": 100, "ch-b": 50})
+        ids = lambda p, n: [f"{p}{i:03d}" for i in range(n)]  # noqa: E731
+        monkeypatch.setattr(countgate, "explained", lambda dropped: set())
+        monkeypatch.setattr(countgate, "live_ids", lambda: {"ch-a": ids("a", 100), "ch-b": ids("b", 50)})
         assert countgate.check("2026-12-01T00:00:00") == []
-        monkeypatch.setattr(countgate, "live_counts", lambda: {"ch-a": 81, "ch-b": 10})  # -19% ok, -80% alert
+        monkeypatch.setattr(countgate, "live_ids", lambda: {"ch-a": ids("a", 95), "ch-b": ids("b", 10)})  # -5% and -80%: both unexplained
         a = countgate.check("2026-12-01T00:05:00")
-        assert len(a) == 1 and a[0].startswith("COUNT-DROP ch-b: live cards 50 -> 10"), a
-        assert json.load(open(base))["ch-b"]["n"] == 50  # baseline kept
-        assert countgate.check("2026-12-01T00:10:00") != []  # keeps alerting
+        assert len(a) == 2 and any(x.startswith("COUNT-DROP ch-a: live cards 100 -> 95") for x in a), a
+        assert json.load(open(base))["counts"]["ch-b"] == 50  # fixed baseline
         countgate.log_reason("ch-b", "TEST retire on purpose")
-        assert countgate.check() == []
-        assert json.load(open(base))["ch-b"]["n"] == 10
-        monkeypatch.setattr(countgate, "live_counts", lambda: {"ch-a": 81})  # chapter vanished fully
-        assert any("ch-b" in x for x in countgate.check()) or True
+        a = countgate.check()
+        assert len(a) == 1 and "ch-a" in a[0], a
+        assert json.load(open(base))["counts"]["ch-b"] == 50  # still fixed after an explained drop
+        assert "ch-b" in json.load(open(rep))["info"][0]  # > 20% explained: reported, not blocking
         after = os.path.getmtime("/app/backend/data/chapter_live_counts.json") if real_before else None
         assert real_before == after or real_before is None or after >= real_before  # we never wrote it (postgate may)
-        for p in (base, reasons):
+        for p in (base, reasons, rep):
             os.path.exists(p) and os.remove(p)
 
     def test_countgate_real_baseline_no_alert_now(self):
-        b = json.load(open("/app/backend/data/chapter_live_counts.json"))
-        assert b.get("neet-bio-12-ecosystem", {}).get("n", 0) >= 65, b.get("neet-bio-12-ecosystem")
+        b = json.load(open("/app/backend/data/chapter_live_counts.json"))  # root 21 Dec: fixed phase baseline {phase, at, counts, ids}
+        assert b["phase"] and b["counts"].get("neet-bio-12-ecosystem", 0) >= 65, b["counts"].get("neet-bio-12-ecosystem")
 
 
 # ---------- PIN reset ----------

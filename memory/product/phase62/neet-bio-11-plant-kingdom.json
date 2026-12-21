@@ -3891,24 +3891,11 @@
    "family": "photo"
   },
   "wc-bio11-pk-v3-017": {
-   "family": "tree",
-   "nodes": [
-    {
-     "id": "1",
-     "text": "Algal Supplements"
-    },
-    {
-     "id": "2",
-     "parent": "1",
-     "text": "Chlorella (Unicellular)"
-    },
-    {
-     "id": "3",
-     "parent": "2",
-     "text": "High Protein"
-    }
-   ],
-   "caption": "Chlorella as a nutrient-dense food source."
+   "family": "bcell",
+   "kind": "plant",
+   "highlight": "chloroplast",
+   "note": "Space supplement: Chlorella",
+   "seed": 14
   },
   "wc-bio11-pk-v3-018": {
    "family": "spectrum",
@@ -4157,26 +4144,23 @@
    ]
   },
   "wc-bio11-pk-v3-040": {
-   "family": "compare",
-   "cols": [
-    "Use Case",
-    "Benefit"
+   "family": "ctable",
+   "title": "Utility of Sphagnum",
+   "columns": [
+    "Feature",
+    "Application"
    ],
    "rows": [
     [
-     "Fuel Source",
-     "Peat formation from deposits"
+     "Water Hold",
+     "Trans-shipment"
     ],
     [
-     "Trans-shipment",
-     "Water-holding capacity"
-    ],
-    [
-     "Ecological",
-     "Carbon sequestration"
+     "Peat",
+     "Fuel Source"
     ]
    ],
-   "caption": "Economic uses of Sphagnum moss"
+   "mark": "max"
   },
   "wc-bio11-pk-v3-041": {
    "family": "photo"
@@ -4514,12 +4498,67 @@
     }
    ],
    "caption": "Classification of Angiosperms: Dicots and Monocots"
+  },
+  "wc-bio11-pk-v3-086": {
+   "family": "ctable",
+   "title": "Pteridophyte Classes",
+   "columns": [
+    "Class",
+    "Genera"
+   ],
+   "rows": [
+    [
+     "Psilopsida",
+     "Psilotum"
+    ],
+    [
+     "Lycopsida",
+     "Selaginella"
+    ],
+    [
+     "Sphenopsida",
+     "Equisetum"
+    ],
+    [
+     "Pteropsida",
+     "Dryopteris"
+    ]
+   ],
+   "mark": "max"
+  },
+  "wc-bio11-pk-v3-095": {
+   "family": "ctable",
+   "title": "Classification of Algae",
+   "columns": [
+    "Class",
+    "Pigment",
+    "Storage"
+   ],
+   "rows": [
+    [
+     "Chlorophyceae",
+     "Chl a, b",
+     "Starch"
+    ],
+    [
+     "Phaeophyceae",
+     "Chl a, c, Fucoxanthin",
+     "Mannitol"
+    ],
+    [
+     "Rhodophyceae",
+     "Chl a, d, Phycoerythrin",
+     "Floridean starch"
+    ]
+   ]
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-pk-v3-013",
-   "wc-bio11-pk-v3-025"
+   "wc-bio11-pk-v3-086",
+   "wc-bio11-pk-v3-095",
+   "wc-bio11-pk-v3-017",
+   "wc-bio11-pk-v3-040"
   ],
   "unresolved": {
    "wc-bio11-pk-v3-004": [
@@ -4541,22 +4580,16 @@
     "text family again"
    ],
    "wc-bio11-pk-v3-011": [
-    "judge: Diagram shows trophic levels and energy flow, which does not match carbon dioxide fixation by algae."
+    "label (312.779296875, 277.94, 397.220703125, 294.06) overlaps label (286.5078125, 282.7, 460.0, 301.3)"
    ],
    "wc-bio11-pk-v3-015": [
     "text family again"
    ],
-   "wc-bio11-pk-v3-017": [
-    "text family again"
-   ],
-   "wc-bio11-pk-v3-019": [
-    "text family again"
-   ],
    "wc-bio11-pk-v3-020": [
-    "judge: Diagram shows general chloroplast structure instead of specific pyrenoid protein core and starch sheath."
+    "judge: Diagram shows protein structures (Primary, Secondary, Tertiary, Quaternary) instead of pyrenoids and starch storage."
    ],
    "wc-bio11-pk-v3-021": [
-    "judge: Diagram shows a generic plant cell instead of specifically highlighting green algae oil droplets storage."
+    "judge: Diagram shows a generic plant cell instead of specifically highlighting oil droplets in green algae."
    ],
    "wc-bio11-pk-v3-022": [
     "text family again"
@@ -4580,26 +4613,24 @@
     "text family again"
    ],
    "wc-bio11-pk-v3-034": [
-    "no spec"
+    "label (226, 81, 262, 92) touches a line",
+    "label (266, 190, 310, 201) touches a line"
    ],
    "wc-bio11-pk-v3-035": [
-    "label (54.171875, 20.560000000000002, 205.828125, 35.44) overlaps label (148.572265625, 11.18, 331.427734375, 24.82)",
-    "label (295.01953125, 20.560000000000002, 404.98046875, 35.44) overlaps label (148.572265625, 11.18, 331.427734375, 24.82)"
+    "text family again"
    ],
    "wc-bio11-pk-v3-037": [
-    "judge: Diagram shows general cell cycle mitosis stages instead of zygote developing into multicellular sporophyte."
+    "label (226, 81, 262, 92) touches a line",
+    "label (266, 190, 310, 201) touches a line"
    ],
    "wc-bio11-pk-v3-038": [
     "text family again"
    ],
    "wc-bio11-pk-v3-039": [
-    "text family again"
-   ],
-   "wc-bio11-pk-v3-040": [
-    "text family again"
+    "judge: The bottom text is cut off, violating readability standards."
    ],
    "wc-bio11-pk-v3-043": [
-    "text family again"
+    "judge: Diagram shows opposite phyllotaxy for flowering plants instead of leafy liverworts."
    ],
    "wc-bio11-pk-v3-045": [
     "text family again"
@@ -4608,25 +4639,26 @@
     "text family again"
    ],
    "wc-bio11-pk-v3-047": [
-    "text family again"
+    "judge: Diagram shows phyllotaxy (Whorled/Alstonia) instead of moss leafy stage with spiral leaves."
    ],
    "wc-bio11-pk-v3-048": [
     "text family again"
    ],
    "wc-bio11-pk-v3-049": [
-    "judge: Diagram shows angiosperm embryo sac instead of moss sex organs (antheridia and archegonia)."
-   ],
-   "wc-bio11-pk-v3-050": [
     "text family again"
    ],
+   "wc-bio11-pk-v3-050": [
+    "label (226, 81, 262, 92) touches a line",
+    "label (266, 190, 310, 201) touches a line"
+   ],
    "wc-bio11-pk-v3-052": [
-    "judge: Diagram shows meiosis steps instead of the pteridophyte sporophyte phase and true vascular plant structures."
+    "judge: Diagram shows meiosis stages, mismatched to the card's topic on dominant sporophyte phase in pteridophytes."
    ],
    "wc-bio11-pk-v3-053": [
     "text family again"
    ],
    "wc-bio11-pk-v3-054": [
-    "judge: Diagram shows angiosperm embryo sac instead of pteridophyte prothallus."
+    "judge: Diagram shows an angiosperm embryo sac instead of a pteridophyte prothallus."
    ],
    "wc-bio11-pk-v3-055": [
     "text family again"
@@ -4635,7 +4667,7 @@
     "text family again"
    ],
    "wc-bio11-pk-v3-057": [
-    "judge: Diagram shows cell division/meiosis steps, completely unrelated to homosporous pteridophytes and spore types."
+    "judge: Diagram shows meiosis stages and chromosome counts, which does not match the card's homosporous pteridophytes topic."
    ],
    "wc-bio11-pk-v3-058": [
     "text family again"
@@ -4650,91 +4682,90 @@
     "text family again"
    ],
    "wc-bio11-pk-v3-063": [
-    "judge: Diagram shows angiosperm embryo sac instead of gymnosperm ovule / naked seed."
+    "text family again"
    ],
    "wc-bio11-pk-v3-067": [
     "text family again"
    ],
    "wc-bio11-pk-v3-068": [
-    "judge: Diagram shows stomatal guard cell mechanism instead of conifer needle leaf with sunken stomata."
+    "judge: Diagram shows stomata physiology instead of conifer needle-like leaves, thick cuticle, and sunken stomata."
    ],
    "wc-bio11-pk-v3-069": [
-    "text family again"
+    "judge: Diagram shows animal gametogenesis instead of male strobili and pollen development in gymnosperms."
    ],
    "wc-bio11-pk-v3-070": [
-    "figure shows 4 ('1 MMC (2n) -> 4 Megaspores (n)') - not in the card's text"
+    "figure shows 4 ('Megasporogenesis: 1 MMC (2n) t') - not in the card's text"
    ],
    "wc-bio11-pk-v3-073": [
-    "judge: Diagram shows angiosperm embryo sac anatomy instead of megasporogenesis and megaspore tetrad formation."
+    "judge: Diagram shows embryo sac anatomy instead of megasporogenesis and megaspore mother cell meiosis."
    ],
    "wc-bio11-pk-v3-074": [
-    "judge: Diagram shows plant heights (Wolffia vs Eucalyptus) instead of gymnosperm female gametophyte and archegonia."
+    "figure shows 0.1 ('< 0.1 cm') - not in the card's text",
+    "figure shows 100 ('> 100 m') - not in the card's text"
    ],
    "wc-bio11-pk-v3-076": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-077": [
     "no spec"
    ],
    "wc-bio11-pk-v3-078": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-079": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-080": [
-    "no spec"
+    "label (226, 81, 262, 92) touches a line",
+    "label (266, 190, 310, 201) touches a line"
    ],
    "wc-bio11-pk-v3-081": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-082": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-084": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-085": [
-    "no spec"
-   ],
-   "wc-bio11-pk-v3-086": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-089": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-090": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-091": [
     "no spec"
    ],
    "wc-bio11-pk-v3-092": [
-    "no spec"
+    "label (226, 81, 262, 92) touches a line",
+    "label (266, 190, 310, 201) touches a line"
    ],
    "wc-bio11-pk-v3-094": [
-    "no spec"
-   ],
-   "wc-bio11-pk-v3-095": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-096": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-097": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-v3-098": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-pyq-001": [
-    "no spec"
+    "label (230, 98, 267, 109) touches a line",
+    "label (227, 221, 270, 232) touches a line"
    ],
    "wc-bio11-pk-pyq-002": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-pk-pyq-003": [
-    "text family again"
+    "label (230, 98, 267, 109) touches a line",
+    "label (227, 221, 270, 232) touches a line"
    ]
   },
   "stopped": null

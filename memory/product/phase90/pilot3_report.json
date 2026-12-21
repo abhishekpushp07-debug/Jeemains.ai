@@ -1,0 +1,104 @@
+{
+ "bucket_spent": 0.8447,
+ "parent_spent": 3.8503,
+ "chapters": {
+  "jee-phy-11-laws-of-motion": {
+   "new_sets": 1,
+   "sets_L60plus": {
+    "L71-100": 1
+   },
+   "lookalike_groups_ge35": {
+    "frames-ref": 2
+   },
+   "spent": 0.4095,
+   "lint": {
+    "fact_label_tile": 6,
+    "anchor_worked_calc": 2,
+    "fact_mixed_subscript": 1,
+    "anchor_mixed_subscript": 2,
+    "fact_level_below_55": 0
+   },
+   "reject": {
+    "tile_fit": 16,
+    "number_not_in_source": 3,
+    "under_2_after_gates": 11,
+    "quote_not_verbatim": 3,
+    "under_2_after_lint": 2,
+    "text_gate": 1,
+    "anchor_fit": 3,
+    "verifier_this_anchor": 4,
+    "verifier_level_ok": 7,
+    "verifier_entailed": 1,
+    "verifier_teaches": 4,
+    "under_2_after_verify": 4,
+    "dup_vs_stored_anchor": 2
+   },
+   "lookalikes": [],
+   "verifier_rejected_examples": [
+    "Internal forces: net sum zero [this_anchor]: Matches perfectly with the specific anchor for internal forces sum",
+    "Magnitude: −ma_frame [entailed/teaches]: Magnitude must be positive; saying magnitude is -ma is incorrect",
+    "Vector sign trap: Δv⃗ = v⃗f − v⃗ᵢ [teaches]: It is a method tip and label rather than a principle.",
+    "Same units as momentum [this_anchor]: Teaches a dimensional equality, but fits better under the momentum theorem.",
+    "No horizontal 'a' for stone [teaches]: Lacks the essential condition of being dropped from an accelerating frame.",
+    "Acceleration vanishes instantly [teaches]: Lacks the explicit condition that this occurs when force is removed.",
+    "Internal work changes total KE [this_anchor]: Teaches a valid caveat, but fits better directly under Internal Forces.",
+    "Internal energy can change [this_anchor]: Teaches a property of internal forces, better placed under that anchor."
+   ]
+  },
+  "jee-chem-11-chemical-bonding-and-molecular-structure": {
+   "new_sets": 8,
+   "sets_L60plus": {
+    "L60-70": 6,
+    "L71-100": 4
+   },
+   "lookalike_groups_ge35": {
+    "lk-wc-chem11-cbams-v3-067": 2,
+    "lk-wc-chem11-cbams-v3-075": 2,
+    "mo-sequence": 2
+   },
+   "spent": 0.2499,
+   "lint": {
+    "fact_ascii_subscript": 8,
+    "fact_ascii_minus": 2,
+    "fact_label_tile": 6,
+    "fact_level_below_55": 0
+   },
+   "reject": {
+    "anchor_fit": 6,
+    "under_2_after_lint": 3,
+    "tile_fit": 15,
+    "under_2_after_gates": 6,
+    "quote_not_verbatim": 2,
+    "verifier_level_ok": 3,
+    "verifier_entailed": 1,
+    "under_2_after_verify": 2,
+    "verifier_this_anchor": 2
+   },
+   "lookalikes": [
+    {
+     "new": "O₂ MO Configuration",
+     "partner": "MO Order: Z ≤ 7",
+     "key": "mo-sequence",
+     "partner_level": 55
+    },
+    {
+     "new": "Paramagnetism of O₂",
+     "partner": "n > 0 ⇒ Paramagnetic",
+     "key": "lk-wc-chem11-cbams-v3-075",
+     "partner_level": 40
+    },
+    {
+     "new": "ψ_MO = ψ_A ± ψ_B",
+     "partner": "LCAO Method",
+     "key": "lk-wc-chem11-cbams-v3-067",
+     "partner_level": 40
+    }
+   ],
+   "verifier_rejected_examples": [
+    "Solid: [PCl₄]⁺ [PCl₆]⁻ [entailed]: Specific ions are not mentioned in the source card.",
+    "O₃: Bond Order = 1.5 [this_anchor]: Fact is an example of bond order, not stability.",
+    "F₂ & O₂²⁻ are isoelectronic [this_anchor]: Relates isoelectronic species to having the same bond order."
+   ]
+  }
+ }
+}

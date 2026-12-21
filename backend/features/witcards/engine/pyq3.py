@@ -243,8 +243,9 @@ def _prefix(W, ch: str) -> str:
 
 def add_subtopic(ch: str) -> str:
     sid = f"{ch}-s93"
-    p = "/app/backend/data/syllabus/neet.json"
-    d = json.load(open(p))
+    from features.content import bundle_files  # root 21 Dec: the syllabus write refreshes the bundle checksum in the same step
+    rel = "data/syllabus/neet.json"
+    d = json.load(open(bundle_files.BACKEND / rel))
     done = []
 
     def walk(x):
@@ -259,7 +260,7 @@ def add_subtopic(ch: str) -> str:
             for v in x:
                 walk(v)
     walk(d)
-    json.dump(d, open(p, "w"), indent=1, ensure_ascii=False)
+    bundle_files.write_json(rel, d, indent=1, ensure_ascii=False)
     return sid
 
 

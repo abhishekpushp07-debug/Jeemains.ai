@@ -1,0 +1,92 @@
+{
+"specs": {
+"Matrices A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]] satisfy AB = BA = I.": {
+"family": "matrix",
+"M": [
+[
+2,
+3
+],
+[
+1,
+2
+]
+],
+"caption": "Transformation by matrix A = [[2, 3], [1, 2]]"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 3,
+"code_ok": 3,
+"judged_ok": 1,
+"ideas": 42,
+"template_coverage_after": 0.024
+},
+"why": {
+"If A is a square matrix satisfying A² = A, then (I + A)³ - 7A = I.": "Incorrect matrix transformation values and text",
+"A matrix [aij] is a square matrix if row count m equals column count n.": "Matrix values and determinant do not match title"
+},
+"figplan": {
+"Matrices A = [[2, 3], [1, 2]] and B = [[2, -3], [-1, 2]] satisfy AB = BA = I.": "matrix",
+"Inverse uniqueness proof: B = BI = B(AC) = (BA)C = IC = C, concluding B = C.": "concept",
+"Solving CD - AB = O in Example 25 yields D entries: a=-191, b=-110, c=77, d=44.": "concept",
+"For symmetric matrices A and B, the commutator AB - BA is always skew-symmetric.": "concept",
+"B'AB is symmetric if A is symmetric, and skew-symmetric if A is skew-symmetric.": "concept",
+"A matrix A that is both symmetric and skew-symmetric must be the zero matrix.": "matrix",
+"If A is a square matrix satisfying A² = A, then (I + A)³ - 7A = I.": "concept",
+"Theorem 1 uses (A + B)′ = A′ + B′ to prove A + A' is symmetric.": "concept",
+"Proving A - A' is skew-symmetric relies on the double transpose property (A')' = A.": "concept",
+"Symmetry of ½(A + A') is proven using the scalar transpose property (kA)' = kA'.": "concept",
+"Example 22 decomposes B = [[2,-2,-4],[-1,3,4],[1,-2,-3]] into symmetric and skew-symmetric parts.": "concept",
+"AB - BA is skew-symmetric for any symmetric matrices A and B of equal order.": "concept",
+"The transpose A' interchanges rows and columns: an m × n matrix becomes n × m.": "concept",
+"Applying the transpose operation twice returns the original matrix: (A')' = A.": "concept",
+"The transpose of a sum equals the sum of individual transposes: (A + B)' = A' + B'.": "concept",
+"Reversal Law: The transpose of a product equals the product of transposes in reverse order.": "concept",
+"Example 20 verifies transpose properties using 2×3 matrix A with rows [√3, 3, 2] and [4, 2, 0].": "concept",
+"Example 20 uses matrix B = [[2, -1, 2], [1, 2, 4]] to verify sum transpose properties.": "concept",
+"Example 21 verifies (AB)' = B'A' using row matrix B = [1, 3, -6].": "matrix",
+"Matrix addition is undefined for matrices of different orders, such as 2×2 and 2×3.": "concept",
+"Solve for X and Y by calculating ½[(X+Y) + (X-Y)] and ½[(X+Y) - (X-Y)].": "concept",
+"Solving element-wise equations 2x + 3 = 7 and 2y - 4 = 14 gives x=2, y=9.": "concept",
+"Product entry cik is the sum of products of row i elements and column k elements.": "matrix",
+"Example 18 uses A = [[1, 2, 3], [3, -2, 1], [4, 2, 1]] in a polynomial.": "concept",
+"Matrix A = [[1, 2, 3], [3, -2, 1], [4, 2, 1]] satisfies A³ - 23A - 40I = O.": "concept",
+"Example 16 demonstrates matrix multiplication associativity: (AB)C = A(BC) for given matrices A, B, C.": "concept",
+"Example 17 verifies the distributive law (A + B)C = AC + BC using matrices A, B, C.": "concept",
+"Trigonometric matrix F(x) satisfies F(x)F(y) = F(x + y) using angle addition identities.": "concept",
+"Exercise 18 defines A = [[0, -tan(α/2)], [tan(α/2), 0]] to verify a rotation-like identity.": "concept",
+"A ₹30,000 investment split between two bonds is represented as row matrix [x, 30000 - x].": "photo:currency notes",
+"The first bond's 5% interest rate is entered as 0.05 in a rate column matrix.": "concept",
+"The second bond's 7% interest rate is entered as 0.07 in a rate column matrix.": "concept",
+"Solve [x, 30000 - x][0.05, 0.07]' = [1800] to find investment amounts for ₹1800 interest.": "concept",
+"Solve [x, 30000 - x][0.05, 0.07]' = [2000] for a ₹2000 annual interest requirement.": "concept",
+"Inventory of 10 dozen chemistry books is represented as 120 in the quantity matrix.": "photo:bookshelf",
+"Inventory of 8 dozen physics books is represented as 96 in the quantity matrix.": "photo:bookshelf",
+"Inventory of 10 dozen economics books is represented as 120 in the quantity matrix.": "photo:bookshelf",
+"The chemistry book price of ₹80 is the first entry in the price column matrix.": "concept",
+"The physics book price of ₹60 is the second entry in the price column matrix.": "concept",
+"The economics book price of ₹40 is the third entry in the price column matrix.": "concept",
+"For PY + WY to be defined, dimensions must align such that k = 3 and p = n.": "concept",
+"Matrix B = [-1/2, √5, 2, 3] has only one row, order 1 × 4.": "concept",
+"Symbolic notation A = B indicates identical order and identical corresponding entries.": "concept",
+"A matrix [aij] is a square matrix if row count m equals column count n.": "concept",
+"A 3×3 matrix has 9 entries; with 2 choices per entry, total possibilities = 2⁹ = 512.": "concept",
+"Matrices simplify complex mathematical work by providing a compact framework for multi-variable data and calculations.": "concept",
+"Matrix theory evolved to provide compact, efficient methods for solving systems of linear equations.": "concept",
+"Electronic spreadsheets utilize matrix operations to process large grids of related numerical information.": "photo:computer screen",
+"Matrix algebra models complex systems in fields like cryptography, genetics, economics, and industrial management.": "concept",
+"By convention, matrices are denoted by capital letters and their elements by lowercase letters.": "concept",
+"Example matrix A = [[5, -2], [0, 5], [√3, 6]] has 3 rows and 2 columns.": "concept",
+"Example matrix C = [[1, 3, 2], [sin x, cos x, tan x]] has order 2 × 3.": "concept",
+"This chapter restricts matrix entries to real numbers or functions taking real values.": "concept",
+"Vertices of closed rectilinear figures can be systematically expressed as columns in a coordinate matrix.": "concept",
+"Quadrilateral ABCD with vertices (1,0), (3,2), (1,3), (-1,2) is represented by a 2×4 matrix.": "concept",
+"Matrix X, with rows for x and y coordinates of 4 vertices, has order 2×4.": "concept",
+"Matrix Y, with four (x,y) vertex pairs as rows, has order 4×2.": "concept",
+"Factory I workforce data (30 men, 25 women) forms the first row of a matrix.": "photo:factory",
+"Factory II workforce data (25 men, 31 women) forms the second row of a matrix.": "photo:factory",
+"Factory III workforce data (27 men, 26 women) forms the third row of a matrix.": "photo:factory"
+}
+}

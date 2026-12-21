@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#0B1036" />
     <title>Wit Cards</title>
     <link rel="manifest" href="/manifest.json" />
+    <link rel="preload" as="image" href="/brand/wordmark.png" />
+    <link rel="preload" as="image" href="/brand/splash-glow.webp" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
@@ -15,7 +17,7 @@
       html,
       body {
         height: 100%;
-        background-color: #0B1036; /* Phase 73a: the splash navy, so the page never flashes white */
+        background-color: #FBC28D; /* Phase 75: the splash gold, so the page never flashes white or navy */
       }
       /* These styles disable body scrolling if you are using <ScrollView> */
       body {
@@ -28,27 +30,36 @@
         height: 100%;
         flex: 1;
       }
-      /* Phase 73a: the cold-open splash, painted before any script; the app's BootSplash takes over from it. */
+      /* Phase 75: the cold-open splash (the owner's gold-glow logo), painted before any script; the app's BootSplash
+         takes over from it with the identical layout (src/boot/BootSplash.tsx: the word is 303 px wide, centred). */
       #boot-splash {
         position: fixed;
         inset: 0;
         z-index: 2147483647;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #0B1036;
+        overflow: hidden;
+        background-color: #FBC28D;
         pointer-events: none;
       }
-      #boot-splash img {
-        width: 260px;
-        height: 260px;
+      #boot-splash img { position: absolute; display: block; }
+      #boot-splash .plate {
+        left: 50%;
+        top: 50%;
+        width: max(100vw, 89.5238vh);
+        height: calc(max(100vw, 89.5238vh) * 1.117021);
+        transform: translate(-50%, -50%);
       }
+      #boot-splash .cap { left: calc(50% - 59.929px); top: calc(50% + 44.587px); width: 154.137px; height: 13.424px; }
+      #boot-splash .word { left: calc(50% - 151.5px); top: calc(50% - 50.8196px); width: 303px; height: 101.6392px; }
     </style>
   </head>
 
   <body>
     <noscript> You need to enable JavaScript to run this app. </noscript>
-    <div id="boot-splash" aria-hidden="true"><img src="/splash-orb.png" alt="" /></div>
+    <div id="boot-splash" aria-hidden="true">
+      <img class="plate" src="/brand/splash-glow.webp" alt="" />
+      <img class="cap" src="/brand/splash-caption.png" alt="" />
+      <img class="word" src="/brand/wordmark.png" alt="" />
+    </div>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
   </body>

@@ -43,6 +43,7 @@ def _frac(a: str, b: str) -> str:
 
 
 # root (iteration 99): set and relation commands ('P(E cap F)' leaked because \cap had no symbol)
+SYM.update({"oplus": "⊕", "otimes": "⊗"})  # root (20 Dec): \\oplus leaked as the word "oplus" into a chip
 SYM.update({"cap": "∩", "cup": "∪", "emptyset": "∅", "varnothing": "∅", "subset": "⊂", "subseteq": "⊆", "supset": "⊃", "supseteq": "⊇",
             "setminus": "∖", "notin": "∉", "in": "∈", "mid": "|", "neq": "≠", "ne": "≠", "leq": "≤", "le": "≤", "geq": "≥", "ge": "≥",
             "cdot": "·", "infty": "∞", "Rightarrow": "⇒", "implies": "⇒", "iff": "⇔", "forall": "∀", "exists": "∃"})
@@ -65,6 +66,8 @@ def tex_to_unicode(t: str) -> str:
         s = re.sub(r"\\hat\s*" + GROUP, lambda m: m.group(1) + "\u0302", s)
         s = re.sub(r"\\(?:bar|overline)\s*" + GROUP, lambda m: m.group(1) + "\u0305", s)
         s = re.sub(r"\\dot\s*" + GROUP, lambda m: m.group(1) + "\u0307", s)
+        s = re.sub(r"\\(?:overparen|underparen|underline)\s*" + GROUP, r"\1", s)  # root (20 Dec): NCERT floral notation (adhesion arc, ovary line)
+        s = re.sub(r"\\overset\s*\{\\frown\}\s*" + GROUP, r"\1", s)
         s = re.sub(r"\^\s*" + GROUP, lambda m: _script(tex_to_unicode_inner(m.group(1)), SUP, "^"), s)
         s = re.sub(r"_\s*" + GROUP, lambda m: _script(tex_to_unicode_inner(m.group(1)), SUB, "_"), s)
         if s == old:

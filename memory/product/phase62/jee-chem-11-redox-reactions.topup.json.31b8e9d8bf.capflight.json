@@ -1,0 +1,142 @@
+{
+"specs": {
+"In the complex acid HAuCl4, Gold (Au) has an oxidation number of +3.": {
+"family": "oxnum",
+"formula": "HAuCl₄",
+"charge": 0,
+"caption": "Oxidation number of Gold in HAuCl₄"
+},
+"Manganese (Mn) carries an oxidation number of +2 in the compound MnO.": {
+"family": "oxnum",
+"formula": "MnO",
+"charge": 0,
+"caption": "Oxidation number of Manganese in MnO"
+},
+"Iodine reacts with thiosulphate (S2O3 2–) specifically to form iodide and tetrathionate (S4O6 2–).": {
+"family": "halfrxn",
+"ox": [
+"S₂O₃²⁻",
+"S₄O₆²⁻",
+1
+],
+"red": [
+"I₂",
+"I⁻",
+2
+],
+"caption": "Reaction of Iodine with Thiosulphate ions"
+},
+"In H2S + Cl2 → 2HCl + S, H2S is oxidised and Cl2 is reduced.": {
+"family": "halfrxn",
+"ox": [
+"H₂S",
+"S",
+2
+],
+"red": [
+"Cl₂",
+"Cl⁻",
+2
+],
+"caption": "Oxidation of H₂S by Chlorine"
+},
+"In 2Na + H2 → 2NaH, sodium is oxidised and hydrogen is reduced.": {
+"family": "halfrxn",
+"ox": [
+"Na",
+"Na⁺",
+1
+],
+"red": [
+"H₂",
+"H⁻",
+2
+],
+"caption": "Redox reaction: Formation of Sodium Hydride"
+}
+},
+"report": {
+"template_planned": 28,
+"spec_written": 25,
+"code_ok": 21,
+"judged_ok": 5,
+"ideas": 48,
+"template_coverage_after": 0.104
+},
+"why": {
+"Fluorine reacts with water to produce HF and O2: 2H2O + 2F2 → 4HF + O2.": "Unbalanced stoichiometry and half-reactions in the redox equation.",
+"Ionic halogen displacement: Chlorine gas oxidises iodide ions to molecular iodine: Cl2 + 2I– → 2Cl– + I2.": "Unbalanced redox half-reactions and overall ionic displacement equation.",
+"Phosphorus disproportionates in alkali: P4 + 3OH– + 3H2O → PH3 + 3H2PO2–.": "Incorrect disproportionation stoichiometry and electron balance for phosphorus.",
+"Sulphur disproportionates in basic solution to produce sulphide (S2–) and thiosulphate (S2O3 2–) ions.": "Incorrect stoichiometry and half-reactions for sulphur disproportionation.",
+"Fluorine reacts with hydroxide to yield fluoride and oxygen difluoride: 2F2 + 2OH– → 2F– + OF2 + H2O.": "Incorrect half-reaction stoichiometry and overall reaction for fluorine and hydroxide.",
+"Chlorate ion (ClO3–) disproportionates into chloride and perchlorate ions: 4ClO3– → Cl– + 3ClO4–.": "Incorrect disproportionation half-reactions and unbalanced stoichiometry.",
+"In tetrathionate (S4O6 2–), terminal sulphurs are +5 while middle sulphurs are 0.": "Incorrect oxidation number +5/2 shown instead of +5 and 0.",
+"Dichromate oxidises sulphite to sulphate, changing sulphur oxidation state from +4 to +6.": "Mismatched title for dichromate oxidizing sulphite; shows sulphite instead.",
+"Balanced MnO4– and Br– in basic medium: 2MnO4– + Br– + H2O → 2MnO2 + BrO3– + 2OH–.": "Incorrect oxidation half-reaction for bromide to bromate (should be 6 electrons).",
+"Basic MnO4– oxidises iodide to I2 and is itself reduced to MnO2.": "Incorrect oxidation half-reaction stoichiometry for iodide to I2.",
+"The formation of sodium chloride (2Na + Cl2 → 2NaCl) is a fundamental redox reaction.": "Incorrect stoichiometry and products in reduction half-reaction and overall equation.",
+"Reaction 4Na + O2 → 2Na2O is redox: Na is oxidised and Oxygen is reduced.": "Incorrect stoichiometry for sodium oxide formation equation and reduction half-reaction.",
+"Formation of Na2S (2Na + S → Na2S) involves electron transfer from Na to S.": "Incorrect overall equation and ionic formulas for sodium sulphide.",
+"Oxidation half-reaction in NaCl synthesis: 2Na(s) → 2Na+(g) + 2e–.": "Card title specifies oxidation of sodium, but includes reduction and overall reactions.",
+"In NaH formation, hydrogen undergoes reduction: H2(g) + 2e– → 2H–(g).": "Card title specifies reduction of hydrogen, but includes sodium oxidation.",
+"In HgCl2 + SnCl2 reaction, SnCl2 is oxidised to SnCl4 by chlorine addition.": "Wrong reaction shown; card specifies HgCl2 + SnCl2."
+},
+"figplan": {
+"Indirect redox: Separate Zn strip in ZnSO4 from Cu strip in CuSO4 using a salt bridge.": "photo:Daniell cell setup",
+"Standard electrode potential (E°) for MnO4– reduction to Mn2+ in acidic medium is +1.51 V.": "concept",
+"Reduction of oxygen to water (O2 + 4H+ + 4e– → 2H2O) has E° = 1.23 V.": "concept",
+"The standard reduction potential for the Cu+/Cu redox couple is +0.52 V.": "concept",
+"Reduction of Fe2+ to metallic Fe has a standard electrode potential of -0.44 V.": "concept",
+"Standard reduction potential for water producing H2 gas and OH– ions is -0.83 V.": "eseries",
+"In the complex acid HAuCl4, Gold (Au) has an oxidation number of +3.": "oxnum",
+"Thallium (Tl) exhibits an oxidation number of +1 in the oxide Tl2O.": "oxnum",
+"In ferric oxide (Fe2O3), iron atoms possess an oxidation number of +3.": "oxnum",
+"Manganese (Mn) carries an oxidation number of +2 in the compound MnO.": "oxnum",
+"In manganese dioxide (MnO2), the manganese atom is in the +4 oxidation state.": "oxnum",
+"Fluorine reacts with water to produce HF and O2: 2H2O + 2F2 → 4HF + O2.": "concept",
+"Chlorine displaces iodine from potassium iodide: Cl2 (g) + 2KI (aq) → 2 KCl (aq) + I2 (s).": "photo:iodine precipitate",
+"Ionic halogen displacement: Chlorine gas oxidises iodide ions to molecular iodine: Cl2 + 2I– → 2Cl– + I2.": "concept",
+"Phosphorus disproportionates in alkali: P4 + 3OH– + 3H2O → PH3 + 3H2PO2–.": "concept",
+"Sulphur disproportionates in basic solution to produce sulphide (S2–) and thiosulphate (S2O3 2–) ions.": "concept",
+"Fluorine reacts with hydroxide to yield fluoride and oxygen difluoride: 2F2 + 2OH– → 2F– + OF2 + H2O.": "concept",
+"Hypochlorite ion (ClO–) disproportionates into chloride and chlorate ions: 3ClO– → 2Cl– + ClO3–.": "halfrxn",
+"Chlorite ion (ClO2–) disproportionates to form chlorate and chloride: 6ClO2– → 4ClO3– + 2Cl–.": "halfrxn",
+"Chlorate ion (ClO3–) disproportionates into chloride and perchlorate ions: 4ClO3– → Cl– + 3ClO4–.": "concept",
+"In tetrathionate (S4O6 2–), terminal sulphurs are +5 while middle sulphurs are 0.": "concept",
+"Carbon suboxide (C3O2) structure is O=C=C=C=O, with the central carbon having 0 oxidation state.": "concept",
+"The reaction 2PbO + 4HNO3 → 2Pb(NO3)2 + 2H2O is an acid-base reaction, not redox.": "photo:beaker of solution",
+"Dichromate oxidises sulphite to sulphate, changing sulphur oxidation state from +4 to +6.": "concept",
+"Balanced MnO4– and Br– in basic medium: 2MnO4– + Br– + H2O → 2MnO2 + BrO3– + 2OH–.": "concept",
+"In Fe2+ titrations, dichromate ions (Cr2O7 2–) are reduced to Cr3+ ions.": "concept",
+"Basic MnO4– oxidises iodide to I2 and is itself reduced to MnO2.": "concept",
+"Potassium dichromate (Cr2O7 2–) does not act as a self-indicator in redox titrations.": "photo:orange dichromate solution",
+"Diphenylamine indicator produces an intense blue colour at the equivalence point with Cr2O7 2–.": "concept",
+"Starch acts as an indicator for iodine, producing an intense blue starch-iodine complex.": "photo:blue starch solution",
+"Iodine reacts with thiosulphate (S2O3 2–) specifically to form iodide and tetrathionate (S4O6 2–).": "halfrxn",
+"Iodine is soluble in aqueous KI solution due to the formation of KI3 (triiodide).": "photo:iodine in KI",
+"Reaction 2Cu2+ + 4I– → Cu2I2(s) + I2(aq) produces a white precipitate and iodine.": "photo:white precipitate mixture",
+"The blue starch-iodine colour vanishes once all iodine is consumed by thiosulphate.": "concept",
+"Redox reactions are classified as combination, decomposition, displacement, or disproportionation.": "concept",
+"The formation of sodium chloride (2Na + Cl2 → 2NaCl) is a fundamental redox reaction.": "concept",
+"Reaction 4Na + O2 → 2Na2O is redox: Na is oxidised and Oxygen is reduced.": "concept",
+"Formation of Na2S (2Na + S → Na2S) involves electron transfer from Na to S.": "concept",
+"Oxidation half-reaction in NaCl synthesis: 2Na(s) → 2Na+(g) + 2e–.": "concept",
+"Reduction half-reaction in NaCl synthesis: Cl2(g) + 2e– → 2Cl–(g).": "halfrxn",
+"In NaH formation, hydrogen undergoes reduction: H2(g) + 2e– → 2H–(g).": "concept",
+"Passing H2S through ammoniacal Zn2+ solution precipitates white zinc sulphide (ZnS).": "photo:white ZnS precipitate",
+"Cupric sulphide (CuS) is a black precipitate formed in redox qualitative tests.": "photo:black CuS precipitate",
+"Due to extremely low solubility, CuS formation is a highly sensitive test for Cu2+.": "photo:black solid precipitate",
+"Chemistry is fundamentally the study of redox systems where oxidation and reduction occur simultaneously.": "concept",
+"Methane oxidation: CH4 (g) + 2O2 (g) → CO2 (g) + 2H2O (l).": "photo:burning methane flame",
+"Oxidation of magnesium by fluorine (Mg + F2 → MgF2) adds an electronegative element.": "concept",
+"Reaction Mg + Cl2 → MgCl2 is oxidation by the addition of electronegative chlorine.": "concept",
+"Magnesium reacts with sulphur (Mg + S → MgS) in an oxidation process.": "concept",
+"Hydrogenation of ethene (CH2=CH2 + H2 → CH3-CH3) is reduction via hydrogen addition.": "concept",
+"In HgCl2 + SnCl2 reaction, SnCl2 is oxidised to SnCl4 by chlorine addition.": "concept",
+"In H2S + Cl2 → 2HCl + S, H2S is oxidised and Cl2 is reduced.": "halfrxn",
+"Thermite reaction: 3Fe3O4 + 8Al → 9Fe + 4Al2O3; Aluminium is oxidised, Fe3O4 reduced.": "concept",
+"The mixed oxide Fe3O4 is chemically named ferrous ferric oxide.": "photo:magnetite iron ore",
+"In 2Na + H2 → 2NaH, sodium is oxidised and hydrogen is reduced.": "halfrxn",
+"Redox conceptualisation spans three levels: classical ideas, electronic transfer, and oxidation numbers.": "concept"
+}
+}

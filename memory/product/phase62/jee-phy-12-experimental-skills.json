@@ -4060,11 +4060,8 @@
  ],
  "specs": {
   "wc-phy12-es-v3-001": {
-   "family": "flow",
-   "steps": [
-    "Least Count of Vernier Calipers",
-    "The least count (LC)"
-   ]
+   "family": "vernier",
+   "reading_mm": 21.4
   },
   "wc-phy12-es-v3-002": {
    "family": "vernier",
@@ -4353,10 +4350,34 @@
    "caption": "Terminal velocity vs square of radius for viscosity"
   },
   "wc-phy12-es-v3-030": {
-   "family": "flow",
-   "steps": [
-    "Verification of v: Ensuring t₂ = 2t₁ for uniform motion",
-    "To ensure the ball has reached terminal velocity"
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 6
+   },
+   "y": {
+    "label": "y (cm)",
+    "min": 0,
+    "max": 25
+   },
+   "curves": [
+    {
+     "fn": "4*x",
+     "label": "v = 0.04 m/s"
+    }
+   ],
+   "points": [
+    {
+     "x": 2.5,
+     "y": 10,
+     "label": "(t₁, h)"
+    },
+    {
+     "x": 5.0,
+     "y": 20,
+     "label": "(t₂, 2h)"
+    }
    ]
   },
   "wc-phy12-es-v3-031": {
@@ -4567,10 +4588,22 @@
    "caption": "Keeping switch K open to prevent heating errors"
   },
   "wc-phy12-es-v3-049": {
-   "family": "flow",
-   "steps": [
-    "Resistance per Unit Length: R/l",
-    "the ratio R/l is a characteristic of the specific wire used"
+   "family": "graph",
+   "x": {
+    "label": "l (m)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "R (Ω)",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "20*x",
+     "label": "slope = R/l = 20 Ω/m"
+    }
    ]
   },
   "wc-phy12-es-v3-050": {
@@ -4713,17 +4746,60 @@
    ]
   },
   "wc-phy12-es-v3-056": {
-   "family": "flow",
-   "steps": [
-    "u-v Graph: Rectangular Hyperbola",
-    "f = uv/(u+v)"
+   "family": "graph",
+   "x": {
+    "label": "u (cm)",
+    "min": 20,
+    "max": 100
+   },
+   "y": {
+    "label": "v (cm)",
+    "min": 20,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "(x*20)/(x-20)",
+     "label": "v = uf/(u-f)"
+    }
+   ],
+   "points": [
+    {
+     "x": 40,
+     "y": 40,
+     "label": "(2f, 2f)"
+    }
    ]
   },
   "wc-phy12-es-v3-057": {
-   "family": "flow",
-   "steps": [
-    "1/u vs 1/v Graph: Linear Intercepts",
-    "1/v = -1/u + 1/f"
+   "family": "graph",
+   "x": {
+    "label": "1/u (cm⁻¹)",
+    "min": 0,
+    "max": 0.15
+   },
+   "y": {
+    "label": "1/v (cm⁻¹)",
+    "min": 0,
+    "max": 0.15
+   },
+   "curves": [
+    {
+     "fn": "0.1 - x",
+     "label": "1/v = -1/u + 1/f"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.1,
+     "y": 0,
+     "label": "1/f"
+    },
+    {
+     "x": 0,
+     "y": 0.1,
+     "label": "1/f"
+    }
    ]
   },
   "wc-phy12-es-v3-058": {
@@ -4832,10 +4908,29 @@
    "caption": "Non-linear I-V characteristics for dynamic resistance"
   },
   "wc-phy12-es-v3-068": {
-   "family": "flow",
-   "steps": [
-    "Zener Breakdown: Internal Field Emission",
-    "typically less than 100 nm"
+   "family": "graph",
+   "x": {
+    "label": "d (m)",
+    "min": 0,
+    "max": 2e-07
+   },
+   "y": {
+    "label": "E (V/m)",
+    "min": 0,
+    "max": 100000000.0
+   },
+   "curves": [
+    {
+     "fn": "5.6/x",
+     "label": "E = V/d"
+    }
+   ],
+   "points": [
+    {
+     "x": 8e-08,
+     "y": 70000000.0,
+     "label": "7x10⁷ V/m at 80nm"
+    }
    ]
   },
   "wc-phy12-es-v3-069": {
@@ -4978,6 +5073,932 @@
   },
   "wc-phy12-es-v3-078": {
    "family": "photo"
+  },
+  "wc-phy12-es-v3-107": {
+   "family": "graph",
+   "x": {
+    "label": "Vr (V)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Ir (μA)",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "2",
+     "label": "Isat = 2 μA"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-108": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "battery",
+     "label": "0.7 V"
+    },
+    {
+     "type": "resistor",
+     "label": "R_contact=5Ω"
+    },
+    {
+     "type": "resistor",
+     "label": "Diode"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-115": {
+   "family": "optics",
+   "element": "prism",
+   "i": 40,
+   "n": 1.5
+  },
+  "wc-phy12-es-v3-117": {
+   "family": "optics",
+   "element": "prism",
+   "i": 45,
+   "n": 1.5
+  },
+  "wc-phy12-es-v3-128": {
+   "family": "optics",
+   "element": "prism",
+   "A": 60,
+   "i": 45,
+   "n": 1.52
+  },
+  "wc-phy12-es-v3-133": {
+   "family": "optics",
+   "element": "prism",
+   "A": 60,
+   "i": 40,
+   "n": 1.55
+  },
+  "wc-phy12-es-v3-140": {
+   "family": "optics",
+   "element": "prism",
+   "A": 61,
+   "i": 45,
+   "n": 1.44
+  },
+  "wc-phy12-es-v3-141": {
+   "family": "optics",
+   "element": "concave_mirror",
+   "u": 1.5,
+   "h": 1
+  },
+  "wc-phy12-es-v3-142": {
+   "family": "optics",
+   "element": "convex_mirror",
+   "u": 2,
+   "h": 1
+  },
+  "wc-phy12-es-v3-152": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "battery",
+     "label": "V_rev",
+     "side": "left",
+     "reverse": true
+    },
+    {
+     "type": "ammeter",
+     "label": "μA",
+     "side": "top"
+    },
+    {
+     "type": "bulb",
+     "label": "Diode",
+     "side": "right"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-158": {
+   "family": "optics",
+   "element": "convex_mirror",
+   "u": 1,
+   "h": 1
+  },
+  "wc-phy12-es-v3-161": {
+   "family": "optics",
+   "element": "convex_mirror",
+   "u": 2,
+   "h": 1,
+   "note": "Calculating Focal Length from Radius R",
+   "seed": 24
+  },
+  "wc-phy12-es-v3-167": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "cell",
+     "label": "E, r",
+     "side": "bottom"
+    },
+    {
+     "type": "resistor",
+     "label": "R",
+     "side": "top"
+    },
+    {
+     "type": "galvanometer",
+     "label": "G",
+     "side": "right"
+    },
+    {
+     "type": "switch",
+     "label": "K",
+     "side": "left",
+     "closed": true
+    }
+   ]
+  },
+  "wc-phy12-es-v3-169": {
+   "family": "circuit",
+   "layout": "parallel",
+   "branches": [
+    [
+     {
+      "type": "galvanometer",
+      "label": "G"
+     }
+    ],
+    [
+     {
+      "type": "resistor",
+      "label": "S"
+     }
+    ]
+   ],
+   "external": [
+    {
+     "type": "ammeter",
+     "label": "I"
+    }
+   ],
+   "labels": [
+    "I_g",
+    "I-I_g"
+   ]
+  },
+  "wc-phy12-es-v3-182": {
+   "family": "meter_bridge",
+   "R": "R=4Ω",
+   "S": "S=6Ω",
+   "l": 40
+  },
+  "wc-phy12-es-v3-202": {
+   "family": "meter_bridge",
+   "R": "10 Ω",
+   "S": "S₁",
+   "l": 40
+  },
+  "wc-phy12-es-v3-204": {
+   "family": "graph",
+   "x": {
+    "label": "ΔT (K)",
+    "min": 0,
+    "max": 15
+   },
+   "y": {
+    "label": "Q (J)",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "77*x",
+     "label": "Q = msΔT"
+    }
+   ],
+   "points": [
+    {
+     "x": 10,
+     "y": 770,
+     "label": "s = 385"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-237": {
+   "family": "fluid",
+   "kind": "drag",
+   "drag": "F_v",
+   "weight": "mg",
+   "buoyant": "F_B",
+   "note": "r/R = 1/20 (wide tube)"
+  },
+  "wc-phy12-es-v3-240": {
+   "family": "fluid",
+   "kind": "drag",
+   "drag": "F_B",
+   "weight": "mg",
+   "buoyant": "F_v",
+   "note": "Milk drop in oil: ρ_m > ρ_oil"
+  },
+  "wc-phy12-es-v3-256": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "galvanometer",
+     "label": "G",
+     "side": "left"
+    },
+    {
+     "type": "resistor",
+     "label": "R_s",
+     "side": "left"
+    },
+    {
+     "type": "cell",
+     "label": "V",
+     "side": "right"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-083": {
+   "family": "graph",
+   "x": {
+    "label": "f (MHz)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "X_L (Ω)",
+    "min": 0,
+    "max": 130
+   },
+   "curves": [
+    {
+     "fn": "2*pi*x*10",
+     "label": "X_L = 2πfL"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-123": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "battery",
+     "label": "V",
+     "side": "bottom"
+    },
+    {
+     "type": "ammeter",
+     "label": "0-200 mA",
+     "side": "top"
+    },
+    {
+     "type": "resistor",
+     "label": "Diode (Forward)",
+     "side": "right"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-184": {
+   "family": "graph",
+   "x": {
+    "label": "l (cm)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "ΔS/S",
+    "min": 0,
+    "max": 0.1
+   },
+   "curves": [
+    {
+     "fn": "0.1/x + 0.1/(100-x)",
+     "label": "Error Curve"
+    }
+   ],
+   "points": [
+    {
+     "x": 40,
+     "y": 0.00417,
+     "label": "l=40, ΔS=0.0417Ω"
+    },
+    {
+     "x": 50,
+     "y": 0.004,
+     "label": "Min at 50cm"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-206": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "T (°C)",
+    "min": 20,
+    "max": 40
+   },
+   "curves": [
+    {
+     "fn": "25+2*x",
+     "label": "Physical (no reaction)"
+    },
+    {
+     "fn": "25+2*x+5",
+     "label": "Chemical (exothermic)"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-235": {
+   "family": "graph",
+   "x": {
+    "label": "r^2 (m^2)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "18*x",
+     "label": "slope = 18.0"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-239": {
+   "family": "fluid",
+   "kind": "drag",
+   "weight": "mg",
+   "buoyant": "F_B",
+   "drag": "F_v",
+   "note": "Determining Viscosity of Mustard Oil",
+   "seed": 89
+  },
+  "wc-phy12-es-v3-259": {
+   "family": "fluid",
+   "kind": "drag",
+   "buoyant": "F_B",
+   "weight": "mg",
+   "drag": "6πηrv",
+   "note": "Steel ball d=2.0mm, r=1.0mm"
+  },
+  "wc-phy12-es-v3-270": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 60
+   },
+   "y": {
+    "label": "A (cm)",
+    "min": 0,
+    "max": 15
+   },
+   "curves": [
+    {
+     "fn": "15*exp(-0.022*x)",
+     "label": "A = A₀e⁻ᵃᵗ"
+    },
+    {
+     "fn": "-15*exp(-0.022*x)",
+     "label": ""
+    },
+    {
+     "fn": "15*exp(-0.022*x)*cos(pi*x)",
+     "label": ""
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 15,
+     "label": "A₀=15"
+    },
+    {
+     "x": 40,
+     "y": 6.2,
+     "label": "A₂₀=12"
+    }
+   ]
+  },
+  "wc-phy12-es-v3-271": {
+   "family": "graph",
+   "x": {
+    "label": "x (cm)",
+    "min": 11.5,
+    "max": 13
+   },
+   "y": {
+    "label": "Precision",
+    "min": -1,
+    "max": 1
+   },
+   "points": [
+    {
+     "x": 12.2,
+     "y": 0,
+     "label": "Observed 12.2"
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "label": "Recorded 12.0"
+    }
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-phy12-es-v3-001",
+   "wc-phy12-es-v3-030",
+   "wc-phy12-es-v3-049",
+   "wc-phy12-es-v3-056",
+   "wc-phy12-es-v3-057",
+   "wc-phy12-es-v3-107",
+   "wc-phy12-es-v3-108",
+   "wc-phy12-es-v3-115",
+   "wc-phy12-es-v3-117",
+   "wc-phy12-es-v3-128",
+   "wc-phy12-es-v3-133",
+   "wc-phy12-es-v3-140",
+   "wc-phy12-es-v3-141",
+   "wc-phy12-es-v3-142",
+   "wc-phy12-es-v3-152",
+   "wc-phy12-es-v3-158",
+   "wc-phy12-es-v3-161",
+   "wc-phy12-es-v3-167",
+   "wc-phy12-es-v3-169",
+   "wc-phy12-es-v3-182",
+   "wc-phy12-es-v3-202",
+   "wc-phy12-es-v3-204",
+   "wc-phy12-es-v3-237",
+   "wc-phy12-es-v3-240",
+   "wc-phy12-es-v3-256",
+   "wc-phy12-es-v3-068",
+   "wc-phy12-es-v3-083",
+   "wc-phy12-es-v3-123",
+   "wc-phy12-es-v3-184",
+   "wc-phy12-es-v3-206",
+   "wc-phy12-es-v3-235",
+   "wc-phy12-es-v3-239",
+   "wc-phy12-es-v3-259",
+   "wc-phy12-es-v3-270",
+   "wc-phy12-es-v3-271"
+  ],
+  "unresolved": {
+   "wc-phy12-es-v3-005": [
+    "vernier reading -0.2 mm is not the card's stated reading"
+   ],
+   "wc-phy12-es-v3-007": [
+    "judge: Diagram shows order of magnitude instead of determining density of a regular body."
+   ],
+   "wc-phy12-es-v3-013": [
+    "judge: Diagram shows order of magnitude instead of wire non-uniformity and perpendicular diameter measurements."
+   ],
+   "wc-phy12-es-v3-018": [
+    "judge: Diagram shows a circle with vertical arrows, completely unrelated to a metre scale lever experiment."
+   ],
+   "wc-phy12-es-v3-021": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-022": [
+    "judge: Incorrect diagram: shows a floating/submerged box instead of a capillary tube with liquid column."
+   ],
+   "wc-phy12-es-v3-023": [
+    "judge: Diagram shows a generic curve instead of the capillary tube meniscus correction setup."
+   ],
+   "wc-phy12-es-v3-024": [
+    "judge: Diagram shows order of magnitude instead of capillary meniscus height measurement."
+   ],
+   "wc-phy12-es-v3-027": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-028": [
+    "judge: Buoyancy force B is missing from the diagram; only drag and weight are shown."
+   ],
+   "wc-phy12-es-v3-031": [
+    "label (180, 138, 264, 157) touches a line"
+   ],
+   "wc-phy12-es-v3-032": [
+    "label (210, 138, 295, 157) touches a line",
+    "label (411, 163, 460, 181) touches a line"
+   ],
+   "wc-phy12-es-v3-035": [
+    "judge: Diagram fails to clearly show tuning fork and tube opening setup; uses abstract symbols."
+   ],
+   "wc-phy12-es-v3-036": [
+    "figure shows 512 ('f_res = 512 Hz') - not in the card's text",
+    "curve '100/(1 + (x-512)**2/100)' uses 512 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-037": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-038": [
+    "judge: Diagram shows unrelated order of magnitude scale instead of calorimeter water equivalent formula and setup."
+   ],
+   "wc-phy12-es-v3-039": [
+    "curve '34.5 - 9.5*exp(-0.5*x)' uses 9.5 - not in the card's text (plot the card's own equation)",
+    "curve '34.5 - 9.5*exp(-0.5*x)' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-055": [
+    "label (302, 176, 318, 192) touches a line",
+    "label (367, 176, 393, 192) touches a line"
+   ],
+   "wc-phy12-es-v3-062": [
+    "curve '0.05*(x-48.6)**2 + 37.2' uses 0.05 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-069": [
+    "curve '(x-10)*200 + 5' uses 200 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-072": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-073": [
+    "magnitude b = 3 is not the card's number"
+   ],
+   "wc-phy12-es-v3-077": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-079": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-080": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-082": [
+    "judge: Diagram shows a micrometer screw gauge instead of a wire wound resistor composition."
+   ],
+   "wc-phy12-es-v3-085": [
+    "judge: Diagram shows order of magnitude instead of the thin film resistor setup and formula."
+   ],
+   "wc-phy12-es-v3-087": [
+    "judge: Diagram shows order of magnitude instead of resistor color bands and reading sequence."
+   ],
+   "wc-phy12-es-v3-088": [
+    "judge: Diagram shows order of magnitude instead of three-band resistor tolerance and range calculation."
+   ],
+   "wc-phy12-es-v3-090": [
+    "judge: Diagram shows a capacitor example instead of the card's high-precision resistor topic."
+   ],
+   "wc-phy12-es-v3-092": [
+    "judge: Diagram shows unrelated order of magnitude scale instead of mica and ceramic capacitors."
+   ],
+   "wc-phy12-es-v3-095": [
+    "magnitude b = 3 is not the card's number"
+   ],
+   "wc-phy12-es-v3-097": [
+    "judge: Diagram introduces incorrect order of magnitude concepts instead of showing the resistor colour bands."
+   ],
+   "wc-phy12-es-v3-098": [
+    "judge: Diagram shows order of magnitude instead of carbon resistor color bands and 220 \\u03a9 example."
+   ],
+   "wc-phy12-es-v3-102": [
+    "bad curve 'x < 5.6 ? 10**-3 * x : 0.01': bad function: x < 5.6 ? 10**-3 * x : 0.01",
+    "curve 'x < 5.6 ? 10**-3 * x : 0.01' cannot be evaluated"
+   ],
+   "wc-phy12-es-v3-103": [
+    "bad curve 'x < 5.6 ? 2*(x-5)/(5.6-5) : 2 + 448*(x-5.6)/(6-5.6)': bad function: x < 5.6 ? 2*(x-5)/(5.6-5) : 2 + 448*(x-5.6)/(6-5.6)",
+    "curve 'x < 5.6 ? 2*(x-5)/(5.6-5) : 2 + 448*(x-5.6)/(6-5.6)' cannot be evaluated"
+   ],
+   "wc-phy12-es-v3-104": [
+    "judge: Diagram shows completely irrelevant magnitude math instead of Zener diode data sheets and breakdown voltage."
+   ],
+   "wc-phy12-es-v3-105": [
+    "label (411.5859375, 150.7, 488.4140625, 169.3) overlaps a body (384, 138, 416, 182)"
+   ],
+   "wc-phy12-es-v3-106": [
+    "bad curve 'x < 5.1 ? 0 : -20*(x-5.1)': bad function: x < 5.1 ? 0 : -20*(x-5.1)",
+    "bad curve 'x < 10.0 ? 0 : -20*(x-10.0)': bad function: x < 10.0 ? 0 : -20*(x-10.0)"
+   ],
+   "wc-phy12-es-v3-109": [
+    "curve '3.8 * 1.678**((x-0.7)/0.1)' uses 1.678 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-111": [
+    "unknown family 'steps'"
+   ],
+   "wc-phy12-es-v3-112": [
+    "bad curve 'x > 0 ? 0.0002 * exp(17.5 * x) : -0.002': bad function: x > 0 ? 0.0002 * exp(17.5 * x) : -0.002",
+    "curve 'x > 0 ? 0.0002 * exp(17.5 * x) : -0.002' uses 0.0002 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-113": [
+    "judge: Diagram shows Vernier caliper with LC 0.1 mm, but card is about travelling microscope with LC 0.001 cm."
+   ],
+   "wc-phy12-es-v3-114": [
+    "judge: Diagram uses LC = 0.1 mm, but card example requires LC = 0.001 cm (0.01 mm)."
+   ],
+   "wc-phy12-es-v3-118": [
+    "unknown family 'steps'"
+   ],
+   "wc-phy12-es-v3-119": [
+    "magnitude a = 15 is not the card's number"
+   ],
+   "wc-phy12-es-v3-121": [
+    "unknown family 'steps'"
+   ],
+   "wc-phy12-es-v3-122": [
+    "unknown family 'steps'"
+   ],
+   "wc-phy12-es-v3-125": [
+    "point (0.7, 20) is not on its curve",
+    "point (0.72, 30) is not on its curve"
+   ],
+   "wc-phy12-es-v3-130": [
+    "point (35, 42) is not on its curve",
+    "point (40, 39) is not on its curve"
+   ],
+   "wc-phy12-es-v3-135": [
+    "judge: Multimeter icon shows 'A' (ammeter) instead of resistance mode, and layout is incorrect."
+   ],
+   "wc-phy12-es-v3-138": [
+    "judge: Diagram shows a prism instead of a glass slab for microscope real/apparent thickness."
+   ],
+   "wc-phy12-es-v3-144": [
+    "label (302, 176, 318, 192) touches a line",
+    "label (367, 176, 393, 192) touches a line"
+   ],
+   "wc-phy12-es-v3-145": [
+    "label (254, 176, 266, 192) touches a line"
+   ],
+   "wc-phy12-es-v3-146": [
+    "judge: Diagram shows mirror reflection rays, not the optical bench setup for index correction."
+   ],
+   "wc-phy12-es-v3-148": [
+    "label (311, 99, 325, 117) touches a line"
+   ],
+   "wc-phy12-es-v3-149": [
+    "label (302, 176, 318, 192) touches a line"
+   ],
+   "wc-phy12-es-v3-151": [
+    "circuit: unknown element 'diode'"
+   ],
+   "wc-phy12-es-v3-153": [
+    "point (48, 42.4) is not on its curve",
+    "curve '0.1*(x-48)**2 + 36' uses 0.1 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-154": [
+    "label (183, 176, 197, 192) touches a line"
+   ],
+   "wc-phy12-es-v3-155": [
+    "judge: Diagram shows focal points F and 2F instead of centers of curvature C1 and C2."
+   ],
+   "wc-phy12-es-v3-156": [
+    "label (302, 176, 318, 192) touches a line",
+    "label (221, 99, 235, 117) touches a line"
+   ],
+   "wc-phy12-es-v3-157": [
+    "label (302, 176, 318, 192) touches a line",
+    "label (367, 176, 393, 192) touches a line"
+   ],
+   "wc-phy12-es-v3-159": [
+    "judge: Card specifies object at infinity, but diagram shows a finite object O."
+   ],
+   "wc-phy12-es-v3-160": [
+    "unknown family 'steps'"
+   ],
+   "wc-phy12-es-v3-162": [
+    "unknown family 'steps'"
+   ],
+   "wc-phy12-es-v3-164": [
+    "no spec"
+   ],
+   "wc-phy12-es-v3-165": [
+    "curve '60*x' uses 60 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-168": [
+    "curve '0.0000545*(x + 100)' uses 0.0000545 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-171": [
+    "magnitude b = -3 is not the card's number"
+   ],
+   "wc-phy12-es-v3-173": [
+    "judge: Shows a prism deviation instead of a rectangular glass slab apparent depth shift."
+   ],
+   "wc-phy12-es-v3-175": [
+    "label (408.431640625, 150.7, 467.568359375, 169.3) overlaps a body (384, 138, 416, 182)",
+    "label (221.1875, 270.7, 258.8125, 289.3) overlaps a body (218, 284, 262, 316)"
+   ],
+   "wc-phy12-es-v3-176": [
+    "duplicate figure"
+   ],
+   "wc-phy12-es-v3-178": [
+    "magnitude b = -1 is not the card's number"
+   ],
+   "wc-phy12-es-v3-179": [
+    "magnitude b = -1 is not the card's number"
+   ],
+   "wc-phy12-es-v3-180": [
+    "curve '8.33*x' uses 8.33 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-181": [
+    "label (173.6695106149097, 143.06146745892073, 231.5484168649097, 161.66146745892075) overlaps a body (224, 127, 256, 171)",
+    "label (302.907483419842, 167.40756805311128, 371.223889669842, 186.0075680531113) overlaps a body (364, 149, 396, 193)"
+   ],
+   "wc-phy12-es-v3-183": [
+    "label (74, 200, 86, 216) touches a line",
+    "label (127.130859375, 19.32, 352.869140625, 36.68) overlaps label (150.8828125, 11.18, 329.1171875, 24.82)"
+   ],
+   "wc-phy12-es-v3-186": [
+    "judge: Diagram incorrectly depicts a closed circuit with a resistor instead of a galvanometer face and zero-adjustment screw."
+   ],
+   "wc-phy12-es-v3-187": [
+    "label (90.12109375, 19.32, 389.87890625, 36.68) overlaps label (121.830078125, 11.18, 358.169921875, 24.82)"
+   ],
+   "wc-phy12-es-v3-188": [
+    "label (115.916015625, 19.32, 364.083984375, 36.68) overlaps label (142.09765625, 11.18, 337.90234375, 24.82)"
+   ],
+   "wc-phy12-es-v3-189": [
+    "label (124.2109375, 19.32, 355.7890625, 36.68) overlaps label (148.587890625, 11.18, 331.412109375, 24.82)"
+   ],
+   "wc-phy12-es-v3-190": [
+    "figure shows 25 ('10Ω at 25°C') - not in the card's text",
+    "figure shows 20.8 ('20.8Ω at 250°C') - not in the card's text"
+   ],
+   "wc-phy12-es-v3-191": [
+    "figure shows 130 ('Bath: 30°C to 130°C, α=0.004/K') - not in the card's text",
+    "figure shows 0.004 ('Bath: 30°C to 130°C, α=0.004/K') - not in the card's text"
+   ],
+   "wc-phy12-es-v3-192": [
+    "figure shows 99.5 ('Solid in 250mL boiling water (') - not in the card's text"
+   ],
+   "wc-phy12-es-v3-193": [
+    "no spec"
+   ],
+   "wc-phy12-es-v3-194": [
+    "figure shows 25 ('t₁ = 25°C') - not in the card's text",
+    "curve '25' uses 25 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-195": [
+    "judge: Diagram shows unrelated order of magnitude scale instead of calorimeter mass measurement."
+   ],
+   "wc-phy12-es-v3-196": [
+    "judge: Shows tension and weight instead of calorimeter water level and solid submergence depth."
+   ],
+   "wc-phy12-es-v3-197": [
+    "judge: The diagram lacks the specific depth dimension and thread representation required by the card."
+   ],
+   "wc-phy12-es-v3-199": [
+    "judge: Diagram shows order of magnitude instead of calorimeter thermometer matching least count."
+   ],
+   "wc-phy12-es-v3-203": [
+    "judge: Diagram shows generic Wheatstone bridge instead of bulb and crocodile clips setup."
+   ],
+   "wc-phy12-es-v3-205": [
+    "figure shows 2600 ('s = 2600/(0.1*10)') - not in the card's text",
+    "curve '260*x' uses 260 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-207": [
+    "curve '30-0.5*x' uses 30 - not in the card's text (plot the card's own equation)",
+    "curve '30-0.05*x' uses 30 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-208": [
+    "curve '140000/x' uses 140000 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-209": [
+    "judge: Diagram shows a submerged block with buoyant force instead of a thermometer in a calorimeter."
+   ],
+   "wc-phy12-es-v3-210": [
+    "judge: Diagram shows optics reflection instead of thermometer parallax error."
+   ],
+   "wc-phy12-es-v3-211": [
+    "curve '300+50*exp(-0.00115*x)' uses 50 - not in the card's text (plot the card's own equation)",
+    "curve '300+50*exp(-0.00115*x)' uses 0.00115 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-213": [
+    "figure shows 39.72 ('39.72°C') - not in the card's text",
+    "curve '25+15*exp(-0.000317*x)' uses 15 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-214": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-215": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-216": [
+    "label (110, 195, 230, 213) is wider than its box (126, 158, 214, 222)"
+   ],
+   "wc-phy12-es-v3-218": [
+    "label (411, 163, 460, 181) touches a line"
+   ],
+   "wc-phy12-es-v3-219": [
+    "judge: Diagram shows abstract vectors and Greek letters instead of the actual resonance tube setup."
+   ],
+   "wc-phy12-es-v3-221": [
+    "text family again"
+   ],
+   "wc-phy12-es-v3-222": [
+    "judge: Diagram shows buoyancy and falling sphere instead of calorimeter lid with two holes."
+   ],
+   "wc-phy12-es-v3-223": [
+    "judge: Diagram incorrectly shows temperature values as vectors in a force-like diagram instead of thermometers/calorimeter setu"
+   ],
+   "wc-phy12-es-v3-225": [
+    "judge: Diagram introduces irrelevant buoyant force F_B not mentioned in the card's heat capacity example."
+   ],
+   "wc-phy12-es-v3-226": [
+    "judge: Diagram shows buoyancy and weight instead of calorimetry heat exchange and solid solubility requirements."
+   ],
+   "wc-phy12-es-v3-230": [
+    "judge: Diagram shows a sinking sphere in fluid instead of the resonance tube apparatus pinch cock."
+   ],
+   "wc-phy12-es-v3-231": [
+    "judge: Diagram shows unrelated order of magnitude number line instead of resonance tube metre scale alignment."
+   ],
+   "wc-phy12-es-v3-232": [
+    "curve '331*sqrt(x/273.15)' uses 331 - not in the card's text (plot the card's own equation)",
+    "curve '331*sqrt(x/273.15)' uses 273.15 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-234": [
+    "judge: Buoyant force is missing from the sphere forces diagram."
+   ],
+   "wc-phy12-es-v3-236": [
+    "judge: Diagram shows order of magnitude instead of error analysis in viscosity determination."
+   ],
+   "wc-phy12-es-v3-238": [
+    "judge: Drag force symbol F_v is non-standard for Stokes law; viscous drag should be F_d or 6πηrv."
+   ],
+   "wc-phy12-es-v3-241": [
+    "judge: Air bubble should be spherical, and viscous drag force is missing."
+   ],
+   "wc-phy12-es-v3-242": [
+    "judge: The diagram only shows empty axes instead of the capillary tube and beaker setup."
+   ],
+   "wc-phy12-es-v3-243": [
+    "judge: The diagram is completely empty except for axes and a truncated title."
+   ],
+   "wc-phy12-es-v3-246": [
+    "judge: Diagram shows a generic block in fluid instead of a capillary tube setup."
+   ],
+   "wc-phy12-es-v3-248": [
+    "judge: The diagram is completely empty except for axes and a title."
+   ],
+   "wc-phy12-es-v3-249": [
+    "judge: Diagram lacks the capillary tube, beaker, liquid levels, and scale required by the card."
+   ],
+   "wc-phy12-es-v3-250": [
+    "judge: The diagram is completely empty except for blank axes and a title."
+   ],
+   "wc-phy12-es-v3-251": [
+    "judge: The diagram is completely blank except for axes and title; no capillary tube or liquid shown."
+   ],
+   "wc-phy12-es-v3-252": [
+    "judge: Diagram shows a submerged block with buoyant force, not a capillary tube wetting method."
+   ],
+   "wc-phy12-es-v3-253": [
+    "judge: Diagram shows a submerged block instead of a capillary tube wetting setup."
+   ],
+   "wc-phy12-es-v3-255": [
+    "label (79.724609375, 132.05, 92.275390625, 150.65000000000003) overlaps a body (84, 105, 116, 149)"
+   ],
+   "wc-phy12-es-v3-257": [
+    "judge: The diagram lacks the air bubble on the sphere's surface and viscous drag force."
+   ],
+   "wc-phy12-es-v3-258": [
+    "figure shows 6 ('6πηrv') - not in the card's text",
+    "figure shows 0.04 ('Tube L=1.25m, D=0.04m') - not in the card's text"
+   ],
+   "wc-phy12-es-v3-260": [
+    "judge: Diagram shows buoyancy and weight, but the card is about viscosity units (Poise)."
+   ],
+   "wc-phy12-es-v3-262": [
+    "curve '2*0.072/(x*1e-6)' uses 0.072 - not in the card's text (plot the card's own equation)",
+    "curve '2*0.072/(x*1e-6)' uses 6 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-263": [
+    "judge: Diagram shows unrelated wire tension setup instead of hydrophilic polymers and enhanced oil recovery."
+   ],
+   "wc-phy12-es-v3-265": [
+    "no spec"
+   ],
+   "wc-phy12-es-v3-267": [
+    "screw_gauge reading 0.4 mm is not the card's stated reading"
+   ],
+   "wc-phy12-es-v3-268": [
+    "curve '(x-5)*1000+50' uses 1000 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-272": [
+    "unknown family 'steps'"
+   ],
+   "wc-phy12-es-v3-273": [
+    "curve '15*exp(-0.0223*x)' uses 0.0223 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-274": [
+    "curve '15*exp(-0.01*x)' uses 15 - not in the card's text (plot the card's own equation)",
+    "curve '15*exp(-0.01*x)' uses 0.01 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-es-v3-275": [
+    "unknown family 'steps'"
+   ]
+  },
+  "stopped": null
  }
 }

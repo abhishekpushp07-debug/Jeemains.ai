@@ -1,0 +1,173 @@
+{
+"specs": {
+"Compound microscope magnification m is approximately (L/fo) × (D/fe) when the image is at infinity.": {
+"family": "scope",
+"kind": "microscope",
+"fo": 1.0,
+"fe": 2.5,
+"L": 15,
+"D": 25,
+"image": "infinity",
+"caption": "Compound microscope magnification with image at infinity"
+},
+"Prism refractive index n21 is calculated using sin[(A + Dm)/2] divided by sin[A/2].": {
+"family": "prism",
+"A": 60,
+"n": 1.5,
+"i": null,
+"caption": "Refractive index calculation at minimum deviation"
+},
+"Reflection at any surface is governed by the law ∠i = ∠r′.": {
+"family": "optics",
+"element": "plane_mirror",
+"u": 2.0,
+"h": 1.0,
+"i": 45,
+"caption": "Law of reflection: angle of incidence = angle of reflection"
+},
+"The critical angle ic for total internal reflection is defined by sin ic = n21.": {
+"family": "refraction",
+"kind": "tir",
+"n1": 1.5,
+"n2": 1.0,
+"i": 41.8,
+"caption": "Light incident at the critical angle (n1=1.5, n2=1.0)"
+},
+"For near-normal viewing, apparent depth (h1) equals real depth (h2) divided by refractive index (n).": {
+"family": "refraction",
+"kind": "depth",
+"n": 1.33,
+"depth": 12,
+"caption": "Apparent depth of an object in water (n=1.33, h=12cm)"
+},
+"In paraxial ray derivations for mirrors, angle MCP is θ and angle MFP is 2θ.": {
+"family": "mirrorrays",
+"mirror": "concave",
+"kind": "parallel",
+"f": 15,
+"caption": "Paraxial ray geometry for mirror f = R/2 derivation"
+},
+"Convex mirror (R=2m, u=-39m): Jogger at 5m/s produces an image speed of 1/280 m/s.": {
+"family": "graph",
+"x": {
+"label": "u (m)",
+"min": -40,
+"max": -30
+},
+"y": {
+"label": "v (m)",
+"min": 0.96,
+"max": 0.98
+},
+"curves": [
+{
+"fn": "x/(x-1)",
+"label": "v = uf/(u-f)"
+}
+],
+"points": [
+{
+"x": -39,
+"y": 0.975,
+"label": "u=-39m"
+}
+],
+"caption": "Image position for jogger at u = -39m (R=2m, f=1m)"
+},
+"Convex mirror (R=2m): At u=-29m, -19m, -9m, image speeds are 1/150, 1/60, 1/10 m/s.": {
+"family": "graph",
+"x": {
+"label": "u (m)",
+"min": -30,
+"max": 0
+},
+"y": {
+"label": "v (m)",
+"min": 0.7,
+"max": 1.0
+},
+"curves": [
+{
+"fn": "x/(x-1)",
+"label": "v(u)"
+}
+],
+"points": [
+{
+"x": -29,
+"y": 0.967,
+"label": "1/150 m/s"
+},
+{
+"x": -19,
+"y": 0.95,
+"label": "1/60 m/s"
+},
+{
+"x": -9,
+"y": 0.9,
+"label": "1/10 m/s"
+}
+],
+"caption": "Convex mirror image positions for approaching jogger"
+}
+},
+"report": {
+"template_planned": 16,
+"spec_written": 9,
+"code_ok": 8,
+"judged_ok": 8,
+"ideas": 39,
+"template_coverage_after": 0.205
+},
+"why": {},
+"figplan": {
+"Magnification m = 1 + D/f for simple microscope; m=6 with D=25cm requires f=5cm.": "concept",
+"Large tube lengths (L) in compound microscopes are made possible by utilizing large lenses.": "photo:compound microscope",
+"Stars with 1' actual separation appear separated by 1.67° through a telescope with magnification m=100.": "concept",
+"Resolving power is the ability to observe two objects distinctly which are in nearly the same direction.": "photo:double star",
+"The 40-inch diameter refracting objective lens is located at the Yerkes Observatory in Wisconsin, USA.": "photo:Yerkes telescope",
+"In the Mt. Palomar reflecting telescope, the observer sits in a small cage near the focus.": "photo:Palomar cage",
+"Cassegrain telescopes offer the advantage of providing a large focal length within a short, compact tube.": "concept",
+"The Vainu Bappu (Kavalur) telescope is used by the Indian Institute of Astrophysics, Bangalore.": "photo:Kavalur telescope",
+"The Keck telescopes in Hawaii, USA, are currently the largest reflecting telescopes in the world.": "photo:Keck telescope",
+"The reflectors in the Keck telescopes are 10 metres in diameter.": "photo:Keck mirror",
+"Irregularly reflecting surfaces, such as book pages, do not form images due to diffuse reflection.": "photo:book page",
+"In a simple microscope, the angular size of the object equals the angular size of the image.": "concept",
+"For a simple microscope with the final image at infinity, angular magnification m = D/f.": "scope",
+"Compound microscope magnification m is approximately (L/fo) × (D/fe) when the image is at infinity.": "scope",
+"Prism refractive index n21 is calculated using sin[(A + Dm)/2] divided by sin[A/2].": "prism",
+"The formula n21 = sin((A + Dm)/2) / sin(A/2) experimentally determines the refractive index of prisms.": "graph",
+"In Figure 9.20, a three-lens combination forms the final image 30 cm right of the third lens.": "concept",
+"Reflection at any surface is governed by the law ∠i = ∠r′.": "optics",
+"In optics, i, r′, and r denote angles of incidence, reflection, and refraction respectively.": "concept",
+"In a Cassegrain telescope, light reaches the eye through a hole in the primary objective mirror.": "concept",
+"Focal length f is negative for a concave mirror and positive for a convex mirror.": "mirrorrays",
+"Formation of a clear image requires regular reflection or refraction of light rays.": "concept",
+"Snell’s law limits sin i when the relative refractive index of the refracting medium is < 1.": "refraction",
+"The critical angle ic for total internal reflection is defined by sin ic = n21.": "refraction",
+"The refractive index of a denser medium 1 relative to rarer medium 2 is n12 = 1/sin ic.": "concept",
+"Totally reflecting prisms and mirages are prominent natural/technological examples of total internal reflection.": "photo:mirage",
+"Laws of reflection and refraction hold true for all surfaces at the specific point of incidence.": "concept",
+"A real image exists in space at the convergence point even if the screen is removed.": "concept",
+"The refractive index n21 of a medium pair is dependent on the wavelength of incident light.": "concept",
+"The relationship between refractive indices n12 and n21 is given by n12 = 1 / n21.": "concept",
+"For three media, the refractive index relationship is given by n32 = n31 × n12.": "concept",
+"For near-normal viewing, apparent depth (h1) equals real depth (h2) divided by refractive index (n).": "refraction",
+"The human retina is sensitive only to electromagnetic waves within a narrow visible spectrum range.": "photo:human eye",
+"Visible light is electromagnetic radiation with wavelengths ranging from approximately 400 nm to 750 nm.": "concept",
+"The accepted value for the speed of light in vacuum is c = 2.99792458 × 10^8 m/s.": "concept",
+"For general calculations, the speed of light c is taken as 3 × 10^8 m/s.": "concept",
+"The speed of light in vacuum is the highest speed attainable by any entity in nature.": "concept",
+"In spherical lenses, the principal axis is the line joining the optical centre and principal focus.": "concept",
+"In paraxial ray derivations for mirrors, angle MCP is θ and angle MFP is 2θ.": "mirrorrays",
+"A mobile phone lying along a concave mirror's principal axis produces a distorted image.": "photo:distorted image",
+"Concave mirror (R=15cm, u=-5cm): v=15cm, m=3, forming a virtual, erect, and magnified image.": "imagerays",
+"Convex mirror (R=2m, u=-39m): Jogger at 5m/s produces an image speed of 1/280 m/s.": "graph",
+"Convex mirror (R=2m): At u=-29m, -19m, -9m, image speeds are 1/150, 1/60, 1/10 m/s.": "graph",
+"Dispersion is defined as the splitting of light into its constituent component colours.": "concept",
+"Screens diffuse rays in all directions to allow our eyes to perceive a real image.": "concept",
+"Thick lenses produce coloured images because refractive index varies with colour (dispersion).": "photo:chromatic aberration",
+"The perceived colour of an object depends on the constituent colours of light incident on it.": "concept"
+}
+}

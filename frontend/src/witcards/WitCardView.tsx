@@ -1,11 +1,13 @@
 // Wit Card drawing (pockets h–j): the vector diagram on a glass plate, the pre-rendered formula (tinted at draw
 // time) and the card itself. Light, crisp, theme-aware; no raster pictures.
 import { Image } from "expo-image";
-import { type ComponentProps, memo } from "react";
+import { type ComponentProps, memo, useMemo } from "react";
 import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import Svg, { Circle, Defs, G, Line, Marker, Path, Rect, SvgXml, Text as SvgText } from "react-native-svg";
 
 import { GlassCard, PressScale } from "@/src/glass/Glass";
+import { faceSpec, repeatsFormula } from "@/src/keyfact/fit";
+import { KeyFactFace, KeyFactStrip } from "@/src/keyfact/KeyFactFace";
 import { Icon } from "@/src/icons/Icon";
 import { BounceIcon } from "@/src/kit/feedback";
 import { type Hue, palettes, radius, story, ThemeContext, useTheme, water } from "@/src/theme";
@@ -175,7 +177,7 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
       <T testID="witcard-title" variant="title" style={styles.title}>{card.title}</T>
       {card.formula_svg ? <Formula svg={card.formula_svg} glyphs={glyphs} maxWidth={inner} /> : null}
       {card.figure?.url && bare ? ( // Phase 61 (REQ-1269): the card's own figure in the same pearl plate
-        <View testID="witcard-figure" style={[styles.plate, { borderColor: story.plateRim, backgroundColor: story.plate }]}><StoryFigure key={`${card.id}:${card.figure.url}`} fig={card.figure} title={card.title} width={inner - 20} /></View>
+        <FigurePlate key={`${card.id}:${card.figure.url}`} fig={card.figure} title={card.title} inner={inner} formula={card.formula_svg} />
       ) : card.diagram && bare ? (
         <ThemeContext.Provider value={LIGHT}>
           <View testID="witcard-diagram" style={[styles.plate, { borderColor: story.plateRim, backgroundColor: story.plate }]}><Diagram spec={card.diagram} width={inner - 20} /></View>
@@ -197,6 +199,20 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
       <T testID="witcard-ncert" variant="caption" tone="tertiary">{card.ncert}</T>
     </Shell>
   );
+}
+
+/** Phase 76 (REQ-7601): a key-fact face is drawn live as glass in the plate's own box (so nothing moves); any other
+ *  figure, or a face that cannot fit, keeps the pearl plate with the image. Phase 76 v2: the title is shown above, so
+ *  the panel never repeats the term; a chip that repeats the card's typeset formula (shown above too) is only the slim
+ *  glass subject strip. */
+function FigurePlate({ fig, title, inner, formula }: { fig: NonNullable<WitCard["figure"]>; title: string; inner: number; formula?: string | null }) {
+  const face = useMemo(() => faceSpec(fig), [fig]);
+  const strip = useMemo(() => !!face && repeatsFormula(face, formula), [face, formula]);
+  const plate = (testID?: string) => <View testID={testID} style={[styles.plate, { borderColor: story.plateRim, backgroundColor: story.plate }]}><StoryFigure fig={fig} title={title} width={inner - 20} /></View>;
+  if (!face) return plate("witcard-figure");
+  if (strip) return <View testID="witcard-figure" pointerEvents="none"><KeyFactStrip spec={face} w={inner} testID="keyfact-strip" /></View>;
+  const ar = fig.w && fig.h ? fig.h / fig.w : 0.75;
+  return <View testID="witcard-figure" pointerEvents="none"><KeyFactFace spec={face} w={inner} h={Math.round((inner - 20) * ar) + 22} fallback={plate()} testID="keyfact-face" /></View>;
 }
 
 /** Phase 61: a stored figure (Figure Kit / Commons / AI) at its own aspect, with its credit; AI figures get the code-drawn labels. */

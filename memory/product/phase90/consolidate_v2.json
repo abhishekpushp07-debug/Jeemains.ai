@@ -1,0 +1,70 @@
+{
+ "merged": [],
+ "facts_dropped": [],
+ "linked": [
+  {
+   "a": "md-wc-chem11-cbams-v3-073: B.O. ∝ 1 / Bond Length",
+   "b": "md-wc-chem11-cbams-v3-079: H₂: B.O. = 1",
+   "why": "near duplicate"
+  },
+  {
+   "a": "md-wc-chem11-cbams-v3-073: B.O. = 3: Triple bond",
+   "b": "md-wc-chem11-cbams-v3-082: B.O. = 3",
+   "why": "near duplicate"
+  },
+  {
+   "a": "md-wc-chem11-cbams-v3-079: He₂: B.O. = 0",
+   "b": "md-wc-chem11-cbams-v3-091: B.O. = 0",
+   "why": "label variant"
+  },
+  {
+   "a": "md-wc-chem11-cbams-v3-079: He₂⁺: B.O. = 0.5",
+   "b": "md-wc-chem11-cbams-v3-091: B.O. = 0",
+   "why": "near duplicate"
+  }
+ ],
+ "manual": [
+  {
+   "set_id": "md-wc-phy11-lom-v3-048",
+   "from": "R − fcart = (mₕ + mc)a",
+   "to": "R − fcart = (mh + mc)a",
+   "backing": "notation only"
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-064",
+   "dropped_set": "root 20 Dec: weak anchor 'Hybridisation Conditions', no better exact wording in the card"
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-081",
+   "dropped_facts": 1
+  },
+  {
+   "set_id": "md-wc-chem11-cbams-v3-101",
+   "dropped_set": "rename to 'Conservation of Orbitals in MO Formation' not source-backed or does not fit"
+  }
+ ],
+ "gate": [
+  {
+   "set_id": "md-wc-phy11-lom-06",
+   "text": "Forces must be coplanar",
+   "why": "no verifier verdict under this set"
+  },
+  {
+   "set_id": "md-wc-phy11-lom-06",
+   "text": "P/sinα = Q/sinβ = R/sinγ",
+   "why": "no verifier verdict under this set"
+  },
+  {
+   "set_id": "md-wc-phy11-lom-v3-019",
+   "text": "M: Total mass of system",
+   "why": "no verifier verdict under this set"
+  },
+  {
+   "set_id": "md-wc-phy11-lom-v3-019",
+   "text": "Tension: Internal force",
+   "why": "no verifier verdict under this set"
+  }
+ ],
+ "jee-phy-11-laws-of-motion": 25,
+ "jee-chem-11-chemical-bonding-and-molecular-structure": 29
+}

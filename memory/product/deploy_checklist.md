@@ -10,3 +10,8 @@
 3. **Legal text.** Terms / Privacy are "Draft — review before launch": entity name, grievance officer, contact email,
    parental consent wording for under-18s (DPDP Act 2023).
 4. **Dev routes.** `EXPO_PUBLIC_DEV_ROUTES` must not matter in production (`/design-lab` also requires `__DEV__`).
+5. **Backup environment (Phase 74e).** In production set `WITCARDS_ENV=production` in the deployment Secrets (not in backend/.env,
+   whose new keys would copy into production as-is). Without it a deployed backend backs up to `backups/unknown-env/`, never into
+   `preview/`. The preview pod is detected from its protected mobile/.env (Expo packager on *.preview.emergentagent.com).
+6. **Mongo log rotation (Phase 74a).** supervisord.conf now has `stdout_logfile_backups=2` for mongodb; it applies on the next
+   supervisor reload (until then postgate deletes /var/log/mongodb.out.log.3+ every cycle).

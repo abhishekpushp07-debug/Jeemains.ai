@@ -1,0 +1,2058 @@
+{
+ "at": "2026-12-21T05:15:59.595857+00:00",
+ "chapter": "jee-phy-11-mechanical-properties-of-solids",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-phy-11-mechanical-properties-of-solids",
+  "cards": 59,
+  "clusters": 56,
+  "skipped_by_model": 1,
+  "traps": 4,
+  "traps_verified": 5,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Dimension: [ML⁻¹T⁻²] [this_anchor]: Dimension describes the physical quantity (Stress), not the unit equation",
+   "Same as energy density [this_anchor]: Similarity to energy density is a property of the quantity Stress",
+   "Fluid cannot sustain shear [this_anchor]: Concept fact belongs under the concept anchor, not the formula",
+   "Applies to solids and fluids [this_anchor]: Applies generally to the Bulk Modulus concept rather than this specific formula",
+   "Strain is dimensionless [this_anchor]: Describes strain, not bulk modulus",
+   "No residual deformation [this_anchor]: Defining property of elastic limit",
+   "Lower σ ensures elastic limit [this_anchor]: Relates directly to elastic limit rather than the stress formula.",
+   "Y is material-dependent [this_anchor]: Describes a property of Y, better suited for Young's Modulus anchor.",
+   "Point A: Proportional Limit [this_anchor/teaches]: Belongs to proportional limit; merely a label for graph point A",
+   "Amin = Mg/σy [teaches]: Pure algebraic substitution of the anchor"
+  ],
+  "lint_examples": [
+   "Regains shape and size: label_tile",
+   "Uses stored energy to snap back: label_tile",
+   "Atoms seek min energy state: label_tile",
+   "Occurs beyond elastic limit: label_tile",
+   "Opposite to deforming force: label_tile",
+   "Layers slide relative: label_tile",
+   "Dimensionless ratio: label_tile",
+   "Valid for small deformation: label_tile",
+   "Lacks tangential components: label_tile",
+   "True for static equilibrium: label_tile",
+   "Valid within elastic limit: label_tile",
+   "Slope of stress-strain graph: label_tile",
+   "Non-linear for elastomers: label_tile",
+   "Onset of plastic deformation: label_tile",
+   "Atomic layers slide: label_tile",
+   "ANCHOR k = 1/B: worked_calc",
+   "Modifies interatomic forces: label_tile",
+   "Bends sideways and twists: label_tile",
+   "Rock flows plastically: label_tile",
+   "Stops at the yield point: label_tile",
+   "Strain = F / (AY): ascii_subscript",
+   "Recovers fully from B: label_tile",
+   "Material flows plastically: label_tile",
+   "Begins at point D: label_tile",
+   "Fracture occurs at point E: label_tile",
+   "Non-linear stress-strain: label_tile",
+   "ANCHOR u = 1/2 × stress × strain: worked_calc",
+   "Independent of shape: label_tile",
+   "Thinner wire breaks first: label_tile",
+   "Intensive physical property: label_tile",
+   "Reflects bond strength: label_tile",
+   "Operate in elastic region: label_tile",
+   "Low mass per unit stiffness: label_tile",
+   "Permanent set occurs above: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 31,
+   "anchor_worked_calc": 2,
+   "fact_ascii_subscript": 1
+  },
+  "reject": {
+   "under_2_after_lint": 9,
+   "tile_fit": 9,
+   "under_2_after_gates": 10,
+   "quote_not_verbatim": 5,
+   "anchor_fit": 1,
+   "verifier_this_anchor": 9,
+   "under_2_after_verify": 7,
+   "verifier_teaches": 2,
+   "ambiguous_across_anchors": 1,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 3,
+   "card": 1
+  },
+  "card_review": [],
+  "cards_already_used": 0,
+  "drafted_sets": 31,
+  "traps_proposed": 6,
+  "verified_sets": 24,
+  "qa": 0,
+  "accepted_sets": 23,
+  "spent": 0.3284,
+  "ai_calls": 6,
+  "cached_ai": 7
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-004",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Restoring Force",
+    "level": 25,
+    "why": "It is the internal reaction that balances external loads and drives elastic recovery."
+   },
+   "level": 25,
+   "level_reason": "Connects Newton's laws to internal material behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-004.f1",
+     "text": "Force is internal",
+     "peek": "The restoring force is a collective internal reaction between atoms",
+     "level": 30,
+     "level_reason": "Distinguishes internal vs external forces.",
+     "type": "other",
+     "source_quote": "collective internal reaction is the restoring force",
+     "source_card_id": "wc-phy11-mpos-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States a key property of restoring force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-004.f2",
+     "text": "Defines stress",
+     "peek": "Stress is defined using this internal restoring force rather than the external force",
+     "level": 45,
+     "level_reason": "Crucial distinction for the technical definition of stress.",
+     "type": "consequence",
+     "source_quote": "Stress is defined specifically using this internal restoring force rather than the external force",
+     "source_card_id": "wc-phy11-mpos-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Restoring force is the basis for defining stress"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpos-v3-006",
+      "correction": "Stress is the restoring force per unit area, not just the external applied force."
+     }
+    }
+   ],
+   "lookalike_key": "stress-restoring",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-004"
+   ],
+   "source_quotes": [
+    "collective internal reaction is the restoring force",
+    "Stress is defined specifically using this internal restoring force rather than the external force"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It is the internal reaction that balances external loads and drives elastic recovery."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-006",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Stress",
+    "level": 22,
+    "why": "General measure of internal restoring force per unit area in deformed solids."
+   },
+   "level": 22,
+   "level_reason": "Introduces the different types of stress based on force direction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-006.f1",
+     "text": "Normal F → Longitudinal",
+     "peek": "Longitudinal stress occurs when the force is applied normal (perpendicular) to the cross-section",
+     "level": 25,
+     "level_reason": "Identifies longitudinal stress by geometry.",
+     "type": "condition",
+     "source_quote": "restoring force per unit area when the deforming force acts perpendicular to the cross-sectional area",
+     "source_card_id": "wc-phy11-mpos-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition for longitudinal stress"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-006.f2",
+     "text": "Tensile: length increases",
+     "peek": "Tensile stress is longitudinal stress where the force tends to increase the length",
+     "level": 30,
+     "level_reason": "Defines tensile sub-type.",
+     "type": "other",
+     "source_quote": "If the force tends to increase the length, it is tensile stress",
+     "source_card_id": "wc-phy11-mpos-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the definition of tensile stress"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-006.f3",
+     "text": "Parallel F → Shearing",
+     "peek": "Shearing stress arises when deforming forces act parallel to the cross-sectional faces",
+     "level": 35,
+     "level_reason": "Identifies shearing stress by geometry.",
+     "type": "condition",
+     "source_quote": "restoring force per unit area that arises when deforming forces act parallel to the cross-sectional faces",
+     "source_card_id": "wc-phy11-mpos-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the condition for shearing stress"
+     }
+    }
+   ],
+   "lookalike_key": "stress-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-006",
+    "wc-phy11-mpos-v3-009"
+   ],
+   "source_quotes": [
+    "restoring force per unit area when the deforming force acts perpendicular to the cross-sectional area",
+    "If the force tends to increase the length, it is tensile stress",
+    "restoring force per unit area that arises when deforming forces act parallel to the cross-sectional faces"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "General measure of internal restoring force per unit area in deformed solids."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-010",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "γ = (Δx)/L",
+    "level": 35,
+    "why": "Formula for shearing strain, measuring shape distortion without volume change."
+   },
+   "level": 35,
+   "level_reason": "Quantitative measure of deformation in solids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-010.f1",
+     "text": "No volume change",
+     "peek": "Shearing strain characterizes the change in shape of the body without changing its volume",
+     "level": 50,
+     "level_reason": "Distinguishes shape distortion from volumetric strain.",
+     "type": "consequence",
+     "source_quote": "characterizes the 'tilt' or change in shape of the body without changing its volume",
+     "source_card_id": "wc-phy11-mpos-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches a key geometric property of shear strain"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpos-v3-012",
+      "correction": "Shear strain (γ) changes shape without changing volume; hydraulic stress changes volume."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-010.f2",
+     "text": "L is perpendicular distance",
+     "peek": "L is the perpendicular distance between the opposite faces that undergo relative displacement",
+     "level": 40,
+     "level_reason": "Clarifies geometric parameters to avoid calculation errors.",
+     "type": "symbol",
+     "source_quote": "ratio of this displacement Δx to the transverse length L (the distance between the faces)",
+     "source_card_id": "wc-phy11-mpos-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the meaning of variable L in the formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-010"
+   ],
+   "source_quotes": [
+    "characterizes the 'tilt' or change in shape of the body without changing its volume",
+    "ratio of this displacement Δx to the transverse length L (the distance between the faces)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formula for shearing strain, measuring shape distortion without volume change."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-012",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Hydraulic stress",
+    "level": 20,
+    "why": "It describes the uniform internal restoring force in a body compressed from all sides by a fluid."
+   },
+   "level": 20,
+   "level_reason": "Foundational concept in mechanical properties of solids and fluids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-012.f1",
+     "text": "Stressₕ = P",
+     "peek": "The magnitude of hydraulic stress is numerically identical to the hydraulic pressure P.",
+     "level": 15,
+     "level_reason": "Basic definition of the stress type and its formula.",
+     "type": "symbol",
+     "source_quote": "The internal restoring force per unit area is called hydraulic stress.",
+     "source_card_id": "wc-phy11-mpos-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the formula for the concept anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-012.f2",
+     "text": "Acts normal to every surface",
+     "peek": "The fluid exerts a force that acts perpendicular to the surface at every single point.",
+     "level": 25,
+     "level_reason": "Describes the spatial nature of the applied force.",
+     "type": "condition",
+     "source_quote": "the fluid exerts a force that acts perpendicular to the surface at every single point.",
+     "source_card_id": "wc-phy11-mpos-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the directional nature of the stress"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-012.f3",
+     "text": "Shape remains preserved",
+     "peek": "Under hydraulic stress, the body's volume decreases, but its geometric shape remains perfectly preserved.",
+     "level": 40,
+     "level_reason": "Highlights a key conceptual distinction from shear or tensile stress.",
+     "type": "consequence",
+     "source_quote": "the body's volume decreases, but its geometric shape remains perfectly preserved.",
+     "source_card_id": "wc-phy11-mpos-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the geometric result of uniform hydraulic stress"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpos-v3-006",
+      "correction": "Shear stress changes shape (angle), while hydraulic stress only changes volume (size)."
+     }
+    }
+   ],
+   "lookalike_key": "stress-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-012"
+   ],
+   "source_quotes": [
+    "The internal restoring force per unit area is called hydraulic stress.",
+    "the fluid exerts a force that acts perpendicular to the surface at every single point.",
+    "the body's volume decreases, but its geometric shape remains perfectly preserved."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It describes the uniform internal restoring force in a body compressed from all sides by a fluid."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-014",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Bulk Modulus",
+    "level": 35,
+    "why": "Quantifies a material's resistance to uniform compression (hydraulic stress)."
+   },
+   "level": 35,
+   "level_reason": "Core material property studied in elasticity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-014.f1",
+     "text": "B = −P / (ΔV/V)",
+     "peek": "Bulk Modulus (B) is defined as the ratio of the increase in pressure to the negative fractional volume change.",
+     "level": 25,
+     "level_reason": "Primary definition and formula.",
+     "type": "symbol",
+     "source_quote": "It is defined within the elastic limit as the ratio of the increase in pressure to the negative fractional volume change.",
+     "source_card_id": "wc-phy11-mpos-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Formula correctly represents modulus"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-014.f2",
+     "text": "High B: incompressible",
+     "peek": "A high Bulk Modulus indicates that the material is highly incompressible.",
+     "level": 40,
+     "level_reason": "Interpretation of the physical constant's value.",
+     "type": "consequence",
+     "source_quote": "A high Bulk Modulus indicates that the material is highly incompressible.",
+     "source_card_id": "wc-phy11-mpos-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Valid consequence of high modulus"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-014.f3",
+     "text": "Unit: Pascal (Pa)",
+     "peek": "The unit of the Bulk Modulus is the same as that of stress, which is N/m² or Pascal (Pa).",
+     "level": 10,
+     "level_reason": "Standard SI unit for elastic moduli.",
+     "type": "unit",
+     "source_quote": "Bulk Modulus (B) quantifies a material's resistance to such compression.",
+     "source_card_id": "wc-phy11-mpos-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Standard SI unit"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-022"
+   ],
+   "source_quotes": [
+    "It is defined within the elastic limit as the ratio of the increase in pressure to the negative fractional volume change.",
+    "A high Bulk Modulus indicates that the material is highly incompressible.",
+    "Bulk Modulus (B) quantifies a material's resistance to such compression."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies a material's resistance to uniform compression (hydraulic stress)."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-015",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Hooke's law",
+    "level": 25,
+    "why": "Describes the linear relationship where stress is proportional to strain for small deformations."
+   },
+   "level": 25,
+   "level_reason": "Primary law of elasticity introduced early in the curriculum.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-015.f1",
+     "text": "Stress ∝ Strain",
+     "peek": "In the region of small deformations, the magnitude of stress is proportional to the fractional change in dimension.",
+     "level": 15,
+     "level_reason": "Fundamental statement of the law.",
+     "type": "consequence",
+     "source_quote": "In the region of small deformations, the magnitude of this stress is found to be proportional to the fractional change in dimension",
+     "source_card_id": "wc-phy11-mpos-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Core definition of the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-015.f2",
+     "text": "Doubling load doubles strain",
+     "peek": "In the linear region, doubling the load doubles the extension (ΔL ∝ F).",
+     "level": 40,
+     "level_reason": "Numerical application of proportionality.",
+     "type": "example",
+     "source_quote": "In the linear region, doubling the load doubles the extension (ΔL ∝ F).",
+     "source_card_id": "wc-phy11-mpos-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Shows linear relationship consequence"
+     }
+    }
+   ],
+   "lookalike_key": "hookes-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-015"
+   ],
+   "source_quotes": [
+    "In the region of small deformations, the magnitude of this stress is found to be proportional to the fractional change in dimension",
+    "In the linear region, doubling the load doubles the extension (ΔL ∝ F)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the linear relationship where stress is proportional to strain for small deformations."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-016",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "k = Stress/Strain",
+    "level": 30,
+    "why": "Defines the Modulus of Elasticity, a measure of a material's inherent stiffness."
+   },
+   "level": 30,
+   "level_reason": "Essential for quantitative analysis of material behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-016.f1",
+     "text": "k is material characteristic",
+     "peek": "Each modulus of elasticity (Young's, Shear, Bulk) is a characteristic property of the material.",
+     "level": 30,
+     "level_reason": "Defines k as an intrinsic property.",
+     "type": "other",
+     "source_quote": "Each is a characteristic property of the material.",
+     "source_card_id": "wc-phy11-mpos-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "It is a material property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-016.f2",
+     "text": "High k means stiffer",
+     "peek": "A higher modulus indicates a stiffer material that requires more stress to produce the same deformation.",
+     "level": 45,
+     "level_reason": "Corrects the common misconception that 'elastic' means 'stretchy'.",
+     "type": "consequence",
+     "source_quote": "A higher modulus indicates a stiffer material that requires more stress to produce the same amount of deformation.",
+     "source_card_id": "wc-phy11-mpos-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Physical meaning of the constant"
+     }
+    }
+   ],
+   "lookalike_key": "elastic-moduli",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-016"
+   ],
+   "source_quotes": [
+    "Each is a characteristic property of the material.",
+    "A higher modulus indicates a stiffer material that requires more stress to produce the same amount of deformation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the Modulus of Elasticity, a measure of a material's inherent stiffness."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-020",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ultimate tensile strength",
+    "level": 55,
+    "why": "The maximum stress a material can sustain (Point D) before necking and eventual fracture."
+   },
+   "level": 55,
+   "level_reason": "Key concept for understanding material failure limits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-020.f1",
+     "text": "σᵤ = Fmax / A₀",
+     "peek": "The ultimate tensile strength (σᵤ) is the peak nominal stress at point D.",
+     "level": 45,
+     "level_reason": "Defines the peak value on the graph.",
+     "type": "symbol",
+     "source_quote": "The ultimate tensile strength (σᵤ), at point D, is the peak of the stress-strain curve.",
+     "source_card_id": "wc-phy11-mpos-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Formula for nominal ultimate stress"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-020.f2",
+     "text": "Beyond D: Necking occurs",
+     "peek": "Beyond the ultimate strength point, the cross-sectional area reduces locally at one spot.",
+     "level": 60,
+     "level_reason": "Describes the localized failure mechanism.",
+     "type": "consequence",
+     "source_quote": "Beyond D, 'necking' occurs—the cross-sectional area reduces locally at one spot",
+     "source_card_id": "wc-phy11-mpos-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Key physical event after UTS"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-020.f3",
+     "text": "D is the peak load",
+     "peek": "Point D represents the maximum load-carrying capacity before the curve drops towards fracture.",
+     "level": 50,
+     "level_reason": "Identifies the highest point of resistance.",
+     "type": "condition",
+     "source_quote": "It represents the maximum nominal stress the material can handle.",
+     "source_card_id": "wc-phy11-mpos-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Identifies point D on curve"
+     }
+    }
+   ],
+   "lookalike_key": "stress-strain-points",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-020"
+   ],
+   "source_quotes": [
+    "The ultimate tensile strength (σᵤ), at point D, is the peak of the stress-strain curve.",
+    "Beyond D, 'necking' occurs—the cross-sectional area reduces locally at one spot",
+    "It represents the maximum nominal stress the material can handle."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The maximum stress a material can sustain (Point D) before necking and eventual fracture."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-025",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Bsolid > Bliquid ≫ Bgas",
+    "level": 25,
+    "why": "Compares resistance to volume change across different states of matter."
+   },
+   "level": 25,
+   "level_reason": "Conceptual comparison necessary for fluid mechanics and elasticity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-025.f1",
+     "text": "Solids B: 10¹⁰ to 10¹¹ Pa",
+     "peek": "Solids have the highest Bulk Modulus because atoms are tightly bound in a lattice.",
+     "level": 30,
+     "level_reason": "Requires knowledge of typical orders of magnitude for materials.",
+     "type": "value",
+     "source_quote": "Solids exhibit the highest B values (typically 10¹⁰ to 10¹¹ Pa)",
+     "source_card_id": "wc-phy11-mpos-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides empirical scale"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-025.f2",
+     "text": "Gases: B approx 10⁵ Pa",
+     "peek": "Gases have very low Bulk Modulus at STP, making them roughly 10⁶ times more compressible than solids.",
+     "level": 30,
+     "level_reason": "Provides a quantitative basis for the 'double-much-greater-than' sign.",
+     "type": "value",
+     "source_quote": "Gases, however, have very low B values (approx 10⁵ Pa at STP)",
+     "source_card_id": "wc-phy11-mpos-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides empirical scale"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-025"
+   ],
+   "source_quotes": [
+    "Solids exhibit the highest B values (typically 10¹⁰ to 10¹¹ Pa)",
+    "Gases, however, have very low B values (approx 10⁵ Pa at STP)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Compares resistance to volume change across different states of matter."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-028",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "0.25 ≤ σ ≤ 0.35 (metals)",
+    "level": 40,
+    "why": "Typical practical values for engineering metals like steel and aluminium."
+   },
+   "level": 40,
+   "level_reason": "Focuses on realistic material behavior and common problem constants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-028.f1",
+     "text": "Steel σ is 0.28 to 0.30",
+     "peek": "Structural steel typically exhibits a Poisson ratio between 0.28 and 0.30.",
+     "level": 35,
+     "level_reason": "Practical engineering values for standard materials.",
+     "type": "value",
+     "source_quote": "For structural steel, σ is approximately 0.28 to 0.30.",
+     "source_card_id": "wc-phy11-mpos-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a specific common example fitting the anchor's range."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-028.f2",
+     "text": "Metals σ < 0.5: volume varies",
+     "peek": "Because σ is less than 0.5, metals actually increase in volume slightly when stretched.",
+     "level": 65,
+     "level_reason": "Subtle consequence of Poisson's ratio being less than the incompressible limit.",
+     "type": "consequence",
+     "source_quote": "meaning they actually increase in total volume slightly when you stretch them.",
+     "source_card_id": "wc-phy11-mpos-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical consequence of metals being below 0.5."
+     }
+    }
+   ],
+   "lookalike_key": "poisson-ratio",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-028"
+   ],
+   "source_quotes": [
+    "For structural steel, σ is approximately 0.28 to 0.30.",
+    "meaning they actually increase in total volume slightly when you stretch them."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Typical practical values for engineering metals like steel and aluminium."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-029",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Elastic Moduli Relations",
+    "level": 50,
+    "why": "Interconnects Young's Modulus (Y), Bulk Modulus (B), and Shear Modulus (G)."
+   },
+   "level": 50,
+   "level_reason": "Core formulas for linking different types of elastic deformation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-029.f1",
+     "text": "Y = 3B(1 − 2σ)",
+     "peek": "Relates longitudinal stiffness (Y) to volumetric stiffness (B) using Poisson's ratio.",
+     "level": 50,
+     "level_reason": "Standard inter-relation formula used in numerical problems.",
+     "type": "other",
+     "source_quote": "This relation, Y = 3B(1 - 2σ), shows that if you know any two of these constants, you can calculate the third.",
+     "source_card_id": "wc-phy11-mpos-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the fundamental relation under the category anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-029.f2",
+     "text": "Y = 2G(1 + σ)",
+     "peek": "Relates tension stiffness (Y) to twisting/shear stiffness (G).",
+     "level": 50,
+     "level_reason": "Standard inter-relation formula used in numerical problems.",
+     "type": "other",
+     "source_quote": "Young's Modulus (Y), Shear Modulus (G), and Poisson's ratio (σ) are related by Y = 2G(1 + σ).",
+     "source_card_id": "wc-phy11-mpos-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides another key formula under the relations category."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-029.f3",
+     "text": "Usually Y > G",
+     "peek": "Since σ is positive for most solids, Y is typically more than double the Shear Modulus.",
+     "level": 45,
+     "level_reason": "Qualitative check for the magnitude of different moduli.",
+     "type": "consequence",
+     "source_quote": "Since σ is positive for most materials, the factor 2(1 + σ) is greater than 2, confirming that Y > G.",
+     "source_card_id": "wc-phy11-mpos-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States an important consequence of the modulus relation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-029",
+    "wc-phy11-mpos-v3-030"
+   ],
+   "source_quotes": [
+    "This relation, Y = 3B(1 - 2σ), shows that if you know any two of these constants, you can calculate the third.",
+    "Young's Modulus (Y), Shear Modulus (G), and Poisson's ratio (σ) are related by Y = 2G(1 + σ).",
+    "Since σ is positive for most materials, the factor 2(1 + σ) is greater than 2, confirming that Y > G."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Interconnects Young's Modulus (Y), Bulk Modulus (B), and Shear Modulus (G)."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-034",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Perfectly Rigid Body",
+    "level": 25,
+    "why": "For a perfectly rigid body, the elastic moduli (Y, G, B) are all infinite because no amount of stress can produce any strain."
+   },
+   "level": 25,
+   "level_reason": "Theoretical limit of elasticity concepts used in mechanics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-034.f1",
+     "text": "Strain is always zero",
+     "peek": "By definition, in a rigid body, the strain (ΔL/L, ΔV/V, etc.) is always zero.",
+     "level": 20,
+     "level_reason": "Fundamental definition of a rigid body in mechanics.",
+     "type": "condition",
+     "source_quote": "By definition, in a rigid body, the strain (ΔL/L, ΔV/V, etc.) is always zero.",
+     "source_card_id": "wc-phy11-mpos-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the defining condition of a rigid body."
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-034.f2",
+     "text": "Y, G, and B are infinite",
+     "peek": "For a perfectly rigid body, the elastic moduli (Y, G, B) are all infinite.",
+     "level": 30,
+     "level_reason": "Mathematical consequence of zero strain in the modulus denominator.",
+     "type": "value",
+     "source_quote": "For a perfectly rigid body, the elastic moduli (Y, G, B) are all infinite because no amount of stress can produce any strain.",
+     "source_card_id": "wc-phy11-mpos-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the elastic property values for the idealization."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-034"
+   ],
+   "source_quotes": [
+    "By definition, in a rigid body, the strain (ΔL/L, ΔV/V, etc.) is always zero.",
+    "For a perfectly rigid body, the elastic moduli (Y, G, B) are all infinite because no amount of stress can produce any strain."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For a perfectly rigid body, the elastic moduli (Y, G, B) are all infinite because no amount of stress can produce any strain."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-042",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Permanent Set",
+    "level": 50,
+    "why": "Strain remaining in a material after the stress is reduced to zero following plastic deformation is called a permanent set."
+   },
+   "level": 50,
+   "level_reason": "Requires understanding of the irreversible nature of plastic deformation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-042.f1",
+     "text": "Follows Hooke parallel",
+     "peek": "Upon unloading, the material follows a path parallel to the initial linear portion.",
+     "level": 55,
+     "level_reason": "Describes the recovery path after plastic deformation.",
+     "type": "consequence",
+     "source_quote": "the material follows a path parallel to the initial linear portion but does not return to the origin.",
+     "source_card_id": "wc-phy11-mpos-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the unloading path geometry for permanent set"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-042.f2",
+     "text": "Material is now elongated",
+     "peek": "After removing the load, the material retains a residual strain; it is permanently elongated.",
+     "level": 45,
+     "level_reason": "Physical consequence of exceeding the elastic limit.",
+     "type": "consequence",
+     "source_quote": "The material is now permanently elongated. This behavior is called plastic deformation.",
+     "source_card_id": "wc-phy11-mpos-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical consequence of reaching permanent set"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-042"
+   ],
+   "source_quotes": [
+    "the material follows a path parallel to the initial linear portion but does not return to the origin.",
+    "The material is now permanently elongated. This behavior is called plastic deformation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Strain remaining in a material after the stress is reduced to zero following plastic deformation is called a permanent set."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-043",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ductility",
+    "level": 20,
+    "why": "Crucial for safety as it provides visible deformation warning before structural failure."
+   },
+   "level": 20,
+   "level_reason": "Fundamental material property and its representation on stress-strain graphs.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-043.f1",
+     "text": "Gap D to E is large",
+     "peek": "Ductile materials show a large gap between ultimate strength (D) and fracture point (E)",
+     "level": 25,
+     "level_reason": "Basic graphical definition of ductility in stress-strain curves.",
+     "type": "condition",
+     "source_quote": "a ductile material shows a large gap between point D (ultimate tensile strength) and point E (fracture point)",
+     "source_card_id": "wc-phy11-mpos-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes a defining characteristic on the stress-strain curve"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-043.f2",
+     "text": "Can be drawn into wires",
+     "peek": "Ductility is the property that allows a material to be drawn into thin wires",
+     "level": 15,
+     "level_reason": "Standard school-level definition of the property.",
+     "type": "consequence",
+     "source_quote": "Ductility is the property that allows a material to be drawn into thin wires",
+     "source_card_id": "wc-phy11-mpos-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the physical definition of ductility"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-043.f3",
+     "text": "Example: Gold and Copper",
+     "peek": "Metals like gold, copper, and aluminum are highly ductile materials",
+     "level": 10,
+     "level_reason": "Common real-world examples of ductile metals.",
+     "type": "example",
+     "source_quote": "Metals like gold, copper, and aluminum are highly ductile",
+     "source_card_id": "wc-phy11-mpos-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives standard material examples"
+     }
+    }
+   ],
+   "lookalike_key": "ductile-brittle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-043"
+   ],
+   "source_quotes": [
+    "a ductile material shows a large gap between point D (ultimate tensile strength) and point E (fracture point)",
+    "Ductility is the property that allows a material to be drawn into thin wires",
+    "Metals like gold, copper, and aluminum are highly ductile"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Crucial for safety as it provides visible deformation warning before structural failure."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-044",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Brittle Materials",
+    "level": 20,
+    "why": "Identifies materials prone to sudden, catastrophic failure without plastic warning."
+   },
+   "level": 20,
+   "level_reason": "Introduction to material failure modes in elasticity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-044.f1",
+     "text": "Points D and E are close",
+     "peek": "On a stress-strain graph, ultimate strength (D) and fracture (E) points are very close",
+     "level": 25,
+     "level_reason": "Key graphical identifier for brittle failure.",
+     "type": "condition",
+     "source_quote": "points D (ultimate strength) and E (fracture) are very close to each other",
+     "source_card_id": "wc-phy11-mpos-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Describes the defining stress-strain curve feature for brittle materials"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-044.f2",
+     "text": "εplastic ≈ 0",
+     "peek": "Brittle materials fail with negligible plastic deformation after the elastic limit",
+     "level": 35,
+     "level_reason": "Numerical representation of negligible plastic range.",
+     "type": "value",
+     "source_quote": "Brittle materials fail suddenly with negligible plastic deformation shortly after exceeding their elastic limit",
+     "source_card_id": "wc-phy11-mpos-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "States the key condition for brittleness"
+     }
+    }
+   ],
+   "lookalike_key": "ductile-brittle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-044"
+   ],
+   "source_quotes": [
+    "points D (ultimate strength) and E (fracture) are very close to each other",
+    "Brittle materials fail suddenly with negligible plastic deformation shortly after exceeding their elastic limit"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies materials prone to sudden, catastrophic failure without plastic warning."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-046",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Elastic Hysteresis",
+    "level": 60,
+    "why": "Explains energy loss as heat in materials that do not follow the same path while unloading."
+   },
+   "level": 60,
+   "level_reason": "Advanced elasticity topic involving non-linear behavior and dissipation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-046.f1",
+     "text": "Area = Energy dissipated",
+     "peek": "The area enclosed by loading and unloading curves represents energy dissipated as heat",
+     "level": 50,
+     "level_reason": "Relates the graphical area to thermodynamic energy loss.",
+     "type": "consequence",
+     "source_quote": "The area enclosed by the loading and unloading curves represents the energy dissipated as heat during the cycle",
+     "source_card_id": "wc-phy11-mpos-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the physical meaning of the hysteresis loop area"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-046.f2",
+     "text": "Loss = ∮ σ dε",
+     "peek": "Energy loss per unit volume is the integral of stress with respect to strain over a cycle",
+     "level": 70,
+     "level_reason": "Mathematical form of the energy dissipation integral.",
+     "type": "value",
+     "source_quote": "Energy Loss per unit volume = ∮ σ dε (J/m³)",
+     "source_card_id": "wc-phy11-mpos-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the formula for energy loss density"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-046.f3",
+     "text": "Example: Aorta tissue",
+     "peek": "The elastic tissue of the aorta is an elastomer showing large strain without permanent set",
+     "level": 30,
+     "level_reason": "Biological application of elastomers.",
+     "type": "example",
+     "source_quote": "Examples include rubber and the elastic tissue of the aorta",
+     "source_card_id": "wc-phy11-mpos-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a practical biological example of the phenomenon"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-046"
+   ],
+   "source_quotes": [
+    "The area enclosed by the loading and unloading curves represents the energy dissipated as heat during the cycle",
+    "Energy Loss per unit volume = ∮ σ dε (J/m³)",
+    "Examples include rubber and the elastic tissue of the aorta"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains energy loss as heat in materials that do not follow the same path while unloading."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-050",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Series Wires",
+    "level": 50,
+    "why": "Determines total extension when multiple materials are loaded together."
+   },
+   "level": 50,
+   "level_reason": "Application of Hooke's Law to multi-body systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-050.f1",
+     "text": "ΔLtotal = ΔL₁ + ΔL₂",
+     "peek": "The total elongation of wires in series is the sum of their individual elongations",
+     "level": 30,
+     "level_reason": "Governing principle for series deformation.",
+     "type": "consequence",
+     "source_quote": "The total elongation of the entire assembly is the algebraic sum ΔL(total) = ΔL₁ + ΔL₂",
+     "source_card_id": "wc-phy11-mpos-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches how extensions combine in series"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-050.f2",
+     "text": "Common load F acts on all",
+     "peek": "Each segment in a series connection experiences the same tension force",
+     "level": 40,
+     "level_reason": "Key assumption for solving composite wire problems.",
+     "type": "condition",
+     "source_quote": "each segment experiences the same tension force",
+     "source_card_id": "wc-phy11-mpos-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the constant-force condition for series combination"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-050.f3",
+     "text": "ΔL ∝ L / (A Y)",
+     "peek": "Elongation is proportional to length and inversely proportional to area and Young's modulus",
+     "level": 60,
+     "level_reason": "Ratio logic used in JEE competitive problems.",
+     "type": "other",
+     "source_quote": "ΔL ∝ L/(AY). Ratio ΔL₁/ΔL₂ = (L₁/L₂)(A₂/A₁)(Y₂/Y₁)",
+     "source_card_id": "wc-phy11-mpos-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the proportionality under constant force"
+     }
+    }
+   ],
+   "lookalike_key": "composite-wires",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-050"
+   ],
+   "source_quotes": [
+    "The total elongation of the entire assembly is the algebraic sum ΔL(total) = ΔL₁ + ΔL₂",
+    "each segment experiences the same tension force",
+    "ΔL ∝ L/(AY). Ratio ΔL₁/ΔL₂ = (L₁/L₂)(A₂/A₁)(Y₂/Y₁)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines total extension when multiple materials are loaded together."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-051",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "σ₁ A₁ = σ₂ A₂",
+    "level": 55,
+    "why": "Relates stress and area when tension is constant across connected segments."
+   },
+   "level": 55,
+   "level_reason": "Distinguishing between force and stress in non-uniform systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-051.f1",
+     "text": "Tension is uniform",
+     "peek": "The internal restoring force is the same throughout a massless series chain",
+     "level": 30,
+     "level_reason": "Requirement for force balance in series.",
+     "type": "condition",
+     "source_quote": "the internal tension (restoring force) is uniform throughout the chain, provided the wires are massless",
+     "source_card_id": "wc-phy11-mpos-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Explains the physical basis of the equation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-051.f2",
+     "text": "Stress σ ∝ 1/A",
+     "peek": "For a constant tension, stress varies inversely with the cross-sectional area",
+     "level": 45,
+     "level_reason": "Critical insight for identifying failure points in chains.",
+     "type": "consequence",
+     "source_quote": "If the wires have different radii, the wire with the smaller cross-sectional area will experience a higher stress",
+     "source_card_id": "wc-phy11-mpos-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Teaches the inverse relation implied by formula"
+     }
+    }
+   ],
+   "lookalike_key": "composite-wires",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-051"
+   ],
+   "source_quotes": [
+    "the internal tension (restoring force) is uniform throughout the chain, provided the wires are massless",
+    "If the wires have different radii, the wire with the smaller cross-sectional area will experience a higher stress"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates stress and area when tension is constant across connected segments."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-052",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Shear Modulus G",
+    "level": 45,
+    "why": "Measures resistance to shape changes (rigidity) without changing volume."
+   },
+   "level": 45,
+   "level_reason": "Standard second modulus introduced after Young's Modulus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-052.f1",
+     "text": "G = σₛ/θ",
+     "peek": "Shear modulus is defined as the ratio of shearing stress to angular strain in radians",
+     "level": 25,
+     "level_reason": "Standard definition of the modulus of rigidity.",
+     "type": "symbol",
+     "source_quote": "It is defined as the ratio of shearing stress (tangential force per unit area) to shearing strain (angular displacement θ in radians)",
+     "source_card_id": "wc-phy11-mpos-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the shear modulus mathematically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-052.f2",
+     "text": "A is the tangential face",
+     "peek": "In shear, area A refers to the face where the tangential force is applied",
+     "level": 50,
+     "level_reason": "Addresses a common mistake in choosing the correct area for shear stress.",
+     "type": "condition",
+     "source_quote": "A is the area of the face where the tangential force is applied (top face)",
+     "source_card_id": "wc-phy11-mpos-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Specifies which area to use"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-052.f3",
+     "text": "Shearing strain is θ",
+     "peek": "Strain in shear is measured as the angular displacement θ in radians",
+     "level": 30,
+     "level_reason": "Identifies the unique nature of shear strain.",
+     "type": "unit",
+     "source_quote": "shearing strain (angular displacement θ in radians)",
+     "source_card_id": "wc-phy11-mpos-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the strain term in shear"
+     }
+    }
+   ],
+   "lookalike_key": "moduli",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-052"
+   ],
+   "source_quotes": [
+    "It is defined as the ratio of shearing stress (tangential force per unit area) to shearing strain (angular displacement θ in radians)",
+    "A is the area of the face where the tangential force is applied (top face)",
+    "shearing strain (angular displacement θ in radians)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures resistance to shape changes (rigidity) without changing volume."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-053",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Young's Modulus",
+    "level": 15,
+    "why": "Young's Modulus depends only on the material composition, not on the length, radius, or volume of the specific sample."
+   },
+   "level": 15,
+   "level_reason": "Introductory material property in elasticity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-053.f1",
+     "text": "Y = (F/A)/(ΔL/L)",
+     "peek": "The ratio (F/A)/(ΔL/L) is a constant for the material, defining Young's Modulus.",
+     "level": 10,
+     "level_reason": "Standard formula for Young's Modulus.",
+     "type": "symbol",
+     "source_quote": "the ratio (F/A)/(ΔL/L) is a constant for the material",
+     "source_card_id": "wc-phy11-mpos-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the standard formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-053.f2",
+     "text": "Cut in half: Y remains same",
+     "peek": "If a wire is cut in half, the Young's modulus of each piece remains Y.",
+     "level": 25,
+     "level_reason": "Common conceptual check in competitive exams.",
+     "type": "condition",
+     "source_quote": "if a wire is cut in half, the Young's modulus of each piece remains Y",
+     "source_card_id": "wc-phy11-mpos-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Highlights intensive nature of the modulus"
+     }
+    }
+   ],
+   "lookalike_key": "elastic-moduli",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-053"
+   ],
+   "source_quotes": [
+    "the ratio (F/A)/(ΔL/L) is a constant for the material",
+    "if a wire is cut in half, the Young's modulus of each piece remains Y"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Young's Modulus depends only on the material composition, not on the length, radius, or volume of the specific sample."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-056",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Safety Factor",
+    "level": 35,
+    "why": "A safety factor (typically 10) is used to ensure the actual stress on a material stays well below its yield strength."
+   },
+   "level": 35,
+   "level_reason": "Intermediate engineering concept linking physics to design.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-056.f1",
+     "text": "Safety Factor ≈ σy/σactual",
+     "peek": "The safety factor is the ratio of yield strength to actual working stress.",
+     "level": 20,
+     "level_reason": "Basic definition of the safety margin.",
+     "type": "symbol",
+     "source_quote": "Safety Factor ≈ σy/sigmaactual",
+     "source_card_id": "wc-phy11-mpos-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides the formula for safety factor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-056.f2",
+     "text": "Standard Factor is ~10",
+     "peek": "A safety factor (typically 10) ensures actual stress stays well below yield strength.",
+     "level": 25,
+     "level_reason": "Common engineering rule of thumb.",
+     "type": "value",
+     "source_quote": "A safety factor (typically 10) is used to ensure the actual stress on a material stays well below its yield strength.",
+     "source_card_id": "wc-phy11-mpos-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Gives typical practical value used"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-056"
+   ],
+   "source_quotes": [
+    "Safety Factor ≈ σy/sigmaactual",
+    "A safety factor (typically 10) is used to ensure the actual stress on a material stays well below its yield strength."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A safety factor (typically 10) is used to ensure the actual stress on a material stays well below its yield strength."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-057",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "δ ∝ l³",
+    "level": 40,
+    "why": "The vertical sag (δ) of a beam is proportional to the cube of its length (l³), making span length the most critical factor in bending."
+   },
+   "level": 40,
+   "level_reason": "Key proportionality for beam design and physics problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-057.f1",
+     "text": "δ is vertical sag",
+     "peek": "The vertical sag (δ) of a beam is proportional to the cube of its length (l³).",
+     "level": 30,
+     "level_reason": "Basic relationship for beam bending.",
+     "type": "symbol",
+     "source_quote": "The vertical sag (δ) of a beam is proportional to the cube of its length",
+     "source_card_id": "wc-phy11-mpos-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Defines the meaning of delta"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-057.f2",
+     "text": "Length x2 → Sag x8",
+     "peek": "If length is doubled, sagging increases eightfold for the same load and dimensions.",
+     "level": 50,
+     "level_reason": "Applies the cubic proportionality to a numerical scenario.",
+     "type": "consequence",
+     "source_quote": "sagging increases eightfold for the same load and beam dimensions.",
+     "source_card_id": "wc-phy11-mpos-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Provides a practical cubic scaling example"
+     }
+    }
+   ],
+   "lookalike_key": "beam-sagging",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-057"
+   ],
+   "source_quotes": [
+    "The vertical sag (δ) of a beam is proportional to the cube of its length",
+    "sagging increases eightfold for the same load and beam dimensions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The vertical sag (δ) of a beam is proportional to the cube of its length (l³), making span length the most critical factor in bending."
+  },
+  {
+   "set_id": "mf-wc-phy11-mpos-v3-058",
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subject": "Physics",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "δ = Wl³/4bd³Y",
+    "level": 55,
+    "why": "To reduce sagging (δ), increasing a beam's depth (d) is much more effective than increasing its breadth (b) because δ ∝ 1/d³."
+   },
+   "level": 55,
+   "level_reason": "Complex formula involving multiple geometric dependencies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-058.f1",
+     "text": "δ ∝ 1/d³",
+     "peek": "Sag is inversely proportional to the cube of depth (d).",
+     "level": 45,
+     "level_reason": "Identifies the most sensitive geometric factor.",
+     "type": "consequence",
+     "source_quote": "inversely proportional to the cube of depth (d).",
+     "source_card_id": "wc-phy11-mpos-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Extracts key depth dependency from formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-058.f2",
+     "text": "δ ∝ 1/b",
+     "peek": "Sag is inversely proportional to the first power of breadth (b).",
+     "level": 40,
+     "level_reason": "Identifies the linear geometric factor.",
+     "type": "consequence",
+     "source_quote": "inversely proportional to the first power of breadth (b)",
+     "source_card_id": "wc-phy11-mpos-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Extracts breadth dependency from formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-phy11-mpos-v3-058.f3",
+     "text": "Depth d is along load",
+     "peek": "d is the vertical depth dimension along the load direction.",
+     "level": 60,
+     "level_reason": "Crucial for correct orientation of beams in problems.",
+     "type": "condition",
+     "source_quote": "d is the vertical depth (dimension along the load direction)",
+     "source_card_id": "wc-phy11-mpos-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v1:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "why": "Clarifies the physical meaning of depth"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-phy11-mpos-v3-057",
+      "correction": "In sag formulas, depth d is specifically the dimension parallel to the weight/load."
+     }
+    }
+   ],
+   "lookalike_key": "beam-sagging",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-phy11-mpos-v3-058"
+   ],
+   "source_quotes": [
+    "inversely proportional to the cube of depth (d).",
+    "inversely proportional to the first power of breadth (b)",
+    "d is the vertical depth (dimension along the load direction)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "To reduce sagging (δ), increasing a beam's depth (d) is much more effective than increasing its breadth (b) because δ ∝ 1/d³."
+  }
+ ],
+ "qa": [],
+ "import": {
+  "batch_id": "b-2ea698f484e8",
+  "at": "2026-12-21T05:15:59.582142+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 23,
+  "imported": 23,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+    "set_count": 23,
+    "content_ceiling": 70,
+    "content_hash": "sha256:8a9fa1a55715de1bfbebaff00c6e62b1c5384148ece9a8d49e84039b282fd176"
+   }
+  ],
+  "status": "ok"
+ }
+}

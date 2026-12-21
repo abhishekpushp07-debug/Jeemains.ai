@@ -1,0 +1,237 @@
+{
+ "plan": {
+  "s06": [
+   "Theorem 3 proves inverse uniqueness using the chain B = BI = B(AC) = (BA)C = IC = C.",
+   "Example 25 solves CD - AB = O to find matrix D elements: a=-191, b=-110, c=77, d=44.",
+   "For an idempotent matrix where A² = A, the expression (I + A)³ - 7A simplifies to I."
+  ],
+  "s05": [
+   "Proving A + A' is symmetric requires applying the sum property (A + B)' = A' + B'.",
+   "The proof that A - A' is skew-symmetric utilizes the double transpose property (A')' = A.",
+   "Theorem 2 uses (kA)' = kA' to show that the scalar multiple 1/2(A + A') is symmetric."
+  ],
+  "s04": [
+   "The double transpose property (A')' = A holds for any matrix A of a suitable order.",
+   "Example 20 defines a 2x3 matrix A with row elements [3,3,2] and [4,2,0].",
+   "Example 20 uses matrix B with rows [2,-1,2] and [1,2,4] to verify transpose sum properties.",
+   "Example 21 verifies (AB)' = B'A' using the row matrix B = [1, 3, -6]."
+  ],
+  "s03": [
+   "The (i, k)th element of product AB is the sum of a(ij)b(jk) from j=1 to n.",
+   "Example 16 uses specific matrices A, B, and C to verify the associative law (AB)C = A(BC).",
+   "Example 17 verifies the distributive property of matrix multiplication: (A + B)C = AC + BC.",
+   "In Exercise 19(b), the trust fund's matrix equation must yield a total annual interest of ₹2000.",
+   "The expression PY + WY is defined only under specific dimensional restrictions k = 3 and p = n."
+  ],
+  "s02": [
+   "Symbolically, two matrices A and B are equal (written A = B) if all corresponding elements match."
+  ],
+  "s01": [
+   "Introductory Example A is a matrix containing 3 rows and 2 columns of data.",
+   "In a 3x2 matrix with aij = 1/2 |i - 3j|, the element a11 equals 1."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s06",
+   "ideas": 3,
+   "cards": 0
+  },
+  {
+   "sub": "s05",
+   "ideas": 3,
+   "cards": 0
+  },
+  {
+   "sub": "s04",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s03",
+   "ideas": 5,
+   "cards": 4
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s01",
+   "ideas": 2,
+   "cards": 2
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Solving CD − AB = O for Unknown Matrix D",
+   "why": [
+    "core 135 words",
+    "core 135 words (90-120)"
+   ]
+  },
+  {
+   "title": "Matrix Addition: Annual Trust Fund Interest",
+   "why": [
+    "verify: no verdict"
+   ]
+  },
+  {
+   "title": "Matrix Multiplication: Dimensional Compatibility",
+   "why": [
+    "verify: no verdict"
+   ]
+  },
+  {
+   "title": "Matrix as a Rectangular Data Array",
+   "why": [
+    "verify: no verdict"
+   ]
+  },
+  {
+   "title": "Constructing Matrices using Element Formulae",
+   "why": [
+    "verify: no verdict"
+   ]
+  },
+  {
+   "title": "Double Transpose Property: (A')' = A",
+   "why": [
+    "core: modifier glyph 'ᵀ' outside the whitelist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "core 135 words",
+  "core 135 words (90-120)",
+  "figure shows 80 ('80') - not in the card's text",
+  "figure shows 60 ('60') - not in the card's text",
+  "figure shows 75 ('75') - not in the card's text",
+  "figure shows 65 ('65') - not in the card's text"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 10,
+  "agreed": 6,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 4,
+  "unverified": 4,
+  "items": [
+   {
+    "title": "Matrix Addition: Annual Trust Fund Interest",
+    "verdict": "no verdict after two tries: dropped"
+   },
+   {
+    "title": "Matrix Multiplication: Dimensional Compatibility",
+    "verdict": "no verdict after two tries: dropped"
+   },
+   {
+    "title": "Matrix as a Rectangular Data Array",
+    "verdict": "no verdict after two tries: dropped"
+   },
+   {
+    "title": "Constructing Matrices using Element Formulae",
+    "verdict": "no verdict after two tries: dropped"
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 2
+ },
+ "dupes": [
+  "Sum Property of Transpose: (A + B)' = A' + B'",
+  "Reversal Law for Transpose: (AB)' = B'A'",
+  "Matrix Multiplication: (i, k)th element of AB",
+  "Associative Law of Matrix Multiplication: (AB)C = A(BC)"
+ ],
+ "retagged": [],
+ "latex_dropped": 1,
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Transpose of a 2×3 Matrix: Example 20",
+   "key": "kit/b84a4f803601b933.webp",
+   "pass": false,
+   "why": "Diagram shows a 2x2 determinant area instead of 2x3 matrix transpose.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 1,
+  "template_planned": 0,
+  "first_pass_ok": 0,
+  "rate": 0.0,
+  "photo_planned": 0,
+  "concept_planned": 1
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 1,
+ "import": {
+  "checked": 1,
+  "imported": 1,
+  "added": 1,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-math12-m-v3-124",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-matrices",
+   "subtopic_id": "jee-math-12-matrices-s04",
+   "title": "Transpose of a 2×3 Matrix: Example 20",
+   "gist": "Transposing a 2×3 matrix results in a 3×2 matrix where each row of the original becomes a column.",
+   "core": "In Example 20, matrix A is defined as a 2×3 matrix with row 1 as [3, 3, 2] and row 2 as [4, 2, 0]. When we find the transpose A', the three elements of the first row become the first column, and the three elements of the second row become the second column. The resulting matrix A' is of order 3×2. Specifically, the entry a₁₂ (3) in A becomes a'_21 in A'. This transformation demonstrates how the dimensions (m, n) swap to (n, m). This property allows for the verification of scalar multiplication laws, like (kA)' = kA', where k is a constant.",
+   "formula": "A = [a_{ij}]_{m \\times n} \\implies A' = [a_{ji}]_{n \\times m}",
+   "example": "For A = [[3, 3, 2], [4, 2, 0]], the first row [3, 3, 2] becomes the first column of A'. The second row [4, 2, 0] becomes the second column. So, A' = [[3, 4], [3, 2], [2, 0]].\nCheck: A is 2x3, A' is 3x2.",
+   "shortcut": "Write the horizontal rows of the original matrix as vertical columns to quickly find the transpose.",
+   "insight": "The entries a₁₁ and a₂₂ (3 and 2 here) keep their row and column positions in the transpose; every other off-position entry swaps with its mirror across the diagonal.",
+   "trap": "Forgetting to change the order of the matrix; a 2×3 matrix must become a 3×2 matrix after one transpose.",
+   "ncert": "NCERT Mathematics XII, 3.5 Transpose of a Matrix",
+   "figure": {
+    "key": "kit/b4a20c48308766f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Transpose of a 2×3 Matrix: Example 20",
+      "A = [aij]m × n ⇒ A' = [aji]n × m"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-math12-m-v3-124": {
+   "family": "flow",
+   "steps": [
+    "Transpose of a 2×3 Matrix: Example 20",
+    "A = [aij]m × n ⇒ A' = [aji]n × m"
+   ]
+  }
+ }
+}

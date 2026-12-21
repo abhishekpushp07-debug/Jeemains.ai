@@ -1,0 +1,6736 @@
+{
+ "at": "2026-12-21T13:06:15.652597+00:00",
+ "chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-11-some-basic-concepts-of-chemistry",
+  "skipped_by_model": 0,
+  "traps": 5,
+  "traps_verified": 6,
+  "traps_unresolved": 7,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "For gases at same T, P [teaches] (pro): Sentence fragment giving only a condition",
+   "No need for molar mass! [teaches] (pro): Just a method tip",
+   "Ionic: use formula mass [this_anchor] (pro): Applies to formula mass vs molecular mass",
+   "Formula: n × empirical [this_anchor] (pro): Relates to molecular and empirical formulas",
+   "Sum of mole fractions = 1 [this_anchor] (pro): Relates to mole fraction, not molarity/molality",
+   "2H₂ + O₂ → 2H₂O(g) [teaches] (pro): Just a chemical equation without volume context",
+   "K = °C + 273.15 [this_anchor] (pro): Has its own dedicated formula anchor",
+   "No physical prototype [correct/this_anchor/teaches] (pro): True of the kilogram, not the Planck constant",
+   "m = d × V [teaches] (pro): Pure algebraic rearrangement of the anchor",
+   "Dilution: M₁V₁ = M₂V₂ [this_anchor] (pro): Dilution equation is better placed under its own specific anchor.",
+   "Changes with temperature [this_anchor] (pro): Temperature dependence is covered under its specific anchor."
+  ],
+  "lint_examples": [
+   "CO : CO₂ = 1 : 2 O: ascii_subscript",
+   "0.0052 has 2 s.f.: abbrev",
+   "2.500 has 4 s.f.: abbrev",
+   "×/÷: keep fewest s.f.: abbrev",
+   "0.02000 g: 4 s.f.: abbrev",
+   "Inhibits tumor growth: label_tile",
+   "Used for AIDS patients: label_tile",
+   "Halts viral DNA synthesis: label_tile",
+   "Definite shape and volume: label_tile",
+   "Highly organized pattern: label_tile",
+   "Generally incom­pressible: label_tile",
+   "Expands to fill container: label_tile",
+   "Acidity and basicity: label_tile",
+   "Seven base units: label_tile",
+   "Uses decimal prefixes: label_tile",
+   "Temper­ature dependent: label_tile",
+   "Intensive physical property: label_tile",
+   "SI unit: kg/m³: ascii_subscript",
+   "ANCHOR °F = 9/5(°C) + 32: worked_calc",
+   "Divide digit terms: label_tile",
+   "Subtract exponents: label_tile",
+   "Shift decimal of smaller n: label_tile",
+   "Limits result precision: label_tile",
+   "Show decimal position: label_tile",
+   "Round to few decimals: label_tile",
+   "Established by Lavoisier: label_tile",
+   "Basis for balancing eqns: label_tile",
+   "Invalid for nuclear physics: label_tile",
+   "Fixed mass ratio: label_tile",
+   "Independent of source: label_tile",
+   "Assume ideal gas behavior: label_tile",
+   "Smallest unit of identity: label_tile",
+   "Fails for isotopes: label_tile",
+   "Fixed whole number ratios: label_tile",
+   "Also called a Dalton (Da): label_tile",
+   "Weighted abundance average: label_tile",
+   "Closest to main isotope: label_tile",
+   "Based on empirical formula: label_tile",
+   "Independent of identity: label_tile",
+   "Molar Mass = 2 × V.D.: abbrev",
+   "Example: HO and n=2 → H₂O₂: ascii_subscript",
+   "Yields smallest product: label_tile",
+   "Based on limiting reagent: label_tile",
+   "Reaction stops at depletion: label_tile",
+   "Temper­ature-independent: label_tile",
+   "XA = nA / (nA + nB): ascii_subscript",
+   "Dimen­sionless quantity: label_tile",
+   "Temper­ature-independent: label_tile",
+   "Used in Dalton's Law: label_tile",
+   "Binary: XB = 1 − XA: ascii_subscript",
+   "Verifies calculations: label_tile",
+   "Volume expands with Heat: label_tile",
+   "M and V inversely proportional: label_tile",
+   "Mass-based unit: label_tile",
+   "Temper­ature-independent: label_tile",
+   "Used for Colligative Props: label_tile",
+   "Assumes Ideal Behavior: label_tile",
+   "Caused by side reactions: label_tile"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 5,
+   "fact_abbrev": 5,
+   "fact_label_tile": 47,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "tile_fit": 3,
+   "under_2_after_lint": 13,
+   "quote_not_verbatim": 6,
+   "number_not_in_source": 1,
+   "under_2_after_gates": 3,
+   "verifier_teaches": 5,
+   "under_2_after_verify": 4,
+   "verifier_this_anchor": 7,
+   "verifier_correct": 1,
+   "ambiguous_across_anchors": 3,
+   "under_2_after_ambiguity": 3
+  },
+  "trap_sources": {
+   "card": 3,
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-chem11-sbc-v3-015",
+    "fact": "No physical prototype",
+    "quote": "the kilogram can be derived precisely without a physical prototype.",
+    "why": "True of the kilogram, not the Planck constant",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 23,
+   "canon": 0
+  },
+  "facts_checked": 146,
+  "escalated": 146,
+  "escalate_why": {
+   "all_pro": 146
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 135,
+  "struct_sets": 1,
+  "writer_cards": 72,
+  "writer_skips": [],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem11-sbc-v3-057",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-057",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-057",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-02",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-02",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-02",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-02",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-03",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-03",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-03",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-03",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-05",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-05",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-05",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-06",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-06",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-07",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-07",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-07",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-07",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-09",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-09",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-10",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-10",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-10",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-10",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-004",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-008",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-008",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-009",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-009",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-009",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-010",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-010",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-011",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-011",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-012",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-012",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-015",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-017",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-019",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-019",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-019",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-020",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-020",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-020",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-024",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-024",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-025",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-025",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-026",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-033",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-036",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-036",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-045",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-047",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-048",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-053",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-054",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-056",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-056",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-058",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-059",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-059",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-061",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-064",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-064",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-064",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-066",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-sbc-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 11,
+  "live_cards": 77,
+  "pilot_cards": 0,
+  "eligible": 73,
+  "skipped": 4,
+  "skip_reasons": {
+   "worked_example": 4
+  },
+  "drafted_sets": 56,
+  "traps_proposed": 7,
+  "qa": 2,
+  "accepted_sets": 49,
+  "spent": 0.4955,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem11-sbc-02",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Atomic mass unit (u)",
+    "level": 15,
+    "why": "Defines the standard scale for weighing atoms and molecules."
+   },
+   "level": 15,
+   "level_reason": "Introductory concept in Class 11 Chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-02.f1",
+     "text": "1 u = 1/12 mass of ¹²C",
+     "peek": "One atomic mass unit (u) is defined as exactly 1/12th of the mass of one carbon-12 atom",
+     "level": 15,
+     "level_reason": "Fundamental definition in stoichiometry",
+     "type": "condition",
+     "source_quote": "One atomic mass unit (u) is 1/12 of the mass of one carbon-12 atom.",
+     "source_card_id": "wc-chem11-sbc-02",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-02.f2",
+     "text": "1 u = 1.66056 × 10⁻²⁴ g",
+     "peek": "The value of one atomic mass unit in grams is approximately 1.66056 × 10⁻²⁴ g",
+     "level": 20,
+     "level_reason": "Numerical conversion factor",
+     "type": "value",
+     "source_quote": "One atomic mass unit is exactly 1/12th the mass of a single Carbon-12 atom, equaling 1.66056 × 10⁻²⁴ g.",
+     "source_card_id": "wc-chem11-sbc-02",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the exact conversion factor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-02.f3",
+     "text": "H mass ≈ 1.008 u",
+     "peek": "The atomic mass of Hydrogen is approximately 1.008 atomic mass units",
+     "level": 25,
+     "level_reason": "Standard example used in NCERT",
+     "type": "example",
+     "source_quote": "Calculate H mass in u: Mass(H) = 1.6736 × 10⁻²⁴ g. Divide by 1 u value: (1.6736 × 10⁻²⁴) / (1.66056 × 10⁻²⁴) = 1.0078 u ≈ 1.008 u.",
+     "source_card_id": "wc-chem11-sbc-02",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a useful standard example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-02"
+   ],
+   "source_quotes": [
+    "One atomic mass unit (u) is 1/12 of the mass of one carbon-12 atom.",
+    "One atomic mass unit is exactly 1/12th the mass of a single Carbon-12 atom, equaling 1.66056 × 10⁻²⁴ g.",
+    "Calculate H mass in u: Mass(H) = 1.6736 × 10⁻²⁴ g. Divide by 1 u value: (1.6736 × 10⁻²⁴) / (1.66056 × 10⁻²⁴) = 1.0078 u ≈ 1.008 u."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the standard scale for weighing atoms and molecules."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-03",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Mass per cent",
+    "level": 20,
+    "why": "Calculates the elemental composition by weight in a compound."
+   },
+   "level": 20,
+   "level_reason": "Standard stoichiometry tool",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-03.f1",
+     "text": "H₂O: Mass % H = 11.18%",
+     "peek": "In water (H₂O), the mass percentage of hydrogen is approximately 11.18%",
+     "level": 20,
+     "level_reason": "Basic calculation example",
+     "type": "example",
+     "source_quote": "Mass % H = (2.016 / 18.02) × 100 = 11.18%.",
+     "source_card_id": "wc-chem11-sbc-03",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates with a standard example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-03.f2",
+     "text": "H₂O: Mass % O = 88.79%",
+     "peek": "In water (H₂O), the mass percentage of oxygen is approximately 88.79%",
+     "level": 20,
+     "level_reason": "Complementary mass percentage",
+     "type": "example",
+     "source_quote": "Mass % O = (16.00 / 18.02) × 100 = 88.79%.",
+     "source_card_id": "wc-chem11-sbc-03",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates with a standard example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-03.f3",
+     "text": "Ethanol C: 52.14%",
+     "peek": "In ethanol (C₂H₅OH), carbon has a mass per cent of 52.14% based on its molar mass",
+     "level": 30,
+     "level_reason": "Complex organic molecule example",
+     "type": "value",
+     "source_quote": "In ethanol (C₂H₅OH), carbon has a mass per cent of 52.14% based on its molar mass of 46.068 g.",
+     "source_card_id": "wc-chem11-sbc-03",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a specific example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-03"
+   ],
+   "source_quotes": [
+    "Mass % H = (2.016 / 18.02) × 100 = 11.18%.",
+    "Mass % O = (16.00 / 18.02) × 100 = 88.79%.",
+    "In ethanol (C₂H₅OH), carbon has a mass per cent of 52.14% based on its molar mass of 46.068 g."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the elemental composition by weight in a compound."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-05",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Molarity vs Molality",
+    "level": 40,
+    "why": "Different ways to measure concentration based on volume or mass."
+   },
+   "level": 40,
+   "level_reason": "Requires distinguishing between solvent/solution and mass/volume",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-05.f1",
+     "text": "m is temperature stable",
+     "peek": "Molality does not change with temperature because mass is constant with temperature",
+     "level": 55,
+     "level_reason": "Key conceptual difference for competitive exams",
+     "type": "consequence",
+     "source_quote": "Molality does not change with temperature (it is mass-based); molarity does, because volume changes.",
+     "source_card_id": "wc-chem11-sbc-05",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights a key practical difference"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-05.f2",
+     "text": "Dilute aq: M ≈ m",
+     "peek": "For very dilute aqueous solutions, the values of molarity and molality are nearly equal",
+     "level": 60,
+     "level_reason": "Special case for aqueous solutions",
+     "type": "condition",
+     "source_quote": "For a dilute aqueous solution the molarity and molality are nearly equal.",
+     "source_card_id": "wc-chem11-sbc-05",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States an important approximation"
+     }
+    }
+   ],
+   "lookalike_key": "conc_units",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-05"
+   ],
+   "source_quotes": [
+    "Molality does not change with temperature (it is mass-based); molarity does, because volume changes.",
+    "For a dilute aqueous solution the molarity and molality are nearly equal."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Different ways to measure concentration based on volume or mass."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-06",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Multiple Proportions",
+    "level": 30,
+    "why": "Explains how elements combine in simple ratios across different compounds."
+   },
+   "level": 30,
+   "level_reason": "Fundamental law of chemical combination",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-06.f1",
+     "text": "Ratio must be simple whole",
+     "peek": "The different masses of one element that combine with a fixed mass of another are in simple whole-number ratios",
+     "level": 30,
+     "level_reason": "Core law statement",
+     "type": "consequence",
+     "source_quote": "the masses of one that combine with a fixed mass of the other are in a simple whole-number ratio.",
+     "source_card_id": "wc-chem11-sbc-06",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the core principle of the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-06.f2",
+     "text": "H₂O : H₂O₂ = 1 : 2 O",
+     "peek": "Comparing water and hydrogen peroxide, the masses of oxygen that react with 2g of hydrogen are 16g and 32g",
+     "level": 35,
+     "level_reason": "Standard hydrogen-oxygen example",
+     "type": "example",
+     "source_quote": "In H₂O, 2 g H reacts with 16 g O. In H₂O₂, 2 g H reacts with 32 g O.",
+     "source_card_id": "wc-chem11-sbc-06",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a classic example"
+     }
+    }
+   ],
+   "lookalike_key": "chem_laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-06"
+   ],
+   "source_quotes": [
+    "the masses of one that combine with a fixed mass of the other are in a simple whole-number ratio.",
+    "In H₂O, 2 g H reacts with 16 g O. In H₂O₂, 2 g H reacts with 32 g O."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how elements combine in simple ratios across different compounds."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-07",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Gay-Lus­sac's Law",
+    "level": 30,
+    "why": "Describes volume relationships in gaseous reactions."
+   },
+   "level": 30,
+   "level_reason": "Essential gas-phase stoichiometry law",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-07.f1",
+     "text": "Needs constant T and P",
+     "peek": "Gases combine or form in simple whole-number ratios by volume only at the same temperature and pressure",
+     "level": 25,
+     "level_reason": "Crucial physical constraints",
+     "type": "condition",
+     "source_quote": "gases combine or form in simple whole-number ratios by volume, at the same temperature and pressure.",
+     "source_card_id": "wc-chem11-sbc-07",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-07.f2",
+     "text": "Applies to gases only",
+     "peek": "The volume ratio law applies only to reactants and products in the gaseous state, not liquids or solids",
+     "level": 45,
+     "level_reason": "Prevents trap of applying it to all phases",
+     "type": "condition",
+     "source_quote": "Only the reactants and products in the gaseous state follow this law.",
+     "source_card_id": "wc-chem11-sbc-07",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the scope of the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-07.f3",
+     "text": "Volume ratio = mole ratio",
+     "peek": "For gases at constant T and P, the ratio of volumes is equal to the ratio of moles in the balanced equation",
+     "level": 50,
+     "level_reason": "Integration with stoichiometry",
+     "type": "consequence",
+     "source_quote": "For gases at the same T and P, the volume ratio equals the mole ratio of the balanced equation.",
+     "source_card_id": "wc-chem11-sbc-07",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects volume to stoichiometry"
+     }
+    }
+   ],
+   "lookalike_key": "gas_laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-07"
+   ],
+   "source_quotes": [
+    "gases combine or form in simple whole-number ratios by volume, at the same temperature and pressure.",
+    "Only the reactants and products in the gaseous state follow this law.",
+    "For gases at the same T and P, the volume ratio equals the mole ratio of the balanced equation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes volume relationships in gaseous reactions."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-09",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Precision & Accuracy",
+    "level": 25,
+    "why": "Distinguishes between repeatability and truth in measurements."
+   },
+   "level": 25,
+   "level_reason": "Conceptual foundation of experimental chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-09.f1",
+     "text": "Precise: values are close",
+     "peek": "Precision refers to the closeness of various measurements for the same quantity to each other",
+     "level": 15,
+     "level_reason": "Basic definition",
+     "type": "other",
+     "source_quote": "Precision is how close repeated measurements are to each other.",
+     "source_card_id": "wc-chem11-sbc-09",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines precision clearly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-09.f2",
+     "text": "Accurate: close to true",
+     "peek": "Accuracy is the agreement of a particular value to the true value of the result",
+     "level": 15,
+     "level_reason": "Basic definition",
+     "type": "other",
+     "source_quote": "Accuracy is how close they are to the true value.",
+     "source_card_id": "wc-chem11-sbc-09",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines accuracy clearly"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-09"
+   ],
+   "source_quotes": [
+    "Precision is how close repeated measurements are to each other.",
+    "Accuracy is how close they are to the true value."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes between repeatability and truth in measurements."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-10",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Temper­ature scales",
+    "level": 20,
+    "why": "Converts between Celsius, Fahrenheit, and the SI unit Kelvin."
+   },
+   "level": 20,
+   "level_reason": "Universal measurement conversion",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-10.f1",
+     "text": "°F = (9/5)°C + 32",
+     "peek": "The conversion between Fahrenheit and Celsius scales follows the 9/5 ratio and 32 offset",
+     "level": 20,
+     "level_reason": "Standard non-SI conversion",
+     "type": "value",
+     "source_quote": "°F = (9/5)°C + 32",
+     "source_card_id": "wc-chem11-sbc-10",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the conversion formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-10.f2",
+     "text": "Kelvin is never negative",
+     "peek": "The Kelvin scale starts at absolute zero and contains no negative temperature values",
+     "level": 30,
+     "level_reason": "Thermodynamic absolute scale",
+     "type": "condition",
+     "source_quote": "Temperatures below 0 °C are negative in Celsius but never negative in kelvin.",
+     "source_card_id": "wc-chem11-sbc-10",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a key property of the absolute scale"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-10.f3",
+     "text": "−40 is same in °C and °F",
+     "peek": "The temperature of -40 is the unique point where the Celsius and Fahrenheit scales intersect",
+     "level": 55,
+     "level_reason": "Common competitive exam trivia",
+     "type": "value",
+     "source_quote": "−40 is the same reading on the Celsius and Fahrenheit scales.",
+     "source_card_id": "wc-chem11-sbc-10",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a notable intersection point"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-10"
+   ],
+   "source_quotes": [
+    "°F = (9/5)°C + 32",
+    "Temperatures below 0 °C are negative in Celsius but never negative in kelvin.",
+    "−40 is the same reading on the Celsius and Fahrenheit scales."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts between Celsius, Fahrenheit, and the SI unit Kelvin."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-001",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Cancer Drugs",
+    "level": 35,
+    "why": "Specific chemical compounds used in chemotherapy."
+   },
+   "level": 35,
+   "level_reason": "General knowledge in NCERT Chapter 1",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-001.f1",
+     "text": "Cisplatin is Pt-based",
+     "peek": "Cisplatin is a chemotherapy drug that is a coordination compound centered on Platinum",
+     "level": 40,
+     "level_reason": "Application of chemistry in medicine",
+     "type": "other",
+     "source_quote": "Cisplatin, a platinum-based coordination compound,",
+     "source_card_id": "wc-chem11-sbc-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the chemical nature of the drug"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-001.f2",
+     "text": "Taxol is from yew tree",
+     "peek": "Taxol is a complex medicinal terpene originally isolated from the Pacific yew tree",
+     "level": 40,
+     "level_reason": "Natural source of drugs",
+     "type": "site",
+     "source_quote": "Taxol, a complex terpene originally found in the Pacific yew tree,",
+     "source_card_id": "wc-chem11-sbc-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the origin of the drug"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-001"
+   ],
+   "source_quotes": [
+    "Cisplatin, a platinum-based coordination compound,",
+    "Taxol, a complex terpene originally found in the Pacific yew tree,"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Specific chemical compounds used in chemotherapy."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-003",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Green Refrigerants",
+    "level": 45,
+    "why": "Development of substances that protect the ozone layer."
+   },
+   "level": 45,
+   "level_reason": "Environmental chemistry application",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-003.f1",
+     "text": "Cl radicals destroy O₃",
+     "peek": "Chlorine radicals released from CFCs act as catalysts in the destruction of stratospheric ozone",
+     "level": 55,
+     "level_reason": "Reaction mechanism detail",
+     "type": "cause",
+     "source_quote": "The chemical mechanism involves the release of chlorine radicals that catalytically destroy O₃ molecules.",
+     "source_card_id": "wc-chem11-sbc-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the mechanism of ozone depletion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-003.f2",
+     "text": "HFCs: no Cl atoms",
+     "peek": "Hydrofluorocarbons are safer for the ozone layer because they do not contain chlorine atoms",
+     "level": 40,
+     "level_reason": "Structural advantage",
+     "type": "other",
+     "source_quote": "Hydrofluorocarbons (HFCs), which lack the ozone-destroying chlorine atoms.",
+     "source_card_id": "wc-chem11-sbc-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why HFCs are safer for ozone"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-003.f3",
+     "text": "HFCs can be GHGs",
+     "peek": "While HFCs don't deplete ozone, they can still act as potent greenhouse gases contributing to global warming",
+     "level": 75,
+     "level_reason": "Environmental tradeoff awareness",
+     "type": "consequence",
+     "source_quote": "While these new alternatives save the ozone layer, some still contribute to the greenhouse effect,",
+     "source_card_id": "wc-chem11-sbc-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights a secondary environmental issue"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-003"
+   ],
+   "source_quotes": [
+    "The chemical mechanism involves the release of chlorine radicals that catalytically destroy O₃ molecules.",
+    "Hydrofluorocarbons (HFCs), which lack the ozone-destroying chlorine atoms.",
+    "While these new alternatives save the ozone layer, some still contribute to the greenhouse effect,"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Development of substances that protect the ozone layer."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-004",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Matter",
+    "level": 10,
+    "why": "The basic building block of all physical substances."
+   },
+   "level": 10,
+   "level_reason": "Opening concept of Class 11",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-004.f1",
+     "text": "Has mass and volume",
+     "peek": "Matter is anything that has a measurable mass and occupies a specific space or volume",
+     "level": 5,
+     "level_reason": "Simplest definition",
+     "type": "condition",
+     "source_quote": "Matter is defined as anything that possesses mass and occupies space.",
+     "source_card_id": "wc-chem11-sbc-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the fundamental definition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-004.f2",
+     "text": "Light is NOT matter",
+     "peek": "Non-physical entities like light and heat are not matter because they lack mass and volume",
+     "level": 25,
+     "level_reason": "Distinction from energy",
+     "type": "example",
+     "source_quote": "non-physical entities like light, heat, or emotions do not qualify as matter",
+     "source_card_id": "wc-chem11-sbc-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a clear counter-example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-004.f3",
+     "text": "Air is matter",
+     "peek": "Even invisible substances like air are matter because they have mass and volume",
+     "level": 15,
+     "level_reason": "Common counter-intuitive example",
+     "type": "example",
+     "source_quote": "Even invisible air is matter; we feel its mass as atmospheric pressure",
+     "source_card_id": "wc-chem11-sbc-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies a common misconception"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-004"
+   ],
+   "source_quotes": [
+    "Matter is defined as anything that possesses mass and occupies space.",
+    "non-physical entities like light, heat, or emotions do not qualify as matter",
+    "Even invisible air is matter; we feel its mass as atmospheric pressure"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The basic building block of all physical substances."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-006",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Liquid state",
+    "level": 10,
+    "why": "Describes fluids with constant volume, essential for understanding solution chemistry."
+   },
+   "level": 10,
+   "level_reason": "Core state of matter definition.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-006.f1",
+     "text": "Definite volume: fluid shape",
+     "peek": "Liquids have definite volume but take the shape of their container.",
+     "level": 10,
+     "level_reason": "Basic property of the liquid state.",
+     "type": "consequence",
+     "source_quote": "Liquids have definite volume but take the shape of their container.",
+     "source_card_id": "wc-chem11-sbc-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the macroscopic properties"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-006.f2",
+     "text": "Particles can slide past",
+     "peek": "Particles possess enough kinetic energy to move around and slide past one another.",
+     "level": 25,
+     "level_reason": "Microscopic explanation for fluidity.",
+     "type": "cause",
+     "source_quote": "They possess enough kinetic energy to move around and slide past one another.",
+     "source_card_id": "wc-chem11-sbc-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the microscopic behavior"
+     }
+    }
+   ],
+   "lookalike_key": "states-of-matter",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-006"
+   ],
+   "source_quotes": [
+    "Liquids have definite volume but take the shape of their container.",
+    "They possess enough kinetic energy to move around and slide past one another."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes fluids with constant volume, essential for understanding solution chemistry."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-007",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Gaseous state",
+    "level": 10,
+    "why": "Defines highly mobile matter where particles occupy all available volume."
+   },
+   "level": 10,
+   "level_reason": "Core state of matter definition.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-007.f1",
+     "text": "No definite shape or volume",
+     "peek": "Gases possess neither a fixed shape nor a definite volume.",
+     "level": 10,
+     "level_reason": "Essential macroscopic property of gases.",
+     "type": "consequence",
+     "source_quote": "gases possess neither a fixed shape nor a definite volume.",
+     "source_card_id": "wc-chem11-sbc-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the macroscopic properties"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-007.f2",
+     "text": "Forces are negligible",
+     "peek": "Attractive forces between gas particles are negligible.",
+     "level": 30,
+     "level_reason": "Microscopic detail leading to Ideal Gas assumptions.",
+     "type": "condition",
+     "source_quote": "The attractive forces between them are negligible, allowing for rapid, random motion in all directions.",
+     "source_card_id": "wc-chem11-sbc-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the microscopic behavior"
+     }
+    }
+   ],
+   "lookalike_key": "states-of-matter",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-007"
+   ],
+   "source_quotes": [
+    "gases possess neither a fixed shape nor a definite volume.",
+    "The attractive forces between them are negligible, allowing for rapid, random motion in all directions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines highly mobile matter where particles occupy all available volume."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-008",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mixtures",
+    "level": 15,
+    "why": "Differentiates physically combined substances from chemically bonded ones."
+   },
+   "level": 15,
+   "level_reason": "Introductory classification of matter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-008.f1",
+     "text": "Separable: physical methods",
+     "peek": "Components of any mixture can be separated using physical techniques like filtration or distillation.",
+     "level": 20,
+     "level_reason": "Defines mixtures vs compounds.",
+     "type": "consequence",
+     "source_quote": "components of any mixture can be separated using physical techniques like filtration, distillation, or crystallization.",
+     "source_card_id": "wc-chem11-sbc-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a key property of mixtures"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-008.f2",
+     "text": "Homo­geneous: single phase",
+     "peek": "Homogeneous mixtures result in a single phase where no boundaries are visible.",
+     "level": 25,
+     "level_reason": "Specific terminology for uniform mixtures.",
+     "type": "other",
+     "source_quote": "resulting in a single phase where no boundaries are visible.",
+     "source_card_id": "wc-chem11-sbc-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines homogeneous mixtures"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-008.f3",
+     "text": "Hetero­geneous: non-uniform",
+     "peek": "A heterogeneous mixture has non-uniform composition with distinct boundaries.",
+     "level": 25,
+     "level_reason": "Specific terminology for non-uniform mixtures.",
+     "type": "other",
+     "source_quote": "a heterogeneous mixture has a non-uniform composition, often with distinct, visible boundaries between components.",
+     "source_card_id": "wc-chem11-sbc-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines heterogeneous mixtures"
+     }
+    }
+   ],
+   "lookalike_key": "matter-classification",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-008"
+   ],
+   "source_quotes": [
+    "components of any mixture can be separated using physical techniques like filtration, distillation, or crystallization.",
+    "resulting in a single phase where no boundaries are visible.",
+    "a heterogeneous mixture has a non-uniform composition, often with distinct, visible boundaries between components."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Differentiates physically combined substances from chemically bonded ones."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-009",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Pure substances",
+    "level": 15,
+    "why": "Ensures students distinguish elements and compounds from mixtures."
+   },
+   "level": 15,
+   "level_reason": "Fundamental classification of matter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-009.f1",
+     "text": "Element: one atom type",
+     "peek": "An element contains only one type of atom, existing as atoms or molecules.",
+     "level": 15,
+     "level_reason": "Definition of an element.",
+     "type": "other",
+     "source_quote": "An element is the simplest form, containing only one type of atom, which may exist as single atoms (like Cu, Na) or molecules (like H₂, O₂).",
+     "source_card_id": "wc-chem11-sbc-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines an element"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-009.f2",
+     "text": "Compound: fixed ratio",
+     "peek": "Compounds are formed when atoms combine chemically in a fixed, definite numerical ratio.",
+     "level": 20,
+     "level_reason": "Law of definite proportions basis.",
+     "type": "condition",
+     "source_quote": "Compounds are formed when atoms of different elements combine chemically in a fixed, definite numerical ratio.",
+     "source_card_id": "wc-chem11-sbc-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines a compound"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-009.f3",
+     "text": "Properties: entirely different",
+     "peek": "The properties of a compound are entirely different from its constituent elements.",
+     "level": 30,
+     "level_reason": "Distinguishes compounds from simple mixtures where properties persist.",
+     "type": "consequence",
+     "source_quote": "The properties of a compound are entirely different from its constituent elements.",
+     "source_card_id": "wc-chem11-sbc-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a key characteristic of compounds"
+     }
+    }
+   ],
+   "lookalike_key": "matter-classification",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-009"
+   ],
+   "source_quotes": [
+    "An element is the simplest form, containing only one type of atom, which may exist as single atoms (like Cu, Na) or molecules (like H₂, O₂).",
+    "Compounds are formed when atoms of different elements combine chemically in a fixed, definite numerical ratio.",
+    "The properties of a compound are entirely different from its constituent elements."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures students distinguish elements and compounds from mixtures."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-010",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Physical properties",
+    "level": 15,
+    "why": "Used to identify substances without changing their chemical nature."
+   },
+   "level": 15,
+   "level_reason": "Basic definitions in chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-010.f1",
+     "text": "No identity change",
+     "peek": "Measured characteristics that do not alter the chemical identity or composition.",
+     "level": 10,
+     "level_reason": "Core definition.",
+     "type": "condition",
+     "source_quote": "Measured characteristics that do not alter the chemical identity or composition of a substance.",
+     "source_card_id": "wc-chem11-sbc-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines physical properties"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-010.f2",
+     "text": "Examples: color and density",
+     "peek": "Common examples include color, smell, melting point, boiling point, and density.",
+     "level": 15,
+     "level_reason": "Familiarity with physical traits.",
+     "type": "example",
+     "source_quote": "Common examples include color, smell, melting point, boiling point, and density.",
+     "source_card_id": "wc-chem11-sbc-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides standard examples"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-010.f3",
+     "text": "Boiling is physical",
+     "peek": "Boiling or freezing are physical processes because the identity of the molecule is preserved.",
+     "level": 25,
+     "level_reason": "Common trap: phase changes are not chemical changes.",
+     "type": "example",
+     "source_quote": "Boiling or freezing are physical processes because the identity of the molecule is preserved.",
+     "source_card_id": "wc-chem11-sbc-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that phase changes are physical"
+     }
+    }
+   ],
+   "lookalike_key": "prop-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-010"
+   ],
+   "source_quotes": [
+    "Measured characteristics that do not alter the chemical identity or composition of a substance.",
+    "Common examples include color, smell, melting point, boiling point, and density.",
+    "Boiling or freezing are physical processes because the identity of the molecule is preserved."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Used to identify substances without changing their chemical nature."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-011",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Chemical properties",
+    "level": 20,
+    "why": "Determines how substances react to form new products."
+   },
+   "level": 20,
+   "level_reason": "Basic definitions in chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-011.f1",
+     "text": "Original identity is lost",
+     "peek": "To observe these, the original identity must be lost through a chemical reaction.",
+     "level": 15,
+     "level_reason": "Key requirement for a chemical property.",
+     "type": "condition",
+     "source_quote": "To observe these, the original identity must be lost through a chemical reaction.",
+     "source_card_id": "wc-chem11-sbc-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-011.f2",
+     "text": "Dictated by e⁻ structure",
+     "peek": "These properties are dictated by the electronic structure of the atoms.",
+     "level": 40,
+     "level_reason": "Connects properties to atomic theory.",
+     "type": "cause",
+     "source_quote": "These properties are dictated by the electronic structure of the atoms and the nature of chemical bonds.",
+     "source_card_id": "wc-chem11-sbc-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "prop-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-011"
+   ],
+   "source_quotes": [
+    "To observe these, the original identity must be lost through a chemical reaction.",
+    "These properties are dictated by the electronic structure of the atoms and the nature of chemical bonds."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines how substances react to form new products."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-012",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Quantitative meas­urement",
+    "level": 10,
+    "why": "Ensures scientific data is precise and universally understood."
+   },
+   "level": 10,
+   "level_reason": "Foundation of all lab work.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-012.f1",
+     "text": "Needs magnitude and unit",
+     "peek": "Every quantitative observation is represented by a magnitude and a unit.",
+     "level": 10,
+     "level_reason": "Fundamental rule of scientific measurement.",
+     "type": "condition",
+     "source_quote": "Every quantitative observation is represented by a magnitude (number) and a standard of comparison (unit).",
+     "source_card_id": "wc-chem11-sbc-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-012.f2",
+     "text": "Units are algebraic variables",
+     "peek": "When performing calculations, units must be treated like algebraic variables.",
+     "level": 30,
+     "level_reason": "Crucial technique for dimensional analysis.",
+     "type": "other",
+     "source_quote": "When performing calculations, units must be treated like algebraic variables (unit analysis).",
+     "source_card_id": "wc-chem11-sbc-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-012"
+   ],
+   "source_quotes": [
+    "Every quantitative observation is represented by a magnitude (number) and a standard of comparison (unit).",
+    "When performing calculations, units must be treated like algebraic variables (unit analysis)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures scientific data is precise and universally understood."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-014",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "W = mg",
+    "level": 20,
+    "why": "Distinguishes between constant matter (mass) and variable gravitational force (weight)."
+   },
+   "level": 20,
+   "level_reason": "Standard physics/chemistry concept for measurement.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-014.f1",
+     "text": "Mass is constant",
+     "peek": "Mass is an intrinsic property that remains constant regardless of location.",
+     "level": 15,
+     "level_reason": "Definition of mass as an intrinsic property.",
+     "type": "condition",
+     "source_quote": "It remains constant regardless of the object's location in the universe.",
+     "source_card_id": "wc-chem11-sbc-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-014.f2",
+     "text": "SI unit of mass: kg",
+     "peek": "The SI unit of mass is the kilogram (kg).",
+     "level": 10,
+     "level_reason": "Basic SI unit identification.",
+     "type": "unit",
+     "source_quote": "the SI unit of mass is the kilogram (kg)",
+     "source_card_id": "wc-chem11-sbc-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "mass-weight",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-014"
+   ],
+   "source_quotes": [
+    "It remains constant regardless of the object's location in the universe.",
+    "the SI unit of mass is the kilogram (kg)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes between constant matter (mass) and variable gravitational force (weight)."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-016",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Volume conversion",
+    "level": 25,
+    "why": "Critical for stoichiometry and titration calculations involving different unit systems."
+   },
+   "level": 25,
+   "level_reason": "Essential math for chemistry problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-016.f1",
+     "text": "1 L = 1 dm³",
+     "peek": "A crucial non-SI unit is the Litre, which equals 1 cubic decimeter.",
+     "level": 25,
+     "level_reason": "Core conversion for solution chemistry.",
+     "type": "value",
+     "source_quote": "1 Litre is exactly 1 dm³.",
+     "source_card_id": "wc-chem11-sbc-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-016.f2",
+     "text": "1 L = 1000 cm³",
+     "peek": "Since 1 dm = 10 cm, 1 L equals 1000 cubic centimeters.",
+     "level": 20,
+     "level_reason": "Standard lab unit equivalence.",
+     "type": "value",
+     "source_quote": "1 L = 1000 mL = 1000 cm³.",
+     "source_card_id": "wc-chem11-sbc-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-016"
+   ],
+   "source_quotes": [
+    "1 Litre is exactly 1 dm³.",
+    "1 L = 1000 mL = 1000 cm³."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Critical for stoichiometry and titration calculations involving different unit systems."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-019",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "K = °C + 273.15",
+    "level": 10,
+    "why": "The Kelvin (K) is the SI unit of temperature, related to Celsius by adding 273.15 to the degree value"
+   },
+   "level": 10,
+   "level_reason": "Essential for all gas law and thermodynamic calculations in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-019.f1",
+     "text": "SI unit: K",
+     "peek": "The Kelvin is the primary temperature unit in the International System of Units (SI).",
+     "level": 5,
+     "level_reason": "Basic SI unit recognition.",
+     "type": "unit",
+     "source_quote": "The Kelvin (K) is the SI unit of temperature, related to Celsius by adding 273.15 to the degree value.",
+     "source_card_id": "wc-chem11-sbc-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-019.f2",
+     "text": "Starts at absolute zero",
+     "peek": "The Kelvin scale starts at absolute zero, the lowest possible theoretical temperature.",
+     "level": 25,
+     "level_reason": "Defines the physical significance of the scale's origin.",
+     "type": "condition",
+     "source_quote": "Because the Kelvin scale starts at absolute zero (the lowest possible theoretical temperature)",
+     "source_card_id": "wc-chem11-sbc-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-019.f3",
+     "text": "No degree symbol",
+     "peek": "The correct SI notation is simply K without the degree symbol.",
+     "level": 20,
+     "level_reason": "Corrects a very frequent notation error.",
+     "type": "other",
+     "source_quote": "the correct SI notation is simply K without the degree symbol.",
+     "source_card_id": "wc-chem11-sbc-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-019.f4",
+     "text": "1 K = 1 °C in magnitude",
+     "peek": "One Kelvin unit is equal in magnitude to one degree Celsius.",
+     "level": 30,
+     "level_reason": "Important for understanding temperature differences (delta T).",
+     "type": "value",
+     "source_quote": "One Kelvin unit is equal in magnitude to one degree Celsius.",
+     "source_card_id": "wc-chem11-sbc-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "temp-conv",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-019"
+   ],
+   "source_quotes": [
+    "The Kelvin (K) is the SI unit of temperature, related to Celsius by adding 273.15 to the degree value.",
+    "Because the Kelvin scale starts at absolute zero (the lowest possible theoretical temperature)",
+    "the correct SI notation is simply K without the degree symbol.",
+    "One Kelvin unit is equal in magnitude to one degree Celsius."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Kelvin (K) is the SI unit of temperature, related to Celsius by adding 273.15 to the degree value"
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-020",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "N × 10ⁿ",
+    "level": 15,
+    "why": "Represent massive or tiny numbers as N × 10ⁿ, where N is a digit term from 1.000.."
+   },
+   "level": 15,
+   "level_reason": "Prerequisite for handling Avogadro's number and atomic masses.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-020.f1",
+     "text": "1 ≤ N < 10",
+     "peek": "The digit term N must be greater than or equal to 1 and strictly less than 10.",
+     "level": 20,
+     "level_reason": "The defining boundary for the coefficient in scientific notation.",
+     "type": "condition",
+     "source_quote": "The digit term N must always be greater than or equal to 1 and strictly less than 10.",
+     "source_card_id": "wc-chem11-sbc-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-020.f2",
+     "text": "n is an integer",
+     "peek": "In N × 10ⁿ, the exponent n can be any integer.",
+     "level": 15,
+     "level_reason": "Defines the domain of the exponent.",
+     "type": "condition",
+     "source_quote": "The exponent n can be any integer.",
+     "source_card_id": "wc-chem11-sbc-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-020.f3",
+     "text": "Left shift: +n",
+     "peek": "Moving the decimal to the left results in a positive exponent.",
+     "level": 25,
+     "level_reason": "Rule for manual conversion of large numbers.",
+     "type": "other",
+     "source_quote": "Moving the decimal to the left gives a positive exponent,",
+     "source_card_id": "wc-chem11-sbc-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-020.f4",
+     "text": "Right shift: −n",
+     "peek": "Moving the decimal to the right results in a negative exponent.",
+     "level": 25,
+     "level_reason": "Rule for manual conversion of small decimal numbers.",
+     "type": "other",
+     "source_quote": "moving it to the right results in a negative exponent.",
+     "source_card_id": "wc-chem11-sbc-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "sci-not",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-020"
+   ],
+   "source_quotes": [
+    "The digit term N must always be greater than or equal to 1 and strictly less than 10.",
+    "The exponent n can be any integer.",
+    "Moving the decimal to the left gives a positive exponent,",
+    "moving it to the right results in a negative exponent."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represent massive or tiny numbers as N × 10ⁿ, where N is a digit term from 1.000.."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-021",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(N₁×10^n₁) × (N₂×10^n₂)",
+    "level": 20,
+    "why": "Multiply the digit terms (N₁) and (N₂) normally, but add the exponents (n₁) and (n₂) together."
+   },
+   "level": 20,
+   "level_reason": "Basic mathematical manipulation required for chemistry calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-021.f1",
+     "text": "Multiply N₁ and N₂",
+     "peek": "Isolate the coefficients (digit terms) and perform multiplication normally.",
+     "level": 20,
+     "level_reason": "Step 1 of the multiplication process.",
+     "type": "other",
+     "source_quote": "First, you isolate the coefficients (the digit terms) and perform multiplication.",
+     "source_card_id": "wc-chem11-sbc-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-021.f2",
+     "text": "Add exponents: n₁ + n₂",
+     "peek": "Take the powers of ten and add their exponents together.",
+     "level": 25,
+     "level_reason": "Applies law of exponents to base 10.",
+     "type": "other",
+     "source_quote": "Separately, you take the powers of ten and add their exponents.",
+     "source_card_id": "wc-chem11-sbc-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "sci-op",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-021"
+   ],
+   "source_quotes": [
+    "First, you isolate the coefficients (the digit terms) and perform multiplication.",
+    "Separately, you take the powers of ten and add their exponents."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Multiply the digit terms (N₁) and (N₂) normally, but add the exponents (n₁) and (n₂) together."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-024",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Significant Figures",
+    "level": 15,
+    "why": "Significant figures are all the reliably known digits in a measurement plus the first estimated (uncertain) digit."
+   },
+   "level": 15,
+   "level_reason": "Foundational concept for all quantitative experimental work.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-024.f1",
+     "text": "Last digit is estimated",
+     "peek": "Significant figures include all reliably known digits plus the first estimated (uncertain) digit.",
+     "level": 25,
+     "level_reason": "Defines what makes a digit 'significant' in measurement.",
+     "type": "condition",
+     "source_quote": "only the last digit is estimated.",
+     "source_card_id": "wc-chem11-sbc-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-024.f2",
+     "text": "Exact numbers: ∞ sig figs",
+     "peek": "Exact numbers (like 2 balls) have an infinite number of significant figures.",
+     "level": 40,
+     "level_reason": "Special case for counting numbers vs measurements.",
+     "type": "value",
+     "source_quote": "This concept distinguishes between exact numbers (like '2 balls', which have infinite significant figures)",
+     "source_card_id": "wc-chem11-sbc-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "sig-figs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-024"
+   ],
+   "source_quotes": [
+    "only the last digit is estimated.",
+    "This concept distinguishes between exact numbers (like '2 balls', which have infinite significant figures)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Significant figures are all the reliably known digits in a measurement plus the first estimated (uncertain) digit."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-025",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Non-Zero Digits",
+    "level": 5,
+    "why": "Every non-zero digit in a measured value is always significant."
+   },
+   "level": 5,
+   "level_reason": "The most basic and intuitive rule of significant figures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-025.f1",
+     "text": "Always significant",
+     "peek": "Every non-zero digit in a measured value is always significant.",
+     "level": 5,
+     "level_reason": "Fundamental rule definition.",
+     "type": "condition",
+     "source_quote": "Every non-zero digit in a measured value is always significant.",
+     "source_card_id": "wc-chem11-sbc-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-025.f2",
+     "text": "123.45 kg has 5 sig figs",
+     "peek": "In 123.45 kg, all 5 digits are non-zero and thus significant.",
+     "level": 10,
+     "level_reason": "Simple application of the rule.",
+     "type": "example",
+     "source_quote": "How many sig figs in 123.45 kg? All are non-zero: 1, 2, 3, 4, 5. Total = 5 significant figures.",
+     "source_card_id": "wc-chem11-sbc-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "sig-figs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-025"
+   ],
+   "source_quotes": [
+    "Every non-zero digit in a measured value is always significant.",
+    "How many sig figs in 123.45 kg? All are non-zero: 1, 2, 3, 4, 5. Total = 5 significant figures."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Every non-zero digit in a measured value is always significant."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-026",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Leading Zeros",
+    "level": 20,
+    "why": "Zeros that appear before the first non-zero digit are never significant; they only show decimal position."
+   },
+   "level": 20,
+   "level_reason": "First point of confusion for students; introduces placeholder concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-026.f1",
+     "text": "Never significant",
+     "peek": "Zeros that appear before the first non-zero digit are never significant.",
+     "level": 20,
+     "level_reason": "Clear exclusionary rule.",
+     "type": "condition",
+     "source_quote": "Zeros that appear before the first non-zero digit are never significant;",
+     "source_card_id": "wc-chem11-sbc-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-026.f2",
+     "text": "0.00034 has 2 sig figs",
+     "peek": "In 0.00034, only the digits 3 and 4 are significant.",
+     "level": 25,
+     "level_reason": "Common application in small measurement values.",
+     "type": "example",
+     "source_quote": "Only '3' and '4' are significant. Total = 2 significant figures.",
+     "source_card_id": "wc-chem11-sbc-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "sig-figs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-026"
+   ],
+   "source_quotes": [
+    "Zeros that appear before the first non-zero digit are never significant;",
+    "Only '3' and '4' are significant. Total = 2 significant figures."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Zeros that appear before the first non-zero digit are never significant; they only show decimal position."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-030",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Rounding: Even-Odd Rule",
+    "level": 25,
+    "why": "Eliminates upward bias in large datasets when rounding the digit 5."
+   },
+   "level": 25,
+   "level_reason": "More advanced rounding convention specific to scientific chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-030.f1",
+     "text": "Prevents upward bias",
+     "peek": "The rule ensures that on average, we round up half the time, preventing a consistent upward bias.",
+     "level": 30,
+     "level_reason": "Theoretical justification for the even-odd rule.",
+     "type": "consequence",
+     "source_quote": "preventing a consistent upward bias in calculated averages.",
+     "source_card_id": "wc-chem11-sbc-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-030.f2",
+     "text": "Ex: 6.35 → 6.4",
+     "peek": "Round 6.35 to 2 sig figs: 3 is odd, so increase it to 4.",
+     "level": 28,
+     "level_reason": "Application of the odd-digit case.",
+     "type": "example",
+     "source_quote": "Round 6.35 to two significant figures. The digit to drop is 5. The preceding digit is 3 (odd). Increase 3 to 4. Result = 6.4.",
+     "source_card_id": "wc-chem11-sbc-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "rounding_rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-030"
+   ],
+   "source_quotes": [
+    "preventing a consistent upward bias in calculated averages.",
+    "Round 6.35 to two significant figures. The digit to drop is 5. The preceding digit is 3 (odd). Increase 3 to 4. Result = 6.4."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Eliminates upward bias in large datasets when rounding the digit 5."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-032",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Law of Definite Proportions",
+    "level": 15,
+    "why": "Defines a pure compound by its fixed element mass-ratio."
+   },
+   "level": 15,
+   "level_reason": "Essential law for stoichiometry and understanding pure substances.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-032.f1",
+     "text": "Ex: H₂O mass ratio is 8:1",
+     "peek": "In water, the ratio of mass of Oxygen to Hydrogen is always approximately 8:1.",
+     "level": 12,
+     "level_reason": "Classic textbook example.",
+     "type": "example",
+     "source_quote": "In any sample of Water (H₂O), the mass of Oxygen is 16 g for every 2 g of Hydrogen. Thus, the ratio of masses is 16:2 = 8:1.",
+     "source_card_id": "wc-chem11-sbc-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-032.f2",
+     "text": "Not for isotopes",
+     "peek": "This law does not account for isotopes or non-stoichiometric solids.",
+     "level": 50,
+     "level_reason": "Advanced nuance regarding the law's limitations.",
+     "type": "condition",
+     "source_quote": "It applies specifically to stoichiometric compounds and does not account for isotopes",
+     "source_card_id": "wc-chem11-sbc-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-032"
+   ],
+   "source_quotes": [
+    "In any sample of Water (H₂O), the mass of Oxygen is 16 g for every 2 g of Hydrogen. Thus, the ratio of masses is 16:2 = 8:1.",
+    "It applies specifically to stoichiometric compounds and does not account for isotopes"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines a pure compound by its fixed element mass-ratio."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-033",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Avogadro’s Law",
+    "level": 25,
+    "why": "Relates gas volume to the number of molecules at constant T and P."
+   },
+   "level": 25,
+   "level_reason": "Foundational for stoichiometry and gas laws in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-033.f1",
+     "text": "V ∝ n at const T, P",
+     "peek": "Equal volumes of all gases, at the same temperature and pressure, contain an equal number of molecules.",
+     "level": 20,
+     "level_reason": "Standard definition and relationship.",
+     "type": "condition",
+     "source_quote": "Equal volumes of all gases, at the same temperature and pressure, contain an equal number of molecules.",
+     "source_card_id": "wc-chem11-sbc-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-033.f2",
+     "text": "Basis: Molar vol 22.7 L",
+     "peek": "The law is the basis for the molar volume of gases (22.7 L at STP).",
+     "level": 30,
+     "level_reason": "Connects theory to specific standard values used in JEE.",
+     "type": "value",
+     "source_quote": "It is the basis for the molar volume of gases (22.7 L at STP).",
+     "source_card_id": "wc-chem11-sbc-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-033.f3",
+     "text": "O₂, H₂ are diatomic",
+     "peek": "Avogadro correctly suggested that common gases like Oxygen and Hydrogen are diatomic.",
+     "level": 25,
+     "level_reason": "Historical fact that solved Dalton's confusion.",
+     "type": "example",
+     "source_quote": "He correctly distinguished between atoms and molecules, suggesting that common gases like Oxygen and Hydrogen are diatomic (O₂, H₂).",
+     "source_card_id": "wc-chem11-sbc-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-033"
+   ],
+   "source_quotes": [
+    "Equal volumes of all gases, at the same temperature and pressure, contain an equal number of molecules.",
+    "It is the basis for the molar volume of gases (22.7 L at STP).",
+    "He correctly distinguished between atoms and molecules, suggesting that common gases like Oxygen and Hydrogen are diatomic (O₂, H₂)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates gas volume to the number of molecules at constant T and P."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-034",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dalton's Atomic Theory",
+    "level": 15,
+    "why": "First quantitative framework defining atoms as the basic units of matter."
+   },
+   "level": 15,
+   "level_reason": "Historic foundation of chemistry taught early in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-034.f1",
+     "text": "Matter: indivisible atoms",
+     "peek": "Matter is made of small, discrete, indivisible atoms which are the ultimate building blocks.",
+     "level": 10,
+     "level_reason": "Fundamental postulate of the theory.",
+     "type": "condition",
+     "source_quote": "The first postulate states that matter is made of discrete, indivisible atoms. These atoms cannot be broken down further by chemical means.",
+     "source_card_id": "wc-chem11-sbc-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-034.f2",
+     "text": "No internal structure",
+     "peek": "Dalton regarded atoms as indivisible with no internal subatomic particles.",
+     "level": 30,
+     "level_reason": "Crucial distinction between Dalton's model and modern atomic theory.",
+     "type": "condition",
+     "source_quote": "he regarded atoms as indivisible, with no internal structure.",
+     "source_card_id": "wc-chem11-sbc-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-034"
+   ],
+   "source_quotes": [
+    "The first postulate states that matter is made of discrete, indivisible atoms. These atoms cannot be broken down further by chemical means.",
+    "he regarded atoms as indivisible, with no internal structure."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "First quantitative framework defining atoms as the basic units of matter."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-035",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dalton: Element Identity",
+    "level": 20,
+    "why": "Explains why elements behave uniquely based on atomic mass."
+   },
+   "level": 20,
+   "level_reason": "Fundamental but requires correction for isotopes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-035.f1",
+     "text": "Same element: identical mass",
+     "peek": "All atoms of a given element have identical mass and properties.",
+     "level": 10,
+     "level_reason": "Basic postulate relating mass to identity.",
+     "type": "condition",
+     "source_quote": "It asserts that every atom of a given element, such as Oxygen, is identical to every other atom of that element in mass and behavior.",
+     "source_card_id": "wc-chem11-sbc-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-035.f2",
+     "text": "Diff elements: diff mass",
+     "peek": "Atoms of different elements have distinct masses.",
+     "level": 10,
+     "level_reason": "Basic postulate relating mass to identity.",
+     "type": "condition",
+     "source_quote": "Atoms of different elements, such as Gold and Silver, differ in mass.",
+     "source_card_id": "wc-chem11-sbc-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-035"
+   ],
+   "source_quotes": [
+    "It asserts that every atom of a given element, such as Oxygen, is identical to every other atom of that element in mass and behavior.",
+    "Atoms of different elements, such as Gold and Silver, differ in mass."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why elements behave uniquely based on atomic mass."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-041",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "The Mole",
+    "level": 15,
+    "why": "SI unit for counting massive numbers of atoms or molecules."
+   },
+   "level": 15,
+   "level_reason": "Most critical unit in chemistry for quantitative analysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-041.f1",
+     "text": "Count: 6.022 × 10²³",
+     "peek": "One mole represents exactly 6.02214076 × 10²³ elementary entities.",
+     "level": 10,
+     "level_reason": "Fundamental definition of the mole.",
+     "type": "value",
+     "source_quote": "One mole is the SI unit representing exactly 6.02214076 × 10²³ elementary entities like atoms or molecules.",
+     "source_card_id": "wc-chem11-sbc-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-041.f2",
+     "text": "7th SI base quantity",
+     "peek": "The mole is adopted as the seventh SI base quantity for amount of substance.",
+     "level": 15,
+     "level_reason": "Standardized unit classification.",
+     "type": "other",
+     "source_quote": "the mole (symbol: mol) was adopted as the seventh SI base quantity.",
+     "source_card_id": "wc-chem11-sbc-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-041"
+   ],
+   "source_quotes": [
+    "One mole is the SI unit representing exactly 6.02214076 × 10²³ elementary entities like atoms or molecules.",
+    "the mole (symbol: mol) was adopted as the seventh SI base quantity."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "SI unit for counting massive numbers of atoms or molecules."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-042",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Avogadro Constant (NA)",
+    "level": 15,
+    "why": "Defines the fixed count of entities in exactly one mole of substance."
+   },
+   "level": 15,
+   "level_reason": "Introduction to fundamental chemical constants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-042.f1",
+     "text": "Value: 6.02214076 × 10²³ mol⁻¹",
+     "peek": "The Avogadro constant (NA) is exactly 6.02214076 × 10²³ mol⁻¹",
+     "level": 15,
+     "level_reason": "Fundamental constant introduced at the start of mole concept.",
+     "type": "value",
+     "source_quote": "The Avogadro constant (NA) is exactly 6.02214076 × 10²³ mol⁻¹",
+     "source_card_id": "wc-chem11-sbc-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the exact value and unit of the constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-042.f2",
+     "text": "Unit: mol⁻¹",
+     "peek": "When we express this number with the unit mol⁻¹, it is known as the Avogadro constant (NA).",
+     "level": 25,
+     "level_reason": "Distinguishes the constant from the unitless Avogadro number.",
+     "type": "unit",
+     "source_quote": "When we express this number with the unit mol⁻¹, it is known as the Avogadro constant (NA).",
+     "source_card_id": "wc-chem11-sbc-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the correct unit for the Avogadro constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-042.f3",
+     "text": "Role: Conversion factor",
+     "peek": "NA acts as the conversion factor between the number of particles and the amount in moles.",
+     "level": 20,
+     "level_reason": "Basic application in stoichiometric calculations.",
+     "type": "consequence",
+     "source_quote": "In stoichiometry, NA acts as the conversion factor between the number of particles and the amount in moles.",
+     "source_card_id": "wc-chem11-sbc-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains its function in stoichiometric calculations."
+     }
+    }
+   ],
+   "lookalike_key": "avogadro_terms",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-042"
+   ],
+   "source_quotes": [
+    "The Avogadro constant (NA) is exactly 6.02214076 × 10²³ mol⁻¹",
+    "When we express this number with the unit mol⁻¹, it is known as the Avogadro constant (NA).",
+    "In stoichiometry, NA acts as the conversion factor between the number of particles and the amount in moles."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the fixed count of entities in exactly one mole of substance."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-045",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Mass of one C−12 atom",
+    "level": 35,
+    "why": "The experimental standard used to define the magnitude of the mole."
+   },
+   "level": 35,
+   "level_reason": "Focuses on the precise physical definition of atomic standards.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-045.f1",
+     "text": "Value: 1.992648 × 10⁻²³ g",
+     "peek": "The mass of a single Carbon-12 atom was found to be equal to 1.992648 × 10⁻²³ g",
+     "level": 35,
+     "level_reason": "Experimental value linking atomic mass to the gram scale.",
+     "type": "value",
+     "source_quote": "the mass of a single Carbon-12 atom was found to be equal to 1.992648 × 10⁻²³ g",
+     "source_card_id": "wc-chem11-sbc-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the exact mass of a single C-12 atom."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-sbc-v3-056",
+      "correction": "Molar mass is 12 g/mol; 1.99 × 10⁻²³ g is the mass of one single atom."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-045.f2",
+     "text": "Method: Mass spectro­metry",
+     "peek": "Using a mass spectrometer, the mass of a single Carbon-12 atom was found",
+     "level": 40,
+     "level_reason": "Introduction to analytical techniques used for atomic measurement.",
+     "type": "other",
+     "source_quote": "Using a mass spectrometer, the mass of a single Carbon-12 atom was found",
+     "source_card_id": "wc-chem11-sbc-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the experimental method used to determine the mass."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-045.f3",
+     "text": "Standard: 12 g = 1 mole C−12",
+     "peek": "we define 12 grams of Carbon-12 as exactly one mole",
+     "level": 30,
+     "level_reason": "Definition of the mole standard.",
+     "type": "condition",
+     "source_quote": "Since we define 12 grams of Carbon-12 as exactly one mole",
+     "source_card_id": "wc-chem11-sbc-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the standard relationship for the mole."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-045"
+   ],
+   "source_quotes": [
+    "the mass of a single Carbon-12 atom was found to be equal to 1.992648 × 10⁻²³ g",
+    "Using a mass spectrometer, the mass of a single Carbon-12 atom was found",
+    "Since we define 12 grams of Carbon-12 as exactly one mole"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The experimental standard used to define the magnitude of the mole."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-046",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mass percentage",
+    "level": 25,
+    "why": "Used to verify chemical identity and sample purity."
+   },
+   "level": 25,
+   "level_reason": "Applied analytical concept for laboratory chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-046.f1",
+     "text": "Pure: experi­mental = theory",
+     "peek": "If these experimental values match the theoretical values ... the sample is considered pure.",
+     "level": 20,
+     "level_reason": "Basic application in purity verification.",
+     "type": "condition",
+     "source_quote": "If these experimental values match the theoretical values derived from the chemical formula, the sample is considered pure.",
+     "source_card_id": "wc-chem11-sbc-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how mass percentage is used to verify purity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-046.f2",
+     "text": "Basis: Definite Proportions",
+     "peek": "Every pure chemical compound has a unique, fixed percentage ... according to the Law of Definite Proportions.",
+     "level": 30,
+     "level_reason": "Relates mass percent to foundational chemical laws.",
+     "type": "cause",
+     "source_quote": "Every pure chemical compound has a unique, fixed percentage of its constituent elements according to the Law of Definite Proportions.",
+     "source_card_id": "wc-chem11-sbc-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links mass percentage to the Law of Definite Proportions."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-046.f3",
+     "text": "Limit: Isomers match ratio",
+     "peek": "fails if the impurity has the same elemental ratio as the main compound.",
+     "level": 60,
+     "level_reason": "Advanced limitation of the technique.",
+     "type": "condition",
+     "source_quote": "It fails if the impurity has the same elemental ratio as the main compound.",
+     "source_card_id": "wc-chem11-sbc-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights a limitation of using mass percentage for identification."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-046"
+   ],
+   "source_quotes": [
+    "If these experimental values match the theoretical values derived from the chemical formula, the sample is considered pure.",
+    "Every pure chemical compound has a unique, fixed percentage of its constituent elements according to the Law of Definite Proportions.",
+    "It fails if the impurity has the same elemental ratio as the main compound."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Used to verify chemical identity and sample purity."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-047",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Empirical formula",
+    "level": 15,
+    "why": "Represents the simplest integer ratio of atoms in a compound."
+   },
+   "level": 15,
+   "level_reason": "Foundational concept for chemical composition.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-047.f1",
+     "text": "Ratio: Simplest whole-num­ber",
+     "peek": "The empirical formula shows the lowest whole-number ratio of various atoms present in a chemical compound.",
+     "level": 10,
+     "level_reason": "Basic definition of the term.",
+     "type": "consequence",
+     "source_quote": "The empirical formula shows the lowest whole-number ratio of various atoms present in a chemical compound.",
+     "source_card_id": "wc-chem11-sbc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the core concept of an empirical formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-047.f2",
+     "text": "Ionic: Standard repres­entation",
+     "peek": "For ionic compounds like NaCl, the empirical formula is the only standard representation.",
+     "level": 30,
+     "level_reason": "Distinction between ionic and molecular representations.",
+     "type": "example",
+     "source_quote": "For ionic compounds like NaCl, the empirical formula is the only standard representation.",
+     "source_card_id": "wc-chem11-sbc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that ionic compounds are represented by empirical formulas."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-047.f3",
+     "text": "Limit: Isomers shared formula",
+     "peek": "both acetylene (C₂H₂) and benzene (C₆H₆) share the same empirical formula, CH",
+     "level": 40,
+     "level_reason": "Highlights that empirical formulas don't uniquely identify molecules.",
+     "type": "condition",
+     "source_quote": "both acetylene (C₂H₂) and benzene (C₆H₆) share the same empirical formula, CH",
+     "source_card_id": "wc-chem11-sbc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows that different molecules can have the same empirical formula."
+     }
+    }
+   ],
+   "lookalike_key": "formula_types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-047"
+   ],
+   "source_quotes": [
+    "The empirical formula shows the lowest whole-number ratio of various atoms present in a chemical compound.",
+    "For ionic compounds like NaCl, the empirical formula is the only standard representation.",
+    "both acetylene (C₂H₂) and benzene (C₆H₆) share the same empirical formula, CH"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represents the simplest integer ratio of atoms in a compound."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-048",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Molecular Formula",
+    "level": 20,
+    "why": "Gives the exact count of every atom in a discrete molecule."
+   },
+   "level": 20,
+   "level_reason": "Advanced representation of chemical composition.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-048.f1",
+     "text": "M.F. = n × (E.F.)",
+     "peek": "The molecular formula is always a whole-number multiple of the empirical formula.",
+     "level": 20,
+     "level_reason": "Mathematical relationship between formula types.",
+     "type": "consequence",
+     "source_quote": "It is always a whole-number multiple of the empirical formula.",
+     "source_card_id": "wc-chem11-sbc-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the mathematical relationship between the formulas."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-048.f2",
+     "text": "Needs: E.F. and molar mass",
+     "peek": "To determine it, one must know both the empirical formula and the molar mass of the compound.",
+     "level": 35,
+     "level_reason": "Prerequisites for calculation.",
+     "type": "condition",
+     "source_quote": "To determine it, one must know both the empirical formula and the molar mass of the compound.",
+     "source_card_id": "wc-chem11-sbc-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the requirements to determine a molecular formula."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-sbc-v3-047",
+      "correction": "Empirical formula only needs mass %; molecular formula requires molar mass to scale the ratio."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-048.f3",
+     "text": "Glucose: C₆H₁₂O₆",
+     "peek": "its molecular formula is C₆H₁₂O₆.",
+     "level": 15,
+     "level_reason": "Common textbook example.",
+     "type": "example",
+     "source_quote": "its molecular formula is C₆H₁₂O₆.",
+     "source_card_id": "wc-chem11-sbc-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a clear example of a molecular formula."
+     }
+    }
+   ],
+   "lookalike_key": "formula_types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-048"
+   ],
+   "source_quotes": [
+    "It is always a whole-number multiple of the empirical formula.",
+    "To determine it, one must know both the empirical formula and the molar mass of the compound.",
+    "its molecular formula is C₆H₁₂O₆."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Gives the exact count of every atom in a discrete molecule."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-049",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Empirical Determ­ination",
+    "level": 30,
+    "why": "Algorithm to find atomic ratios from experimental mass data."
+   },
+   "level": 30,
+   "level_reason": "Procedural knowledge for stoichiometry problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-049.f1",
+     "text": "Moles: n = Mass/Atom­ic Mass",
+     "peek": "divide the mass of each element by its respective atomic mass to find the number of moles.",
+     "level": 25,
+     "level_reason": "First step in the calculation process.",
+     "type": "symbol",
+     "source_quote": "divide the mass of each element by its respective atomic mass to find the number of moles.",
+     "source_card_id": "wc-chem11-sbc-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the first calculation step in determining empirical formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-049.f2",
+     "text": "Rounding: Use 3 decimal places",
+     "peek": "Accuracy depends on using at least three decimal places during mole calculations.",
+     "level": 50,
+     "level_reason": "Practical tip to avoid rounding errors in JEE.",
+     "type": "condition",
+     "source_quote": "Accuracy depends on using at least three decimal places during mole calculations.",
+     "source_card_id": "wc-chem11-sbc-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a practical tip for accuracy in mole calculations."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-049"
+   ],
+   "source_quotes": [
+    "divide the mass of each element by its respective atomic mass to find the number of moles.",
+    "Accuracy depends on using at least three decimal places during mole calculations."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Algorithm to find atomic ratios from experimental mass data."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-052",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Stoi­chiometry",
+    "level": 20,
+    "why": "Calculates reactant and product amounts using balanced equations."
+   },
+   "level": 20,
+   "level_reason": "Core methodology of quantitative chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-052.f1",
+     "text": "Law: Mass Conser­vation",
+     "peek": "These calculations are grounded in the Law of Conservation of Mass",
+     "level": 20,
+     "level_reason": "Fundamental physical basis for calculations.",
+     "type": "cause",
+     "source_quote": "These calculations are grounded in the Law of Conservation of Mass",
+     "source_card_id": "wc-chem11-sbc-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the fundamental law underlying stoichiometry."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-052.f2",
+     "text": "Currency: Moles",
+     "peek": "Always convert the given quantity (mass/volume) to moles first; moles are the 'common currency'",
+     "level": 15,
+     "level_reason": "Essential strategy for solving problems.",
+     "type": "condition",
+     "source_quote": "Always convert the given quantity (mass/volume) to moles first; moles are the 'common currency' of chemical reactions.",
+     "source_card_id": "wc-chem11-sbc-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Emphasizes that moles are the central unit in stoichiometry."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-052.f3",
+     "text": "Ratio: Not direct mass",
+     "peek": "Attempting to use mass ratios directly (like 1g : 2g) instead of molar ratios",
+     "level": 40,
+     "level_reason": "Common conceptual trap for beginners.",
+     "type": "condition",
+     "source_quote": "Attempting to use mass ratios directly (like 1g : 2g) instead of molar ratios from the balanced equation.",
+     "source_card_id": "wc-chem11-sbc-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Warns against using direct mass ratios instead of molar ratios."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-sbc-v3-056",
+      "correction": "Stoichiometry uses mole ratios; mass ratios must be derived via molar mass."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-052"
+   ],
+   "source_quotes": [
+    "These calculations are grounded in the Law of Conservation of Mass",
+    "Always convert the given quantity (mass/volume) to moles first; moles are the 'common currency' of chemical reactions.",
+    "Attempting to use mass ratios directly (like 1g : 2g) instead of molar ratios from the balanced equation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates reactant and product amounts using balanced equations."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-053",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "nA/a = nB/b = nC/c",
+    "level": 30,
+    "why": "Relates moles of any two species in a balanced chemical equation."
+   },
+   "level": 30,
+   "level_reason": "The mathematical foundation for calculating chemical yields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-053.f1",
+     "text": "Role: Molar ratios",
+     "peek": "Coefficients in a balanced equation represent the molar and molecular ratios of reactants and products",
+     "level": 20,
+     "level_reason": "Basic meaning of stoichiometric coefficients.",
+     "type": "consequence",
+     "source_quote": "Coefficients in a balanced equation represent the molar and molecular ratios of reactants and products",
+     "source_card_id": "wc-chem11-sbc-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains that coefficients represent molar ratios."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-053.f2",
+     "text": "Gas: Volume ratios",
+     "peek": "for gases at constant T and P, the volume ratios.",
+     "level": 55,
+     "level_reason": "Application to Gay-Lussac's law under specific conditions.",
+     "type": "condition",
+     "source_quote": "for gases at constant T and P, the volume ratios.",
+     "source_card_id": "wc-chem11-sbc-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States that coefficients also represent volume ratios for gases."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-053.f3",
+     "text": "N₂ + 3H₂: ratio is 1:3",
+     "peek": "In N₂ + 3H₂ → 2NH₃, the coefficients are 1, 3, and 2. ... 1 mol of N₂ reacts with 3 mol of H₂",
+     "level": 30,
+     "level_reason": "Standard example (Haber process) used for practice.",
+     "type": "example",
+     "source_quote": "In N₂ + 3H₂ → 2NH₃, the coefficients are 1, 3, and 2. This means 1 mol of N₂ reacts with 3 mol of H₂",
+     "source_card_id": "wc-chem11-sbc-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a concrete example of stoichiometric ratios."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-053"
+   ],
+   "source_quotes": [
+    "Coefficients in a balanced equation represent the molar and molecular ratios of reactants and products",
+    "for gases at constant T and P, the volume ratios.",
+    "In N₂ + 3H₂ → 2NH₃, the coefficients are 1, 3, and 2. This means 1 mol of N₂ reacts with 3 mol of H₂"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates moles of any two species in a balanced chemical equation."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-054",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Physical State Symbols",
+    "level": 20,
+    "why": "Indicates the phase of substances in a chemical reaction."
+   },
+   "level": 20,
+   "level_reason": "Standard notation for chemical communication.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-054.f1",
+     "text": "(aq): Dissolved in water",
+     "peek": "The symbol (aq), standing for 'aqueous' ... indicating that the substance is a solute dissolved in water.",
+     "level": 15,
+     "level_reason": "Basic notation for solutions.",
+     "type": "symbol",
+     "source_quote": "The symbol (aq), standing for 'aqueous', is crucial in laboratory chemistry, indicating that the substance is a solute dissolved in water.",
+     "source_card_id": "wc-chem11-sbc-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the meaning of the aqueous state symbol."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-054.f2",
+     "text": "Effect: Reaction enthalpy",
+     "peek": "These states affect the energy changes (enthalpy) and the rate of the reaction.",
+     "level": 60,
+     "level_reason": "Importance of states in thermodynamics (Class 11).",
+     "type": "consequence",
+     "source_quote": "These states affect the energy changes (enthalpy) and the rate of the reaction.",
+     "source_card_id": "wc-chem11-sbc-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Notes that physical states affect the enthalpy of reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-054.f3",
+     "text": "CO₂(g): Gaseous product",
+     "peek": "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g).",
+     "level": 25,
+     "level_reason": "Example of a balanced equation with multiple state symbols.",
+     "type": "example",
+     "source_quote": "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g).",
+     "source_card_id": "wc-chem11-sbc-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an example of a state symbol in use."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-054"
+   ],
+   "source_quotes": [
+    "The symbol (aq), standing for 'aqueous', is crucial in laboratory chemistry, indicating that the substance is a solute dissolved in water.",
+    "These states affect the energy changes (enthalpy) and the rate of the reaction.",
+    "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Indicates the phase of substances in a chemical reaction."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-055",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Balancing Equations",
+    "level": 20,
+    "why": "Must satisfy the Law of Conservation of Mass without changing identity."
+   },
+   "level": 20,
+   "level_reason": "Focuses on the correct logic for equation balancing.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-055.f1",
+     "text": "Rule: Only change coefficients",
+     "peek": "During equation balancing, only stoichiometric coefficients can be changed",
+     "level": 15,
+     "level_reason": "Fundamental constraint of chemical balancing.",
+     "type": "condition",
+     "source_quote": "During equation balancing, only stoichiometric coefficients can be changed",
+     "source_card_id": "wc-chem11-sbc-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the fundamental rule of balancing equations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-055.f2",
+     "text": "Identity: Subscripts are fixed",
+     "peek": "changing subscripts alters the chemical identity of the substance.",
+     "level": 25,
+     "level_reason": "Logic behind the balancing rule.",
+     "type": "cause",
+     "source_quote": "changing subscripts alters the chemical identity of the substance.",
+     "source_card_id": "wc-chem11-sbc-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why subscripts cannot be changed during balancing."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-055.f3",
+     "text": "Error: H₂O ≠ H₂O₂",
+     "peek": "If you change the subscript to H₂O₂ to balance an equation, you are no longer describing water",
+     "level": 30,
+     "level_reason": "Concrete example of a common student error.",
+     "type": "example",
+     "source_quote": "If you change the subscript to H₂O₂ to balance an equation, you are no longer describing water",
+     "source_card_id": "wc-chem11-sbc-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates how changing subscripts alters chemical identity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-055"
+   ],
+   "source_quotes": [
+    "During equation balancing, only stoichiometric coefficients can be changed",
+    "changing subscripts alters the chemical identity of the substance.",
+    "If you change the subscript to H₂O₂ to balance an equation, you are no longer describing water"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Must satisfy the Law of Conservation of Mass without changing identity."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-056",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Mass−Mass Calculation",
+    "level": 40,
+    "why": "Predicts the weight of products from a given weight of reactants."
+   },
+   "level": 40,
+   "level_reason": "Integration of molar mass, mole ratios, and balanced equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-056.f1",
+     "text": "Step 1: m → n (m/M)",
+     "peek": "the given mass of substance A is converted to moles using its molar mass (n = m/M).",
+     "level": 25,
+     "level_reason": "Initial step in the three-step logic.",
+     "type": "other",
+     "source_quote": "the given mass of substance A is converted to moles using its molar mass (n = m/M).",
+     "source_card_id": "wc-chem11-sbc-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the first step in mass-mass calculations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-056.f2",
+     "text": "Step 2: Mole-to-mole ratio",
+     "peek": "the moles of A are converted to moles of substance B using the stoichiometric ratio",
+     "level": 35,
+     "level_reason": "Core stoichiometric step.",
+     "type": "other",
+     "source_quote": "the moles of A are converted to moles of substance B using the stoichiometric ratio (mole-to-mole ratio) from the balanced equation.",
+     "source_card_id": "wc-chem11-sbc-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the second step using stoichiometric ratios."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-056.f3",
+     "text": "Assumes: 100% yield",
+     "peek": "These calculations assume the reaction reaches 100% yield and no side reactions occur.",
+     "level": 65,
+     "level_reason": "Highlights ideal conditions assumed in basic stoichiometry.",
+     "type": "condition",
+     "source_quote": "These calculations assume the reaction reaches 100% yield and no side reactions occur.",
+     "source_card_id": "wc-chem11-sbc-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a key assumption in theoretical mass-mass calculations."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-056"
+   ],
+   "source_quotes": [
+    "the given mass of substance A is converted to moles using its molar mass (n = m/M).",
+    "the moles of A are converted to moles of substance B using the stoichiometric ratio (mole-to-mole ratio) from the balanced equation.",
+    "These calculations assume the reaction reaches 100% yield and no side reactions occur."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Predicts the weight of products from a given weight of reactants."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-058",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Excess reagent",
+    "level": 15,
+    "why": "Identifies the reactant remaining after the limiting reagent is fully consumed."
+   },
+   "level": 15,
+   "level_reason": "Fundamental stoichiometry concept introduced early in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-058.f1",
+     "text": "Initial amount > needed",
+     "peek": "One reactant is usually present in a quantity greater than what is needed to react with the other",
+     "level": 10,
+     "level_reason": "Basic definition of the term.",
+     "type": "condition",
+     "source_quote": "One reactant is usually present in a quantity greater than what is needed to react with the other.",
+     "source_card_id": "wc-chem11-sbc-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the condition for a reactant to be in excess."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-058.f2",
+     "text": "Remains partially unreacted",
+     "peek": "The reactant that remains partially unreacted after the limiting reagent is completely consumed",
+     "level": 15,
+     "level_reason": "Describes the state after reaction.",
+     "type": "consequence",
+     "source_quote": "The reactant that remains partially unreacted after the limiting reagent is completely consumed is the excess reagent.",
+     "source_card_id": "wc-chem11-sbc-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the state of the excess reagent after reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-058.f3",
+     "text": "Combustion: O₂ is in excess",
+     "peek": "In combustion in open air, oxygen is almost always the excess reagent",
+     "level": 25,
+     "level_reason": "Real-world application of the concept.",
+     "type": "example",
+     "source_quote": "In combustion in open air, oxygen is almost always the excess reagent because the atmosphere provides a virtually limitless supply",
+     "source_card_id": "wc-chem11-sbc-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a common real-world example of an excess reagent."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-058.f4",
+     "text": "Compare moles, not grams",
+     "peek": "You must compare moles, not grams to identify the excess reagent",
+     "level": 40,
+     "level_reason": "Common trap regarding mass vs moles.",
+     "type": "condition",
+     "source_quote": "Assuming the reactant with the larger initial mass is always the excess reagent; you must compare moles, not grams.",
+     "source_card_id": "wc-chem11-sbc-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Warns against comparing masses to find the excess reagent."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-sbc-v3-056",
+      "correction": "Stoichiometry depends on the mole ratio from the balanced equation, not mass."
+     }
+    }
+   ],
+   "lookalike_key": "reagent-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-058"
+   ],
+   "source_quotes": [
+    "One reactant is usually present in a quantity greater than what is needed to react with the other.",
+    "The reactant that remains partially unreacted after the limiting reagent is completely consumed is the excess reagent.",
+    "In combustion in open air, oxygen is almost always the excess reagent because the atmosphere provides a virtually limitless supply",
+    "Assuming the reactant with the larger initial mass is always the excess reagent; you must compare moles, not grams."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the reactant remaining after the limiting reagent is fully consumed."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-059",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Limiting reagent",
+    "level": 20,
+    "why": "Determines the maximum amount of product that can be formed in a reaction."
+   },
+   "level": 20,
+   "level_reason": "Core stoichiometric principle for problem solving.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-059.f1",
+     "text": "Is totally consumed",
+     "peek": "The substance that is totally consumed when the chemical reaction is complete",
+     "level": 10,
+     "level_reason": "Basic defining characteristic.",
+     "type": "condition",
+     "source_quote": "The limiting reagent is the substance that is totally consumed when the chemical reaction is complete.",
+     "source_card_id": "wc-chem11-sbc-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the defining characteristic of a limiting reagent."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-059.f2",
+     "text": "Lowest Moles/Coef­ficient",
+     "peek": "The reactant with the lowest (available moles / stoichiometric coefficient) is the one that runs out first",
+     "level": 35,
+     "level_reason": "Mathematical method for identification.",
+     "type": "condition",
+     "source_quote": "divide the available moles of each reactant by its respective stoichiometric coefficient in the balanced equation; the reactant with the lowest resulting value",
+     "source_card_id": "wc-chem11-sbc-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the method to identify the limiting reagent."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-sbc-v3-058",
+      "correction": "The lowest mole-to-coefficient ratio identifies the reagent that runs out first."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-059.f3",
+     "text": "Needs balanced equation",
+     "peek": "Stoichiometric ratios are meaningless without correct coefficients from a balanced equation",
+     "level": 45,
+     "level_reason": "Critical prerequisite for calculation.",
+     "type": "condition",
+     "source_quote": "Forgetting to balance the chemical equation first; stoichiometric ratios are meaningless without correct coefficients.",
+     "source_card_id": "wc-chem11-sbc-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a necessary prerequisite for finding limiting reagents."
+     }
+    }
+   ],
+   "lookalike_key": "reagent-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-059"
+   ],
+   "source_quotes": [
+    "The limiting reagent is the substance that is totally consumed when the chemical reaction is complete.",
+    "divide the available moles of each reactant by its respective stoichiometric coefficient in the balanced equation; the reactant with the lowest resulting value",
+    "Forgetting to balance the chemical equation first; stoichiometric ratios are meaningless without correct coefficients."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the maximum amount of product that can be formed in a reaction."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-061",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Mass percent (w/w %)",
+    "level": 15,
+    "why": "Commonly used in industry to express solute concentration by weight."
+   },
+   "level": 15,
+   "level_reason": "Introductory concentration term in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-061.f1",
+     "text": "Solute mass / Total mass",
+     "peek": "Defined as the mass of the solute divided by the total mass of the solution",
+     "level": 10,
+     "level_reason": "Basic definition.",
+     "type": "condition",
+     "source_quote": "defined as the mass of the solute divided by the total mass of the solution (which is the sum of the masses of the solute and the solvent)",
+     "source_card_id": "wc-chem11-sbc-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the formula for calculating mass percent."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-061.f2",
+     "text": "Total = Solute + Solvent",
+     "peek": "The total mass of the solution is the sum of the masses of the solute and the solvent",
+     "level": 20,
+     "level_reason": "Clarifies the denominator in the formula.",
+     "type": "condition",
+     "source_quote": "total mass of the solution (which is the sum of the masses of the solute and the solvent)",
+     "source_card_id": "wc-chem11-sbc-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that total mass includes both solute and solvent."
+     }
+    }
+   ],
+   "lookalike_key": "concentration-units",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-061"
+   ],
+   "source_quotes": [
+    "defined as the mass of the solute divided by the total mass of the solution (which is the sum of the masses of the solute and the solvent)",
+    "total mass of the solution (which is the sum of the masses of the solute and the solvent)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Commonly used in industry to express solute concentration by weight."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-065",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "T-depen­dence of M",
+    "level": 35,
+    "why": "Explains why molarity decreases as solutions expand with heat."
+   },
+   "level": 35,
+   "level_reason": "conceptual depth required for JEE competitive exams.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-065.f1",
+     "text": "Molarity decreases on Heating",
+     "peek": "Increasing temperature increases volume, thereby decreasing the molarity",
+     "level": 30,
+     "level_reason": "Direct relationship between T and M.",
+     "type": "consequence",
+     "source_quote": "As temperature increases, most solutions expand, increasing the denominator (volume) and thereby decreasing the molarity.",
+     "source_card_id": "wc-chem11-sbc-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the specific effect of heating on molarity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-065.f2",
+     "text": "Moles remain constant",
+     "peek": "The number of moles of a solute remains constant regardless of temperature",
+     "level": 35,
+     "level_reason": "Explains that the numerator is fixed while the denominator changes.",
+     "type": "condition",
+     "source_quote": "While the number of moles of a solute is a count of particles and remains constant regardless of temperature, the volume of a liquid solution is subject to thermal expansion",
+     "source_card_id": "wc-chem11-sbc-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies why temperature changes only affect volume, not moles."
+     }
+    }
+   ],
+   "lookalike_key": "temp-dependence",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-065"
+   ],
+   "source_quotes": [
+    "As temperature increases, most solutions expand, increasing the denominator (volume) and thereby decreasing the molarity.",
+    "While the number of moles of a solute is a count of particles and remains constant regardless of temperature, the volume of a liquid solution is subject to thermal expansion"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why molarity decreases as solutions expand with heat."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-066",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "M₁V₁ = M₂V₂",
+    "level": 25,
+    "why": "Calculates volumes needed to dilute concentrated stock solutions."
+   },
+   "level": 25,
+   "level_reason": "Essential practical tool for solution preparation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-066.f1",
+     "text": "Total moles stay constant",
+     "peek": "When we dilute a solution, the total number of moles of the solute remains unchanged",
+     "level": 15,
+     "level_reason": "The underlying principle of the equation.",
+     "type": "condition",
+     "source_quote": "When we dilute a solution, we only add more solvent; the total number of moles of the solute remains unchanged.",
+     "source_card_id": "wc-chem11-sbc-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the underlying principle of the dilution equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-066.f2",
+     "text": "V₂ is final total volume",
+     "peek": "Using the volume of solvent added as V₂ instead of the final total volume is a trap",
+     "level": 45,
+     "level_reason": "Common error in laboratory math.",
+     "type": "condition",
+     "source_quote": "Using the volume of solvent added as V₂ instead of the final total volume of the solution.",
+     "source_card_id": "wc-chem11-sbc-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies a common mistake regarding the final volume."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-066"
+   ],
+   "source_quotes": [
+    "When we dilute a solution, we only add more solvent; the total number of moles of the solute remains unchanged.",
+    "Using the volume of solvent added as V₂ instead of the final total volume of the solution."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates volumes needed to dilute concentrated stock solutions."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-068",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vₘ at STP",
+    "level": 25,
+    "why": "Standard volume for gas stoichiometry at specified pressure and temperature."
+   },
+   "level": 25,
+   "level_reason": "Standard constant for gas stoichiometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-068.f1",
+     "text": "Vₘ = 22.7 L at 1 bar",
+     "peek": "One mole of any ideal gas occupies approximately 22.7 L at 0°C and 1 bar pressure",
+     "level": 20,
+     "level_reason": "Standard numerical value for STP.",
+     "type": "value",
+     "source_quote": "One mole of any ideal gas occupies approximately 22.7 L at 0°C (273.15 K) and 1 bar pressure.",
+     "source_card_id": "wc-chem11-sbc-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard molar volume at 1 bar and 273.15 K"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-068.f2",
+     "text": "Uses 22.4 L for 1 atm",
+     "peek": "Use 22.4 L only if the problem specifically mentions 1 atm",
+     "level": 40,
+     "level_reason": "Nuance between bar and atm standards.",
+     "type": "value",
+     "source_quote": "Use 22.7 L for 1 bar (STP) and 22.4 L only if the problem specifically mentions 1 atm.",
+     "source_card_id": "wc-chem11-sbc-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies the older 1 atm standard convention"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-068"
+   ],
+   "source_quotes": [
+    "One mole of any ideal gas occupies approximately 22.7 L at 0°C (273.15 K) and 1 bar pressure.",
+    "Use 22.7 L for 1 bar (STP) and 22.4 L only if the problem specifically mentions 1 atm."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard volume for gas stoichiometry at specified pressure and temperature."
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-069",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Percent yield",
+    "level": 25,
+    "why": "Measures the efficiency of a reaction by comparing actual to theoretical output."
+   },
+   "level": 25,
+   "level_reason": "Practical metric for quantifying reaction success.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-069.f1",
+     "text": "Actual < Theoretical",
+     "peek": "Actual yield is typically lower than the calculated theoretical yield",
+     "level": 15,
+     "level_reason": "Basic experimental reality.",
+     "type": "consequence",
+     "source_quote": "Actual yield is the amount of product measured from a real experiment, typically lower than the calculated theoretical yield.",
+     "source_card_id": "wc-chem11-sbc-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the practical relationship between yields"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-sbc-v3-069.f2",
+     "text": "Never exceeds 100%",
+     "peek": "Thinking percent yield can exceed 100%. If it does, the product is likely impure",
+     "level": 40,
+     "level_reason": "Logical limit for efficiency.",
+     "type": "condition",
+     "source_quote": "Thinking percent yield can exceed 100%. If it does, the product is likely impure or wet.",
+     "source_card_id": "wc-chem11-sbc-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the theoretical upper limit"
+     }
+    }
+   ],
+   "lookalike_key": "yield-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-sbc-v3-069"
+   ],
+   "source_quotes": [
+    "Actual yield is the amount of product measured from a real experiment, typically lower than the calculated theoretical yield.",
+    "Thinking percent yield can exceed 100%. If it does, the product is likely impure or wet."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures the efficiency of a reaction by comparing actual to theoretical output."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-57082f8b-6a14-",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Which quantity has units g mol⁻¹?",
+    "level": 25,
+    "why": "Molar mass = mass per mole of substance, units g mol⁻¹."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-57082f8b-6a14-.a",
+     "text": "Molar mass",
+     "peek": "Which quantity has units g mol⁻¹?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Molar mass",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "57082f8b-6a14-42ce-8dfa-442ad20c7e33"
+   ],
+   "source_quotes": [
+    "Which quantity has units g mol⁻¹?",
+    "Molar mass"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Molar mass = mass per mole of substance, units g mol⁻¹."
+  },
+  {
+   "set_id": "mq-861b0db2-4bcd-",
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Atoms of N in 0.5 mol of N₂O₅?",
+    "level": 25,
+    "why": "N₂O₅ has 2 N atoms/molecule; 0.5 mol × 2 = 1 mol N atoms = Nₐ."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-861b0db2-4bcd-.a",
+     "text": "Nₐ",
+     "peek": "Atoms of N in 0.5 mol of N₂O₅?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Nₐ",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "861b0db2-4bcd-4084-88e7-7c99c187fb85"
+   ],
+   "source_quotes": [
+    "Atoms of N in 0.5 mol of N₂O₅?",
+    "Nₐ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "N₂O₅ has 2 N atoms/molecule; 0.5 mol × 2 = 1 mol N atoms = Nₐ."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-chem11-sbc-v3-040",
+   "title": "Calculating Formula Mass from Ions",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem11-sbc-v3-043",
+   "title": "The Numerical Equality of u and g/mol",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem11-sbc-v3-044",
+   "title": "Calculating Moles from Given Mass",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem11-sbc-v3-050",
+   "title": "Calculating the multiplier 'n'",
+   "reason": "worked_example"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem11-sbc-02",
+  "wc-chem11-sbc-03",
+  "wc-chem11-sbc-05",
+  "wc-chem11-sbc-06",
+  "wc-chem11-sbc-07",
+  "wc-chem11-sbc-08",
+  "wc-chem11-sbc-09",
+  "wc-chem11-sbc-10",
+  "wc-chem11-sbc-v3-001",
+  "wc-chem11-sbc-v3-002",
+  "wc-chem11-sbc-v3-003",
+  "wc-chem11-sbc-v3-004",
+  "wc-chem11-sbc-v3-005",
+  "wc-chem11-sbc-v3-006",
+  "wc-chem11-sbc-v3-007",
+  "wc-chem11-sbc-v3-008",
+  "wc-chem11-sbc-v3-009",
+  "wc-chem11-sbc-v3-010",
+  "wc-chem11-sbc-v3-011",
+  "wc-chem11-sbc-v3-012",
+  "wc-chem11-sbc-v3-013",
+  "wc-chem11-sbc-v3-014",
+  "wc-chem11-sbc-v3-015",
+  "wc-chem11-sbc-v3-016",
+  "wc-chem11-sbc-v3-017",
+  "wc-chem11-sbc-v3-018",
+  "wc-chem11-sbc-v3-019",
+  "wc-chem11-sbc-v3-020",
+  "wc-chem11-sbc-v3-021",
+  "wc-chem11-sbc-v3-022",
+  "wc-chem11-sbc-v3-023",
+  "wc-chem11-sbc-v3-024",
+  "wc-chem11-sbc-v3-025",
+  "wc-chem11-sbc-v3-026",
+  "wc-chem11-sbc-v3-027",
+  "wc-chem11-sbc-v3-028",
+  "wc-chem11-sbc-v3-029",
+  "wc-chem11-sbc-v3-030",
+  "wc-chem11-sbc-v3-031",
+  "wc-chem11-sbc-v3-032",
+  "wc-chem11-sbc-v3-033",
+  "wc-chem11-sbc-v3-034",
+  "wc-chem11-sbc-v3-035",
+  "wc-chem11-sbc-v3-036",
+  "wc-chem11-sbc-v3-037",
+  "wc-chem11-sbc-v3-038",
+  "wc-chem11-sbc-v3-039",
+  "wc-chem11-sbc-v3-041",
+  "wc-chem11-sbc-v3-042",
+  "wc-chem11-sbc-v3-045",
+  "wc-chem11-sbc-v3-046",
+  "wc-chem11-sbc-v3-047",
+  "wc-chem11-sbc-v3-048",
+  "wc-chem11-sbc-v3-049",
+  "wc-chem11-sbc-v3-051",
+  "wc-chem11-sbc-v3-052",
+  "wc-chem11-sbc-v3-053",
+  "wc-chem11-sbc-v3-054",
+  "wc-chem11-sbc-v3-055",
+  "wc-chem11-sbc-v3-056",
+  "wc-chem11-sbc-v3-057",
+  "wc-chem11-sbc-v3-058",
+  "wc-chem11-sbc-v3-059",
+  "wc-chem11-sbc-v3-060",
+  "wc-chem11-sbc-v3-061",
+  "wc-chem11-sbc-v3-062",
+  "wc-chem11-sbc-v3-063",
+  "wc-chem11-sbc-v3-064",
+  "wc-chem11-sbc-v3-065",
+  "wc-chem11-sbc-v3-066",
+  "wc-chem11-sbc-v3-067",
+  "wc-chem11-sbc-v3-068",
+  "wc-chem11-sbc-v3-069"
+ ],
+ "import": {
+  "batch_id": "b-aa1a4f0b3979",
+  "at": "2026-12-21T13:06:15.622152+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 49,
+  "imported": 49,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+    "set_count": 49,
+    "content_ceiling": 60,
+    "content_hash": "sha256:abda5b5de43e13e9b69053a6dfa80ab8a5d7bf1a23ccbd7df6299c919c6f1cd7"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-58e8eb4e444d",
+   "at": "2026-12-21T13:06:15.644784+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 2,
+   "imported": 2,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+     "set_count": 51,
+     "content_ceiling": 60,
+     "content_hash": "sha256:7a6d981ac79b25783cb2cb0f586add990777b6b0926d3e62bea015d393543254"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

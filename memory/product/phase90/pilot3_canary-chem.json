@@ -1,0 +1,61 @@
+{
+ "declared_budget": 0.2,
+ "bucket_left_before": 1.4527,
+ "canary": {
+  "chapter": "jee-chem-11-chemical-bonding-and-molecular-structure",
+  "cards": 10,
+  "skipped_by_model": 4,
+  "traps": 0,
+  "traps_unresolved": 0,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [],
+  "lint_examples": [
+   "Static precursor to shells: label_tile",
+   "Non-directional field: label_tile",
+   "Lattice Energy: 788 kJ/mol: ascii_subscript",
+   "Lone pairs compress angles: label_tile"
+  ],
+  "verdicts": {
+   "wc-chem11-cbams-v3-007": {
+    "anchor": "Noble Gas Config in Ions",
+    "level_ok": false
+   },
+   "wc-chem11-cbams-v3-008": {
+    "anchor": "Electrovalent Bond",
+    "level_ok": false
+   },
+   "wc-chem11-cbams-v3-020": {
+    "anchor": "NaCl Crystal Lattice",
+    "level_ok": false
+   },
+   "wc-chem11-cbams-v3-026": {
+    "anchor": "Bond Angle",
+    "level_ok": false
+   }
+  },
+  "lookalikes": [],
+  "lint": {
+   "fact_label_tile": 3,
+   "fact_ascii_subscript": 1,
+   "fact_level_below_55": 0
+  },
+  "reject": {
+   "quote_not_verbatim": 1,
+   "under_2_after_gates": 2,
+   "tile_fit": 2,
+   "number_not_in_source": 1,
+   "verifier_level_ok": 4
+  },
+  "drafted_sets": 4,
+  "verified_sets": 0,
+  "accepted_sets": 0,
+  "spent": 0.0891
+ },
+ "accepted": [],
+ "cost_per_card": 0.00891,
+ "estimate_full_run": 0.724,
+ "yield_sets_per_card": 0.0,
+ "bucket_spent": 0.1364,
+ "parent_spent": 3.142
+}

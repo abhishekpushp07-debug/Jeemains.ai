@@ -1,0 +1,195 @@
+{
+"specs": {
+"KCl i values: 1.85 (0.1m), 1.94 (0.01m), 1.98 (0.001m), 2.00 (complete dissociation).": {
+"family": "graph",
+"x": {
+"label": "m (mol/kg)",
+"min": 0,
+"max": 0.12
+},
+"y": {
+"label": "i",
+"min": 1.7,
+"max": 2.1
+},
+"points": [
+{
+"x": 0.1,
+"y": 1.85,
+"label": "0.1m"
+},
+{
+"x": 0.01,
+"y": 1.94,
+"label": "0.01m"
+},
+{
+"x": 0.001,
+"y": 1.98,
+"label": "0.001m"
+},
+{
+"x": 0,
+"y": 2.0,
+"label": "i=2"
+}
+],
+"caption": "van't Hoff factor (i) for KCl vs molality"
+},
+"Heptane and octane mixtures form an ideal solution.": {
+"family": "raoult",
+"pA0": 105.2,
+"pB0": 46.8,
+"deviation": "ideal",
+"caption": "Vapour pressure of heptane and octane ideal solution"
+},
+"At 300 K, 36 g/L glucose solution has osmotic pressure 4.98 bar.": {
+"family": "osmosis",
+"C": 0.2,
+"T": 300,
+"caption": "Osmosis of 0.2 M glucose solution at 300 K"
+},
+"Benzene and toluene form an ideal solution across the entire composition range.": {
+"family": "raoult",
+"pA0": 50.7,
+"pB0": 32.1,
+"deviation": "ideal",
+"caption": "Benzene-toluene ideal solution vapour pressure"
+},
+"At x_acetone 0: p_acetone is 0, p_chloroform is 632.8 mm Hg.": {
+"family": "graph",
+"x": {
+"label": "x_acetone",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "p (mm Hg)",
+"min": 0,
+"max": 700
+},
+"curves": [
+{
+"fn": "347.7*x + 632.8*(1-x) - 400*x*(1-x)",
+"label": "P_total"
+},
+{
+"fn": "347.7*x - 150*x*(1-x)",
+"label": "p_acetone"
+},
+{
+"fn": "632.8*(1-x) - 150*x*(1-x)",
+"label": "p_chloroform"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 632.8,
+"label": "p°_chloroform"
+}
+],
+"caption": "Negative deviation in Acetone-Chloroform mixture"
+},
+"The vapour pressure of solvent in solution is p1 = x1 * p1°.": {
+"family": "raoult",
+"pA0": 100,
+"pB0": 40,
+"deviation": "ideal",
+"caption": "Raoult's Law: p1 = x1 * p1°"
+},
+"Vapour pressure of a liquid increases as temperature increases.": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "P (kPa)",
+"min": 0,
+"max": 120
+},
+"curves": [
+{
+"fn": "101.3 * exp(0.04*(x-100))",
+"label": "Vapour Pressure"
+}
+],
+"caption": "Liquid vapour pressure increase with temperature"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 7,
+"ideas": 40,
+"template_coverage_after": 0.175
+},
+"why": {
+"Henry’s law constant for methane in benzene at 298 K is 4.27 × 10^5 mm Hg.": "Henry's law constant value in kbar vs mm Hg mismatch"
+},
+"figplan": {
+"Ethanoic acid molecules dimerise in benzene due to hydrogen bonding.": "photo:acetic acid dimer",
+"If ethanoic acid completely associates in benzene, ΔTb or ΔTf is half the normal value.": "concept",
+"In cases of molecular association, the van’t Hoff factor i is less than unity.": "concept",
+"The van’t Hoff factor i for ethanoic acid in benzene is nearly 0.5.": "concept",
+"Relative lowering of vapour pressure is modified as (p1° - p1) / p1° = i (n2 / n1).": "concept",
+"2 g benzoic acid in 25 g benzene shows 1.62 K freezing point depression.": "concept",
+"Experimental molar mass of benzoic acid in benzene is 241.98 g mol–1.": "concept",
+"The degree of association of benzoic acid in benzene is calculated as 99.2%.": "concept",
+"KCl i values: 1.85 (0.1m), 1.94 (0.01m), 1.98 (0.001m), 2.00 (complete dissociation).": "graph",
+"Acetic acid (CH3COOH) has a density of 1.06 g mL–1.": "photo:acetic acid bottle",
+"The van’t Hoff factor i for 0.6 mL acetic acid in 1 L water is 1.041.": "concept",
+"The degree of dissociation x for acetic acid in the given solution is 0.041.": "concept",
+"The dissociation constant Ka of acetic acid is calculated as 1.86 × 10–5.": "concept",
+"Laboratory concentrated nitric acid is 68% HNO3 by mass in aqueous solution.": "photo:nitric acid bottle",
+"Laboratory nitric acid (68%) has a density of 1.504 g mL–1.": "concept",
+"A 10% w/w glucose solution has a density of 1.2 g mL–1.": "concept",
+"Chloroform (CHCl3) is classified as a suspected carcinogen.": "photo:chloroform bottle",
+"Heptane and octane mixtures form an ideal solution.": "raoult",
+"At 373 K, vapour pressures: heptane is 105.2 kPa; octane is 46.8 kPa.": "concept",
+"The vapour pressure of water at 300 K is 12.3 kPa.": "concept",
+"A 5% cane sugar (sucrose) solution has a freezing point of 271 K.": "concept",
+"The molar depression constant (Kf) for benzene is 5.1 K kg mol–1.": "concept",
+"At 300 K, 36 g/L glucose solution has osmotic pressure 4.98 bar.": "osmosis",
+"Nalorphene (C19H21NO3) combats withdrawal symptoms in narcotic users.": "photo:nalorphene",
+"A standard dose of nalorphene for narcotic users is 1.5 mg.": "concept",
+"Freezing point depression increases: acetic acid < trichloroacetic acid < trifluoroacetic acid.": "concept",
+"The acid dissociation constant Ka for CH3CH2CHClCOOH is 1.4 × 10–3.": "concept",
+"The cryoscopic constant Kf for water is 1.86 K kg mol–1.": "concept",
+"Vapour pressure of water at 293 K is 17.535 mm Hg.": "concept",
+"Henry’s law constant for methane in benzene at 298 K is 4.27 × 10^5 mm Hg.": "concept",
+"The vapour pressure of pure acetone at 328 K is 741.8 mm Hg.": "concept",
+"The vapour pressure of pure chloroform at 328 K is 632.8 mm Hg.": "concept",
+"Benzene and toluene form an ideal solution across the entire composition range.": "raoult",
+"The vapour pressure of pure benzene at 300 K is 50.71 mm Hg.": "concept",
+"The vapour pressure of pure toluene at 300 K is 32.06 mm Hg.": "concept",
+"Air approximately contains 20% oxygen and 79% nitrogen by volume at 298 K.": "concept",
+"Henry’s law constant for oxygen at 298 K is 3.30 × 10^7 mm.": "henry",
+"Henry’s law constant for nitrogen at 298 K is 6.51 × 10^7 mm.": "henry",
+"The van't Hoff factor (i) for CaCl2 is 2.47 under problem 1.40 conditions.": "concept",
+"K2SO4 is assumed completely dissociated for osmotic pressure calculation in problem 1.41.": "concept",
+"At x_acetone 0: p_acetone is 0, p_chloroform is 632.8 mm Hg.": "graph",
+"At x_acetone 11.8: p_acetone is 54.9, p_chloroform is 548.1 mm Hg.": "graph",
+"At x_acetone 23.4: p_acetone is 110.1, p_chloroform is 469.4 mm Hg.": "graph",
+"At x_acetone 36.0: p_acetone is 202.4, p_chloroform is 359.7 mm Hg.": "graph",
+"At x_acetone 50.8: p_acetone is 322.7, p_chloroform is 257.7 mm Hg.": "graph",
+"At x_acetone 58.2: p_acetone is 405.9, p_chloroform is 193.6 mm Hg.": "graph",
+"At x_acetone 64.5: p_acetone is 454.1, p_chloroform is 161.2 mm Hg.": "graph",
+"At x_acetone 72.1: p_acetone is 521.1, p_chloroform is 120.7 mm Hg.": "graph",
+"Intext 1.1: C6H6 mass percentage is 15.28% and CCl4 is 84.72%.": "concept",
+"Intext 1.5: Molality is 1.5 mol kg–1 and molarity is 1.45 mol L–1.": "concept",
+"Intext 1.9 result: The vapour pressure of the solution is 23.4 mm Hg.": "concept",
+"Intext 1.12 result: The vapour pressure value is 30.96 Pa.": "concept",
+"'Colligative' comes from Latin: 'co' means together, 'ligare' means to bind.": "concept",
+"The vapour pressure of solvent in solution is p1 = x1 * p1°.": "raoult",
+"With multiple non-volatile solutes, vapour pressure lowering depends on their mole fraction sum.": "concept",
+"For dilute solutions, relative lowering of vapour pressure is simplified as (p1° - p1)/p1° = n2/n1.": "colligative",
+"Solute molar mass M2 = (w2 * M1 * p1°) / ((p1° - p1) * w1).": "concept",
+"The vapour pressure of pure benzene at a specific temperature is 0.850 bar.": "concept",
+"Vapour pressure of a liquid increases as temperature increases.": "graph",
+"Water boils at 373.15 K at 1.013 bar (1 atmosphere) pressure.": "photo:boiling water"
+}
+}

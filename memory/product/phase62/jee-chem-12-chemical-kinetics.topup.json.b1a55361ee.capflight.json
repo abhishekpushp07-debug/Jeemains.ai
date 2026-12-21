@@ -1,0 +1,117 @@
+{
+"specs": {
+"Initial rate r0 is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹ when [A]=0.20 and [B]=0.30 in Exercise 3.10.": {
+"family": "graph",
+"x": {
+"label": "[A] (mol/L)",
+"min": 0,
+"max": 0.5
+},
+"y": {
+"label": "r (mol L⁻¹ s⁻¹)",
+"min": 0,
+"max": 0.0001
+},
+"points": [
+{
+"x": 0.2,
+"y": 5.07e-05,
+"label": "r0"
+}
+],
+"caption": "Initial rate r0 vs concentration [A]"
+},
+"At 318K, the concentration of N₂O₅ at t=3200s is 0.35 × 10² mol L⁻¹.": {
+"family": "ratecurve",
+"order": 1,
+"R0": 175.0,
+"k": 0.0005,
+"caption": "N₂O₅ concentration vs time at 318 K"
+},
+"MnO₂ catalyses the decomposition of 2KClO₃ into 2KCl and 3O₂.": {
+"family": "catalyst",
+"Ea": 150,
+"Ea_cat": 100,
+"dH": -45,
+"caption": "MnO₂ catalysed decomposition of KClO₃"
+},
+"The experimental rate expression for CHCl₃ + Cl₂ → CCl₄ + HCl is Rate = k[CHCl₃][Cl₂]¹/².": {
+"family": "graph",
+"x": {
+"label": "[Cl₂]",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "sqrt(x)",
+"label": "Rate = k[CHCl₃][Cl₂]^0.5"
+}
+],
+"caption": "Rate dependence on [Cl₂] for CHCl₃ chlorination"
+},
+"Hydrolysis of ethyl acetate experimental rate expression: Rate = k[CH₃COOC₂H₅]¹ [H₂O]⁰.": {
+"family": "graph",
+"x": {
+"label": "[H₂O]",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "1",
+"label": "Rate ∝ [H₂O]⁰"
+}
+],
+"caption": "Rate vs [H₂O] for ethyl acetate hydrolysis"
+}
+},
+"report": {
+"template_planned": 10,
+"spec_written": 10,
+"code_ok": 10,
+"judged_ok": 5,
+"ideas": 15,
+"template_coverage_after": 0.333
+},
+"why": {
+"NE is the number of molecules with energy E; NT represents the total number of molecules.": "Boltzmann distribution curve peak is incorrectly drawn as flat.",
+"From 50s to 100s, [C₄H₉Cl] changes 0.0905 to 0.0820 mol L⁻¹, rav = 1.70 × 10⁻⁴ mol L⁻¹s⁻¹.": "Generic template reused, lacks specific data points 50s and 100s.",
+"From 700s to 800s, [C₄H₉Cl] changes 0.0210 to 0.017 mol L⁻¹, rav = 0.4 × 10⁻⁴ mol L⁻¹s⁻¹.": "Generic template reused, lacks specific data points 700s and 800s.",
+"At t = 350 s, the instantaneous rate of butyl chloride hydrolysis is 1.0 × 10⁻⁴ mol L⁻¹s⁻¹.": "Generic template reused, lacks tangent or instantaneous rate at 350s.",
+"The average rate for N₂O₅ decomposition is 4.07 × 10⁻² mol L⁻¹h⁻¹.": "Lacks required average rate numerical values and correct time points."
+},
+"figplan": {
+"Initial rate r0 is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹ when [A]=0.20 and [B]=0.30 in Exercise 3.10.": "graph",
+"Initial rate r0 is 5.07 × 10⁻⁵ mol L⁻¹ s⁻¹ when [A]=0.20 and [B]=0.10 in Exercise 3.10.": "graph",
+"At 318K, the concentration of N₂O₅ at t=3200s is 0.35 × 10² mol L⁻¹.": "ratecurve",
+"The Arrhenius pre-exponential factor A is given as 4 × 10¹⁰ s⁻¹ for a specific reaction.": "arrhenius",
+"The order of a reaction is not fixed and can be altered by changing experimental conditions.": "concept",
+"NE is the number of molecules with energy E; NT represents the total number of molecules.": "concept",
+"MnO₂ catalyses the decomposition of 2KClO₃ into 2KCl and 3O₂.": "catalyst",
+"The experimental rate expression for CHCl₃ + Cl₂ → CCl₄ + HCl is Rate = k[CHCl₃][Cl₂]¹/².": "graph",
+"Hydrolysis of ethyl acetate experimental rate expression: Rate = k[CH₃COOC₂H₅]¹ [H₂O]⁰.": "graph",
+"KClO₃ + 6FeSO₄ + 3H₂SO₄ → products appears tenth order but is actually second order.": "concept",
+"From 50s to 100s, [C₄H₉Cl] changes 0.0905 to 0.0820 mol L⁻¹, rav = 1.70 × 10⁻⁴ mol L⁻¹s⁻¹.": "concept",
+"From 100s to 150s, [C₄H₉Cl] changes 0.0820 to 0.0741 mol L⁻¹, rav = 1.58 × 10⁻⁴ mol L⁻¹s⁻¹.": "ratecurve",
+"From 700s to 800s, [C₄H₉Cl] changes 0.0210 to 0.017 mol L⁻¹, rav = 0.4 × 10⁻⁴ mol L⁻¹s⁻¹.": "concept",
+"At t = 350 s, the instantaneous rate of butyl chloride hydrolysis is 1.0 × 10⁻⁴ mol L⁻¹s⁻¹.": "concept",
+"At t = 450 s, the instantaneous rate of butyl chloride hydrolysis is 6.4 × 10⁻⁵ mol L⁻¹s⁻¹.": "ratecurve",
+"For Hg(l) + Cl₂(g) → HgCl₂(s), rate = -Δ[Hg]/Δt = -Δ[Cl₂]/Δt = Δ[HgCl₂]/Δt.": "concept",
+"For 5 Br⁻ + BrO₃⁻ + 6 H⁺ → products, rate = -1/5 Δ[Br⁻]/Δt = -Δ[BrO₃⁻]/Δt = -1/6 Δ[H⁺]/Δt.": "concept",
+"Equation for N₂O₅ gas-phase decomposition: 2 N₂O₅ (g) → 4 NO₂ (g) + O₂ (g).": "photo:glass flasks",
+"The average rate for N₂O₅ decomposition is 4.07 × 10⁻² mol L⁻¹h⁻¹.": "concept",
+"The average rate for N₂O₅ decomposition is 1.13 × 10⁻⁵ mol L⁻¹s⁻¹.": "graph",
+"In the stoichiometry of N₂O₅ decomposition, the reaction Rate = 1/4 Δ[NO₂]/Δt.": "concept"
+}
+}

@@ -3248,13 +3248,31 @@
    ]
   },
   "wc-bio11-aofp-v3-026": {
-   "family": "compare",
-   "labels": [
-    "Xylem",
-    "Conjunctive Tissue",
-    "Phloem"
+   "family": "ctable",
+   "title": "Root Vascular Arrangement",
+   "columns": [
+    "Tissue",
+    "Function",
+    "Position"
    ],
-   "caption": "Vascular arrangement in Root Stele"
+   "rows": [
+    [
+     "Xylem",
+     "Water transport",
+     "Radial patches"
+    ],
+    [
+     "Phloem",
+     "Food transport",
+     "Alternating patches"
+    ],
+    [
+     "Conjunctive",
+     "Parenchyma",
+     "Between X/P"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-027": {
    "family": "flow",
@@ -3288,19 +3306,48 @@
    ]
   },
   "wc-bio11-aofp-v3-031": {
-   "family": "flow",
-   "steps": [
-    "Polyarch Condition in Monocot Roots",
-    "Nxylem > 6",
-    "polyarch xylem and large pith"
-   ]
+   "family": "ctable",
+   "title": "Root Vascular Condition",
+   "columns": [
+    "Feature",
+    "Dicot Root",
+    "Monocot Root"
+   ],
+   "rows": [
+    [
+     "Xylem Patches",
+     "2-4 (Diarch-Tetrarch)",
+     "> 6 (Polyarch)"
+    ],
+    [
+     "Pith",
+     "Small/Absent",
+     "Large/Well-developed"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-032": {
-   "family": "flow",
-   "steps": [
-    "Large Pith in Monocotyledonous Roots",
-    "is always found internal to the polyarch vascular bundles"
-   ]
+   "family": "ctable",
+   "title": "Root Anatomy Comparison",
+   "columns": [
+    "Feature",
+    "Monocot Root",
+    "Dicot Root"
+   ],
+   "rows": [
+    [
+     "Pith",
+     "Large/Well-developed",
+     "Small/Inconspicuous"
+    ],
+    [
+     "Xylem bundles",
+     "> 6 (Polyarch)",
+     "2-4 (Diarch-Tetrarch)"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-033": {
    "family": "compare",
@@ -3365,11 +3412,31 @@
    ]
   },
   "wc-bio11-aofp-v3-042": {
-   "family": "flow",
-   "steps": [
-    "Dicot Stem Vascular Bundles: Conjoint and Open",
-    "monocot bundles are 'closed' as they lack cambium"
-   ]
+   "family": "ctable",
+   "title": "Dicot Vascular Bundle (Sunflower)",
+   "columns": [
+    "Part",
+    "Radius (mm)",
+    "Type"
+   ],
+   "rows": [
+    [
+     "Phloem",
+     "4.0",
+     "Outer"
+    ],
+    [
+     "Cambium",
+     "3.9",
+     "Middle strip"
+    ],
+    [
+     "Xylem",
+     "3.8",
+     "Inner (Endarch)"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-043": {
    "family": "graph",
@@ -3414,45 +3481,156 @@
    "family": "photo"
   },
   "wc-bio11-aofp-v3-046": {
-   "family": "flow",
-   "steps": [
-    "Secondary Growth Potential in Dicot Stems",
-    "potential is realized"
-   ]
+   "family": "ctable",
+   "title": "Secondary Growth Potential",
+   "columns": [
+    "Bundle Type",
+    "Cambium Status",
+    "Growth"
+   ],
+   "rows": [
+    [
+     "Open (Dicot)",
+     "Present",
+     "Secondary growth"
+    ],
+    [
+     "Closed (Monocot)",
+     "Absent",
+     "No secondary growth"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-047": {
-   "family": "flow",
-   "steps": [
-    "Scattered Vascular Bundles in Monocot Stems",
-    "In a transverse section of a monocot stem"
-   ]
+   "family": "ctable",
+   "title": "Monocot Stem Bundle Distribution",
+   "columns": [
+    "Region",
+    "Bundle Size",
+    "Density"
+   ],
+   "rows": [
+    [
+     "Peripheral",
+     "Small",
+     "High"
+    ],
+    [
+     "Central",
+     "Large",
+     "Low"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-048": {
-   "family": "flow",
-   "steps": [
-    "Undifferentiated Ground Tissue in Monocots",
-    "Monocot stems lack the compartmentalization into cortex"
-   ]
+   "family": "ctable",
+   "title": "Monocot Stem Anatomy",
+   "columns": [
+    "Layer",
+    "Tissue Type",
+    "Differentiation"
+   ],
+   "rows": [
+    [
+     "Epidermis",
+     "Protective",
+     "Distinct"
+    ],
+    [
+     "Hypodermis",
+     "Sclerenchyma",
+     "Distinct"
+    ],
+    [
+     "Ground Tissue",
+     "Parenchyma",
+     "Undifferentiated"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-049": {
-   "family": "flow",
-   "steps": [
-    "Conjoint and Closed Bundles in Monocots",
-    "These features are definitive for monocot stem anatomy"
-   ]
+   "family": "ctable",
+   "title": "Monocot Vascular Bundle",
+   "columns": [
+    "Feature",
+    "Status",
+    "Position"
+   ],
+   "rows": [
+    [
+     "Cambium",
+     "Absent",
+     "Closed"
+    ],
+    [
+     "Xylem",
+     "Internal",
+     "Conjoint"
+    ],
+    [
+     "Phloem",
+     "External",
+     "Conjoint"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-050": {
-   "family": "compare",
-   "left": "Monocot Stem (No Phloem Parenchyma)",
-   "right": "Dicot Stem (Phloem Parenchyma Present)",
-   "caption": "Phloem composition difference in stems"
+   "family": "ctable",
+   "title": "Phloem Cell Types Observed (Maize)",
+   "columns": [
+    "Cell Type",
+    "Present",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Sieve Tubes",
+     "Yes",
+     "Conducting"
+    ],
+    [
+     "Companion Cells",
+     "Yes",
+     "Metabolic"
+    ],
+    [
+     "Phloem Parenchyma",
+     "No",
+     "Absent in Monocots"
+    ]
+   ],
+   "mark": "min"
   },
   "wc-bio11-aofp-v3-051": {
-   "family": "flow",
-   "steps": [
-    "Water-containing Cavities in Monocot Vascular Bundles",
-    "These cavities are absent in the roots of the same plants"
-   ]
+   "family": "ctable",
+   "title": "Protoxylem Cavity",
+   "columns": [
+    "Plant",
+    "Cavity",
+    "Origin"
+   ],
+   "rows": [
+    [
+     "Maize Stem",
+     "Present",
+     "Disintegration"
+    ],
+    [
+     "Lily Stem",
+     "Present",
+     "Lysigenous"
+    ],
+    [
+     "Maize Root",
+     "Absent",
+     "Intact"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-052": {
    "family": "flow",
@@ -3462,11 +3640,26 @@
    ]
   },
   "wc-bio11-aofp-v3-053": {
-   "family": "flow",
-   "steps": [
-    "Stomatal Distribution in Dorsiventral Leaves",
-    "Stomatal frequency is influenced by environmental conditions"
-   ]
+   "family": "ctable",
+   "title": "Stomatal Frequency",
+   "columns": [
+    "Surface",
+    "Stomatal Count",
+    "Leaf Type"
+   ],
+   "rows": [
+    [
+     "Adaxial (Upper)",
+     "Low",
+     "Dorsiventral"
+    ],
+    [
+     "Abaxial (Lower)",
+     "High",
+     "Dorsiventral"
+    ]
+   ],
+   "mark": "max"
   },
   "wc-bio11-aofp-v3-054": {
    "family": "compare",
@@ -3494,12 +3687,8 @@
    "family": "photo"
   },
   "wc-bio11-aofp-v3-058": {
-   "family": "compare",
-   "items": [
-    "Dicot: Variable veins",
-    "Monocot: Uniform veins"
-   ],
-   "caption": "Comparison of bundle sizes in reticulate vs parallel venation"
+   "family": "venation",
+   "type": "both"
   },
   "wc-bio11-aofp-v3-059": {
    "family": "flow",
@@ -3555,13 +3744,107 @@
     "to": 50,
     "label": "1 mm shield"
    }
+  },
+  "wc-bio11-aofp-v3-078": {
+   "family": "bcell",
+   "kind": "plant",
+   "highlight": "cytoplasm",
+   "note": "Parenchyma: The Fundamental Plant Tissue",
+   "seed": 7
+  },
+  "wc-bio11-aofp-v3-070": {
+   "family": "graph",
+   "x": {
+    "label": "Distance from tip (mm)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Cell Division Rate",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10*exp(-x)",
+     "label": "Mitotic Activity"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 3.67,
+     "label": "Meristematic Zone End"
+    }
+   ]
+  },
+  "wc-bio11-aofp-v3-104": {
+   "family": "ctable",
+   "title": "Hemp Phloem Fibres",
+   "columns": [
+    "Feature",
+    "Description"
+   ],
+   "rows": [
+    [
+     "Origin",
+     "Secondary phloem"
+    ],
+    [
+     "Cell type",
+     "Sclerenchyma"
+    ],
+    [
+     "State",
+     "Dead (thick-walled)"
+    ],
+    [
+     "Use",
+     "Rope making"
+    ]
+   ]
+  },
+  "wc-bio11-aofp-v3-114": {
+   "family": "ctable",
+   "title": "Vascular Bundle Sizes",
+   "columns": [
+    "Location",
+    "Maize Stem T.S.",
+    "Maize Leaf"
+   ],
+   "rows": [
+    [
+     "Peripheral",
+     "150 μm",
+     "100 μm"
+    ],
+    [
+     "Central",
+     "300 μm",
+     "100 μm"
+    ]
+   ],
+   "mark": "max"
   }
  },
  "refigure": {
   "replaced": [
-   "wc-bio11-aofp-v3-006",
-   "wc-bio11-aofp-v3-043",
-   "wc-bio11-aofp-v3-115"
+   "wc-bio11-aofp-v3-026",
+   "wc-bio11-aofp-v3-032",
+   "wc-bio11-aofp-v3-042",
+   "wc-bio11-aofp-v3-046",
+   "wc-bio11-aofp-v3-047",
+   "wc-bio11-aofp-v3-048",
+   "wc-bio11-aofp-v3-049",
+   "wc-bio11-aofp-v3-050",
+   "wc-bio11-aofp-v3-051",
+   "wc-bio11-aofp-v3-053",
+   "wc-bio11-aofp-v3-078",
+   "wc-bio11-aofp-v3-031",
+   "wc-bio11-aofp-v3-058",
+   "wc-bio11-aofp-v3-070",
+   "wc-bio11-aofp-v3-104",
+   "wc-bio11-aofp-v3-114"
   ],
   "unresolved": {
    "wc-bio11-aofp-v3-001": [
@@ -3571,13 +3854,13 @@
     "text family again"
    ],
    "wc-bio11-aofp-v3-005": [
-    "judge: Guard cells are drawn as bean/kidney shape instead of dumb-bell shape."
+    "judge: Guard cells are bean-shaped (kidney-shaped) instead of dumb-bell shaped as required by the card."
    ],
    "wc-bio11-aofp-v3-010": [
-    "judge: Diagram shows a generic plant cell with chloroplasts, not a root hair extension."
+    "judge: Diagram shows a neuron instead of root hairs."
    ],
    "wc-bio11-aofp-v3-011": [
-    "judge: Diagram shows a generic plant cell, not trichomes of the stem."
+    "text family again"
    ],
    "wc-bio11-aofp-v3-013": [
     "text family again"
@@ -3586,19 +3869,19 @@
     "text family again"
    ],
    "wc-bio11-aofp-v3-017": [
-    "judge: Diagram shows a plant cell instead of a vascular bundle cross-section."
+    "text family again"
    ],
    "wc-bio11-aofp-v3-019": [
-    "judge: Diagram shows a generic plant cell, not a dicot root transverse section with epiblema."
+    "text family again"
    ],
    "wc-bio11-aofp-v3-021": [
-    "no spec"
+    "text family again"
    ],
    "wc-bio11-aofp-v3-022": [
-    "judge: Diagram shows stomatal guard cells instead of Casparian strips and endodermal cell walls."
+    "judge: Diagram shows a generic plant cell, not Casparian strips or apoplastic/symplastic pathways."
    ],
    "wc-bio11-aofp-v3-023": [
-    "text family again"
+    "judge: Diagram shows a generic plant cell instead of the pericycle layer in root stele."
    ],
    "wc-bio11-aofp-v3-024": [
     "text family again"
@@ -3606,113 +3889,78 @@
    "wc-bio11-aofp-v3-025": [
     "text family again"
    ],
-   "wc-bio11-aofp-v3-026": [
-    "text family again"
-   ],
    "wc-bio11-aofp-v3-027": [
-    "text family again"
+    "floral: 'K(4)' is not the card's formula",
+    "floral: 'C(4)' is not the card's formula"
    ],
    "wc-bio11-aofp-v3-028": [
-    "text family again"
+    "judge: Diagram shows a plant cell organelles instead of the root stele tissues."
    ],
    "wc-bio11-aofp-v3-029": [
     "text family again"
    ],
    "wc-bio11-aofp-v3-030": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-031": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-032": [
-    "text family again"
+    "judge: Diagram shows plant cell organelles instead of monocot root tissue organization."
    ],
    "wc-bio11-aofp-v3-033": [
     "text family again"
    ],
    "wc-bio11-aofp-v3-034": [
-    "text family again"
+    "judge: Diagram shows stomatal mechanism instead of dicot stem epidermis with trichomes and cuticle."
    ],
    "wc-bio11-aofp-v3-035": [
-    "judge: Incorrectly models plant stem anatomy as a block-and-spring mechanical system."
+    "judge: Incorrectly models plant tissue biology as a spring-mass mechanical oscillator."
    ],
    "wc-bio11-aofp-v3-036": [
-    "text family again"
+    "judge: Diagram is a table of cortical zones instead of showing parenchyma cells with air spaces."
    ],
    "wc-bio11-aofp-v3-037": [
-    "text family again"
+    "ctable needs 2-5 columns and 2-6 rows"
    ],
    "wc-bio11-aofp-v3-038": [
-    "text family again"
+    "ctable needs 2-5 columns and 2-6 rows"
    ],
    "wc-bio11-aofp-v3-039": [
-    "text family again"
+    "ctable needs 2-5 columns and 2-6 rows"
    ],
    "wc-bio11-aofp-v3-040": [
-    "text family again"
+    "ctable needs 2-5 columns and 2-6 rows"
    ],
    "wc-bio11-aofp-v3-041": [
-    "no spec"
-   ],
-   "wc-bio11-aofp-v3-042": [
-    "text family again"
+    "ctable needs 2-5 columns and 2-6 rows"
    ],
    "wc-bio11-aofp-v3-044": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-046": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-047": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-048": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-049": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-050": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-051": [
-    "text family again"
+    "ctable needs 2-5 columns and 2-6 rows"
    ],
    "wc-bio11-aofp-v3-052": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-053": [
-    "text family again"
+    "judge: Diagram shows stomatal movement mechanism, but the card is about dorsiventral leaf cross-section anatomy."
    ],
    "wc-bio11-aofp-v3-054": [
-    "text family again"
+    "judge: Diagram shows a general plant cell, not the leaf mesophyll tissue specified in the card."
    ],
    "wc-bio11-aofp-v3-055": [
-    "text family again"
+    "judge: Shows a generic plant cell instead of vertical columnar palisade cells."
    ],
    "wc-bio11-aofp-v3-056": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-058": [
-    "text family again"
+    "judge: Diagram shows a plant cell organelles instead of loosely packed spongy parenchyma tissue with air cavities."
    ],
    "wc-bio11-aofp-v3-059": [
-    "text family again"
+    "judge: Diagram shows a generic plant cell instead of vascular bundle sheath cells."
    ],
    "wc-bio11-aofp-v3-060": [
-    "text family again"
+    "judge: Diagram shows a plant cell instead of isobilateral leaf anatomy."
    ],
    "wc-bio11-aofp-v3-063": [
-    "text family again"
+    "judge: Diagram shows stomatal opening/closing instead of leaf rolling by bulliform cells."
    ],
    "wc-bio11-aofp-v3-064": [
-    "text family again"
+    "judge: Card is about plant tissue and parenchyma cells, but diagram shows a single plant cell."
    ],
    "wc-bio11-aofp-v3-065": [
-    "text family again"
+    "judge: Diagram shows cell cycle phases instead of meristematic versus permanent tissues."
    ],
    "wc-bio11-aofp-v3-066": [
-    "text family again"
+    "judge: Diagram shows cell cycle mitosis stages, but card is about plant tissue classification (meristematic vs permanent)."
    ],
    "wc-bio11-aofp-v3-067": [
     "text family again"
@@ -3722,9 +3970,6 @@
    ],
    "wc-bio11-aofp-v3-069": [
     "text family again"
-   ],
-   "wc-bio11-aofp-v3-070": [
-    "curve 'exp(-5*x)' uses 5 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-aofp-v3-072": [
     "text family again"
@@ -3744,17 +3989,14 @@
    "wc-bio11-aofp-v3-077": [
     "text family again"
    ],
-   "wc-bio11-aofp-v3-078": [
-    "text family again"
-   ],
    "wc-bio11-aofp-v3-079": [
-    "text family again"
+    "judge: Diagram shows a generic plant cell rather than specific parenchyma morphology and intercellular spaces."
    ],
    "wc-bio11-aofp-v3-080": [
     "text family again"
    ],
    "wc-bio11-aofp-v3-081": [
-    "text family again"
+    "judge: Diagram shows a generic plant cell, not collenchyma with corner thickening and neighboring cells."
    ],
    "wc-bio11-aofp-v3-082": [
     "text family again"
@@ -3763,61 +4005,60 @@
     "text family again"
    ],
    "wc-bio11-aofp-v3-084": [
-    "text family again"
+    "curve '10*x' uses 10 - not in the card's text (plot the card's own equation)",
+    "curve '10*x' uses 10 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-aofp-v3-087": [
-    "judge: Diagram incorrectly shows a generic physics force diagram instead of gymnosperm xylem tracheid structure."
+    "text family again"
    ],
    "wc-bio11-aofp-v3-088": [
-    "no spec"
+    "curve '0.1*x' uses 0.1 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-aofp-v3-089": [
-    "text family again"
+    "figure shows 3600 ('3600 mm/h') - not in the card's text",
+    "curve '3.6*x' uses 3.6 - not in the card's text (plot the card's own equation)"
    ],
    "wc-bio11-aofp-v3-091": [
     "text family again"
    ],
    "wc-bio11-aofp-v3-092": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-093": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-094": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-095": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-096": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-097": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-098": [
-    "judge: Diagram shows a generic plant cell with nucleus and chloroplasts, violating mature sieve element biology."
+    "no spec"
    ],
    "wc-bio11-aofp-v3-099": [
-    "judge: Diagram labels a nucleus, contradicting the card's theme that mature sieve elements are enucleate."
+    "no spec"
    ],
    "wc-bio11-aofp-v3-100": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-101": [
-    "text family again"
+    "no spec"
    ],
    "wc-bio11-aofp-v3-102": [
-    "judge: Diagram shows a generic plant cell, not the specific phloem parenchyma cell morphology."
+    "judge: Diagram shows a generic plant cell, not phloem parenchyma morphology."
    ],
    "wc-bio11-aofp-v3-103": [
     "text family again"
    ],
-   "wc-bio11-aofp-v3-104": [
-    "judge: Diagram shows muscle/sarcomere structure instead of plant phloem fibres (bast fibres)."
-   ],
    "wc-bio11-aofp-v3-107": [
-    "judge: Diagram shows skeletal muscle structure instead of plant phloem/bast fibres."
+    "text family again"
    ],
    "wc-bio11-aofp-v3-108": [
     "text family again"
@@ -3829,14 +4070,10 @@
     "text family again"
    ],
    "wc-bio11-aofp-v3-112": [
-    "text family again"
-   ],
-   "wc-bio11-aofp-v3-114": [
-    "label too long: Stem: Scattered (siz…"
+    "judge: Metaxylem arrangement in stems is exarch, not endarch; table contains factual error."
    ],
    "wc-bio11-aofp-v3-116": [
-    "bad curve 'x < 15 ? 1 : 0': bad function: x < 15 ? 1 : 0",
-    "bad curve 'x < 15 ? 1 : 0': bad function: x < 15 ? 1 : 0"
+    "label (396.91015625, 277.94, 503.08984375, 294.06) overlaps label (359.18359375, 282.7, 460.0, 301.3)"
    ]
   },
   "stopped": null
