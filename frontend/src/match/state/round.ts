@@ -15,7 +15,7 @@ export type RoundOutcome = { outcome: "cleared" | "failed"; stars: Stars; score:
   verified: boolean; client: { score: number; stars: Stars }; error?: string };
 
 export const STATUS: Record<StatusKind, string> = { start: "READY", moved: "TILE MOVED", matched: "MATCHED!", trap: "TRAP", life: "LIFE LOST", time: "+15s", hint: "HINT", undo: "UNDONE" };
-export const tipFor = (level: number) => (level <= 20 ? "Bring matching colours side to side" : "Match each fact to its formula");
+export const tipFor = (_level?: number) => "Match each fact to its formula"; // v5.3: colours never hint, at any level
 
 /** The status line for one move's events (the most telling one wins). */
 export function statusOf(events: Event[]): StatusKind {

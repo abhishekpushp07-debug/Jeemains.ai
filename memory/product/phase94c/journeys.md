@@ -45,8 +45,8 @@
   expected: Tiles glide smoothly with spring motion and no stutter (≤2 dropped frames in 30 swipes). Absorb flows into the anchor with a ripple, and input never blocks.
 
 - id: JRN-94c12
-  steps: At L≤20, then at L≥21, read the status-line tip.
-  expected: It says "Bring matching colours side to side" at low levels and "Match each fact to its formula" at higher ones. The colour rules stay as in v4.2.
+  steps: (v5.3 rule change) At L5, then at L45, read the status-line tip and look at the tile colours over a few dozen moves.
+  expected: The tip always says "Match each fact to its formula". At EVERY level, no fact shares the colour of any anchor on the board (and none wears coral while a red anchor is on it). Facts show no symbol. Anchors keep their own distinct colour and symbol. Touching facts don't share a colour. The one-time line "Colours are just for fun — read and match by meaning" shows on the first ever round. The old "L≤20 facts wear their anchor's colour" rule is gone. Dev check: `phase94c/tools/shots.mjs hues` → `check_hues_v53.json`.
 
 - id: JRN-94c13
   steps: Pause, background the app, open help.

@@ -68,7 +68,7 @@ export function LearnedStrip({ items, onOpen }: { items: Learned[]; onOpen: (i: 
       {items.map((l, i) => (
         <Pressable key={l.set} testID={`match-learned-${i}`} accessibilityRole="button" accessibilityLabel={`Learned: ${l.anchor}. Open`} onPress={() => onOpen(i)}
           style={({ pressed }) => [styles.chip, { borderColor: colors.hairline, backgroundColor: colors.glassTop, opacity: pressed ? 0.75 : 1 }]}>
-          {l.anchor.includes(V) ? <VT text={l.anchor} size={13} color={colors.text} /> : <T variant="caption" numberOfLines={1} style={{ color: colors.text }}>{l.anchor}</T>}
+          {l.anchor.includes(V) ? <VT text={l.anchor} size={12} color={colors.text} /> : <T variant="caption" numberOfLines={1} style={{ color: colors.text }}>{l.anchor}</T>}
         </Pressable>
       ))}
     </ScrollView>
@@ -152,14 +152,14 @@ const COACH = [
   { t: "Beat the clock", b: "Each level is a timed round. If time runs out you lose a life and get 15 more seconds. One undo and one hint (−10) per round." },
 ];
 export const COACH_KEY = "match.coach.v1";
-export const DECOR_KEY = "match.coach.decor.v1";
+export const DECOR_KEY = "match.coach.decor.v2"; // v5.3: a new key, so every player sees the new line once
 
-/** v4: one coach line, once, the first time a student plays at L21+. Tap or 6 s to dismiss; play is never blocked. */
+/** v5.3: one coach line, once, on the first ever round. Tap or 6 s to dismiss; play is never blocked. */
 export function DecorTip({ onDone }: { onDone: () => void }) {
   const { colors } = useTheme();
   useEffect(() => { const t = setTimeout(onDone, 6000); return () => clearTimeout(t); }, [onDone]);
   return <Pressable testID="match-decor-tip" accessibilityRole="button" accessibilityHint="Tap to dismiss" onPress={onDone}>
-    <GlassSurface radius={16} style={styles.tip}><T variant="callout" style={{ color: colors.text }}>From level 21, colours are just for fun — match by meaning</T></GlassSurface>
+    <GlassSurface radius={16} style={styles.tip}><T variant="callout" style={{ color: colors.text }}>Colours are just for fun — read and match by meaning</T></GlassSurface>
   </Pressable>;
 }
 /** REQ-9433: four cards, 4.5 s each (18 s max), Next (last: Got it) or a tap moves on, Skip ends them; shown once. */

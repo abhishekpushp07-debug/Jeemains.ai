@@ -245,6 +245,16 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
   - **Match roadmap (owner, 20 Dec 2026, revised): 30 phases × up to 25 small pockets. Programme spend cap is $100 (owner), inside the $500 global cap; use existing data first. JEE playable by phase 6 and perfect by phase 10; NEET (adds Botany + Zoology) perfect by phase 16; English 5 phases, Logical Reasoning 4, final polish 5. The CTO decides the details.
     - **Owner budget revision (21 Dec 2026):** per-subject caps replace the single $100 cap. Physics $25, Chemistry $40 (inorganic + organic), Maths $25, Biology $50 (Botany $25 + Zoology $25), English $25 and Logical Reasoning $25. Whatever a subject leaves unspent carries forward to the next one. Shared costs (pilots, the q0 recheck) count as already spent, $4.26 at that date.
     - **Owner look (21 Dec 2026):** a colourful board of glossy water-droplet glass, using circles and squares as in the owner's reference (phase94b/ref/owner_ref_colourful.webp). This supersedes the red/white tiles.
+    - **Owner roadmap revision (21 Dec 2026): 32 phases.** JEE perfect moves to **phase 12** (more JEE polish); NEET perfect by phase 18; English phases 19–23; Logical Reasoning 24–27; final polish 28–32. Owner also asked for the **full Rapid Fire–style multiplayer for Match**. Friends are already one list across the app (rf_friends), so Rapid Fire friends show up in Match automatically and the reverse.
+      - W7 / 96 **Multiplayer 1**: live 1v1 (Quick Match + friend code, same deck/seed for both players, live opponent score, lives and tiles left, practice bot), rematch (Badla), spectate, server replay of each player's log
+      - W8 / 97 **Rewards + Multiplayer 2**: XP and diamonds only for server-verified games, rooms (invite up to 4 friends), Gang War, Cups + Cup Night, Friends League + All India boards for Match
+      - W9 / 98 Learning depth (end-of-round review linked to Wit Cards, spaced repetition of missed sets, report a tile)
+      - W10 / 99 JEE content QA (strong-model audit, level calibration from play data, Physics/Chemistry coverage repair, Maths)
+      - W11 / 100 JEE polish (low-end Android performance, sound and haptics, accessibility, onboarding)
+      - **W12 / 101 JEE PERFECT** (full JEE regression and a real-phone pass by the owner)
+      - NEET: W13–W17 Biology factory, Botany 11/12, Zoology 11/12 · **W18 NEET PERFECT** (NEET rings become portals; Stories UI retired safely)
+      - English W19–W23 · LR W24–W27 · Final W28 public API, W29 SDK, W30 performance/offline final, W31 abuse checks + full regression, W32 launch readiness
+      - The phase lists below (W7–W30) are the original plan; the list above replaces their numbering.
     Each phase's pockets are written when it starts, from what earlier phases actually delivered. Phase numbers 90–119 = Match W1–W30:**
     - **JEE track**
       - W1 / 90 POC: portable rules engine + droplet board feel test at a preview-only dev route + content pilot on 2 JEE chapters (Laws of Motion; Chemical Bonding), with cost and yield measured ([requirement](phase90/requirement.md), [journeys](phase90/journeys.md))

@@ -14,7 +14,9 @@ const em = (ch: string) => { if (ch === "\u20D7") return 0; /* the vector arrow 
 export const textWidth = (s: string, size: number, ls = 0) => { let e = 0, n = 0; for (const c of s) { e += em(c); n++; } return e * size + ls * n; };
 
 export const LINE = 1.18;
-const SIZES = [15, 14, 13, 12], SAFE = 1, M = 2.5, MV = 1.5; // M: border + rim, the least side margin; MV: top/bottom (the ink sits a further 0.12 em in)
+// v5.2 (owner: "font thoda chota"): the tile text tops out at 12.5 px (was 15; -17 %), so short tiles read calm, near the
+// reference's proportion; long texts still step down to the 12 px floor. The freed room goes to inner padding (PAD).
+const SIZES = [12.5, 12], SAFE = 1, M = 2.5, MV = 1.5; // M: border + rim, the least side margin; MV: top/bottom (the ink sits a further 0.12 em in)
 const SHY = "\u00AD";
 const HARD = /(?<=[-–—−])/, SOFT = /(?<=[-–—−\u00AD])/; // split AFTER a hyphen, dash or minus (then also a soft hyphen); the mark stays at the line end
 const show = (l: string) => (l.endsWith(SHY) ? l.slice(0, -1) + "-" : l).split(SHY).join(""); // a soft hyphen prints only at a break
@@ -22,25 +24,26 @@ const show = (l: string) => (l.endsWith(SHY) ? l.slice(0, -1) + "-" : l).split(S
 /** s: side; circle or rounded square (r = 0.2 s); wide: the face's width factor (bold anchors ~1.06); max: lines;
  *  cap: a reserved top row (circle anchors) - the text block starts below it; mark: corner marks [top, bottom, inset];
  *  inline: the symbol sits inline before line 1 instead (a fact the corner symbol would push under 12 px). */
-export type Shape = { s: number; r?: number; circle?: boolean; wide?: number; max: number; cap?: number; mark?: [number, number, number]; inline?: number };
+export type Shape = { s: number; pad?: number; r?: number; circle?: boolean; wide?: number; max: number; cap?: number; mark?: [number, number, number]; inline?: number };
 export type TileText = { size: number; ls: number; lines: string[]; squeeze: number; widths: number[]; top: number; at?: number }; // at: the line the inline badge sits on
 
 /** The usable width (px) for a line whose box spans y0..y1 (tile coordinates). */
 function avail(sh: Shape, y0: number, y1: number, size: number) {
   const k = 0.12 * size, s = sh.s; y0 += k; y1 -= k; // the ink, not the leading
   let m: number;
-  if (sh.circle) { const R = s / 2, dy = Math.max(Math.abs(y0 - R), Math.abs(y1 - R)); m = dy >= R ? R : R - Math.sqrt(R * R - dy * dy) + M; }
+  const pad = sh.pad ?? 0; // v5.2: the comfortable inset, on top of the rim margin
+  if (sh.circle) { const R = s / 2, dy = Math.max(Math.abs(y0 - R), Math.abs(y1 - R)); m = dy >= R ? R : R - Math.sqrt(R * R - dy * dy) + M + pad; }
   else {
     const r = (sh.r ?? 0.2) * s, d = Math.min(y0, s - y1); // v5.1: the squircle's corner radius (fraction of the side)
-    m = Math.max(M, d < r ? r - Math.sqrt(r * r - (r - d) ** 2) + 1.5 : 0);
-    if (sh.mark && y0 < sh.mark[1] && y1 > sh.mark[0]) m = Math.max(m, sh.mark[2]); // centred lines: a mark on one side costs both
+    m = Math.max(M, d < r ? r - Math.sqrt(r * r - (r - d) ** 2) + 1.5 : 0) + pad;
+    if (sh.mark && y0 < sh.mark[1] && y1 > sh.mark[0]) m = Math.max(m, sh.mark[2] + pad); // centred lines: a mark on one side costs both
   }
   return Math.max(0, s - 2 * m);
 }
 
 /** Candidate tops for a block of height h: centred in the tile (kept below the cap), and just below the corner marks. */
 function tops(sh: Shape, h: number, vec: number) {
-  const lo = sh.cap === undefined ? MV : sh.cap + vec, hi = sh.s - MV - h; // vec: a vector arrow above line 1 must clear the cap row
+  const pv = (sh.pad ?? 0) * 0.75, lo = (sh.cap === undefined ? MV : sh.cap + vec) + pv, hi = sh.s - MV - pv - h; // vec: a vector arrow above line 1 must clear the cap row
   if (hi < lo - 0.01) return [];
   const c = Math.min(hi, Math.max(lo, (sh.s - h) / 2)), out = [c];
   if (sh.mark && sh.mark[1] + 0.5 > c && sh.mark[1] + 0.5 <= hi) out.push(sh.mark[1] + 0.5);
@@ -88,16 +91,19 @@ function lay(sh: Shape, src: string, size: number, ls: number, punct: 0 | 1 | 2,
 const cache = new Map<string, TileText>();
 /** The largest size (and loosest tracking) at which the text fits the shape with no mid-word break. */
 export function fitTileText(text: string, sh: Shape): TileText {
-  const key = `${text}|${sh.s}|${sh.r ?? 0.2}|${sh.circle ? 1 : 0}|${sh.wide}|${sh.max}|${sh.cap}|${sh.mark}|${sh.inline}`;
+  const key = `${text}|${sh.s}|${sh.pad ?? 0}|${sh.r ?? 0.2}|${sh.circle ? 1 : 0}|${sh.wide}|${sh.max}|${sh.cap}|${sh.mark}|${sh.inline}`;
   const hit = cache.get(key);
   if (hit) return hit;
   if (cache.size > 600) cache.clear();
-  const r = fit(text, sh);
+  // v5.2: first with the comfortable inner padding (only a clean fit: >= 12 px, not condensed); else exactly as before
+  const r = (sh.pad === undefined ? fit({ ...sh, pad: padOf(sh.s) }, text, true) : null) ?? fit(sh, text, false)!;
   cache.set(key, r);
   return r;
 }
 
-function fit(text: string, sh: Shape): TileText {
+export const padOf = (s: number) => Math.max(2, s * 0.04);
+
+function fit(sh: Shape, text: string, clean: boolean): TileText | null {
   const plain = text.split(SHY).join("");
   const pass = (src: string, punct: 0 | 1 | 2): TileText | null => {
     for (const size of SIZES) for (const ls of size === 12 ? [0, -0.25, -0.5] : [0]) {
@@ -107,6 +113,7 @@ function fit(text: string, sh: Shape): TileText {
     return null;
   };
   const cond = (): TileText | null => { const l = lay(sh, plain, 12, -0.5, 1, true); return l && l.sq >= 0.72 ? { size: 12, ls: -0.5, lines: l.lines, squeeze: l.sq, widths: l.widths, top: l.top, at: l.at } : null; };
+  if (clean) return pass(plain, 0) ?? pass(plain, 1) ?? (plain !== text ? pass(text, 2) : null);
   const r = pass(plain, 0) ?? pass(plain, 1) ?? cond() ?? (plain !== text ? pass(text, 2) : null);
   if (r) return r;
   let out: TileText | null = null;

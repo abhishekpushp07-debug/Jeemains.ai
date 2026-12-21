@@ -1,0 +1,229 @@
+{
+"specs": {
+"Reacting ethyne with one equivalent of sodium metal produces monosodium ethynide and releases dihydrogen gas.": {
+"family": "scheme",
+"reactants": [
+"C#C",
+"[Na]"
+],
+"products": [
+"[C-]#C.[Na+]",
+"[H][H]"
+],
+"conditions": "1 equivalent",
+"caption": "Reaction of ethyne with sodium metal"
+},
+"The IUPAC name for the four-carbon alkene CH3–CH2–CH=CH2 is But-1-ene.": {
+"family": "skeletal",
+"smiles": "CCC=C",
+"name": "but-1-ene",
+"caption": "Skeletal structure of but-1-ene"
+},
+"Ethene's pi-bond forms through the sideways or lateral overlapping of two unhybridized 2p carbon orbitals.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Pi-bond formation in ethene (sideways orbital overlap)"
+},
+"Alkenes react with water, catalyzed by a few drops of concentrated sulphuric acid, to form alcohols.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"O"
+],
+"products": [
+"CCO"
+],
+"conditions": "conc. H2SO4",
+"caption": "Acid-catalyzed hydration of ethene to ethanol"
+},
+"The rate of halogen replacement of alkane hydrogens follows the specific sequence: 3° > 2° > 1°.": {
+"family": "energy",
+"levels": [
+0,
+30,
+50,
+70,
+-20
+],
+"names": [
+"R",
+"TS(3°)",
+"TS(2°)",
+"TS(1°)",
+"P"
+],
+"caption": "Activation energy comparison for alkane halogenation"
+},
+"Alkanes heated in air oxidize to carbon dioxide and water, releasing a large amount of heat.": {
+"family": "scheme",
+"reactants": [
+"C",
+"O=O"
+],
+"products": [
+"O=C=O",
+"O"
+],
+"conditions": "Excess air / Δ",
+"caption": "Complete combustion of methane"
+},
+"Incomplete combustion of alkanes with an insufficient supply of air produces finely divided carbon black.": {
+"family": "scheme",
+"reactants": [
+"C",
+"O=O"
+],
+"products": [
+"[C]",
+"O"
+],
+"conditions": "Insufficient air",
+"caption": "Incomplete combustion producing carbon black"
+},
+"Heating n-alkanes with anhydrous AlCl3 and HCl gas induces isomerisation into branched-chain alkanes.": {
+"family": "scheme",
+"reactants": [
+"CCCC"
+],
+"products": [
+"CC(C)C"
+],
+"conditions": "anh. AlCl3, HCl, Δ",
+"caption": "Isomerisation of n-butane to 2-methylpropane"
+},
+"n-Alkanes with six or more carbons form benzene when heated with V, Mo, or Cr oxides.": {
+"family": "scheme",
+"reactants": [
+"CCCCCC"
+],
+"products": [
+"c1ccccc1"
+],
+"conditions": "Cr2O3/V2O5, 773K",
+"caption": "Aromatization of n-hexane to benzene"
+},
+"Dodecane (C12H26) heated to 973K with Pt/Pd/Ni catalyst yields heptane, pentene, and other smaller molecules.": {
+"family": "scheme",
+"reactants": [
+"CCCCCCCCCCCC"
+],
+"products": [
+"CCCCCCC",
+"CCCC=C"
+],
+"conditions": "Pt/Pd/Ni, 973K",
+"caption": "Cracking of dodecane into heptane and pentene"
+},
+"Rotation around C-C single bonds is hindered by a small energy barrier of 1-20 kJ/mol.": {
+"family": "newman",
+"phi": 60,
+"caption": "Torsional energy barrier for ethane rotation"
+},
+"Any intermediate conformation existing between the eclipsed and staggered forms is termed a skew conformation.": {
+"family": "newman",
+"phi": 30,
+"caption": "Newman projection of ethane in a skew conformation"
+},
+"Ethane's bond angles and bond lengths remain constant across all possible staggered, eclipsed, and skew conformations.": {
+"family": "newman",
+"phi": 60,
+"caption": "Ethane Newman projection (constant bond parameters)"
+},
+"Figure 9.3 shows Newman projections of ethane, viewing the C-C bond head-on to show dihedral angles.": {
+"family": "newman",
+"phi": 0,
+"caption": "Newman projection of ethane (eclipsed view)"
+},
+"The energy difference between the staggered and eclipsed conformations of ethane is 12.5 kJ/mol.": {
+"family": "newman",
+"phi": 60,
+"caption": "Staggered conformation of ethane (12.5 kJ/mol minimum)"
+},
+"Ethane molecules overcome the 12.5 kJ/mol rotation barrier through intermolecular collisions at ordinary temperatures.": {
+"family": "newman",
+"phi": 0,
+"caption": "Eclipsed conformation of ethane (rotation barrier)"
+},
+"Incomplete combustion of organic materials like tobacco, coal, and petroleum produces carcinogenic polynuclear hydrocarbons.": {
+"family": "skeletal",
+"smiles": "c1ccc2c(c1)cc3ccc4cccc5c4c3c2cc5",
+"name": "benzo[a]pyrene",
+"caption": "Benzo[a]pyrene: A carcinogenic polynuclear hydrocarbon"
+}
+},
+"report": {
+"template_planned": 33,
+"spec_written": 32,
+"code_ok": 25,
+"judged_ok": 17,
+"ideas": 52,
+"template_coverage_after": 0.327
+},
+"why": {
+"2-Methylpropane is oxidized by aqueous KMnO4 specifically to form the tertiary alcohol 2-methylpropane-2-ol.": "Reactant 2-methylpropane is missing, only product shown.",
+"Methane reacts with steam at 1273K over a nickel catalyst to produce CO and H2.": "Equation shows incorrect chemistry with oxonium ion and carbon monoxide.",
+"Pyrolysis (cracking) is the thermal decomposition of higher alkanes into smaller hydrocarbon fragments using heat.": "Propane cracking gives ethene and methane instead of ethene/propene."
+},
+"figplan": {
+"Ethyne is prepared industrially by reacting calcium carbide with water, yielding ethyne and calcium hydroxide.": "scheme",
+"Reacting ethyne with one equivalent of sodium metal produces monosodium ethynide and releases dihydrogen gas.": "scheme",
+"Benzene is the fundamental starting molecule for synthesizing various derivatives, dyes, drugs, and organic compounds.": "concept",
+"The IUPAC name for the four-carbon alkene CH3–CH2–CH=CH2 is But-1-ene.": "skeletal",
+"The IUPAC name for the conjugated four-carbon diene CH2=CH–CH=CH2 is Buta-1,3-diene.": "skeletal",
+"Structure (i) 2,8-dimethyl-3,6-decadiene in Problem 9.7 contains 33 sigma bonds and 2 pi bonds.": "concept",
+"Structure (ii) 1,3,5,7-octatetraene in Problem 9.7 contains 17 sigma bonds and 4 pi bonds.": "sigmapi",
+"Structure (iii) 2-n-propylpent-1-ene in Problem 9.7 contains 23 sigma bonds and 1 pi bond.": "sigmapi",
+"Structure (iv) 4-ethyl-2,6-dimethyl-dec-4-ene in Problem 9.7 contains 41 sigma bonds and 1 pi bond.": "sigmapi",
+"Ethene's pi-bond forms through the sideways or lateral overlapping of two unhybridized 2p carbon orbitals.": "sigmapi",
+"Alkenes react with water, catalyzed by a few drops of concentrated sulphuric acid, to form alcohols.": "scheme",
+"Polymers are used to manufacture plastic bags, squeeze bottles, refrigerator dishes, toys, pipes, and electronic cabinets.": "photo:plastic products",
+"Polypropene is specifically utilized in the manufacture of milk crates, plastic buckets, and other moulded articles.": "photo:plastic bucket",
+"Petrochemicals serve as the prominent starting materials for manufacturing various commercially important organic products.": "photo:oil refinery",
+"LPG is the abbreviation for Liquefied Petroleum Gas, used for domestic and industrial energy.": "photo:LPG cylinder",
+"Both Liquefied Petroleum Gas (LPG) and Compressed Natural Gas (CNG) are obtained from petroleum sources.": "concept",
+"Decane (C10H22) is capable of existing in as many as 75 different structural isomers.": "concept",
+"The IUPAC name for (CH3)3CCH2C(CH3)3 is 2,2,4,4-tetramethylpentane, following longest chain and locant rules.": "concept",
+"Unlike their higher homologues, lower alkanes do not typically undergo nitration and sulphonation reactions.": "concept",
+"Dichloromethane (CH2Cl2) reacts with chlorine gas (Cl2) to form trichloromethane, commonly known as chloroform (CHCl3).": "concept",
+"Trichloromethane (CHCl3) reacts with Cl2 in the presence of light to form tetrachloromethane (CCl4).": "concept",
+"2,2-Dimethylpropane (C5H12) has a molecular mass of 72 u, b.p. 282.5 K, and m.p. 256.4 K.": "concept",
+"Heptane (C7H16) has a molecular mass of 100 u, b.p. 371.4 K, and m.p. 182.4 K.": "graph",
+"Octane (C8H18) has a molecular mass of 114 u, b.p. 398.7 K, and m.p. 216.2 K.": "graph",
+"The rate of halogen replacement of alkane hydrogens follows the specific sequence: 3° > 2° > 1°.": "energy",
+"Fluorination of alkanes is too violent and exothermic to be safely controlled under standard laboratory conditions.": "concept",
+"Alkane iodination is slow and reversible, requiring oxidizing agents like HIO3 or HNO3 to proceed.": "concept",
+"Alkanes heated in air oxidize to carbon dioxide and water, releasing a large amount of heat.": "scheme",
+"The combustion of methane is highly exothermic with an enthalpy change of ΔH = –890 kJ/mol.": "concept",
+"The combustion of butane (C4H10) releases a large enthalpy of ΔH = –2875.84 kJ/mol.": "concept",
+"Incomplete combustion of alkanes with an insufficient supply of air produces finely divided carbon black.": "scheme",
+"Carbon black is industrially used to manufacture printer ink, black pigments, filters, and standard ink.": "photo:printer ink",
+"Methane reacts with oxygen at 523K and 100atm over a copper catalyst to produce methanol.": "concept",
+"Heating methane with Mo2O3 catalyst in the presence of air produces methanal (formaldehyde).": "concept",
+"Ethane undergoes controlled oxidation with manganese acetate catalyst and heat to produce ethanoic acid.": "concept",
+"Potassium permanganate (KMnO4) oxidizes alkanes containing tertiary hydrogen atoms into their corresponding tertiary alcohols.": "concept",
+"2-Methylpropane is oxidized by aqueous KMnO4 specifically to form the tertiary alcohol 2-methylpropane-2-ol.": "concept",
+"Heating n-alkanes with anhydrous AlCl3 and HCl gas induces isomerisation into branched-chain alkanes.": "scheme",
+"n-Alkanes with six or more carbons form benzene when heated with V, Mo, or Cr oxides.": "scheme",
+"Methane reacts with steam at 1273K over a nickel catalyst to produce CO and H2.": "concept",
+"Pyrolysis (cracking) is the thermal decomposition of higher alkanes into smaller hydrocarbon fragments using heat.": "concept",
+"Dodecane (C12H26) heated to 973K with Pt/Pd/Ni catalyst yields heptane, pentene, and other smaller molecules.": "scheme",
+"Rotation around C-C single bonds is hindered by a small energy barrier of 1-20 kJ/mol.": "newman",
+"Any intermediate conformation existing between the eclipsed and staggered forms is termed a skew conformation.": "newman",
+"Ethane's bond angles and bond lengths remain constant across all possible staggered, eclipsed, and skew conformations.": "newman",
+"In a Sawhorse projection, the molecule is visualized by looking along the carbon-carbon molecular axis.": "concept",
+"Sawhorse projections show three C-H bonds on each carbon atom inclined at 120° angles.": "concept",
+"Figure 9.2 in NCERT illustrates the eclipsed and staggered Sawhorse projections for the ethane molecule.": "concept",
+"Figure 9.3 shows Newman projections of ethane, viewing the C-C bond head-on to show dihedral angles.": "newman",
+"The energy difference between the staggered and eclipsed conformations of ethane is 12.5 kJ/mol.": "newman",
+"Ethane molecules overcome the 12.5 kJ/mol rotation barrier through intermolecular collisions at ordinary temperatures.": "newman",
+"It is not possible to separate and isolate the individual staggered or eclipsed conformational isomers of ethane.": "concept",
+"Coal and petroleum are the two major primary sources of global energy.": "photo:coal and oil",
+"CNG is the abbreviation for Compressed Natural Gas, used as a cleaner alternative fuel.": "photo:CNG pump",
+"LPG and CNG are the primary energy sources for domestic heating and the automobile industry.": "photo:gas stove",
+"Saturated hydrocarbons, characterized by single bonds, serve as important global sources of energy.": "concept",
+"Carbon is a tetravalent element, meaning it typically forms four covalent bonds in organic compounds.": "concept",
+"Spring models are used in molecular kits to represent double and triple bonds in hydrocarbons.": "photo:molecular model kit",
+"Incomplete combustion of organic materials like tobacco, coal, and petroleum produces carcinogenic polynuclear hydrocarbons.": "skeletal",
+"Common meta-directing groups include nitro (–NO2), cyano (–CN), aldehyde (–CHO), and sulphonic acid (–SO3H) groups.": "concept"
+}
+}

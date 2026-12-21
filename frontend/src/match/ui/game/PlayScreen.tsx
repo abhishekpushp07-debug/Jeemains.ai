@@ -70,12 +70,12 @@ function Play() {
     if (!__DEV__) return; // stripped from production builds
     if (!DEV_ROUTES || Platform.OS !== "web" || !m.s || !col) return;
     const ses = m.s;
-    (globalThis as { __matchHues?: () => unknown }).__matchHues = () => ({ hint: col.hint, level: ses.level, tiles: ses.board.map((t) => (t && t.kind !== "ice" ? { kind: t.kind, set: t.set, id: t.id, hue: t.kind === "anchor" ? col.anchor(t.set) : col.fact(t.id, t.set) } : null)) });
+    (globalThis as { __matchHues?: () => unknown }).__matchHues = () => ({ level: ses.level, tiles: ses.board.map((t) => (t && t.kind !== "ice" ? { kind: t.kind, set: t.set, id: t.id, hue: t.kind === "anchor" ? col.anchor(t.set) : col.fact(t.id) } : null)) });
   }, [m.s, col]);
-  useEffect(() => { // v4: once, the first time a student plays at L21+ (colours become decoration)
-    if (level < 21 || m.phase !== "playing" || coach) return;
+  useEffect(() => { // v5.3: once, on the first ever round (after the coach cards): colours never hint
+    if (m.phase !== "playing" || coach) return;
     void storage.getItem(DECOR_KEY, false).then((seen) => { if (!seen) { setDecorTip(true); void storage.setItem(DECOR_KEY, true); } });
-  }, [level, m.phase, coach]);
+  }, [m.phase, coach]);
 
   const dark = false; // 94c: the world is always light (pink / teal)
   const tint = RUBY, deep = "#7A0A20"; // lives stay ruby (v4); tile hues come from the colour book; the board is deep teal/navy glass

@@ -36,7 +36,7 @@ export function SubjectTabs({ ids, deal, onDeal, width }: { ids: string[]; deal:
   const inPlay = new Set(ids.map(subjectOf).filter((x): x is MatchSubjectId => !!x));
   const active = new Set((deal ?? ids).map(subjectOf).filter((x): x is MatchSubjectId => !!x));
   const tabW = (Math.min(width, 640) - 24 - 8 * (subs.length - 1)) / subs.length, small = tabW < 110;
-  const icon = tabW >= 92, short = tabW < 98; // narrow phones with NEET's four: label only, then a short Chemistry
+  const icon = tabW >= 92, short = tabW < (icon ? 116 : 98); // narrow phones with NEET's four: label only, then a short Chemistry
   const tap = (id: MatchSubjectId) => {
     if (inPlay.size <= 1 || !inPlay.has(id)) return;
     if (deal && active.size === 1 && active.has(id)) { onDeal(null); return; }

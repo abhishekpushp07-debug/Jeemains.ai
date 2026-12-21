@@ -229,3 +229,74 @@ I compared the `_real` shots against `phase94b/ref/owner_ref_pink_L9.webp` / `_L
 - `tabs_JEE_two_subjects_v51`.
 - `tile_vs_reference_v51`: reference fact / anchor / gold next to ours.
 - The setup screen's own widgets (subject cards, chapter list, level dock) are the shared app components. Only the background behind them changed in v5.1.
+
+## v5.2 smaller tile font ("font thoda chota")
+
+**What changed** (only `src/match/ui/tileText.ts`; no motion code was touched)
+- The tile text sizes are now 12.5 → 12 px, down from 15 → 14 → 13 → 12. That lowers the maximum by 17%, for facts and anchors alike.
+- Long texts still step down, keep the hard 12 px floor and use the same wrap, soft-hyphen, squeeze, condensed and last-resort paths as before.
+- **Inner padding:** each layout is first tried with an extra inset of 4% of the tile side (2.5 / 2.9 / 3.2 px at 340 / 390 / 430). The side margin and the gap to a corner symbol grow by that amount, and the top and bottom by 75% of it. Text stays vertically centred.
+  - The padded layout is used only when it fits cleanly (12 px or more, not condensed). Otherwise the tile uses exactly the v5.1 layout, so the padding can never push a tile under 12 px.
+  - The padded layout applies to 37.5% of facts at 340, 91.4% at 390 and 94.2% at 430 (r 0.32, with a symbol).
+- Weight, outline, contrast, vector arrows, gold pill, symbols and motion are unchanged.
+- The learned chips' vector-text size went from 13 to 12, matching their plain 12 px caption so the strip reads no larger than the tiles.
+- The subject tabs now shorten "Chemistry" to "Chem." whenever the label would truncate (JEE at 340).
+
+**All-packs audit** (`tools/font_audit.ts` → `font_audit_v52.json`)
+- Covers every fact (with and without a symbol) and every anchor. The catalog serves 48 chapter packs (2,591 sets, 6,294 facts), all `jee-` ids; NEET plays the same packs.
+
+| width (tile) | facts v5.1 min / median / max | facts v5.2 | anchors v5.1 | anchors v5.2 | newly under 12 |
+|---|---|---|---|---|---|
+| 340 (61.6) | 10 / 12 / 15 | 10 / 12 / 12.5 | 10 / 12 / 15 | 10 / 12 / 12.5 | **0** |
+| 390 (71.6) | 10 / 14 / 15 | 10 / 12.5 / 12.5 | 12 / 13 / 15 | 12 / 12 / 12.5 | **0** |
+| 430 (79.6) | 10 / 15 / 15 | 10 / 12.5 / 12.5 | 12 / 14 / 15 | 12 / 12.5 / 12.5 | **0** |
+
+- The minimum of 10 is the long texts that were already under 12 px in v4.2 and v5.1: 22, 10 and 6 fact layouts at 340, 390 and 430, plus 2 anchors at 340. Those counts are unchanged.
+
+**Proportion**
+- The owner's reference measures about 9.6–10.5% of the tile side as cap height (text-ink rows on the L9 tiles).
+- The "18–22%" figure in the brief would mean *larger* text than v5.1 (about 15% at 15 px on a 71.6 px tile). So I followed the explicit 15–20% cut.
+- At 12.5 px the cap height is about 12% of the side at 390 and about 11% at 430, close to the reference. It is about 14% at 340, where tiles are smallest. These assume a cap height of about 0.7 em.
+
+**Checks and shots**
+- Type check: 0 errors. ESLint (`src/match`, `app/match`): 0 errors.
+- Shots: `board_NEET_340_v52`, `board_NEET_390_v52`, `board_JEE_340_v52`, `board_JEE_390_v52` (L17 opening boards).
+- No perf rerun was needed: no animation code changed.
+
+## v5.3 colours never hint (owner rule change)
+
+**Tester note: the rule changed. Facts never share an anchor colour, at any level.** The old L≤20 colour-hint mode (a fact wearing its anchor's colour and symbol) is removed. The 94b `hues` check, which expected hint colours at L≤20, is replaced by `tools/shots.mjs hues` (→ `check_hues_v53.json`). JRN-94c12 in `journeys.md` is updated to match.
+
+**What changed** (`src/match/ui/colours.ts`, `game/GameBoard.tsx`, `game/PlayScreen.tsx`, `game/Overlays.tsx`, `src/match/state/round.ts`)
+- **Anchors:** unchanged. Each gets its own distinct hue and symbol from the 9-colour palette, in deal order.
+- **Facts, at every level:** decoration only, with **no symbol**. A fact's colour is never the colour of any anchor on the board.
+  - Coral is also skipped while a red anchor is on the board, because coral reads too close to candy red.
+  - Within that rule the colour is seeded per round: stable while the round lasts, different between rounds.
+  - Each new fact avoids the colours of the facts it touches, then takes the least-used colour on the board, with a seeded random tie-break.
+  - If an anchor arrives in a fact's colour (or red arrives beside a coral fact), that fact re-tints with the existing soft fade.
+- **Three fact-only candy hues**, never used for anchors: orange FF8C2E, sky 3AB6F4 and coral FF7A62 (each with hi/lo and a dark outline shade).
+  - With 5 anchors on the board, facts still have at least 6 colours (7 when no red anchor is present), not the bare 4.
+- **Copy:**
+  - The status tip is always "Match each fact to its formula". "Bring matching colours side to side" is removed.
+  - The one-time line now reads "Colours are just for fun — read and match by meaning". It shows once, on the first ever round, after the coach cards. It uses a new storage key, so existing players also see it once.
+  - The help cards never mentioned colour hints, so they are unchanged.
+
+**Check** (`check_hues_v53.json`; dev web, real API; NEET and JEE × L5 and L45 × 35 boards each while playing; 140 boards)
+- 0 facts sharing an anchor colour.
+- 0 coral facts beside a red anchor.
+- 0 anchor colour clashes.
+- 0 anchors on a fact-only hue.
+- 0 fact symbols.
+- 0 touching facts sharing a colour.
+- 0 re-tints. No anchor arrived in a fact's colour during these runs, so the re-tint path itself was not exercised.
+- Facts on a board were almost always all different colours (e.g. 6/6, and 7/8 with the duplicate not touching).
+
+**Contrast with the outline** (`contrast_v53.json`; 8 live boards, NEET and JEE × L5 and L45, same method as v5.1)
+- Ink vs outline (minimum over lines):
+  - original nine: teal 9.47, gold 8.72, red 11.59, blue 12.9, green 10.83, magenta 11.95, purple 13.43, lime 9.02, silver 11.63;
+  - new: orange 11.36, sky 11.82, coral 12.39.
+- All are at least 7.4:1 even on the conservative 75th-percentile figure. The body alone (no outline) is still under 4.5:1 for every hue, as noted in v5.1.
+
+**Shots:** `board_NEET_390_L5_v53`, `board_NEET_390_L45_v53`, `board_JEE_390_L5_v53`, `board_JEE_390_L45_v53`. Each is a fresh profile, so the one-time line shows above the board.
+
+Type check: 0 errors. ESLint (`src/match`, `app/match`): 0 errors. No motion code was changed.

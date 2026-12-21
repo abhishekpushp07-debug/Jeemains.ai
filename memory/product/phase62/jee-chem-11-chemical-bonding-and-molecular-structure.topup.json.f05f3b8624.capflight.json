@@ -1,0 +1,118 @@
+{
+"specs": {
+"The Be2 molecule electronic configuration is σ1s2 σ*1s2 σ2s2 σ*2s2.": {
+"family": "mo",
+"Z": 4,
+"caption": "Molecular orbital diagram of Be2 molecule"
+},
+"Formation of H2 molecule involves the overlap of singly occupied 1s orbitals of two H atoms.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "1s-1s orbital overlap in H2 molecule"
+},
+"H2 molecule is formed by the overlap of 1s-orbitals of two H atoms.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "Overlapping 1s orbitals forming H2"
+},
+"VSEPR examples: AB3 is BF3, AB4 is CH4, and AB5 is PCl5.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 0,
+"A": "P",
+"X": "Cl",
+"formula": "PCl₅",
+"caption": "Trigonal bipyramidal geometry of PCl5"
+},
+"Lewis symbol for Boron (second period): B with 3 dots.": {
+"family": "lewisdot",
+"elements": [
+"B"
+],
+"caption": "Lewis dot symbol for Boron"
+},
+"Fluorine: [He] 2s2 2p5; Chlorine atoms attain Argon configuration by sharing one pair in Cl2.": {
+"family": "lewis",
+"molecule": "Cl2",
+"caption": "Lewis structure of Cl2 molecule"
+},
+"NCERT Table 4.1 lists Lewis representations for H2, O2, O3, NF3, and C2H4.": {
+"family": "lewis",
+"molecule": "C2H4",
+"caption": "Lewis dot structure for Ethylene (C2H4)"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 10,
+"code_ok": 9,
+"judged_ok": 7,
+"ideas": 44,
+"template_coverage_after": 0.159
+},
+"why": {
+"Fluorine Lewis symbol: 7 dots; Calcium electron configuration: [Ar] 4s2.": "Calcium has 2 valence electrons, but only 1 shown."
+},
+"figplan": {
+"The electronic configuration of the He2 molecule is (σ1s)2 (σ*1s)2.": "mo",
+"The Be2 molecule electronic configuration is σ1s2 σ*1s2 σ2s2 σ*2s2.": "mo",
+"Molecular orbitals: 2pz can combine with another 2pz but not with 2px or 2py orbitals.": "mooverlap",
+"Formation of H2 molecule involves the overlap of singly occupied 1s orbitals of two H atoms.": "overlap",
+"Examples of square planar molecules/ions are [Ni(CN)4]2– and [Pt(Cl)4]2–.": "concept",
+"Attractive and repulsive forces operate during the approach of two atoms to form H2.": "concept",
+"H2 molecule is formed by the overlap of 1s-orbitals of two H atoms.": "overlap",
+"VSEPR examples: AB3 is BF3, AB4 is CH4, and AB5 is PCl5.": "vsepr",
+"HF has a dipole moment of 1.78 D and linear geometry.": "concept",
+"HCl has a dipole moment of 1.07 D and linear geometry.": "dipole",
+"HBr has a dipole moment of 0.79 D and linear geometry.": "dipole",
+"HI has a dipole moment of 0.38 D and linear geometry.": "dipole",
+"H2 has a dipole moment of 0 and linear geometry.": "dipole",
+"H2S has a dipole moment of 0.95 D and bent geometry.": "dipole",
+"CO2 has a dipole moment of 0 and linear geometry.": "dipole",
+"CH4 has a dipole moment of 0 and tetrahedral geometry.": "dipole",
+"CHCl3 has a dipole moment of 1.04 D and tetrahedral geometry.": "dipole",
+"CCl4 has a dipole moment of 0 and tetrahedral geometry.": "dipole",
+"In AB2E molecules like SO2, bond angle is reduced from 120° to 119.5°.": "concept",
+"The covalent bond length of N–O is 136 pm.": "concept",
+"The covalent bond length of C–O is 143 pm.": "concept",
+"The covalent bond length of C–N is 143 pm.": "concept",
+"The covalent bond length of N=O is 122 pm.": "concept",
+"The covalent bond length of C=C is 133 pm.": "concept",
+"The covalent bond length of C=N is 128 pm.": "concept",
+"The covalent bond length of C≡C is 120 pm.": "concept",
+"The bond length of N2 (N≡N) is 109 pm.": "concept",
+"The bond length of HF (H–F) is 92 pm.": "concept",
+"The bond length of HI (H–I) is 160 pm.": "concept",
+"The net dipole moment of NH3 is 4.90 × 10^-30 C m.": "dipole",
+"The net dipole moment of NF3 is 0.8 × 10^-30 C m.": "dipole",
+"In NF3, the orbital dipole is in the opposite direction to the resultant N-F moments.": "concept",
+"Peter Debye received the Nobel Prize in 1936 for work on X-rays and dipole moments.": "photo:Peter Debye",
+"Magnitude of H-bonding: maximum in the solid state and minimum in the gaseous state.": "concept",
+"Lattice enthalpy requires crystal geometry factors; it cannot be calculated from interaction forces only.": "concept",
+"Kossel and Lewis (1916) provided the first electronic explanation of chemical bond formation.": "concept",
+"Lewis symbol for Boron (second period): B with 3 dots.": "lewisdot",
+"Fluorine Lewis symbol: 7 dots; Calcium electron configuration: [Ar] 4s2.": "concept",
+"Fluorine: [He] 2s2 2p5; Chlorine atoms attain Argon configuration by sharing one pair in Cl2.": "lewis",
+"The least electronegative atom generally occupies the central position in a molecule or ion.": "concept",
+"Total valence electrons for the CO molecule are 4 + 6 = 10.": "concept",
+"A triple bond between C and O in CO satisfies the octet for both atoms.": "concept",
+"Total valence electrons for nitrite ion (NO2-) are 5 + (2 x 6) + 1 = 18.": "lewis",
+"Formal charge calculation compares free-state valence electrons to those assigned in a Lewis structure.": "concept",
+"Formal charge = [valence electrons] - [non-bonding electrons] - 1/2 [bonding electrons].": "concept",
+"Lowest energy structures are usually those having the smallest formal charges on the atoms.": "concept",
+"In the O3 molecule, the central oxygen atom (1) has a formal charge of +1.": "concept",
+"In O3, the terminal oxygen atom (3) involved in the single bond has charge -1.": "concept",
+"Formal charges do not indicate real charge separation within the molecule.": "concept",
+"LiCl, BeH2, and BCl3 atoms have incomplete octets (fewer than eight valence electrons).": "concept",
+"AlCl3 and BF3 are compounds where the central atom has less than eight surrounding electrons.": "concept",
+"Odd-electron molecules: Nitric oxide (NO) and nitrogen dioxide (NO2) do not satisfy octet rules.": "concept",
+"Expanded octet: More than eight valence electrons are present around the central atom.": "concept",
+"PF5, SF6, and H2SO4 are examples of molecules with expanded octets.": "concept",
+"Sulphur forms compounds like SCl2 where the octet rule is strictly obeyed.": "concept",
+"Noble gases like Xenon and Krypton form compounds such as XeF2 and KrF2.": "concept",
+"NCERT Table 4.1 lists Lewis representations for H2, O2, O3, NF3, and C2H4.": "lewis",
+"Xenon and Krypton combine with oxygen and fluorine to form various stable compounds.": "concept",
+"XeF2 is an example of a compound formed by a noble gas with fluorine.": "concept",
+"XeOF2 is an example of a compound involving xenon, oxygen, and fluorine.": "concept"
+}
+}

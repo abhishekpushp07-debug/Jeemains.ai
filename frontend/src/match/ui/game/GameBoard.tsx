@@ -40,7 +40,7 @@ export const GameBoard = memo(function GameBoard(p: P) {
       const tint = "set" in e ? hueOf(col.anchor(e.set)).hi : ""; // v4: ripples and bursts in the anchor's hue
       if (e.t === "merge") { const from = cellXY(e.from, w), to = cellXY(e.at, w);
         sp.push({ key: `rp${e.fact}-${fx.seq}`, x: to.x + to.w / 2, y: to.y + to.h / 2, size: to.w * 0.9, tint, fast: true });
-        g.push({ ...base, key: `g${e.fact}-${fx.seq}`, kind: "fact", text: fact(e.set, e.factId)?.text ?? "", ...from, ghost: { x: to.x, y: to.y }, hue: col.fact(e.fact, e.set), sym: col.hint, testID: `match-ghost-${e.fact}` }); }
+        g.push({ ...base, key: `g${e.fact}-${fx.seq}`, kind: "fact", text: fact(e.set, e.factId)?.text ?? "", ...from, ghost: { x: to.x, y: to.y }, hue: col.fact(e.fact), sym: false, testID: `match-ghost-${e.fact}` }); }
       else if (e.t === "complete") {
         const at = cellXY(e.at, w);
         g.push({ ...base, key: `g${e.anchor}-${fx.seq}`, kind: "anchor", text: byId.get(e.set)?.anchor.text ?? "", ...at, gone: true, k: e.facts, n: e.facts, hue: col.anchor(e.set), testID: `match-ghost-${e.anchor}` });
@@ -48,7 +48,7 @@ export const GameBoard = memo(function GameBoard(p: P) {
       } else if (e.t === "bump") bumps.current[e.tile] = (bumps.current[e.tile] ?? 0) + 1;
       else if (e.t === "melt") g.push({ ...base, key: `g${e.tile}-${fx.seq}`, kind: "ice", text: "", ...cellXY(e.at, w), gone: true, thaw: 0, thawMax: 1, testID: `match-ghost-${e.tile}` });
       else if (e.t === "rescue") e.tiles.forEach((t, j) => g.push({ ...base, key: `g${t.id}-${fx.seq}`, kind: t.kind, text: t.kind === "anchor" ? byId.get(t.set)?.anchor.text ?? "" : t.kind === "fact" ? fact(t.set, t.fact)?.text ?? "" : "", ...cellXY(e.cells[j] ?? 0, w), gone: true,
-        hue: t.kind === "anchor" ? col.anchor(t.set) : col.fact(t.id, t.set), sym: col.hint, testID: `match-ghost-${t.id}` }));
+        hue: t.kind === "anchor" ? col.anchor(t.set) : col.fact(t.id), sym: false, testID: `match-ghost-${t.id}` }));
     }
     return { g, sp };
   }, [fx]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -72,8 +72,8 @@ export const GameBoard = memo(function GameBoard(p: P) {
       const n = s.facts[t.set]?.length ?? 0, k = t.absorbed?.length ?? 0;
       const text = t.kind === "anchor" ? d0?.anchor.text ?? "" : f?.text ?? "";
       live.current.set(t.id, t.kind === "anchor" ? { title: text, body: `${k} of ${n} facts joined` } : { title: text, body: t.frost ? `Frozen for ${t.frost} more moves` : "" });
-      const hue = t.kind === "anchor" ? col.anchor(t.set) : col.fact(t.id, t.set); // v4: anchors their own hue; facts a hint (L1-20) or decor (L21+)
-      return [{ ...base, key: `t${t.id}`, kind: t.kind, text, ...at, k, n, frost: t.frost, bump: bumps.current[t.id], born: born.has(t.id), delay: born.get(t.id), testID, hue, sym: col.hint, glow: p.hint && (p.hint.fact === t.id || p.hint.anchor === t.id) ? true : undefined,
+      const hue = t.kind === "anchor" ? col.anchor(t.set) : col.fact(t.id); // anchors their own hue; facts decoration only, never an anchor's (v5.3)
+      return [{ ...base, key: `t${t.id}`, kind: t.kind, text, ...at, k, n, frost: t.frost, bump: bumps.current[t.id], born: born.has(t.id), delay: born.get(t.id), testID, hue, sym: false, glow: p.hint && (p.hint.fact === t.id || p.hint.anchor === t.id) ? true : undefined,
         onPeek: peekOf(t.id), onRelease: release, label: t.kind === "anchor" ? `Anchor: ${text}, ${k} of ${n} facts` : t.frost ? `Frozen fact: ${text}` : `Fact: ${text}` }];
     });
     return [...out, ...ghosts];

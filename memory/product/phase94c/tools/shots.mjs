@@ -48,7 +48,7 @@ if (MODE === 'board') {
     const { ctx, p, errs } = await open({ exam, W, level: Number(process.env.LV || 9) });
     for (const d of ['left', 'down', 'right', 'up', 'left', 'down'].slice(0, Number(process.env.SW ?? 6))) { await swipe(p, d); await p.waitForTimeout(260); }
     await p.waitForTimeout(600);
-    await p.screenshot({ path: `${OUT}/board_${exam}_${W}${SUF}.png` });
+    await p.screenshot({ path: `${OUT}/board_${exam}_${W}${process.env.TAG || ""}${SUF}.png` });
     res[`${exam}-${W}`] = { ...(await facts(p)), errs }; await ctx.close();
   }
 }
@@ -173,6 +173,34 @@ if (MODE === 'tabs') { // v5.1: subject tabs on a two-subject game; tap Physics 
   r.nextRoundStart = bodies.map((b) => JSON.parse(b)); r.tabsNext = await st();
   await p.getByTestId('match-subject-tab-physics').click(); await p.waitForTimeout(300); r.afterUntap = await st();
   res.tabs = { ...r, errs }; await ctx.close();
+}
+if (MODE === 'hues') { // v5.3 tester check (replaces 94b's L<=20 hint check): facts NEVER share an anchor colour, at any level
+  for (const exam of EXAMS) for (const lv of (process.env.LVS || '5,45').split(',').map(Number)) {
+    const { ctx, p, errs } = await open({ exam, level: lv });
+    const r = { exam, level: lv, boards: 0, factSharesAnchor: 0, factLooksLikeAnchor: 0, anchorClash: 0, anchorOnFactOnlyHue: 0, factSymbols: 0, touchingSameFact: 0, retints: 0, retintsWithoutAnchorClash: 0, distinctFactHues: [], factHuesUsed: new Set() };
+    let last = new Map();
+    for (let i = 0; i < +(process.env.N || 40); i++) {
+      if (await p.getByTestId('match-results').count()) break;
+      const h = await p.evaluate(() => globalThis.__matchHues?.()); if (!h) break; r.boards++;
+      const cells = h.tiles, tiles = cells.filter(Boolean), anchors = tiles.filter((t) => t.kind === 'anchor'), facts = tiles.filter((t) => t.kind === 'fact');
+      const ah = anchors.map((a) => a.hue);
+      if (new Set(ah).size !== ah.length) r.anchorClash++;
+      r.anchorOnFactOnlyHue += ah.filter((x) => x >= 9).length;
+      for (const f of facts) {
+        r.factHuesUsed.add(f.hue);
+        if (ah.includes(f.hue)) r.factSharesAnchor++;
+        if (({ 11: [2] }[f.hue] ?? []).some((j) => ah.includes(j))) r.factLooksLikeAnchor++; // coral~red
+        if (last.has(f.id) && last.get(f.id) !== f.hue) { r.retints++; { const o = last.get(f.id); if (!ah.includes(o) && !(({ 11: [2] }[o] ?? []).some((j) => ah.includes(j)))) r.retintsWithoutAnchorClash++; } }
+      }
+      cells.forEach((t, at) => { if (!t || t.kind !== 'fact') return; for (const n of [at + 1, at + 5]) { if (n === at + 1 && (at + 1) % 5 === 0) continue; const o = cells[n]; if (o && o.kind === 'fact' && o.hue === t.hue) r.touchingSameFact++; } });
+      r.distinctFactHues.push(new Set(facts.map((f) => f.hue)).size + '/' + facts.length);
+      r.factSymbols += await p.evaluate((kinds) => [...document.querySelectorAll('[data-testid*="-sym-"]')].filter((e) => { const m = /^match-tile-(\d)-(\d)-sym-/.exec(e.dataset.testid); return m && kinds[+m[1] * 5 + +m[2]] === 'fact'; }).length, cells.map((t) => t?.kind ?? null));
+      last = new Map(facts.map((f) => [f.id, f.hue]));
+      await p.evaluate((n) => globalThis.__matchAuto?.(n), +(process.env.STEP || 3)); await p.waitForTimeout(420);
+    }
+    r.factHuesUsed = [...r.factHuesUsed].sort((a, b) => a - b); r.distinctFactHues = r.distinctFactHues.slice(0, 12).join(' ');
+    res[`${exam}_L${lv}`] = { ...r, errs }; await ctx.close();
+  }
 }
 if (MODE === 'probe') { // v5.1 dev: evaluate $JS on a live board (exam $EXAM, level $LV) and print it
   const { ctx, p, errs } = await open({ exam: process.env.EXAM || 'NEET', level: Number(process.env.LV || 9) });

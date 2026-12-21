@@ -83,3 +83,17 @@
 - **Changes**: vivid 9-hue palette + jelly tiles (diagonal body, inner glow, specular cap, sparkles, own-colour halo, anchor glow + white ring, r 0.32 squircles with 12 px-safe fallback); dark 1 px outline text; white frosted board + deeper rose/teal cells (cells fade under circle anchors); richer worlds (corners, swirls, more bubbles); glossy HUD (hint, glass undo/help, ringed TIME/MOVES, candy hearts, glossy bar/stars); accentText token; subject tabs filtering the NEXT round (setDeal); fixed react-native-web split shadow props (were black / zero radius)
 - **Files modified**: frontend/src/match/ui/{Tile.tsx,Board.tsx,World.tsx,world.ts,colours.ts,tileText.ts}, src/match/ui/game/{Hud5.tsx,HudV5.tsx,PlayScreen.tsx,Results.tsx,useMatchGame.ts,SubjectTabs.tsx(new)}
 - **Evidence**: phase94c/report.md "v5.1 vivid"; contrast_v51.json; prod_checks_v51.json; check_tabs_v51.json; shots/*_v51.png
+
+## Iteration — Match v5.2 smaller tile font
+- **Commit**: 55b6a01b2190ad065cfa26733aa8e43bc2b46194
+- **Date**: 2026-12-21T16:53:42Z
+- **Changes**: tile font ladder 12.5/12 (was 15..12); comfortable inner pad (4 % side) when it fits cleanly, else the v5.1 layout; learned vec chip 12; tabs shorten Chemistry when it would truncate
+- **Files modified**: frontend/src/match/ui/{tileText.ts}, src/match/ui/game/{Overlays.tsx,SubjectTabs.tsx}
+- **Evidence**: phase94c/report.md "v5.2 smaller tile font"; font_audit_v52.json; shots/board_*_v52.png
+
+## Iteration — Match v5.3 colours never hint
+- **Commit**: 55b6a01b2190ad065cfa26733aa8e43bc2b46194
+- **Date**: 2026-12-21T17:04:21Z
+- **Changes**: removed L<=20 hint mode; facts decor-only at every level, never an anchor's hue (coral blocked beside red), seeded + spread (no touching same, least-used), no symbol; +3 fact-only hues (orange, sky, coral); tip always "Match each fact to its formula"; one-time line on first ever round (key v2); tester check `hues` replaced
+- **Files modified**: frontend/src/match/ui/colours.ts, src/match/ui/game/{GameBoard.tsx,PlayScreen.tsx,Overlays.tsx}, src/match/state/round.ts
+- **Evidence**: phase94c/report.md "v5.3 colours never hint"; check_hues_v53.json; contrast_v53.json; shots/board_*_v53.png
