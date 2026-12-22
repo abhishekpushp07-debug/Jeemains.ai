@@ -3,6 +3,8 @@
 Wit Cards runs on its own server and database and makes no outbound calls to any other app's server.
 """
 import asyncio
+import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -36,30 +38,74 @@ from features.content import bootstrap as content_bootstrap
 _release_task: list = []
 
 
+def _college_release_in_thread() -> None:
+    """Phase 43c's college release (apply once; skips if applied), run in a worker thread with its own loop and client so its
+    writes never stall the API. Same apply() and the same status record as college_release.start()."""
+    from motor.motor_asyncio import AsyncIOMotorClient
+
+    from core.config import DB_NAME, MONGO_URL
+    if not (college_release.DIR / "manifest.json").exists():
+        return
+
+    async def go():
+        c = AsyncIOMotorClient(MONGO_URL)
+        try:
+            r = await college_release.apply(c[DB_NAME])
+            logging.getLogger("colleges.release").info("college release: %s %s", r.get("status"), r.get("release"))
+        except Exception as e:  # noqa: BLE001
+            logging.getLogger("colleges.release").exception("college release loader failed")
+            college_release._last.update({"status": "error", "why": type(e).__name__})
+        finally:
+            c.close()
+    asyncio.run(go())
+CONTENT_GRACE_S = float(os.environ.get("CONTENT_GRACE_S", "20"))  # optional; production uses the default (no secret needed)
+
+
 async def _content_release():
     """Phase 98 R1: fresh / older database -> fill from data/bundle (checksummed; production keeps witcards, story_rings and
     webimg_block equal to the bundle), then the Match JEE release (production only). Never raises; /api/health/content shows it."""
     from features.match import release as match_release
-    await content_bootstrap.run()
-    await match_release.run(get_db())
+    await asyncio.sleep(CONTENT_GRACE_S)  # R1 fix: let the platform see a healthy app first; the load then runs in a worker thread
+    lag = {"max_ms": 0.0}
+
+    async def probe():  # how late the event loop wakes during the load (shown in /api/health/content)
+        while True:
+            t = asyncio.get_running_loop().time()
+            await asyncio.sleep(0.05)
+            lag["max_ms"] = max(lag["max_ms"], (asyncio.get_running_loop().time() - t - 0.05) * 1000)
+            content_bootstrap.state["loop_lag_max_ms"] = round(lag["max_ms"], 1)
+    pt = asyncio.create_task(probe())
+    try:
+        await content_bootstrap.run()
+        await match_release.run()
+    finally:
+        pt.cancel()
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    _release_task.append(asyncio.create_task(_content_release()))  # R1: bundle + Match release in the background; the API answers at once
-    await seed_home_config()  # insert-if-missing only; never overwrites or deletes
-    await ensure_account_indexes(get_db())
-    await ensure_rapid_indexes(get_db())
+    # R1 hardening (CTO 22 Dec): no startup step may stop the app from serving. Each index build is tried on its own and logged;
+    # the heavier one-off work (trophy backfill, colleges release, content load) runs in the background, off the event loop.
+    async def guarded(name, coro):
+        try:
+            await coro
+        except Exception:  # noqa: BLE001
+            logging.getLogger("startup").exception("startup step %s failed (the app keeps serving)", name)
+
+    await guarded("home_config", seed_home_config())  # insert-if-missing only; never overwrites or deletes
+    await guarded("account_indexes", ensure_account_indexes(get_db()))
+    await guarded("rapid_indexes", ensure_rapid_indexes(get_db()))
     for mod in (social_mod, gangs_mod, duels_mod, rooms_mod):
-        await mod.ensure_indexes(get_db())
-    await cups_mod.ensure_indexes(get_db())
-    await invite_mod.ensure_indexes(get_db())
-    await daily_mod.ensure_indexes(get_db())
-    await trophy_mod.ensure_indexes(get_db())
+        await guarded(f"{mod.__name__}.indexes", mod.ensure_indexes(get_db()))
+    await guarded("cups_indexes", cups_mod.ensure_indexes(get_db()))
+    await guarded("invite_indexes", invite_mod.ensure_indexes(get_db()))
+    await guarded("daily_indexes", daily_mod.ensure_indexes(get_db()))
     cups_mod.start_loop()  # Knockout Cups move on and Cup Night is drawn with no app open
-    college_release.start()  # Phase 43c: apply the checked college release bundle once (background; skips if applied)
     from features.storage import backup74
     backup74.start_loop()  # Phase 74e: daily 03:00 IST Mongo backup to Supabase `backups` (locked, retried; skips if unconfigured)
+    _release_task.append(asyncio.create_task(guarded("trophy", trophy_mod.ensure_indexes(get_db()))))  # its indexes + backfill (RF code unchanged)
+    _release_task.append(asyncio.create_task(guarded("college_release", asyncio.to_thread(_college_release_in_thread))))  # Phase 43c, off the loop
+    _release_task.append(asyncio.create_task(_content_release()))  # R1: after a grace period, off the event loop
     yield
     close_client()
 

@@ -36,6 +36,7 @@ PORTAL = DIR / "portal.json"
 LEDGER = "match_release_state"
 FLAGS, FLAGS_LOG, EXAMS = "match_flags", "match_flags_log", ("JEE", "NEET")
 JOPT = json_util.JSONOptions(json_mode=json_util.JSONMode.RELAXED, tz_aware=True, tzinfo=timezone.utc)
+PAUSE_S = 0.03  # R1 fix: a short sleep between batches keeps a 250m-CPU pod's API responsive
 log = logging.getLogger("match.release")
 state: dict = {"status": "idle"}
 
@@ -81,13 +82,21 @@ def export(db) -> dict:
     return man
 
 
-def _docs(name: str, m: dict):
-    raw = gzip.open(DIR / m["file"], "rb").read()
-    if hashlib.sha256(raw).hexdigest() != m["sha256"]:
-        raise RuntimeError(f"match release {m['file']} failed its checksum")
-    for ln in raw.decode("utf-8").splitlines():
-        if ln:
-            yield _sha(ln)[:24], json_util.loads(ln, json_options=JOPT)
+def _docs(name: str, m: dict, verify: bool = True):
+    """stream (line sha, doc) pairs; the checksum is verified in a first streaming pass (R1 fix: never the whole file in memory)"""
+    path = DIR / m["file"]
+    if verify:
+        h = hashlib.sha256()
+        with gzip.open(path, "rb") as g:
+            for chunk in iter(lambda: g.read(1 << 20), b""):
+                h.update(chunk)
+        if h.hexdigest() != m["sha256"]:
+            raise RuntimeError(f"match release {m['file']} failed its checksum")
+    with gzip.open(path, "rb") as g:
+        for ln in g:
+            ln = ln.rstrip(b"\n")
+            if ln:
+                yield _sha(ln.decode("utf-8"))[:24], json_util.loads(ln, json_options=JOPT)
 
 
 def check() -> dict:
@@ -95,63 +104,86 @@ def check() -> dict:
     return {n: sum(1 for _ in _docs(n, m)) == m["count"] for n, m in man["files"].items()}
 
 
-async def load(db) -> dict:
-    """apply the release files to this database (production start). Idempotent; never deletes; player data untouched."""
+def _bulk(col, ops: list, size: int) -> int:
+    n = 0
+    for i in range(0, len(ops), size):
+        r = col.bulk_write(ops[i:i + size], ordered=False)
+        n += r.upserted_count
+        time.sleep(PAUSE_S)
+    return n
+
+
+def load(db) -> dict:
+    """apply the release files to this database (production start; sync pymongo, run in a worker thread). Idempotent and
+    resumable (packs insert-only; sets / chapters replace-on-differ); never deletes; player data untouched."""
     t0 = time.monotonic()
     man = json.loads((DIR / "manifest.json").read_text())
-    led = await db[LEDGER].find_one({"_id": "state"}) or {}
+    led = db[LEDGER].find_one({"_id": "state"}) or {}
     shas = {k: dict(v) for k, v in (led.get("shas") or {}).items()}
     out = {"release": man["release"]}
-    await db[PACKS].create_index("content_hash", unique=True)
-    await db[SETS].create_index("set_id", unique=True)
-    await db[SETS].create_index([("chapter_id", 1), ("status", 1), ("level", 1), ("set_id", 1)])
-    await db[CHAPTERS].create_index("chapter_id", unique=True)
-    ops = [UpdateOne({"content_hash": d["content_hash"]}, {"$setOnInsert": d}, upsert=True) for _, d in _docs("packs", man["files"]["packs"])]
-    n = 0
-    for i in range(0, len(ops), 20):  # packs are large (up to ~1 MB): small batches
-        n += (await db[PACKS].bulk_write(ops[i:i + 20], ordered=False)).upserted_count
+    db[PACKS].create_index("content_hash", unique=True)
+    db[SETS].create_index("set_id", unique=True)
+    db[SETS].create_index([("chapter_id", 1), ("status", 1), ("level", 1), ("set_id", 1)])
+    db[CHAPTERS].create_index("chapter_id", unique=True)
+    have = set(db[PACKS].distinct("content_hash"))
+    n, ops = 0, []
+    for _, d in _docs("packs", man["files"]["packs"]):  # packs are large (up to ~1 MB): one small batch at a time
+        if d["content_hash"] not in have:
+            ops.append(UpdateOne({"content_hash": d["content_hash"]}, {"$setOnInsert": d}, upsert=True))
+        if ops:  # one pack per write: a pack is up to ~1 MB of BSON to encode
+            n += _bulk(db[PACKS], ops, 1)
+            ops = []
+            state["progress"] = {"packs_inserted": n}
     out["packs_inserted"] = n
-    have_packs = set(await db[PACKS].distinct("content_hash"))
-    for name, key in (("sets", "set_id"), ("chapters", "chapter_id")):
-        led_c, ops, new = shas.get(name, {}), [], {}
+    have_packs = set(db[PACKS].distinct("content_hash"))
+    for name, key, col in (("sets", "set_id", SETS), ("chapters", "chapter_id", CHAPTERS)):
+        led_c, ops, new, done = shas.get(name, {}), [], {}, 0
         for sha, d in _docs(name, man["files"][name]):
             if name == "chapters" and d.get("content_hash") not in have_packs:
                 continue  # never point a chapter at a pack this database does not hold
             new[d[key]] = sha
             if led_c.get(d[key]) != sha:
                 ops.append(ReplaceOne({key: d[key]}, d, upsert=True))
-        for i in range(0, len(ops), 500):
-            await db[name == "sets" and SETS or CHAPTERS].bulk_write(ops[i:i + 500], ordered=False)
-        out[f"{name}_replaced"] = len(ops)
+            if len(ops) >= 50:
+                _bulk(db[col], ops, 50)
+                done += len(ops)
+                ops = []
+                state["progress"] = {name: done}
+        _bulk(db[col], ops, 50)
+        out[f"{name}_replaced"] = done + len(ops)
         shas[name] = {**led_c, **new}
-    out["portal"] = await apply_portal(db, man["release"])
-    await db[LEDGER].update_one({"_id": "state"}, {"$set": {"release": man["release"], "shas": shas, "applied_at": datetime.now(timezone.utc)}}, upsert=True)
+    out["portal"] = apply_portal(db, man["release"])
+    db[LEDGER].update_one({"_id": "state"}, {"$set": {"release": man["release"], "shas": shas, "applied_at": datetime.now(timezone.utc)}}, upsert=True)
     out["seconds"] = round(time.monotonic() - t0, 2)
     return out
 
 
-async def apply_portal(db, release: str) -> dict:
+def apply_portal(db, release: str) -> dict:
     want = json.loads(PORTAL.read_text())
-    doc = await db[FLAGS].find_one({"flag": "portal"}, {"_id": 0}) or {}
+    doc = db[FLAGS].find_one({"flag": "portal"}, {"_id": 0}) or {}
     now, changed = datetime.now(timezone.utc), {}
     for e in EXAMS:
         on = bool(want.get(e)) and (e != "NEET" or bool(want.get("allow_neet")))
         if bool(doc.get(e, False)) != on or e not in doc:
             changed[e] = on
-            await db[FLAGS_LOG].insert_one({"flag": "portal", "exam": e, "on": on, "by": f"release {release}: data/match_release/portal.json", "at": now})
+            db[FLAGS_LOG].insert_one({"flag": "portal", "exam": e, "on": on, "by": f"release {release}: data/match_release/portal.json", "at": now})
     if changed:
-        await db[FLAGS].update_one({"flag": "portal"}, {"$set": {"flag": "portal", **changed, "updated_at": now, "updated_by": f"release {release}"}}, upsert=True)
+        db[FLAGS].update_one({"flag": "portal"}, {"$set": {"flag": "portal", **changed, "updated_at": now, "updated_by": f"release {release}"}}, upsert=True)
     return {"changed": changed, "flags": {e: bool({**doc, **changed}.get(e, False)) for e in EXAMS}}
 
 
-async def run(db) -> dict:
-    """the server-start hook: production only, never raises (the app keeps serving; /api/health/content shows it)"""
+async def run(db=None) -> dict:
+    """the server-start hook: production only, never raises (the app keeps serving; /api/health/content shows it).
+    db: a SYNC pymongo database (default: a fresh client on this server's MONGO_URL / DB_NAME); the work runs in a thread."""
     if not mode.production() or not (DIR / "manifest.json").exists():
         state.update(status="skipped (preview)" if not mode.production() else "skipped (no release files)")
         return state
     state.update(status="loading", started_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     try:
-        state.update(await load(db), status="ok", finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        if db is None:
+            from features.match.store import sync_db
+            db = sync_db()
+        state.update(await asyncio.to_thread(load, db), status="ok", progress=None, finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
         log.warning("match release: %s", {k: v for k, v in state.items() if k != "status"})
     except Exception as e:  # noqa: BLE001
         state.update(status=f"error: {type(e).__name__}: {e}")

@@ -170,21 +170,15 @@ def test_hold_list_holds_and_releases(world):
 
 def test_bootstrap_reapplies_synced_cards_once(world):
     """A database filled before the applies (the original copies) gets exactly the synced cards, then nothing more."""
-    import asyncio
-    from motor.motor_asyncio import AsyncIOMotorClient
     from features.content.bootstrap import resync
     old = world["client"][SCRATCH_NAME + "2"]
     world["client"].drop_database(old.name)
     old.content_cards.insert_many([copy.deepcopy(d) for f in (A, B) for d in MAIN.content_cards.find({"wc.source_file": f}, {"_id": 0})])
-    raw = gzip.open(world["where"].bundle / "content_cards.jsonl.gz", "rb").read()
+    path = world["where"].bundle / "content_cards.jsonl.gz"  # R1 fix: resync streams the file (sync pymongo, worker thread)
     m = json.loads((world["where"].bundle / "manifest.json").read_text())["collections"]["content_cards"]
     assert m["sync_mark"]
-
-    async def go():
-        c = AsyncIOMotorClient(os.environ["MONGO_URL"])[old.name].content_cards
-        return await resync(c, raw), await resync(c, raw)
     try:
-        first, second = asyncio.run(go())
+        first, second = resync(old.content_cards, path), resync(old.content_cards, path)
         synced = world["db"].content_cards.count_documents({"$or": [{"wc.synced": {"$exists": True}}, {"wc.removed": {"$exists": True}}]})
         assert first == synced and second == 0  # 5 new + 3 changed + 2 hidden + 3 hold-list changes; then idempotent
         for d in world["db"].content_cards.find({}, {"_id": 0}):

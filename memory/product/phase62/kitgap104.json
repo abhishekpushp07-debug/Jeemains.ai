@@ -702,5 +702,49 @@
   "text_cards": 23,
   "clusters": [],
   "spent": 0.0045
+ },
+ "jee-phy-11-thermodynamics": {
+  "chapter": "jee-phy-11-thermodynamics",
+  "text_cards": 29,
+  "clusters": [],
+  "spent": 0.005
+ },
+ "jee-phy-11-kinetic-theory": {
+  "chapter": "jee-phy-11-kinetic-theory",
+  "text_cards": 17,
+  "clusters": [
+   {
+    "idea": "Visualising molecular degrees of freedom (translational, rotational, vibrational modes)",
+    "cards": [
+     "046",
+     "049",
+     "052",
+     "054"
+    ],
+    "existing": null,
+    "new": {
+     "name": "dof_molecule",
+     "draws": "A 3D-like representation of a molecule (monatomic or diatomic) with arrows indicating active degrees of freedom: straight arrows for translation along x, y, z axes, curved arrows for rotation, and a spring-like bond for vibration.",
+     "params": {
+      "type": "string ('monatomic', 'diatomic')",
+      "translations": "array of strings (e.g., ['x', 'y', 'z'])",
+      "rotations": "array of strings (e.g., ['x', 'y'])",
+      "vibration": "boolean (true to show spring bond and vibration arrows)",
+      "labels": "array of strings for labels"
+     }
+    }
+   },
+   {
+    "idea": "Containers of gas demonstrating macroscopic laws and particle counts",
+    "cards": [
+     "006",
+     "007",
+     "025"
+    ],
+    "existing": "gasbox",
+    "new": null
+   }
+  ],
+  "spent": 0.0169
  }
 }

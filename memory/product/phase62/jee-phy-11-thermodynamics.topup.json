@@ -1,101 +1,923 @@
 {
  "plan": {
-  "s10": [
-   "A and B, adiabatic-separated, each reach thermal equilibrium with C through conducting walls.",
-   "Fig 11.2(a): Systems A and B are mutually adiabatic while contacting C via conducting walls.",
-   "Not all variables must change to reach thermal equilibrium; adjustments depend on specific system constraints.",
-   "If gas volume is constrained, only pressure changes to reach thermal equilibrium with another system."
+  "s09": [
+   "Reversible temperature changes between reservoirs require adiabatic processes to avoid finite temperature differences.",
+   "Work done during adiabatic expansion (Step 2 to 3) is W = μR(T1 - T2)/(γ - 1).",
+   "Carnot engine efficiency η is defined as W/Q1, which equals 1 - (Q2/Q1).",
+   "In Carnot adiabatic steps, the volume ratios satisfy the relation V2/V1 = V3/V4.",
+   "The Carnot engine is the unique reversible engine possible between two fixed temperature reservoirs.",
+   "The relation Q1/Q2 = T1/T2 is universal for Carnot cycles, regardless of the working substance.",
+   "An engine more efficient than Carnot's would violate the Kelvin-Planck Second Law statement.",
+   "A universal thermodynamic temperature scale is independent of the specific properties of any working substance.",
+   "For an ideal gas, the universal thermodynamic temperature matches the ideal gas temperature.",
+   "If W′ > W, the coupled system extracts heat W′ – W and fully converts it to work.",
+   "In the coupled I-R system proof, work W is assumed less than W′ for given Q1.",
+   "When Carnot engine R acts as a refrigerator, heat Q2 equals Q1 – W.",
+   "Mathematically, if W < W′, then the quantity Q1 – W is greater than Q1 – W′."
+  ],
+  "s08": [
+   "Diffusion of cooking gas leaking into a room is a natural, irreversible thermodynamic process.",
+   "Stirring a liquid in thermal contact with a reservoir irreversibly converts work into reservoir heat."
+  ],
+  "s07": [
+   "Many processes allowed by energy conservation (First Law) are never observed in common experience.",
+   "A book never spontaneously jumps by cooling the table, though the First Law permits it.",
+   "The Second Law disallows various phenomena that are otherwise consistent with the First Law.",
+   "The Second Law sets a fundamental upper limit on a refrigerator's coefficient of performance.",
+   "The coefficient of performance of any refrigerator can never reach infinity.",
+   "The Kelvin-Planck statement denies the possibility of a perfect heat engine with 100% efficiency.",
+   "The Kelvin-Planck and Clausius statements of the Second Law are completely equivalent."
+  ],
+  "s06": [
+   "In thermal and mechanical equilibrium, gas pressure and temperature match its surroundings' values.",
+   "In any cyclic process, the total heat absorbed exactly equals the work done by system.",
+   "The cyclic process relationship Q = W is derived directly from the First Law equation."
+  ],
+  "s05": [
+   "An isotherm represents the pressure-volume curve of a system maintained at a fixed temperature.",
+   "Real gases often possess more complex equations of state than the simple ideal gas relation.",
+   "In ∆Q = ∆U + P ∆V, all terms represent extensive thermodynamic quantities.",
+   "The product of an intensive variable and an extensive quantity results in an extensive quantity."
+  ],
+  "s04": [
+   "For solids, ∆Q ≅ ∆U at constant pressure because the volume change ∆V is negligible.",
+   "Carbon is an exception to the predicted 3R molar heat capacity at ordinary temperatures.",
+   "In SI units, the specific heat capacity of water is 4186 J kg⁻¹ K⁻¹.",
+   "Gases have two distinct specific heats: constant volume (Cv) and constant pressure (Cp).",
+   "Table 11.1 lists heat capacities of solids at room temperature and atmospheric pressure.",
+   "Aluminium: Specific heat is 900 J kg⁻¹ K⁻¹; Molar heat is 24.4 J mol⁻¹ K⁻¹.",
+   "Carbon (Graphite): Specific heat is 709 J kg⁻¹ K⁻¹; Molar heat is 8.5 J mol⁻¹ K⁻¹.",
+   "Copper: Specific heat is 386 J kg⁻¹ K⁻¹; Molar heat is 24.5 J mol⁻¹ K⁻¹.",
+   "Gold: Specific heat is 129 J kg⁻¹ K⁻¹; Molar heat is 25.6 J mol⁻¹ K⁻¹.",
+   "Iron: Specific heat is 448 J kg⁻¹ K⁻¹; Molar heat is 25.1 J mol⁻¹ K⁻¹.",
+   "Lead: Specific heat is 128 J kg⁻¹ K⁻¹; Molar heat is 26.5 J mol⁻¹ K⁻¹.",
+   "Silver: Specific heat is 236 J kg⁻¹ K⁻¹; Molar heat is 25.5 J mol⁻¹ K⁻¹.",
+   "Tungsten: Specific heat is 134 J kg⁻¹ K⁻¹; Molar heat is 24.9 J mol⁻¹ K⁻¹."
+  ],
+  "s03": [
+   "The measured latent heat of vaporization for water is 2256 J/g.",
+   "During the liquid-to-vapour transition of 1 g of water, ΔQ equals 2256 J.",
+   "At atmospheric pressure, 1 g of liquid water occupies exactly 1 cm³.",
+   "Work done (ΔW) when 1 g of water transitions to vapour is 169.2 J.",
+   "The atmospheric pressure used in water phase transition calculations is 1.013 × 10⁵ Pa.",
+   "Internal energy change (ΔU) for 1 g of water vaporizing is 2086.8 J."
+  ],
+  "s02": [
+   "Stating a gas in a specific state 'has' heat or work is physically meaningless."
+  ],
+  "s01": [
+   "Thermodynamic laws were formulated in the 19th century before the molecular nature of matter.",
+   "Entropy is a macroscopic thermodynamic variable measuring the system's degree of disorderness.",
+   "Enthalpy is a thermodynamic variable measuring the total heat content of a system.",
+   "Five variables specify a thermodynamic state: pressure, volume, temperature, internal energy, and entropy."
   ]
  },
  "batches": [
   {
-   "sub": "s10",
+   "sub": "s09",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s09",
+   "ideas": 5,
+   "cards": 1
+  },
+  {
+   "sub": "s08",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s07",
+   "ideas": 7,
+   "cards": 6
+  },
+  {
+   "sub": "s06",
+   "ideas": 3,
+   "cards": 2
+  },
+  {
+   "sub": "s05",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s04",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
    "ideas": 4,
    "cards": 4
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "title": "Work in Adiabatic Expansion: W = μR(T₁ - T₂)/(γ - 1)",
+   "why": [
+    "figure: adiabatic 2→3: P·V^1.67 not constant",
+    "adiabatic 2→3: P·V^1.67 not constant"
+   ]
+  },
+  {
+   "title": "Carnot Cycle Volume Ratios: V₂/V₁ = V₃/V₄",
+   "why": [
+    "figure: adiabatic 2→3: P·V^1.4 not constant",
+    "figure: adiabatic 4→1: P·V^1.4 not constant",
+    "adiabatic 2→3: P·V^1.4 not constant",
+    "adiabatic 4→1: P·V^1.4 not constant"
+   ]
+  },
+  {
+   "title": "Violation of Second Law: Net Heat to Work Conversion",
+   "why": [
+    "core 129 words",
+    "core 129 words (90-120)"
+   ]
+  },
+  {
+   "title": "Assumed Inequality in Carnot's Theorem Proof",
+   "why": [
+    "core 130 words",
+    "core 130 words (90-120)"
+   ]
+  },
+  {
+   "title": "Reversible Refrigerator Energy Balance",
+   "why": [
+    "core 131 words",
+    "gist 162 chars",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Mathematical Inequality of Heat Rejection",
+   "why": [
+    "core 143 words",
+    "gist 161 chars",
+    "core 143 words (90-120)"
+   ]
+  },
+  {
+   "title": "The Kelvin-Planck Statement: No 100% Efficiency",
+   "why": [
+    "copied 12+ words from NCERT: no process is possible whose sole result is the absorption of heat"
+   ]
+  },
+  {
+   "title": "Deriving Q = W from the First Law",
+   "why": [
+    "core 126 words",
+    "curve '-x**2 + 5*x' uses 5 - not in the card's text (plot the card's own equation)",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Molar Heat Capacities of Gases: C_p and C_v",
+   "why": [
+    "figure: isochoric V const→P const: V changes",
+    "isochoric V const→P const: V changes"
+   ]
+  },
+  {
+   "title": "The First Law and the Direction of Processes",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section 11.9 is Heat Transfer; Second Law of Thermodynamics is 12.10."
+   ]
+  },
+  {
+   "title": "Equivalence of Kelvin-Planck and Clausius Statements",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "physics: net heat extracted is from 300 K reservoir, not hot reservoir.",
+    "fact: NCERT section 11.9 is Heat Transfer."
+   ]
+  },
+  {
+   "title": "Real Gas Equations of State",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section 11.7 is Calorimetry; thermodynamic state variables are in 12.6."
+   ]
+  },
+  {
+   "title": "Extensive Nature of the First Law",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section 11.7 is Calorimetry; First Law of Thermodynamics is 12.5."
+   ]
+  },
+  {
+   "title": "Products of Intensive and Extensive Variables",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section 11.7 is Calorimetry; thermodynamic state variables are in 12.6."
+   ]
+  },
+  {
+   "title": "Latent Heat of Vaporization for Water is 2256 J/g",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section 11.5 is Thermal Expansion; latent heat is 11.8."
+   ]
+  },
+  {
+   "title": "Heat Supplied (ΔQ) for 1 g Water Vaporization",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section 11.5 is Thermal Expansion; latent heat is 11.8; First Law is 12.5."
+   ]
+  },
+  {
+   "title": "Volume of 1 g Liquid Water is 1 cm³",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section 11.5 is Thermal Expansion; density is in 10.1 or 11.1."
+   ]
+  },
+  {
+   "title": "The Pre-Molecular History of Thermodynamics",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Second Law belongs to section 11.10, not 11.2."
+   ]
+  },
+  {
+   "title": "Entropy: The Measure of Disorderedness",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Entropy is not in NCERT Physics XI; section 11.2 is Thermal Equilibrium."
+   ]
+  },
+  {
+   "title": "Enthalpy: Total Heat Content of a System",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Enthalpy is not in NCERT Physics XI; section 11.2 is Thermal Equilibrium."
+   ]
+  },
+  {
+   "title": "State Variables: Defining a Thermodynamic State",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: State Variables are in section 11.7, not 11.2."
+   ]
+  }
+ ],
  "flags": 0,
  "rewrites": 0,
  "redrafted": 0,
  "field_fixes": 0,
  "lean": true,
  "failed_rules": [
-  "figure: hydro: rho = 1000 is not the card's number",
-  "figure: hydro: depth = 0.1 is not the card's number",
-  "figure: hydro: P0 = 101325 is not the card's number"
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 4 ('4') - not in the card's text",
+  "figure: adiabatic 2→3: P·V^1.67 not constant",
+  "adiabatic 2→3: P·V^1.67 not constant",
+  "figure: adiabatic 2→3: P·V^1.4 not constant",
+  "figure: adiabatic 4→1: P·V^1.4 not constant",
+  "adiabatic 2→3: P·V^1.4 not constant",
+  "adiabatic 4→1: P·V^1.4 not constant",
+  "figure: engine: QC = 75 is not the card's number",
+  "figure: thermometer: C = 100 is not the card's number",
+  "core 129 words",
+  "core 129 words (90-120)",
+  "core 130 words",
+  "core 130 words (90-120)",
+  "core 131 words",
+  "gist 162 chars",
+  "core 131 words (90-120)",
+  "core 143 words",
+  "gist 161 chars",
+  "core 143 words (90-120)",
+  "formula is not an equation",
+  "figure: engine: QH = 250 is not the card's number",
+  "figure: engine: QH = 120 is not the card's number",
+  "figure: engine: QC = 100 is not the card's number",
+  "copied 12+ words from NCERT: no process is possible whose sole result is the absorption of heat",
+  "formula is not an equation",
+  "free-body: body A has forces but no weight mg (add it, or say the card has no gravity)",
+  "core 126 words",
+  "curve '-x**2 + 5*x' uses 5 - not in the card's text (plot the card's own equation)",
+  "core 126 words (90-120)",
+  "curve '8/x' uses 8 - not in the card's text (plot the card's own equation)",
+  "curve '7/(x-0.5) - 1/x**2' uses 7 - not in the card's text (plot the card's own equation)",
+  "figure: expansion: alpha = 1.7e-05 is not the card's number",
+  "figure: expansion: dT = 100 is not the card's number",
+  "curve '24.9 * (1 - exp(-0.01*x))' uses 0.01 - not in the card's text (plot the card's own equation)",
+  "curve '8.5 * (x/300)' uses 300 - not in the card's text (plot the card's own equation)",
+  "curve '0.00002*(x-35)**2 + 4.178' uses 0.00002 - not in the card's text (plot the card's own equation)",
+  "curve '0.00002*(x-35)**2 + 4.178' uses 35 - not in the card's text (plot the card's own equation)",
+  "curve '0.00002*(x-35)**2 + 4.178' uses 4.178 - not in the card's text (plot the card's own equation)",
+  "figure: isochoric V const→P const: V changes",
+  "isochoric V const→P const: V changes",
+  "figure shows 24.4 ('24.4') - not in the card's text",
+  "figure shows 386 ('386') - not in the card's text",
+  "figure shows 24.5 ('24.5') - not in the card's text",
+  "figure shows 26.5 ('26.5') - not in the card's text",
+  "figure: trend: 26.5 is not the card's number",
+  "figure: expansion: alpha = 2.9e-05 is not the card's number",
+  "figure: conduction: k1 = 406 is not the card's number",
+  "figure: hydro: rho = 1.2 is not the card's number",
+  "figure shows 1824 ('1824') - not in the card's text",
+  "figure shows 1850 ('1850') - not in the card's text",
+  "figure shows 1905 ('1905') - not in the card's text"
  ],
  "aligned_examples": {
   "fixed": 0,
   "checked": 0
  },
  "verify": {
-  "checked": 4,
-  "agreed": 4,
-  "disputed": 0,
-  "card_wrong": 0,
-  "verifier_wrong": 0,
-  "changed": 0,
-  "dropped": 0,
+  "checked": 44,
+  "agreed": 31,
+  "disputed": 13,
+  "card_wrong": 4,
+  "verifier_wrong": 9,
+  "changed": 1,
+  "dropped": 12,
   "unverified": 0,
-  "items": []
+  "items": [
+   {
+    "title": "The First Law and the Direction of Processes",
+    "issues": [
+     "physics: NCERT First Law convention is Q = ΔU + W, but card uses ΔU = Q + W."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Formula sign convention contradicts NCERT First Law Q = ΔU + W.",
+    "changed": [
+     "formula"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section 11.9 is Heat Transfer; Second Law of Thermodynamics is 12.10."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Equivalence of Kelvin-Planck and Clausius Statements",
+    "issues": [
+     "physics: net heat is extracted from the cold reservoir (300 K), not the hot reservoir."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "The example correctly extracts net heat from the 400 K hot reservoir; the examiner's claim is wrong.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "physics: net heat extracted is from 300 K reservoir, not hot reservoir.",
+      "fact: NCERT section 11.9 is Heat Transfer."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Real Gas Equations of State",
+    "issues": [
+     {
+      "kind": "fact",
+      "field": "section",
+      "value": "12.7",
+      "issue": "fact: section 11.7 is Calorimetry; Thermodynamic State Variables title belongs to section 12.7."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cited NCERT section 11.7 is wrong; the topic is in section 12.7.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section 11.7 is Calorimetry; thermodynamic state variables are in 12.6."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Extensive Nature of the First Law",
+    "issues": [
+     {
+      "kind": "fact",
+      "field": "section",
+      "value": "12.7",
+      "issue": "fact: section 11.7 is Calorimetry; Thermodynamic State Variables title belongs to section 12.7."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; 11.7 is Calorimetry, state variables is 12.7.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section 11.7 is Calorimetry; First Law of Thermodynamics is 12.5."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Products of Intensive and Extensive Variables",
+    "issues": [
+     {
+      "kind": "fact",
+      "field": "section",
+      "value": "12.7",
+      "issue": "fact: section 11.7 is Calorimetry; Thermodynamic State Variables title belongs to section 12.7."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; 11.7 is Calorimetry, state variables is 12.7.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section 11.7 is Calorimetry; thermodynamic state variables are in 12.6."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Latent Heat of Vaporization for Water is 2256 J/g",
+    "issues": [
+     "fact: section 11.5 is thermal expansion; section 12.5 is first law; latent heat is 11.8"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference is wrong; latent heat is section 11.8 in NCERT Physics XI.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section 11.5 is Thermal Expansion; latent heat is 11.8."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Heat Supplied (ΔQ) for 1 g Water Vaporization",
+    "issues": [
+     "fact: section 11.5 is thermal expansion; section 12.5 is first law; latent heat is 11.8"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Numeric value correct, but NCERT citation is wrong: latent heat is section 11.8 and the first law is 12.5.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section 11.5 is Thermal Expansion; latent heat is 11.8; First Law is 12.5."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Volume of 1 g Liquid Water is 1 cm³",
+    "issues": [
+     "fact: section 11.5 is thermal expansion; section 12.5 is first law; density is 11.1"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Volume value correct, but density is in NCERT section 11.1 (Introduction to thermodynamics/density reference), not 11.5.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section 11.5 is Thermal Expansion; density is in 10.1 or 11.1."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Heat and work are path-dependent modes of transfer",
+    "issues": [
+     "physics: NCERT Physics uses Q = ΔU + W (W is work by system); card uses Chemistry convention."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Formula ΔU = Q + W uses the Chemistry sign convention, contradicting NCERT's ΔU = Q − W (W by system).",
+    "changed": [
+     "example",
+     "formula"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "The Pre-Molecular History of Thermodynamics",
+    "issues": [
+     "fact: section 11.2 is Thermal Equilibrium; Second Law belongs in 11.11 and history in 11.1.",
+     "physics: heat is energy in transit; internal energy is the kinetic energy of molecules."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section and heat misdescribed as molecular kinetic energy.",
+    "changed": [
+     "core",
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Second Law belongs to section 11.10, not 11.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Entropy: The Measure of Disorderedness",
+    "issues": [
+     "fact: section 11.2 is Thermal Equilibrium; entropy is not in NCERT Physics XI Thermodynamics."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cited NCERT section is wrong; entropy is not in the NCERT Physics XI chapter.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Entropy is not in NCERT Physics XI; section 11.2 is Thermal Equilibrium."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Enthalpy: Total Heat Content of a System",
+    "issues": [
+     "other: section 11.2 is 'Temperature and Heat'; 'Thermal equilibrium' is 12.2.",
+     "fact: enthalpy is not a topic in NCERT Physics XI; it is in Chemistry XI."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT reference is wrong; enthalpy is not in NCERT Physics XI.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Enthalpy is not in NCERT Physics XI; section 11.2 is Thermal Equilibrium."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "State Variables: Defining a Thermodynamic State",
+    "issues": [
+     "physics: simple thermodynamic states are defined by two independent variables, not five.",
+     "other: section 11.2 is 'Temperature and Heat'; 'Thermal equilibrium' is 12.2."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Only two independent state variables for a simple system; NCERT section is 12.2.",
+    "changed": [
+     "core",
+     "example",
+     "gist"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: State Variables are in section 11.7, not 11.2."
+     ]
+    },
+    "dropped": true
+   }
+  ]
  },
  "quality": {
-  "sample": 1,
-  "sample_flagged_cards": 1,
-  "full_check": false,
-  "flags": 1
+  "sample": 5,
+  "sample_flagged_cards": 3,
+  "full_check": true,
+  "flags": 26
  },
- "dupes": [
-  "The Zeroth Law: Basis of Thermal Equilibrium"
+ "dupes": [],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Thermodynamic Temperature Scale",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  },
+  {
+   "title": "Heat and work are path-dependent modes of transfer",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
  ],
- "retagged": [
-  [
-   "Thermal Isolation vs. Contact: Adiabatic Walls",
-   "11.3",
-   "11.2"
-  ]
- ],
- "dropped_publish": [],
  "vision": [
   {
-   "title": "Thermal Isolation vs. Contact: Adiabatic Walls",
-   "key": "kit/e9f8c2fd66de60c2.webp",
+   "title": "Adiabatic Steps in Carnot Cycles",
+   "key": "kit/f6fb113133ef31be.webp",
    "pass": false,
-   "why": "The diagram should show systems A and B with an adiabatic or conducting wall, not text boxes.",
+   "why": "The text-box flow is incomplete and cuts off abruptly ('For a process to be reversible').",
    "round": 1
   },
   {
-   "title": "Variables in Thermal Equilibrium",
-   "key": "kit/ee4ccdcbbf63f6b3.webp",
+   "title": "Carnot Efficiency: η = 1 - (Q₂/Q₁)",
+   "key": "kit/6469a305dcca6bf4.webp",
+   "pass": true,
+   "why": "Accurately represents Carnot engine setup and worked example with correct values.",
+   "round": 1
+  },
+  {
+   "title": "The Uniqueness of the Carnot Engine",
+   "key": "kit/9a9d91dfccad2a5d.webp",
+   "pass": true,
+   "why": "Clear table matches Carnot engine reversibility requirements accurately.",
+   "round": 1
+  },
+  {
+   "title": "Universal Heat-Temperature Ratio: Q₁/Q₂ = T₁/T₂",
+   "key": "kit/bae5ae78f5d3a0c4.webp",
+   "pass": true,
+   "why": "Accurately represents the Carnot engine example with correct values, reservoirs, and energy flows.",
+   "round": 1
+  },
+  {
+   "title": "Carnot's Theorem and the Second Law",
+   "key": "kit/5faab31cf2acc8e2.webp",
    "pass": false,
-   "why": "Diagram shows kinetic theory pressure formula, not thermal equilibrium variables and constraints.",
+   "why": "Fails to show the engine-refrigerator coupling setup described in the card.",
    "round": 1
   },
   {
-   "title": "Equilibrium in Rigid Containers: Pressure Variation",
-   "key": "kit/4165af4027f2a7ea.webp",
+   "title": "Ideal Gas Scale matches Thermodynamic Temperature",
+   "key": "kit/b182bb1864c77b25.webp",
    "pass": true,
-   "why": "Correctly shows P-T linear relationship for constant volume process matching the card.",
+   "why": "Accurately represents Carnot engine example with Q_H=1000 J, Q_C=600 J, and reservoir temperatures.",
    "round": 1
   },
   {
-   "title": "Thermal Isolation vs. Contact: Adiabatic Walls",
-   "key": "kit/be33d5c453fbc81c.webp",
+   "title": "Diffusion of Gas: A Natural Irreversible Process",
+   "key": "kit/60cd5ea196766037.webp",
    "pass": true,
-   "why": "Clearly contrasts adiabatic and conducting walls with correct properties and examples.",
+   "why": "Accurately depicts gas diffusion spreading uniformly inside a room volume.",
+   "round": 1
+  },
+  {
+   "title": "Irreversible Conversion of Work into Heat by Stirring",
+   "key": "kit/f59d7b70f3fa04ac.webp",
+   "pass": false,
+   "why": "Diagram shows a heat engine violating Kelvin-Planck statement, not the stirring liquid setup.",
+   "round": 1
+  },
+  {
+   "title": "Spontaneous Mechanical Work from Thermal Energy",
+   "key": "kit/49610bff1eb1de9e.webp",
+   "pass": true,
+   "why": "Accurately illustrates book on table spontaneously gaining upward velocity from thermal energy.",
+   "round": 1
+  },
+  {
+   "title": "The Second Law: The Law of Restriction",
+   "key": "kit/227922876da207e6.webp",
+   "pass": true,
+   "why": "Accurately represents the card's worked example showing a 100% efficient forbidden engine.",
+   "round": 1
+  },
+  {
+   "title": "Limits on Refrigerator Performance",
+   "key": "kit/808cb45c401e1f78.webp",
+   "pass": false,
+   "why": "Diagram lacks the required thermodynamic reservoir and heat flow schematic for refrigerator performance.",
+   "round": 1
+  },
+  {
+   "title": "Impossibility of Infinite COP",
+   "key": "kit/686edac0ab2496f4.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly representing the non-visual thermodynamics concept.",
+   "round": 1
+  },
+  {
+   "title": "Thermal and Mechanical Equilibrium",
+   "key": "kit/76756d97ca2aed38.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, missing key steps of thermal and mechanical equilibrium.",
+   "round": 1
+  },
+  {
+   "title": "Energy Balance in a Cyclic Process: Q = W",
+   "key": "kit/8298f7a68d2e5d8f.webp",
+   "pass": true,
+   "why": "Correct P-V diagram for cyclic process showing clockwise work Q=W.",
+   "round": 1
+  },
+  {
+   "title": "Isotherms on P-V Diagrams",
+   "key": "kit/13fc08e4e9561f92.webp",
+   "pass": true,
+   "why": "Accurate P-V diagram showing an isothermal expansion curve between states 1 and 2.",
+   "round": 1
+  },
+  {
+   "title": "Volume work in solids: ΔQ ≅ ΔU",
+   "key": "kit/1ad9c5a89c9dab0a.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents the card's thermodynamic concept for solids.",
+   "round": 1
+  },
+  {
+   "title": "Molar heat of Carbon: An anomaly to 3R",
+   "key": "kit/6fb0591745d5957e.webp",
+   "pass": true,
+   "why": "The text-box flow cleanly summarizes the anomaly of carbon's molar heat capacity.",
+   "round": 1
+  },
+  {
+   "title": "Specific Heat of Water: 4186 J kg⁻¹ K⁻¹",
+   "key": "kit/9a2cf8604acddddc.webp",
+   "pass": true,
+   "why": "Clear text flow correctly representing the specific heat of water concept.",
+   "round": 1
+  },
+  {
+   "title": "Heat Capacities of Solids at Room Temperature",
+   "key": "kit/6d75b6f42b85906e.webp",
+   "pass": true,
+   "why": "Clear text-flow diagram correctly presenting NCERT solid heat capacity concepts.",
+   "round": 1
+  },
+  {
+   "title": "Aluminium: Heat Capacity Data",
+   "key": "kit/54b400a05cdb3ba6.webp",
+   "pass": false,
+   "why": "Nonsensical percentage bar charts instead of heat capacity values and formulas.",
+   "round": 1
+  },
+  {
+   "title": "Carbon (Graphite): Specific and Molar Heat",
+   "key": "kit/d75fcfc0646e11d9.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists key quantities and steps matching card's specific idea.",
+   "round": 1
+  },
+  {
+   "title": "Copper: Heat Capacity Characteristics",
+   "key": "kit/283f2f80de767453.webp",
+   "pass": false,
+   "why": "Generic bar chart does not represent specific heat capacity values or the 3R rule.",
+   "round": 1
+  },
+  {
+   "title": "Specific and Molar Heat of Gold (Au)",
+   "key": "kit/8ddd66907d7ba5b7.webp",
+   "pass": true,
+   "why": "The diagram clearly and accurately displays specific and molar heat values for gold.",
+   "round": 1
+  },
+  {
+   "title": "Specific and Molar Heat of Iron (Fe)",
+   "key": "kit/248f9fe9278affe5.webp",
+   "pass": true,
+   "why": "Diagram accurately depicts iron lattice atoms for specific and molar heat capacity concept.",
+   "round": 1
+  },
+  {
+   "title": "Specific and Molar Heat of Lead (Pb)",
+   "key": "kit/44d8c323c60b4262.webp",
+   "pass": false,
+   "why": "The text-box flow lacks key quantities and steps from the worked example.",
+   "round": 1
+  },
+  {
+   "title": "Specific and Molar Heat of Silver (Ag)",
+   "key": "kit/9204c34285079d0a.webp",
+   "pass": true,
+   "why": "Clear text flow correctly summarizing specific and molar heat properties of silver.",
+   "round": 1
+  },
+  {
+   "title": "Specific and Molar Heat of Tungsten (W)",
+   "key": "kit/82d1e56580a391fc.webp",
+   "pass": true,
+   "why": "Graph correctly shows molar heat capacity approaching 3R theoretical limit at high temperatures.",
+   "round": 1
+  },
+  {
+   "title": "Expansion Work (ΔW) During Water Vaporization",
+   "key": "kit/6b04e4b374bacc5a.webp",
+   "pass": true,
+   "why": "Accurate P-V isobaric expansion diagram for water vaporization showing liquid to vapor transition.",
+   "round": 1
+  },
+  {
+   "title": "Standard Atmospheric Pressure: 1.013 x 10⁵ Pa",
+   "key": "kit/cc0bc448a2d73d28.webp",
+   "pass": false,
+   "why": "The text-box flow contains unrelated information not found in the card.",
+   "round": 1
+  },
+  {
+   "title": "Internal Energy Change (ΔU) of Vaporizing Water",
+   "key": "kit/f67b253d55213f8c.webp",
+   "pass": true,
+   "why": "Accurately represents the first law for water vaporization with correct values.",
+   "round": 1
+  },
+  {
+   "title": "Carnot's Theorem and the Second Law",
+   "key": "kit/e0d774970df2dc7e.webp",
+   "pass": true,
+   "why": "Accurately represents Carnot engine setup with correct thermal reservoirs and efficiency values.",
    "round": 2
   },
   {
-   "title": "Variables in Thermal Equilibrium",
-   "key": "kit/10f73e81d4142cce.webp",
+   "title": "Aluminium: Heat Capacity Data",
+   "key": "kit/1a2c0d0723ac9589.webp",
    "pass": true,
-   "why": "Accurately compares rigid tank and flexible balloon constraints with exact card values.",
+   "why": "Graph correctly shows constant molar heat capacity 24.4 J/molK for Aluminium.",
    "round": 2
+  },
+  {
+   "title": "Copper: Heat Capacity Characteristics",
+   "key": "kit/fa57e58118029234.webp",
+   "pass": true,
+   "why": "Graph accurately represents Copper's molar heat capacity approaching the 3R limit.",
+   "round": 2
+  },
+  {
+   "title": "Specific and Molar Heat of Lead (Pb)",
+   "key": "kit/81dcfae422799970.webp",
+   "pass": true,
+   "why": "Graph accurately represents molar heat capacity of lead at 26.5 J/mol K.",
+   "round": 2
+  },
+  {
+   "title": "Standard Atmospheric Pressure: 1.013 x 10⁵ Pa",
+   "key": "kit/8e20c73bdfd42512.webp",
+   "pass": true,
+   "why": "Accurately represents isobaric work at 1 atm with correct calculated work value.",
+   "round": 2
+  },
+  {
+   "title": "Impossibility of Infinite COP",
+   "key": "kit/3b33136fb5516ba3.webp",
+   "pass": true,
+   "why": "Accurately represents refrigerator energy flow and finite COP from the example.",
+   "round": 2
+  },
+  {
+   "title": "Volume work in solids: ΔQ ≅ ΔU",
+   "key": "kit/cb43bda572412ae1.webp",
+   "pass": true,
+   "why": "Clear sequential flow correctly illustrates the card's thermodynamic steps and example numbers.",
+   "round": 2
+  },
+  {
+   "title": "Specific Heat of Water: 4186 J kg⁻¹ K⁻¹",
+   "key": "kit/4fb3b6b04e9cc20f.webp",
+   "pass": true,
+   "why": "The text-box flow correctly outlines the specific heat worked example steps and calculations.",
+   "round": 2
+  },
+  {
+   "title": "Carbon (Graphite): Specific and Molar Heat",
+   "key": "kit/7cdcd66611789f7c.webp",
+   "pass": true,
+   "why": "The diagram clearly represents the worked example comparing heat for 1 mole of Cu vs C.",
+   "round": 2
+  },
+  {
+   "title": "Specific and Molar Heat of Gold (Au)",
+   "key": "kit/a1eec4d3360d955b.webp",
+   "pass": true,
+   "why": "Accurately represents the specific and molar heat parameters of gold from the card.",
+   "round": 2
+  },
+  {
+   "title": "Specific and Molar Heat of Silver (Ag)",
+   "key": "kit/4529e2325cb0febc.webp",
+   "pass": true,
+   "why": "Clean text-box flow accurately depicts the silver ring heat calculation steps.",
+   "round": 2
+  },
+  {
+   "title": "The Uniqueness of the Carnot Engine",
+   "key": "kit/71143b906ab12993.webp",
+   "pass": true,
+   "why": "Accurately represents the worked example comparing Carnot and non-Carnot engine efficiencies.",
+   "round": 3
   }
  ],
  "first_pass": {
-  "cards": 3,
+  "cards": 30,
   "template_planned": 0,
   "first_pass_ok": 0,
   "rate": 0.0,
@@ -104,38 +926,118 @@
  },
  "text_cap": {
   "cap": 0.05,
-  "text_before": 0,
-  "sent_to_respec": 1
+  "text_before": 9,
+  "sent_to_respec": 14
  },
- "figure_unresolved": [],
- "concept_figures": 2,
+ "figure_unresolved": [
+  "Adiabatic Steps in Carnot Cycles",
+  "Irreversible Conversion of Work into Heat by Stirring",
+  "Limits on Refrigerator Performance",
+  "Thermal and Mechanical Equilibrium",
+  "Molar heat of Carbon: An anomaly to 3R",
+  "Heat Capacities of Solids at Room Temperature"
+ ],
+ "concept_figures": 12,
  "import": {
-  "checked": 3,
-  "imported": 3,
-  "added": 3,
+  "checked": 30,
+  "imported": 29,
+  "added": 29,
   "updated": 0,
-  "failures": []
+  "failures": [
+   {
+    "id": "wc-phy11-t-v3-086",
+    "reasons": [
+     "no PYQ counts or statistics"
+    ]
+   }
+  ]
  },
  "retired": 0,
  "cards": [
   {
-   "id": "wc-phy11-t-v3-074",
+   "id": "wc-phy11-t-v3-077",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-thermodynamics",
-   "subtopic_id": "jee-phy-11-thermodynamics-s10",
-   "title": "Thermal Isolation vs. Contact: Adiabatic Walls",
-   "gist": "Adiabatic walls prevent heat exchange while conducting walls allow systems to reach a common thermal state.",
-   "core": "In thermodynamics, the nature of the boundary determines if systems can reach thermal equilibrium. An adiabatic wall is an ideal insulator that prevents any exchange of heat energy between systems, keeping their macroscopic variables (like pressure and volume) independent. Conversely, a conducting (diathermic) wall allows heat flow, driving the systems toward a state where their temperatures are equal. Figure 11.2(a) shows systems A and B separated by an adiabatic wall, meaning they cannot interact directly. However, because both are in contact with system C through conducting walls, they both eventually match the thermal state of C. The equilibrium state is reached when macroscopic variables stop changing over time.",
-   "example": "Two containers of gas, A and B, are separated by a thick slab of fiberglass (adiabatic). No matter how hot A is, B's pressure won't change. If the slab is replaced by a thin copper plate (conducting), heat flows until A and B reach the same temperature. \nCheck: Final state dP/dt = 0 and dV/dt = 0.",
-   "shortcut": "Adiabatic = No heat flow (isolation). Diathermic/Conducting = Heat flow allowed (equilibrium seeker).",
-   "insight": "Real-world adiabatic walls are approximations, like the silvered double walls of a thermos flask that minimize heat conduction and radiation.",
-   "trap": "Thinking an adiabatic wall prevents all changes; work can still be done on the system, changing its state, even if heat exchange is zero.",
-   "ncert": "NCERT Physics XI, 11.2 Thermal equilibrium",
+   "subtopic_id": "jee-phy-11-thermodynamics-s09",
+   "title": "Adiabatic Steps in Carnot Cycles",
+   "gist": "Reversible temperature changes between two reservoirs require adiabatic processes to avoid finite temperature differences.",
+   "core": "In a Carnot engine, heat is exchanged only at the temperatures of the hot source (T₁) and cold sink (T₂). For a process to be reversible, it must be quasi-static and non-dissipative. A finite temperature difference between the system and a reservoir causes irreversibility. Therefore, to transition the working substance between T₁ and T₂ without exchanging heat with intermediate reservoirs, adiabatic processes are used. These processes allow the temperature to change solely through internal energy changes without thermal contact. If a non-adiabatic process like an isochoric one were used, an infinite series of reservoirs would be needed to maintain quasi-static conditions throughout the temperature shift.",
+   "example": "A gas at 600 K must be cooled to 300 K in a Carnot cycle. If we use an isochoric path, we must touch reservoirs at 599 K, 598 K, etc. Instead, we use a reversible adiabatic expansion which cools the gas via work alone. Check: No heat enters or leaves during these transitions.",
+   "shortcut": "Adiabatic = Reversible temperature change between two fixed thermal reservoirs.",
+   "insight": "Think of adiabatic steps as 'thermal elevators' that move the gas between the isothermal floors without letting any heat leak out.",
+   "trap": "Thinking heat is exchanged during the adiabatic expansion or compression steps.",
+   "ncert": "NCERT Physics XI, 11.11 Carnot Engine",
    "figure": {
-    "key": "kit/be33d5c453fbc81c.webp",
+    "key": "kit/f6fb113133ef31be.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Adiabatic Steps in Carnot Cycles",
+      "For a process to be reversible"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-078",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s09",
+   "title": "Carnot Efficiency: η = 1 - (Q₂/Q₁)",
+   "gist": "Efficiency is the ratio of net work output to the total heat absorbed from the hot reservoir.",
+   "core": "The efficiency η of any heat engine is defined as the net work done (W) divided by the heat absorbed from the source (Q₁). In a cyclic process, ΔU = 0, so by the First Law, W = Q₁ - Q₂, where Q₂ is the heat rejected to the sink. Substituting this gives η = 1 - Q₂/Q₁. For a Carnot engine, this ratio depends solely on the absolute temperatures of the reservoirs. Efficiency is always less than 1 (or 100%) because some heat must always be rejected to the sink to complete the cycle.",
+   "formula": "\\eta = \\frac{W}{Q_1} = 1 - \\frac{Q_2}{Q_1}",
+   "example": "An engine absorbs 2000 J of heat from a source and performs 800 J of work. The heat rejected is Q₂ = 2000 - 800 = 1200 J. The efficiency η = 800/2000 = 0.4 or 40%. Check: 1 - (1200/2000) = 0.4.",
+   "shortcut": "Efficiency is always (Output Work) / (Input Heat).",
+   "insight": "Efficiency represents how much of the expensive 'input' heat you actually turned into useful 'output' motion.",
+   "trap": "Using heat rejected Q₂ in the denominator instead of heat absorbed Q₁.",
+   "ncert": "NCERT Physics XI, 11.11 Carnot Engine",
+   "figure": {
+    "key": "kit/6469a305dcca6bf4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "engine",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "engine",
+     "kind": "engine",
+     "QH": 2000,
+     "QC": 1200
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-079",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s09",
+   "title": "The Uniqueness of the Carnot Engine",
+   "gist": "A Carnot engine is the only reversible heat engine that can operate between two fixed temperature reservoirs.",
+   "core": "To achieve maximum efficiency, all processes in a heat engine cycle must be reversible. Irreversibility, such as friction or heat flow across finite temperature differences, always reduces efficiency by wasting energy as heat. A Carnot engine achieves reversibility by using isothermal processes for heat exchange and adiabatic processes for temperature changes. Because these specific four steps (two isothermal, two adiabatic) are the only way to avoid finite temperature gradients while moving between two reservoirs, the Carnot engine is the unique ideal standard. Any real engine will fall short of this ideal due to inherent dissipative effects.",
+   "example": "Consider two engines between 500 K and 300 K. Engine A uses a Carnot cycle and is 40% efficient. Engine B uses an isochoric cooling step. Even if friction is zero, B will be less than 40% efficient because heat transfer during the isochoric step is irreversible. Check: Carnot is the theoretical ceiling.",
+   "shortcut": "Reversibility = Quasi-static + Non-dissipative. Carnot is the only one.",
+   "insight": "In the world of engines, Carnot is the 'frictionless vacuum' equivalent—a perfect theoretical limit that real machines try to approach.",
+   "trap": "Thinking multiple different reversible cycles exist between just two reservoirs; only Carnot fits.",
+   "ncert": "NCERT Physics XI, 11.11 Carnot Engine",
+   "figure": {
+    "key": "kit/71143b906ab12993.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -144,21 +1046,20 @@
     "spec": {
      "family": "compare",
      "cols": [
-      "Adiabatic Wall",
-      "Conducting Wall"
+      "Engine",
+      "Cycle Type",
+      "Efficiency"
      ],
      "rows": [
       [
-       "Fiberglass Slab (Thick)",
-       "Copper Plate (Thin)"
+       "A",
+       "Carnot (Reversible)",
+       "40%"
       ],
       [
-       "No heat flow (dQ = 0)",
-       "Heat flow (dQ ≠ 0)"
-      ],
-      [
-       "P_B remains constant",
-       "T_A = T_B reached"
+       "B",
+       "Non-Carnot (Irreversible)",
+       "< 40%"
       ]
      ]
     }
@@ -166,23 +1067,667 @@
    "aliases": []
   },
   {
-   "id": "wc-phy11-t-v3-075",
+   "id": "wc-phy11-t-v3-080",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-thermodynamics",
-   "subtopic_id": "jee-phy-11-thermodynamics-s10",
-   "title": "Variables in Thermal Equilibrium",
-   "gist": "Attaining thermal equilibrium involves the adjustment of macroscopic variables governed by system constraints.",
-   "core": "When two systems are placed in thermal contact, their macroscopic variables—such as pressure (P), volume (V), and temperature (T)—undergo changes until a steady state is reached. However, it is a misconception that all these variables must change. The specific variables that fluctuate depend entirely on the external constraints imposed on the system. For instance, if a gas is held in a rigid, fixed-volume container, the volume remains constant while the pressure and temperature adjust. The equilibrium state is characterized by the cessation of change in these macroscopic properties. This adjustment process continues until the thermodynamic state variables satisfy the equation of state for the combined systems.",
-   "example": "A rigid tank of 0.5 m³ (fixed volume) at 200 kPa is put in a large water bath. The volume stays 0.5 m³, but the pressure drops as the gas cools to the bath temperature. If the container was a flexible balloon, both pressure and volume would have changed. \nCheck: Rigid constraint means ΔV = 0.",
-   "shortcut": "Constraints dictate the 'path' to equilibrium. Fixed walls mean V is constant; movable walls mean P usually changes.",
-   "insight": "Thermal equilibrium is a macroscopic concept; at the microscopic level, molecules are still moving, but their average statistical properties remain constant.",
-   "trap": "Assuming all state variables (P, V, T) must change to reach equilibrium; constraints like rigid walls can keep one or more variables fixed.",
-   "ncert": "NCERT Physics XI, 11.3 Zeroth Law of Thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s09",
+   "title": "Universal Heat-Temperature Ratio: Q₁/Q₂ = T₁/T₂",
+   "gist": "For a Carnot cycle, the ratio of heat absorbed to heat rejected is equal to the ratio of the reservoir temperatures.",
+   "core": "By analyzing the work done in the four steps of the Carnot cycle for an ideal gas, we find that the ratio of heat quantities Q₁/Q₂ simplifies to T₁/T₂. Remarkably, Carnot's theorem proves that this relation is independent of the working substance used (whether it is an ideal gas, steam, or anything else). This makes it a universal law of thermodynamics. It implies that the efficiency η = 1 - T₂/T₁ is a fundamental limit determined solely by the temperatures of the source and sink. These temperatures must be expressed on the absolute (Kelvin) scale.",
+   "formula": "\\frac{Q_1}{Q_2} = \\frac{T_1}{T_2}",
+   "example": "A Carnot engine operates between 600 K and 300 K. It absorbs 1000 J of heat from the source. The heat rejected Q₂ = Q₁ × (T₂/T₁) = 1000 × (300/600) = 500 J. Efficiency = 1 - 300/600 = 0.5. Check: W = Q₁ - Q₂ = 500 J; η = 500/1000 = 0.5.",
+   "shortcut": "Heat and Temperature ratios are identical for Carnot engines.",
+   "insight": "This is the link between the microscopic world of energy (Q) and the macroscopic property of temperature (T).",
+   "trap": "Thinking that eliminating friction alone could make an engine 100% efficient; the Second Law forbids it even for ideal engines.",
+   "ncert": "NCERT Physics XI, 11.11 Carnot Engine",
    "figure": {
-    "key": "kit/10f73e81d4142cce.webp",
+    "key": "kit/bae5ae78f5d3a0c4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "engine",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "engine",
+     "kind": "engine",
+     "QH": 1000,
+     "QC": 500
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-081",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s09",
+   "title": "Carnot's Theorem and the Second Law",
+   "gist": "No engine can be more efficient than a Carnot engine, as it would violate the Kelvin-Planck statement.",
+   "core": "If an engine existed with efficiency ηI > η(Carnot), we could couple it with a Carnot refrigerator. For the same amount of heat Q₁ taken from the source, the 'super-efficient' engine would produce more work W' > W. Part of this work could run the Carnot refrigerator to return Q₁ to the source, while the surplus work (W' - W) would be gained for free. This net effect would be the extraction of heat from a single reservoir and its complete conversion into work, which directly contradicts the Kelvin-Planck statement of the Second Law. Therefore, the Carnot efficiency is the absolute maximum possible.",
+   "example": "In a Carnot cycle using the triple point of water (273.16 K) as the sink, if the ratio of heat absorbed at an unknown temperature to heat rejected is 2, then T = 2 × 273.16 = 546.32 K. Check: Q₁/Q₂ = T/273.16 = 2.",
+   "shortcut": "ηmax = 1 - Tlow/T(high). Nothing beats Carnot.",
+   "insight": "The Second Law puts a price on work: you can't turn heat into work without paying a 'heat tax' to a colder reservoir.",
+   "trap": "Thinking an engine with 100% efficiency is possible if you just eliminate friction; the Second Law prevents it.",
+   "ncert": "NCERT Physics XI, 11.11 Carnot Engine",
+   "figure": {
+    "key": "kit/e0d774970df2dc7e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "engine",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "engine",
+     "kind": "engine",
+     "QH": 546.32,
+     "QC": 273.16
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-082",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s09",
+   "title": "Ideal Gas Scale matches Thermodynamic Temperature",
+   "gist": "The universal thermodynamic temperature scale defined by Carnot cycles is identical to the temperature measured using an ideal gas.",
+   "core": "The Carnot cycle's heat ratio Q₁/Q₂ depends solely on the temperatures of the two reservoirs. This allows us to define a universal thermodynamic scale where T₁/T₂ = Q₁/Q₂. This definition is completely independent of any specific material's properties. When we use an ideal gas as the working substance, we find that the ratio of heat absorbed to heat rejected is exactly equal to the ratio of their absolute temperatures (in Kelvin). Therefore, the ideal gas temperature scale and the universal thermodynamic scale are the same. This scale provides a rigorous way to measure temperature without relying on the peculiar expansion properties of liquids or solids. It holds as long as the gas behaves ideally at low pressures.",
+   "formula": "\\frac{Q_1}{Q_2} = \\frac{T_1}{T_2}",
+   "example": "A Carnot engine absorbs 1000 J of heat from a reservoir at 500 K and rejects heat to a reservoir at 300 K. According to the ideal gas temperature scale, Q₂ = Q₁(T₂/T₁) = 1000 × (300/500) = 600 J. This heat ratio 1000/600 matches the temperature ratio 500/300. Check: 1.67 = 1.67 J/J.",
+   "shortcut": "For any Carnot cycle, T and Q are directly proportional: Q₁/T₁ = Q₂/T₂.",
+   "insight": "Thermometers usually depend on the substance used (like mercury), but the Carnot efficiency allows us to define temperature using only the laws of energy.",
+   "trap": "Thinking the thermodynamic scale differs from the ideal gas Kelvin scale; they coincide only for gases at low pressure.",
+   "ncert": "NCERT Physics XI, 11.11 Carnot Engine",
+   "figure": {
+    "key": "kit/b182bb1864c77b25.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "engine",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "engine",
+     "kind": "engine",
+     "QH": 1000,
+     "QC": 600
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-083",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s08",
+   "title": "Diffusion of Gas: A Natural Irreversible Process",
+   "gist": "Diffusion, like cooking gas leaking into a room, is a spontaneous natural process that cannot be reversed to restore the original state of the universe.",
+   "core": "A process is irreversible if the system and surroundings cannot both return to their initial states without leaving any other change. Diffusion of gas is a classic example. When gas molecules leak from a high-pressure cylinder into a room, they move from a concentrated region to a larger volume. Reversing this would mean every molecule spontaneously returning to the cylinder, which never occurs in nature. Such spontaneous processes take the system through non-equilibrium states, violating the Second Law if they were to reverse on their own. While we can use a pump to put gas back, that requires external work, altering the surroundings. No real natural process is truly reversible because dissipative effects like friction or viscosity are always present.",
+   "example": "A gas cylinder leaks 0.05 kg of butane into a 50 m³ room. The molecules distribute uniformly. Reversing this would require external work W and dumping heat Q into the surroundings. Check: Total entropy of gas plus surroundings increases.",
+   "shortcut": "All spontaneous, fast, or dissipative processes in nature are irreversible.",
+   "insight": "Think of an egg breaking. While you could theoretically push every atom back together, the energy and tools used would leave a permanent mark on the rest of the world.",
+   "trap": "Confusing 'reversing a process' with 'returning to a state'. You can return a system to state A, but if the surroundings change, the process was irreversible.",
+   "ncert": "NCERT Physics XI, 11.10 Reversible and Irreversible Processes",
+   "figure": {
+    "key": "kit/60cd5ea196766037.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "particles",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "particles",
+     "kinds": [
+      "gas"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-084",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s08",
+   "title": "Irreversible Conversion of Work into Heat by Stirring",
+   "gist": "Stirring a liquid in a reservoir converts mechanical work into internal energy; the heat cannot be fully turned back into work due to the Second Law.",
+   "core": "When we stir a liquid in thermal contact with a large heat reservoir, the mechanical work done by the stirrer is dissipated by the liquid's viscosity. This increases the internal energy of the liquid, which then transfers to the reservoir as heat. This process is inherently irreversible. To reverse it, the reservoir would have to spontaneously give up heat and turn it entirely into the mechanical work of the rotating blades. This is impossible as it would violate the Kelvin-Planck statement of the Second Law of Thermodynamics. Dissipative forces like viscosity ensure that mechanical energy is degraded into heat, a lower-quality form of energy. Reversibility requires the absence of such dissipative effects and a quasi-static path.",
+   "example": "A stirrer does 500 J of work on a liquid, which becomes heat Q = 500 J to the reservoir. Reversing this would need the reservoir to return 500 J of heat fully as work, giving η = 100%, which the Second Law forbids.",
+   "shortcut": "Work can be 100% converted to heat (irreversibly), but heat cannot be 100% converted back to work.",
+   "insight": "Viscosity is like internal friction for fluids. Once energy 'leaks' into the random thermal motion of molecules, it's like spilled ink that cannot be un-mixed.",
+   "trap": "Thinking that frictionless systems are always reversible. A process must also be quasi-static (infinitely slow) to be truly reversible.",
+   "ncert": "NCERT Physics XI, 11.10 Reversible and Irreversible Processes",
+   "figure": {
+    "key": "kit/962630f059b18ad7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Irreversible Conversion of Work into Heat by Stirring",
+      "This process is inherently irreversible"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-085",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s07",
+   "title": "Spontaneous Mechanical Work from Thermal Energy",
+   "gist": "Internal energy from a cool table cannot spontaneously transform into the mechanical energy of a jumping book.",
+   "core": "Consider a book resting on a table. The First Law permits the table to spontaneously cool down, transferring a portion of its internal energy to the book to provide it with kinetic energy. This kinetic energy would then allow the book to hop to a certain height, converting to potential energy. Despite conserving total energy, this is never observed in nature. The molecules in the table move in random, disordered directions; for the book to jump, this random motion would have to spontaneously become ordered and unidirectional. Such a transition from disorder to order without external work is forbidden by the Second Law. This principle applies to all spontaneous conversions of heat into mechanical work.",
+   "example": "A 0.5 kg book needs mgh = 0.5 × 9.8 × 1 = 4.9 J to rise 1 m. The table could supply 4.9 J, satisfying the First Law, but this would require disordered molecular motion to become ordered, forbidden by the Second Law.",
+   "shortcut": "Heat cannot spontaneously and completely turn into mechanical work without a compensated change.",
+   "insight": "It is like trying to make all the chaotic people in a crowded market suddenly run in the exact same direction without a signal.",
+   "trap": "Assuming that as long as energy is conserved (E(initial) = E(final)), the process must be possible.",
+   "ncert": "NCERT Physics XI, 11.9 Second Law of Thermodynamics",
+   "figure": {
+    "key": "kit/49610bff1eb1de9e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mechanics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "mechanics",
+     "surface": {
+      "type": "table"
+     },
+     "bodies": [
+      {
+       "id": "B",
+       "shape": "block",
+       "label": "book",
+       "on": "surface",
+       "t": 0.5
+      }
+     ],
+     "forces": [
+      {
+       "on": "B",
+       "dir": "up",
+       "label": "v=?",
+       "kind": "velocity",
+       "len": 0.8
+      }
+     ],
+     "notes": [
+      {
+       "x": 0.5,
+       "y": 0.2,
+       "text": "Table cooling spontaneously"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-086",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s07",
+   "title": "The Second Law: The Law of Restriction",
+   "gist": "The Second Law acts as a fundamental filter, disallowing processes that the First Law alone would permit.",
+   "core": "The Second Law of Thermodynamics serves as a basic principle of nature that restricts the possibilities of energy conversion. While the First Law focuses on the 'balance sheet' of energy, the Second Law dictates the 'permitted pathways.' It explains why we cannot build a 100% efficient engine or a refrigerator that works without power. It introduces the concept of irreversibility, showing that systems tend toward a state of greater disorder. This law is universal, applying to heat engines, chemical reactions, and biological systems. In JEE problems, it is used to determine the maximum possible work or minimum required heat. The law holds strictly for macroscopic systems.",
+   "formula": "\\eta < 1",
+   "example": "An engine absorbs 1000 J of heat from a hot reservoir and performs 1000 J of work, discarding zero heat to the surroundings. The First Law (1000 = 1000 + 0) is satisfied. The Second Law forbids this, requiring some heat to be exhausted to a cold sink. Check: Efficiency = 1000/1000 = 1 (Forbidden).",
+   "shortcut": "If a process involves heat turning 100% into work without any other change, the Second Law kills it.",
+   "insight": "Nature has a 'tax' on converting heat to work; you can't get the full value; some energy must always be 'wasted' as heat.",
+   "trap": "Assuming the Second Law follows from energy conservation; it is an independent constraint that can forbid processes energy conservation allows.",
+   "ncert": "NCERT Physics XI, 11.9 Second Law of Thermodynamics",
+   "figure": {
+    "key": "kit/227922876da207e6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "engine",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "engine",
+     "kind": "engine",
+     "QH": 1000,
+     "QC": 0
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-087",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s07",
+   "title": "Limits on Refrigerator Performance",
+   "gist": "The Second Law sets a finite upper limit on the Coefficient of Performance (COP) of any cooling device.",
+   "core": "A refrigerator or heat pump is a heat engine running in reverse, extracting heat from a cold reservoir and dumping it into a hot one. To accomplish this, external work must be supplied to the system. The Coefficient of Performance (COP), denoted by α or β, is the ratio of heat extracted to the work input. The Second Law implies that we cannot reach a COP of infinity, which would mean transferring heat from cold to hot without doing any work. This is the Clausius statement of the law. In ideal cases, the Carnot cycle provides the theoretical maximum COP, but even that remains finite for any non-zero temperature difference. It applies to all cooling cycles and heat pumps.",
+   "example": "A refrigerator removes 200 J of heat from the freezer (QC). If it could do this with 0 J of work, COP = 200/0 = ∞. The Second Law requires W > 0. If it uses 50 J of work, COP = 200/50 = 4.0. Check: 200 J / 50 J is dimensionless.",
+   "shortcut": "COP is always Q(cold) / W. If W = 0 for cold-to-hot transfer, it violates the Clausius statement.",
+   "insight": "Heat flows downhill naturally; moving it uphill (cold to hot) needs a pump, which is the work input.",
+   "trap": "Thinking COP is the same as efficiency; COP can be greater than 1, while efficiency (η) is always less than 1.",
+   "ncert": "NCERT Physics XI, 11.9 Second Law of Thermodynamics",
+   "figure": {
+    "key": "kit/808cb45c401e1f78.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Limits on Refrigerator Performance",
+      "external work must be supplied to the system"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-088",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s07",
+   "title": "Impossibility of Infinite COP",
+   "gist": "The Coefficient of Performance can never be infinite because heat cannot spontaneously flow from cold to hot.",
+   "core": "The Clausius statement explicitly forbids any process whose sole result is the transfer of heat from a cooler body to a hotter body. If the Coefficient of Performance (COP) were infinite, the work required (W) would be zero, meaning heat would move against the temperature gradient spontaneously. In every real refrigerator, the compressor must perform work to drive this non-spontaneous process. As the temperature of the cold reservoir approaches absolute zero, the work required to remove more heat increases significantly, further preventing an infinite COP. This limitation is a fundamental constraint of thermodynamics, not just a result of mechanical friction or design flaws. It holds for all cyclic cooling processes.",
+   "example": "For a refrigerator between 273 K (cold) and 300 K (hot), the maximum COP = TC / (TH - TC) = 273 / (300 - 273) = 273 / 27 = 10.11. This is finite. An infinite COP would require TH = TC, which means no refrigeration is happening. Check: 273/27 ≈ 10.1.",
+   "shortcut": "Infinite COP = Perfect Refrigerator = Impossible.",
+   "insight": "You can't get something (cooling) for nothing (zero work).",
+   "trap": "Confusing QH and QC in the formula. Remember: COP involves the heat you *want* to move (QC for cooling).",
+   "ncert": "NCERT Physics XI, 11.9 Second Law of Thermodynamics",
+   "figure": {
+    "key": "kit/3b33136fb5516ba3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "engine",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "engine",
+     "kind": "fridge",
+     "QH": 300,
+     "QC": 273
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-089",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s06",
+   "title": "Thermal and Mechanical Equilibrium",
+   "gist": "A system is in equilibrium when its pressure and temperature equal those of its surroundings.",
+   "core": "Thermal and mechanical equilibrium are reached when macroscopic variables of a system no longer change. Mechanical equilibrium implies that the internal pressure of the gas matches the external pressure, so no net force acts on the piston. Thermal equilibrium means the system's temperature is identical to the reservoir's temperature, stopping any heat exchange. In this state, variables like P, V, and T are well-defined. If a sudden change occurs, like removing a weight, the system enters a non-equilibrium state where these variables are not uniform. The state is only stable when gradients in pressure and temperature vanish. This holds only for systems in contact with a large, stable environment.",
+   "example": "A gas in a cylinder has a pressure of 101325 Pa and is kept in a water bath at 300 K. If the piston is locked and the bath stays at 300 K, the gas is in thermal equilibrium. If the lock is removed and the piston doesn't move, it is also in mechanical equilibrium. Check: P and T are uniform throughout.",
+   "shortcut": "Equilibrium = No unbalanced forces (mechanical) and no temperature gradients (thermal).",
+   "insight": "Imagine a crowded room: it's in 'equilibrium' when people stop rushing around because the density and noise are same everywhere.",
+   "trap": "Applying Q = W to a single non-cyclic process, where ΔU is generally nonzero.",
+   "ncert": "NCERT Physics XI, 11.8 Thermodynamic Processes",
+   "figure": {
+    "key": "kit/76756d97ca2aed38.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Thermal and Mechanical Equilibrium",
+      "A system is in equilibrium"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-090",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s06",
+   "title": "Energy Balance in a Cyclic Process: Q = W",
+   "gist": "In a cyclic process, the total heat absorbed by the system must equal the total work it performs.",
+   "core": "A cyclic process is one where a system undergoes a sequence of changes and eventually returns to its exact initial state. Because internal energy (U) is a state variable, it depends only on the current state, not the path taken. Therefore, the net change in internal energy over a full cycle is zero. According to the First Law of Thermodynamics, any heat added to the system must either increase its internal energy or be used to do work. Since the internal energy doesn't change overall, the net heat input must be entirely converted into net work output. This principle is the foundation for analyzing heat engines. This holds only for a complete closed loop on a PV diagram.",
+   "formula": "Q = W \\text{ (for } \\Delta U = 0)",
+   "example": "An ideal gas at 300 K expands isothermally from 2 m³ at 100 kPa to 4 m³, giving P₂ = 50 kPa. Work W = nRT ln(V₂/V₁) with n moles; check PV = 200 kPa·m³ at both ends.",
+   "shortcut": "For any closed loop on a P-V diagram, the area inside the loop represents both the net work done and the net heat exchanged.",
+   "insight": "A cycle is like a round trip in a car: you end up at the same altitude (U), so the energy from the fuel (Q) went entirely into overcoming friction (W).",
+   "trap": "Applying Q = W to a single process like an isobaric expansion; it only strictly holds for a full cycle.",
+   "ncert": "NCERT Physics XI, 11.8 Thermodynamic Processes",
+   "figure": {
+    "key": "kit/8298f7a68d2e5d8f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pv",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pv",
+     "states": [
+      {
+       "label": "A",
+       "V": 1,
+       "P": 4
+      },
+      {
+       "label": "B",
+       "V": 3,
+       "P": 4
+      },
+      {
+       "label": "C",
+       "V": 3,
+       "P": 1
+      },
+      {
+       "label": "D",
+       "V": 1,
+       "P": 1
+      }
+     ],
+     "processes": [
+      "isobaric",
+      "isochoric",
+      "isobaric",
+      "isochoric"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-091",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s05",
+   "title": "Isotherms on P-V Diagrams",
+   "gist": "An isotherm is a curve representing the pressure-volume relationship of a thermodynamic system held at a constant temperature.",
+   "core": "In a P-V diagram, every point specifies an equilibrium state. When a system undergoes a process such that its temperature remains unchanged, the path followed is called an isotherm. For an ideal gas, since PV = constant at a fixed temperature, these curves are rectangular hyperbolas. Steeper curves correspond to higher temperatures because, for a fixed volume, pressure increases with temperature. These diagrams are essential for visualising thermodynamic cycles like the Carnot cycle. The concept applies strictly only to equilibrium states where temperature is uniform. It fails during rapid, non-equilibrium transitions where T is not well-defined.",
+   "formula": "P V = \\text{constant}",
+   "example": "An ideal gas at 300 K occupies 2 m³ at 100 kPa. If it expands isothermally to 4 m³, the final pressure is P₂ = P₁V₁/V₂ = (100 × 2)/4 = 50 kPa. The work done is W = μ RT ln(V₂/V₁), which requires the number of moles. Check: 100 × 2 = 50 × 4 = 200 kPa · m³.",
+   "shortcut": "On a P-V plot, an isotherm never crosses another isotherm; higher isotherms are further from the origin.",
+   "insight": "Think of a gas in a thin-walled metal cylinder submerged in a massive water bath; any heat generated by compression is instantly soaked up by the water.",
+   "trap": "Confusing isotherms with adiabats; adiabats are always steeper than isotherms for the same gas at the same point.",
+   "ncert": "NCERT Physics XI, 11.7 Thermodynamic State Variables and Equation of State",
+   "figure": {
+    "key": "kit/13fc08e4e9561f92.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pv",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pv",
+     "states": [
+      {
+       "label": "1",
+       "V": 2,
+       "P": 4
+      },
+      {
+       "label": "2",
+       "V": 4,
+       "P": 2
+      }
+     ],
+     "processes": [
+      "isothermal"
+     ],
+     "gamma": 1.4
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-092",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Volume work in solids: ΔQ ≅ ΔU",
+   "gist": "In solids, the energy added as heat mostly increases internal energy because the expansion work PΔV is negligible.",
+   "core": "According to the First Law of Thermodynamics, ΔQ = ΔU + PΔV. For solids, the change in volume (ΔV) during heating is extremely small compared to gases. Consequently, the work done against atmospheric pressure (PΔV) is nearly zero. This implies that almost all the heat energy supplied to a solid goes directly into increasing its internal energy (ΔU). In most thermodynamic calculations for solids at constant pressure, we treat the heat capacity as being approximately equal to the change in internal energy per unit temperature. This approximation holds only for condensed phases under moderate pressures.",
+   "example": "A 1 kg copper block is heated. If 386 J of heat is added, its internal energy increases by approximately 385.99 J, as the PΔV work is less than 0.01 J. Thus, ΔQ ≅ ΔU. Check: Work is negligible in solids.",
+   "shortcut": "For solids and liquids, assume Cₚ ≈ Cᵥ because expansion work is nearly zero.",
+   "insight": "Unlike gases which push back their surroundings significantly, atoms in a solid are locked in a lattice; they vibrate more but barely move the boundary.",
+   "trap": "Assuming Cₚ ≈ Cᵥ for gases, where PΔV work is a large fraction of the heat supplied.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/cb43bda572412ae1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Heat Input ΔQ = 386 J",
+      "ΔV ≈ 0 ⟹ PΔV ≈ 0",
+      "ΔU = ΔQ - PΔV",
+      "ΔU ≈ 386 J"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-093",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Molar heat of Carbon: An anomaly to 3R",
+   "gist": "While most solids follow the Dulong-Petit law (C ≈ 3R), Carbon (graphite) shows a significantly lower value at room temperature.",
+   "core": "The Law of Equipartition predicts that each atom in a solid lattice, acting as a 3D oscillator, contributes 3R to the molar heat capacity. Experimental data for metals like Lead, Copper, and Aluminium align well with this 24.9 J mol⁻¹ K⁻¹ value. However, Carbon in the form of graphite has a molar heat capacity of only about 8.5 J mol⁻¹ K⁻¹ at room temperature. This deviation occurs because the vibrational modes in carbon require higher energy to be excited due to strong bonding. The 3R prediction is a high-temperature limit that fails for light, strongly bonded atoms at ordinary temperatures.",
+   "example": "Molar heat of Copper is 24.5 J/mol·K (≈ 3R). For Carbon, it is 8.5 J/mol·K. Ratio = 8.5 / 24.9 ≈ 0.34. Check: Carbon is far below the predicted 3R value.",
+   "shortcut": "Remember Carbon is the primary exception to the 3R rule in NCERT tables for solids.",
+   "insight": "Think of 3R as a 'saturated' state where all vibrations are active; Carbon's 'stiff' bonds keep its vibrations 'frozen' at room temp.",
+   "trap": "Assuming all solids must have a molar heat capacity of 3R regardless of temperature or element.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/6fb0591745d5957e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Molar heat of Carbon: An anomaly to 3R",
+      "strongly bonded atoms at ordinary temperatures"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-094",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Specific Heat of Water: 4186 J kg⁻¹ K⁻¹",
+   "gist": "Water has a very high specific heat capacity, requiring 4186 Joules to raise the temperature of 1 kg by 1 Kelvin.",
+   "core": "Specific heat capacity (s) is the heat required per unit mass for a unit temperature rise. For water, s = 4186 J kg⁻¹ K⁻¹, which is equivalent to 1 cal g⁻¹ °C⁻¹. Historically, 1 calorie was defined by the heat needed to raise 1g of water from 14.5 °C to 15.5 °C, as the value varies slightly with temperature. This high value makes water an excellent coolant and a great thermal buffer for the planet's climate. In SI units, we avoid 'mechanical equivalent of heat' and use Joules for all energy forms. The value is assumed constant for most JEE problems unless specified otherwise.",
+   "example": "Heat required to raise 2 kg of water from 20 °C to 30 °C: Q = m s ΔT = 2 × 4186 × 10 = 83,720 J. Check: Answer is in Joules, roughly 83.7 kJ.",
+   "shortcut": "1 calorie = 4.186 Joules. Use 4200 J kg⁻¹ K⁻¹ for quick approximations if allowed.",
+   "insight": "Water's high specific heat is why the ocean stays cool in summer while the sand burns your feet—it resists temperature change.",
+   "trap": "Using 1 J kg⁻¹ K⁻¹ instead of 4186 J kg⁻¹ K⁻¹ because of confusion with the calorie definition.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/4fb3b6b04e9cc20f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "m = 2 kg water",
+      "ΔT = 10 K",
+      "s = 4186 J/kg·K",
+      "Q = m s ΔT = 83720 J"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-095",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Heat Capacities of Solids at Room Temperature",
+   "gist": "Molar heat capacities of most solids at STP converge to approximately 25 J mol⁻¹ K⁻¹ (3R), as shown in NCERT Table 11.1.",
+   "core": "Table 11.1 provides experimental values for specific heat capacity (s) and molar heat capacity (C) for common solids at atmospheric pressure. While specific heat varies widely due to different atomic masses (e.g., Lead: 130 J kg⁻¹ K⁻¹ vs Aluminium: 900 J kg⁻¹ K⁻¹), the molar heat capacities are remarkably similar. Most fall near 24-26 J mol⁻¹ K⁻¹. This consistency supports the kinetic theory that each atom in a solid contributes roughly the same number of degrees of freedom. These values are measured at 298 K and 1 atm. As temperature approaches absolute zero, these capacities drop significantly toward zero.",
+   "example": "Aluminium has s = 900 J kg⁻¹ K⁻¹ and molar mass M = 0.027 kg/mol. C = 0.027 × 900 = 24.3 J mol⁻¹ K⁻¹. Check: This is very close to 3R ≈ 24.9.",
+   "shortcut": "Molar heat capacity C is mass-independent, while specific heat s depends on the element's atomic weight.",
+   "insight": "Specific heat is 'per kg', so heavier atoms (like Lead) show lower values because there are fewer atoms in one kg compared to Aluminium.",
+   "trap": "Confusing J kg⁻¹ K⁻¹ (Specific Heat) with J mol⁻¹ K⁻¹ (Molar Heat).",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/6d75b6f42b85906e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Heat Capacities of Solids at Room Temperature",
+      "as shown in NCERT Table 11.1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-096",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Aluminium: Heat Capacity Data",
+   "gist": "Aluminium has a specific heat of 900 J kg⁻¹ K⁻¹ and a molar heat of 24.4 J mol⁻¹ K⁻¹.",
+   "core": "Aluminium is a light metal with a relatively high specific heat capacity among common solids. Because its molar mass is low (approx. 27 g/mol), it contains many atoms per kilogram, leading to a high specific heat of 900 J kg⁻¹ K⁻¹. However, its molar heat capacity is 24.4 J mol⁻¹ K⁻¹, which is very close to the theoretical 3R value (≈ 24.9 J mol⁻¹ K⁻¹). This indicates that at room temperature, Aluminium atoms behave as classical harmonic oscillators. These values are used to calculate heat exchange in calorimetry problems involving aluminium containers.",
+   "formula": "s_{Al} = 900 \\text{ J kg}^{-1} \\text{ K}^{-1}",
+   "example": "Heat to raise 0.5 kg of Al by 20 K: Q = 0.5 × 900 × 20 = 9000 J. Using moles: n = 500g / 27g/mol ≈ 18.52 mol. Q = 18.52 × 24.4 × 20 ≈ 9037 J. Check: Both methods give approx 9 kJ.",
+   "shortcut": "Aluminium has one of the highest specific heats for metals; it takes more energy to heat than copper or iron.",
+   "insight": "Aluminium foils cool down quickly not because of low specific heat, but because they have very little mass and high surface area.",
+   "trap": "Forgetting to convert grams to kilograms when using s = 900 J kg⁻¹ K⁻¹.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/1a2c0d0723ac9589.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "T (K)",
+      "min": 0,
+      "max": 100
+     },
+     "y": {
+      "label": "C (J/molK)",
+      "min": 0,
+      "max": 30
+     },
+     "curves": [
+      {
+       "fn": "24.4",
+       "label": "Al"
+      }
+     ],
+     "points": [
+      {
+       "x": 298,
+       "y": 24.4,
+       "label": "24.4"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-097",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Carbon (Graphite): Specific and Molar Heat",
+   "gist": "Carbon in graphite form has s = 709 J kg⁻¹ K⁻¹ and a significantly low molar heat of 8.5 J mol⁻¹ K⁻¹.",
+   "core": "Carbon is a unique case in thermodynamics due to its strong covalent bonding. At room temperature, its molar heat capacity is only 8.5 J mol⁻¹ K⁻¹, which is much lower than the 3R (24.9) predicted by classical theory. This is because many vibrational 'degrees of freedom' are not yet active at 300 K. Its specific heat is 709 J kg⁻¹ K⁻¹. Graphite is the standard state used for these measurements. As temperature increases, the molar heat capacity of carbon eventually rises toward the 3R limit. It represents a transition where quantum effects limit energy absorption.",
+   "example": "Compare heat for 1 mole of Cu vs C for ΔT=10K. QCu = 1 × 24.5 × 10 = 245 J. QC = 1 × 8.5 × 10 = 85 J. Check: Carbon needs much less heat per mole to raise temperature at room temp.",
+   "shortcut": "Carbon's molar heat capacity (8.5) is roughly 1/3 of the standard 3R value.",
+   "insight": "Strong bonds in graphite act like very stiff springs that refuse to vibrate until hit with very high thermal energy.",
+   "trap": "Mistakenly using 3R for Carbon at room temperature in numerical problems.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/7cdcd66611789f7c.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -191,21 +1736,23 @@
     "spec": {
      "family": "compare",
      "cols": [
-      "Rigid Tank (dV=0)",
-      "Flexible Balloon"
+      "Material",
+      "Moles",
+      "ΔT",
+      "Heat (Q)"
      ],
      "rows": [
       [
-       "V = 0.5 m³ (Fixed)",
-       "V decreases as T drops"
+       "Copper",
+       "1 mol",
+       "10 K",
+       "245 J"
       ],
       [
-       "P drops (200 kPa → P_f)",
-       "P approx constant (atm)"
-      ],
-      [
-       "ΔV = 0 constraint",
-       "No volume constraint"
+       "Carbon",
+       "1 mol",
+       "10 K",
+       "85 J"
       ]
      ]
     }
@@ -213,24 +1760,233 @@
    "aliases": []
   },
   {
-   "id": "wc-phy11-t-v3-076",
+   "id": "wc-phy11-t-v3-098",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-thermodynamics",
-   "subtopic_id": "jee-phy-11-thermodynamics-s10",
-   "title": "Equilibrium in Rigid Containers: Pressure Variation",
-   "gist": "In fixed-volume systems, pressure is the primary macroscopic variable that adjusts to achieve thermal equilibrium.",
-   "core": "Consider a gas confined in a container with rigid walls, which fixes the volume (V). When this system is brought into thermal contact with another system at a different temperature, heat exchange occurs. Since the volume cannot change, the internal energy and temperature of the gas will shift. According to the Ideal Gas Law (PV = nRT), if V is constant, the pressure (P) is directly proportional to the temperature (T). Therefore, the pressure will increase or decrease to reflect the new thermal state. Thermal equilibrium is reached when the pressure of the gas stabilizes, indicating that the temperature has become equal to that of the surrounding system. This remains valid as long as the container does not deform.",
-   "formula": "P \\propto T \\text{ (for constant V)}",
-   "example": "A steel cylinder contains gas at 300 K and 10 atm. It is placed in a furnace at 600 K. The volume is fixed. The pressure increases: P₂ = P₁ (T₂/T₁) = 10 × (600/300) = 20 atm. The pressure stops rising once it hits 20 atm. \nCheck: 20 atm / 600 K = 10 atm / 300 K (P/T = constant).",
-   "shortcut": "For a constant volume (isochoric) process, pressure change is the 'indicator' that thermal equilibrium is being approached or reached.",
-   "insight": "Pressure is essentially a measure of the average force exerted by molecular collisions; higher temperature means faster molecules and thus higher pressure in a fixed space.",
-   "trap": "Using P₁V₁ = P₂V₂ for this case; that only applies if temperature is constant (Boyle's Law), not when reaching thermal equilibrium from different temperatures.",
-   "ncert": "NCERT Physics XI, 11.3 Zeroth Law of Thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Copper: Heat Capacity Characteristics",
+   "gist": "Copper follows the 3R rule closely with s = 386 J kg⁻¹ K⁻¹ and C = 24.5 J mol⁻¹ K⁻¹.",
+   "core": "Copper is a standard metal used in calorimetry. Its specific heat capacity is 386 J kg⁻¹ K⁻¹. Given its molar mass of approximately 63.5 g/mol, its molar heat capacity is 24.5 J mol⁻¹ K⁻¹. This value is nearly identical to the theoretical 3R limit, showing that Copper atoms effectively utilize all vibrational degrees of freedom at room temperature. In thermal experiments, Copper is often chosen for its high conductivity and predictable thermal response. The specific heat remains relatively stable near room temperature but decreases as it reaches cryogenic temperatures.",
+   "formula": "s_{Cu} = 386 \\text{ J kg}^{-1} \\text{ K}^{-1}",
+   "example": "A 0.1 kg copper calorimeter contains water. If the copper cools by 50 K, it releases Q = m s ΔT = 0.1 × 386 × 50 = 1930 J. Check: Units are kg × J/(kg K) × K = Joules.",
+   "shortcut": "Copper's molar heat capacity is almost exactly 3R. Specific heat is approx 0.4 J/g·K.",
+   "insight": "Copper's density and moderate specific heat make it lose heat faster than water, which is why copper pots heat up and cool down quickly.",
+   "trap": "Using the specific heat of water (4186) for copper by mistake in calorimetry equations.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
    "figure": {
-    "key": "kit/4165af4027f2a7ea.webp",
+    "key": "kit/fa57e58118029234.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "T (K)",
+      "min": 0,
+      "max": 100
+     },
+     "y": {
+      "label": "C (J/molK)",
+      "min": 0,
+      "max": 30
+     },
+     "curves": [
+      {
+       "fn": "24.5",
+       "label": "Cu"
+      }
+     ],
+     "points": [
+      {
+       "x": 298,
+       "y": 24.5,
+       "label": "3R approx"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-099",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Specific and Molar Heat of Gold (Au)",
+   "gist": "Gold has a specific heat of 129 J kg⁻¹ K⁻¹ and a molar heat of 25.6 J mol⁻¹ K⁻¹, aligning with the 3R prediction for solids.",
+   "core": "Specific heat capacity measures the heat needed to raise the temperature of 1 kg of a substance by 1 K. For gold, this value is relatively low at 129 J kg⁻¹ K⁻¹. Molar specific heat capacity, defined as heat per mole per kelvin, is 25.6 J mol⁻¹ K⁻¹ for gold. This value is close to the Dulong-Petit law prediction of 3R (approx 24.9 J mol⁻¹ K⁻¹). This prediction assumes each atom in the solid lattice behaves as a three-dimensional oscillator with an average energy of 3kBT. The 3R rule generally holds for most metals at room temperature but fails at very low temperatures where quantum effects dominate.",
+   "formula": "C = \\frac{1}{\\mu} \\frac{\\Delta Q}{\\Delta T} \\approx 3R",
+   "example": "To raise the temperature of 2 kg of Gold by 10 K, heat required is Q = m s ΔT. Q = 2 kg × 129 J kg⁻¹ K⁻¹ × 10 K = 2580 J. Alternatively, using moles: μ = m/M = 2000g / 197 g/mol ≈ 10.15 mol. Q = 10.15 × 25.6 × 10 ≈ 2598 J. Check: Units are Joules.",
+   "shortcut": "Most metallic elements have a molar heat capacity close to 25 J mol⁻¹ K⁻¹ (3R) at room temperature.",
+   "insight": "Gold's high atomic mass means a 1 kg block contains fewer atoms than a 1 kg block of iron, explaining its lower specific heat despite similar molar heat.",
+   "trap": "Confusing specific heat (per kg) with molar heat (per mole); always check if the mass is in kg or moles.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/a1eec4d3360d955b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Gold (Au)",
+      "m = 2 kg, M = 197 g/mol",
+      "s = 129 J/kg·K",
+      "C = M·s = 25.6 J/mol·K"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-100",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Specific and Molar Heat of Iron (Fe)",
+   "gist": "Iron requires 448 J kg⁻¹ K⁻¹ per kilogram or 25.1 J mol⁻¹ K⁻¹ per mole to increase its temperature by one Kelvin.",
+   "core": "Iron exhibits a specific heat capacity of 448 J kg⁻¹ K⁻¹, which is significantly higher than that of heavier metals like lead or gold. This is because iron atoms are lighter, meaning more atoms are present in a single kilogram to absorb thermal energy. Its molar heat capacity is 25.1 J mol⁻¹ K⁻¹, in good agreement with the classical value 3R from the law of equipartition of energy. Each atom in the lattice vibrates in three directions, and the classical picture assigns an energy of kBT per quadratic term, giving 3kBT per atom at ordinary temperatures.",
+   "formula": "C \\approx 3R = 3 \\times 8.314 \\approx 24.9",
+   "example": "Find the heat needed to warm 0.5 kg of iron by 20 K. Q = m s ΔT = 0.5 kg × 448 J kg⁻¹ K⁻¹ × 20 K = 4480 J. Via moles: μ = 500 g / 55.8 g mol⁻¹ ≈ 8.96 mol, Q = 8.96 mol × 25.1 J mol⁻¹ K⁻¹ × 20 K ≈ 4498 J. Check: the two routes agree to within rounding of the molar heat value.",
+   "shortcut": "Use s = C/M where M is molar mass in kg/mol to convert between molar and specific heat.",
+   "insight": "Iron's value is very close to the ideal 3R, making it a textbook example of classical lattice vibration theory.",
+   "trap": "Using the molar mass in grams instead of kilograms when calculating specific heat from molar heat in SI units.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/248f9fe9278affe5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "particles",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "particles",
+     "kinds": [
+      "solid"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-101",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Specific and Molar Heat of Lead (Pb)",
+   "gist": "Lead has a specific heat of 128 J kg⁻¹ K⁻¹ and a molar heat of 26.5 J mol⁻¹ K⁻¹, showing low heat storage per unit mass.",
+   "core": "Lead has a very low specific heat capacity of 128 J kg⁻¹ K⁻¹, meaning it heats up or cools down very quickly when heat is exchanged. Its molar heat capacity is 26.5 J mol⁻¹ K⁻¹, which is slightly higher than the 3R prediction. This deviation occurs because lead is a heavy, soft metal where anharmonic vibrations and electronic contributions can slightly increase the heat capacity at room temperature. In thermodynamic processes, we treat the volume change of lead as negligible, allowing us to equate heat supplied at constant pressure to the change in internal energy. This holds true until temperatures drop significantly toward absolute zero.",
+   "example": "How much heat is released when 100g of lead cools by 50 K? m = 0.1 kg. Q = m s ΔT = 0.1 kg × 128 J kg⁻¹ K⁻¹ × 50 K = 640 J. Using moles: μ = 100/207 ≈ 0.483 mol. Q = 0.483 × 26.5 × 50 ≈ 640 J. Check: Q is energy in J.",
+   "shortcut": "Heavier elements (higher Z) usually have lower specific heat (J/kg·K) because they have fewer atoms per gram.",
+   "insight": "Because lead atoms are so heavy, a small amount of heat causes a large temperature rise per kilogram, making it poor for heat storage.",
+   "trap": "Assuming all solids have exactly 3R molar heat; while common, substances like Carbon (diamond) deviate significantly.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/81dcfae422799970.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "T (K)",
+      "min": 0,
+      "max": 100
+     },
+     "y": {
+      "label": "C (J/molK)",
+      "min": 0,
+      "max": 30
+     },
+     "curves": [
+      {
+       "fn": "26.5",
+       "label": "Pb"
+      }
+     ],
+     "points": [
+      {
+       "x": 298,
+       "y": 26.5,
+       "label": "26.5"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-102",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Specific and Molar Heat of Silver (Ag)",
+   "gist": "Silver's heat capacities are 236 J kg⁻¹ K⁻¹ (specific) and 25.5 J mol⁻¹ K⁻¹ (molar), fitting the Dulong-Petit law.",
+   "core": "Silver serves as a standard metallic conductor in thermodynamics with a specific heat capacity of 236 J kg⁻¹ K⁻¹. Its molar specific heat capacity stands at 25.5 J mol⁻¹ K⁻¹. According to the law of equipartition, the internal energy of one mole of a solid is U = 3RT. Differentiating with respect to temperature gives C = dU/dT = 3R. Silver follows this classical limit well at room temperature. The specific heat depends on the nature of the substance and its temperature, but for most exam calculations, it is treated as a constant. The value decreases as temperature approaches 0 K, where the 3R prediction eventually fails.",
+   "example": "A silver ring of 10g (0.01 kg) absorbs 47.2 J of heat. Find the temperature rise. ΔT = Q / (m s) = 47.2 / (0.01 × 236) = 47.2 / 2.36 = 20 K. Check: 20 K is a reasonable temperature change.",
+   "shortcut": "Remember 3R ≈ 24.93 J mol⁻¹ K⁻¹. If a metal's molar heat is near 25, it follows the classical model.",
+   "insight": "Silver's specific heat (236 J kg⁻¹ K⁻¹) is nearly double that of gold (129 J kg⁻¹ K⁻¹) because a silver atom (≈108 u) is roughly half the mass of a gold atom (≈197 u), so each kilogram holds more atoms.",
+   "trap": "Confusing specific heat s (intensive, per unit mass) with heat capacity C (extensive, for the whole body, C = m s).",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/4529e2325cb0febc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Silver (Ag) ring",
+      "m = 0.01 kg",
+      "Q = 47.2 J",
+      "ΔT = Q/(ms) = 20 K"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-103",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s04",
+   "title": "Specific and Molar Heat of Tungsten (W)",
+   "gist": "Tungsten has a specific heat of 134 J kg⁻¹ K⁻¹ and a molar heat of 24.9 J mol⁻¹ K⁻¹, exactly matching the 3R theory.",
+   "core": "Tungsten is notable for its high melting point and a molar heat capacity of 24.9 J mol⁻¹ K⁻¹, which exactly matches the theoretical 3R value. This indicates that its lattice vibrations are perfectly modeled as classical harmonic oscillators at room temperature. Its specific heat capacity is 134 J kg⁻¹ K⁻¹, reflecting its high atomic mass (approx 184 u). In thermodynamics, we assume the work done by the solid during expansion (PΔV) is negligible compared to the change in internal energy (ΔU), so molar heat C ≈ dU/dT. This constant-volume approximation is generally valid for solids under atmospheric pressure.",
+   "formula": "U = 3 N_A k_B T = 3 RT",
+   "example": "For 3 moles of Tungsten, find the heat capacity. S = μ C = 3 mol × 24.9 J mol⁻¹ K⁻¹ = 74.7 J/K. To raise temperature by 5 K, Q = S ΔT = 74.7 × 5 = 373.5 J. Check: Unit is J/K for S and J for Q.",
+   "shortcut": "If you forget a metal's molar heat capacity in an exam, 3R (25 J mol⁻¹ K⁻¹) is a very safe estimate.",
+   "insight": "Tungsten's perfect match with 3R shows that its atoms vibrate independently and classically at 300 K.",
+   "trap": "Using 3R for gases; 3R is for solids. Gases use different factors (3/2 R, 5/2 R) based on degrees of freedom.",
+   "ncert": "NCERT Physics XI, 11.6 Specific Heat Capacity",
+   "figure": {
+    "key": "kit/82d1e56580a391fc.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -244,65 +2000,480 @@
       "max": 500
      },
      "y": {
-      "label": "P (Pa)",
+      "label": "C (J/mol.K)",
       "min": 0,
-      "max": 1000
+      "max": 30
      },
      "curves": [
       {
-       "fn": "2*x",
-       "label": "Constant V line"
+       "fn": "24.9*(x/(x+20))",
+       "label": "C approaches 3R"
       }
      ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-104",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s03",
+   "title": "Expansion Work (ΔW) During Water Vaporization",
+   "gist": "The work done by 1 g of vaporizing water against atmospheric pressure is 169.2 J as it expands from 1 cm³ to 1671 cm³.",
+   "core": "When water turns to steam, it undergoes a massive volume expansion. The work done by the system on its surroundings is calculated as ΔW = P(Vg - Vl). For 1 g of water, the volume increases from Vl = 1 x 10⁻⁶ m³ to Vg = 1671 x 10⁻⁶ m³. At an atmospheric pressure of 1.013 x 10⁵ Pa, the calculation results in ΔW ≈ 169.2 J. This work represents energy spent by the water to push back the atmosphere to make space for the steam. Since the system does work on the surroundings, ΔW is positive in the standard thermodynamic convention used in physics. This work is only a small fraction (~7.5%) of the total heat supplied.",
+   "formula": "\\Delta W = P(V_g - V_l) = 169.2 \\text{ J}",
+   "example": "Calculate work for 1 g water: P = 1.013 × 10⁵ Pa, ΔV = (1671 - 1) × 10⁻⁶ m³ = 1670 × 10⁻⁶ m³. ΔW = (1.013 × 10⁵) × (1670 × 10⁻⁶) = 169.171 ≈ 169.2 J. Check: Pa × m³ = J.",
+   "shortcut": "ΔW = P ΔV. For 1 g water, the expansion factor is about 1670 times the liquid volume.",
+   "insight": "Steam occupies much more space than water; this expansion is what drives steam engines to do mechanical work.",
+   "trap": "Forgetting to subtract the initial liquid volume Vl from the final gas volume Vg, though Vl is small.",
+   "ncert": "NCERT Physics XI, 11.5 First Law of Thermodynamics",
+   "figure": {
+    "key": "kit/6b04e4b374bacc5a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pv",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pv",
+     "states": [
+      {
+       "label": "L",
+       "V": 1,
+       "P": 1
+      },
+      {
+       "label": "V",
+       "V": 16,
+       "P": 1
+      }
+     ],
+     "processes": [
+      "isobaric"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-105",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s03",
+   "title": "Standard Atmospheric Pressure: 1.013 x 10⁵ Pa",
+   "gist": "The reference pressure for phase transition calculations is standard atmospheric pressure, equal to 1.013 x 10⁵ Pascals.",
+   "core": "Standard atmospheric pressure (1 atm) is the pressure exerted by the Earth's atmosphere at sea level. In SI units, it is defined as 1.01325 x 10⁵ Pa (N/m²). For most thermodynamic calculations in NCERT, it is rounded to 1.013 x 10⁵ Pa. This constant is crucial for determining the work done (PΔV) during isobaric processes, such as boiling water in an open container. Because work depends directly on the external pressure the system must push against, using the correct value of P is essential for accurate ΔU results. If the boiling occurs at high altitudes where pressure is lower, the boiling point and the work done would both decrease.",
+   "example": "If a gas expands by 2 litres (2 × 10⁻³ m³) against 1 atm, the work done is W = P ΔV = (1.013 × 10⁵) × (2 × 10⁻³) = 202.6 J. Check: Pressure (10⁵) times Volume (10⁻³) gives energy in hundreds of Joules.",
+   "shortcut": "Use 10⁵ Pa for quick estimations, but 1.013 × 10⁵ Pa for exact NCERT textbook numericals.",
+   "insight": "This pressure is equivalent to the weight of a 10-meter column of water pressing down on every square meter.",
+   "trap": "Using 1 atm = 1 Pa. 1 Pascal is a tiny unit; 1 atm is roughly one hundred thousand Pascals.",
+   "ncert": "NCERT Physics XI, 11.5 First Law of Thermodynamics",
+   "figure": {
+    "key": "kit/8e20c73bdfd42512.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "V (L)",
+      "min": 0,
+      "max": 5
+     },
+     "y": {
+      "label": "P (atm)",
+      "min": 0,
+      "max": 2
+     },
+     "curves": [
+      {
+       "fn": "1",
+       "label": "1 atm"
+      }
+     ],
+     "shade": {
+      "fn": "1",
+      "from": 1,
+      "to": 3,
+      "label": "W = 202.6 J"
+     }
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-t-v3-106",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermodynamics",
+   "subtopic_id": "jee-phy-11-thermodynamics-s03",
+   "title": "Internal Energy Change (ΔU) of Vaporizing Water",
+   "gist": "The increase in internal energy for 1 g of water turning to steam is 2086.8 J, found by subtracting expansion work from heat supplied.",
+   "core": "The First Law of Thermodynamics states ΔU = ΔQ - ΔW. For 1 g of water vaporizing, we supply ΔQ = 2256 J. Part of this energy is used to do expansion work against the atmosphere (ΔW = 169.2 J). The remainder, ΔU = 2256 - 169.2 = 2086.8 J, is stored as internal energy. This increase reflects the higher potential energy of water molecules when they are far apart in the gaseous phase compared to the liquid phase. It shows that over 92% of the heat supplied goes into changing the internal state of the substance rather than doing external work. This applies specifically to the isothermal-isobaric transition at 100 °C.",
+   "formula": "\\Delta U = \\Delta Q - P \\Delta V = 2086.8 \\text{ J}",
+   "example": "For 1 g of water: ΔQ = 2256 J and ΔW = 169.2 J. Applying the First Law: ΔU = 2256 - 169.2 = 2086.8 J. This is the energy gained by the molecules themselves. Check: ΔU + ΔW = 2086.8 + 169.2 = 2256 J = ΔQ.",
+   "shortcut": "ΔU is always ΔQ minus PΔV. For water, ΔU is roughly 92% of the total heat supplied during boiling.",
+   "insight": "Internal energy is like a savings account; heat is a deposit, and work is a withdrawal. Most of the 'boiling heat' stays in the molecules.",
+   "trap": "Assuming ΔU equals ΔQ. This ignores the energy spent by the gas to push back the surrounding air.",
+   "ncert": "NCERT Physics XI, 11.5 First Law of Thermodynamics",
+   "figure": {
+    "key": "kit/f67b253d55213f8c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "firstlaw",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "firstlaw",
+     "q": 2256,
+     "w": -169.2,
+     "unit": "J"
     }
    },
    "aliases": []
   }
  ],
  "specs": {
-  "wc-phy11-t-v3-074": {
+  "wc-phy11-t-v3-077": {
+   "family": "flow",
+   "steps": [
+    "Adiabatic Steps in Carnot Cycles",
+    "For a process to be reversible"
+   ]
+  },
+  "wc-phy11-t-v3-078": {
+   "family": "engine",
+   "kind": "engine",
+   "QH": 2000,
+   "QC": 1200
+  },
+  "wc-phy11-t-v3-079": {
    "family": "compare",
    "cols": [
-    "Adiabatic Wall",
-    "Conducting Wall"
+    "Engine",
+    "Cycle Type",
+    "Efficiency"
    ],
    "rows": [
     [
-     "Fiberglass Slab (Thick)",
-     "Copper Plate (Thin)"
+     "A",
+     "Carnot (Reversible)",
+     "40%"
     ],
     [
-     "No heat flow (dQ = 0)",
-     "Heat flow (dQ ≠ 0)"
-    ],
-    [
-     "P_B remains constant",
-     "T_A = T_B reached"
+     "B",
+     "Non-Carnot (Irreversible)",
+     "< 40%"
     ]
    ]
   },
-  "wc-phy11-t-v3-075": {
+  "wc-phy11-t-v3-080": {
+   "family": "engine",
+   "kind": "engine",
+   "QH": 1000,
+   "QC": 500
+  },
+  "wc-phy11-t-v3-081": {
+   "family": "engine",
+   "kind": "engine",
+   "QH": 546.32,
+   "QC": 273.16
+  },
+  "wc-phy11-t-v3-082": {
+   "family": "engine",
+   "kind": "engine",
+   "QH": 1000,
+   "QC": 600
+  },
+  "wc-phy11-t-v3-083": {
+   "family": "particles",
+   "kinds": [
+    "gas"
+   ]
+  },
+  "wc-phy11-t-v3-084": {
+   "family": "flow",
+   "steps": [
+    "Irreversible Conversion of Work into Heat by Stirring",
+    "This process is inherently irreversible"
+   ]
+  },
+  "wc-phy11-t-v3-085": {
+   "family": "mechanics",
+   "surface": {
+    "type": "table"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "block",
+     "label": "book",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "up",
+     "label": "v=?",
+     "kind": "velocity",
+     "len": 0.8
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "Table cooling spontaneously"
+    }
+   ]
+  },
+  "wc-phy11-t-v3-086": {
+   "family": "engine",
+   "kind": "engine",
+   "QH": 1000,
+   "QC": 0
+  },
+  "wc-phy11-t-v3-087": {
+   "family": "flow",
+   "steps": [
+    "Limits on Refrigerator Performance",
+    "external work must be supplied to the system"
+   ]
+  },
+  "wc-phy11-t-v3-088": {
+   "family": "engine",
+   "kind": "fridge",
+   "QH": 300,
+   "QC": 273
+  },
+  "wc-phy11-t-v3-089": {
+   "family": "flow",
+   "steps": [
+    "Thermal and Mechanical Equilibrium",
+    "A system is in equilibrium"
+   ]
+  },
+  "wc-phy11-t-v3-090": {
+   "family": "pv",
+   "states": [
+    {
+     "label": "A",
+     "V": 1,
+     "P": 4
+    },
+    {
+     "label": "B",
+     "V": 3,
+     "P": 4
+    },
+    {
+     "label": "C",
+     "V": 3,
+     "P": 1
+    },
+    {
+     "label": "D",
+     "V": 1,
+     "P": 1
+    }
+   ],
+   "processes": [
+    "isobaric",
+    "isochoric",
+    "isobaric",
+    "isochoric"
+   ]
+  },
+  "wc-phy11-t-v3-091": {
+   "family": "pv",
+   "states": [
+    {
+     "label": "1",
+     "V": 2,
+     "P": 4
+    },
+    {
+     "label": "2",
+     "V": 4,
+     "P": 2
+    }
+   ],
+   "processes": [
+    "isothermal"
+   ],
+   "gamma": 1.4
+  },
+  "wc-phy11-t-v3-092": {
+   "family": "flow",
+   "steps": [
+    "Heat Input ΔQ = 386 J",
+    "ΔV ≈ 0 ⟹ PΔV ≈ 0",
+    "ΔU = ΔQ - PΔV",
+    "ΔU ≈ 386 J"
+   ]
+  },
+  "wc-phy11-t-v3-093": {
+   "family": "flow",
+   "steps": [
+    "Molar heat of Carbon: An anomaly to 3R",
+    "strongly bonded atoms at ordinary temperatures"
+   ]
+  },
+  "wc-phy11-t-v3-094": {
+   "family": "flow",
+   "steps": [
+    "m = 2 kg water",
+    "ΔT = 10 K",
+    "s = 4186 J/kg·K",
+    "Q = m s ΔT = 83720 J"
+   ]
+  },
+  "wc-phy11-t-v3-095": {
+   "family": "flow",
+   "steps": [
+    "Heat Capacities of Solids at Room Temperature",
+    "as shown in NCERT Table 11.1"
+   ]
+  },
+  "wc-phy11-t-v3-096": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "C (J/molK)",
+    "min": 0,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "24.4",
+     "label": "Al"
+    }
+   ],
+   "points": [
+    {
+     "x": 298,
+     "y": 24.4,
+     "label": "24.4"
+    }
+   ]
+  },
+  "wc-phy11-t-v3-097": {
    "family": "compare",
    "cols": [
-    "Rigid Tank (dV=0)",
-    "Flexible Balloon"
+    "Material",
+    "Moles",
+    "ΔT",
+    "Heat (Q)"
    ],
    "rows": [
     [
-     "V = 0.5 m³ (Fixed)",
-     "V decreases as T drops"
+     "Copper",
+     "1 mol",
+     "10 K",
+     "245 J"
     ],
     [
-     "P drops (200 kPa → P_f)",
-     "P approx constant (atm)"
-    ],
-    [
-     "ΔV = 0 constraint",
-     "No volume constraint"
+     "Carbon",
+     "1 mol",
+     "10 K",
+     "85 J"
     ]
    ]
   },
-  "wc-phy11-t-v3-076": {
+  "wc-phy11-t-v3-098": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "C (J/molK)",
+    "min": 0,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "24.5",
+     "label": "Cu"
+    }
+   ],
+   "points": [
+    {
+     "x": 298,
+     "y": 24.5,
+     "label": "3R approx"
+    }
+   ]
+  },
+  "wc-phy11-t-v3-099": {
+   "family": "flow",
+   "steps": [
+    "Gold (Au)",
+    "m = 2 kg, M = 197 g/mol",
+    "s = 129 J/kg·K",
+    "C = M·s = 25.6 J/mol·K"
+   ]
+  },
+  "wc-phy11-t-v3-100": {
+   "family": "particles",
+   "kinds": [
+    "solid"
+   ]
+  },
+  "wc-phy11-t-v3-101": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "C (J/molK)",
+    "min": 0,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "26.5",
+     "label": "Pb"
+    }
+   ],
+   "points": [
+    {
+     "x": 298,
+     "y": 26.5,
+     "label": "26.5"
+    }
+   ]
+  },
+  "wc-phy11-t-v3-102": {
+   "family": "flow",
+   "steps": [
+    "Silver (Ag) ring",
+    "m = 0.01 kg",
+    "Q = 47.2 J",
+    "ΔT = Q/(ms) = 20 K"
+   ]
+  },
+  "wc-phy11-t-v3-103": {
    "family": "graph",
    "x": {
     "label": "T (K)",
@@ -310,16 +2481,65 @@
     "max": 500
    },
    "y": {
-    "label": "P (Pa)",
+    "label": "C (J/mol.K)",
     "min": 0,
-    "max": 1000
+    "max": 30
    },
    "curves": [
     {
-     "fn": "2*x",
-     "label": "Constant V line"
+     "fn": "24.9*(x/(x+20))",
+     "label": "C approaches 3R"
     }
    ]
+  },
+  "wc-phy11-t-v3-104": {
+   "family": "pv",
+   "states": [
+    {
+     "label": "L",
+     "V": 1,
+     "P": 1
+    },
+    {
+     "label": "V",
+     "V": 16,
+     "P": 1
+    }
+   ],
+   "processes": [
+    "isobaric"
+   ]
+  },
+  "wc-phy11-t-v3-105": {
+   "family": "graph",
+   "x": {
+    "label": "V (L)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "P (atm)",
+    "min": 0,
+    "max": 2
+   },
+   "curves": [
+    {
+     "fn": "1",
+     "label": "1 atm"
+    }
+   ],
+   "shade": {
+    "fn": "1",
+    "from": 1,
+    "to": 3,
+    "label": "W = 202.6 J"
+   }
+  },
+  "wc-phy11-t-v3-106": {
+   "family": "firstlaw",
+   "q": 2256,
+   "w": -169.2,
+   "unit": "J"
   }
  }
 }

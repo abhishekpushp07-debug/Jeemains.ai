@@ -1,0 +1,2056 @@
+[
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Sadi Carnot, a French engineer, first considered the maximum efficiency of a heat engine in 1824.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "An ideal heat engine operating between two temperatures is expected to be a reversible engine.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Irreversibility in a heat engine is associated with dissipative effects and lowers its efficiency.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "A process is reversible if it is both quasi-static and non-dissipative.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "A process is not quasi-static if it involves a finite temperature difference between the system and the reservoir.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "In a reversible heat engine, heat is absorbed from the hot reservoir isothermally and released to the cold reservoir isothermally.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "To change system temperature between T1 and T2 reversibly without multiple reservoirs, adiabatic processes must be used.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "A Carnot engine is a reversible heat engine operating between two temperatures.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Figure 11.9 shows the Carnot cycle for a heat engine with an ideal gas as the working substance.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Step 1 to 2 in a Carnot cycle is the isothermal expansion of the gas from (P1, V1, T1) to (P2, V2, T1).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "In Step 1 to 2, heat absorbed Q1 equals work done W1 to 2, calculated as \u03bcRT1 ln(V2/V1).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Step 2 to 3 in a Carnot cycle is the adiabatic expansion of the gas from (P2, V2, T1) to (P3, V3, T2).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Work done during Step 2 to 3 is W2 to 3 = \u03bcR(T1 - T2)/(\u03b3 - 1).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Step 3 to 4 in a Carnot cycle is the isothermal compression of the gas from (P3, V3, T2) to (P4, V4, T2).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "In Step 3 to 4, heat released Q2 equals work done on the gas W3 to 4, calculated as \u03bcRT2 ln(V3/V4).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Step 4 to 1 in a Carnot cycle is the adiabatic compression of the gas from (P4, V4, T2) to (P1, V1, T1).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Work done on the gas during Step 4 to 1 is W4 to 1 = \u03bcR(T1 - T2)/(\u03b3 - 1).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Total work done W in one complete Carnot cycle is W1 to 2 + W2 to 3 - W3 to 4 - W4 to 1.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "The efficiency \u03b7 of a Carnot engine is defined as W/Q1, which equals 1 - (Q2/Q1).",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "For adiabatic steps 2 to 3 and 4 to 1, the volume ratios satisfy V2/V1 = V3/V4.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "The efficiency \u03b7 of a Carnot engine is given by the formula \u03b7 = 1 - T2/T1.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "A Carnot engine is the only reversible engine possible working between two reservoirs at different temperatures.",
+  "type": "exception"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Reversing every step of the Carnot cycle results in a reversible refrigerator.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Carnot\u2019s theorem states no engine working between T1 and T2 can have efficiency greater than a Carnot engine.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Carnot\u2019s theorem states the efficiency of a Carnot engine is independent of the nature of the working substance.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "The relation Q1/Q2 = T1/T2 is a universal relation for Carnot cycles, independent of the system's nature.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "If an engine was more efficient than a Carnot engine, it would violate the Kelvin-Planck statement of the Second Law of Thermodynamics.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "A truly universal thermodynamic temperature scale is independent of any particular properties of the system used in the Carnot cycle.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "For an ideal gas working substance, the universal temperature is the same as the ideal gas temperature.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Figure 11.10 depicts an irreversible engine (I) coupled to a reversible refrigerator (R).",
+  "type": "figure"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "If W\u2032 > W, the coupled system extracts heat W\u2032 \u2013 W from the sink and converts it fully to work.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Full conversion of heat extracted from a sink into work contradicts the Second Law of Thermodynamics.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "In the coupled I-R system, for a given Q1, W is less than W\u2032 (W < W\u2032).",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "When R acts as a refrigerator, Q2 is equal to Q1 \u2013 W.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "If W < W\u2032, then Q1 \u2013 W is greater than Q1 \u2013 W\u2032.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "The coupled I-R system extracts total heat (Q1 \u2013 W) \u2013 (Q1 \u2013 W\u2032) = (W\u2032 \u2013 W) from the cold reservoir.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "In a thermodynamic process from initial state i to final state f, the system absorbs heat Q and performs work W.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Most processes in nature are irreversible; spontaneous processes of nature are irreversible.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Spontaneous cooling of one vessel part to warm the base violates the Second Law of Thermodynamics.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "The free expansion of a gas is an irreversible process.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "The combustion reaction of a mixture of petrol and air ignited by a spark cannot be reversed.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Diffusion of cooking gas leaking from a cylinder to the entire room is an irreversible process.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Stirring a liquid in thermal contact with a reservoir converts work into heat, increasing the reservoir's internal energy.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Reversing stirring to convert heat entirely into work violates the Second Law of Thermodynamics.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Irreversibility is a rule rather than an exception in nature.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "The first cause of irreversibility is many processes take the system to non-equilibrium states.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "The second cause of irreversibility is friction, viscosity, and other dissipative effects.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Dissipative effects can be minimised but not fully eliminated, making most processes irreversible.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "A process (i to f) is reversible if both system and surroundings return to original states with no other change in the universe.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "A reversible process is an idealised notion.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "A process is reversible only if it is quasi-static and there are no dissipative effects.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "In a quasi-static process, the system is in equilibrium with the surroundings at every stage.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Quasi-static isothermal expansion of an ideal gas in a cylinder with a frictionless movable piston is a reversible process.",
+  "type": "example"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "The Second Law of Thermodynamics rules out a perfect heat engine with 100% efficiency.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "A heat engine based on idealised reversible processes achieves the highest efficiency possible.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Practical engines involving irreversibility have lower efficiency than the limiting efficiency of a reversible heat engine.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The First Law of Thermodynamics is the principle of conservation of energy.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "Many conceivable processes allowed by the First Law are never observed in common experience.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "A book on a table never spontaneously jumps to a height by cooling the table.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Second Law of Thermodynamics disallows many phenomena that are consistent with the First Law.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Second Law gives a fundamental limitation to the efficiency of a heat engine.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Second Law gives a fundamental limitation to the co-efficient of performance of a refrigerator.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The efficiency of a heat engine can never be unity.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The co-efficient of performance of a refrigerator can never be infinite.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Kelvin-Planck statement denies the possibility of a perfect heat engine.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Clausius statement denies the possibility of a perfect refrigerator or heat pump.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "Kelvin-Planck statement: No process is possible whose sole result is heat absorption from a reservoir and complete conversion into work.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "Clausius statement: No process is possible whose sole result is the transfer of heat from a colder object to a hotter object.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Kelvin-Planck and Clausius statements are completely equivalent.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In thermal and mechanical equilibrium, gas pressure equals external pressure and temperature equals surrounding temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Non-equilibrium states do not have well-defined pressure and temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Rapid heat exchange occurs if a finite temperature difference exists between the gas and its surroundings.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Free expansion of a gas in vacuum is an example of a system passing through non-equilibrium states.",
+  "type": "example organism"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "A mixture of gases undergoing an explosive chemical reaction involves non-equilibrium states.",
+  "type": "example organism"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "A quasi-static process is an idealized process where the system is in an equilibrium state at every stage.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Quasi-static means 'nearly static' and is in principle infinitely slow.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In quasi-static processes, pressure and temperature differences between the system and surroundings are infinitesimally small.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Heat (Q) is not a state variable.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Change in heat (\u2206Q) is proportional to the total mass of the system and is extensive.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Figure 11.7: Shows a quasi-static process with infinitesimal pressure and temperature differences from surroundings.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Processes that are sufficiently slow and lack accelerated piston motion or large temperature gradients approximate quasi-static processes.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "An isothermal process is a process in which the temperature of the system is kept fixed throughout.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Gas expansion in a metallic cylinder in a large reservoir of fixed temperature is an isothermal process.",
+  "type": "example organism"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Isobaric processes are those where the pressure is constant.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Isochoric processes are those where the volume is constant.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "An adiabatic process is one where the system is insulated and no heat flows between system and surroundings.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Table 11.2: Isothermal process feature is 'Temperature constant'.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Table 11.2: Isobaric process feature is 'Pressure constant'.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Table 11.2: Isochoric process feature is 'Volume constant'.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Table 11.2: Adiabatic process feature is 'No heat flow (Heat constant)'.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "For an isothermal process of an ideal gas, PV = constant (Boyle\u2019s Law).",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Work done in an isothermal process is W = \u03bcRT ln(V2/V1).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "For an ideal gas, internal energy depends only on temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an isothermal process of an ideal gas, internal energy change is zero and Q = W.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In isothermal expansion (V2 > V1), W > 0; gas absorbs heat and does work.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In isothermal compression (V2 < V1), W < 0; work is done on gas and heat is released.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an adiabatic process, heat absorbed or released is zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Adiabatic work done by an ideal gas results in a decrease in internal energy and temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "For an adiabatic process of an ideal gas, P V^\u03b3 = constant.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "\u03b3 is the ratio of specific heats at constant pressure (Cp) and constant volume (Cv).",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Figure 11.8: Shows P-V curves for isothermal and adiabatic processes of an ideal gas.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Adiabatic work done is W = [\u03bcR(T1 - T2)] / (\u03b3 - 1).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an adiabatic process, if work is done by the gas (W > 0), final temperature T2 is less than T1.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an adiabatic process, if work is done on the gas (W < 0), temperature rises (T2 > T1).",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an isochoric process, volume is constant and work done (W) is zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an isochoric process, heat absorbed entirely changes internal energy and temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an isobaric process, pressure is fixed and work done W = P(V2 \u2013 V1) = \u03bcR(T2 \u2013 T1).",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an isobaric process, both temperature and internal energy change.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Heat supplied goes partly to increase internal energy and partly to do work.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "The change in temperature for a given amount of heat is determined by the specific heat of the gas at constant pressure.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In a cyclic process, the system returns to its initial state.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "Internal energy is a state variable.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "For a cyclic process, the change in internal energy \u2206U = 0.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In a cyclic process, the total heat absorbed equals the work done by the system.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "The relationship for a cyclic process is derived from Equation 11.1.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Thermodynamic state variables are specific macroscopic values that completely describe every equilibrium state of a system.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "An equilibrium state of a gas is specified by values of pressure, volume, temperature, and mass.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "The equilibrium state of a gas mixture is specified by pressure, volume, temperature, mass, and composition.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "A gas allowed to expand freely against vacuum is not an equilibrium state.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "During rapid expansion, pressure of the gas may not be uniform throughout.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "A mixture of petrol vapour and air ignited by a spark is not an equilibrium state.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "In an explosive chemical reaction, temperature and pressure are not uniform.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "A gas eventually attains uniform temperature and pressure to reach thermal and mechanical equilibrium with its surroundings.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Fig. 11.6(a) illustrates the sudden removal of a partition leading to free expansion of gas.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Fig. 11.6(b) illustrates a mixture of gases undergoing an explosive chemical reaction.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Gases in non-equilibrium situations cannot be described by state variables.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "The equation of state is the connection between various state variables.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "The ideal gas equation of state is PV = \u03bcRT.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "For a fixed amount of gas (given \u03bc), there are only two independent variables.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "An isotherm is the pressure-volume curve for a fixed temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Real gases may have more complicated equations of state than the ideal gas relation.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Extensive variables are state variables that indicate the \u2018size\u2019 of the system.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Intensive variables are state variables, such as pressure and temperature, that do not indicate system size.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Intensive variables remain unchanged when a system in equilibrium is divided into two equal parts.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Extensive variables have their values halved when a system in equilibrium is divided into two equal parts.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Internal energy U, volume V, and total mass M are extensive variables.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Pressure P, temperature T, and density \u03c1 are intensive variables.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "In the equation \u2206Q = \u2206U + P \u2206V, quantities on both sides are extensive.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "The product of an intensive variable and an extensive quantity is extensive.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "The product of pressure P (intensive) and change in volume \u2206V (extensive) is an extensive quantity.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Heat capacity S is defined as the amount of heat \u2206Q supplied to a substance divided by temperature change \u2206T (S = \u2206Q/\u2206T).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Heat capacity S is expected to be proportional to the mass of the substance.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Heat capacity S can depend on the temperature of the substance.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Specific heat capacity s is heat capacity S divided by mass m (s = S/m = (1/m)(\u2206Q/\u2206T)).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Specific heat capacity is a constant characteristic of a substance and independent of its amount.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Specific heat capacity depends on the nature of the substance and its temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The unit of specific heat capacity is J kg\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Molar specific heat capacity C is heat capacity per mole \u03bc of the substance (C = S/\u03bc = (1/\u03bc)(\u2206Q/\u2206T)).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Molar specific heat capacity C is independent of the amount of substance.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Molar specific heat capacity C depends on the nature of substance, temperature, and conditions under which heat is supplied.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The unit of molar specific heat capacity C is J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "For a solid of N atoms, an oscillator in one dimension has average energy of 2 \u00d7 \u00bd kBT = kBT.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "In three dimensions, the average energy of an atom in a solid is 3 kBT.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "For a mole of solid, total energy U = 3 kBT \u00d7 NA = 3 RT.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "At constant pressure for a solid, \u2206Q = \u2206U + P \u2206V \u2245 \u2206U because \u2206V is negligible.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The predicted molar specific heat capacity for solids using the law of equipartition of energy is C = 3R.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Carbon is an exception to the predicted molar heat capacity value of 3R at ordinary temperatures.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The agreement of molar heat capacity with 3R breaks down at low temperatures.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "One calorie was earlier defined as heat required to raise the temperature of 1g of water by 1\u00b0C.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The specific heat of water varies slightly with temperature.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Figure 11.5 shows the variation of specific heat capacity of water in the temperature range 0 to 100 \u00b0C.",
+  "type": "label"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "One calorie is defined as heat required to raise 1g of water temperature from 14.5 \u00b0C to 15.5 \u00b0C.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "In SI units, the specific heat capacity of water is 4186 J kg\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The specific heat capacity of water is 4.186 J g\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Mechanical equivalent of heat is the amount of work needed to produce 1 cal of heat.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The term mechanical equivalent of heat is now superfluous in SI units as joule is used for all energy forms.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "For gases, two specific heats are defined: at constant volume (Cv) and at constant pressure (Cp).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "For an ideal gas, the relation between molar specific heats is Cp \u2013 Cv = R.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The internal energy U of an ideal gas depends only on temperature T.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "For 1 mole of ideal gas, PV = RT leads to P(\u2206V/\u2206T)p = R.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Molar heat capacity at constant volume Cv equals (\u2206U/\u2206T).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Molar heat capacity at constant pressure Cp equals (\u2206U/\u2206T) + P(\u2206V/\u2206T)p.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 lists specific and molar heat capacities of solids at atmospheric pressure and ordinary room temperature.",
+  "type": "label"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Aluminium): Specific heat is 900 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 24.4 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Carbon/Graphite): Specific heat is 709 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 8.5 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Copper): Specific heat is 386 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 24.5 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Gold): Specific heat is 129 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 25.6 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Iron): Specific heat is 448 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 25.1 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Lead): Specific heat is 128 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 26.5 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Silver): Specific heat is 236 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 25.5 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Table 11.1 (Tungsten): Specific heat is 134 J kg\u207b\u00b9 K\u207b\u00b9, Molar heat is 24.9 J mol\u207b\u00b9 K\u207b\u00b9.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "The internal energy U of a system can change through two modes of energy transfer: heat and work.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "\u0394Q is the heat supplied to the system by the surroundings.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "\u0394W is the work done by the system on the surroundings.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "\u0394U is the change in internal energy of the system.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "The First Law of Thermodynamics is expressed by the equation \u0394Q = \u0394U + \u0394W.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "The First Law of Thermodynamics is the general law of conservation of energy applied to systems with energy transfer.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Energy supplied (\u0394Q) partly increases internal energy (\u0394U) and the rest is work done on the environment (\u0394W).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "An alternative form of the First Law of Thermodynamics is \u0394Q \u2013 \u0394W = \u0394U.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Internal energy U is a state variable.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "\u0394U depends only on the initial and final states and not on the path taken.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "\u0394Q and \u0394W generally depend on the path taken to go from initial to final states.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "The combination \u0394Q \u2013 \u0394W is path independent.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "In a process where \u0394U = 0, the heat supplied to the system is used entirely for work on the environment (\u0394Q = \u0394W).",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Isothermal expansion of an ideal gas is an example of a process where \u0394U = 0.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "In a cylinder with a movable piston, work done by the system against constant pressure P is \u0394W = P \u0394V.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "\u0394V represents the change in volume of the gas.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "For a gas in a cylinder at constant pressure, the First Law is \u0394Q = \u0394U + P \u0394V.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "The measured latent heat of water is 2256 J/g.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "For 1 g of water transitioning from liquid to vapour, \u0394Q equals 2256 J.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "At atmospheric pressure, 1 g of water has a volume of 1 cm\u00b3 in the liquid phase.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "At atmospheric pressure, 1 g of water has a volume of 1671 cm\u00b3 in the vapour phase.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Work done (\u0394W) for 1 g of water transitioning to vapour is 169.2 J.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Atmospheric pressure used in the water transition calculation is 1.013 \u00d7 10^5 Pa.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "The change in internal energy (\u0394U) for 1 g of water transitioning from liquid to vapour is 2086.8 J.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Most heat supplied during water's liquid-to-vapour transition goes to increase its internal energy.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "The Zeroth Law of Thermodynamics leads to the concept of temperature.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Temperature is a marker of the \u2018hotness\u2019 of a body.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Temperature determines the direction of heat flow when two bodies are placed in thermal contact.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Heat flows from a body at a higher temperature to one at lower temperature.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Heat flow stops when temperatures equalise and bodies are in thermal equilibrium.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy of a system is the sum of kinetic and potential energies of its molecules.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Thermodynamic internal energy excludes the kinetic energy of the system as a whole.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy is calculated in the frame of reference where the system's centre of mass is at rest.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy includes only disordered energy associated with random motion of molecules.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy of a system is denoted by the symbol U.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy U is a macroscopic variable of the system.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy depends only on the state of the system, not on how the state was achieved.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "U is a thermodynamic \u2018state variable\u2019 whose value does not depend on the path taken.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Pressure, volume, temperature, and internal energy are thermodynamic state variables of a gas system.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "In a gas with negligible intermolecular forces, internal energy is the sum of molecular kinetic energies.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Molecular motion in a gas includes translational, rotational, and vibrational motion.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Figure 11.3(a): Internal energy U includes kinetic energy from translational, rotational, and vibrational motion.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Figure 11.3(b): Kinetic energy of the box moving with some velocity is not included in U.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Heat and work are two distinct modes of energy transfer that change internal energy.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Heat is energy transfer due to temperature difference between system and surroundings.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Work is energy transfer brought about by means not involving a temperature difference.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Figure 11.4: Shows a gas in a cylinder with a movable piston as a thermodynamic system.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Work can be done by moving the piston by raising or lowering a connected weight.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Putting a cylinder in contact with a hotter body increases the internal energy of the gas.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Pushing the piston down does work on the system and increases its internal energy.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Gas pushing the piston up signifies work done by the system on the surroundings.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Heat is defined as energy in transit.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "A thermodynamic system is characterised by its internal energy, not by its heat.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Statements claiming a gas has a certain amount of heat or work are meaningless.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Heat and work are not state variables in thermodynamics.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy is a state variable.",
+  "type": "definition"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "Two systems A and B separated by an adiabatic wall, each contacting system C via a conducting wall, reach thermal equilibrium with C.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "The states of systems A and B change until they both reach thermal equilibrium with system C.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "If A and B are in thermal equilibrium with C, replacing their adiabatic wall with a conducting wall results in no further state changes.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "The Zeroth Law states: 'two systems in thermal equilibrium with a third system separately are in thermal equilibrium with each other'.",
+  "type": "definition"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "R.H. Fowler formulated the Zeroth Law of Thermodynamics.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "R.H. Fowler formulated the Zeroth Law in 1931.",
+  "type": "number"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "The Zeroth Law was formulated long after the first and second Laws of thermodynamics were stated and numbered.",
+  "type": "comparison"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "Temperature (T) is the thermodynamic variable whose value is equal for two systems in thermal equilibrium.",
+  "type": "definition"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "If A and B are separately in equilibrium with C, then TA = TC and TB = TC, implying TA = TB.",
+  "type": "comparison"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "The concept of temperature is arrived at formally via the Zeroth Law.",
+  "type": "definition"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "Thermometry deals with assigning numerical values to temperatures and constructing a scale of temperature.",
+  "type": "definition"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "Fig. 11.2(a) labels: Systems A and B separated by an adiabatic wall, contacting system C via a conducting wall.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "Fig. 11.2(b) labels: A and B separated by a conducting wall, with C insulated from them by an adiabatic wall.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "Macroscopic variables of systems in contact will change until they come to thermal equilibrium.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "Both variables need not change to reach thermal equilibrium; it depends on the constraints.",
+  "type": "exception"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "If gases are in containers of fixed volume, only pressures change to achieve thermal equilibrium.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamics is the branch of physics dealing with concepts of heat, temperature, and inter-conversion of heat and other energy forms.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamics is a macroscopic science dealing with bulk systems, not molecular constitution of matter.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamics concepts and laws were formulated in the nineteenth century before the molecular picture of matter was established.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamic description involves relatively few macroscopic variables of the system, usually measured directly.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Microscopic description of gas involves specifying coordinates and velocities of a huge number of molecules.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamic state of a gas is specified by macroscopic variables: pressure, volume, temperature, mass, and composition.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Mechanics focuses on motion of particles or bodies under the action of forces and torques.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamics is concerned with the internal macroscopic state of the body, not the motion of the system as a whole.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Temperature is related to the energy of internal (disordered) motion of the bullet, not motion as a whole.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Equilibrium in mechanics means net external force and torque on a system are zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamic equilibrium state occurs if the macroscopic variables characterizing the system do not change in time.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Historically, heat was regarded as a fine invisible fluid called caloric filling the pores of a substance.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Benjamin Thomson (Count Rumford) in 1798 observed boring of a brass cannon generated heat enough to boil water.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Heat produced in Rumford's experiment depended on work done, not on the sharpness of the drill.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "An adiabatic wall is an insulating wall that does not allow flow of energy (heat) from one system to another.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "A diathermic wall is a conducting wall that allows energy flow (heat) from one system to another.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "In Figure 11.1 (a), systems A and B are separated by an adiabatic wall, preventing heat flow.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "In Figure 11.1 (b), systems A and B are separated by a diathermic wall, allowing thermal equilibrium to be attained.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Pressure and volume of a given mass of gas can be chosen as its two independent variables.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Entropy is a measure of disorderness in the system.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Enthalpy is a measure of total heat content of the system.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "A thermodynamic state is specified by five variables: pressure, volume, temperature, internal energy, and entropy.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Rubbing palms together in winter converts work done into heat.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "In a steam engine, the heat of steam is used to move pistons and rotate train wheels.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "When a bullet stops in wood, kinetic energy converts to heat, changing the temperature of the bullet and wood layers.",
+  "type": "example"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "New states of system A and B are represented by variables (PA \u2032, VA \u2032) in equilibrium.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "In thermal equilibrium, there is no more energy flow from one system to another.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "System A is in thermal equilibrium with system B when energy flow between them stops.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "In thermal equilibrium, the temperatures of the two systems are equal.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "The Zeroth law of thermodynamics provides the clue to the concept of temperature.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Temperature is the characteristic that defines the situation of thermal equilibrium between two systems.",
+  "type": "definition"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "The zeroth law states two systems in thermal equilibrium with a third system separately are in thermal equilibrium with each other.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "The Zeroth Law leads to the concept of temperature.",
+  "type": "concept",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy of a system is the sum of kinetic and potential energies of its molecular constituents.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Internal energy does not include the over-all kinetic energy of the system.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Heat and work are two modes of energy transfer to the system.",
+  "type": "concept",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Heat is energy transfer arising due to temperature difference between the system and the surroundings.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Work is energy transfer brought about by means other than temperature difference, such as moving a piston.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "The first law of thermodynamics is the general law of conservation of energy applied to any system.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s10",
+  "section": "11.3",
+  "fact": "The first law states \u2206Q = \u2206U + \u2206W.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "\u2206Q is heat supplied, \u2206W is work done by the system, and \u2206U is change in internal energy.",
+  "type": "notation",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Specific heat capacity s is defined by s = (1/m) * (\u2206Q/\u2206T).",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "Molar specific heat capacity C is defined by C = (1/\u00b5) * (\u2206Q/\u2206T).",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "\u00b5 is the number of moles of the substance.",
+  "type": "notation",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "For a solid, the law of equipartition of energy gives C = 3 R.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "One calorie is heat required to raise the temperature of 1 g of water from 14.5 \u00b0C to 15.5 \u00b0C.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "1 cal = 4.186 J.",
+  "type": "conversion",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "For an ideal gas, molar specific heat capacities satisfy the relation Cp \u2013 Cv = R.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "R is the universal gas constant.",
+  "type": "constant",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Equilibrium states of a thermodynamic system are described by state variables.",
+  "type": "concept",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "The value of a state variable depends only on the particular state, not on the path used.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "11.7",
+  "fact": "Examples of state variables are pressure (P), volume (V), temperature (T), and mass (m).",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Heat and work are not state variables.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "An Equation of State connects different state variables, such as PV = \u00b5 RT.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "A quasi-static process is an infinitely slow process where the system remains in thermal and mechanical equilibrium with surroundings.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In a quasi-static process, environmental pressure and temperature differ from the system only infinitesimally.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In isothermal expansion of an ideal gas, heat absorbed (Q) equals work done (W).",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Isothermal work is given by Q = W = \u00b5 R T ln (V2/V1).",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "11.8",
+  "fact": "In an adiabatic process of an ideal gas, PV^\u03b3 = constant.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "In an adiabatic process, \u03b3 = Cp/Cv.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Work done in an adiabatic change is W = \u00b5 R (T1 \u2013 T2) / (\u03b3 \u2013 1).",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The second law of thermodynamics disallows processes consistent with the First Law.",
+  "type": "concept",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "Kelvin-Planck statement: No process can solely absorb heat from a reservoir and convert it completely into work.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "Clausius statement: No process can solely transfer heat from a colder object to a hotter object.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Second Law implies no heat engine can have efficiency \u03b7 equal to 1.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "11.9",
+  "fact": "The Second Law implies no refrigerator can have co-efficient of performance \u03b1 equal to infinity.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "A process is reversible if both system and surroundings return to original states with no other changes.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "Spontaneous processes of nature are irreversible.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "An idealized reversible process is quasi-static with no dissipative factors like friction or viscosity.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Carnot engine is a reversible engine operating between temperatures T1 (source) and T2 (sink).",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "The Carnot cycle consists of two isothermal processes connected by two adiabatic processes.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "Efficiency of a Carnot engine is \u03b7 = 1 \u2013 T2/T1.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "11.11",
+  "fact": "No engine operating between two temperatures can have efficiency greater than the Carnot engine.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "11.10",
+  "fact": "If Q > 0, heat is added to the system; if Q < 0, heat is removed.",
+  "type": "convention",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "If W > 0, work is done by the system; if W < 0, work is done on the system.",
+  "type": "convention",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The dimension of heat supplied is [ML2 T\u20132] and its unit is Joule (J).",
+  "type": "unit",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "11.6",
+  "fact": "The unit of specific heat capacity is J kg\u20131 K\u20131.",
+  "type": "unit",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "11.4",
+  "fact": "Temperature is related to average internal energy, not to the kinetic energy of motion of the centre of mass.",
+  "type": "concept",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "Thermodynamic equilibrium means macroscopic variables describing the state do not depend on time.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "11.2",
+  "fact": "In thermodynamic equilibrium, microscopic constituents of a system are not in mechanical equilibrium.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "11.5",
+  "fact": "Heat capacity generally depends on the process the system goes through when heat is supplied.",
+  "type": "property",
+  "from": "summary"
+ }
+]

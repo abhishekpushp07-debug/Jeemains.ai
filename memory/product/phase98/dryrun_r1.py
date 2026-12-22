@@ -98,7 +98,7 @@ def checks(db, label):
     r["open_card"] = {"card_ids": len(ids), "resolved": ok, "missing": len(miss), "missing_sample": miss[:5]}
     old = "wc-phy11-lom-01"  # an old bundle id: hidden in today's content, an alias of its replacement
     live = db["witcards"].find_one({"chapter_id": ch, "hidden": {"$ne": True}, "id": {"$ne": old}}, {"id": 1})["id"]
-    phone = {"a": "9876500011", "b": "9876500022", "c": "9876500022"}[label]  # (c) = the same student as (b), after the restart
+    phone = {"a": "9876500011", "b": "9876500022", "c": "9876500022"}.get(label, "9876500033")  # (c) = the same student as (b), after the restart
     a = httpx.post(B + "/account/create", json={"name": "Riya Student", "phone": phone, "pin": "4826", "pin2": "4826", "exam": "JEE", "fav_cards": [old, live]})
     tok = a.json().get("token") if a.status_code == 201 else None
     if not tok:
