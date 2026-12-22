@@ -87,7 +87,8 @@ def test_match_parent_cap_enforced(monkeypatch):
     assert core.BUCKETS["match"] == sum(core.MATCH_SUBJECT_CAPS.values()) == 190.0 and core.BUCKETS["match-pilot"] == 1.50  # owner 21 Dec: per-subject caps
     carry = {b: sum(c["amount"] * (1 if c["to"] == b else -1) for c in core.match_carries() if b in (c["from"], c["to"])) for b in ("match-jee-chem", "match-jee-math")}
     assert round(core.BUCKETS["match-jee-chem"] - carry["match-jee-chem"], 4) == 44.03 and round(core.BUCKETS["match-jee-math"] - carry["match-jee-math"], 4) == 25.0
-    assert round(core.BUCKETS["match-jee-chem"] + core.BUCKETS["match-jee-math"], 4) == 69.03  # root 21 Dec: a carry moves cap, never adds it
+    carried = {c[k] for c in core.match_carries() for k in ("from", "to")}  # phase 99a: the W10 buckets ($0 own cap) are funded by carries too
+    assert round(sum(core.BUCKETS[b] for b in carried), 4) == 69.03  # root 21 Dec: a carry moves cap, never adds it
     monkeypatch.setattr(core, "match_spent", lambda: core.MATCH_PARENT_CAP - 0.001)
     monkeypatch.setitem(core.BUCKETS, "match-pilot", 1000.0)  # isolate the parent check from the pilot cap
     src = open(core.__file__).read()

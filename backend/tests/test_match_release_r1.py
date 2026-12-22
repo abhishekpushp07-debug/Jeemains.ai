@@ -24,7 +24,7 @@ def db():
 
 def test_release_files_check_and_hold_only_jee():
     man = json.loads((R.DIR / "manifest.json").read_text())
-    assert R.check() == {"chapters": True, "packs": True, "sets": True}
+    assert R.check() == {"chapters": True, "packs": True, "sets": True, "conflicts": True}  # phase 99: conflict pairs ship as content
     assert man["dealable_chapters"] == {"Chemistry": 21, "Mathematics": 25, "Physics": 29} and man["exam"] == "JEE"
     assert all(d["exam"] == "JEE" for _, d in R._docs("chapters", man["files"]["chapters"]))
     assert json.loads(R.PORTAL.read_text()) == {"JEE": True, "NEET": False}
@@ -39,6 +39,8 @@ def test_load_is_idempotent_never_deletes_and_keeps_old_packs(db):
     assert first["portal"]["flags"] == {"JEE": True, "NEET": False} and db["match_flags_log"].count_documents({}) == 2
     again = R.load(db)
     assert (again["packs_inserted"], again["sets_replaced"], again["chapters_replaced"], again["portal"]["changed"]) == (0, 0, 0, {})
+    man = json.loads((R.DIR / "manifest.json").read_text())
+    assert first["conflicts_replaced"] == man["files"]["conflicts"]["count"] == db["match_conflicts"].count_documents({}) and again["conflicts_replaced"] == 0
     assert db["match_v1_packs"].count_documents({"content_hash": "sha256:old-pack"}) == 1
     assert db["match_v1_sets"].count_documents({"set_id": "zz-not-in-release"}) == 1 and db["match_sessions"].count_documents({}) == 1
     # a changed set in the DB that the ledger already matches is left alone; a changed release line is re-applied

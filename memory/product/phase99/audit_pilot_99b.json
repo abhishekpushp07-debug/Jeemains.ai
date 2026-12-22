@@ -1,0 +1,1134 @@
+{
+ "tag": "pilot",
+ "all": {
+  "sets": 150,
+  "fail": 49,
+  "fail_rate": 0.327
+ },
+ "by_pick": {
+  "flagged:cross_named": {
+   "sets": 20,
+   "fail": 8,
+   "fail_rate": 0.4
+  },
+  "flagged:cross_shared": {
+   "sets": 25,
+   "fail": 8,
+   "fail_rate": 0.32
+  },
+  "flagged:near_dup": {
+   "sets": 20,
+   "fail": 10,
+   "fail_rate": 0.5
+  },
+  "flagged:question": {
+   "sets": 7,
+   "fail": 2,
+   "fail_rate": 0.286
+  },
+  "flagged:worked_lint": {
+   "sets": 3,
+   "fail": 2,
+   "fail_rate": 0.667
+  },
+  "random:L1-30": {
+   "sets": 75,
+   "fail": 19,
+   "fail_rate": 0.253
+  }
+ },
+ "flagged": {
+  "sets": 75,
+  "fail": 30,
+  "fail_rate": 0.4
+ },
+ "random": {
+  "sets": 75,
+  "fail": 19,
+  "fail_rate": 0.253
+ },
+ "tiles": {
+  "tiles": 349,
+  "q0_fail": 6,
+  "q0_missing": 0,
+  "q2_fail": 14,
+  "q2_missing": 0,
+  "q4_fail": 56,
+  "q4_missing": 0,
+  "anchor_fail": 7
+ },
+ "gate_vs_audit_ambiguity": {
+  "both": 23,
+  "gate_only": 42,
+  "audit_only": 16,
+  "precision": 0.354,
+  "recall": 0.59
+ },
+ "examples": [
+  {
+   "set_id": "md-wc-chem11-cbams-v3-081",
+   "picked": "flagged:cross_shared",
+   "anchor": "C₂ Bond Structure",
+   "anchor_ok": true,
+   "anchor_why": "Valid specific molecular concept",
+   "fails": [
+    {
+     "text": "B.O. = 2",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "C₂ Bonding",
+     "why": "C2 Bonding is another anchor that fits perfectly"
+    },
+    {
+     "text": "Two π bonds, zero σ bonds",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "C₂ Bonding",
+     "why": "Matches the C2 Bonding anchor equally well"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-cbams-v3-058",
+   "picked": "random:L1-30",
+   "anchor": "sp Hybrid­isation",
+   "anchor_ok": true,
+   "anchor_why": "Standard hybridisation concept",
+   "fails": [
+    {
+     "text": "Bond angle θ = 180°",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "BeCl₂ Bonding",
+     "why": "BeCl2 also features a 180 degree bond angle"
+    },
+    {
+     "text": "2 unhy­bridised p-orbitals",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Ethyne triple bond",
+     "why": "An ethyne triple bond also involves 2 unhydridised p-orbitals"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-cbams-v3-184",
+   "picked": "flagged:near_dup",
+   "anchor": "C=C bond length",
+   "anchor_ok": true,
+   "anchor_why": "Valid bond parameter",
+   "fails": [
+    {
+     "text": "Length: 133 pm",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Ethene",
+     "why": "Ethene features this exact bond length"
+    },
+    {
+     "text": "Shorter than C−C 154 pm",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "C≡C bond length",
+     "why": "C≡C is also shorter than the C-C 154 pm length"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-coeapip-v3-052",
+   "picked": "flagged:cross_shared",
+   "anchor": "IE₁(Na) < IE₁(Mg)",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "ns¹ valence config",
+     "q0": true,
+     "q2": false,
+     "better": "Group Config­uration",
+     "q4": false,
+     "also": "s-Block Elements",
+     "why": "General configuration fits group anchor better"
+    },
+    {
+     "text": "Highly shielded 3s¹",
+     "q0": true,
+     "q2": false,
+     "better": "Sodium",
+     "q4": false,
+     "also": "Shielding effect",
+     "why": "Specifically describes Sodium's valence electron"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-coeapip-v3-101",
+   "picked": "flagged:cross_shared",
+   "anchor": "Diagonal relationship",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Li⁺ 76 pm ≈ Mg²⁺ 72 pm",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Ionic radius",
+     "why": "Explicitly gives exact ionic radii"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-coeapip-v3-119",
+   "picked": "random:L1-30",
+   "anchor": "Group 1 EN",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Li(1.0) to Cs(0.7)",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Pauling Scale",
+     "why": "Contains specific Pauling electronegativity values"
+    },
+    {
+     "text": "K χ = Rb χ = 0.8",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Rubidium",
+     "why": "Mentions Rubidium specifically"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-coeapip-v3-187",
+   "picked": "random:L1-30",
+   "anchor": "f-block",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Location: Below main table",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "f-Block Elements",
+     "why": "Deck has duplicate f-Block Elements anchor"
+    },
+    {
+     "text": "Series length: 14 elements",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "f-Block Elements",
+     "why": "Deck has duplicate f-Block Elements anchor"
+    },
+    {
+     "text": "Orbitals: Filling f",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "f-Block Elements",
+     "why": "Deck has duplicate f-Block Elements anchor"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-e-v3-009",
+   "picked": "random:L1-30",
+   "anchor": "Law of Mass Action",
+   "anchor_ok": true,
+   "anchor_why": "Standard fundamental chemical principle",
+   "fails": [
+    {
+     "text": "Coefficients become powers",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Reaction Quotient Qc",
+     "why": "Applies equally to the Reaction Quotient Qc expression"
+    },
+    {
+     "text": "Product / Reactant ratio",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Reaction Quotient Qc",
+     "why": "Reaction quotient Qc is also defined as this ratio"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-h-v3-051",
+   "picked": "flagged:near_dup",
+   "anchor": "CₙH₂ₙ₋₂",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Has C≡C triple bond",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "C≡C Bond",
+     "why": "Could easily match the C≡C Bond anchor"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-rr-v3-075",
+   "picked": "flagged:cross_named",
+   "anchor": "Galvanic Cell",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Anode: Oxidation site",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Daniell Cell",
+     "why": "Also a defining feature of the Daniell Cell"
+    },
+    {
+     "text": "Needs salt bridge",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Daniell Cell",
+     "why": "Daniell Cell also requires a salt bridge"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-035",
+   "picked": "random:L1-30",
+   "anchor": "Dalton: Element Identity",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Same element: identical mass",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Dalton's Atomic Theory",
+     "why": "This is a core postulate of Dalton's Atomic Theory"
+    },
+    {
+     "text": "Diff elements: diff mass",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Dalton's Atomic Theory",
+     "why": "This is a core postulate of Dalton's Atomic Theory"
+    }
+   ]
+  },
+  {
+   "set_id": "md-wc-phy11-lom-03",
+   "picked": "flagged:near_dup",
+   "anchor": "Impulse J = ∫ F dt",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Unit: N·s",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Impulse (I⃗)",
+     "why": "Could easily match the general impulse anchor"
+    },
+    {
+     "text": "J = Δp",
+     "q0": true,
+     "q2": false,
+     "better": "I⃗ = Δp⃗",
+     "q4": false,
+     "also": "I⃗ = Δp⃗",
+     "why": "Directly states the impulse-momentum theorem"
+    },
+    {
+     "text": "Δv = J / m",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "I⃗ = Δp⃗",
+     "why": "Follows directly from the impulse-momentum theorem"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem11-sbc-v3-047",
+   "picked": "random:L1-30",
+   "anchor": "Empirical formula",
+   "anchor_ok": true,
+   "anchor_why": "Standard chemistry concept",
+   "fails": [
+    {
+     "text": "Limit: Isomers shared formula",
+     "q0": false,
+     "q2": true,
+     "better": null,
+     "q4": true,
+     "also": null,
+     "why": "Acetylene and benzene are not isomers."
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-118",
+   "picked": "flagged:cross_shared",
+   "anchor": "Isoleucine (Ile)",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Has two chiral centers",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Threonine (Thr)",
+     "why": "Threonine also has two chiral centers"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-029",
+   "picked": "flagged:cross_named",
+   "anchor": "First-order rate constant",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "k is concen­tration-independent",
+     "q0": false,
+     "q2": true,
+     "better": null,
+     "q4": true,
+     "also": null,
+     "why": "k value is independent of concentration for all orders; its unit isn't"
+    },
+    {
+     "text": "Example: Radioactive decay",
+     "q0": true,
+     "q2": false,
+     "better": "First-order reaction",
+     "q4": true,
+     "also": null,
+     "why": "Radioactive decay is a reaction, not a rate constant"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-119",
+   "picked": "random:L1-30",
+   "anchor": "Iron σ",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "σ decreases as temp rises",
+     "q0": true,
+     "q2": false,
+     "better": "Electronic Conduc­stance",
+     "q4": true,
+     "also": null,
+     "why": "General property of metallic conduction, not specific to iron"
+    },
+    {
+     "text": "No matter transfer",
+     "q0": true,
+     "q2": false,
+     "better": "Electronic Conduc­stance",
+     "q4": true,
+     "also": null,
+     "why": "General property of metallic conduction, not specific to iron"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem12-pbe-v3-113",
+   "picked": "flagged:cross_named",
+   "anchor": "SiO₂ + NaOH",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Nature: Acidic oxide",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Acidic oxides",
+     "why": "The deck contains 'Acidic oxides' which directly matches the tile's statement"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem12-tdafbe-v3-266",
+   "picked": "flagged:cross_shared",
+   "anchor": "Ti and V halides",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "VI₄: state +4",
+     "q0": false,
+     "q2": true,
+     "better": null,
+     "q4": true,
+     "also": null,
+     "why": "Vanadium(IV) iodide (VI4) does not exist; highest stable state is VI3"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-chem12-tdafbe-v3-019",
+   "picked": "flagged:near_dup",
+   "anchor": "Cr & Cu IE₂",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Cr IE₂ > Mn IE₂",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "IE₂ of Mn vs Cr",
+     "why": "Deck contains 'IE₂ of Mn vs Cr' which explicitly matches this fact"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-020",
+   "picked": "random:L1-30",
+   "anchor": "ⁿCₙ = 1",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "nC0 = nCn = 1",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "ⁿC₀ = 1",
+     "why": "The tile mentions both nC0 and nCn equally"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-036",
+   "picked": "random:L1-30",
+   "anchor": "r = Position − 1",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "r starts at 0",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Summation Index Bounds",
+     "why": "Starting value of r is directly tied to summation bounds"
+    },
+    {
+     "text": "r is the power of b",
+     "q0": true,
+     "q2": false,
+     "better": "(a+b)ⁿ expansion",
+     "q4": false,
+     "also": null,
+     "why": "Describes the general term's exponents rather than the position offset"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-080",
+   "picked": "flagged:near_dup",
+   "anchor": "i⁻² = −1, i⁻³ = i",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "I⁻³ = i⁴⁻³ = i¹",
+     "q0": false,
+     "q2": true,
+     "better": null,
+     "q4": true,
+     "also": null,
+     "why": "Imaginary unit must be denoted by lowercase i, not uppercase I"
+    },
+    {
+     "text": "I⁻ⁿ = 1/iⁿ",
+     "q0": false,
+     "q2": true,
+     "better": null,
+     "q4": true,
+     "also": null,
+     "why": "Imaginary unit must be denoted by lowercase i, not uppercase I"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-cs-v3-042",
+   "picked": "flagged:cross_named",
+   "anchor": "x²/a² + y²/b² = 1 (a > b)",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Major axis: along x-axis",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Major Axis",
+     "why": "Could also reasonably belong to Major Axis"
+    },
+    {
+     "text": "Foci: (±c, 0)",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Foci: (±ae, 0)",
+     "why": "Foci coordinates are explicitly listed as another deck anchor"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-lad-v3-173",
+   "picked": "flagged:cross_named",
+   "anchor": "Tangent vs Secant",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Secant slope: average rate",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Secant slope",
+     "why": "Directly matches the Secant slope deck anchor"
+    },
+    {
+     "text": "Tangent slope: instant rate",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Derivative",
+     "why": "Tangent slope limit is essentially the definition of a derivative"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-lad-v3-185",
+   "picked": "flagged:near_dup",
+   "anchor": "lim |x| = 0",
+   "anchor_ok": false,
+   "anchor_why": "Missing limit approach point (x approaching 0)",
+   "fails": [
+    {
+     "text": "Depends on neigh­borhood",
+     "q0": true,
+     "q2": false,
+     "better": "LHL = RHL",
+     "q4": false,
+     "also": null,
+     "why": "General property of limits rather than specific to absolute value"
+    },
+    {
+     "text": "Continuous at zero",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "limx→₀ |x| = 0",
+     "why": "Another deck anchor represents the exact same limit with correct notation"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-035",
+   "picked": "random:L1-30",
+   "anchor": "Range of x²",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Range = [0, ∞)",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "f(x) = x²",
+     "why": "Matches the specific function's properties"
+    },
+    {
+     "text": "x² ≥ 0 for all real x",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "f(x) = x²",
+     "why": "Defines the non-negativity of squaring"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-068",
+   "picked": "random:L1-30",
+   "anchor": "n(A') = n(U) − n(A)",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Total = Inside + Outside",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Venn Diagram",
+     "why": "Could easily describe Venn Diagram regions"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-066",
+   "picked": "random:L1-30",
+   "anchor": "A − B = A ∩ B'",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Elements in A but not B",
+     "q0": true,
+     "q2": false,
+     "better": "A − B",
+     "q4": false,
+     "also": "A − B",
+     "why": "Directly describes the set difference definition"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-set-v3-013",
+   "picked": "random:L1-30",
+   "anchor": "Solution Set",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "No real roots: Φ",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Empty set",
+     "why": "Mentions empty set for no real roots"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-tf-v3-019",
+   "picked": "flagged:cross_shared",
+   "anchor": "ω = 2πn",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "1 rev = 2π radians",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Angle",
+     "why": "General statement about angular measurement"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-tf-v3-175",
+   "picked": "random:L1-30",
+   "anchor": "Quadrantal Values at π (180°)",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "At 180° you are at the far left",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Unit Circle",
+     "why": "Describes unit circle geometry"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math11-tf-v3-005",
+   "picked": "flagged:cross_named",
+   "anchor": "Radian",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Unit circle: θ = arc length",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "l = rθ",
+     "why": "Could match arc length formula directly"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-067",
+   "picked": "flagged:worked_lint",
+   "anchor": "∫√x dx from 0 to 4",
+   "anchor_ok": false,
+   "anchor_why": "Specific worked calculation, not a general concept or formula",
+   "fails": []
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-065",
+   "picked": "flagged:worked_lint",
+   "anchor": "∫√(a² − x²) dx from 0 to a/2",
+   "anchor_ok": false,
+   "anchor_why": "Specific worked calculation, not a general concept or formula",
+   "fails": []
+  },
+  {
+   "set_id": "mf-wc-math12-cad-v3-119",
+   "picked": "flagged:cross_named",
+   "anchor": "Continuity at c",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "f(c) must be defined",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Continuity at x = c",
+     "why": "Deck contains synonymous anchor 'Continuity at x = c'"
+    },
+    {
+     "text": "LHL = RHL = f(c)",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Continuity at x = c",
+     "why": "Deck contains synonymous anchor 'Continuity at x = c'"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-055",
+   "picked": "random:L1-30",
+   "anchor": "x + y + z = k",
+   "anchor_ok": false,
+   "anchor_why": "Generic linear equation example, not a named concept or formula",
+   "fails": []
+  },
+  {
+   "set_id": "mq-9e1e07c0-4477-",
+   "picked": "flagged:question",
+   "anchor": "Degree of y'' + (y')³ + y⁴ = 0 is?",
+   "anchor_ok": false,
+   "anchor_why": "Specific multiple-choice question, not a concept or formula",
+   "fails": []
+  },
+  {
+   "set_id": "mf-wc-math12-de-v3-010",
+   "picked": "flagged:near_dup",
+   "anchor": "Degree",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Must be polynomial in y'",
+     "q0": true,
+     "q2": false,
+     "better": "Degree of a DE",
+     "q4": true,
+     "also": null,
+     "why": "'Degree of a DE' is more specific and accurate"
+    },
+    {
+     "text": "sin(y'): degree NOT defined",
+     "q0": true,
+     "q2": false,
+     "better": "Degree of a DE",
+     "q4": true,
+     "also": null,
+     "why": "'Degree of a DE' is more specific and accurate"
+    },
+    {
+     "text": "sin(y) is fine",
+     "q0": true,
+     "q2": false,
+     "better": "Degree of a DE",
+     "q4": true,
+     "also": null,
+     "why": "'Degree of a DE' is more specific and accurate"
+    }
+   ]
+  },
+  {
+   "set_id": "mq-261b5951-f150-",
+   "picked": "flagged:question",
+   "anchor": "Which function R→R is bijective?",
+   "anchor_ok": false,
+   "anchor_why": "Specific multiple-choice question, not a concept or formula",
+   "fails": []
+  },
+  {
+   "set_id": "mf-wc-math12-raf-v3-091",
+   "picked": "random:L1-30",
+   "anchor": "f(x) = 2x, f: N → N",
+   "anchor_ok": false,
+   "anchor_why": "Specific example function, not a general concept or formula",
+   "fails": []
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-015",
+   "picked": "flagged:cross_shared",
+   "anchor": "Equally Inclined",
+   "anchor_ok": true,
+   "anchor_why": "Recognisable concept",
+   "fails": [
+    {
+     "text": "θ = cos⁻¹(1/√3)",
+     "q0": false,
+     "q2": true,
+     "better": null,
+     "q4": true,
+     "also": null,
+     "why": "Ignores the negative root which gives obtuse angles"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-g-v3-045",
+   "picked": "flagged:cross_shared",
+   "anchor": "B.E. = GMₑm/(2r)",
+   "anchor_ok": true,
+   "anchor_why": "Valid binding energy formula",
+   "fails": [
+    {
+     "text": "B.E. = −E",
+     "q0": true,
+     "q2": false,
+     "better": "Binding Energy",
+     "q4": true,
+     "also": null,
+     "why": "General concept fits the conceptual anchor better than the formula"
+    },
+    {
+     "text": "B.E. = Kinetic Energy",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "K : U : E = 1 : −2 : −1",
+     "why": "Also directly follows from the kinetic and total energy ratio"
+    },
+    {
+     "text": "B.E. = 0 at escape",
+     "q0": true,
+     "q2": false,
+     "better": "Binding Energy",
+     "q4": true,
+     "also": null,
+     "why": "General property of escape fits the concept anchor better"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-soparm-v3-059",
+   "picked": "flagged:near_dup",
+   "anchor": "τ = r⃗ × F⃗",
+   "anchor_ok": true,
+   "anchor_why": "Valid torque definition",
+   "fails": [
+    {
+     "text": "τ = r F sinθ",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "|a⃗ × b⃗| = ab sinθ",
+     "why": "Literally matches the general magnitude formula for any cross product"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-032",
+   "picked": "random:L1-30",
+   "anchor": "Δx = nλ",
+   "anchor_ok": true,
+   "anchor_why": "Valid path difference formula",
+   "fails": [
+    {
+     "text": "φ = 0, 2π, 4π...",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "A = 2a cos(φ/2)",
+     "why": "Phase condition could also match the amplitude-phase formula"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy11-w-v3-020",
+   "picked": "flagged:near_dup",
+   "anchor": "v = √(T/μ)",
+   "anchor_ok": true,
+   "anchor_why": "Valid wave speed formula",
+   "fails": [
+    {
+     "text": "μ is linear mass density",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "μ = m/L",
+     "why": "Could match the explicit formula for linear mass density in the deck"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ac-v3-084",
+   "picked": "random:L1-30",
+   "anchor": "Step-up Transformer",
+   "anchor_ok": true,
+   "anchor_why": "Recognisable electrical device",
+   "fails": [
+    {
+     "text": "Does not create power",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Ideal Transformer",
+     "why": "Power conservation applies universally to the ideal transformer anchor"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-018",
+   "picked": "flagged:cross_named",
+   "anchor": "1 Coulomb",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "F = 9 × 10⁹ N at 1 m",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "1 Coulomb Charge",
+     "why": "Deck contains exact synonym anchor 1 Coulomb Charge"
+    },
+    {
+     "text": "Static q: nanocou­lombs",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "1 Coulomb Charge",
+     "why": "Deck contains exact synonym anchor 1 Coulomb Charge"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-ecaf-v3-106",
+   "picked": "flagged:near_dup",
+   "anchor": "Equatorial field of dipole",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "E is antiparallel to p⃗",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Equatorial Dipole Field",
+     "why": "Deck contains exact synonym anchor Equatorial Dipole Field"
+    },
+    {
+     "text": "Normal components cancel",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Equatorial Dipole Field",
+     "why": "Deck contains exact synonym anchor Equatorial Dipole Field"
+    }
+   ]
+  },
+  {
+   "set_id": "mf-wc-phy12-mam-v3-012",
+   "picked": "random:L1-30",
+   "anchor": "B ∝ dΦ/dAₚ",
+   "anchor_ok": true,
+   "anchor_why": "",
+   "fails": [
+    {
+     "text": "Crowded lines → Strong field",
+     "q0": true,
+     "q2": true,
+     "better": null,
+     "q4": false,
+     "also": "Magnetic Field Lines",
+     "why": "Crowded lines directly describe the properties of Magnetic Field Lines"
+    }
+   ]
+  }
+ ]
+}

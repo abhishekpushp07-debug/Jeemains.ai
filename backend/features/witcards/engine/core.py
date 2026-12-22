@@ -95,6 +95,7 @@ BUCKETS.update({"match-pilot3": 1.50})
 BUCKETS.update({"match-q0-pilot": 0.60})  # root 21 Dec: q0 + q3 over the W1 pilot facts (never had q0)
 BUCKETS.update({"match-jee-chem": 44.03})  # owner 21 Dec: Chemistry $40 + $4.03 carried from Physics ($25 - $20.97); no paid run until the W4 brief
 BUCKETS.update({"match-jee-math": 25.0})  # owner 21 Dec: Maths $25
+BUCKETS.update({"match-jee-w10-audit": 0.0, "match-jee-w10-cov": 0.0})  # root 22 Dec (phase 99 / W10 JEE QA): $0 own cap; funded by carries from Maths (match_carries.json)
 BUCKETS.update({"match-jee-phy": 21.0})  # root 21 Dec: option C, $21 total incl. the $2.23 canary  # root (21 Dec, Match W3 / phase 92): content factory v1, all JEE Physics  # owner decision C (20 Dec)  # root (20 Dec): pilot v2, under the parent match cap
 MATCH_CARRIES = "/app/backend/data/match_carries.json"  # root 21 Dec: an unspent subject remainder carried to the next subject (ledger file)
 

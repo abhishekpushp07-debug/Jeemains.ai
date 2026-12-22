@@ -107,6 +107,9 @@ APPROVALS = {
     "match-jee-phy-*": {"bucket": "match-jee-phy", "cap": 21.0, "scope": {}},  # root 21 Dec: Match W3 factory (canary = phy11a first 3)
     "match-jee-chem-*": {"bucket": "match-jee-chem", "cap": 44.03, "scope": {}},  # root 21 Dec: Match W4 factory v2, Chemistry ($40 + $4.03 carried)
     "match-jee-math-*": {"bucket": "match-jee-math", "cap": 25.0, "scope": {}},  # root 21 Dec: Match W4 factory v2, Maths
+    # root 22 Dec (phase 99, Match W10 JEE content QA): $14 = audit <= $9 + coverage <= $5, both carried from the Maths remainder
+    "match-jee-w10-audit-*": {"bucket": "match-jee-w10-audit", "cap": 0.0, "scope": {}},
+    "match-jee-w10-cov-*": {"bucket": "match-jee-w10-cov", "cap": 0.0, "scope": {}},
 }
 
 

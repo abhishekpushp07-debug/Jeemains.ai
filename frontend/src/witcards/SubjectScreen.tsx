@@ -20,11 +20,12 @@ import { storage } from "@/src/utils/storage";
 import { BLOOD, BloodGloss } from "@/src/witcards/Balloon";
 import { Chapter, loadCounts, loadSyllabus, subjectChapters, useMarks } from "@/src/witcards/data";
 import { Loading, Page } from "@/src/witcards/Page";
+import { SubjectArt } from "@/src/witcards/SubjectArt";
 import { GlassError } from "@/src/kit/WaterKit";
 
 type Cls = "Class 11" | "Class 12";
 export default function SubjectPage() {
-  const { subject } = useLocalSearchParams<{ subject: string }>();
+  const { subject, group } = useLocalSearchParams<{ subject: string; group?: string }>();
   const router = useRouter();
   const { exam } = usePrefs();
   const sid = isSubjectId(subject) ? subject : "physics";
@@ -45,7 +46,19 @@ export default function SubjectPage() {
     void loadCounts(ex).then((c) => { if (live) setCounts(c ?? {}); });
     return () => { live = false; };
   }, [ex]);
-  const blocks = useMemo(() => subjectChapters(syl ?? null, name, cls), [syl, name, cls]);
+  // Pocket L1: Home's Botany / Zoology tiles open Biology focused on that group (?group=botany|zoology). Anything else,
+  // or no group, keeps the whole subject exactly as before.
+  const focus = sid === "biology" && (group === "botany" || group === "zoology") ? group : undefined;
+  const all = useMemo(() => subjectChapters(syl ?? null, name, cls), [syl, name, cls]);
+  const blocks = useMemo(() => {
+    const only = focus ? all.filter((b) => b.group?.toLowerCase() === focus) : [];
+    return only.length ? only : all;
+  }, [all, focus]);
+  // Pocket L2: Biology with no (or an unknown) group is a chooser step: Botany or Zoology, by their logos
+  const choosing = sid === "biology" && !focus;
+  const artId = sid === "biology" ? focus : sid; // the chooser has no logo (no Biology art anywhere in the UI)
+  const title = choosing ? "Choose a subject" : focus === "botany" ? "Botany" : focus === "zoology" ? "Zoology" : name;
+  const other = focus === "botany" ? "zoology" : "botany";
   const seenBy = useSeenByChapter(counts);
   const { fav_chapters } = useMarks();
   // Phase 27b (Q-201): a class switch mounts the first rows in the tap frame and the rest on the next frame, so the
@@ -70,17 +83,26 @@ export default function SubjectPage() {
   const sheet = (
     <WaterSheet testID="subject-sheet" style={[styles.sheet, { marginTop: insets.top + 8 }]}>
       <View style={styles.top}>
-        <SheetButton testID={`subject-${sid}-back`} label="Back" icon="chevronLeft" onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} />
+        <SheetButton testID={`subject-${sid}-back`} label="Back" icon="chevronLeft" onPress={() => (router.canGoBack() ? router.back() : router.replace(focus ? "/subject/biology" : "/home"))} />
+        {artId ? <SubjectArt testID={`subject-${sid}-logo`} id={artId} width={48} height={48} radius={12}
+          placeholder={<View style={[StyleSheet.absoluteFill, { backgroundColor: ink.soft, opacity: 0.14 }]} />} /> : null}
         <View style={{ flex: 1 }}>
           <T variant="eyebrow" style={{ color: ink.soft, letterSpacing: 1.6 }}>{`${ex} · WIT CARDS`}</T>
-          <T testID={`subject-${sid}-title`} variant="title" accessibilityRole="header" style={{ color: ink.on }}>{name}</T>
+          <T testID={`subject-${sid}-title`} variant="title" accessibilityRole="header" style={{ color: ink.on }}>{title}</T>
+          {focus ? (
+            <PressScale testID="subject-switch-group" accessibilityRole="button" accessibilityLabel={`Switch to ${other === "botany" ? "Botany" : "Zoology"}`}
+              onPress={() => router.replace(`/subject/biology?group=${other}`)} style={[styles.switch, { borderColor: ink.soft }]}>
+              <Icon name="repeat" size={13} color={ink.on} />
+              <T variant="caption" style={[styles.switchText, { color: ink.on }]}>{`Switch to ${other === "botany" ? "Botany" : "Zoology"}`}</T>
+            </PressScale>
+          ) : null}
         </View>
         <SheetButton testID="subject-favourites-button" icon="star" label="Favourites" onPress={() => router.push(`/favourites/${sid}`)} />
       </View>
       {/* Phase 59 (REQ-1244): the Important section: the cards saved with the balloon, opened in the same viewer */}
       <ImportantTab onPress={() => router.push(`/cards/important?subject=${sid}`)} />
-      <WaterSwitch testID="subject-class-tabs" value={cls} onChange={pick} ids={["subject-tab-11", "subject-tab-12"]} />
-      {syl && total.chapters ? ( // not while the exam / syllabus is still settling (no "0 chapters" flash)
+      {choosing ? null : <WaterSwitch testID="subject-class-tabs" value={cls} onChange={pick} ids={["subject-tab-11", "subject-tab-12"]} />}
+      {!choosing && syl && total.chapters ? ( // not while the exam / syllabus is still settling (no "0 chapters" flash)
         <View style={{ gap: 8 }}>
           <T testID="subject-totals" variant="caption" style={{ color: ink.soft }}>{`${total.chapters} chapters · ${total.cards} Wit Cards · ${total.seen} seen`}</T>
           <WaterBar testID="subject-progress" value={total.cards ? total.seen / total.cards : 0} />
@@ -90,8 +112,8 @@ export default function SubjectPage() {
   );
 
   return (
-    <Page testID={`subject-${sid}`} title={name} head={sheet}>
-      {syl === undefined ? <Loading testID="subject-loading" /> : syl === null ? (
+    <Page testID={`subject-${sid}`} title={title} head={sheet}>
+      {choosing ? <GroupChooser onPick={(g) => router.push(`/subject/biology?group=${g}`)} /> : syl === undefined ? <Loading testID="subject-loading" /> : syl === null ? (
         <GlassError textTestID="subject-offline" text="Internet nahi mil raha. Net check karke dobara try karo." />
       ) : blocks.map((b) => {
         const rows = b.chapters.slice(0, Math.max(0, left));
@@ -115,6 +137,30 @@ export default function SubjectPage() {
 }
 
 const FIRST_ROWS = 6;
+
+/** Pocket L2: the Botany / Zoology step: two big square logo tiles side by side (the whole glass tile, the L1 fit). The
+ *  still placeholder (icon + name) shows until a logo is in, and stays offline. */
+function GroupChooser({ onPick }: { onPick: (g: "botany" | "zoology") => void }) {
+  const { colors } = useTheme();
+  return (
+    <View testID="biology-chooser" style={styles.chooser}>
+      {(["botany", "zoology"] as const).map((g) => (
+        <View key={g} style={styles.choice}>
+        <PressScale testID={`biology-choose-${g}`} accessibilityRole="button" accessibilityLabel={`${g === "botany" ? "Botany" : "Zoology"}. Open`}
+          onPress={() => onPick(g)}>
+          <GlassCard radius={22} style={styles.choiceCard}>
+            <SubjectArt testID={`biology-choose-${g}-art`} id={g} radius={22}
+              placeholder={<View style={[StyleSheet.absoluteFill, styles.choicePh]}>
+                <Icon name={g === "botany" ? "leaf" : "paw"} size={28} color={colors.iconMuted} />
+                <T variant="section">{g === "botany" ? "Botany" : "Zoology"}</T>
+              </View>} />
+          </GlassCard>
+        </PressScale>
+        </View>
+      ))}
+    </View>
+  );
+}
 
 // Phase 62-UI (REQ-1289..1291): the Important tab in glossy blood red. A soft light ray lies on the first diagonal
 // (top-left -> bottom-right) and swings on the tab's centre to the second (top-right -> bottom-left) and back, clipped to
@@ -239,6 +285,12 @@ const styles = StyleSheet.create({
   importantCaustic: { position: "absolute", left: 18, right: 18, bottom: 1, height: 2, borderRadius: 1, backgroundColor: "rgba(255,170,175,0.45)" },
   sheet: { marginHorizontal: 12, marginBottom: 16 },
   top: { flexDirection: "row", alignItems: "center", gap: 12 },
+  switch: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 5, marginTop: 6, minHeight: 28, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1 },
+  switchText: { fontSize: 12.5, lineHeight: 16 },
+  chooser: { flexDirection: "row", gap: 12, marginTop: 8 },
+  choice: { flex: 1 },
+  choiceCard: { aspectRatio: 1, overflow: "hidden" },
+  choicePh: { alignItems: "center", justifyContent: "center", gap: 8 },
   row: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 14 },
   groupRow: { marginTop: 8, justifyContent: "center" },
   groupDot: { position: "absolute", left: -11, width: 6, height: 6, borderRadius: 3 }, // in the margin: the label keeps its place

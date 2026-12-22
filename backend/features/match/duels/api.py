@@ -128,7 +128,11 @@ async def make_round(duel_id: str, ids: list, level: int):
     cap = cap_for(level)
     window = sorted(x["set_id"] for x in level_window(content, min(level, content_ceiling(content)), cap)["sets"]) if content else []
     key = ",".join(ids)
-    deck = rotate(window, cap, {}, duel_id, key, level, 0)
+    from features.match.conflicts import conflict_map
+    from features.match.rounds import spare_ids
+    spare = spare_ids(content, window, level) if content else []
+    cmap = await conflict_map(window + spare, get_db())  # phase 99 (W10): conflict pairs never share a round
+    deck = rotate(window, cap, {}, duel_id, key, level, 0, cmap, (), spare if cmap else ())
     cfg = make_round_config(_h(duel_id, key, level), level, ids[0], deck, 0, content_hash=extra["content_hash"],
                             chapter_ids=extra.get("chapter_ids"), excluded_set_ids=extra.get("excluded_set_ids"))
     return {"config": cfg, "config_hash": config_hash(cfg), "content_hashes": {c["chapter_id"]: c["content_hash"] for c in chs}}

@@ -1,68 +1,64 @@
-# Phase 99 (S1): Smooth and stable, ready for the Play Store
+# Phase 99 (Match W10): JEE content QA
 
-Version: phase-99. This is inserted ahead of W10 by owner priority (22 Dec 2026).
+Version: phase-99 (W10). Builds on phases 90–98. JEE Physics (29 chapters), Chemistry (21) and Maths (25) are live in production (release mr-5d1743ea1f21; 4,360 published sets). Product: [overview](../overview.md).
 
-Owner's words: "मेरे student को Play Store पे app एकदम butter smooth मिले। कहीं भी उसको थोड़ा भी lag या crash ना हो।" The product is in [overview](../overview.md).
+The earlier S1 draft in this folder moved to [phase102](../phase102/requirement.md).
 
 ## Goal
-Every screen of the Android app is smooth and never crashes or freezes. That includes Home, Wit Cards, Chapter Stories, Important, Rapid Fire, Rank, Colleges, Match, duels and group play.
+Every JEE Match tile a student sees is correct, belongs to its own formula/concept, and cannot fairly be matched to another anchor in the same round. The weakest chapters get enough good sets. We can see, without personal data, how real students are doing per level, so later calibration uses real play.
 
-This must hold on a low-end Android phone with a slow network. The backend must stay fast on the small production pod (0.25 vCPU, 1 GiB).
-
-The app must be ready for the Emergent Play Store build. Package: `com.witcards.app`. Name: "Wit Cards".
-
-## Decisions (CTO)
-- **Stability and speed come before new features.** W10–W12 content and polish come after S1.
-- **Target device:** a low-end Android phone (3 GB RAM, Helio G35 / Snapdragon 4xx class) on a 4G network with 150 ms RTT. A real-device check comes from the owner's APK and the Play internal testing track.
-  - In the pod, the measurements are proxies:
-    - the production web export under Chrome CPU throttling of 6×, on the Fast-4G network preset;
-    - JS-thread frame timing;
-    - backend load tests on a CPU-capped server (0.25 core, 1 GiB).
-- **Our own crash and error reporting, $0, with no third-party SDK.**
-  - Each route has an error boundary that shows "Something went wrong" with Retry instead of a white screen.
-  - Global handlers catch JS errors and unhandled promise rejections.
-  - Reports go to `POST /api/telemetry/client-error`, which is rate-limited, holds no personal data beyond the uid, and keeps a capped collection.
-  - The owner CLI is `python -m features.telemetry summary`.
-  - Backend 5xx errors and slow requests are logged with route and timing to a capped `app_slow_log`.
-- **The backend never blocks the event loop.** Every CPU-heavy or bulk step runs in a worker thread or is chunked; this is the lesson of the R1 outage. Unbounded aggregates get limits or caches.
-- **Never wait without end.** Every network call has a timeout (8 s by default) and a friendly retry. Spinners never run forever. Losing the network never crashes a screen.
-- **Smoothness comes from the UI thread.**
-  - Animations use Reanimated worklets: Match tiles, Rapid Fire card flips, Stories, ring transitions.
-  - Long lists are virtualised.
-  - Images use expo-image with correct sizes and caching.
-  - Heavy screens are lazy-loaded.
-  - Home does no work that isn't needed for the first paint.
-- **Nothing changes for students:** no behaviour, content or data change. It is the same app, faster and safer.
-- **Owner steps, not code:**
-  - the Google Play Developer account ($25 one-time);
-  - Publish → Publish to Play Store → Generate new build;
-  - the store listing;
-  - installing the APK on a real phone;
-  - optionally, a production resource tier upgrade (Grow: 0.5 vCPU / 2 GB) if Monitoring shows CPU or memory near 100%.
+## Decisions (CTO, 22 Dec 2026)
+- **Budget.** W10 may spend up to **$14.00** in total, funded from the Maths→Biology carry ($17.07). Biology keeps its own $50 plus the rest.
+  - Of that, the audit gets ≤ $9 and coverage repair ≤ $5.
+  - Hard guards are enforced by the existing spend ledger, and nothing goes beyond them.
+  - The 400 MB disk rule applies.
+- **Two-tier audit of every published JEE set.**
+  1. **$0 gates on all sets:**
+     - the current lint (notation, placeholder ellipsis, overbars, abbreviations, cramped labels);
+     - within-set near-duplicates;
+     - **cross-anchor ambiguity:** a fact whose wording fits another anchor of the same chapter better or equally well, by deterministic overlap of formula symbols and key terms;
+     - worked-example and question-sourced flags;
+     - open student reports from W9.
+  2. **The strong-model audit of every published set** uses the same Pro tier that verified Maths.
+     - It asks per set: (q0) is every tile a correct standard JEE/NCERT claim; (q2) does every fact belong under this anchor and not another anchor in the chapter's deck; (q4) could a well-prepared student reasonably merge it with a different anchor shown in the same round.
+     - Sets are batched to cut cost.
+     - **First a 150-set pilot** to measure cost per set and agreement with the $0 gates. Then scale subject by subject, inside the budget, prioritising sets with $0 flags, then L1–30 content, which is what most students see first.
+     - If the budget can't cover every set, the rest is queued for W12 with an exact count.
+- **Fixing.** A failed tile is rewritten from its source card through the grounded regate flow and must pass every gate. If it can't be, it is retired; a set below 2 facts retires as a whole.
+  - Snapshot before every change, list every change, and keep rollback ready. The source Wit Cards are never touched.
+  - Changes reach production through the Match release bundle on the next deploy.
+- **Coverage repair (≤ $5).** Raise the weakest chapters with the existing all-Pro factory, lowest first:
+  - Maths: Statistics 22%, Probability 29%, 3D geometry 30%, Inverse trig 32%, Sets 34%, Relations 36%;
+  - Physics: the chapters below 35% (e.g. EM Waves).
+  - Target ≥ 40% eligible-card coverage each. Stop when the bucket ends.
+- **Anonymous play stats from production.** Add `GET /api/match/v1/stats/levels`:
+  - Per exam, subject and level band (1–10, 11–20, …, 91–100): verified rounds, clear rate, median elapsed, timeouts per round, star mix.
+  - Only bands with ≥ 20 rounds are shown. No user ids, names or chapters at fine grain. Cached 10 min, read-only.
+  - It lets the CTO read real play without a production shell.
+  - **Calibration changes to rules wait for W12**, when there is enough data. W10 only builds the stats and takes a first read.
+- **No change to rules, scoring or engine.** The golden vectors stay identical.
+- **The weekly JEE content health report** goes to /app/memory/product/phase99/health.md: counts per subject of published, audited, fixed, retired and queued sets, coverage per chapter, and spend.
 
 ## Functional requirements
-- REQ-9901 [unwanted] If a screen throws an error, then the app shall show "Something went wrong" with a Retry button and keep the rest of the app usable.
-- REQ-9902 [event] When the app catches a JS error or an unhandled promise rejection, the system shall send a report of the screen, the error, the app version and the device class to the backend at most 10 times per session.
-- REQ-9903 [unwanted] If a network request has no answer within 8 s, then the screen shall show "Slow connection — Retry" instead of spinning.
-- REQ-9904 [unwanted] If the device goes offline, then the app shall show an offline banner, keep cached screens readable, and recover by itself when the connection returns.
-- REQ-9905 [always] The backend shall answer `/api/health` within 300 ms while any background job runs.
-- REQ-9906 [always] The backend shall log every request slower than 1 s, and every 5xx, to a capped slow log.
-- REQ-9907 [event] When the owner runs `python -m features.telemetry summary`, the system shall list the top client errors and the slow routes of the last 24 h.
-- REQ-9908 [always] Every animation in Match, Rapid Fire, Stories and Home shall run on the UI thread.
-- REQ-9909 [always] Every list longer than 30 items shall be virtualised.
-- REQ-9910 [always] The Android config shall be Play-ready: package com.witcards.app, versionCode set, only the permissions in use, adaptive icon, splash, and a privacy policy URL in the app.
-- REQ-9911 [always] Student data, content and every feature shall behave exactly as before S1.
+- REQ-9901 [always] The system shall run the $0 gates over every published JEE set and record each flag with its reason.
+- REQ-9902 [event] When a set is audited, the system shall record q0, q2 and q4 per tile, with the verdict and reason.
+- REQ-9903 [unwanted] If a tile fails q0, q2 or q4, then the system shall rewrite it from its source card, or retire it if no grounded rewrite passes every gate.
+- REQ-9904 [unwanted] If a set has fewer than 2 facts after fixes, then the system shall retire the whole set.
+- REQ-9905 [always] Every content change shall be snapshotted, listed with old and new text and the reason, and reversible.
+- REQ-9906 [unwanted] If the W10 spend would exceed $14.00, or a sub-bucket would exceed its limit, then the system shall stop paid work and queue the rest.
+- REQ-9907 [event] When coverage repair runs for a chapter, the system shall publish only sets that pass every gate and the strong audit.
+- REQ-9908 [event] When `GET /api/match/v1/stats/levels?exam=JEE` is called, the system shall return per-band aggregates for bands with at least 20 verified rounds.
+- REQ-9909 [unwanted] If a band has fewer than 20 rounds, then the system shall omit it.
+- REQ-9910 [always] The stats shall contain no user ids, names or per-student data.
+- REQ-9911 [always] Rules, scoring, the engine and the golden vectors shall stay unchanged.
+- REQ-9912 [event] When W10 finishes, the system shall have a new Match release bundle ready, so production gets the fixes on the next deploy.
 
 ## Quality
 ```
-Q-9901 Tag: Crash.WhiteScreen   Scale: screens that white-screen on an injected error   Meter: dev fault-injection on every route              Must: 0      Plan: 0
-Q-9902 Tag: API.Speed           Scale: p95 ms of the top 30 student routes             Meter: locust, 100 virtual students, 0.25-CPU server   Must: ≤ 600  Plan: ≤ 300
-Q-9903 Tag: API.Errors          Scale: % non-2xx/4xx-expected under that load          Meter: same                                            Must: 0      Plan: 0
-Q-9904 Tag: Loop.Lag            Scale: max event-loop lag ms under load + content load Meter: probe coroutine                                 Must: ≤ 250  Plan: ≤ 100
-Q-9905 Tag: Start.Speed         Scale: s to interactive Home, cold                     Meter: web prod export, 6× CPU, Fast 4G (proxy)        Must: ≤ 5    Plan: ≤ 3
-Q-9906 Tag: Frames.Match        Scale: dropped frames per 30 Match swipes              Meter: web prod export, 4× CPU (proxy)                 Must: ≤ 4    Plan: ≤ 2
-Q-9907 Tag: Frames.Scroll       Scale: blank-cell flashes over 100 ms while flinging long lists   Meter: same proxy                            Must: 0      Plan: 0
-Q-9908 Tag: Memory.Soak         Scale: JS heap growth over a 20-min mixed soak         Meter: Chrome heap snapshots                           Must: ≤ 25%  Plan: ≤ 10%
-Q-9909 Tag: Net.NoHang          Scale: screens that spin > 8 s on a stalled request    Meter: network stall injection on every route          Must: 0      Plan: 0
-Q-9910 Tag: Device.Real         Scale: owner checklist items passed on a real phone (APK)   Meter: owner                                      Must: all    Plan: all
+Q-9901 Tag: Content.Correct     Scale: % tiles a blind second Pro check marks wrong, on a 200-tile sample after fixes   Meter: tester sample   Must: ≤ 1%   Plan: ≤ 0.5%
+Q-9902 Tag: Content.Fair        Scale: % sets with a fact a second check can fairly merge into another anchor of the same deck   Meter: same     Must: ≤ 2%   Plan: ≤ 1%
+Q-9903 Tag: Audit.Reach         Scale: % published JEE sets audited by the strong model   Meter: health.md     Must: ≥ 70%   Plan: 100%
+Q-9904 Tag: Coverage.Weak       Scale: eligible-card coverage of the repaired chapters    Meter: health.md     Must: ≥ 35%   Plan: ≥ 40%
+Q-9905 Tag: Spend               Scale: $ spent in W10                                     Meter: spend ledger  Must: ≤ 14.00   Plan: ≤ 12
+Q-9906 Tag: Privacy.Stats       Scale: personal fields in the stats responses             Meter: tester        Must: 0   Plan: 0
 ```

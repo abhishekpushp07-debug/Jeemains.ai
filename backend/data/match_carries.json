@@ -6,5 +6,29 @@
   "since": "2026-12-21T23:23:42-carry",
   "at": "2026-12-22T00:14:50.893410+00:00",
   "note": "root 21 Dec decision 2: Chemistry W4 done (canary + scale + $8 repair); the unspent match-jee-chem remainder (~$13.17) carries to match-jee-math; parent stays $190"
+ },
+ {
+  "from": "match-jee-math",
+  "to": "match-jee-w10-audit",
+  "amount": 11.0,
+  "since": "2026-12-22",
+  "at": "2026-12-22T15:30:00+05:30",
+  "note": "root 22 Dec (phase 99a): W10 JEE content QA, strong-model audit <= $9, from the Maths->Biology carry ($17.07); root 22 Dec: raised to $11.00 (correctness beats coverage)"
+ },
+ {
+  "from": "match-jee-math",
+  "to": "match-jee-w10-cov",
+  "amount": 3.0,
+  "since": "2026-12-22",
+  "at": "2026-12-22T15:30:00+05:30",
+  "note": "root 22 Dec (phase 99a): W10 JEE coverage repair <= $5, from the Maths->Biology carry ($17.07); Biology keeps $50 + the rest ($3.07) and the $2.00 Maths repair reserve stays; root 22 Dec: cut to $3.00"
+ },
+ {
+  "from": "match-jee-w10-cov",
+  "to": "match-jee-w10-audit",
+  "amount": 3.0,
+  "since": "2026-12-22",
+  "at": "2026-12-22T21:00:00+05:30",
+  "note": "root 22 Dec (99c review): correctness before coverage - the W10 coverage $3.00 moves into the audit (flagged sets, then unflagged L1-30); 99d coverage repair deferred to W12; W10 total stays $14.00"
  }
 ]

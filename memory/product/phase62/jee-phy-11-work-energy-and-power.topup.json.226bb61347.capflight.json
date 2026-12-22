@@ -1,0 +1,219 @@
+{
+"specs": {
+"Elastic 1D special cases: equal masses exchange velocities; if m2 >> m1, m1 rebounds.": {
+"family": "collision",
+"before": [
+{
+"label": "m",
+"v": "5 m/s",
+"dir": "right",
+"size": 1
+},
+{
+"label": "m",
+"v": "0",
+"dir": "right",
+"size": 1
+}
+],
+"after": [
+{
+"label": "m",
+"v": "0",
+"dir": "right",
+"size": 1
+},
+{
+"label": "m",
+"v": "5 m/s",
+"dir": "right",
+"size": 1
+}
+],
+"stuck": false,
+"caption": "Equal masses exchange velocities in elastic 1D collision"
+},
+"A head-on collision occurs if initial and final velocities lie on one straight line.": {
+"family": "collision",
+"before": [
+{
+"label": "m₁",
+"v": "u₁",
+"dir": "right",
+"size": 1
+},
+{
+"label": "m₂",
+"v": "u₂",
+"dir": "right",
+"size": 1
+}
+],
+"after": [
+{
+"label": "m₁",
+"v": "v₁",
+"dir": "right",
+"size": 1
+},
+{
+"label": "m₂",
+"v": "v₂",
+"dir": "right",
+"size": 1
+}
+],
+"stuck": false,
+"caption": "Head-on collision: velocities lie on one straight line"
+},
+"2D x-momentum equation: m1v1i = m1v1f cos θ1 + m2v2f cos θ2.": {
+"family": "collision2d",
+"theta1": 30,
+"theta2": 60,
+"caption": "2D collision: x-momentum m1v1i = m1v1f cosθ1 + m2v2f cosθ2"
+},
+"In two-dimensional collisions, the four unknowns are v1f, v2f, θ1, and θ2.": {
+"family": "collision2d",
+"theta1": 37,
+"theta2": 53,
+"caption": "2D collision unknowns: v1f, v2f, θ1, and θ2"
+},
+"Potential energy for a pendulum bob is taken as zero at its lowest point A.": {
+"family": "vcircle",
+"v_top": "v_C",
+"v_bottom": "v_A",
+"caption": "Vertical circle: PE=0 at the lowest point A"
+},
+"The ratio of kinetic energies KB/KC at points B and C is 3:1.": {
+"family": "vcircle",
+"v_top": "v_C",
+"v_bottom": "v_A",
+"caption": "Kinetic energy ratio KB/KC = 3:1 at points B and C"
+},
+"Total mechanical energy E of the swinging bob system is (5/2)mgL.": {
+"family": "vcircle",
+"v_top": "√(gL)",
+"v_bottom": "√(5gL)",
+"caption": "Total mechanical energy E = (5/2)mgL for critical speed"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 8,
+"code_ok": 8,
+"judged_ok": 7,
+"ideas": 56,
+"template_coverage_after": 0.125
+},
+"why": {
+"The speed of the bob at horizontal position B is given by sqrt(3gL).": "Speed at horizontal position B should be sqrt(3gL), not sqrt(5gL)."
+},
+"figplan": {
+"Wave propagating in the +x direction: y (x,t) = a sin (kx – ωt)": "wave",
+"In the wave equation, ω represents the wave's angular frequency": "concept",
+"Angular frequency is defined by the formula: ω = 2πν": "concept",
+"The wavelength k associated with the wave is defined as k = 2π/λ": "concept",
+"Equation for a z-polarised wave: z (x,t) = a sin (kx – ωt)": "wave",
+"Polaroids are used in sunglasses, windowpanes, photographic cameras, and 3D movie cameras": "photo:polaroid sunglasses",
+"String displacement curves at t = 0 and t = Δt during propagation": "concept",
+"The time variation of string displacement at a fixed point x = 0": "concept",
+"At x = Δx, the time variation of displacement is slightly displaced to the right": "graph",
+"Viewing linearly polarised light through a rotating second polaroid: two maxima and minima per 2π": "polar",
+"In the razor blade experiment, the bulb filament acts as the first slit S": "photo:razor blade slit",
+"Nodal line N represents points of no displacement in the wave pattern": "wave",
+"Antinodal line A represents points of maximum displacement in the wave pattern": "wave",
+"Intensity in the photon picture: number of photons crossing unit area per unit time": "concept",
+"Time-averaged intensity is observed when maxima and minima positions vary rapidly with time": "graph",
+"Phet simulation URL for Ripple Tank: http://phet.colorado.edu/en/simulation/legacy/wave-interference": "photo:ripple tank",
+"PP' represents the physical surface separating two different media (medium 1 and 2)": "refraction",
+"Ratio of speeds equals ratio of wavelengths during refraction: v1 / v2 = λ1 / λ2": "concept",
+"Huygens discovered Saturn’s rings' geometry and designed improved clocks and telescopes": "photo:Saturn's rings",
+"At the critical angle of incidence i = ic, the refraction angle r is 90°": "refraction",
+"In a concave mirror, incident plane waves reflect as spherical waves converging to point F": "concept",
+"Total time taken from object point to image point is equal along any ray": "concept",
+"The time of travel is the same measured along any ray path between wavefronts": "concept",
+"Isaac Newton further developed the corpuscular model of light in his book OPTICKS": "photo:Newton's Opticks",
+"Newton's authority and wave-medium requirements hindered early acceptance of the wave theory": "concept",
+"The wavelength of yellow light is approximately 0.6 micrometers (µm)": "concept",
+"Geometrical optics neglects the finiteness of wavelength completely": "concept",
+"A ray is the energy propagation path in the limit of zero wavelength": "optics",
+"Maxwell introduced the electromagnetic theory of light to explain vacuum propagation": "concept",
+"Maxwell predicted EM waves using wave equations derived from laws of electricity and magnetism": "concept",
+"Varying electric fields produce varying magnetic fields, and vice versa, in space and time": "concept",
+"Maxwell predicted the existence of electromagnetic waves around 1855": "concept",
+"Heinrich Hertz produced radio waves in the laboratory around 1890": "photo:Hertz experiment",
+"J.C. Bose and G. Marconi developed practical applications for Hertzian waves": "photo:early radio transmitter",
+"F1F2 represents a portion of the spherical wavefront at initial time t=0": "huygens",
+"The envelope G1G2 is the forward moving wavefront formed by secondary wavelets": "huygens",
+"The backwave D1D2 predicted by basic Huygens construction does not physically exist": "huygens",
+"The new wavefront G1G2 remains spherical with point O as its centre": "huygens",
+"A shortcoming of the initial Huygens model is the prediction of backwave D1D2": "huygens",
+"Huygens argued secondary wavelet amplitude is maximum in the forward direction": "concept",
+"Huygens argued secondary wavelet amplitude is zero in the backward direction": "concept",
+"Huygens used an adhoc assumption about amplitude to explain the missing backwave": "concept",
+"Absence of the backwave is justified by rigorous wave theory, not adhoc assumptions": "concept",
+"Huygens principle determines the shape of a plane wavefront propagating through a medium": "huygens",
+"G1G2 represents the advanced position of a spherical wavefront after time t": "huygens",
+"D1D2 represents the backwave predicted by the initial geometrical model": "huygens",
+"Billiards is a classic game that involves the phenomena of collisions between spheres.": "photo:billiards table",
+"Marbles is a common game involving the physical principles of collisions.": "photo:glass marbles",
+"Carrom is a game involving collisions between a striker and wooden coins.": "photo:carrom board",
+"Elastic 1D special cases: equal masses exchange velocities; if m2 >> m1, m1 rebounds.": "collision",
+"In reactors, neutrons must slow from 10^7 to 10^3 m/s for uranium fission.": "concept",
+"Moderators like heavy water or graphite are light nuclei used to slow down neutrons.": "photo:nuclear reactor core",
+"In elastic collisions with deuterium (m2 = 2m1), ~90% of neutron energy is transferred.": "concept",
+"For carbon, a neutron's fractional kinetic energy loss (f1) is 71.6% per collision.": "concept",
+"A head-on collision occurs if initial and final velocities lie on one straight line.": "collision",
+"2D x-momentum equation: m1v1i = m1v1f cos θ1 + m2v2f cos θ2.": "collision2d",
+"In two-dimensional collisions, the four unknowns are v1f, v2f, θ1, and θ2.": "collision2d",
+"If scattering angles θ1 = θ2 = 0, 2D equations reduce to 1D forms.": "concept",
+"To solve 2D collision problems, at least one of the four unknowns must be known.": "concept",
+"Scattering angle θ1 is determined by moving a detector angularly from the x-axis.": "photo:angular detector setup",
+"In Example 5.12 billiards problem, m1 represents the cue ball and m2 the target.": "photo:billiards cue ball",
+"In Example 5.12, if target angle θ2 is 37°, cue angle θ1 is 53°.": "collision2d",
+"Marbles, carrom, and billiards involve contact collisions where bodies must physically touch.": "photo:colliding marbles",
+"A comet approaching the sun is an example of scattering involving action at a distance.": "concept",
+"Alpha particle scattering near a nucleus is an example of action at a distance.": "concept",
+"A spring is considered soft if its spring constant k is small.": "concept",
+"The spring force relates to potential energy via the derivative Fs = -dV/dx.": "concept",
+"The ratio k/m of spring constant to mass has dimensions [T^-2].": "concept",
+"Ex 5.8: 1000 kg car at 18 km/h hits a 5.25x10^3 N/m spring.": "concept",
+"Conversion factor: 36 km/h is equivalent to 10 m/s for physics calculations.": "concept",
+"Ex 5.8: Maximum compression xm of the spring without friction is calculated as 2.00 m.": "concept",
+"The zero point of potential energy is arbitrary and set for convenience.": "concept",
+"For universal gravitation, the potential energy zero is best defined at an infinite distance.": "concept",
+"Ex 5.9: With friction coefficient μ = 0.5, maximum car compression xm is 1.35 m.": "concept",
+"Forces on the car include normal force N, gravity mg, spring kx, and friction f.": "concept",
+"By the Work-Energy theorem, the relation is expressed as (Fc + Fnc) Δx = ΔK.": "concept",
+"The change in mechanical energy is given by Δ(K + V) = Fnc Δx.": "concept",
+"Over any path, the mechanical energy change assumes the form Ef − Ei = Wnc.": "concept",
+"Wnc represents the total work done by all non-conservative forces over a path.": "concept",
+"Example 5.10: An elevator and passengers have a maximum rated load of 1800 kg.": "photo:elevator",
+"The elevator in Example 5.10 ascends at a constant speed of 2 m/s.": "concept",
+"A frictional force of 4000 N opposes the upward motion of the elevator.": "concept",
+"The total downward force F on the motor is calculated as mg + Ff.": "concept",
+"Downward force calculation: F = (1800 × 10) + 4000 = 22000 N.": "concept",
+"Minimum power delivered by the elevator motor is 22000 × 2 = 44000 W.": "concept",
+"The calculated minimum power for the elevator motor corresponds to 59 hp.": "photo:elevator motor",
+"3D generalization of conservative forces requires vector derivatives, beyond the NCERT scope.": "concept",
+"Potential energy for a pendulum bob is taken as zero at its lowest point A.": "vcircle",
+"The speed of the bob at horizontal position B is given by sqrt(3gL).": "concept",
+"The ratio of kinetic energies KB/KC at points B and C is 3:1.": "vcircle",
+"Total mechanical energy E of the swinging bob system is (5/2)mgL.": "vcircle",
+"If cut at point C, the bob executes projectile motion with horizontal projection.": "concept",
+"A constant force is treated as a special case of spatially dependent force F(x).": "concept",
+"Releasing a stretched bow-string converts potential energy to high-speed arrow kinetic energy.": "photo:stretched bow",
+"Fault lines are discontinuities and dislocations found within the earth's crust.": "photo:tectonic fault",
+"Crustal fault lines behave physically like giant compressed springs.": "concept",
+"Large amounts of potential energy are stored within fault lines in the earth's crust.": "concept",
+"Earthquakes occur when stored potential energy is released as fault lines readjust.": "photo:earthquake damage",
+"In gravitational potential energy derivations, the upward direction is defined as positive.": "concept",
+"Before impact, a ball released from height h has speed v = sqrt(2gh).": "concept",
+"Mass m on a smooth inclined plane of height h reaches speed sqrt(2gh) at bottom.": "concept",
+"Bottom speed on a smooth incline is independent of the angle of inclination.": "concept",
+"Work-energy theorem for variable force is derived by limiting motion to one dimension.": "concept",
+"The rate relation dK/dt = Fv is mathematically equivalent to dK = F dx.": "concept",
+"Example 5.6: A 1 kg block moves horizontally across a surface.": "concept",
+"Example 5.6: The initial speed vi of the block is 2 m/s.": "concept"
+}
+}

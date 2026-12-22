@@ -16,6 +16,8 @@ import { useNote } from "@/src/note/Note";
 import { StoryRing } from "@/src/objects/StoryRing";
 import { fonts, radius, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { BubbleFace } from "@/src/witcards/SubjectArt";
+import type { BubbleId } from "@/src/witcards/subjectArt";
 import { ResumePrompt } from "./ResumePrompt";
 
 export const RESTING_NOTE = "Match is resting — try again soon";
@@ -54,7 +56,8 @@ export function MatchPortals({ portal, col, ring, running, lead, n }: { portal: 
             onPress={tap} style={[styles.item, { width: col }]}>
             <View testID={`match-portal-${s.id}-${state}`}>
               <StoryRing size={ring} running={running} seen={soon || resting} colorsOf={s.band} face={FACE} slot={{ i: k + lead, n }}>
-                <Icon name={s.icon} size={21} strokeWidth={2.3} color={soon || resting ? "#7C8F94" : s.ink} />
+                {/* Pocket L2: the face is the owner's water bubble; the icon is its still placeholder (and offline) */}
+                <BubbleFace testID={`match-portal-${s.id}-bubble`} id={s.id as BubbleId /* SUBJECTS are JEE's three */} placeholder={<Icon name={s.icon} size={21} strokeWidth={2.3} color={soon || resting ? "#7C8F94" : s.ink} />} />
               </StoryRing>
               <View pointerEvents="none" style={[styles.gloss, { left: ring * 0.11, top: ring * 0.11, width: ring * 0.78, height: ring * 0.39, borderTopLeftRadius: ring, borderTopRightRadius: ring }]}>
                 <LinearGradient colors={GLOSS} style={StyleSheet.absoluteFill} />

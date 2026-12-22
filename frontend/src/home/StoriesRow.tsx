@@ -20,8 +20,13 @@ import { hasContent, isDone, useStoriesHome, useStoriesTick } from "@/src/storie
 import { usePortal } from "@/src/match/state/portal";
 import { MatchPortals } from "@/src/match/ui/portal/PortalRings";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
+import { BubbleFace, useAfterFirstPaint } from "@/src/witcards/SubjectArt";
+import type { BubbleId } from "@/src/witcards/subjectArt";
 
 const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
+// Pocket L2: the subject rings (both exams) wear the owner's water-bubble faces
+const LATER: { id: BubbleId; name: string; icon: IconName }[] = [{ id: "english", name: "English", icon: "book" }, { id: "lr", name: "LR", icon: "concept" }];
+const BUBBLE: Record<StorySubject, BubbleId> = { Physics: "physics", Chemistry: "chemistry", Maths: "maths", Botany: "botany", Zoology: "zoology" };
 
 /** `bleed` is the screen's side padding: the row scrolls edge to edge while its first ring lines up with the page. */
 export function StoriesRow({ stories, width, bleed, dream = false }: { stories: StoryItem[]; width: number; bleed: number; dream?: boolean }) {
@@ -33,8 +38,14 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   const col = width / 4; // the approved ring size; the fifth ring peeks in from the right
   const ring = Math.min(70, Math.floor(col - 10));
   const portal = usePortal("JEE"); // Phase 95: while the server switch is on for JEE, JEE's subject rings are Match portals
-  const portals = (usePrefs().exam ?? "JEE") === "JEE" && portal.state !== "off";
-  const n = (portals ? 3 : stories.length) + (dream ? 1 : 0), lead = dream ? 1 : 0; // the shine visits the rings in turn
+  const jee = (usePrefs().exam ?? "JEE") === "JEE";
+  const portals = jee && portal.state !== "off";
+  // L2: JEE's English and LR rings close the row ("Soon" until they have stories). They sit off screen at the row's end,
+  // so they mount just after Home's first paint (the shine's ring count includes them from the start).
+  const after = useAfterFirstPaint();
+  const later = jee ? LATER : [];
+  const subj = portals ? 3 : stories.length;
+  const n = subj + later.length + (dream ? 1 : 0), lead = dream ? 1 : 0; // the shine visits the rings in turn
   return (
     <ScrollView
       testID="home-stories-row"
@@ -57,7 +68,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
         >
           <View testID={live ? `story-ring-${s.id}-${done ? "seen" : "new"}` : undefined}>
             <StoryRing size={ring} running={running} seen={done} pearl={storyRing.tint[s.subject]} slot={{ i: k + lead, n }}>
-              <RingFace item={s} />
+              <BubbleFace testID={`story-ring-${s.id}-bubble`} id={BUBBLE[s.subject]} placeholder={<RingFace item={s} />} />
             </StoryRing>
             <RingGloss size={ring} />
             {live ? null : <SoonTag />}
@@ -66,6 +77,19 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
         </PressScale>
         );
       })}
+      {after && later.map((l, j) => (
+        <PressScale key={l.id} testID={`story-ring-${l.id}`} accessibilityRole="button" accessibilityLabel={`${l.name}. ${STORIES_SOON_NOTE}`}
+          onPress={() => { tapFeedback(); note(STORIES_SOON_NOTE); }} style={[styles.item, { width: col }]}>
+          <View>
+            <StoryRing size={ring} running={running} pearl={storyRing.tint.Dream} slot={{ i: lead + subj + j, n }}>
+              <BubbleFace testID={`story-ring-${l.id}-bubble`} id={l.id} placeholder={<View style={styles.face}><Icon name={l.icon} size={19} strokeWidth={2.2} color={scheme === "light" ? storyRing.iconLight.Dream : storyRing.icon.Dream} /></View>} />
+            </StoryRing>
+            <RingGloss size={ring} />
+            <SoonTag />
+          </View>
+          <T testID={`story-label-${l.id}`} variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{`${l.name}\nSoon`}</T>
+        </PressScale>
+      ))}
     </ScrollView>
   );
 }
@@ -76,6 +100,7 @@ function DreamRing({ col, ring, running, slot }: { col: number; ring: number; ru
   const light = useTheme().scheme === "light";
   const c = dream.college;
   const inner = ring - 6;
+  const plus = <View style={styles.face}><Icon name="plus" size={20} strokeWidth={2.2} color={light ? storyRing.iconLight.Dream : storyRing.icon.Dream} /></View>;
   return (
     <PressScale
       testID="story-ring-dream"
@@ -86,7 +111,7 @@ function DreamRing({ col, ring, running, slot }: { col: number; ring: number; ru
     >
       <StoryRing size={ring} running={running} pearl={storyRing.tint.Dream} slot={slot}>
         {c ? <Photo pic={c.hero} style={{ width: inner, height: inner, borderRadius: inner / 2 }} testID="story-ring-dream-photo" />
-          : <View style={styles.face}><Icon name="plus" size={20} strokeWidth={2.2} color={light ? storyRing.iconLight.Dream : storyRing.icon.Dream} /></View>}
+          : <BubbleFace testID="story-ring-dream-bubble" id="college" placeholder={plus} />}
       </StoryRing>
       <T testID="story-label-dream" variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{c ? `Mera Dream\n${c.short}` : "+ Dream\nCollege"}</T>
     </PressScale>

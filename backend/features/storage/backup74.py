@@ -144,11 +144,10 @@ def tick(now: datetime | None = None, run=export) -> str:
         return "waiting"
     try:  # the lock: one worker per run, even with several backend workers
         mdb()["job_locks"].insert_one({"_id": jid, "at": time.time()})
-    except DuplicateKeyError:
-        lk = mdb()["job_locks"].find_one({"_id": jid}) or {}
-        if time.time() - lk.get("at", 0) < 3 * 3600:
+    except DuplicateKeyError:  # a released row (released_at set) or a stale lock (crashed worker) is free; taken atomically
+        free = {"_id": jid, "$or": [{"released_at": {"$exists": True}}, {"at": {"$lt": time.time() - 3 * 3600}}]}
+        if not mdb()["job_locks"].update_one(free, {"$set": {"at": time.time()}, "$unset": {"released_at": ""}}).modified_count:
             return "locked"
-        mdb()["job_locks"].update_one({"_id": jid}, {"$set": {"at": time.time()}})  # a stale lock (crashed worker)
     tries = job.get("tries", 0) + 1
     J.update_one({"_id": jid}, {"$set": {"tries": tries, "last_try": now.timestamp(), "state": "running"}}, upsert=True)
     try:
@@ -166,7 +165,7 @@ def tick(now: datetime | None = None, run=export) -> str:
             _alert(f"LANE-ALERT backup: Backup failed ({env} {date}) after 3 tries: {type(e).__name__}")
         return state
     finally:
-        mdb()["job_locks"].delete_one({"_id": jid})
+        mdb()["job_locks"].update_one({"_id": jid}, {"$set": {"released_at": time.time()}})  # released, never deleted
 
 
 def start_loop() -> None:

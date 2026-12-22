@@ -29,6 +29,7 @@ from bson import json_util
 from pymongo import ReplaceOne, UpdateOne
 
 from features.colleges import mode
+from features.match.conflicts import CONFLICTS
 from features.match.store import CHAPTERS, PACKS, SETS
 
 DIR = Path(__file__).resolve().parents[2] / "data" / "match_release"
@@ -65,9 +66,10 @@ def export(db) -> dict:
     ids, hashes = [c["chapter_id"] for c in chs], sorted({c["content_hash"] for c in chs if c.get("content_hash")})
     packs = sorted(db[PACKS].find({"content_hash": {"$in": hashes}}, {"_id": 0}), key=lambda d: d["content_hash"])
     sets = sorted(db[SETS].find({"chapter_id": {"$in": ids}}, {"_id": 0}), key=lambda d: d["set_id"])
+    conf = sorted(db[CONFLICTS].find({"chapter_id": {"$in": ids}}, {"_id": 0}), key=lambda d: d["pair_id"])  # phase 99: conflict pairs are content
     assert len(packs) == len(hashes), "a chapter names a pack that is missing"
     files = {}
-    for name, docs, key in (("chapters", chs, "chapter_id"), ("packs", packs, "content_hash"), ("sets", sets, "set_id")):
+    for name, docs, key in (("chapters", chs, "chapter_id"), ("packs", packs, "content_hash"), ("sets", sets, "set_id"), ("conflicts", conf, "pair_id")):
         files[name] = {"file": f"{name}.jsonl.gz", "key": key, "count": len(docs), "sha256": _write(DIR / f"{name}.jsonl.gz", [_line(d) for d in docs])}
     subjects: dict = {}
     for c in chs:
@@ -136,7 +138,11 @@ def load(db) -> dict:
             state["progress"] = {"packs_inserted": n}
     out["packs_inserted"] = n
     have_packs = set(db[PACKS].distinct("content_hash"))
-    for name, key, col in (("sets", "set_id", SETS), ("chapters", "chapter_id", CHAPTERS)):
+    db[CONFLICTS].create_index("pair_id", unique=True)
+    db[CONFLICTS].create_index([("a", 1), ("b", 1), ("active", 1)])
+    for name, key, col in (("sets", "set_id", SETS), ("conflicts", "pair_id", CONFLICTS), ("chapters", "chapter_id", CHAPTERS)):
+        if name not in man["files"]:
+            continue  # a release from before phase 99 has no conflicts file
         led_c, ops, new, done = shas.get(name, {}), [], {}, 0
         for sha, d in _docs(name, man["files"][name]):
             if name == "chapters" and d.get("content_hash") not in have_packs:

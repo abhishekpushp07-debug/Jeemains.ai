@@ -1,0 +1,208 @@
+{
+"specs": {
+"Wave propagating in the +x direction: y (x,t) = a sin (kx – ωt)": {
+"family": "wave",
+"kind": "sine",
+"cycles": 2,
+"phase": 0,
+"travel": "right",
+"caption": "Traveling wave y(x,t) = a sin(kx - ωt)"
+},
+"Equation for a z-polarised wave: z (x,t) = a sin (kx – ωt)": {
+"family": "wave",
+"kind": "sine",
+"cycles": 2,
+"phase": 0,
+"travel": "right",
+"caption": "z-polarised wave z(x,t) = a sin(kx - ωt)"
+},
+"At x = Δx, the time variation of displacement is slightly displaced to the right": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "y (m)",
+"min": -1.5,
+"max": 1.5
+},
+"curves": [
+{
+"fn": "sin(2*pi*x - 0.628)",
+"label": "y(Δx,t)"
+}
+],
+"caption": "String displacement at fixed point x = Δx"
+},
+"Viewing linearly polarised light through a rotating second polaroid: two maxima and minima per 2π": {
+"family": "polar",
+"theta": 60,
+"I0": 1,
+"caption": "Linearly polarised light through an analyser at θ = 60°"
+},
+"Nodal line N represents points of no displacement in the wave pattern": {
+"family": "wave",
+"kind": "standing",
+"cycles": 2,
+"harmonic": 2,
+"caption": "Nodal points N in a standing wave pattern"
+},
+"Time-averaged intensity is observed when maxima and minima positions vary rapidly with time": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "I",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "1",
+"label": "I_avg"
+}
+],
+"caption": "Time-averaged intensity for rapid oscillations"
+},
+"PP' represents the physical surface separating two different media (medium 1 and 2)": {
+"family": "refraction",
+"kind": "snell",
+"n1": 1.0,
+"n2": 1.5,
+"i": 45,
+"caption": "Surface PP' separating medium 1 and 2"
+},
+"A ray is the energy propagation path in the limit of zero wavelength": {
+"family": "optics",
+"element": "prism",
+"i": 45,
+"n": 1.5,
+"caption": "Ray path through a prism as energy propagation path"
+},
+"F1F2 represents a portion of the spherical wavefront at initial time t=0": {
+"family": "huygens",
+"kind": "spherical",
+"n1": 1,
+"n2": 1,
+"i": 0,
+"lambda_nm": 600,
+"caption": "Spherical wavefront portion F1F2 at t=0"
+},
+"The envelope G1G2 is the forward moving wavefront formed by secondary wavelets": {
+"family": "huygens",
+"kind": "spherical",
+"n1": 1,
+"n2": 1,
+"i": 0,
+"lambda_nm": 600,
+"caption": "Forward moving envelope G1G2 of secondary wavelets"
+},
+"The backwave D1D2 predicted by basic Huygens construction does not physically exist": {
+"family": "huygens",
+"kind": "spherical",
+"n1": 1,
+"n2": 1,
+"i": 0,
+"lambda_nm": 600,
+"caption": "Basic construction showing predicted backwave D1D2"
+},
+"The new wavefront G1G2 remains spherical with point O as its centre": {
+"family": "huygens",
+"kind": "spherical",
+"n1": 1,
+"n2": 1,
+"i": 0,
+"lambda_nm": 600,
+"caption": "Spherical wavefront G1G2 with centre O"
+},
+"A shortcoming of the initial Huygens model is the prediction of backwave D1D2": {
+"family": "huygens",
+"kind": "spherical",
+"n1": 1,
+"n2": 1,
+"i": 0,
+"lambda_nm": 600,
+"caption": "Huygens construction and the backwave shortcoming"
+},
+"Huygens principle determines the shape of a plane wavefront propagating through a medium": {
+"family": "huygens",
+"kind": "plane",
+"n1": 1,
+"n2": 1,
+"i": 0,
+"lambda_nm": 500,
+"caption": "Huygens principle for a propagating plane wavefront"
+},
+"G1G2 represents the advanced position of a spherical wavefront after time t": {
+"family": "huygens",
+"kind": "spherical",
+"n1": 1,
+"n2": 1,
+"i": 0,
+"lambda_nm": 600,
+"caption": "Advanced position of spherical wavefront after time t"
+}
+},
+"report": {
+"template_planned": 20,
+"spec_written": 19,
+"code_ok": 15,
+"judged_ok": 15,
+"ideas": 41,
+"template_coverage_after": 0.366
+},
+"why": {},
+"figplan": {
+"Wave propagating in the +x direction: y (x,t) = a sin (kx – ωt)": "wave",
+"In the wave equation, ω represents the wave's angular frequency": "concept",
+"Angular frequency is defined by the formula: ω = 2πν": "concept",
+"The wavelength k associated with the wave is defined as k = 2π/λ": "concept",
+"Equation for a z-polarised wave: z (x,t) = a sin (kx – ωt)": "wave",
+"Polaroids are used in sunglasses, windowpanes, photographic cameras, and 3D movie cameras": "photo:polaroid sunglasses",
+"String displacement curves at t = 0 and t = Δt during propagation": "concept",
+"The time variation of string displacement at a fixed point x = 0": "concept",
+"At x = Δx, the time variation of displacement is slightly displaced to the right": "graph",
+"Viewing linearly polarised light through a rotating second polaroid: two maxima and minima per 2π": "polar",
+"In the razor blade experiment, the bulb filament acts as the first slit S": "photo:razor blade slit",
+"Nodal line N represents points of no displacement in the wave pattern": "wave",
+"Antinodal line A represents points of maximum displacement in the wave pattern": "wave",
+"Intensity in the photon picture: number of photons crossing unit area per unit time": "concept",
+"Time-averaged intensity is observed when maxima and minima positions vary rapidly with time": "graph",
+"Phet simulation URL for Ripple Tank: http://phet.colorado.edu/en/simulation/legacy/wave-interference": "photo:ripple tank",
+"PP' represents the physical surface separating two different media (medium 1 and 2)": "refraction",
+"Ratio of speeds equals ratio of wavelengths during refraction: v1 / v2 = λ1 / λ2": "concept",
+"Huygens discovered Saturn’s rings' geometry and designed improved clocks and telescopes": "photo:Saturn's rings",
+"At the critical angle of incidence i = ic, the refraction angle r is 90°": "refraction",
+"In a concave mirror, incident plane waves reflect as spherical waves converging to point F": "concept",
+"Total time taken from object point to image point is equal along any ray": "concept",
+"The time of travel is the same measured along any ray path between wavefronts": "concept",
+"Isaac Newton further developed the corpuscular model of light in his book OPTICKS": "photo:Newton's Opticks",
+"Newton's authority and wave-medium requirements hindered early acceptance of the wave theory": "concept",
+"The wavelength of yellow light is approximately 0.6 micrometers (µm)": "concept",
+"Geometrical optics neglects the finiteness of wavelength completely": "concept",
+"A ray is the energy propagation path in the limit of zero wavelength": "optics",
+"Maxwell introduced the electromagnetic theory of light to explain vacuum propagation": "concept",
+"Maxwell predicted EM waves using wave equations derived from laws of electricity and magnetism": "concept",
+"Varying electric fields produce varying magnetic fields, and vice versa, in space and time": "concept",
+"Maxwell predicted the existence of electromagnetic waves around 1855": "concept",
+"Heinrich Hertz produced radio waves in the laboratory around 1890": "photo:Hertz experiment",
+"J.C. Bose and G. Marconi developed practical applications for Hertzian waves": "photo:early radio transmitter",
+"F1F2 represents a portion of the spherical wavefront at initial time t=0": "huygens",
+"The envelope G1G2 is the forward moving wavefront formed by secondary wavelets": "huygens",
+"The backwave D1D2 predicted by basic Huygens construction does not physically exist": "huygens",
+"The new wavefront G1G2 remains spherical with point O as its centre": "huygens",
+"A shortcoming of the initial Huygens model is the prediction of backwave D1D2": "huygens",
+"Huygens argued secondary wavelet amplitude is maximum in the forward direction": "concept",
+"Huygens argued secondary wavelet amplitude is zero in the backward direction": "concept",
+"Huygens used an adhoc assumption about amplitude to explain the missing backwave": "concept",
+"Absence of the backwave is justified by rigorous wave theory, not adhoc assumptions": "concept",
+"Huygens principle determines the shape of a plane wavefront propagating through a medium": "huygens",
+"G1G2 represents the advanced position of a spherical wavefront after time t": "huygens",
+"D1D2 represents the backwave predicted by the initial geometrical model": "huygens"
+}
+}

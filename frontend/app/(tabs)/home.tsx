@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ExploreGrid } from "@/src/explore/ExploreGrid";
 import { Greeting } from "@/src/home/Greeting";
+import { HomeBackdrop } from "@/src/home/HomeBackdrop";
 import { HomeHeader } from "@/src/home/HomeHeader";
 import { FeatureCard } from "@/src/home/FeatureCard";
 import { useHomeConfig } from "@/src/home/homeConfig";
@@ -20,6 +21,7 @@ import { useTabContentPad } from "@/src/nav/tabSpace";
 import { GlassDial, GlassStack, GlassTarget } from "@/src/objects/GlassObjects";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { RANK_TOOLS, RankToolId } from "@/src/rank/rankTools";
+import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
 // Phase 36a: the Rank cards in coloured glass (layout and words unchanged).
@@ -30,10 +32,14 @@ const ART: Record<RankToolId, (size: number) => React.ReactNode> = {
   target: (s) => <GlassTarget size={s} />,
 };
 
+// a white veil in light mode only (the text over it is the theme's), so a literal; alpha found by l2_contrast (lowest ≥ 4.5)
+const WASH = { alignSelf: "flex-start", marginHorizontal: -10, paddingHorizontal: 10, paddingVertical: 2, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.22)" } as const;
+
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const { exam } = usePrefs();
+  const { scheme } = useTheme();
   const { animate } = useMotion();
   const { stories } = useHomeConfig();
   const router = useRouter();
@@ -49,11 +55,13 @@ export default function Home() {
 
   return (
     <Screen testID="home-screen">
+      <HomeBackdrop />
       <View style={{ paddingTop: insets.top + 6, paddingHorizontal: side }}>
         <HomeHeader compact={compact} />
       </View>
       <Animated.ScrollView testID="home-scroll" onScroll={onScroll} scrollEventThrottle={16} onLayout={(e) => { viewH.value = e.nativeEvent.layout.height; }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: side, paddingTop: compact ? 10 : 22, paddingBottom: pad }}>
-        <Animated.View entering={enter(0)}>
+        {/* L2: over the light droplet background the greeting gets the lightest local wash that keeps it at 4.5:1 */}
+        <Animated.View entering={enter(0)} testID="home-greeting-wash" style={scheme === "light" ? WASH : undefined}>
           <Greeting compact={compact} />
         </Animated.View>
         <Animated.View entering={enter(1)} style={{ marginTop: compact ? 18 : 28 }}>

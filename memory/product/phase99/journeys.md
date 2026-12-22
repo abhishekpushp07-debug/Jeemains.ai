@@ -1,62 +1,59 @@
-# Phase 99 journeys: smooth and stable
+# Phase 99 journeys: JEE content QA
 
 - id: JRN-9901
-  steps: In a dev build, inject an error into each route (Home, a Wit Card, Chapter Stories, Important, Rapid Fire, Rank, Colleges, Match setup, Match play, a duel, a room, a cup).
+  steps: Run the $0 gates over all published JEE sets, then open health.md.
   expected:
-    - Each route shows "Something went wrong" with Retry. Retry recovers.
-    - Tabs and back navigation still work.
-    - A report shows in `python -m features.telemetry summary`.
+    - Every subject shows counts of flags by reason: lint, near-duplicate, cross-anchor ambiguity, worked example, question-sourced, student report.
+    - Each flag links to its set id.
 
 - id: JRN-9902
-  steps: Stall the network for 10 s on each main screen, then restore it.
+  steps: Run the 150-set strong-audit pilot.
   expected:
-    - After 8 s each screen shows "Slow connection — Retry". Nothing spins forever.
-    - The screen recovers after Retry, or by itself once the network is back.
+    - Cost per set, verdict mix and agreement with the $0 gates are recorded.
+    - The scale plan for each subject fits inside the $9 audit bucket, or the rest is queued with an exact count.
 
 - id: JRN-9903
-  steps: Go offline on Home, open a cached Wit Card chapter, then come back online.
+  steps: Take a set where one fact fails q2 (it belongs to another anchor) and run the fix.
   expected:
-    - An offline banner shows and the cached cards stay readable.
-    - Nothing crashes.
-    - The banner clears by itself and fresh data loads.
+    - The fact is rewritten from its source card to fit its own anchor, or retired.
+    - The change is listed with old and new text, the reason and the snapshot id.
+    - Rollback restores the original.
 
 - id: JRN-9904
-  steps: Run 100 virtual students for 10 minutes against a server capped at 0.25 CPU and 1 GiB. The mix is Home, Wit Cards, Stories, Rapid Fire rounds, Rank, Match rounds and duels.
+  steps: Take a 2-fact set where one fact fails q0 and no grounded rewrite passes.
   expected:
-    - Top routes: p95 ≤ 300 ms.
-    - 0 unexpected errors.
-    - /api/health is always ≤ 300 ms.
-    - Event-loop lag stays ≤ 100 ms.
+    - The whole set is retired.
+    - Its source Wit Card stays visible in Wit Cards.
 
 - id: JRN-9905
-  steps: Cold-open the production web export with 6× CPU throttling and Fast 4G.
-  expected: Home is interactive in ≤ 3 s, and the first-paint requests show no waterfall of more than 2 serial calls.
+  steps: Run coverage repair on Maths Statistics, then Probability, and so on, until the $5 bucket ends.
+  expected:
+    - Each repaired chapter's coverage rises, toward ≥ 40%.
+    - Only sets passing every gate and the strong audit are published.
+    - Spend stops at the bucket.
 
 - id: JRN-9906
-  steps: Play 30 Match swipes, flip 20 Rapid Fire cards, swipe through 15 Story slides, and fling the longest Wit Cards and Rank lists (4× CPU).
+  steps: Call `GET /api/match/v1/stats/levels?exam=JEE` on the preview with seeded rounds (some bands under 20, some over).
   expected:
-    - Match: ≤ 2 dropped frames per 30 swipes.
-    - No blank list cells longer than 100 ms.
-    - Transitions are smooth.
+    - Only bands with ≥ 20 verified rounds appear, each with rounds, clear rate, median elapsed, timeouts per round and star mix.
+    - No user ids or names appear.
+    - The response is cached.
 
 - id: JRN-9907
-  steps: Run a mixed 20-minute soak across the app.
+  steps: Take a blind sample of 200 tiles from the fixed content and have a second check judge them.
   expected:
-    - JS heap growth is ≤ 10%.
-    - No growth in leaked timers or listeners.
+    - At most 1% are wrong.
+    - At most 2% of sets have a fact that could fairly merge into another anchor of the same deck.
 
 - id: JRN-9908
-  steps: Run the Play Store readiness check and read app.json.
+  steps: Play a solo round, a duel, a Revise round and a cup on the preview after the fixes.
   expected:
-    - Package com.witcards.app, versionCode 1+.
-    - Only the permissions in use.
-    - Adaptive icon and splash present.
-    - Privacy policy reachable in-app and at a public URL.
+    - Everything plays as before: the same rules and scoring, golden vectors unchanged.
+    - Retired sets are never dealt.
+    - Open card still works for every row.
 
 - id: JRN-9909
-  steps: The owner installs the APK on a real phone and runs the checklist (cold start, Home, a Wit Card, Stories, Rapid Fire, Match round, duel vs rival, background/resume, airplane mode).
-  expected: Every item is smooth with no crash. The owner reports any lag point, and it is fixed.
-
-- id: JRN-9910
-  steps: Compare the before/after results of every Phase 95–98 check and the RF suites.
-  expected: Everything behaves exactly as before.
+  steps: Export the new Match release bundle and run the production dry run (b) and (c).
+  expected:
+    - The bundle changes only the fixed and retired sets plus the new coverage sets.
+    - A restart applies 0 changes.

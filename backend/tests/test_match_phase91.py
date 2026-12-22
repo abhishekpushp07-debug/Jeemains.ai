@@ -225,9 +225,10 @@ def test_openapi_documents_every_v1_route_under_match_v1():
         for op in ops.values():
             assert op["tags"] == ([next(t for pre, t in (("/api/match/v1/duels", "match-v1-duels"), ("/api/match/v1/rooms", "match-v1-rooms"),
                                                           ("/api/match/v1/gangwars", "match-v1-gangwar"), ("/api/match/v1/cups", "match-v1-cups"),
-                                                          ("/api/match/v1/boards", "match-v1-boards"), ("/api/match/v1/learning", "match-v1-learning")) if p.startswith(pre))]
+                                                          ("/api/match/v1/boards", "match-v1-boards"), ("/api/match/v1/learning", "match-v1-learning"),
+                                                          ("/api/match/v1/stats", "match-v1-stats")) if p.startswith(pre))]
                                   if p.startswith(("/api/match/v1/duels", "/api/match/v1/rooms", "/api/match/v1/gangwars", "/api/match/v1/cups", "/api/match/v1/boards",
-                                                   "/api/match/v1/learning")) else ["match-v1"]), p
+                                                   "/api/match/v1/learning", "/api/match/v1/stats")) else ["match-v1"]), p
             assert "example" in json.dumps(op) or "examples" in json.dumps(spec["components"]), p
 
 
@@ -235,7 +236,7 @@ def test_module_boundary():
     root = pathlib.Path("/app/backend")
     # The W1 paid pilot builders are offline tools (closed buckets) that read the witcards generation engine; the runtime
     # (router, api_v1, store, importer, engine, identity, ...) may never import them, and only identity.py crosses to the app.
-    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py"}  # factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
+    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py", "w10.py"}  # w10.py: 99 offline QA/audit tool; factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
     bad = []
     for f in (root / "features/match").rglob("*.py"):
         for node in ast.walk(ast.parse(f.read_text())):

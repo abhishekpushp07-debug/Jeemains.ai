@@ -260,10 +260,27 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
         - Production has its own Mongo. Match content and the full Wit Cards set (13,403; the bundle had 40) must ship through repo bundles.
         - The flag comes from backend/data/match_release/portal.json, applied in production only, so no owner secrets are needed.
         - Plan: [deploy_readiness](phase98/deploy_readiness.md), [release_r1](phase98/release_r1.md).
+      - **Owner art (22 Dec) for the L1/L2 visuals.** These are public owner URLs, used exactly and only cropped.
+        - **Home Wit Cards grid: 6 tiles.**
+          - JEE: Physics, Chemistry, Maths, English, LR, College. English and LR say "coming soon" until phases 19–27.
+          - NEET: Botany, Zoology, Physics, Chemistry, College, Profile. The Profile tile was generated to match; the owner may replace it.
+          - There is no Biology tile on NEET.
+        - **Stories circles.**
+          - JEE: Dream (College bubble), Physics, Chemistry and Maths (portal or story rings), then English and LR (Soon).
+          - NEET: Dream, Physics, Chemistry, Botany, Zoology. No Biology anywhere.
+          - The NEET Match portals will later be Physics, Chemistry, Botany and Zoology.
+        - **Home background:** sky-blue water droplets in light mode for both exams, navy droplets in dark mode.
       - W9 / 98 Learning depth (end-of-round review linked to Wit Cards, spaced repetition of missed sets, report a tile)
+      - **Owner order (22 Dec):**
+        - Finish L2 visuals.
+        - Complete JEE Match: W10/99 content QA, W11/100 polish, W12/101 JEE PERFECT.
+        - Then S1 "whole app fast and stable", with a special focus on Colleges ([phase102](phase102/requirement.md)).
+        - Then NEET Match.
+        - English and LR come LAST.
       - W10 / 99 JEE content QA (strong-model audit, level calibration from play data, Physics/Chemistry coverage repair, Maths)
       - W11 / 100 JEE polish (low-end Android performance, sound and haptics, accessibility, onboarding)
       - **W12 / 101 JEE PERFECT** (full JEE regression and a real-phone pass by the owner)
+      - S1 / 102 Whole app fast and stable, Colleges first, ready for the Play Store
       - NEET: W13–W17 Biology factory, Botany 11/12, Zoology 11/12 · **W18 NEET PERFECT** (NEET rings become portals; Stories UI retired safely)
       - English W19–W23 · LR W24–W27 · Final W28 public API, W29 SDK, W30 performance/offline final, W31 abuse checks + full regression, W32 launch readiness
       - The phase lists below (W7–W30) are the original plan; the list above replaces their numbering.

@@ -746,5 +746,85 @@
    }
   ],
   "spent": 0.0169
+ },
+ "jee-phy-11-waves": {
+  "chapter": "jee-phy-11-waves",
+  "text_cards": 20,
+  "clusters": [],
+  "spent": 0.0042
+ },
+ "jee-phy-11-motion-in-a-plane": {
+  "chapter": "jee-phy-11-motion-in-a-plane",
+  "text_cards": 6,
+  "clusters": [
+   {
+    "idea": "Vectors on a 2D Cartesian plane showing components, displacement, scalar multiplication, or parallel shifting",
+    "cards": [
+     "002",
+     "006",
+     "029",
+     "050"
+    ],
+    "existing": "vec2d",
+    "new": null
+   }
+  ],
+  "spent": 0.0127
+ },
+ "jee-phy-12-wave-optics": {
+  "chapter": "jee-phy-12-wave-optics",
+  "text_cards": 18,
+  "clusters": [
+   {
+    "idea": "Sequence of polarizing filters showing transmission axes, unpolarized/polarized light vectors, and intensity formulas (Malus' Law).",
+    "cards": [
+     "051",
+     "055",
+     "056",
+     "059",
+     "060",
+     "064"
+    ],
+    "existing": null,
+    "new": {
+     "name": "polarizer_seq",
+     "draws": "A 3D or pseudo-3D sequence of polaroid discs showing their transmission axes, incident light wave vectors (random or plane), and intensity labels (e.g., I\u2080, I\u2080/2, I\u2080/4 sin\u00b22\u03b8) after each filter.",
+     "params": {
+      "unpolarized_start": "boolean, true if initial light is unpolarized",
+      "filters": "array of objects with 'angle' (transmission axis) and 'label'",
+      "intensities": "array of intensity formula strings after each stage",
+      "show_waves": "boolean, true to draw sine waves representing the E-field"
+     }
+    }
+   },
+   {
+    "idea": "Young's Double Slit Experiment (YDSE) geometry, sources, and path differences.",
+    "cards": [
+     "031",
+     "033",
+     "034",
+     "039"
+    ],
+    "existing": "ydse",
+    "new": null
+   },
+   {
+    "idea": "Single slit diffraction bending, angular width, and intensity distribution on a screen.",
+    "cards": [
+     "040",
+     "045",
+     "049"
+    ],
+    "existing": "singleslit",
+    "new": null
+   }
+  ],
+  "spent": 0.0215
+ },
+ "jee-phy-11-work-energy-and-power": {
+  "chapter": "jee-phy-11-work-energy-and-power",
+  "text_cards": 3,
+  "clusters": [],
+  "spent": 0.0112
  }
 }

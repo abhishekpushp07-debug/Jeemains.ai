@@ -35,13 +35,28 @@ def _h(*parts) -> int:
     return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:8], 16)
 
 
-def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level: int, round_no: int) -> list:
-    """seen: set_id -> {"last_round", "failed_round"}. Deterministic: due failures (oldest first), unseen, least recently seen."""
+def spare_ids(pool: list, window: list, level: int) -> list:
+    """phase 99: the chapter's sets outside the window, nearest level first (only used when conflict pairs leave a deck short)"""
+    w = set(window)
+    return [x["set_id"] for x in sorted(pool, key=lambda x: (abs(x["level"] - level), x["set_id"])) if x["set_id"] not in w]
+
+
+def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level: int, round_no: int, conflicts: dict | None = None, taken=(), spare=()) -> list:
+    """seen: set_id -> {"last_round", "failed_round"}. Deterministic: due failures (oldest first), unseen, least recently seen.
+    phase 99 (W10): conflicts (features.match.conflicts) - a set that conflicts with one already picked (or with `taken`) is
+    skipped and the next one in the same order tops the deck up; if the window runs out (a small window holding a pair),
+    `spare` (the chapter's other sets, nearest level first) tops it up. Without conflicts the deck is exactly as before."""
     tie = lambda sid: _h(player, key, level, round_no, sid)  # noqa: E731
     due = sorted((sid for sid in window_ids if seen.get(sid, {}).get("failed_round") is not None and round_no >= seen[sid]["failed_round"] + FAIL_RETURN),
                  key=lambda sid: (seen[sid]["failed_round"], tie(sid)))
     unseen = sorted((sid for sid in window_ids if sid not in seen), key=tie)
     old = sorted((sid for sid in window_ids if sid in seen and sid not in due), key=lambda sid: (seen[sid].get("last_round", -1), tie(sid)))
+    if conflicts:
+        from features.match.conflicts import compatible
+        got = compatible(due + unseen + old, conflicts, taken)[:cap]
+        if len(got) < cap:
+            got += compatible([x for x in spare if x not in got], conflicts, list(taken) + got)[:cap - len(got)]
+        return sorted(got)
     out = []
     for sid in due + unseen + old:
         if sid not in out:
@@ -61,10 +76,16 @@ async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, leve
     seen = {d["set_id"]: d async for d in db[SEEN].find({"player_id": pid, "chapter_key": key}, {"_id": 0})}
     head = []
     if revise:  # phase 98a: due sets first (oldest due first), up to the level's deck size, topped up by the normal rotation
-        head = (await learning.due_ids(pid, ids, {x["set_id"] for x in pool}, db))[:cap]
+        head = await learning.due_ids(pid, ids, {x["set_id"] for x in pool}, db)
         if not head:
             return _err(409, "nothing_due", "Nothing to revise — nice!")
-    deck = sorted(head + rotate([w for w in window if w not in head], cap - len(head), seen, pid, key, level, round_no)) if len(head) < cap else sorted(head)
+    from features.match.conflicts import compatible, conflict_map
+    cmap = await conflict_map(window + head, db)  # phase 99 (W10): two anchors of one conflict pair never share a round
+    head = compatible(head, cmap)[:cap]
+    spare = spare_ids(pool, window, level) if cmap else []
+    if spare:
+        cmap = await conflict_map(window + head + spare, db)
+    deck = sorted(head + rotate([w for w in window if w not in head], cap - len(head), seen, pid, key, level, round_no, cmap, head, spare)) if len(head) < cap else sorted(head)
     if not deck:
         return _err(404, "no_deck", "no dealable sets at this level")
     cfg = make_round_config(_h(pid, key, level, round_no), level, ids[0], deck, round_no, content_hash=cfg1.get("content_hash"),

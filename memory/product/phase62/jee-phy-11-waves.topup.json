@@ -1,54 +1,233 @@
 {
  "plan": {
+  "s06": [
+   "In Example 14.6, the frequency of sitar string A is 427 Hz.",
+   "Fig. 14.16 represents waves of 11 Hz (a) and 9 Hz (b) producing beats."
+  ],
   "s05": [
-   "Various harmonics are labeled by the symbol νn where n = 1, 2, ....",
-   "Figure 14.13 shows the first six harmonics of a stretched string fixed at either end.",
-   "The vibration of a string is generally a superposition of different modes.",
-   "Where a string is plucked or bowed determines which modes are more prominent than others."
+   "A 30.0 cm pipe closed at one end has a fundamental frequency of 275 Hz."
+  ],
+  "s03": [
+   "Wave speed v = ω/k, representing the derivative dx/dt of a fixed phase point.",
+   "The symbol kB represents the Boltzmann constant.",
+   "Newton’s formula result (280 m s-1) is about 15% smaller than the experimental value.",
+   "The experimental speed of sound in air is 331 m s-1 (Table 14.1).",
+   "Newton assumed pressure variations during sound propagation are isothermal.",
+   "Laplace identified that sound pressure variations are adiabatic, not isothermal.",
+   "Adiabatic variations occur because they are too fast for heat flow to maintain temperature.",
+   "For adiabatic processes, the ideal gas satisfies the relation PV^γ = constant.",
+   "γ is the ratio of two specific heats, Cp/Cv.",
+   "Laplace’s modified speed of sound formula is v = sqrt(γP/ρ).",
+   "The modification of Newton’s formula is called the Laplace correction.",
+   "For air, the value of γ is 7/5.",
+   "Laplace correction estimates the speed of sound in air at STP as 331.3 m s-1.",
+   "The value 331.3 m s-1 agrees with the measured speed of sound."
+  ],
+  "s02": [
+   "y(x, t) = a sin(kx - ωt + φ) equals A sin(kx - ωt) + B cos(kx - ωt).",
+   "In linear combination form, amplitude a is the square root of (A² + B²).",
+   "The phase angle φ is related to coefficients A and B by tan φ = B/A.",
+   "Function y(x, t) = a sin(kx - ωt + φ) represents a wave travelling along the positive x-axis.",
+   "A crest is the point of maximum positive displacement in a wave.",
+   "A trough is the point of maximum negative displacement in a wave.",
+   "In Fig. 14.6, a cross (×) on the crest tracks wave travel with time.",
+   "In Fig. 14.6, a solid dot (•) shows a medium constituent's motion at a fixed location.",
+   "The solid dot (•) at the origin oscillates periodically about its mean position as waves progress.",
+   "Symbol φ is the initial phase angle, representing phase at x = 0 and t = 0.",
+   "The sine function repeats its value after every 2π change in angle.",
+   "The SI unit of angular frequency ω is rad s-1.",
+   "Frequency ν is related to angular frequency ω by ν = ω / 2π.",
+   "Frequency ν is usually measured in the unit hertz (Hz).",
+   "In Example 14.2, wave amplitude is 0.005 m, which equals 5 mm.",
+   "Equation 14.6 relates wavelength λ to k through λ = 2π/k.",
+   "The wavelength λ calculated in Example 14.2 is 7.85 cm.",
+   "The relation between period T and angular frequency ω is T = 2π/ω.",
+   "Displacement y is calculated at distance x = 30.0 cm and time t = 20 s.",
+   "The angle 1.699 radians is equivalent to 97 degrees.",
+   "Final displacement y at x = 30.0 cm and t = 20 s is approximately 5 mm."
+  ],
+  "s01": [
+   "Disturbances produced by sound in air are detected by ears or microphones.",
+   "Speech is sound wave production in air; hearing is their detection.",
+   "The first scientific analysis of wave motion dates back to the seventeenth century.",
+   "Christiaan Huygens, Robert Hooke, and Isaac Newton are scientists associated with wave motion.",
+   "In connected springs, each spring executes small oscillations about equilibrium while disturbances move.",
+   "Stationary train bogies use spring couplings to transmit pushes without bodily displacement.",
+   "In sound propagation, density change is analogous to spring extension or compression.",
+   "Compression moves molecules to adjoining regions, creating new compressions and subsequent rarefactions.",
+   "In crystalline solids, periodic lattice atoms act as endpoints with springs between them.",
+   "In Figure 14.1, pulling end A suddenly generates a disturbance propagating to the other end.",
+   "A pulse damps out before the end if the string is very long.",
+   "Fig 14.4 describes longitudinal sound waves generated in an air-filled pipe by a piston.",
+   "A single sudden piston push-pull generates a pulse of condensations and rarefactions.",
+   "Continuous periodic sinusoidal piston motion generates a sinusoidal longitudinal wave."
   ]
  },
  "batches": [
   {
+   "sub": "s06",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
    "sub": "s05",
-   "ideas": 4,
-   "cards": 4
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 6
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "title": "Fundamental Frequency of a Closed-End Pipe",
+   "why": [
+    "core 139 words",
+    "core 139 words (90-120)"
+   ]
+  },
+  {
+   "title": "Experimental speed of sound in air (331 m/s)",
+   "why": [
+    "figure shows 1402 ('1402') - not in the card's text",
+    "figure shows 5941 ('5941') - not in the card's text",
+    "ctable value 1402 (1402) is not on the card and not recomputable from its numbers",
+    "ctable value 5941 (5941) is not on the card and not recomputable from its numbers"
+   ]
+  },
+  {
+   "title": "Laplace correction: The adiabatic process",
+   "why": [
+    "figure: adiabatic A→B: P·V^1.4 not constant",
+    "adiabatic A→B: P·V^1.4 not constant"
+   ]
+  },
+  {
+   "title": "The Boltzmann constant k_B",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "physics: gist says 'relative' kinetic energy; my value is 'translational' kinetic energy.",
+    "other: section 14.4 is Waves; Boltzmann constant belongs in Chapter 12 Kinetic Theory."
+   ]
+  },
+  {
+   "title": "The Adiabatic Index γ = Cᵎ/C^m",
+   "why": [
+    "title: modifier glyph 'ᵎ' outside the whitelist",
+    "core: modifier glyph 'ᵎ' outside the whitelist"
+   ]
+  },
+  {
+   "title": "Adiabatic Index of Air: γ = 7/5",
+   "why": [
+    "core: modifier glyph 'ᵎ' outside the whitelist",
+    "example: modifier glyph 'ᵎ' outside the whitelist"
+   ]
+  }
+ ],
  "flags": 0,
  "rewrites": 0,
  "redrafted": 0,
  "field_fixes": 0,
  "lean": true,
  "failed_rules": [
-  "formula is not an equation"
+  "core 139 words",
+  "core 139 words (90-120)",
+  "curve 'sin(x-4)' uses 4 - not in the card's text (plot the card's own equation)",
+  "figure shows 331.3 ('331.3') - not in the card's text",
+  "figure shows 1402 ('1402') - not in the card's text",
+  "figure shows 5941 ('5941') - not in the card's text",
+  "ctable value 1402 (1402) is not on the card and not recomputable from its numbers",
+  "ctable value 5941 (5941) is not on the card and not recomputable from its numbers",
+  "figure: adiabatic A→B: P·V^1.4 not constant",
+  "adiabatic A→B: P·V^1.4 not constant",
+  "curve '8/x' uses 8 - not in the card's text (plot the card's own equation)",
+  "curve '8/(x**1.4)' uses 8 - not in the card's text (plot the card's own equation)",
+  "figure shows 1.33 ('1.33') - not in the card's text",
+  "curve '20.05*sqrt(x)' uses 20.05 - not in the card's text (plot the card's own equation)",
+  "curve '5*sin(80*x - 60)' uses 80 - not in the card's text (plot the card's own equation)",
+  "figure shows 1687 ('1687') - not in the card's text",
+  "free-body figure: body S1, S2, S3 has no force drawn",
+  "free-body figure: body B1, B2 has no force drawn",
+  "figure: hydro: P0 = 101325 is not the card's number",
+  "curve '5*exp(-0.3*x)*exp(-2*(x-2)**2)' uses 0.3 - not in the card's text (plot the card's own equation)",
+  "figure: hydro: rho = 1.225 is not the card's number"
  ],
  "aligned_examples": {
   "fixed": 0,
   "checked": 0
  },
  "verify": {
-  "checked": 4,
-  "agreed": 3,
-  "disputed": 1,
+  "checked": 49,
+  "agreed": 47,
+  "disputed": 2,
   "card_wrong": 1,
-  "verifier_wrong": 0,
+  "verifier_wrong": 1,
   "changed": 1,
-  "dropped": 0,
+  "dropped": 1,
   "unverified": 0,
   "items": [
    {
-    "title": "Superposition of Normal Modes",
+    "title": "The Boltzmann constant k_B",
     "issues": [
      {
-      "field": "physics",
-      "kind": "physics:",
-      "issue": "Spatial peaks of 1st and 2nd harmonics do not coincide; max displacement is ~2.6 mm, not 3 mm."
+      "field": "fact",
+      "i": 3,
+      "issue": "fact: section 14.4 (Waves) is incorrect; Boltzmann constant belongs to Kinetic Theory (Chapter 12)."
      }
     ],
     "mine": null,
     "card_wrong": true,
-    "why": "Example assumes spatial peaks of both harmonics coincide; they don't, so the 3 mm total is wrong.",
+    "why": "NCERT reference points to the Waves chapter; Boltzmann constant belongs to Kinetic Theory.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "physics: gist says 'relative' kinetic energy; my value is 'translational' kinetic energy.",
+      "other: section 14.4 is Waves; Boltzmann constant belongs in Chapter 12 Kinetic Theory."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Crystal lattice as a spring-mass system",
+    "issues": [
+     "numeric: calculation string exponent (10⁻⁷) disagrees with given mass (10⁻²⁷) and result"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Calculation string shows 10⁻⁷ instead of 10⁻²⁷, inconsistent with the given mass.",
     "changed": [
      "example"
     ],
@@ -60,55 +239,582 @@
   ]
  },
  "quality": {
-  "sample": 1,
-  "sample_flagged_cards": 1,
-  "full_check": false,
-  "flags": 1
+  "sample": 7,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 41
  },
  "dupes": [
-  "Harmonics of a String Fixed at Both Ends"
+  "Wave speed v = ω/k for a fixed phase point",
+  "Wavelength λ and Wave Number k"
  ],
  "retagged": [],
+ "latex_dropped": 2,
  "dropped_publish": [],
  "vision": [
   {
-   "title": "Harmonic Labeling of Normal Modes",
-   "key": "kit/e5e44ee3a627336e.webp",
-   "pass": true,
-   "why": "Clean text flow correctly displays harmonic labeling and formula for normal modes.",
-   "round": 1
-  },
-  {
-   "title": "Superposition of Normal Modes",
-   "key": "kit/cd271d74dd8ea1ba.webp",
-   "pass": true,
-   "why": "Accurately illustrates superposition of first and second harmonic modes on a string.",
-   "round": 1
-  },
-  {
-   "title": "Excitation of Prominent Modes",
-   "key": "kit/5910a392be7fc79f.webp",
+   "title": "Beat frequency logic: ν(beat) = |ν₁ − ν₂|",
+   "key": "kit/11f0522e2b17e35c.webp",
    "pass": false,
-   "why": "Generic box diagram fails to show string harmonics, nodes, or center plucking example.",
+   "why": "Contains formatting error with 'nubeat' instead of proper subscript notation.",
    "round": 1
   },
   {
-   "title": "Excitation of Prominent Modes",
-   "key": "kit/01652532cd9765f7.webp",
+   "title": "Superposition and the formation of beats",
+   "key": "kit/894c42096404315b.webp",
+   "pass": true,
+   "why": "Accurately shows wave superposition producing amplitude modulation and beats.",
+   "round": 1
+  },
+  {
+   "title": "Newton’s speed of sound vs experiment",
+   "key": "kit/ab4cee6abe6121fe.webp",
    "pass": false,
-   "why": "Shows a generic standing wave instead of central plucking node condition for n=2.",
+   "why": "Diagram lacks required quantitative values (280 m/s, 331 m/s, 15% error) and formula details.",
+   "round": 1
+  },
+  {
+   "title": "Newton’s isothermal assumption",
+   "key": "kit/c4aa6a071a654517.webp",
+   "pass": false,
+   "why": "Notation error: 'Biso' instead of standard subscript formatting 'B_iso'.",
+   "round": 1
+  },
+  {
+   "title": "Why sound is adiabatic: Rapid oscillations",
+   "key": "kit/df327d53d663d907.webp",
+   "pass": false,
+   "why": "Generic wave diagram showing wavelength and amplitude, missing adiabatic compression/heat flow details.",
+   "round": 1
+  },
+  {
+   "title": "Adiabatic gas relation: PV^γ = constant",
+   "key": "kit/e1424a91f32495dc.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; cuts off prematurely and fails to list key quantities/steps.",
+   "round": 1
+  },
+  {
+   "title": "Laplace Modified Speed of Sound v = √(γP/ρ)",
+   "key": "kit/16f51074774dd141.webp",
+   "pass": true,
+   "why": "Clean text boxes flow correctly showing the Laplace formula and title.",
+   "round": 1
+  },
+  {
+   "title": "The Laplace Correction",
+   "key": "kit/2095aaef837e4a40.webp",
+   "pass": true,
+   "why": "Accurately compares Newton and Laplace theories, processes, and moduli in a clean table.",
+   "round": 1
+  },
+  {
+   "title": "Sound Speed at STP: 331.3 m s⁻¹",
+   "key": "kit/3976c0fcccdb7342.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly capturing the card's main concepts and conclusions.",
+   "round": 1
+  },
+  {
+   "title": "Agreement with Measured Speed of Sound",
+   "key": "kit/e250a78be97a48ed.webp",
+   "pass": true,
+   "why": "The diagram clearly compares Newton and Laplace speed of sound values with measured agreement.",
+   "round": 1
+  },
+  {
+   "title": "Superposition and Wave Function Equivalence",
+   "key": "kit/b836f941c1b15ede.webp",
+   "pass": false,
+   "why": "Diagram shows wave addition y=y1+y2 instead of sine and cosine linear combination equivalence.",
+   "round": 1
+  },
+  {
+   "title": "Determining Wave Amplitude from Components",
+   "key": "kit/6f93ae3f08c4a8a7.webp",
+   "pass": true,
+   "why": "Accurately represents the geometric sum of sine and cosine amplitude components as vectors.",
+   "round": 1
+  },
+  {
+   "title": "Initial Phase Angle and Coefficients Ratio",
+   "key": "kit/f78cb35a87cbdd9a.webp",
+   "pass": true,
+   "why": "Accurately represents the vector components A and B with phase angle phi matching tan phi = B/A.",
+   "round": 1
+  },
+  {
+   "title": "Direction of Wave Propagation",
+   "key": "kit/26fb54506d2fbd73.webp",
+   "pass": false,
+   "why": "Diagram only shows text boxes, missing wave propagation visualization and example graph.",
+   "round": 1
+  },
+  {
+   "title": "Definition of a Wave Crest",
+   "key": "kit/0e121c256775d9f5.webp",
+   "pass": false,
+   "why": "Notation error: ymax lacks subscript formatting; should be y_{max}.",
+   "round": 1
+  },
+  {
+   "title": "Definition of a Wave Trough",
+   "key": "kit/1ef870d520676057.webp",
+   "pass": false,
+   "why": "Wave troughs should be shown visually with a transverse wave diagram, not text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Tracking Wave Propagation with Crests",
+   "key": "kit/b3f0c16b2d096791.webp",
+   "pass": false,
+   "why": "The card describes a visual wave propagation concept, so a text-box flow is inappropriate.",
+   "round": 1
+  },
+  {
+   "title": "Particle Motion at a Fixed Location",
+   "key": "kit/58e606cca2e3d566.webp",
+   "pass": false,
+   "why": "Shows reference circle instead of particle oscillating vertically at a fixed location in a medium.",
+   "round": 1
+  },
+  {
+   "title": "Particle Motion in a Travelling Wave",
+   "key": "kit/94f785edcf5d0490.webp",
+   "pass": false,
+   "why": "The diagram lacks the required wave function, particle motion illustration, and worked example details.",
+   "round": 1
+  },
+  {
+   "title": "Initial Phase Angle φ",
+   "key": "kit/e0df28a9480c9348.webp",
+   "pass": false,
+   "why": "The concept of wave phase and initial phase is better represented with a wave graph.",
+   "round": 1
+  },
+  {
+   "title": "Periodicity of the Sine Function",
+   "key": "kit/72c1e99fbcd9790b.webp",
+   "pass": true,
+   "why": "Valid text-box flow displaying periodicity concept and formula clearly.",
+   "round": 1
+  },
+  {
+   "title": "Angular Frequency ω and its Units",
+   "key": "kit/0e433b960650cfc7.webp",
+   "pass": true,
+   "why": "The text-box flow cleanly shows the card's title and exact formula.",
+   "round": 1
+  },
+  {
+   "title": "Relation Between Frequency and Angular Frequency",
+   "key": "kit/c0fbe25b08239149.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists quantities, units, and meanings matching the frequency card.",
+   "round": 1
+  },
+  {
+   "title": "The Hertz (Hz): Unit of Frequency",
+   "key": "kit/982a11192b82091f.webp",
+   "pass": true,
+   "why": "Clean text box flow correctly showing the Hertz definition and formula.",
+   "round": 1
+  },
+  {
+   "title": "Wave Amplitude: Maximum Displacement",
+   "key": "kit/58a6c5a7b45fbc86.webp",
+   "pass": true,
+   "why": "Accurately shows wave amplitude A and maximum displacement clearly labeled on a sine wave.",
+   "round": 1
+  },
+  {
+   "title": "Calculating wavelength from wave number k",
+   "key": "kit/e797205cb957df0a.webp",
+   "pass": true,
+   "why": "The text flow clearly presents the formula and concept for calculating wavelength from wave number.",
+   "round": 1
+  },
+  {
+   "title": "Period and angular frequency: T = 2π/ω",
+   "key": "kit/c936d9afe61296c0.webp",
+   "pass": true,
+   "why": "Accurate y vs t harmonic wave graph illustrating time period and angular frequency relationship.",
+   "round": 1
+  },
+  {
+   "title": "Displacement at specific position x and time t",
+   "key": "kit/2f759fff350db0f1.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly shows concept and wave function formula.",
+   "round": 1
+  },
+  {
+   "title": "Converting radians to degrees for sine functions",
+   "key": "kit/93476444c91520f0.webp",
+   "pass": true,
+   "why": "The diagram correctly illustrates the 97.3\\u00 phase angle conversion and corresponding sine value.",
+   "round": 1
+  },
+  {
+   "title": "Interpreting displacement result y ≈ a",
+   "key": "kit/6e01f0129a0d00af.webp",
+   "pass": false,
+   "why": "The diagram only shows a text box fragment instead of the complete worked example flow.",
+   "round": 1
+  },
+  {
+   "title": "Detecting Sound: The Final Step in Wave Propagation",
+   "key": "kit/8a755886294555a0.webp",
+   "pass": false,
+   "why": "Diagram shows generic wave instead of microphone diaphragm and pressure force calculation.",
+   "round": 1
+  },
+  {
+   "title": "Human Speech and Hearing: A Wave Cycle",
+   "key": "kit/575b8031f1e5c5ad.webp",
+   "pass": true,
+   "why": "Clear text flow correctly representing speech generation and hearing process steps.",
+   "round": 1
+  },
+  {
+   "title": "Scientific Roots of Wave Analysis",
+   "key": "kit/e8921d66143299fa.webp",
+   "pass": true,
+   "why": "Non-visual historical concept correctly represented with clean text boxes and proper flow.",
+   "round": 1
+  },
+  {
+   "title": "Pioneers of Wave Theory: Huygens, Hooke, and Newton",
+   "key": "kit/199209e4f1778469.webp",
+   "pass": true,
+   "why": "Clear summary table correctly matching scientists with their contributions to wave theory.",
+   "round": 1
+  },
+  {
+   "title": "Oscillations in Connected Springs",
+   "key": "kit/928f029d2fa316b2.webp",
+   "pass": false,
+   "why": "Diagram shows generic flowchart boxes instead of connected springs system.",
+   "round": 1
+  },
+  {
+   "title": "Spring Couplings in Train Bogies",
+   "key": "kit/291043654d27d88e.webp",
+   "pass": true,
+   "why": "Text boxes clearly present the spring coupling concept and wave propagation setup.",
+   "round": 1
+  },
+  {
+   "title": "Sound as Density Variations",
+   "key": "kit/8ba46b126d37ca51.webp",
+   "pass": false,
+   "why": "Diagram shows wave superposition instead of density variations and spring analogy for sound waves.",
+   "round": 1
+  },
+  {
+   "title": "The Mechanism of Longitudinal Pulses",
+   "key": "kit/238d5247f92b82e5.webp",
+   "pass": false,
+   "why": "The diagram only shows title and first sentence instead of illustrating longitudinal pulse mechanism.",
+   "round": 1
+  },
+  {
+   "title": "Crystal lattice as a spring-mass system",
+   "key": "kit/97db16df693a4abb.webp",
+   "pass": false,
+   "why": "Example uses specific values m and k to calculate omega, but diagram shows generic spring-mass equation.",
+   "round": 1
+  },
+  {
+   "title": "Generation of a wave pulse in a string",
+   "key": "kit/a7cec124e3b54c26.webp",
+   "pass": false,
+   "why": "Card is about a single wave pulse, but diagram shows wavelength \\u03bb representing periodic wave.",
+   "round": 1
+  },
+  {
+   "title": "Pulse damping in long strings",
+   "key": "kit/f495f5952a929f0c.webp",
+   "pass": true,
+   "why": "Valid text-box flow illustrating pulse damping concepts clearly.",
+   "round": 1
+  },
+  {
+   "title": "Longitudinal sound waves in a pipe",
+   "key": "kit/dcc4c7aa2bc73cdf.webp",
+   "pass": false,
+   "why": "The text-box flow is too simplistic and lacks key physics steps like wavelength calculation.",
+   "round": 1
+  },
+  {
+   "title": "Pulse of condensations and rarefactions",
+   "key": "kit/4814601566d8d2c1.webp",
+   "pass": false,
+   "why": "Diagram shows gas molecules and pressure formula instead of piston creating condensation and rarefaction pulse.",
+   "round": 1
+  },
+  {
+   "title": "Generation of sinusoidal longitudinal waves",
+   "key": "kit/91738c6c384e274c.webp",
+   "pass": false,
+   "why": "Longitudinal waves are visual; a text-box flow is inappropriate and formula text wraps awkwardly.",
+   "round": 1
+  },
+  {
+   "title": "Beat frequency logic: ν(beat) = |ν₁ − ν₂|",
+   "key": "kit/233bcec9557e687e.webp",
+   "pass": true,
+   "why": "Accurately represents beat frequency logic, absolute difference formula, and tension variation example.",
    "round": 2
   },
   {
-   "title": "Harmonic Labeling of Normal Modes",
-   "key": "kit/c690ddc49f74ff00.webp",
-   "pass": true,
-   "why": "Graph correctly illustrates harmonic frequencies \\nu_1, \\nu_3, and \\nu_6 as per example.",
+   "title": "Newton’s speed of sound vs experiment",
+   "key": "kit/a07d7e86a2b1fe2e.webp",
+   "pass": false,
+   "why": "The experimental box incorrectly shows 280 m/s and omits 331 m/s.",
    "round": 2
+  },
+  {
+   "title": "Newton’s isothermal assumption",
+   "key": "kit/90fb2a1541aebda3.webp",
+   "pass": false,
+   "why": "Isothermal PV curve is a rectangular hyperbola, not a straight line.",
+   "round": 2
+  },
+  {
+   "title": "Why sound is adiabatic: Rapid oscillations",
+   "key": "kit/8a517cfc2736a51e.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly outlining the adiabatic sound wave concept steps and values.",
+   "round": 2
+  },
+  {
+   "title": "Adiabatic gas relation: PV^γ = constant",
+   "key": "kit/7dc95a0a717c9b58.webp",
+   "pass": true,
+   "why": "Accurately depicts adiabatic PV^γ curve with correct example values and labels.",
+   "round": 2
+  },
+  {
+   "title": "Superposition and Wave Function Equivalence",
+   "key": "kit/7d7c2480adf71f8f.webp",
+   "pass": true,
+   "why": "Accurately depicts wave superposition of sine and cosine components forming a resultant phase-shifted wave.",
+   "round": 2
+  },
+  {
+   "title": "Direction of Wave Propagation",
+   "key": "kit/f6f2b04466c18428.webp",
+   "pass": true,
+   "why": "Accurately illustrates wave propagation to the right showing phase shift between t=0 and t=1s.",
+   "round": 2
+  },
+  {
+   "title": "Definition of a Wave Crest",
+   "key": "kit/2334f551b4017b2c.webp",
+   "pass": true,
+   "why": "Accurately depicts wave crest with correct maximum positive displacement matching example.",
+   "round": 2
+  },
+  {
+   "title": "Definition of a Wave Trough",
+   "key": "kit/dab3ca96be687743.webp",
+   "pass": true,
+   "why": "Accurately illustrates wave trough with correct displacement y_min = -10 m matching card example.",
+   "round": 2
+  },
+  {
+   "title": "Tracking Wave Propagation with Crests",
+   "key": "kit/fecc6dc227c9d88a.webp",
+   "pass": false,
+   "why": "Labels overlap significantly; 't = 0.5s' overlaps with 'Crest 2' and graph components.",
+   "round": 2
+  },
+  {
+   "title": "Particle Motion at a Fixed Location",
+   "key": "kit/d00f9843612d9c19.webp",
+   "pass": true,
+   "why": "Accurately depicts particle SHM displacement-time graph with correct equation and matched parameters.",
+   "round": 2
+  },
+  {
+   "title": "Particle Motion in a Travelling Wave",
+   "key": "kit/f4400db5b0728ce4.webp",
+   "pass": true,
+   "why": "Accurately depicts the worked example showing particle SHM displacement versus time.",
+   "round": 2
+  },
+  {
+   "title": "Interpreting displacement result y ≈ a",
+   "key": "kit/3c55209406275475.webp",
+   "pass": true,
+   "why": "Accurately illustrates wave displacement near crest with correct formula and 5mm amplitude values.",
+   "round": 2
+  },
+  {
+   "title": "Detecting Sound: The Final Step in Wave Propagation",
+   "key": "kit/0262cf757f85902a.webp",
+   "pass": false,
+   "why": "Diagram shows incorrect forces like restoring force instead of microphone diaphragm area and pressure calculation.",
+   "round": 2
+  },
+  {
+   "title": "Sound as Density Variations",
+   "key": "kit/3c09ec85da701cc2.webp",
+   "pass": true,
+   "why": "Clear tabular comparison mapping sound wave compressions/rarefactions to spring analogy and density.",
+   "round": 2
+  },
+  {
+   "title": "Crystal lattice as a spring-mass system",
+   "key": "kit/c3371cc1b3335f0f.webp",
+   "pass": false,
+   "why": "Diagram shows generic single spring-mass system instead of periodic crystal lattice chain.",
+   "round": 2
+  },
+  {
+   "title": "Pulse of condensations and rarefactions",
+   "key": "kit/16f152c735f1fd02.webp",
+   "pass": false,
+   "why": "Diagram fails to show piston, condensation, and rarefaction regions clearly as required.",
+   "round": 2
+  },
+  {
+   "title": "Laplace Modified Speed of Sound v = √(γP/ρ)",
+   "key": "kit/4fe589f9ffca87dc.webp",
+   "pass": true,
+   "why": "Graph shows adiabatic pressure wave fluctuations with correct formula.",
+   "round": 2
+  },
+  {
+   "title": "Agreement with Measured Speed of Sound",
+   "key": "kit/5fd2019376ca3ea3.webp",
+   "pass": false,
+   "why": "Bar chart lacks numerical values and measured baseline comparison.",
+   "round": 2
+  },
+  {
+   "title": "Angular Frequency ω and its Units",
+   "key": "kit/179f7ddb7d73940e.webp",
+   "pass": true,
+   "why": "Accurately depicts phase versus time graph with slope representing angular frequency \\u03c9 = 4\\u03c0.",
+   "round": 2
+  },
+  {
+   "title": "Relation Between Frequency and Angular Frequency",
+   "key": "kit/5215ecf983ee49f1.webp",
+   "pass": true,
+   "why": "Accurately represents the frequency and angular frequency relation and example values from the card.",
+   "round": 2
+  },
+  {
+   "title": "Human Speech and Hearing: A Wave Cycle",
+   "key": "kit/2f888375099c10f6.webp",
+   "pass": false,
+   "why": "Diagram uses code notation '4.0e-6 N' instead of standard scientific notation and lacks area label.",
+   "round": 2
+  },
+  {
+   "title": "Scientific Roots of Wave Analysis",
+   "key": "kit/3a19cbc84f06ea3b.webp",
+   "pass": true,
+   "why": "Accurately represents the worked example with f = 440 Hz and T = 0.00227 s.",
+   "round": 2
+  },
+  {
+   "title": "Pioneers of Wave Theory: Huygens, Hooke, and Newton",
+   "key": "kit/f056d4afa23a6d38.webp",
+   "pass": false,
+   "why": "The diagram incorrectly depicts a sphere in a fluid with velocity vectors instead of wave theory.",
+   "round": 2
+  },
+  {
+   "title": "Spring Couplings in Train Bogies",
+   "key": "kit/161ee9d850003d59.webp",
+   "pass": false,
+   "why": "Missing spring between bogies; incorrect force labels and directions for spring coupling transmission.",
+   "round": 2
+  },
+  {
+   "title": "Pulse damping in long strings",
+   "key": "kit/98e91d2890495ba0.webp",
+   "pass": true,
+   "why": "Graph accurately depicts exponential decay of pulse amplitude with distance in a damped string.",
+   "round": 2
+  },
+  {
+   "title": "Newton’s speed of sound vs experiment",
+   "key": "kit/dee1605a63f7a064.webp",
+   "pass": false,
+   "why": "The table values are completely blank or incorrect for the experimental column.",
+   "round": 3
+  },
+  {
+   "title": "Newton’s isothermal assumption",
+   "key": "kit/fd88f79aed957a37.webp",
+   "pass": false,
+   "why": "Labels overlap and clutter the PV curve region, violating clarity rules.",
+   "round": 3
+  },
+  {
+   "title": "Initial Phase Angle φ",
+   "key": "kit/1d41567b340512f0.webp",
+   "pass": true,
+   "why": "Accurately shows wave with initial phase pi/2 starting at crest y(0,0)=a.",
+   "round": 3
+  },
+  {
+   "title": "Detecting Sound: The Final Step in Wave Propagation",
+   "key": "kit/171f62ed94031875.webp",
+   "pass": false,
+   "why": "Diagram fails to show microphone diaphragm, area, and pressure clearly as described in example.",
+   "round": 3
+  },
+  {
+   "title": "Pulse of condensations and rarefactions",
+   "key": "kit/0b3f6ef9d6b79875.webp",
+   "pass": false,
+   "why": "Label contains a coding bug 'text Pa' instead of 'Pa'.",
+   "round": 3
+  },
+  {
+   "title": "The Laplace Correction",
+   "key": "kit/eb681fe7155e430b.webp",
+   "pass": true,
+   "why": "Clear comparison table accurately showing Newton vs Laplace theories, processes, and speeds.",
+   "round": 3
+  },
+  {
+   "title": "Sound Speed at STP: 331.3 m s⁻¹",
+   "key": "kit/51ff0b538dad43bf.webp",
+   "pass": false,
+   "why": "Axis labels contain raw code artifacts like 'vtext' and 'ρtext'.",
+   "round": 3
+  },
+  {
+   "title": "Periodicity of the Sine Function",
+   "key": "kit/3181046b60fb01c1.webp",
+   "pass": true,
+   "why": "Accurately illustrates sine wave periodicity with wavelength lambda and amplitude A.",
+   "round": 3
+  },
+  {
+   "title": "Human Speech and Hearing: A Wave Cycle",
+   "key": "kit/79fb403571d3de82.webp",
+   "pass": false,
+   "why": "Contains raw LaTeX artifact 'text N', and incorrect random symbols \\u03b3 and \\u03b1.",
+   "round": 3
+  },
+  {
+   "title": "Spring Couplings in Train Bogies",
+   "key": "kit/0d8d7105ea95bfcb.webp",
+   "pass": false,
+   "why": "Diagram shows a generic block-spring system instead of coupled train bogies.",
+   "round": 3
   }
  ],
  "first_pass": {
-  "cards": 3,
+  "cards": 44,
   "template_planned": 0,
   "first_pass_ok": 0,
   "rate": 0.0,
@@ -117,41 +823,72 @@
  },
  "text_cap": {
   "cap": 0.05,
-  "text_before": 1,
-  "sent_to_respec": 1
+  "text_before": 15,
+  "sent_to_respec": 28
  },
  "figure_unresolved": [
-  "Excitation of Prominent Modes"
+  "Newton’s speed of sound vs experiment",
+  "Newton’s isothermal assumption",
+  "Tracking Wave Propagation with Crests",
+  "Detecting Sound: The Final Step in Wave Propagation",
+  "Oscillations in Connected Springs",
+  "The Mechanism of Longitudinal Pulses",
+  "Crystal lattice as a spring-mass system",
+  "Generation of a wave pulse in a string",
+  "Longitudinal sound waves in a pipe",
+  "Pulse of condensations and rarefactions",
+  "Generation of sinusoidal longitudinal waves",
+  "Sound Speed at STP: 331.3 m s⁻¹",
+  "Agreement with Measured Speed of Sound",
+  "The Hertz (Hz): Unit of Frequency",
+  "Calculating wavelength from wave number k",
+  "Displacement at specific position x and time t",
+  "Human Speech and Hearing: A Wave Cycle",
+  "Pioneers of Wave Theory: Huygens, Hooke, and Newton",
+  "Spring Couplings in Train Bogies"
  ],
- "concept_figures": 1,
+ "concept_figures": 23,
  "import": {
-  "checked": 3,
-  "imported": 3,
-  "added": 3,
+  "checked": 44,
+  "imported": 42,
+  "added": 42,
   "updated": 0,
-  "failures": []
+  "failures": [
+   {
+    "id": "wc-phy11-w-v3-147",
+    "reasons": [
+     "no PYQ counts or statistics"
+    ]
+   },
+   {
+    "id": "wc-phy11-w-v3-160",
+    "reasons": [
+     "no PYQ counts or statistics"
+    ]
+   }
+  ]
  },
  "retired": 0,
  "cards": [
   {
-   "id": "wc-phy11-w-v3-079",
+   "id": "wc-phy11-w-v3-124",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-waves",
-   "subtopic_id": "jee-phy-11-waves-s05",
-   "title": "Harmonic Labeling of Normal Modes",
-   "gist": "Normal modes of vibration are labeled by the integer harmonic number n = 1, 2, 3... corresponding to different frequencies.",
-   "core": "In bounded systems like a string fixed at both ends, waves cannot exist at any arbitrary frequency. The boundary conditions restrict the system to a set of natural frequencies called normal modes. These modes are categorized by the integer n. The mode n = 1 represents the fundamental frequency, while higher integers correspond to successive overtones or harmonics. The mode number n typically equals the number of half-wavelengths that fit within the physical length of the medium. For a fixed string, the nth harmonic has n antinodes and n+1 nodes. This discrete labeling applies to all stationary wave systems, including air columns and membranes.",
-   "formula": "\\nu_n = n \\nu_1",
-   "example": "A string has a fundamental frequency (n=1) of 100 Hz. The third harmonic is calculated as ν₃ = 3 × 100 Hz = 300 Hz. The sixth harmonic is ν₆ = 6 × 100 Hz = 600 Hz. Check: ν₆/ν₃ = 600/300 = 2, which is 6/3.",
-   "shortcut": "For a string fixed at both ends or a pipe open at both ends, n represents the harmonic number and all integers (1, 2, 3...) are allowed.",
-   "insight": "Think of n as the 'quantum number' of the classical wave; it defines the specific energy and pattern the medium is allowed to adopt.",
-   "trap": "Confusing the harmonic number with the overtone number; in a string, the 2nd harmonic is the 1st overtone.",
-   "ncert": "NCERT Physics XI, 14.6 Reflection of waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Beat frequency logic: ν(beat) = |ν₁ − ν₂|",
+   "gist": "Beat frequency equals the difference between two source frequencies. If increasing tension lowers the beat, the string was originally the slower one.",
+   "core": "Beats occur when two sound waves of slightly different frequencies ν₁ and ν₂ interfere. This creates a periodic variation in intensity called 'waxing and waning.' The frequency of this variation, the beat frequency, is simply the absolute difference |ν₁ − ν₂|. In problems like Example 14.6, we use the fact that the frequency of a string increases with its tension. If increasing the tension of a string decreases the beat frequency with a fixed source, it means the string's frequency is approaching the source from below. This allows us to uniquely identify the lower frequency as the original. This logic holds as long as the frequency change doesn't overshoot the source frequency.",
+   "formula": "\\nu_{beat} = |\\nu_1 - \\nu_2|",
+   "example": "String A is 427 Hz. String B produces 5 Hz beats. Possible νB are 422 or 432 Hz. If tension in B increases, νB increases. Since the beat frequency drops to 3 Hz, νB must be getting closer to 427. Thus, the original νB must have been lower than νA. Check: 427 - 422 = 5 Hz. After tension increase, 427 - 424 = 3 Hz.",
+   "shortcut": "If tension ↑ and beat frequency ↓, the unknown frequency is smaller (νB < νA). If tension ↑ and beat frequency ↑, the unknown was already larger.",
+   "insight": "Think of beats as a 'difference signal.' Like two runners on a track, the frequency at which the faster one laps the slower one is the difference in their speeds.",
+   "trap": "Automatically adding the beat frequency to the known frequency without checking how the change in tension affects the gap.",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
    "figure": {
-    "key": "kit/c690ddc49f74ff00.webp",
+    "key": "kit/233bcec9557e687e.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -160,37 +897,31 @@
     "spec": {
      "family": "graph",
      "x": {
-      "label": "n",
-      "min": 0,
-      "max": 7
+      "label": "ν_B (Hz)",
+      "min": 420,
+      "max": 435
      },
      "y": {
-      "label": "ν_n (Hz)",
+      "label": "ν_beat (Hz)",
       "min": 0,
-      "max": 700
+      "max": 10
      },
-     "bars": [
+     "curves": [
       {
-       "x": 1,
-       "y": 100,
-       "label": "ν₁"
-      },
-      {
-       "x": 3,
-       "y": 300,
-       "label": "ν₃"
-      },
-      {
-       "x": 6,
-       "y": 600,
-       "label": "ν₆"
+       "fn": "abs(427-x)",
+       "label": "ν_beat = |427 - ν_B|"
       }
      ],
-     "notes": [
+     "points": [
       {
-       "x": 3.5,
-       "y": 500,
-       "text": "ν_n = n ν₁"
+       "x": 422,
+       "y": 5,
+       "label": "Original (5Hz)"
+      },
+      {
+       "x": 424,
+       "y": 3,
+       "label": "Tension ↑ (3Hz)"
       }
      ]
     }
@@ -198,24 +929,24 @@
    "aliases": []
   },
   {
-   "id": "wc-phy11-w-v3-080",
+   "id": "wc-phy11-w-v3-125",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-waves",
-   "subtopic_id": "jee-phy-11-waves-s05",
-   "title": "Superposition of Normal Modes",
-   "gist": "A real vibrating string usually oscillates in a complex shape formed by the sum of several harmonic modes.",
-   "core": "A string rarely vibrates in a single pure harmonic mode. According to the principle of superposition, the actual displacement at any point is the vector sum of the displacements of all active modes. Each mode (ν₁, ₂, ₃...) oscillates independently with its own amplitude and frequency. The resulting sound quality or 'timbre' depends on the relative amplitudes of these harmonics. For instance, a piano and a violin playing the same fundamental note sound different because their mode mixtures differ. This superposition holds as long as the wave equation is linear, meaning the amplitudes are not excessively large.",
-   "formula": "y(x, t) = \\sum_{n} A_n \\sin(k_n x) \\cos(\\omega_n t)",
-   "example": "A string has its 1st harmonic with amplitude 2 mm and its 2nd harmonic with amplitude 1 mm. The peak displacement of the combined shape is not 2 + 1 = 3 mm, because the two harmonics peak at different positions along the string. Maximising 2 sin(kx) + sin(2kx) gives about 2.6 mm. Check: the result lies between the larger single amplitude (2 mm) and the sum (3 mm), and the unit is mm.",
-   "shortcut": "The total energy of the string is the sum of the energies of each individual harmonic mode.",
-   "insight": "Complex musical sounds are like a recipe; the fundamental is the main ingredient, and overtones are the spices that define the character.",
-   "trap": "Thinking that modes with different frequencies can interfere to produce beats on a single string; they just superpose into a complex shape.",
-   "ncert": "NCERT Physics XI, 14.6 Reflection of waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Superposition and the formation of beats",
+   "gist": "Adding waves of slightly different frequencies produces a resultant wave with a modulated amplitude that pulses at the beat frequency.",
+   "core": "When waves of 11 Hz and 9 Hz superpose, the result is a wave whose frequency is the average (10 Hz), but its amplitude is not constant. Mathematically, the product of two cosines results in a term that varies slowly at a frequency equal to half the difference, but the intensity peaks (beats) occur at the full difference frequency. This modulation creates the 'beats' we hear. In Figure 14.16, the 2 Hz difference causes the amplitude to reach a maximum twice every second. This phenomenon requires the frequencies to be close enough for the ear to distinguish the intensity pulses. It is a fundamental demonstration of the principle of superposition in time.",
+   "formula": "\\nu_{beat} = \\nu_1 - \\nu_2",
+   "example": "Two waves have frequencies ν₁ = 11 Hz and ν₂ = 9 Hz. The average frequency heard is (11 + 9)/2 = 10 Hz. The beat frequency is 11 − 9 = 2 Hz, so the sound becomes loud every 0.5 s. Check: 2 beats/s is the unit of beat frequency.",
+   "shortcut": "The average frequency is the 'pitch' you hear; the difference frequency is the 'rhythm' of the beats.",
+   "insight": "Beats are the temporal version of interference. Just as 'fringes' are a pattern in space, 'beats' are a pattern in time.",
+   "trap": "Confusing the beat frequency (ν₁ - ν₂) with the modulation frequency in the cosine term, which is (ν₁ - ν₂)/2.",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
    "figure": {
-    "key": "kit/cd271d74dd8ea1ba.webp",
+    "key": "kit/894c42096404315b.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -224,30 +955,141 @@
     "spec": {
      "family": "wave",
      "kind": "superposition",
-     "ratio": 2.0,
-     "phase": 0
+     "cycles": 4,
+     "ratio": 1.222,
+     "travel": "right"
     }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-w-v3-081",
+   "id": "wc-phy11-w-v3-126",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-waves",
-   "subtopic_id": "jee-phy-11-waves-s05",
-   "title": "Excitation of Prominent Modes",
-   "gist": "The method and location of excitation (plucking, bowing, or striking) determine which harmonics dominate the vibration.",
-   "core": "The initial condition of a string determines its modal composition. If you pluck a string at its center, modes that require a node at the center (like n=2, 4, 6) cannot be easily excited, making the odd harmonics dominant. Bowing a violin string provides a continuous stick-slip excitation that rich in high-frequency harmonics compared to plucking (pizzicato). The width of the plectrum or the hardness of a piano hammer also affects the frequency spectrum. This is why a guitar sounds 'bright' when plucked near the bridge and 'mellow' when plucked near the soundhole. The location of excitation essentially 'shapes' the initial displacement.",
-   "example": "A 1.0 m string is plucked at x = 0.5 m. The 2nd harmonic (n=2) requires a node at x = 0.5 m. Since the pluck creates a displacement (antinode-like) there, the amplitude of the 2nd harmonic will be zero. Check: n=2 has nodes at 0, 0.5, and 1.0.",
-   "shortcut": "Plucking at a node of a particular harmonic will suppress that harmonic in the resulting sound.",
-   "insight": "Energy is transferred most efficiently to modes that have an antinode at the point of plucking.",
-   "trap": "Assuming a string plucked at a point produces only the fundamental; in reality it excites a spectrum, and plucking at a node of a harmonic silences that harmonic.",
-   "ncert": "NCERT Physics XI, 14.6 Reflection of waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Newton’s speed of sound vs experiment",
+   "gist": "Newton's theoretical value for sound speed in air (280 m/s) is roughly 15% lower than the measured value.",
+   "core": "Newton attempted to calculate the speed of sound in air by assuming the process was isothermal. He derived the formula v = √(P/ρ). For air at STP, using P = 1.013 × 10⁵ Pa and ρ = 1.29 kg/m³, the formula yields approximately 280 m/s. However, experimental measurements consistently show sound speed to be about 331 m/s at 0°C. The discrepancy is approximately 51 m/s, which is a 15% error. This significant difference indicated that the isothermal assumption (constant temperature) was physically incorrect. The error arises because air does not have time to exchange heat during rapid sound oscillations.",
+   "example": "Theoretical Newton's speed vth = 280 m/s. Experimental speed vexp = 331 m/s. Difference = 331 − 280 = 51 m/s. Error = (51/331)×100 ≈ 15.4%.",
+   "shortcut": "Newton's formula underestimates sound speed because it uses the isothermal bulk modulus B=P.",
+   "insight": "Newton's math was perfect, but his physics assumption was 'too slow'—it assumed heat could move fast enough to keep the gas cool.",
+   "trap": "Thinking the error is due to measurement inaccuracy; it is actually a flaw in the thermodynamic assumption.",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
    "figure": {
-    "key": "kit/df4ca0835c75d4c3.webp",
+    "key": "kit/dee1605a63f7a064.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "cols": [
+      "Newton (Theoretical)",
+      "Experimental"
+     ],
+     "rows": [
+      [
+       "Speed (v)",
+       "280 m/s",
+       "331 m/s"
+      ],
+      [
+       "Difference (Δv)",
+       "—",
+       "51 m/s"
+      ],
+      [
+       "Error (%)",
+       "—",
+       "15.4%"
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-127",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Newton’s isothermal assumption",
+   "gist": "Newton assumed that temperature remains constant during the compressions and rarefactions of a sound wave.",
+   "core": "When sound waves pass through a gas, they create regions of high pressure (compressions) and low pressure (rarefactions). Newton hypothesized that the heat generated during compression is immediately dissipated, and the cooling during rarefaction is immediately compensated. This would make the process isothermal (ΔT = 0). For an isothermal process, PV = constant, which leads to the bulk modulus B being equal to the pressure P. Using v = √(B/ρ), Newton obtained v = √(P/ρ). This assumption fails because air is a poor conductor of heat and the vibrations occur too rapidly. It applies only if the wave frequency is extremely low.",
+   "formula": "B_{iso} = P \\implies v = \\sqrt{\\frac{P}{\\rho}}",
+   "example": "In an isothermal process, if pressure increases by 1%, volume decreases by 1%. Thus ΔP = 0.01P and -ΔV/V = 0.01. B = ΔP/(-ΔV/V) = 0.01P/0.01 = P. Check: B has units of Pressure (Pa).",
+   "shortcut": "Isothermal assumption means Bulk Modulus B = Pressure P.",
+   "insight": "Newton treated the air like a slow-moving piston where heat has plenty of time to leak out and stay balanced.",
+   "trap": "Using v = √(P/ρ) (isothermal bulk modulus B = P) instead of v = √(γP/ρ) for sound in air.",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/fd88f79aed957a37.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "V",
+      "min": 0.8,
+      "max": 1.2
+     },
+     "y": {
+      "label": "P",
+      "min": 0.8,
+      "max": 1.2
+     },
+     "curves": [
+      {
+       "fn": "1/x",
+       "label": "P ∝ 1/V"
+      }
+     ],
+     "points": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": "(V, P)"
+      },
+      {
+       "x": 0.99,
+       "y": 1.01,
+       "label": "ΔP=0.01P"
+      }
+     ],
+     "notes": "B = -V(dP/dV) = P"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-128",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Why sound is adiabatic: Rapid oscillations",
+   "gist": "Sound variations are adiabatic because they occur too fast for heat to conduct, and air is a poor thermal conductor.",
+   "core": "A process is adiabatic if there is no heat exchange with the surroundings. For sound, two factors ensure this. First, air is an excellent thermal insulator (low conductivity), so heat doesn't move easily. Second, sound vibrations are very frequent (hundreds to thousands of times per second). The time interval between a compression (heating) and a rarefaction (cooling) is so short that heat cannot migrate to equalize the temperature. Consequently, the temperature fluctuates locally, but the process remains adiabatic. This holds for the entire audible range. Only at extremely low frequencies or in highly conductive media would the process tend toward isothermal.",
+   "formula": "\\Delta Q = 0",
+   "example": "For a 1000 Hz sound wave, the time between a compression and rarefaction is only 0.0005 seconds. Heat cannot travel significant distances in such a tiny duration. Check: Unit is seconds.",
+   "shortcut": "High frequency + Low thermal conductivity = Adiabatic process.",
+   "insight": "It's like hitting a bicycle pump very fast—the barrel gets hot because the heat doesn't have time to escape to the room.",
+   "trap": "Assuming sound is adiabatic because 'no heat is generated'; heat is generated, it just doesn't move.",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/8a517cfc2736a51e.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
@@ -256,7 +1098,1649 @@
     "spec": {
      "family": "flow",
      "steps": [
-      "Excitation of Prominent Modes"
+      "Δt = 0.0005 s",
+      "Short time: No heat flow",
+      "Process is Adiabatic",
+      "B_ad = γP"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-129",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Adiabatic gas relation: PV^γ = constant",
+   "gist": "For a fast (adiabatic) change in an ideal gas, the product of pressure and volume raised to the power γ remains constant.",
+   "core": "The adiabatic relation PV^γ = constant defines how gas pressure P responds to volume changes ΔV when no heat is exchanged. Here, γ is the adiabatic exponent, calculated as the ratio of molar heat capacity at constant pressure to that at constant volume (Cₚ/Cᵥ). By differentiating this relation, we find (dP/dV) = -γ(P/V). This allows us to define the adiabatic bulk modulus B = -V(dP/dV) = γP. This 'stiffer' modulus is what sound waves actually 'feel' as they propagate. This relation assumes the gas behaves ideally. It is the foundation for the Laplace correction in acoustic theory and holds for any rapid gas compression.",
+   "example": "If a diatomic gas (γ=1.4) is compressed to half its volume adiabatically, P₂ = P₁(2)^1.4 ≈ 2.64P₁. Check: P increases more than double.",
+   "shortcut": "In adiabatic graphs, the P-V curve is steeper than the isothermal curve by a factor of γ.",
+   "insight": "The extra 'γ' comes from the fact that the temperature also rises during compression, pushing the pressure even higher.",
+   "trap": "Using P₁V₁ = P₂V₂ for sound wave calculations; that's for isothermal processes only.",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/7dc95a0a717c9b58.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "V",
+      "min": 0.5,
+      "max": 2
+     },
+     "y": {
+      "label": "P",
+      "min": 0.5,
+      "max": 4
+     },
+     "curves": [
+      {
+       "fn": "1/x**1.4",
+       "label": "PV^1.4 = const"
+      }
+     ],
+     "points": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": "P1, V1"
+      },
+      {
+       "x": 0.5,
+       "y": 2.64,
+       "label": "P2 ≈ 2.64P1"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-130",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Laplace Modified Speed of Sound v = √(γP/ρ)",
+   "gist": "The speed of sound in a gas depends on the adiabatic bulk modulus, leading to the formula v = √(γP/ρ).",
+   "core": "Newton originally assumed sound travels through air isothermally, but Laplace corrected this by noting that compressions and rarefactions occur so quickly that heat cannot escape or enter the local gas volume. This makes the process adiabatic. In an adiabatic process, the bulk modulus B is equal to γP, where P is the pressure. Substituting this into the general wave speed formula v = √(B/ρ) gives the Laplace corrected version. This formula accurately predicts the speed of sound in various gases at different temperatures. It shows that v is proportional to the square root of pressure only if density stays constant; usually, both change with temperature.",
+   "formula": "v = \\sqrt{\\frac{\\gamma P}{\\rho}}",
+   "example": "In a gas where γ = 1.4, pressure P = 1.013 × 10⁵ Pa, and density ρ = 1.29 kg m⁻³. Then v = √(1.4 × 1.013 × 10⁵ / 1.29) = √(109964) ≈ 331.6 m s⁻¹. Check: Unit is √(Pa / (kg/m³)) = √(N m⁻² / (kg m⁻³)) = m/s.",
+   "shortcut": "Remember v ∝ √T for a given gas, as P/ρ = RT/M from the ideal gas law.",
+   "insight": "The γ factor accounts for the additional 'stiffness' or restoring force provided by the temperature rise during rapid compression.",
+   "trap": "Using Newton's isothermal formula v = √(P/ρ) instead of Laplace's adiabatic v = √(γP/ρ), which underestimates the speed by about 16% (factor 1/√1.4).",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/4fe589f9ffca87dc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": 0,
+      "max": 10
+     },
+     "y": {
+      "label": "P",
+      "min": 0,
+      "max": 2
+     },
+     "curves": [
+      {
+       "fn": "1.4*sin(x)+1",
+       "label": "v = √(γP/ρ)"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-131",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "The Laplace Correction",
+   "gist": "Laplace corrected Newton's sound speed formula by using adiabatic rather than isothermal gas assumptions.",
+   "core": "Newton's derivation for the speed of sound resulted in v = √(P/ρ), which yielded roughly 280 m/s for air at STP. However, experimental results consistently showed a higher value of about 331 m/s. Pierre-Simon Laplace identified that the local temperature of air fluctuates during sound propagation because the thermal conductivity of air is low and the vibrations are extremely rapid. Because heat has no time to flow, the process is adiabatic, requiring the use of the adiabatic bulk modulus B = γP. This adjustment, known as the Laplace correction, resolves the discrepancy between classical theory and experimental observation. It is a fundamental refinement in the physics of fluids.",
+   "formula": "B_{ad} = \\gamma P",
+   "example": "Newton's formula gave v ≈ 280 m/s. Applying the Laplace correction for air (γ = 1.4), we multiply the interior of the square root by 1.4. So, vnew = 280 × √1.4 ≈ 280 × 1.183 ≈ 331.2 m/s. Check: Corrected value matches experimental 331 m/s.",
+   "shortcut": "Laplace Correction = multiply Newton's speed by √γ. For air, this factor is √1.4 ≈ 1.18.",
+   "insight": "It serves as a classic reminder that even brilliant scientists like Newton can overlook the rate of heat exchange in a dynamic process.",
+   "trap": "Thinking the correction is needed because sound is too slow; it is actually needed because the pressure cycles are too fast for heat equilibrium.",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/eb681fe7155e430b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "cols": [
+      "Theory",
+      "Process",
+      "Speed (m/s)"
+     ],
+     "rows": [
+      [
+       "Newton",
+       "Isothermal",
+       "\\approx 280"
+      ],
+      [
+       "Laplace",
+       "Adiabatic",
+       "\\approx 331.2"
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-132",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Sound Speed at STP: 331.3 m s⁻¹",
+   "gist": "Applying the Laplace correction to air at STP predicts a sound speed of 331.3 m s⁻¹, matching experimental data.",
+   "core": "Standard Temperature and Pressure (STP) is defined as 0°C (273.15 K) and 1 atm (1.013 × 10⁵ Pa). Under these conditions, the density of air is approximately 1.29 kg m⁻³. Using Laplace’s formula v = √(γP/ρ) with γ = 1.4, we calculate the speed of sound. This theoretical value of 331.3 m s⁻¹ is a hallmark of classical wave mechanics. It confirms that sound is a mechanical wave whose speed is governed by the elastic (γP) and inertial (ρ) properties of the medium. Any variation in temperature will change ρ and thus v, but the STP value remains the primary reference.",
+   "example": "At STP, P = 1.013 × 10⁵ Pa, ρ = 1.29 kg/m³, and γ = 1.4. Calculation: v = √(1.4 × 101300 / 1.29) = √(109937.9) = 331.57 m/s. NCERT uses a slightly more precise density to arrive at 331.3 m/s. Check: 331.3 m/s is the standard value.",
+   "shortcut": "Remember 331 m/s as the 'base' speed; for every 1°C rise, sound speed increases by approx 0.61 m/s.",
+   "insight": "This calculation proved that sound propagation is an adiabatic process, a major victory for 19th-century kinetic theory.",
+   "trap": "Forgetting to convert 0°C to 273 K if using the v = √(γRT/M) form of the same formula.",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/51ff0b538dad43bf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "\\rho\\text{ (kg/m}^3\\text{)}",
+      "min": 1.1,
+      "max": 1.5
+     },
+     "y": {
+      "label": "v\\text{ (m/s)}",
+      "min": 300,
+      "max": 360
+     },
+     "curves": [
+      {
+       "fn": "sqrt(1.4 * 101300 / x)",
+       "label": "v = \\sqrt{\\gamma P / \\rho}"
+      }
+     ],
+     "points": [
+      {
+       "x": 1.29,
+       "y": 331.3,
+       "label": "STP"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-133",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Agreement with Measured Speed of Sound",
+   "gist": "The theoretical value derived from Laplace's correction (331.3 m s⁻¹) aligns perfectly with experimental measurements.",
+   "core": "Scientific theories are validated by their ability to match observed data. Newton's isothermal value (280 m s⁻¹) was nearly 15% lower than reality, a discrepancy too large to be experimental error. By incorporating γ = 1.4 for the adiabatic nature of the compression cycle, the calculated value shifts to 331.3 m s⁻¹. This matches the measured speed of sound in air at 0°C. Such precise agreement provides robust evidence that gas molecules in a sound wave do not have enough time to exchange heat with their neighbors. This result holds for all gases, provided the correct γ for that specific gas's molecular structure is used.",
+   "formula": "v_{calc} \\approx v_{exp} = 331 \\text{ m s}^{-1}",
+   "example": "Newton's Error = (331 - 280)/331 × 100 ≈ 15.4%. Laplace's Result = 331.3 m/s. Difference from measured 331 m/s = |331.3 - 331|/331 × 100 ≈ 0.09%. Check: Laplace's error is negligible compared to Newton's.",
+   "shortcut": "In exams, if a speed near 330 m/s is mentioned, it implies Laplace's adiabatic assumptions are at play.",
+   "insight": "Physics often progresses by identifying small 'gaps' between theory and data, which lead to deeper understanding of energy flow.",
+   "trap": "Thinking Laplace's correction is only for air. It applies to the speed of sound in all ideal gases.",
+   "ncert": "NCERT Physics XI, 14.4 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/1e57768e33152a15.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Agreement with Measured Speed of Sound",
+      "vcalc ≈ vexp = 331 m s⁻¹"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-134",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Superposition and Wave Function Equivalence",
+   "gist": "A sinusoidal travelling wave can be represented as a linear combination of sine and cosine functions.",
+   "core": "A progressive wave is described by y(x, t) = a sin(kx - ωt + φ). This form is mathematically equivalent to the sum A sin(kx - ωt) + B cos(kx - ωt). The sine term tracks the displacement starting from zero at the origin, while the cosine term accounts for non-zero displacement at x=0, t=0. By choosing specific constants A and B, we can reconstruct any phase-shifted harmonic wave. This decomposition is crucial when analyzing the interference of multiple waves or standing waves. It assumes the medium is linear and the wave maintains a constant profile as it travels.",
+   "formula": "y(x, t) = A \\sin(kx - \\omega t) + B \\cos(kx - \\omega t)",
+   "example": "If a wave is given by y(x, t) = 3 sin(kx - ωt) + 4 cos(kx - ωt), the total wave can be written as y(x, t) = 5 sin(kx - ωt + 0.927 rad). Check: Units of A and B match y in metres.",
+   "shortcut": "A and B are just the coefficients for the two perpendicular components of the total wave amplitude vector.",
+   "insight": "Every shifted sine wave is just a mix of a pure sine and a pure cosine wave of the same frequency.",
+   "trap": "Treating A and B as frequencies or wave numbers; they are displacement amplitudes.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/7d7c2480adf71f8f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "superposition",
+     "cycles": 2,
+     "ratio": 1.33,
+     "phase": 0.927,
+     "travel": "right"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-135",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Determining Wave Amplitude from Components",
+   "gist": "The net amplitude 'a' of a harmonic wave is the geometric sum of its sine and cosine coefficients A and B.",
+   "core": "When a wave is expressed as y(x, t) = A sin(kx - ωt) + B cos(kx - ωt), the maximum displacement from the equilibrium position is the amplitude 'a'. This value is calculated as the square root of the sum of the squares of the individual coefficients A and B. This relationship follows from trigonometric identities where a² = A² + B². The amplitude 'a' must always be a positive constant representing the peak magnitude of oscillation. It determines the energy carried by the wave, which is proportional to a². The relation holds for any harmonic wave regardless of the direction of propagation.",
+   "formula": "a = \\sqrt{A^2 + B^2}",
+   "example": "A wave has components with amplitudes A = 6 mm and B = 8 mm. The net wave amplitude a = √(6² + 8²) = √(36 + 64) = √100 = 10 mm. Check: 10 mm > 6 mm or 8 mm.",
+   "shortcut": "Think of A and B as sides of a right triangle; the amplitude a is the hypotenuse.",
+   "insight": "The total energy is the sum of the energies of the sine and cosine components.",
+   "trap": "Adding A and B directly to find the net amplitude; you must use the Pythagorean sum.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/6f93ae3f08c4a8a7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vectors",
+     "vectors": [
+      {
+       "deg": 0,
+       "mag": 6,
+       "label": "A"
+      },
+      {
+       "deg": 90,
+       "mag": 8,
+       "label": "B"
+      }
+     ],
+     "resultant": "a"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-136",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Initial Phase Angle and Coefficients Ratio",
+   "gist": "The phase constant φ is defined by the ratio of the cosine coefficient B to the sine coefficient A.",
+   "core": "The initial phase angle φ determines the wave's displacement at x = 0 and t = 0. When converting from the linear combination A sin(kx - ωt) + B cos(kx - ωt) to the standard form a sin(kx - ωt + φ), the phase is calculated using tan φ = B/A. This angle indicates how much the wave is shifted relative to a pure sine wave. A positive φ shifts the wave backward in space. If the origin and start time are chosen such that the displacement is zero, φ becomes zero. This relation applies specifically to sinusoidal travelling waves in the steady state.",
+   "formula": "\\tan \\phi = B/A",
+   "example": "For a wave where A = 5 units and B = 5 units, tan φ = 5/5 = 1. Therefore, φ = arctan(1) = 45° or π/4 rad. Check: tan(π/4) = 1.",
+   "shortcut": "If B is zero, φ is 0. If A is zero, φ is π/2 (the wave becomes a cosine wave).",
+   "insight": "The phase angle 'rotates' the wave in its cycle, determining its starting height at the origin.",
+   "trap": "Confusing the order and calculating A/B instead of B/A for the tangent function.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/f78cb35a87cbdd9a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vectors",
+     "vectors": [
+      {
+       "deg": 45,
+       "mag": 7.07,
+       "label": "a",
+       "components": true,
+       "x_comp": "A",
+       "y_comp": "B",
+       "angle_label": "φ"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-137",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Direction of Wave Propagation",
+   "gist": "A wave function with the argument (kx - ωt) travels in the positive x-direction.",
+   "core": "The mathematical form y(x, t) = a sin(kx - ωt + φ) represents a wave moving along the positive x-axis. To see this, consider a point of constant phase; as time 't' increases, 'x' must also increase to keep the value (kx - ωt) constant. This describes the physical motion of the wave profile. Conversely, a wave with (kx + ωt) moves in the negative x-direction. The sign between the spatial and temporal terms determines the travel direction. This rule is universal for all progressive waves, whether they are transverse strings or longitudinal sound waves in a gas.",
+   "formula": "y(x, t) = a \\sin(kx - \\omega t + \\phi)",
+   "example": "For y = 0.05 sin(4x - 2t), as t increases from 0 to 1 s, the phase 0 occurs at x = (2/4) = 0.5 m. The wave has moved right. Check: Velocity v = ω/k = 2/4 = +0.5 m/s.",
+   "shortcut": "Same signs (kx+ωt) mean negative x-direction; opposite signs (kx-ωt) mean positive x-direction.",
+   "insight": "To stay on a specific part of the wave (like the crest), you must move forward as time pushes the wave along.",
+   "trap": "Thinking (kx + ωt) travels in +x, or that the minus sign in kx - ωt alone sets direction without checking the relative sign of the x and t terms.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/f6f2b04466c18428.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x (m)",
+      "min": 0,
+      "max": 5
+     },
+     "y": {
+      "label": "y (m)",
+      "min": -1,
+      "max": 1
+     },
+     "curves": [
+      {
+       "fn": "0.05*sin(4*x)",
+       "label": "t = 0s"
+      },
+      {
+       "fn": "0.05*sin(4*x-2)",
+       "label": "t = 1s"
+      }
+     ],
+     "points": [
+      {
+       "x": 0,
+       "y": 0,
+       "label": "Phase 0 at t=0"
+      },
+      {
+       "x": 0.5,
+       "y": 0,
+       "label": "Phase 0 at t=1"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-138",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Definition of a Wave Crest",
+   "gist": "The crest is the point in a wave that reaches the maximum possible positive displacement.",
+   "core": "In a transverse wave, the crest is the location where the medium's constituent is at its highest point above the equilibrium line. At this point, the displacement y(x, t) is equal to the positive amplitude '+a'. For a sinusoidal wave, this occurs whenever the phase argument (kx - ωt + φ) equals π/2, 5π/2, etc. Crests represent regions of maximum potential energy in the medium's oscillation. In longitudinal waves, crests correspond to regions of maximum compression or pressure. The distance between two consecutive crests is defined as the wavelength λ.",
+   "formula": "y_{max} = +a",
+   "example": "In a wave y = 2 sin(x - t), the crest occurs when sin(x - t) = 1. At t = 0, the first crest is at x = π/2 ≈ 1.57 m. Check: y(1.57, 0) = 2(1) = 2 m.",
+   "shortcut": "Crests are the 'peaks' on a graph of displacement versus position.",
+   "insight": "Tracking a crest is the easiest way to visually measure how fast a wave is travelling.",
+   "trap": "Forgetting that a crest is defined by displacement, not just a peak in any generic graph.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/2334f551b4017b2c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": 0,
+      "max": 6.28
+     },
+     "y": {
+      "label": "y",
+      "min": -2.5,
+      "max": 2.5
+     },
+     "curves": [
+      {
+       "fn": "2*sin(x)"
+      }
+     ],
+     "points": [
+      {
+       "x": 1.57,
+       "y": 2,
+       "label": "Crest: y_max = +2m"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-139",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Definition of a Wave Trough",
+   "gist": "A trough is the point of maximum negative displacement from the equilibrium position.",
+   "core": "The trough represents the lowest point reached by the constituents of the medium in a transverse wave. At this point, the displacement y(x, t) reaches its minimum value of '-a'. In a harmonic wave, troughs occur when the sine function's argument is 3π/2, 7π/2, and so on. In longitudinal waves, a trough signifies a region of maximum rarefaction or minimum pressure. Like crests, consecutive troughs are separated by exactly one wavelength λ. The vertical distance between a crest and a trough is twice the amplitude (2a).",
+   "formula": "y_{min} = -a",
+   "example": "Given y = 10 sin(kx - ωt), the displacement at the trough is exactly -10 m. The distance from crest to trough is 20 m. Check: |-10| + |10| = 20 m.",
+   "shortcut": "Troughs are the 'valleys' or the bottom-most points on the wave displacement curve.",
+   "insight": "A trough is just a crest that is half a cycle (π radians) out of phase.",
+   "trap": "Assuming the amplitude is the distance between a crest and a trough; it is only half that distance.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/dab3ca96be687743.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": 0,
+      "max": 6.28
+     },
+     "y": {
+      "label": "y",
+      "min": -12,
+      "max": 12
+     },
+     "curves": [
+      {
+       "fn": "10*sin(x)"
+      }
+     ],
+     "points": [
+      {
+       "x": 4.71,
+       "y": -10,
+       "label": "Trough: y_min = -10m"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-140",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Tracking Wave Propagation with Crests",
+   "gist": "Moving markers on wave crests visually demonstrate the velocity and direction of wave travel.",
+   "core": "By marking a specific crest (represented by a cross × in NCERT diagrams) and observing it at successive time intervals, we can determine the wave's speed. As time 't' progresses, the marker moves along the x-axis. The distance the crest moves per unit time is the wave speed v. For a wave moving in the positive x-direction, the marker moves to the right. This visual tracking shows that while the medium itself only oscillates locally, the 'shape' or 'disturbance' moves across the medium. This applies only to progressive waves, not standing waves.",
+   "formula": "v = \\frac{\\omega}{k} = \\frac{\\lambda}{T}",
+   "example": "A crest at x = 1 m at t = 0 moves to x = 3 m at t = 0.5 s. The wave speed v = Δx / Δt = (3 - 1) / 0.5 = 4 m/s. Check: Units are m/s.",
+   "shortcut": "Follow one peak to see how fast the wave 'energy' is moving.",
+   "insight": "The wave speed is the speed of the pattern, distinct from the speed of the particles.",
+   "trap": "Confusing the crest speed with the maximum particle speed (aω).",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/fecc6dc227c9d88a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x (m)",
+      "min": 0,
+      "max": 5
+     },
+     "y": {
+      "label": "y",
+      "min": -1,
+      "max": 1
+     },
+     "curves": [
+      {
+       "fn": "sin(x-4*0)",
+       "label": "t = 0s"
+      },
+      {
+       "fn": "sin(x-4*0.5)",
+       "label": "t = 0.5s"
+      }
+     ],
+     "points": [
+      {
+       "x": 1.57,
+       "y": 1,
+       "label": "Crest 1"
+      },
+      {
+       "x": 3.57,
+       "y": 1,
+       "label": "Crest 2"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-141",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Particle Motion at a Fixed Location",
+   "gist": "Individual constituents of a medium oscillate in Simple Harmonic Motion (SHM) as a wave passes.",
+   "core": "By focusing on a single point in the medium (marked by a solid dot • at the origin), we observe that it does not travel with the wave. Instead, it moves up and down (transverse) or back and forth (longitudinal) about its equilibrium position. This motion is periodic with time period T and is purely sinusoidal. The plots at different times show that while the wave profile shifts horizontally, the particle only undergoes displacement y(t). Every particle in the medium executes SHM with the same frequency and amplitude but with different relative phases. This holds provided the wave is not attenuated.",
+   "formula": "y(0, t) = -a \\sin(\\omega t - \\phi)",
+   "example": "For y = 0.1 sin(kx - 10t), a particle at x = 0 moves as y = -0.1 sin(10t). Its maximum speed is vₚ = aω = 0.1 × 10 = 1 m/s. Check: y varies between ±0.1 m.",
+   "shortcut": "A wave is many SHM oscillators side-by-side, each slightly delayed in time.",
+   "insight": "Waves transport energy across distances without transporting the matter of the medium itself.",
+   "trap": "Thinking particles move along the x-direction in a transverse wave. They only move vertically.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/d00f9843612d9c19.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "t (s)",
+      "min": 0,
+      "max": 1
+     },
+     "y": {
+      "label": "y (m)",
+      "min": -0.15,
+      "max": 0.15
+     },
+     "curves": [
+      {
+       "fn": "-0.1*sin(10*x)",
+       "label": "y = -0.1 sin(10t)"
+      }
+     ],
+     "points": [
+      {
+       "x": 0.157,
+       "y": -0.1,
+       "label": "y_max"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-142",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Particle Motion in a Travelling Wave",
+   "gist": "In a progressive wave, particles of the medium perform SHM about their fixed equilibrium positions.",
+   "core": "A sinusoidal travelling wave function y(x, t) = a sin(kx - ωt + φ) describes two simultaneous motions. At any fixed instant t, the wave has a sinusoidal spatial shape. At any fixed location x, the constituent of the medium undergoes simple harmonic motion (SHM). A solid dot at the origin (x=0) moves periodically up and down (for a transverse wave) as the crests and troughs pass through. It is essential to note that the wave energy and shape travel forward, but the particles themselves do not move with the wave; they only oscillate locally about their mean positions. This local oscillation is what Eq. 14.2 models over time.",
+   "example": "A wave passes through a point. At t = 0, the particle is at y = 0. As time increases, its displacement follows y = -a sin(ωt). If a = 2 cm and ω = π rad/s, at t = 0.5 s, y = -2 sin(π/2) = -2 cm. \nCheck: The displacement is within the amplitude range [-2, 2] cm.",
+   "shortcut": "Wave speed is the speed of the 'shape' (energy), while particle speed is the vertical rate of change dy/dt.",
+   "insight": "Think of a 'Mexican wave' in a stadium: people only stand up and sit down (local SHM), but the 'disturbance' circles the entire stadium.",
+   "trap": "Confusing wave velocity (v) with particle velocity (dy/dt). Particles do not travel with the wave.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/f4400db5b0728ce4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "t (s)",
+      "min": 0,
+      "max": 2
+     },
+     "y": {
+      "label": "y (cm)",
+      "min": -2.5,
+      "max": 2.5
+     },
+     "curves": [
+      {
+       "fn": "-2*sin(pi*x)",
+       "label": "y = -2 sin(πt)"
+      }
+     ],
+     "points": [
+      {
+       "x": 0.5,
+       "y": -2,
+       "label": "-2 cm"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-143",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Initial Phase Angle φ",
+   "gist": "The constant φ represents the initial state of the wave's displacement at the origin at t = 0.",
+   "core": "In the wave function y(x, t) = a sin(kx - ωt + φ), the entire argument (kx - ωt + φ) is called the phase. The constant φ is specifically the initial phase angle. It accounts for the starting conditions of the oscillation: it determines the displacement y at the specific coordinates x = 0 and t = 0. Mathematically, choosing φ is equivalent to representing the wave as a linear combination of sine and cosine functions. By adjusting the start time or the choice of origin, φ can often be set to zero for convenience. It is a constant that shifts the sine wave horizontally.",
+   "example": "A wave has y(x, t) = a sin(kx - ωt + π/2). At x = 0 and t = 0, y = a sin(π/2) = a. This means at the start, the particle at the origin is at its maximum positive displacement (crest). \nCheck: y(0,0) = a indicates a cosine-like start.",
+   "shortcut": "φ = 0 means the particle at the origin starts at y = 0 at t = 0 and moves in the direction determined by the wave function.",
+   "insight": "The phase angle φ is like the starting mark for a runner; it tells you exactly where the wave is in its cycle when you start your stopwatch.",
+   "trap": "Forgetting that φ is a constant; it does not change with x or t, unlike the total phase.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/1d41567b340512f0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": 0,
+      "max": 10
+     },
+     "y": {
+      "label": "y",
+      "min": -1.2,
+      "max": 1.2
+     },
+     "curves": [
+      {
+       "fn": "sin(x + pi/2)",
+       "label": "y = a sin(kx - ωt + π/2)"
+      }
+     ],
+     "points": [
+      {
+       "x": 0,
+       "y": 1,
+       "label": "y(0,0) = a"
+      }
+     ],
+     "notes": "φ = π/2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-144",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Periodicity of the Sine Function",
+   "gist": "The sine function repeats its value every 2π radians, defining the spatial and temporal cycles of waves.",
+   "core": "The sinusoidal nature of a wave stems from the property that sin(θ) = sin(θ + 2nπ) for any integer n. In a progressive wave, this means the displacement y repeats whenever the phase increases by 2π. Spatially, at a fixed time, the wave repeats its shape over a distance λ such that kλ = 2π. Temporally, at a fixed position, the particle completes one full oscillation over a time period T such that ωT = 2π. This fundamental 2π periodicity is why waves are described as harmonic or periodic disturbances. It applies strictly to harmonic waves and not to non-periodic pulses.",
+   "formula": "\\sin(\\theta) = \\sin(\\theta + 2\\pi)",
+   "example": "If a wave phase at x=1m is π/3, the displacement will be identical at a point where the phase is π/3 + 2π = 7π/3. This distance difference is exactly one wavelength λ. \nCheck: 7π/3 - π/3 = 2π rad.",
+   "shortcut": "Every 2π change in the sine argument returns the particle to the exact same state of motion.",
+   "insight": "A circle has 360° or 2π radians; just as moving around a circle brings you back to the start, a 2π phase shift returns a wave to the same displacement.",
+   "trap": "Mistaking π for a full cycle; π represents a half-cycle (displacement goes from zero to zero but direction reverses).",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/3181046b60fb01c1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "sine",
+     "cycles": 2.5,
+     "label": "\\sin(\\theta) = \\sin(\\theta + 2\\pi)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-145",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Angular Frequency ω and its Units",
+   "gist": "Angular frequency ω measures the rate of change of phase with time in radians per second.",
+   "core": "Angular frequency, denoted by ω, represents the time rate of change of the phase of the wave. It is defined as the phase change per unit time and is related to the time period T by the relation ω = 2π/T. In the SI system, its unit is radians per second (rad s⁻¹). While frequency ν counts the number of full cycles per second, ω measures the 'angular' progress through a cycle. This quantity is central to the wave equation as it determines how fast the particles at a fixed location oscillate. This definition assumes a constant rate of oscillation.",
+   "formula": "\\omega = \\frac{2\\pi}{T} = 2\\pi\\nu",
+   "example": "If a wave completes one full oscillation in T = 0.5 s, then the angular frequency is ω = 2π / 0.5 = 4π rad s⁻¹. Numerically, 4 × 3.14 ≈ 12.56 rad s⁻¹. \nCheck: 1/T = 2 Hz; 2π(2) = 4π rad s⁻¹.",
+   "shortcut": "To find ω from frequency ν, simply multiply by 2π. To find it from T, divide 2π by T.",
+   "insight": "ω is like the speedometer of the phase; it tells you how many 'radians' of the sine cycle are covered every second.",
+   "trap": "Using degrees instead of radians in calculations involving ω. In SI, ω must be in rad s⁻¹.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/179f7ddb7d73940e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "t (s)",
+      "min": 0,
+      "max": 1
+     },
+     "y": {
+      "label": "Phase (rad)",
+      "min": 0,
+      "max": 15
+     },
+     "curves": [
+      {
+       "fn": "12.56*x",
+       "label": "slope = ω = 4π"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-146",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Relation Between Frequency and Angular Frequency",
+   "gist": "Frequency ν is the number of cycles per second, related to angular frequency by ν = ω / 2π.",
+   "core": "Frequency (ν) is the number of complete oscillations performed by a medium particle in one second. Since one full oscillation corresponds to a phase change of 2π radians, the total phase change per second (ω) is 2π times the number of oscillations per second (ν). Thus, ω = 2πν. This relationship is a standard conversion used to switch between the 'cycles' viewpoint and the 'calculus' or 'angular' viewpoint of wave motion. It holds for all periodic waves where the oscillation rate is uniform over time.",
+   "formula": "\\nu = \\frac{\\omega}{2\\pi}",
+   "example": "A string vibrates with an angular frequency ω = 31.4 rad s⁻¹. The frequency is ν = ω / 2π = 31.4 / (2 × 3.14) = 31.4 / 6.28 = 5 Hz. \nCheck: 5 cycles/sec × 2π rad/cycle = 10π ≈ 31.4 rad/sec.",
+   "shortcut": "Remember ω = 2πν. If you see 'rad/s', it is ω. If you see 'Hz' or 'per sec', it is ν.",
+   "insight": "ν counts 'laps' around a track, while ω counts the 'angle' covered. 1 lap = 2π radians.",
+   "trap": "Dividing by 2π to get ω from ν. Correct is ω = 2πν.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/5215ecf983ee49f1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "cols": [
+      "Quantity",
+      "Relation",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Frequency ν",
+       "ν = ω/2π",
+       "5 Hz"
+      ],
+      [
+       "Angular ω",
+       "ω = 2πν",
+       "31.4 rad/s"
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-147",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "The Hertz (Hz): Unit of Frequency",
+   "gist": "The SI unit of frequency is the hertz (Hz), representing one full oscillation or cycle per second.",
+   "core": "The hertz (Hz) is the standard unit for frequency ν. One hertz is defined as one cycle per second (1 Hz = 1 s⁻¹). Named after Heinrich Hertz, it quantifies how many times a periodic event repeats in a unit of time. In wave mechanics, if a source has a frequency of 50 Hz, it means it generates 50 waves every second, and every particle in the medium through which the wave travels also completes 50 oscillations per second. This unit is used for all periodic phenomena including sound, light, and radio waves.",
+   "formula": "1 \\text{ Hz} = 1 \\text{ s}^{-1}",
+   "example": "A tuning fork vibrates 256 times in one second. Its frequency is 256 Hz. The time for one oscillation (T) is 1/256 ≈ 0.0039 s. \nCheck: 256 Hz × 1 s = 256 cycles.",
+   "shortcut": "1 Hz = 1 cycle per second. 1 kHz = 1000 Hz, 1 MHz = 10⁶ Hz.",
+   "insight": "When you hear a 440 Hz sound note, your eardrum is actually being pushed and pulled 440 times every single second.",
+   "trap": "Using Hertz for angular frequency (ω). ω should be in rad/s, while ν is in Hz.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/982a11192b82091f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Hertz (Hz): Unit of Frequency",
+      "1 Hz = 1 s⁻¹"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-148",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Wave Amplitude: Maximum Displacement",
+   "gist": "Amplitude 'a' is the magnitude of the maximum displacement of a particle from its mean position.",
+   "core": "In the equation y(x, t) = a sin(kx - ωt + φ), the coefficient 'a' represents the amplitude. Since the sine function oscillates between +1 and -1, the displacement y varies between +a and -a. Amplitude is always a positive constant representing the 'peak' distance from the equilibrium (y=0). It is a measure of the energy carried by the wave; in many systems, energy is proportional to the square of the amplitude. In Example 14.2, the coefficient is 0.005 m, which identifies the maximum distance any string particle moves from its rest position as 5 mm.",
+   "formula": "y_{\\text{max}} = a",
+   "example": "Given y = 0.005 sin(80x - 3t) in SI units. The coefficient 'a' is 0.005 m. To convert to mm: 0.005 × 1000 = 5 mm. \nCheck: 0.005 m is 1/200th of a metre, which is indeed 5 mm.",
+   "shortcut": "The amplitude is simply the number multiplying the sine or cosine function in the wave equation.",
+   "insight": "Amplitude is like the height of a swing from its resting point; it doesn't tell you how fast it's swinging, just how far it goes.",
+   "trap": "Confusing amplitude with peak-to-peak displacement. Peak-to-peak is 2a, while amplitude is just a.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/58a6c5a7b45fbc86.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "sine",
+     "cycles": 1,
+     "travel": "right"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-149",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Calculating wavelength from wave number k",
+   "gist": "Wavelength λ is the distance between identical phases, determined by the wave number as λ = 2π/k.",
+   "core": "The angular wave number k, or propagation constant, represents the phase change per unit distance. For a sinusoidal wave, the phase repeats every 2π radians. Therefore, the distance required for a full phase cycle is given by the ratio of a full circle (2π) to the rate of phase change with distance (k). This distance is the wavelength λ. In Example 14.2, where k is given as 80.0 rad m⁻¹, this relation allows us to calculate the spatial periodicity of the string's profile at any fixed instant. This calculation assumes the medium is homogeneous and the wave is monochromatic.",
+   "formula": "\\lambda = \\frac{2\\pi}{k}",
+   "example": "Given k = 80.0 m⁻¹. Wavelength λ = 2π / 80.0 ≈ 6.28318 / 80.0 = 0.078539 m. Converting to centimetres: 0.078539 × 100 = 7.8539 cm. Check: cm unit is consistent with small-scale string waves.",
+   "shortcut": "For quick estimates, λ ≈ 6.28/k. If k is large, λ is small, indicating many wave cycles per unit length.",
+   "insight": "Just as frequency tells you how many cycles happen per second, the wave number k tells you how many radians of phase are packed into one metre.",
+   "trap": "Confusing k with the number of waves per unit length; k is actually 2π times that number.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/e797205cb957df0a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Calculating wavelength from wave number k",
+      "λ = 2π/k"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-150",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Period and angular frequency: T = 2π/ω",
+   "gist": "The time period T is the duration of one complete oscillation of a medium particle, related to angular frequency by T = 2π/ω.",
+   "core": "Every constituent of the medium in a harmonic wave undergoes simple harmonic motion about its equilibrium position. The angular frequency ω measures the rate of phase change over time in rad/s. A full oscillation corresponds to a phase change of 2π radians. Thus, the time taken for one full cycle, the period T, is 2π divided by the angular frequency. This temporal periodicity is inverse to the frequency ν, such that ν = 1/T = ω/2π. This relationship holds strictly for periodic waves where every cycle is identical in duration and amplitude.",
+   "formula": "T = \\frac{2\\pi}{\\omega}",
+   "example": "In the example, ω = 3.0 rad s⁻¹. The period T = 2π / 3.0 ≈ 6.283 / 3.0 = 2.094 s. The frequency f = 1 / 2.094 ≈ 0.477 Hz. Check: 0.48 Hz × 2.09 s ≈ 1 (reciprocal check).",
+   "shortcut": "T and ω are inversely proportional. Always remember that ω contains the 2π factor, while frequency ν does not.",
+   "insight": "If ω is high, the particles of the string are vibrating very rapidly, resulting in a very short time period for each oscillation.",
+   "trap": "Using ν = ω or T = 1/ω. Always include the 2π factor when converting between angular and cyclic rates.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/c936d9afe61296c0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "t (s)",
+      "min": 0,
+      "max": 5
+     },
+     "y": {
+      "label": "y (m)",
+      "min": -1,
+      "max": 1
+     },
+     "curves": [
+      {
+       "fn": "sin(3*x)",
+       "label": "y vs t at fixed x"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-151",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Displacement at specific position x and time t",
+   "gist": "To find the state of the medium at a specific point and time, substitute the x and t values into the wave function y(x,t).",
+   "core": "A progressive wave function y(x, t) = a sin(kx - ωt + φ) provides a complete spatial and temporal description. By fixing x = x₀, the equation describes the SHM of a single particle over time. By fixing t = t₀, it reveals the snapshot of the wave shape across the medium. Substituting specific coordinates like x = 30.0 cm and t = 20 s allows us to calculate the exact displacement of that particular element at that precise instant. This represents the vertical distance of the string element from its mean position for a transverse wave.",
+   "formula": "y(x,t) = a \\sin(kx - \\omega t)",
+   "example": "For y = 0.005 sin(80x - 3t) with x = 0.3 m and t = 20 s: Argument = (80 × 0.3) - (3 × 20) = 24 - 60 = -36 radians. We add multiples of 2π (12π ≈ 37.699) to get -36 + 37.699 = 1.699 rad. Displacement y = 0.005 sin(1.699). Check: result must be ≤ 0.005 m.",
+   "shortcut": "Ensure x is in metres if k is in m⁻¹. Always check if your calculator is in Radian mode before computing the sine.",
+   "insight": "A wave is like a movie; x tells you which actor to watch, and t tells you at which frame of the movie to look.",
+   "trap": "Substituting x in cm when k is in m⁻¹. Units must be consistent within the sine argument to yield a dimensionless value.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/2f759fff350db0f1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Displacement at specific position x and time t",
+      "y(x,t) = a sin(kx - ω t)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-152",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Converting radians to degrees for sine functions",
+   "gist": "The argument of the wave function is in radians; convert to degrees using 1 rad ≈ 57.3° to interpret the phase position.",
+   "core": "In physics, the arguments of trigonometric functions in wave equations are naturally in radians because k and ω are defined using 2π. When a value like 1.699 radians is obtained, it specifies the phase. Since π radians equals 180 degrees, the conversion factor is 180/π. Thus, 1.699 rad × (180/3.14159) ≈ 97.35 degrees. This places the particle just past its maximum positive displacement (the crest at 90 degrees). Understanding this conversion is vital for visualizing where in its oscillation cycle a specific medium element is at any given time.",
+   "formula": "\\theta_{deg} = \\theta_{rad} \\times \\frac{180}{\\pi}",
+   "example": "Convert 1.699 rad to degrees. θ = 1.699 × (180 / 3.14159) = 1.699 × 57.2958 = 97.345°. Since sin(90°) = 1 and sin(180°) = 0, sin(97°) should be slightly less than 1. Check: sin(97.3°) ≈ 0.992.",
+   "shortcut": "Remember π/2 ≈ 1.57 rad. Since 1.699 > 1.57, the phase is slightly more than 90°, placing it in the second quadrant.",
+   "insight": "Degrees are arbitrary human units (1/360th of a circle), while radians are natural ratios of arc length to radius.",
+   "trap": "Leaving the calculator in Degree mode but entering radian values directly into the sine function.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/93476444c91520f0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "unitcircle",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "unitcircle",
+     "deg": 97
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-153",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Interpreting displacement result y ≈ a",
+   "gist": "When the phase (kx - ωt) yields a value close to π/2, the displacement y is approximately equal to the amplitude a.",
+   "core": "The maximum displacement a wave can achieve is its amplitude 'a'. In the specific calculation for Example 14.2, the sine of the phase angle (1.699 radians or ≈ 97 degrees) is approximately 0.99. Multiplying this by the amplitude of 0.005 m gives a displacement of approximately 0.00496 m. In practical physics problems, this is often rounded to 0.005 m or 5 mm. This tells us that at x = 30 cm and t = 20 s, the string element is almost exactly at its crest. This result is only valid if the wave remains linear and damping is neglected.",
+   "example": "Amplitude a = 0.005 m. Phase θ = 1.699 rad. y = 0.005 × sin(1.699) = 0.005 × 0.9917 = 0.0049585 m. Rounding to significant figures: y ≈ 0.005 m = 5 mm. Check: y cannot exceed a = 5 mm, so 4.96 mm is physically sensible.",
+   "shortcut": "If the sine argument is close to π/2 (1.57), 3π/2 (4.71), etc., the displacement will be near the maximum magnitude |a|.",
+   "insight": "At this specific moment and location, the particle has nearly stopped moving upward and is about to start its journey back toward the equilibrium position.",
+   "trap": "Forgetting that displacement y is a signed quantity; a crest is +a and a trough is -a.",
+   "ncert": "NCERT Physics XI, 14.3 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/3c55209406275475.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "θ (rad)",
+      "min": 0,
+      "max": 3.14
+     },
+     "y": {
+      "label": "y (mm)",
+      "min": 0,
+      "max": 6
+     },
+     "curves": [
+      {
+       "fn": "5*sin(x)",
+       "label": "y = a sinθ"
+      }
+     ],
+     "points": [
+      {
+       "x": 1.699,
+       "y": 4.96,
+       "label": "y ≈ 5 mm"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-154",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Detecting Sound: The Final Step in Wave Propagation",
+   "gist": "Ears and microphones act as sensors that convert pressure variations in air into electrical signals for the brain or machines.",
+   "core": "Mechanical waves, specifically sound, travel through air as a series of pressure and density fluctuations. For these waves to be useful, they must be captured by a receiver. In biological systems, the human ear's eardrum vibrates in response to these pressure changes, which the nervous system then processes as sound. In technology, microphones use diaphragms to convert these mechanical oscillations into electrical pulses. This detection is only possible because the wave carries energy and momentum from the source to the receiver. The detector must be sensitive enough to respond to the specific frequency range of the wave.",
+   "example": "A microphone diaphragm has an area of 2.0 x 10⁻⁴ m². If a sound wave exerts a peak pressure of 0.02 Pa, the peak force on the diaphragm is F = P x A = 0.02 x 2.0 x 10⁻⁴ = 4.0 x 10⁻⁶ N. This tiny force is sufficient to generate a measurable voltage. Check: F is in Newtons (N).",
+   "shortcut": "Detection always involves converting the wave's mechanical energy into a signal (nerve impulse or voltage).",
+   "insight": "Think of the eardrum as a sensitive drumhead that mirrors the exact vibration pattern of the air molecules hitting it.",
+   "trap": "Thinking that the air molecules travel bodily from the speaker to the listener, rather than only transmitting the pressure disturbance.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/aa252cf02a4c20d5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Detecting Sound: The Final Step in Wave Propagation",
+      "For these waves to be useful"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-155",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Human Speech and Hearing: A Wave Cycle",
+   "gist": "Speech is the generation of sound waves through air, while hearing is the process of detecting these disturbances.",
+   "core": "Communication via speech is a practical application of wave mechanics. When we speak, our vocal cords vibrate, creating periodic compressions and rarefactions in the surrounding air. These disturbances propagate outward as longitudinal waves. The air itself does not move bodily toward the listener; rather, the energy of the disturbance is passed from one molecule to the next. The hearing process at the other end involves the ear picking up these oscillations and translating them back into meaningful information. This entire process relies on air as a medium to support the transmission of pressure waves.",
+   "example": "A microphone diaphragm has an area of 2.0 x 10⁻⁴ m². If a sound wave exerts a peak pressure of 0.02 Pa, the peak force on the diaphragm is F = P x A = 0.02 x 2.0 x 10⁻⁴ = 4.0 x 10⁻⁶ N. Check: F is in Newtons (N).",
+   "shortcut": "Speech is the 'Source' (oscillation) and Hearing is the 'Detector' (perception) in a wave system.",
+   "insight": "Every word you hear is a unique pattern of air pressure changes hitting your eardrum in a specific sequence.",
+   "trap": "Confusing the speed of the wave (340 m/s) with the speed of individual air particles.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/228bc3c50e978cc4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Human Speech and Hearing: A Wave Cycle",
+      "Speech is the generation of sound waves through air"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-156",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Scientific Roots of Wave Analysis",
+   "gist": "Modern wave science began in the 17th century with systematic mathematical and physical studies.",
+   "core": "The formal scientific inquiry into how waves move and behave is relatively modern, tracing back to the 1600s. Before this period, waves were observed but not mathematically modeled. During the seventeenth century, scientists moved beyond qualitative descriptions to formulate laws regarding wave propagation, reflection, and refraction. This era established that waves are not just random motions but follow predictable physical principles related to the elasticity and inertia of the medium. These foundational studies eventually led to the modern displacement relations and speed formulas we use today in JEE physics.",
+   "example": "Galileo in the early 1600s observed that vibrations produce sound. If a string vibrates 440 times per second, the period is T = 1/f = 1/440 ≈ 0.00227 s. Check: T is in seconds (s).",
+   "shortcut": "Wave science transition: from simple observation to 17th-century mathematical modeling.",
+   "insight": "The 17th century was a turning point where waves were recognized as a fundamental way energy moves through space.",
+   "trap": "Assuming wave mechanics was fully understood in antiquity; formal analysis is a 17th-century development.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/3a19cbc84f06ea3b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "t (s)",
+      "min": 0,
+      "max": 0.005
+     },
+     "y": {
+      "label": "Displacement",
+      "min": -1,
+      "max": 1
+     },
+     "curves": [
+      {
+       "fn": "cos(2*pi*440*x)",
+       "label": "f = 440 Hz"
+      }
+     ],
+     "points": [
+      {
+       "x": 0.00227,
+       "y": 1,
+       "label": "T = 0.00227s"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-157",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Pioneers of Wave Theory: Huygens, Hooke, and Newton",
+   "gist": "Huygens, Hooke, and Newton provided the essential framework for understanding wave propagation and mechanics.",
+   "core": "The development of wave theory is credited to several key 17th-century scientists. Christiaan Huygens is famous for the 'Huygens Principle,' explaining how each point on a wavefront acts as a source of secondary waves. Robert Hooke contributed through his study of elasticity, which is the restoring force necessary for mechanical waves. Isaac Newton investigated the speed of sound and the mechanical properties of the medium. Together, their work established that wave motion depends on the balance between a medium's ability to deform (elasticity) and its resistance to change in motion (inertia). This is the basis for all mechanical wave equations.",
+   "example": "Newton calculated the speed of sound in air as v = √(P/ρ). If P = 1.013 x 10⁵ Pa and ρ = 1.29 kg/m³, then v ≈ 280 m/s. (Laplace later corrected this to include γ, giving ≈331 m/s.) Check: v is in m/s.",
+   "shortcut": "Huygens = Wavefronts; Hooke = Elasticity; Newton = Mechanical Speed laws.",
+   "insight": "Wave theory required a blend of light studies (Huygens) and mechanical laws (Newton/Hooke) to become a unified field.",
+   "trap": "Attributing the wave theory of light solely to Newton; Newton actually favored the particle (corpuscular) theory.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/ea4115846a9df74e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Pioneers of Wave Theory: Huygens, Hooke, and Newton",
+      "Robert Hooke contributed through his study of elasticity"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-158",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Oscillations in Connected Springs",
+   "gist": "Disturbances travel through a chain of springs while each individual spring only oscillates about its fixed equilibrium point.",
+   "core": "In a system of interconnected springs, a disturbance at one end creates a wave that travels through the entire chain. Each individual spring element undergoes small oscillations about its mean equilibrium position. Crucially, the springs do not travel with the wave; they stay at their local positions. The 'pulse' or 'wave' is the transfer of state (compression or extension) from one spring to the next. This illustrates the fundamental nature of mechanical waves: the medium (springs) stays put while the disturbance (energy) moves. The speed depends on the spring constant and the mass of the springs.",
+   "example": "A string under tension T = 50 N with linear mass density μ = 0.5 kg/m carries a transverse pulse at v = √(T/μ) = √(50/0.5) = 10 m/s. Check: v is in m/s.",
+   "shortcut": "Waves = Moving Disturbance + Stationary Medium (oscillating locally).",
+   "insight": "Imagine a 'stadium wave': people stand up and sit down (local oscillation), but the 'wave' travels around the circle.",
+   "trap": "Thinking that a high-speed wave means the particles of the medium are also moving at that high speed.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/928f029d2fa316b2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Oscillations in Connected Springs",
+      "Disturbances travel through a chain of springs"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-159",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Spring Couplings in Train Bogies",
+   "gist": "Springs between railway carriages transmit pushes or pulls without the carriages themselves moving bodily over long distances initially.",
+   "core": "Railway bogies are often connected by spring couplings. If one carriage is pushed, the spring compresses and then pushes the next carriage. This is a macroscopic example of how a disturbance travels through a medium. Each carriage oscillates slightly about its position as the pulse passes. There is no net 'bodily' displacement of the entire train of carriages at the moment the disturbance is transmitted. This mechanical linkage allows force and energy to propagate from the engine to the rear cars. It serves as a perfect model for longitudinal wave propagation in solids where atoms are linked by interatomic forces.",
+   "example": "A train 200 m long transmits a jerk from the engine to the last bogie in 2 s, so the pulse speed is v = distance/time = 200/2 = 100 m/s. Check: v is in m/s.",
+   "shortcut": "Coupled systems transmit energy via local oscillations, not bulk transport of the components.",
+   "insight": "The spring coupling acts like the 'bonds' between atoms in a solid, passing the 'message' of movement.",
+   "trap": "Ignoring the fact that the carriages only move significantly once the entire train reaches a steady state.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/0d8d7105ea95bfcb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "spring",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "spring",
+     "state": "stretched",
+     "mass": "Bogie 2",
+     "label": "F = -kx",
+     "note": "v = 100 m/s"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-160",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Sound as Density Variations",
+   "gist": "In sound propagation, changes in air density act like the stretching or squeezing of a physical spring.",
+   "core": "When sound travels through a gas like air, it creates regions where molecules are packed closely (compression) and regions where they are spread out (rarefaction). These fluctuations in density are mathematically analogous to the extension and compression of a spring. A region of higher density has higher pressure, which 'pushes' the neighboring lower-pressure region. This elastic property of the fluid allows the longitudinal wave to propagate. Without this ability to change density and exert a restoring pressure, sound could not travel through a medium. Thus, the medium must be compressible for longitudinal waves to exist.",
+   "formula": "ΔP = -B (ΔV/V)",
+   "example": "If air density increases by 0.1% in a compression (Δρ/ρ = 0.001), and the Bulk Modulus B of air is 1.42 x 10⁵ Pa, the pressure change is ΔP = B(Δρ/ρ) = 1.42 x 10⁵ x 0.001 = 142 Pa. Check: ΔP is in Pascals (Pa).",
+   "shortcut": "Compression = High Density = Spring Squeeze; Rarefaction = Low Density = Spring Stretch.",
+   "insight": "Sound is essentially a 'pressure wave' that turns the invisible air into a giant, oscillating spring.",
+   "trap": "Mistaking a sound wave for a transverse wave; air cannot support shear, so sound must be longitudinal.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/3c09ec85da701cc2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "cols": [
+      "Region",
+      "Air density",
+      "Spring Analogy"
+     ],
+     "rows": [
+      [
+       "Compression",
+       "High",
+       "Compressed"
+      ],
+      [
+       "Rarefaction",
+       "Low",
+       "Stretched"
+      ]
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-161",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "The Mechanism of Longitudinal Pulses",
+   "gist": "Compressions push molecules into adjacent regions, creating new compressions and trailing rarefactions in a continuous chain.",
+   "core": "Longitudinal waves propagate through a cycle of molecule displacement. When a source (like a piston) pushes forward, it creates a 'compression' where molecules are crowded. These crowded molecules collide with and move into the next adjoining region, creating a new compression there. Behind them, they leave a 'rarefaction' where the density is now lower. This process repeats sequentially along the direction of the wave. The energy is transferred by these successive collisions and pressure changes. The wave speed is determined by how quickly the medium can pass this density change forward, which depends on its bulk modulus and density.",
+   "example": "In water, B = 2.2 x 10⁹ Pa and ρ = 1000 kg/m³. The speed of the longitudinal pulse is v = √(2.2 x 10⁹ / 1000) = √(2.2 x 10⁶) ≈ 1483 m/s. Check: v is in m/s.",
+   "shortcut": "Longitudinal wave: Particle motion is PARALLEL to wave propagation.",
+   "insight": "It is like a queue of people; a push at the back travels to the front as each person bumps the next and returns to their spot.",
+   "trap": "Thinking that particles move into a vacuum during rarefaction; they just move further apart than their average distance.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/238d5247f92b82e5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Mechanism of Longitudinal Pulses",
+      "Compressions push molecules into adjacent regions"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-162",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Crystal lattice as a spring-mass system",
+   "gist": "Periodic arrangements of atoms in solids act like masses connected by springs, facilitating wave propagation.",
+   "core": "In a crystalline solid, atoms are arranged in a highly ordered, periodic lattice structure. Each atom effectively acts as a mass point, while the interatomic forces holding the crystal together behave like elastic springs connecting these points. When one atom is disturbed, the spring-like forces transmit the displacement to its neighbors, creating a mechanical wave. This microscopic model explains how sound travels through solids. The elasticity of these 'atomic springs' determines the speed of the wave. The model fails at very high frequencies where the wavelength becomes comparable to the interatomic spacing, requiring a quantum mechanical treatment of phonons.",
+   "example": "Treat the chain as masses m=1.67 x 10⁻²⁷ kg joined by springs k=20 N/m; the natural angular frequency is ω=√(k/m), giving ω≈3.5 x 10¹³ rad/s, not a frequency in Hz.",
+   "shortcut": "Treat interatomic bonds as springs to calculate bulk modulus and wave speed.",
+   "insight": "Every solid object is essentially a giant network of springs; this is why solids are elastic and can transmit sound efficiently.",
+   "trap": "Thinking that atoms themselves travel across the crystal; only the energy/disturbance moves, not the matter.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/62f1afa85d573f75.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Crystal lattice as a spring-mass system",
+      "requiring a quantum mechanical treatment of phonons"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-163",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Generation of a wave pulse in a string",
+   "gist": "A sudden jerk at one end of a stretched string creates a localized disturbance called a pulse.",
+   "core": "When the end of a long, stretched string is pulled suddenly and returned to its equilibrium position, a single pulse is generated. This pulse is a disturbance that carries energy and momentum along the string. As the pulse passes, each segment of the string moves up and down (perpendicular to the string's length) and then returns to its original position. Because the particles move at 90 degrees to the direction of energy travel, this is a transverse wave. In a perfectly elastic and frictionless string, the pulse shape would remain unchanged. In real scenarios, internal friction leads to attenuation.",
+   "example": "A string is jerked once, creating a pulse that travels 5 m in 0.5 s. The wave speed v = distance/time = 5/0.5 = 10 m/s. If the pulse width is 0.2 m, the time any single point is in motion is Δt = width/v = 0.2/10 = 0.02 s. Check: Unit is m/s.",
+   "shortcut": "For a transverse pulse, particle velocity is vertical while wave velocity is horizontal.",
+   "insight": "A wave pulse is like a 'package' of energy moving through space without requiring the medium to migrate.",
+   "trap": "Thinking the string itself travels horizontally with the pulse; only the displacement pattern moves horizontally while each segment moves vertically.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/234e3f210d57dc42.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Generation of a wave pulse in a string",
+      "In real scenarios, internal friction leads to attenuation"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-164",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Pulse damping in long strings",
+   "gist": "Mechanical pulses gradually lose energy and amplitude as they travel, eventually disappearing in very long media.",
+   "core": "In an ideal, non-dissipative string, a pulse would travel indefinitely without changing shape. However, real strings experience internal friction and air resistance, which convert the wave's mechanical energy into heat. This process is called damping. If the string is significantly longer than the pulse size, the amplitude decreases continuously as it moves away from the source. Eventually, the pulse 'damps out' completely before reaching the far end. This prevents the wave from reflecting back, allowing us to study 'progressive' or travelling waves without the complication of standing wave interference.",
+   "example": "A pulse starts with an amplitude of 10 cm. Due to damping, its amplitude reduces by 10% every meter. After 5 meters, the amplitude A = 10 × (0.9)⁵ ≈ 10 × 0.59 = 5.9 cm. If the string is 100 m long, the pulse will be virtually undetectable. Check: Unit is cm.",
+   "shortcut": "Neglect reflections in calculations if the medium is described as 'infinitely long' or 'highly dissipative'.",
+   "insight": "Damping is why you cannot hear someone shouting from a kilometer away; the sound pulse energy dissipates into the air.",
+   "trap": "Confusing damping (loss of amplitude) with dispersion (change in pulse shape due to different frequency speeds).",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/98e91d2890495ba0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "distance (m)",
+      "min": 0,
+      "max": 10
+     },
+     "y": {
+      "label": "Amplitude (cm)",
+      "min": 0,
+      "max": 10
+     },
+     "curves": [
+      {
+       "fn": "10 * (0.9**x)",
+       "label": "A = A₀(0.9)ˣ"
+      }
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-165",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Longitudinal sound waves in a pipe",
+   "gist": "Sound travels as a longitudinal wave where air molecules oscillate parallel to the direction of propagation.",
+   "core": "Consider a long pipe filled with air and fitted with a movable piston. When the piston moves in and out, it changes the local pressure and density of the air. The air molecules do not travel the length of the tube; instead, they oscillate back and forth about their mean positions. The direction of this oscillation is parallel to the direction of the wave's travel, defining it as a longitudinal wave. These waves consist of regions of compression and rarefaction. Because fluids like air cannot resist shearing, they only support longitudinal waves, not transverse ones.",
+   "example": "A piston oscillates at 500 Hz in a pipe. If the speed of sound is 340 m/s, the distance between two consecutive compressions is λ = v/f = 340/500 = 0.68 m. The particles oscillate parallel to the pipe axis. Check: Unit is meters.",
+   "shortcut": "In fluids (gases/liquids), only longitudinal waves (sound) can propagate through the bulk.",
+   "insight": "Think of a Slinky spring being pushed and pulled; the 'bunched up' regions represent sound compressions.",
+   "trap": "Drawing sound waves as sine waves and forgetting that the actual displacement is horizontal, not vertical.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/dcc4c7aa2bc73cdf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Longitudinal sound waves in a pipe",
+      "they only support longitudinal waves"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-166",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Pulse of condensations and rarefactions",
+   "gist": "A sudden piston movement creates a localized high-density (condensation) and low-density (rarefaction) region.",
+   "core": "A single, rapid forward push of a piston into an air-filled cylinder creates a region of 'condensation' where the air density and pressure are higher than the ambient levels. When the piston is pulled back, a region of 'rarefaction' is created, where density and pressure are lower. This pair of disturbances travels through the air as a longitudinal pulse. The air molecules in the condensation are pushed closer together, while in the rarefaction, they are spread further apart. This disturbance propagates due to the elasticity of air. The speed depends on the bulk modulus and density of the gas.",
+   "example": "A piston push increases local pressure by 2 Pa above the atmospheric 101325 Pa. The condensation peak is 101327 Pa. The subsequent pull drops it to 101323 Pa. This pressure pulse travels at v = √(B/ρ) ≈ 343 m/s at 20°C. Check: Unit is Pa.",
+   "shortcut": "Condensation = High Pressure/Density; Rarefaction = Low Pressure/Density.",
+   "insight": "It is like a crowd of people where a sudden push at one end causes people to bunch up, and that 'bunching' moves forward.",
+   "trap": "Thinking that air molecules are moving at the speed of sound; only the pressure pulse travels that fast.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/5026397ce9854823.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Pulse of condensations and rarefactions",
+      "The speed depends on the bulk modulus and density of the gas"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-167",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Generation of sinusoidal longitudinal waves",
+   "gist": "Continuous, periodic piston motion creates a harmonic wave consisting of repeating compressions and rarefactions.",
+   "core": "If the piston in an air-filled pipe is moved back and forth continuously in a simple harmonic motion (sinusoidal), it generates a periodic longitudinal wave. This wave consists of a continuous stream of compressions and rarefactions following one another. The displacement of the air elements from their equilibrium positions varies sinusoidally with both time and distance. Such a wave is called a harmonic longitudinal wave or a progressive sound wave. The wavelength is the distance between two successive compression peaks. This pattern continues as long as the piston oscillates, provided no reflections occur from the pipe's end.",
+   "formula": "y(x,t) = A \\sin(kx - \\omega t + \\phi)",
+   "example": "A piston oscillates sinusoidally with an amplitude of 1 mm and frequency 100 Hz. The speed of sound is 340 m/s. Angular frequency ω = 2π(100) = 628.3 rad/s. Wave number k = ω/v = 628.3/340 ≈ 1.85 rad/m. The wave is y = 0.001 sin(1.85x - 628.3t). Check: k has units rad/m.",
+   "shortcut": "For any harmonic wave, v = fλ, whether the wave is transverse or longitudinal.",
+   "insight": "A continuous tone from a tuning fork is exactly this: a sequence of thousands of compressions per second hitting your ear.",
+   "trap": "Mistaking the displacement-time graph for the actual path of the air particles.",
+   "ncert": "NCERT Physics XI, 14.2 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/91738c6c384e274c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Generation of sinusoidal longitudinal waves",
+      "y(x,t) = A sin(kx - ω t + φ)"
      ]
     }
    },
@@ -264,53 +2748,710 @@
   }
  ],
  "specs": {
-  "wc-phy11-w-v3-079": {
+  "wc-phy11-w-v3-124": {
    "family": "graph",
    "x": {
-    "label": "n",
-    "min": 0,
-    "max": 7
+    "label": "ν_B (Hz)",
+    "min": 420,
+    "max": 435
    },
    "y": {
-    "label": "ν_n (Hz)",
+    "label": "ν_beat (Hz)",
     "min": 0,
-    "max": 700
+    "max": 10
    },
-   "bars": [
+   "curves": [
     {
-     "x": 1,
-     "y": 100,
-     "label": "ν₁"
-    },
-    {
-     "x": 3,
-     "y": 300,
-     "label": "ν₃"
-    },
-    {
-     "x": 6,
-     "y": 600,
-     "label": "ν₆"
+     "fn": "abs(427-x)",
+     "label": "ν_beat = |427 - ν_B|"
     }
    ],
-   "notes": [
+   "points": [
     {
-     "x": 3.5,
-     "y": 500,
-     "text": "ν_n = n ν₁"
+     "x": 422,
+     "y": 5,
+     "label": "Original (5Hz)"
+    },
+    {
+     "x": 424,
+     "y": 3,
+     "label": "Tension ↑ (3Hz)"
     }
    ]
   },
-  "wc-phy11-w-v3-080": {
+  "wc-phy11-w-v3-125": {
    "family": "wave",
    "kind": "superposition",
-   "ratio": 2.0,
-   "phase": 0
+   "cycles": 4,
+   "ratio": 1.222,
+   "travel": "right"
   },
-  "wc-phy11-w-v3-081": {
+  "wc-phy11-w-v3-126": {
+   "family": "compare",
+   "cols": [
+    "Newton (Theoretical)",
+    "Experimental"
+   ],
+   "rows": [
+    [
+     "Speed (v)",
+     "280 m/s",
+     "331 m/s"
+    ],
+    [
+     "Difference (Δv)",
+     "—",
+     "51 m/s"
+    ],
+    [
+     "Error (%)",
+     "—",
+     "15.4%"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-127": {
+   "family": "graph",
+   "x": {
+    "label": "V",
+    "min": 0.8,
+    "max": 1.2
+   },
+   "y": {
+    "label": "P",
+    "min": 0.8,
+    "max": 1.2
+   },
+   "curves": [
+    {
+     "fn": "1/x",
+     "label": "P ∝ 1/V"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "(V, P)"
+    },
+    {
+     "x": 0.99,
+     "y": 1.01,
+     "label": "ΔP=0.01P"
+    }
+   ],
+   "notes": "B = -V(dP/dV) = P"
+  },
+  "wc-phy11-w-v3-128": {
    "family": "flow",
    "steps": [
-    "Excitation of Prominent Modes"
+    "Δt = 0.0005 s",
+    "Short time: No heat flow",
+    "Process is Adiabatic",
+    "B_ad = γP"
+   ]
+  },
+  "wc-phy11-w-v3-129": {
+   "family": "graph",
+   "x": {
+    "label": "V",
+    "min": 0.5,
+    "max": 2
+   },
+   "y": {
+    "label": "P",
+    "min": 0.5,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "1/x**1.4",
+     "label": "PV^1.4 = const"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "P1, V1"
+    },
+    {
+     "x": 0.5,
+     "y": 2.64,
+     "label": "P2 ≈ 2.64P1"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-130": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "P",
+    "min": 0,
+    "max": 2
+   },
+   "curves": [
+    {
+     "fn": "1.4*sin(x)+1",
+     "label": "v = √(γP/ρ)"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-131": {
+   "family": "compare",
+   "cols": [
+    "Theory",
+    "Process",
+    "Speed (m/s)"
+   ],
+   "rows": [
+    [
+     "Newton",
+     "Isothermal",
+     "\\approx 280"
+    ],
+    [
+     "Laplace",
+     "Adiabatic",
+     "\\approx 331.2"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-132": {
+   "family": "graph",
+   "x": {
+    "label": "\\rho\\text{ (kg/m}^3\\text{)}",
+    "min": 1.1,
+    "max": 1.5
+   },
+   "y": {
+    "label": "v\\text{ (m/s)}",
+    "min": 300,
+    "max": 360
+   },
+   "curves": [
+    {
+     "fn": "sqrt(1.4 * 101300 / x)",
+     "label": "v = \\sqrt{\\gamma P / \\rho}"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.29,
+     "y": 331.3,
+     "label": "STP"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-133": {
+   "family": "flow",
+   "steps": [
+    "Agreement with Measured Speed of Sound",
+    "vcalc ≈ vexp = 331 m s⁻¹"
+   ]
+  },
+  "wc-phy11-w-v3-134": {
+   "family": "wave",
+   "kind": "superposition",
+   "cycles": 2,
+   "ratio": 1.33,
+   "phase": 0.927,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-135": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 6,
+     "label": "A"
+    },
+    {
+     "deg": 90,
+     "mag": 8,
+     "label": "B"
+    }
+   ],
+   "resultant": "a"
+  },
+  "wc-phy11-w-v3-136": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 45,
+     "mag": 7.07,
+     "label": "a",
+     "components": true,
+     "x_comp": "A",
+     "y_comp": "B",
+     "angle_label": "φ"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-137": {
+   "family": "graph",
+   "x": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "y (m)",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "0.05*sin(4*x)",
+     "label": "t = 0s"
+    },
+    {
+     "fn": "0.05*sin(4*x-2)",
+     "label": "t = 1s"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "Phase 0 at t=0"
+    },
+    {
+     "x": 0.5,
+     "y": 0,
+     "label": "Phase 0 at t=1"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-138": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 6.28
+   },
+   "y": {
+    "label": "y",
+    "min": -2.5,
+    "max": 2.5
+   },
+   "curves": [
+    {
+     "fn": "2*sin(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.57,
+     "y": 2,
+     "label": "Crest: y_max = +2m"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-139": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 6.28
+   },
+   "y": {
+    "label": "y",
+    "min": -12,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "10*sin(x)"
+    }
+   ],
+   "points": [
+    {
+     "x": 4.71,
+     "y": -10,
+     "label": "Trough: y_min = -10m"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-140": {
+   "family": "graph",
+   "x": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "y",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "sin(x-4*0)",
+     "label": "t = 0s"
+    },
+    {
+     "fn": "sin(x-4*0.5)",
+     "label": "t = 0.5s"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.57,
+     "y": 1,
+     "label": "Crest 1"
+    },
+    {
+     "x": 3.57,
+     "y": 1,
+     "label": "Crest 2"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-141": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "y (m)",
+    "min": -0.15,
+    "max": 0.15
+   },
+   "curves": [
+    {
+     "fn": "-0.1*sin(10*x)",
+     "label": "y = -0.1 sin(10t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.157,
+     "y": -0.1,
+     "label": "y_max"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-142": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "y (cm)",
+    "min": -2.5,
+    "max": 2.5
+   },
+   "curves": [
+    {
+     "fn": "-2*sin(pi*x)",
+     "label": "y = -2 sin(πt)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.5,
+     "y": -2,
+     "label": "-2 cm"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-143": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "y",
+    "min": -1.2,
+    "max": 1.2
+   },
+   "curves": [
+    {
+     "fn": "sin(x + pi/2)",
+     "label": "y = a sin(kx - ωt + π/2)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "y(0,0) = a"
+    }
+   ],
+   "notes": "φ = π/2"
+  },
+  "wc-phy11-w-v3-144": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 2.5,
+   "label": "\\sin(\\theta) = \\sin(\\theta + 2\\pi)"
+  },
+  "wc-phy11-w-v3-145": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Phase (rad)",
+    "min": 0,
+    "max": 15
+   },
+   "curves": [
+    {
+     "fn": "12.56*x",
+     "label": "slope = ω = 4π"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-146": {
+   "family": "compare",
+   "cols": [
+    "Quantity",
+    "Relation",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Frequency ν",
+     "ν = ω/2π",
+     "5 Hz"
+    ],
+    [
+     "Angular ω",
+     "ω = 2πν",
+     "31.4 rad/s"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-147": {
+   "family": "flow",
+   "steps": [
+    "The Hertz (Hz): Unit of Frequency",
+    "1 Hz = 1 s⁻¹"
+   ]
+  },
+  "wc-phy11-w-v3-148": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 1,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-149": {
+   "family": "flow",
+   "steps": [
+    "Calculating wavelength from wave number k",
+    "λ = 2π/k"
+   ]
+  },
+  "wc-phy11-w-v3-150": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "y (m)",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "sin(3*x)",
+     "label": "y vs t at fixed x"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-151": {
+   "family": "flow",
+   "steps": [
+    "Displacement at specific position x and time t",
+    "y(x,t) = a sin(kx - ω t)"
+   ]
+  },
+  "wc-phy11-w-v3-152": {
+   "family": "unitcircle",
+   "deg": 97
+  },
+  "wc-phy11-w-v3-153": {
+   "family": "graph",
+   "x": {
+    "label": "θ (rad)",
+    "min": 0,
+    "max": 3.14
+   },
+   "y": {
+    "label": "y (mm)",
+    "min": 0,
+    "max": 6
+   },
+   "curves": [
+    {
+     "fn": "5*sin(x)",
+     "label": "y = a sinθ"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.699,
+     "y": 4.96,
+     "label": "y ≈ 5 mm"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-154": {
+   "family": "flow",
+   "steps": [
+    "Detecting Sound: The Final Step in Wave Propagation",
+    "For these waves to be useful"
+   ]
+  },
+  "wc-phy11-w-v3-155": {
+   "family": "flow",
+   "steps": [
+    "Human Speech and Hearing: A Wave Cycle",
+    "Speech is the generation of sound waves through air"
+   ]
+  },
+  "wc-phy11-w-v3-156": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 0.005
+   },
+   "y": {
+    "label": "Displacement",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "cos(2*pi*440*x)",
+     "label": "f = 440 Hz"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.00227,
+     "y": 1,
+     "label": "T = 0.00227s"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-157": {
+   "family": "flow",
+   "steps": [
+    "Pioneers of Wave Theory: Huygens, Hooke, and Newton",
+    "Robert Hooke contributed through his study of elasticity"
+   ]
+  },
+  "wc-phy11-w-v3-158": {
+   "family": "flow",
+   "steps": [
+    "Oscillations in Connected Springs",
+    "Disturbances travel through a chain of springs"
+   ]
+  },
+  "wc-phy11-w-v3-159": {
+   "family": "spring",
+   "state": "stretched",
+   "mass": "Bogie 2",
+   "label": "F = -kx",
+   "note": "v = 100 m/s"
+  },
+  "wc-phy11-w-v3-160": {
+   "family": "compare",
+   "cols": [
+    "Region",
+    "Air density",
+    "Spring Analogy"
+   ],
+   "rows": [
+    [
+     "Compression",
+     "High",
+     "Compressed"
+    ],
+    [
+     "Rarefaction",
+     "Low",
+     "Stretched"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-161": {
+   "family": "flow",
+   "steps": [
+    "The Mechanism of Longitudinal Pulses",
+    "Compressions push molecules into adjacent regions"
+   ]
+  },
+  "wc-phy11-w-v3-162": {
+   "family": "flow",
+   "steps": [
+    "Crystal lattice as a spring-mass system",
+    "requiring a quantum mechanical treatment of phonons"
+   ]
+  },
+  "wc-phy11-w-v3-163": {
+   "family": "flow",
+   "steps": [
+    "Generation of a wave pulse in a string",
+    "In real scenarios, internal friction leads to attenuation"
+   ]
+  },
+  "wc-phy11-w-v3-164": {
+   "family": "graph",
+   "x": {
+    "label": "distance (m)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Amplitude (cm)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10 * (0.9**x)",
+     "label": "A = A₀(0.9)ˣ"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-165": {
+   "family": "flow",
+   "steps": [
+    "Longitudinal sound waves in a pipe",
+    "they only support longitudinal waves"
+   ]
+  },
+  "wc-phy11-w-v3-166": {
+   "family": "flow",
+   "steps": [
+    "Pulse of condensations and rarefactions",
+    "The speed depends on the bulk modulus and density of the gas"
+   ]
+  },
+  "wc-phy11-w-v3-167": {
+   "family": "flow",
+   "steps": [
+    "Generation of sinusoidal longitudinal waves",
+    "y(x,t) = A sin(kx - ω t + φ)"
    ]
   }
  }

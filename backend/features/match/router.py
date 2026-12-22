@@ -54,3 +54,5 @@ router.include_router(boards_api.router)
 from features.match import learning as learning_api  # noqa: E402  phase 98a: outcomes, revision queue, tile reports
 
 router.include_router(learning_api.router)
+from features.match import stats as stats_api  # noqa: E402  phase 99a: level band stats (aggregates only)
+router.include_router(stats_api.router)

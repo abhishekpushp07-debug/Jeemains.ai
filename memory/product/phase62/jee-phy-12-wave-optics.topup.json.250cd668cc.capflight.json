@@ -1,0 +1,221 @@
+{
+"specs": {
+"The wave equation for propagation in the +x direction is y(x, t) = a sin(kx – ωt).": {
+"family": "wave",
+"kind": "sine",
+"cycles": 2,
+"travel": "right",
+"caption": "Sine wave propagating in +x direction"
+},
+"A polaroid's pass-axis is the direction perpendicular to its internal aligned long-chain molecules.": {
+"family": "polar",
+"theta": 0,
+"I0": 1,
+"caption": "Polaroid pass-axis orientation"
+},
+"The component of the electric vector E transmitted through a second polaroid is E cos θ.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 30,
+"mag": 10,
+"label": "E",
+"components": true,
+"x_comp": "E cos θ",
+"y_comp": "E sin θ",
+"angle_label": "θ"
+}
+],
+"resultant": null,
+"caption": "Component of electric field vector E cos θ"
+},
+"A second polaroid adjusts transmitted intensity from 50% down to zero of incident unpolarised intensity.": {
+"family": "polar",
+"theta": 90,
+"I0": 1,
+"caption": "Intensity reduction via crossed polaroids"
+},
+"NCERT Figure 10.17(a) shows string displacement curves at t = 0 and t = Δt.": {
+"family": "wave",
+"kind": "sine",
+"cycles": 2,
+"phase": 0,
+"travel": "right",
+"caption": "Wave profile shift from t=0 to t=Δt"
+},
+"Newton observed light spreading into shadow regions from narrow holes, a phenomenon known as diffraction.": {
+"family": "singleslit",
+"a_mm": 0.1,
+"D_m": 1,
+"lambda_nm": 500,
+"caption": "Single-slit diffraction pattern"
+},
+"In single-slit geometry, M is the slit midpoint and C is the perpendicular screen center.": {
+"family": "singleslit",
+"a_mm": 0.2,
+"D_m": 1,
+"lambda_nm": 600,
+"caption": "Single-slit diffraction geometry (M and C)"
+},
+"Non-central diffraction bands show colors because their angular positions depend on the wavelength of light.": {
+"family": "singleslit",
+"a_mm": 0.1,
+"D_m": 1,
+"lambda_nm": 700,
+"caption": "Wavelength dependent diffraction fringe position"
+},
+"In single-slit diffraction, red fringes appear wider than blue fringes due to longer wavelength.": {
+"family": "graph",
+"x": {
+"label": "θ (rad)",
+"min": -0.1,
+"max": 0.1
+},
+"y": {
+"label": "I",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "(sin(100*x)/(100*x))**2",
+"label": "blue"
+},
+{
+"fn": "(sin(60*x)/(60*x))**2",
+"label": "red"
+}
+],
+"caption": "Diffraction fringe width: Red vs Blue"
+},
+"Young recognized that interference phenomena provide experimental proof of the wave nature of light.": {
+"family": "ydse",
+"d_mm": 0.5,
+"D_m": 1,
+"lambda_nm": 600,
+"caption": "Young's double slit interference fringes"
+},
+"In NCERT Figure 10.8(b), solid circles represent wave crests and dashed circles represent wave troughs.": {
+"family": "wave",
+"kind": "wavefront",
+"shape": "spherical",
+"cycles": 3,
+"caption": "Spherical wavefronts (crests and troughs)"
+},
+"Resultant displacement for phase difference φ is y = 2a cos(φ/2) cos(ωt + φ/2).": {
+"family": "wave",
+"kind": "superposition",
+"cycles": 2,
+"ratio": 1.0,
+"phase": 60,
+"travel": "right",
+"caption": "Superposition of two waves with phase difference φ"
+},
+"Amplitudes are considered equal when distances S₁Q and S₂Q greatly exceed the source separation d.": {
+"family": "ydse",
+"d_mm": 0.1,
+"D_m": 2,
+"lambda_nm": 500,
+"caption": "YDSE setup where D >> d"
+},
+"In refraction diagrams, PP' represents the interface surface separating two different media.": {
+"family": "refraction",
+"kind": "snell",
+"n1": 1.0,
+"n2": 1.5,
+"i": 45,
+"caption": "Refraction at interface PP'"
+},
+"The distance traveled by a wavefront in time t is BC = v₁t.": {
+"family": "huygens",
+"kind": "refraction",
+"n1": 1.0,
+"n2": 1.5,
+"i": 40,
+"lambda_nm": 600,
+"caption": "Huygens' construction for a refracting wavefront"
+},
+"Thomas Young firmly established light's wave nature through his interference experiment in 1801.": {
+"family": "ydse",
+"d_mm": 0.2,
+"D_m": 1.5,
+"lambda_nm": 589,
+"caption": "Young's double slit interference experiment"
+}
+},
+"report": {
+"template_planned": 25,
+"spec_written": 23,
+"code_ok": 19,
+"judged_ok": 16,
+"ideas": 52,
+"template_coverage_after": 0.308
+},
+"why": {
+"The nodal line N in a ripple pattern represents points of zero displacement.": "Shows wave superposition instead of ripple tank nodal lines.",
+"At the critical angle of incidence i = ic, the angle of refraction r is 90°.": "Angle of refraction is not 90 degrees.",
+"Descartes' corpuscular model was used to derive Snell's law and explain reflection and refraction.": "Snell's law uses incorrect angle values."
+},
+"figplan": {
+"The wave equation for propagation in the +x direction is y(x, t) = a sin(kx – ωt).": "wave",
+"In the wave equation y(x, t) = a sin(kx – ωt), 'a' denotes the wave amplitude.": "wave",
+"In the wave equation, 'ω' represents the angular frequency of the oscillating medium particles.": "concept",
+"The angular frequency of a wave is defined by the formula ω = 2πν.": "concept",
+"The wave vector k relates to wavelength λ by the expression k = 2π/λ.": "concept",
+"A wave polarised in the z-direction is described by the equation z(x, t) = a sin(kx – ωt).": "vectors",
+"A polaroid's pass-axis is the direction perpendicular to its internal aligned long-chain molecules.": "polar",
+"The component of the electric vector E transmitted through a second polaroid is E cos θ.": "vectors",
+"A second polaroid adjusts transmitted intensity from 50% down to zero of incident unpolarised intensity.": "polar",
+"Polaroids are used in sunglasses, windowpanes, photographic cameras, and 3D movie cameras.": "photo:polarised sunglasses",
+"NCERT Figure 10.17(a) shows string displacement curves at t = 0 and t = Δt.": "wave",
+"NCERT Figure 10.17(b) shows the time variation of string displacement at the fixed position x = 0.": "graph",
+"At position x = Δx, the time variation of displacement is slightly displaced to the right.": "concept",
+"Diffraction limits the finite resolution of the human eye, telescopes, and microscopes.": "photo:telescope lens",
+"The various colours observed when viewing a CD are produced by diffraction effects.": "photo:compact disc",
+"Newton observed light spreading into shadow regions from narrow holes, a phenomenon known as diffraction.": "singleslit",
+"In single-slit geometry, M is the slit midpoint and C is the perpendicular screen center.": "singleslit",
+"Richard Feynman stated there is no specific physical difference between interference and diffraction; it is usage.": "concept",
+"Feynman defined interference as involving few sources and diffraction as involving a large number.": "concept",
+"Richard Feynman won the 1965 Nobel Prize for fundamental work in quantum electrodynamics.": "photo:Richard Feynman",
+"Single-slit diffraction can be observed using two parallel razor blades and a straight filament bulb.": "photo:razor blade slit",
+"In the razor blade experiment, the straight bulb filament serves as the first slit S.": "concept",
+"In the razor blade experiment, the eye lens focuses the diffraction pattern onto the retina.": "photo:eye anatomy",
+"Non-central diffraction bands show colors because their angular positions depend on the wavelength of light.": "singleslit",
+"In single-slit diffraction, red fringes appear wider than blue fringes due to longer wavelength.": "graph",
+"Sunlight reflected from a shiny convex surface, like a cycle bell, acts as a diffraction source.": "photo:cycle bell",
+"Direct sunlight fails to produce fringes because the Sun subtends a large angle of (1/2)°.": "concept",
+"Thomas Young (1773–1829) was a multifaceted English physicist, physician, and Egyptologist.": "photo:Thomas Young",
+"Young researched eye structure, the mechanism of vision, and helped decipher the Rosetta stone.": "photo:Rosetta Stone",
+"Young recognized that interference phenomena provide experimental proof of the wave nature of light.": "ydse",
+"In NCERT Figure 10.8(b), solid circles represent wave crests and dashed circles represent wave troughs.": "wave",
+"The nodal line N in a ripple pattern represents points of zero displacement.": "concept",
+"The antinodal line A in a ripple pattern represents points of maximum displacement.": "wave",
+"Atoms act as oscillators taking up incident frequency; scattered light frequency equals this oscillation frequency.": "concept",
+"In the photon picture, intensity is the number of photons crossing unit area per unit time.": "concept",
+"Resultant displacement for phase difference φ is y = 2a cos(φ/2) cos(ωt + φ/2).": "wave",
+"The amplitude of the resultant displacement of two interfering waves is 2a cos(φ/2).": "graph",
+"The resultant intensity I at an arbitrary point is given by 4I₀ cos²(φ/2).": "graph",
+"Amplitudes are considered equal when distances S₁Q and S₂Q greatly exceed the source separation d.": "ydse",
+"Time-averaged intensity is observed if the positions of maxima and minima fluctuate rapidly with time.": "concept",
+"Ripple Tank experiments provide a visual method for studying the interference of waves.": "photo:ripple tank",
+"The Phet simulation URL for Ripple Tank experiments is http://phet.colorado.edu/en/simulation/legacy/wave-interference.": "photo:Phet wave simulation",
+"In refraction diagrams, PP' represents the interface surface separating two different media.": "refraction",
+"The distance traveled by a wavefront in time t is BC = v₁t.": "huygens",
+"The ratio of wave speeds in two media equals the ratio of wavelengths: v₁/v₂ = λ₁/λ₂.": "concept",
+"Christiaan Huygens was a Dutch polymath and the founder of the wave theory of light.": "photo:Christiaan Huygens",
+"Huygens' 'Treatise on Light' explained the phenomenon of double refraction in calcite.": "photo:calcite crystal",
+"Huygens discovered Saturn’s ring geometry and designed improved mechanical clocks and telescopes.": "photo:Saturn's rings",
+"At the critical angle of incidence i = ic, the angle of refraction r is 90°.": "concept",
+"In Huygens' reflection construction, the distances BC and AE both equal vt.": "concept",
+"Triangles EAC and BAC are congruent in reflection, proving the angle of incidence equals reflection.": "concept",
+"A concave mirror reflects an incident plane wave into a spherical wave converging at F.": "concept",
+"The total travel time from an object point to its image point is identical for all rays.": "concept",
+"René Descartes proposed the corpuscular (particle) model of light in 1637.": "concept",
+"Descartes' corpuscular model was used to derive Snell's law and explain reflection and refraction.": "concept",
+"Isaac Newton further developed the corpuscular theory in his influential 1704 book, OPTICKS.": "photo:Newton's Opticks book",
+"Newton's authority and the perceived need for a medium hindered acceptance of wave theory.": "concept",
+"Thomas Young firmly established light's wave nature through his interference experiment in 1801.": "ydse",
+"The wavelength of yellow light is approximately 0.6 micrometers (µm).": "concept",
+"Geometrical optics is the approximation where the finiteness of wavelength is completely ignored.": "concept"
+}
+}
