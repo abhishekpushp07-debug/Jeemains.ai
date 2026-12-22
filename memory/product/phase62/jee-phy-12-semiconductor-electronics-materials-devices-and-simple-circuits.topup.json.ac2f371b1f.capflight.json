@@ -1,0 +1,237 @@
+{
+"specs": {
+"In a full-wave rectifier, the n-sides of both diodes are connected to a common point.": {
+"family": "rectifier",
+"kind": "full",
+"caption": "Full-wave rectifier with common n-side connection."
+},
+"In the negative half-cycle, diode D1 is reverse biased while D2 is forward biased and conducts.": {
+"family": "rectifier",
+"kind": "full",
+"caption": "D2 conducting during the negative half-cycle."
+},
+"Capacitor input filters are the most widely used type for smoothing output in power supplies.": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "capacitor",
+"label": "C"
+}
+],
+[
+{
+"type": "resistor",
+"label": "R_L"
+}
+]
+],
+"external": [
+{
+"type": "cell",
+"label": "V_in",
+"side": "left"
+}
+],
+"caption": "Capacitor input filter across the load resistor."
+},
+"A semiconductor diode is a p-n junction with metallic contacts at the ends for voltage application.": {
+"family": "pn",
+"bias": "none",
+"caption": "P-N junction diode with metallic contacts."
+},
+"In forward bias, voltage drops across the depletion region; milliammeters measure forward current, microammeters measure reverse.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "cell",
+"label": "V",
+"side": "bottom"
+},
+{
+"type": "resistor",
+"label": "Diode",
+"side": "top"
+},
+{
+"type": "ammeter",
+"label": "mA",
+"side": "right"
+}
+],
+"caption": "Circuit to measure forward current with a milliammeter."
+},
+"The V-I characteristic of a silicon diode is approximately linear between 10 mA and 20 mA.": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": 0.6,
+"max": 0.9
+},
+"y": {
+"label": "I (mA)",
+"min": 0,
+"max": 30
+},
+"curves": [
+{
+"fn": "200*(x-0.7)",
+"label": "Linear Region"
+}
+],
+"caption": "Linear V-I characteristic between 10 mA and 20 mA."
+},
+"According to the silicon diode V-I curve, current is 20 mA when voltage is 0.8 V.": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "I (mA)",
+"min": 0,
+"max": 30
+},
+"curves": [
+{
+"fn": "20*exp(10*(x-0.8))",
+"label": "Si Diode"
+}
+],
+"points": [
+{
+"x": 0.8,
+"y": 20,
+"label": "20 mA"
+}
+],
+"caption": "Silicon diode characteristic: 20 mA at 0.8 V."
+},
+"Inter-atomic spacing in crystals like Silicon is approximately 2 to 3 Angstroms (Å).": {
+"family": "lattice2d",
+"kind": "intrinsic",
+"caption": "Silicon crystal lattice with ~2.5 A spacing."
+},
+"Dopants are selected from the third or fifth group of elements to match semiconductor atom sizes.": {
+"family": "lattice2d",
+"kind": "n",
+"dopant": "P",
+"caption": "Si doped with Group V Phosphorus atoms."
+},
+"In n-type semiconductors, pentavalent dopant atoms occupy positions in the Silicon crystal lattice.": {
+"family": "lattice2d",
+"kind": "n",
+"dopant": "As",
+"caption": "Pentavalent Arsenic dopant in Silicon lattice."
+},
+"At room temperature, the forbidden energy gap for Germanium is approximately 0.72 eV.": {
+"family": "band",
+"kind": "semiconductor",
+"Eg": 0.72,
+"caption": "Germanium energy bands with 0.72 eV gap."
+},
+"The energy gap required for Silicon (Si) is 1.1 eV.": {
+"family": "band",
+"kind": "semiconductor",
+"Eg": 1.1,
+"caption": "Energy gap of Silicon (1.1 eV)."
+},
+"Tin (Sn) is a group IV element but acts as a metal because its energy gap is zero.": {
+"family": "band",
+"kind": "conductor",
+"Eg": 0,
+"caption": "Zero energy gap in Tin (Sn) metallic structure."
+},
+"In semiconductor devices, the flow of charge carriers occurs entirely within the solid material.": {
+"family": "lattice2d",
+"kind": "n_schematic",
+"caption": "Charge carrier flow within a solid semiconductor."
+}
+},
+"report": {
+"template_planned": 30,
+"spec_written": 29,
+"code_ok": 26,
+"judged_ok": 14,
+"ideas": 48,
+"template_coverage_after": 0.292
+},
+"why": {
+"In Silicon, the number of thermally generated free electrons increases only weakly with temperature.": "Plot shows a flat line, missing curve or data points.",
+"In n-type semiconductors, conduction electrons come from both donor impurities and intrinsic generation.": "Missing donor energy level and electron transition arrows.",
+"In n-type semiconductors, holes are generated only from the intrinsic source.": "Missing intrinsic generation visualization and hole transitions.",
+"With minimal energy, a hole from level EA can sink into the valence band.": "Missing acceptor energy level EA near the valence band.",
+"Differences in resistivity between Carbon, Silicon, and Germanium depend on their specific energy gaps.": "Shows generic Si bandgap instead of C, Si, and Ge comparison.",
+"Thermally generated electrons are negligible compared to electrons provided by 1 ppm doping concentration.": "Bar chart is extremely minimal and lacks thermal generation bar.",
+"Thermal energy at room temperature ionises only a very small fraction of lattice atoms.": "Caption and graphic describe thermal bond breaking, not lattice ionisation fraction.",
+"Recombination is the process where a free electron collides with and fills a hole.": "Diagram shows bond breaking and thermal generation, not recombination.",
+"The lattice spacing (a) of the Carbon diamond structure is 3.56 Å.": "Shows Silicon lattice with thermal bond breaking, not Carbon diamond structure.",
+"At absolute zero temperature (0 K), an intrinsic semiconductor acts as a perfect insulator.": "Shows Eg = 1.1 eV instead of empty conduction band at 0 K.",
+"Ionisation energy (Eg) is highest for Carbon, followed by Silicon, and lowest for Germanium.": "Label 'semiconductor: Eg < 3 eV' contradicts Carbon's 5.4 eV energy gap."
+},
+"figplan": {
+"In a full-wave rectifier, the n-sides of both diodes are connected to a common point.": "rectifier",
+"A bridge rectifier circuit uses four diodes to provide full-wave rectification without a centre-tap transformer.": "circuit",
+"In the negative half-cycle, diode D1 is reverse biased while D2 is forward biased and conducts.": "rectifier",
+"To obtain a steady dc output, an inductor filter can be connected in series with RL.": "concept",
+"Capacitor input filters are the most widely used type for smoothing output in power supplies.": "circuit",
+"A semiconductor diode is a p-n junction with metallic contacts at the ends for voltage application.": "pn",
+"The arrow in the diode symbol shows the conventional direction of current under forward bias.": "concept",
+"In forward bias, voltage drops across the depletion region; milliammeters measure forward current, microammeters measure reverse.": "circuit",
+"Under reverse bias, the diode current is very small, typically measured in microamperes (µA).": "concept",
+"General purpose diodes should not be operated beyond their rated reverse saturation current region.": "concept",
+"Dynamic resistance (rd) is defined as the ratio of change in voltage to change in current.": "graph",
+"Example 14.4 determines silicon diode resistance at 15 mA forward current and -10 V reverse voltage.": "concept",
+"The V-I characteristic of a silicon diode is approximately linear between 10 mA and 20 mA.": "graph",
+"According to the silicon diode V-I curve, current is 20 mA when voltage is 0.8 V.": "graph",
+"According to the silicon diode V-I curve, current is 10 mA when voltage is 0.7 V.": "graph",
+"Forward dynamic resistance is calculated as the change in voltage (0.1V) divided by current (10 mA).": "graph",
+"The calculated forward dynamic resistance of the silicon diode at 15 mA is 10 Ω.": "concept",
+"From the silicon diode characteristic curve, at a reverse bias of -10 V, current is -1 µA.": "graph",
+"Reverse resistance is calculated as the ratio of 10 V to the reverse current of 1 µA.": "concept",
+"The calculated reverse resistance of the silicon diode at -10 V is 1.0 × 10^7 Ω.": "concept",
+"Initially, during p-n junction formation, the diffusion current is large while the drift current is small.": "concept",
+"Inter-atomic spacing in crystals like Silicon is approximately 2 to 3 Angstroms (Å).": "lattice2d",
+"Dopants are selected from the third or fifth group of elements to match semiconductor atom sizes.": "lattice2d",
+"In n-type semiconductors, pentavalent dopant atoms occupy positions in the Silicon crystal lattice.": "lattice2d",
+"At room temperature, the forbidden energy gap for Germanium is approximately 0.72 eV.": "band",
+"At room temperature, the forbidden energy gap for Silicon is approximately 1.1 eV.": "band",
+"In Silicon, the number of thermally generated free electrons increases only weakly with temperature.": "concept",
+"In n-type semiconductors, conduction electrons come from both donor impurities and intrinsic generation.": "concept",
+"In n-type semiconductors, holes are generated only from the intrinsic source.": "concept",
+"At room temperature, only a tiny fraction (~10^-12) of Silicon atoms in n-type material are ionised.": "concept",
+"With minimal energy, a hole from level EA can sink into the valence band.": "concept",
+"Differences in resistivity between Carbon, Silicon, and Germanium depend on their specific energy gaps.": "concept",
+"The energy gap required for Silicon (Si) is 1.1 eV.": "band",
+"The energy gap required for Germanium (Ge) is 0.7 eV.": "band",
+"Tin (Sn) is a group IV element but acts as a metal because its energy gap is zero.": "band",
+"A pure Silicon crystal contains approximately 5 × 10^28 atoms per cubic metre.": "concept",
+"Arsenic is used as a pentavalent dopant in Silicon at a concentration of 1 ppm.": "concept",
+"The intrinsic carrier concentration (ni) for the Si example is 1.5 × 10^16 m–3.": "concept",
+"Thermally generated electrons are negligible compared to electrons provided by 1 ppm doping concentration.": "concept",
+"In this As-doped Si example, the conduction electron concentration is approximately equal to donor concentration.": "concept",
+"The calculated hole concentration in this Arsenic-doped Silicon example is approximately 4.5 × 10^9 m–3.": "concept",
+"Thermal energy at room temperature ionises only a very small fraction of lattice atoms.": "concept",
+"A free electron in a semiconductor lattice carries a charge of -q.": "concept",
+"Recombination is the process where a free electron collides with and fills a hole.": "concept",
+"The lattice spacing (a) of the Carbon diamond structure is 3.56 Å.": "concept",
+"The lattice spacing (a) of the Silicon crystal structure is 5.43 Å.": "lattice2d",
+"The lattice spacing (a) of the Germanium crystal structure is 5.66 Å.": "lattice2d",
+"At absolute zero temperature (0 K), an intrinsic semiconductor acts as a perfect insulator.": "concept",
+"The four bonding valence electrons of C, Si, and Ge occupy the 2nd, 3rd, and 4th orbits.": "concept",
+"Ionisation energy (Eg) is highest for Carbon, followed by Silicon, and lowest for Germanium.": "concept",
+"Electronic circuits are built from devices that allow for the controlled flow of electrons.": "concept",
+"The invention of the transistor in 1948 revolutionized the field of electronics.": "photo:1948 transistor",
+"A triode vacuum tube contains three main electrodes: the cathode, the plate, and the grid.": "concept",
+"Tetrode vacuum tubes contain four electrodes, while pentode vacuum tubes contain five electrodes.": "concept",
+"Vacuum is necessary in tubes to prevent electrons from losing energy by colliding with air molecules.": "photo:vacuum tube",
+"Vacuum tubes are characterized by limited operational life and relatively low reliability.": "concept",
+"The development of modern solid-state semiconductor electronics began during the 1930s.": "concept",
+"Semiconductors allow control over charge carrier quantity and direction through light, heat, or small voltages.": "photo:LED lamp",
+"In semiconductor devices, the flow of charge carriers occurs entirely within the solid material.": "lattice2d",
+"Cathode Ray Tubes (CRT) used in older televisions operate on the principles of vacuum tubes.": "photo:CRT television"
+}
+}

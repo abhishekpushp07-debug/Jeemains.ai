@@ -594,7 +594,7 @@ if __name__ == "__main__":
             from features.witcards.engine.supervised import require_preview
             require_preview("match content factory")
             plan = json.load(open(a[1]))
-            if plan.get("factory") == "v2":  # phase 93 (W4): factory v2 - Chemistry / Maths; same lane, same watchdog, same conf
+            if isinstance(plan, list) or plan.get("factory") == "v2":  # phase 93 (W4): factory v2 - Chemistry / Maths; same lane, same watchdog, same conf
                 from features.match import factory2
                 factory2.lane(plan)
                 sys.exit(0)

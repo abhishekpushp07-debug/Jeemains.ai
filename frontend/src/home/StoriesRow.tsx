@@ -17,6 +17,9 @@ import { StoryRing } from "@/src/objects/StoryRing";
 import { radius, storyRing, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { hasContent, isDone, useStoriesHome, useStoriesTick } from "@/src/stories/api";
+import { usePortal } from "@/src/match/state/portal";
+import { MatchPortals } from "@/src/match/ui/portal/PortalRings";
+import { usePrefs } from "@/src/prefs/PrefsProvider";
 
 const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
 
@@ -29,7 +32,9 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   useStoriesTick();
   const col = width / 4; // the approved ring size; the fifth ring peeks in from the right
   const ring = Math.min(70, Math.floor(col - 10));
-  const n = stories.length + (dream ? 1 : 0), lead = dream ? 1 : 0; // the shine visits the rings in turn
+  const portal = usePortal("JEE"); // Phase 95: while the server switch is on for JEE, JEE's subject rings are Match portals
+  const portals = (usePrefs().exam ?? "JEE") === "JEE" && portal.state !== "off";
+  const n = (portals ? 3 : stories.length) + (dream ? 1 : 0), lead = dream ? 1 : 0; // the shine visits the rings in turn
   return (
     <ScrollView
       testID="home-stories-row"
@@ -39,7 +44,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
       contentContainerStyle={{ paddingHorizontal: bleed - 2 }}
     >
       {dream ? <DreamRing col={col} ring={ring} running={running} slot={{ i: 0, n }} /> : null}
-      {stories.map((s, k) => {
+      {portals ? <MatchPortals portal={portal} col={col} ring={ring} running={running} lead={lead} n={n} /> : stories.map((s, k) => {
         const live = hasContent(s.id), done = live && isDone(s.id);
         return (
         <PressScale

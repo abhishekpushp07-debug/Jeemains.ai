@@ -1,4 +1,4 @@
-# Sample sheet · jee-chem-12-electrochemistry · 20 of 87 factory sets (v2)
+# Sample sheet · jee-chem-12-electrochemistry · 20 of 117 factory sets (v2)
 
 ## 1. LOAN  ·  L15 (concept)  ·  `mf-wc-chem12-e-v3-010`
 - level reason: Standard introductory terminology.
@@ -10,57 +10,56 @@
 | 1 | Anode: negative terminal | 20 | In these cells, it is the negative terminal because electrons originate there. | wc-chem12-e-v3-010 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | Cathode: site of reduction | 15 | The Cathode is the site of reduction (gain of electrons) and acts as the positive terminal | wc-chem12-e-v3-010 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 2. Corrosion of Iron  ·  L20 (process)  ·  `mf-wc-chem12-e-v3-081`
-- level reason: Introductory electrochemical mechanism for corrosion.
-- why: Explains the spontaneous electrochemical destruction of iron in moist environments.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-081
+## 2. Conduc­tance G  ·  L20 (formula)  ·  `mf-wc-chem12-e-v3-031`
+- level reason: Fundamental reciprocal of resistance in electrochemical circuits.
+- why: Measures the ease of current flow; used to characterize electrolyte strength.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-031
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | H⁺(aq) needed for circuit | 40 | acidic moisture being necessary for the circuit. | wc-chem12-e-v3-081 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | O₂ + 4H⁺ + 4e⁻ → 2H₂O | 25 | O₂ + 4H⁺ + 4e⁻ → 2H₂O | wc-chem12-e-v3-081 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | G = 1 / R | 15 | defined as the inverse of resistance (1/R) | wc-chem12-e-v3-031 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Unit: Siemens (S) | 15 | The SI unit is Siemens (S), equivalent to ohm⁻¹ | wc-chem12-e-v3-031 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | G = κ(A / l) | 30 | In a conductivity cell, G = κ(A/l) | wc-chem12-e-v3-031 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 3. Cell Notation  ·  L25 (concept)  ·  `mf-wc-chem12-e-v3-011`
-- level reason: Formal communication of cell setup.
-- why: Shorthand representation of electrochemical cells including phases and bridge.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-011
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | || is salt bridge | 15 | A double vertical line (||) represents the salt bridge connecting the two electrolytes. | wc-chem12-e-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | | is phase boundary | 20 | A single vertical line (|) denotes a phase boundary between a metal and its salt solution. | wc-chem12-e-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Anode is on the left | 25 | The anode (where oxidation happens) is written on the left, and the cathode (where reduction happens) is on the right. | wc-chem12-e-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 4. Metallic Copper  ·  L25 (structure)  ·  `mf-wc-chem12-e-v3-107`
-- level reason: Common industrial material reference.
-- why: Copper is a high-performance conductor with κ = 5.9 × 10⁷ S m⁻¹, making it the industry standard for electrical wiring.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-107
+## 3. Barrier Protection  ·  L20 (process)  ·  `mf-wc-chem12-e-v3-140`
+- level reason: Basic introduction to corrosion prevention methods.
+- why: Simple mechanical isolation of metal from the external environment.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-140
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Higher κ than Sodium | 45 | In the hierarchy of conductors, copper is significantly more conductive than iron or sodium. | wc-chem12-e-v3-107 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | No chemical change in wire | 40 | there is no chemical change in the copper wire itself when current passes through it. | wc-chem12-e-v3-107 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Blocks O₂ and H₂O | 15 | must prevent the 'electrolyte' (moisture containing CO₂) and the 'oxidant' (atmospheric oxygen) from contacting the iron surface. | wc-chem12-e-v3-140 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Inhibitor: bisphenol | 55 | bisphenol, provide a protective film that inhibits the anodic and cathodic reactions. | wc-chem12-e-v3-140 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 5. Iron conductivity  ·  L25 (value)  ·  `mf-wc-chem12-e-v3-119`
-- level reason: Basics of electronic conductance in metals.
-- why: A standard metallic conductor value and behavior.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-119
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | σ decreases as temp rises | 40 | conductivity decreases as temperature rises because thermal vibrations of the metal lattice scatter electrons | wc-chem12-e-v3-119 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | No matter transfer | 35 | the chemical composition of iron remains unchanged during conduction | wc-chem12-e-v3-119 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 6. Molten NaCl  ·  L30 (process)  ·  `mf-wc-chem12-e-v3-059`
-- level reason: Fundamental example of molten salt electrolysis.
-- why: Industrial production of sodium metal and chlorine gas.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-059
+## 4. Rust  ·  L25 (structure)  ·  `mf-wc-chem12-e-v3-073`
+- level reason: Identifying chemical formula and physical properties.
+- why: Corrosion at the anode forms Fe²⁺, which oxygen and water further oxidize into rust, chemically known as hydrated ferric oxide (Fe₂O₃·xH₂O).
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-073
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Cathode: forms liquid Na | 30 | cations (Na⁺) migrate to the negative cathode where they gain electrons to form liquid sodium metal | wc-chem12-e-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Anode: Cl⁻ → ½Cl₂ + e⁻ | 35 | anions (Cl⁻) migrate to the positive anode, losing electrons to form chlorine gas | wc-chem12-e-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Condition: no solvent water | 40 | Because there is no solvent (water) present, there are no competing redox reactions involving H⁺ or OH⁻. | wc-chem12-e-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem12-e-v3-061: Molten NaCl must be water-free to prevent H2 evolution; aqueous NaCl is the brine process. |
+| 1 | Porosity: allows decay | 30 | oxide layer is porous and does not adhere tightly to the metal | wc-chem12-e-v3-073 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Fe²⁺ is an intermediate | 40 | initial Fe²⁺ is further oxidized to the Fe³⁺ state | wc-chem12-e-v3-073 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 5. Q = I × t  ·  L25 (formula)  ·  `mf-wc-chem12-e-v3-116`
+- level reason: Basic quantitative relationship in Faraday's laws.
+- why: Basic formula for charge passed during electrolysis.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-116
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Time must be in seconds | 25 | charge Q passed is simply the product of current (I) in Amperes and time (t) in seconds. | wc-chem12-e-v3-116 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Needs constant current | 45 | The accuracy depends on the current remaining constant throughout the duration of electrolysis. | wc-chem12-e-v3-116 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 6. m = Z I t  ·  L30 (formula)  ·  `mf-wc-chem12-e-v3-054`
+- level reason: Core quantitative relationship in electrolysis.
+- why: The mass of a substance produced at an electrode during electrolysis is directly proportional to the total electric charge passed.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-054
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | m ∝ Q | 25 | amount of any substance deposited or liberated at an electrode is proportional to the quantity of electricity (Q) | wc-chem12-e-v3-054 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | m = (Eq Wt × I × t) / 96500 | 40 | To find mass, use m = (Equivalent Weight × I × t) / 96500. | wc-chem12-e-v3-054 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 7. Electrode Nature  ·  L30 (concept)  ·  `mf-wc-chem12-e-v3-090`
 - level reason: Foundational knowledge for predicting electrolysis products.
@@ -83,132 +82,130 @@
 | 2 | Cathode: Pure copper | 25 | deposited as pure metal onto the cathode | wc-chem12-e-v3-156 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Anode mud: Au and Ag | 40 | Impurities like gold and silver settle as 'anode mud,' while more electropositive impurities stay in solution | wc-chem12-e-v3-156 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 9. SHE  ·  L35 (structure)  ·  `mf-wc-chem12-e-v3-012`
-- level reason: Fundamental reference for the entire E° scale.
-- why: Standard Hydrogen Electrode: the universal zero reference for electrode potentials.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-012
+## 9. Sign of E°  ·  L35 (concept)  ·  `mf-wc-chem12-e-v3-014`
+- level reason: Interpreting redox potential signs and chemical reactivity
+- why: A negative E° implies the species is a stronger reducing agent than hydrogen; a positive E° implies it is weaker.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-014
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | E° = 0.00 V | 15 | By convention, its standard reduction potential is zero volts at all temperatures. | wc-chem12-e-v3-012 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | [H⁺] = 1 M and 1 bar H₂ | 30 | immersed in an acidic solution where [H⁺] = 1 M, and pure hydrogen gas is bubbled through at a pressure of 1 bar. | wc-chem12-e-v3-012 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Pt: inert surface | 40 | Platinum acts as an inert surface for electron transfer without reacting itself. | wc-chem12-e-v3-012 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | E° < 0: stronger than H₂ | 35 | negative standard reduction potential (E° < 0) means the redox couple is a stronger reducing agent than the H⁺/H₂ couple | wc-chem12-e-v3-014 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | E° > 0: stronger than H⁺ | 35 | positive value (E° > 0) means the species is a stronger oxidizing agent than H⁺ | wc-chem12-e-v3-014 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Zn (E° = −0.76 V) + HCl → H₂ | 45 | Zinc (E° = -0.76 V) can reduce H⁺ ions to H₂ gas, which is why zinc dissolves in HCl | wc-chem12-e-v3-014 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 10. Q = nF  ·  L35 (formula)  ·  `mf-wc-chem12-e-v3-058`
-- level reason: Bridging molar stoichiometry and electric charge.
-- why: Determines the stoichiometric charge needed for a specific electrode reaction.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-058
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 1 mole e⁻: charge is 1 F | 20 | One mole of electrons carries a charge of approximately 96500 C, defined as 1 Faraday (F). | wc-chem12-e-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Al³⁺: needs 3F for 1 mole | 30 | For example, Al³⁺ requires 3F, while Ag⁺ requires 1F. | wc-chem12-e-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Mass: I·t·M/(n·96500) | 55 | Mass = (I × t × Molar Mass) / (n × 96500). Always check the valency (n) of the metal ion | wc-chem12-e-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 11. 2-2 electrolyte  ·  L35 (concept)  ·  `mf-wc-chem12-e-v3-191`
-- level reason: Intermediate classification of electrolytes.
-- why: Classification of salts like MgSO₄ where both ions carry a charge magnitude of 2.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-191
+## 10. Pure water conductivity  ·  L35 (value)  ·  `mf-wc-chem12-e-v3-103`
+- level reason: Fundamental concept of auto-protolysis affecting electrical properties.
+- why: Pure water is a very poor conductor with a conductivity of 3.5 × 10⁻⁵ S m⁻¹ at 298.15 K due to low ion concentration.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-103
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Example: MgSO₄ | 20 | In the case of magnesium sulfate (MgSO₄), it dissociates into one magnesium cation (Mg²⁺) and one sulfate anion (SO₄²⁻). | wc-chem12-e-v3-191 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | z₊ = 2, z₋ = 2 | 25 | Both ions carry a charge of magnitude 2, hence it is designated a 2-2 electrolyte. | wc-chem12-e-v3-191 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | κ = 3.5 × 10⁻⁵ S/m | 30 | Pure water is a very poor conductor with a conductivity of 3.5 × 10⁻⁵ S m⁻¹ at 298.15 K | wc-chem12-e-v3-103 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | [H⁺] ≈ 10⁻⁷ M | 20 | At 298.15 K, the concentration of these ions is approximately 10⁻⁷ M. | wc-chem12-e-v3-103 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Kw increases with Temp | 55 | The value is temperature-dependent because the ion product of water (Kw) increases with temperature. | wc-chem12-e-v3-103 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 12. Secondary battery  ·  L40 (concept)  ·  `mf-wc-chem12-e-v3-066`
-- level reason: Understanding rechargeable cell mechanisms.
-- why: Rechargeable systems essential for mobile and backup power.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-066
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Discharge: galvanic cell | 35 | Secondary batteries function as galvanic cells during discharge (converting chemical energy to electrical) | wc-chem12-e-v3-066 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem12-e-v3-053: Secondary batteries act as electrolytic cells during charging, but as galvanic during discharge. |
-| 2 | Ex: Lead storage battery | 40 | The lead storage battery and Nickel-Cadmium (Ni-Cd) cell are common examples. | wc-chem12-e-v3-066 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 13. Electrolytic Al production  ·  L40 (process)  ·  `mf-wc-chem12-e-v3-167`
-- level reason: Standard industrial electrochemistry topic for Class 12.
-- why: Crucial industrial process for obtaining reactive metals that cannot be reduced chemically.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-167
+## 11. Dry cell  ·  L40 (structure)  ·  `mf-wc-chem12-e-v3-064`
+- level reason: Study of a specific primary cell chemistry.
+- why: Standard 1.5 V cell for low-power portable electronics.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-064
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Cryolite: lowers melting pt | 35 | dissolved in molten cryolite (Na₃AlF₆), which lowers the melting point and increases conductivity | wc-chem12-e-v3-167 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Cathode: Al³⁺ + 3e⁻ → Al(l) | 20 | At the cathode, Al³⁺ + 3e⁻ → Al(l) occurs | wc-chem12-e-v3-167 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Avoid aqueous AlCl₃ | 75 | Assuming aluminium is produced from aqueous AlCl₃; water would be reduced at the cathode, producing hydrogen gas | wc-chem12-e-v3-167 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem12-e-v3-061: Produces H₂ at cathode; Al requires molten salt due to high negative E°. |
+| 1 | Anode: zinc cylinder | 30 | The dry cell consists of a zinc cylinder serving as the anode and a graphite rod acting as the cathode. | wc-chem12-e-v3-064 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Potential ≈ 1.5 V | 35 | The cell potential is approximately 1.5 V. | wc-chem12-e-v3-064 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Mn: reduced from +4 to +3 | 55 | At the cathode, MnO₂ is reduced (Mn from +4 to +3, forming MnO(OH)). | wc-chem12-e-v3-064 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 4 | Product: [Zn(NH₃)₄]²⁺ | 65 | NH₃ liberated from NH₄⁺ does not escape as gas but complexes with Zn²⁺ to form [Zn(NH₃)₄]²⁺ | wc-chem12-e-v3-064 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 14. m₁/m₂ = E1/E2  ·  L45 (formula)  ·  `mf-wc-chem12-e-v3-057`
-- level reason: Advanced application of Faraday's laws.
-- why: Compares mass of substances produced in series-connected electrolytic cells.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-057
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Cells: connected in series | 40 | Faraday's second law applies to electrolytic cells connected in series where the same quantity of electricity flows. | wc-chem12-e-v3-057 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Mass ∝ equivalent weight | 45 | amounts of different substances liberated by the same quantity of electricity passing through the electrolytic solution are proportional to their chemical equivalent weights | wc-chem12-e-v3-057 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Q: same for all electrodes | 50 | this value is the moles of electrons available for every electrode. | wc-chem12-e-v3-057 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 15. Dilute H₂SO₄ electrolysis  ·  L45 (process)  ·  `mf-wc-chem12-e-v3-094`
-- level reason: Standard competitive electrolysis case involving water oxidation potential.
-- why: In dilute H₂SO₄, water oxidation (E° = 1.23 V) is favored over sulfate oxidation, leading to the evolution of oxygen gas at the anode.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-094
+## 12. λ°(H⁺) = 349.6 S cm² mol⁻¹  ·  L40 (value)  ·  `mf-wc-chem12-e-v3-136`
+- level reason: Specific ion property with advanced mechanical explanation.
+- why: H⁺ has uniquely high conductivity in water, much higher than other cations.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-136
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Anode: O₂ gas evolves | 25 | The primary gaseous product at the anode for dilute H₂SO₄ is oxygen. | wc-chem12-e-v3-094 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | 2H₂O → O₂ + 4H⁺ + 4e⁻ | 35 | The reaction 2H₂O → O₂ + 4H⁺ + 4e⁻ releases oxygen gas. | wc-chem12-e-v3-094 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | O₂ evolution: E° = +1.23 V | 40 | oxidation of water to O₂ (E° = +1.23 V) | wc-chem12-e-v3-094 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 4 | Kinetics favor H₂O oxidation | 55 | In dilute solutions, the concentration of SO₄²⁻ is low, and the kinetics favor the oxidation of water molecules. | wc-chem12-e-v3-094 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | H⁺ hops between molecules | 65 | a proton hops from one water molecule to the next, causing a chain of bond rearrangements. | wc-chem12-e-v3-136 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | HCl conductivity > NaCl | 30 | This explains why acids like HCl have much higher conductivities than salts like NaCl. | wc-chem12-e-v3-136 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 16. Dielectric constant ε  ·  L50 (concept)  ·  `mf-wc-chem12-e-v3-048`
-- level reason: Explains the role of solvent in creating free ions.
-- why: Solvents with higher dielectric constants better shield ion charges, facilitating dissociation and boosting conductance.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-048
+## 13. Q for Gas Electrodes  ·  L45 (formula)  ·  `mf-wc-chem12-e-v3-027`
+- level reason: Extends Nernst equation to gas-phase reactants, a common feature in fuel cell problems.
+- why: Integrates gaseous reactant pressures into the electrode potential calculation.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-027
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Force ∝ 1/ε | 45 | By Coulomb's law, that force is inversely proportional to ε | wc-chem12-e-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | High ε: high dissociation | 40 | a high-ε solvent such as water weakens ion-pairing and favours dissociation into free ions. | wc-chem12-e-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Low ε promotes ion-pairs | 55 | Low-ε solvents such as benzene promote ion-pairs that carry little current. | wc-chem12-e-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Use ratio P(gas) / P° | 40 | In the Nernst equation, we use the dimensionless ratio (Pgas / P°), where P° is the standard pressure of 1 bar | wc-chem12-e-v3-027 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | SHE: Q = P(H₂) / [H⁺]² | 50 | For a Hydrogen Electrode (2H+ + 2e- → H₂), the term in Q becomes P(H₂) / [H+]² | wc-chem12-e-v3-027 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 17. AC Source  ·  L50 (process)  ·  `mf-wc-chem12-e-v3-124`
-- level reason: Focuses on the instrumentation and experimental design of conductivity cells.
-- why: Prevents chemical changes at electrodes during conductivity measurement.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-124
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Prevents electrolysis | 45 | Measuring the resistance of an ionic solution with direct current (DC) causes electrolysis | wc-chem12-e-v3-124 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem12-e-v3-053: AC prevents electrolysis in measurement; electrolytic cells require DC to drive reactions. |
-| 2 | Freq: 550 to 5000 Hz | 50 | audio frequency range, typically between 550 and 5000 cycles per second (Hz). | wc-chem12-e-v3-124 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Net chemical change is 0 | 60 | At these high frequencies, the net chemical change per cycle is zero. | wc-chem12-e-v3-124 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 18. Dilution Effect on Λₘ  ·  L55 (concept)  ·  `mf-wc-chem12-e-v3-040`
-- level reason: Integrates concentration effects with molecular-level ion interactions.
-- why: Explains why electrolytes conduct better when more space is provided between ions.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-040
+## 14. Fuel cell efficiency  ·  L45 (value)  ·  `mf-wc-chem12-e-v3-076`
+- level reason: Advanced electrochemistry concepts involving catalysts.
+- why: Fuel cell efficiency is maximized by using advanced electrode materials, porous catalysts, and specialized electrolytes.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-076
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Λₘ = κV | 30 | By definition, Λm = κV, where V is the volume containing one mole | wc-chem12-e-v3-040 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | V ↑ compensates for κ ↓ | 60 | increase in V is always much greater than the decrease in κ | wc-chem12-e-v3-040 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | c → 0: Λₘ → Λ°ₘ | 50 | At infinite dilution, Λm reaches a maximum value called the limiting molar conductivity | wc-chem12-e-v3-040 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem12-e-v3-043: This limit defines molar conductivity at infinite dilution, not the law of independent migration. |
+| 1 | Efficiency: > 40% | 30 | allow fuel cells to significantly exceed the 40% efficiency of thermal plants. | wc-chem12-e-v3-076 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Catalysts: Pt or Pd | 40 | catalysts like platinum or palladium that lower the activation energy | wc-chem12-e-v3-076 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 19. Platinized electrodes  ·  L60 (structure)  ·  `mf-wc-chem12-e-v3-050`
-- level reason: Instrumental details of conductivity cells.
-- why: Coating platinum electrodes with platinum black increases the surface area (A) and reduces polarization during conductance measurements.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-050
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Increases surface area A | 55 | This process dramatically increases the effective surface area (A) for a given physical size. | wc-chem12-e-v3-050 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Reduces polarization | 70 | A larger surface area reduces the current density at the electrode-solution interface, which minimizes polarization effects | wc-chem12-e-v3-050 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 20. Cell at Equilibrium  ·  L75 (process)  ·  `mf-wc-chem12-e-v3-021`
-- level reason: Advanced link between electrochemistry and chemical equilibrium
-- why: At equilibrium, the cell potential becomes zero and the reaction quotient Q equals the equilibrium constant Kc.
-- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-021
+## 15. Λₘ vs √c relation  ·  L45 (formula)  ·  `mf-wc-chem12-e-v3-153`
+- level reason: Standard graph/relationship for strong electrolytes in Class 12.
+- why: Describes how molar conductivity of strong electrolytes decreases with concentration.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-153
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Ecell = 0 at equilibrium | 40 | At this point, the voltmeter reads exactly zero (E(cell) = 0) | wc-chem12-e-v3-021 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Q = Kc at equilibrium | 50 | ratio of concentrations defined by Q now takes a fixed value known as the equilibrium constant, Kc | wc-chem12-e-v3-021 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | E°cell ∝ log Kc | 80 | standard cell potential E°_cell is directly proportional to the logarithm of the equilibrium constant | wc-chem12-e-v3-021 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Λₘ decreases as √c increases | 40 | As concentration increases, the square root of concentration (√c) increases, leading to a reduction in molar conductivity. | wc-chem12-e-v3-153 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Slope A: electrolyte type | 55 | The slope 'A' remains constant for a specific electrolyte type (1-1, 2-1, etc.) in the same solvent | wc-chem12-e-v3-153 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 16. E°(Fe²⁺/(Fe))  ·  L50 (value)  ·  `mf-wc-chem12-e-v3-078`
+- level reason: Specific standard reduction potential value for JEE.
+- why: The standard reduction potential for the Fe²⁺/Fe half-cell is –0.44 V, making it a spontaneous anode when paired with oxygen.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-078
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Value: −0.44 V | 35 | half-reaction Fe²⁺ + 2e⁻ → Fe has an E° of –0.44 V. | wc-chem12-e-v3-078 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Oxidation favored: E° < 0 | 50 | Because this value is negative, the reverse reaction (oxidation) is favored | wc-chem12-e-v3-078 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 17. λ°(Na⁺) in water  ·  L50 (value)  ·  `mf-wc-chem12-e-v3-155`
+- level reason: Application of ionic mobility and hydration concepts.
+- why: Determines the contribution of Sodium ions to the conductivity of its salts.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-155
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | λ°(Na⁺) = 50.1 S cm² mol⁻¹ | 15 | For Na⁺, the value is 50.1 S cm² mol⁻¹. | wc-chem12-e-v3-155 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Li⁺ < Na⁺ < K⁺ in mobility | 75 | Li⁺ < Na⁺ < K⁺ in conductivity despite atomic size trends. | wc-chem12-e-v3-155 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Higher charge density on Na⁺ | 60 | While Na⁺ is smaller than K⁺ in atomic radius, it has a higher charge density | wc-chem12-e-v3-155 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 18. Constant A  ·  L55 (value)  ·  `mf-wc-chem12-e-v3-045`
+- level reason: Examines the factors affecting the Debye-Hückel-Onsager slope.
+- why: The slope 'A' depends on the stoichiometry of the electrolyte and the nature of the solvent.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-045
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Depends on electrolyte type | 50 | Electrolytes of the same type in the same solvent at a fixed temperature share the same 'A' value. | wc-chem12-e-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | NaCl: 1:1 type | 45 | For instance, NaCl (1:1), CaCl₂ (2:1), and MgSO₄ (2:2) have different 'A' values. | wc-chem12-e-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Depends on solvent η | 60 | Its value depends on the temperature, the solvent's viscosity, and the dielectric constant. | wc-chem12-e-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 19. Conc. H₂SO₄ electrolysis  ·  L60 (process)  ·  `mf-wc-chem12-e-v3-095`
+- level reason: Higher complexity due to concentration and overpotential effects.
+- why: Concentrated H₂SO₄ electrolysis favors the oxidation of sulfate to peroxodisulphate (S₂O₈²⁻) at the anode over oxygen evolution.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-095
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Anode: S₂O₈²⁻ forms | 40 | Concentrated H₂SO₄ electrolysis favors the oxidation of sulfate to peroxodisulphate (S₂O₈²⁻) at the anode | wc-chem12-e-v3-095 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | 2SO₄²⁻ → S₂O₈²⁻ + 2e⁻ | 50 | The oxidation of 2SO₄²⁻ to S₂O₈²⁻ (peroxodisulphate) has a standard potential E° = +1.96 V | wc-chem12-e-v3-095 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Needs high current density | 70 | sulfate oxidation the dominant process at high current densities. | wc-chem12-e-v3-095 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 20. H₂SO₄ Electrolysis  ·  L80 (process)  ·  `mf-wc-chem12-e-v3-117`
+- level reason: Complex competition involving thermodynamics and concentration effects.
+- why: Competitive oxidation at the anode between water and sulfate ions.
+- lint/fit: clean · schema: ok · sources: wc-chem12-e-v3-117
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Dilute: O₂ gas forms | 45 | In dilute sulfuric acid, O₂ evolution dominates. | wc-chem12-e-v3-117 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Water E° = +1.23 V | 50 | Water oxidation to oxygen gas has a standard potential of +1.23 V | wc-chem12-e-v3-117 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | SO₄²⁻ E° = +1.96 V | 50 | oxidation of sulfate ions to peroxodisulfate (S₂O₈²⁻) has a much higher E° of +1.96 V. | wc-chem12-e-v3-117 | yes / yes / yes / yes | pro (all_pro) | clean |  |

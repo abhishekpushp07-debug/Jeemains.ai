@@ -1,0 +1,6226 @@
+{
+ "at": "2026-12-22T00:46:13.038758+00:00",
+ "chapter": "jee-math-11-complex-numbers-and-quadratic-equations",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-11-complex-numbers-and-quadratic-equations",
+  "skipped_by_model": 1,
+  "traps": 5,
+  "traps_verified": 6,
+  "traps_unresolved": 3,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR Solving z² = z: not recognisable",
+   "For i^-35, add 36 [teaches] (pro): Just a calculation step or method tip.",
+   "Iⁿ = i^r [correct/teaches] (pro): Missing condition that r is the remainder modulo 4.",
+   "Sum z₁+z₂ = (a+c) + i(b+d) [correct/teaches] (pro): Missing definitions of variables; restates anchor.",
+   "For any integer k, i⁴^k⁺² = −1 [this_anchor] (pro): Belongs under the powers of i anchor.",
+   "Remember i² = −1 when multiplying [this_anchor/teaches] (pro): Method tip belonging to multiplication or definition.",
+   "I, −1, −i, and 1 [this_anchor/teaches] (pro): Just a sequence better suited for the cycle anchor.",
+   "Specifically, i⁻² = −1 and i⁻³ = i [teaches] (pro): Pure restatement of the anchor.",
+   "√(−k) = i√k [correct/teaches] (pro): Missing strict condition that k > 0.",
+   "√(−a)√(−b) = −√(ab) [correct/teaches] (pro): Missing strict condition that a, b > 0.",
+   "a = c and b = d [correct/teaches] (pro): Variables undefined out of context.",
+   "Sum: (a+c) + i(b+d) [correct/teaches] (pro): Variables undefined independently.",
+   "Result: (a−c) + i(b−d) [correct/teaches] (pro): Variables undefined independently.",
+   "Inverse −z₂ = −c + i(−d) [correct/teaches] (pro): Variables undefined independently.",
+   "Real part is ac − bd [correct/teaches] (pro): Variables undefined independently.",
+   "Imaginary part is ad + bc [correct/teaches] (pro): Variables undefined independently.",
+   "z⁻¹ = z / |z|² [correct/entailed/teaches] (pro): Formula is incorrect; numerator should be conjugate.",
+   "Multiply by conjugate z₂ [teaches] (pro): Just a method tip.",
+   "Denom­inator: c² + d² [correct/teaches] (pro): Variables undefined independently.",
+   "z + z is always real [correct/entailed/teaches] (pro): Typo: z + z is 2z, not always real. Should be z + z̄.",
+   "ANCHOR z z = |z|²: not recognisable",
+   "|z₁/z₂|: ratio of moduli [teaches] (pro): Pure restatement/label of the anchor.",
+   "i⁴^k = 1 for integer k [this_anchor] (pro): Belongs under the general powers of i anchor.",
+   "Sum of 4 powers is 0 [correct/entailed/teaches] (pro): Missing the word 'consecutive'.",
+   "i⁻¹ = −i [this_anchor] (pro): Belongs under the negative powers anchor.",
+   "√x √y ≠ √(xy) if x,y < 0 [this_anchor] (pro): Belongs under the product of roots anchor.",
+   "z + z cancels ib [correct/teaches] (pro): z + z is 2z, not a cancellation of ib (missing conjugate bar).",
+   "z: reflection in Re axis [correct/teaches] (pro): z is the original point; the conjugate is the reflection.",
+   "z − z = 2ib [correct/teaches] (pro): z - z is 0; it should be z minus its conjugate.",
+   "z + z = 0 ≠> z = 0 [correct/teaches] (pro): z + z = 0 implies 2z = 0, which means z = 0. Needs conjugate.",
+   "Equality: collinear [correct/teaches] (pro): Collinearity is not sufficient; they must point in the same direction.",
+   "|z|² = z z [correct/teaches] (pro): Missing conjugate bar: |z|² = z * z_conjugate, not z * z.",
+   "Middle term: 2Re(z₁z₂) [correct/teaches] (pro): Missing conjugate bar on z₂.",
+   "z + z = 2Re(z) [correct/teaches] (pro): Missing conjugate bar: z + z is 2z, not 2Re(z).",
+   "z⁻¹ = z/|z|² [correct/teaches] (pro): Formula is missing the conjugate bar on z.",
+   "|z| = |z| = |−z| = |−z| [teaches] (pro): Without the conjugate bar, it's just a trivial identity |z|=|-z|.",
+   "Modulus is √(a² + b²) [this_anchor] (pro): Belongs under the specific modulus definition anchor.",
+   "z: Reflection across Re axis [correct/teaches] (pro): z is not the reflection; its conjugate is.",
+   "Clockwise rotation: −θ [correct/teaches] (pro): Confusing wording: clockwise rotation yields a negative angle, not -θ.",
+   "tan⁻¹(y/x) → π/2 as x → 0 [correct/teaches] (pro): Limit goes to π/2 only as x approaches 0 from the right.",
+   "i = √−1 [this_anchor] (pro): Fundamental definition of i, better placed under i² = -1",
+   "Roots: x₁ = z, x₂ = z [correct/entailed] (pro): Missing the conjugate bar; x₂ should be z̅, not z",
+   "(c₁a₂ − c₂a₁)² = Δ₁Δ₂ [correct/entailed] (pro): Δ is non-standard for these determinant products",
+   "No 'i' inside square root [teaches] (pro): It is a method tip/warning, not a taught fact.",
+   "|z| = 0 ⇔ z = 0 [this_anchor] (pro): Property of modulus, better placed under a modulus anchor.",
+   "zž = |z|² [this_anchor] (pro): This is a separate fundamental identity.",
+   "i: treat like variable x [this_anchor/teaches] (pro): It is a calculation method tip.",
+   "i³ = −i [this_anchor] (pro): Power of i rule, belongs under a powers of i anchor.",
+   "Ordering doesn't apply [this_anchor] (pro): General property of complex numbers, not specific to cubing.",
+   "ANCHOR z⁻¹ = z / |z|²: not recognisable",
+   "z₁z₂ = z₂z₁ [this_anchor] (pro): Commutativity of multiplication, belongs under product.",
+   "i² = −1 [this_anchor] (pro): Fundamental imaginary unit definition."
+  ],
+  "lint_examples": [
+   "Cycle: i⁴ᵏ = 1: unsafe_glyph",
+   "Mimics vector addition: label_tile",
+   "Finds displace­ment in plane: label_tile",
+   "Reverse imaginary sign: label_tile",
+   "Reflection across Real axis: label_tile",
+   "Distances from origin multiply: label_tile",
+   "Valid for finite products: label_tile",
+   "Extract i first: label_tile",
+   "Point on horizontal axis: label_tile",
+   "Distance lower bound: label_tile",
+   "Valid for integers n: label_tile",
+   "Order doesn't change result: label_tile",
+   "Mirror images across x-axis: label_tile",
+   "Exactly two square roots: label_tile",
+   "Roots divide unit circle: label_tile",
+   "One real, two complex roots: label_tile",
+   "True for any nth roots: label_tile",
+   "Valid for complex a, b: label_tile",
+   "True for repeated roots: label_tile",
+   "Equate imaginary parts first: label_tile",
+   "Check for extraneous roots: label_tile",
+   "Valid for all complex a, b, c: label_tile",
+   "Reflection in real axis: label_tile",
+   "Reflection through origin: label_tile",
+   "Associative multipli­cation: label_tile",
+   "Expands (a+ib)(c+id): label_tile",
+   "ANCHOR z₁ ± z₂ = z_1 ± z_2: underscore"
+  ],
+  "lint": {
+   "fact_unsafe_glyph": 1,
+   "fact_label_tile": 25,
+   "anchor_underscore": 1
+  },
+  "reject": {
+   "quote_not_verbatim": 11,
+   "under_2_after_gates": 5,
+   "under_2_after_lint": 4,
+   "number_not_in_source": 4,
+   "tile_fit": 3,
+   "verifier_anchor": 3,
+   "verifier_teaches": 35,
+   "verifier_correct": 28,
+   "under_2_after_verify": 22,
+   "verifier_this_anchor": 15,
+   "verifier_entailed": 5
+  },
+  "trap_sources": {
+   "card": 3,
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-math11-cnaqe-v3-067",
+    "fact": "Iⁿ = i^r",
+    "quote": "To simplify i^n, divide n by 4 and find the remainder r; then i^n = i^r",
+    "why": "Missing condition that r is the remainder modulo 4.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-074",
+    "fact": "Sum z₁+z₂ = (a+c) + i(b+d)",
+    "quote": "Sum z₁+z₂ = (a+c) + i(b+d)",
+    "why": "Missing definitions of variables; restates anchor.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-001",
+    "fact": "√(−k) = i√k",
+    "quote": "express the square root of any negative number as √(−k) = i√k",
+    "why": "Missing strict condition that k > 0.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-001",
+    "fact": "√(−a)√(−b) = −√(ab)",
+    "quote": "The correct way is (i√a)(i√b) = i²√(ab) = −√(ab)",
+    "why": "Missing strict condition that a, b > 0.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-003",
+    "fact": "a = c and b = d",
+    "quote": "we must satisfy two simultaneous conditions: a = c and b = d",
+    "why": "Variables undefined out of context.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-004",
+    "fact": "Sum: (a+c) + i(b+d)",
+    "quote": "the sum as (a + c) + i(b + d)",
+    "why": "Variables undefined independently.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-005",
+    "fact": "Result: (a−c) + i(b−d)",
+    "quote": "This yields (a - c) + i(b - d)",
+    "why": "Variables undefined independently.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-005",
+    "fact": "Inverse −z₂ = −c + i(−d)",
+    "quote": "additive inverse -z₂ = -c + i(-d)",
+    "why": "Variables undefined independently.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-006",
+    "fact": "Real part is ac − bd",
+    "quote": "Grouping the resulting real and imaginary terms gives (ac - bd)",
+    "why": "Variables undefined independently.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-006",
+    "fact": "Imaginary part is ad + bc",
+    "quote": "and imaginary terms gives (ac - bd) + i(ad + bc)",
+    "why": "Variables undefined independently.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-007",
+    "fact": "z⁻¹ = z / |z|²",
+    "quote": "Inverse = (Conjugate) / (Sum of squares of real and imaginary parts)",
+    "why": "Formula is incorrect; numerator should be conjugate.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-008",
+    "fact": "Denom­inator: c² + d²",
+    "quote": "The denominator becomes (c + id)(c - id) = c² + d²",
+    "why": "Variables undefined independently.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-010",
+    "fact": "z + z is always real",
+    "quote": "sum of a number and its conjugate is always real",
+    "why": "Typo: z + z is 2z, not always real. Should be z + z̄.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-014",
+    "fact": "Sum of 4 powers is 0",
+    "quote": "sum of any group of four consecutive integer powers of the imaginary unit i is always zero",
+    "why": "Missing the word 'consecutive'.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-018",
+    "fact": "z + z cancels ib",
+    "quote": "When we add z and z̄, the imaginary parts +ib and -ib cancel each other exactly",
+    "why": "z + z is 2z, not a cancellation of ib (missing conjugate bar).",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-018",
+    "fact": "z: reflection in Re axis",
+    "quote": "Geometrically, on the Argand plane, z̄ is the reflection of z in the real axis.",
+    "why": "z is the original point; the conjugate is the reflection.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-019",
+    "fact": "z − z = 2ib",
+    "quote": "subtracting z̄ from z results in (a - a) + (ib - (-ib)), which simplifies to 2ib",
+    "why": "z - z is 0; it should be z minus its conjugate.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-020",
+    "fact": "z + z = 0 ≠> z = 0",
+    "quote": "Thinking z + z̄ = 0 means z is zero. It actually allows any value on the imaginary axis",
+    "why": "z + z = 0 implies 2z = 0, which means z = 0. Needs conjugate.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-023",
+    "fact": "Equality: collinear",
+    "quote": "equality occurs only when the numbers are collinear and point in the same direction",
+    "why": "Collinearity is not sufficient; they must point in the same direction.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-029",
+    "fact": "|z|² = z z",
+    "quote": "The identity |z|² = z z̄ is fundamental to complex algebra.",
+    "why": "Missing conjugate bar: |z|² = z * z_conjugate, not z * z.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-029",
+    "fact": "Middle term: 2Re(z₁z₂)",
+    "quote": "middle terms simplify to 2Re(z₁z̄₂). This identity is the complex version of the Law of Cosines.",
+    "why": "Missing conjugate bar on z₂.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-029",
+    "fact": "z + z = 2Re(z)",
+    "quote": "noting that z₂z̄₁ is the conjugate of z₁z̄₂, we use the property that z + z̄ = 2Re(z)",
+    "why": "Missing conjugate bar: z + z is 2z, not 2Re(z).",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-031",
+    "fact": "z⁻¹ = z/|z|²",
+    "quote": "for any non-zero complex number z = a + ib, the multiplicative inverse z⁻¹ is defined as z̄/|z|².",
+    "why": "Formula is missing the conjugate bar on z.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-032",
+    "fact": "z: Reflection across Re axis",
+    "quote": "Geometrically, the conjugate is a reflection of the point z across the real axis.",
+    "why": "z is not the reflection; its conjugate is.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-036",
+    "fact": "Clockwise rotation: −θ",
+    "quote": "This clockwise rotation results in a negative sign, giving θ = -(π - α).",
+    "why": "Confusing wording: clockwise rotation yields a negative angle, not -θ.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-038",
+    "fact": "tan⁻¹(y/x) → π/2 as x → 0",
+    "quote": "In the formula tan⁻¹(y/x), as x approaches 0 from the positive side, the ratio y/x tends to infinity, which corresponds to an angle of π/2.",
+    "why": "Limit goes to π/2 only as x approaches 0 from the right.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-041",
+    "fact": "Roots: x₁ = z, x₂ = z",
+    "quote": "if z = p + iq is a root, then its conjugate z* = p - iq is also a root",
+    "why": "Missing the conjugate bar; x₂ should be z̅, not z",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-cnaqe-v3-058",
+    "fact": "(c₁a₂ − c₂a₁)² = Δ₁Δ₂",
+    "quote": "(c₁ a₂ - c₂ a₁)² = (a₁ b₂ - a₂ b₁)(b₁ c₂ - b₂ c₁)",
+    "why": "Δ is non-standard for these determinant products",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 38,
+   "canon": 0
+  },
+  "facts_checked": 167,
+  "escalated": 167,
+  "escalate_why": {
+   "all_pro": 167
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 109,
+  "struct_sets": 4,
+  "writer_cards": 70,
+  "writer_skips": [
+   {
+    "card": "wc-math11-cnaqe-v3-062",
+    "why": "No recognisable formula anchor or facts"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math11-cnaqe-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-057",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-057",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-067",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-067",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-067",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-074",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-074",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-074",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-074",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-080",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-080",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-001",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-001",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-003",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-004",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-005",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-005",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-006",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-006",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-006",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-007",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-007",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-008",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-008",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-008",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-010",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-011",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-011",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-011",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-013",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-014",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-014",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-014",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-015",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-015",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-018",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-018",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-018",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-019",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-019",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-020",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-020",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-023",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-023",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-026",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-027",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-028",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-028",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-029",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-029",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-029",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-030",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-031",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-032",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-032",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-032",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-033",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-034",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-035",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-036",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-036",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-036",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-037",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-038",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-038",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-038",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-039",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-039",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-039",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-040",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-040",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-041",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-043",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-043",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-043",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-044",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-048",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-050",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-050",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-051",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-051",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-052",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-058",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-059",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-061",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-061",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-065",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-066",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-066",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-070",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-070",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-071",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-071",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-073",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-073",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-073",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-cnaqe-v3-077",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 2,
+  "circle_misfit": 3,
+  "live_cards": 80,
+  "pilot_cards": 0,
+  "eligible": 74,
+  "skipped": 6,
+  "skip_reasons": {
+   "history_trivia": 3,
+   "worked_example": 1,
+   "near_duplicate": 2
+  },
+  "drafted_sets": 63,
+  "traps_proposed": 7,
+  "reanchor": [
+   {
+    "from_anchor": "z₁+z₂ = (a+c)+i(b+d)",
+    "fact": "For any integer k, i⁴^k⁺² = −1",
+    "quote": "For any integer k, i⁴^k⁺² = -1",
+    "source_card_id": "wc-math11-cnaqe-v3-074",
+    "level": 35,
+    "better": "i^(4k+r) = i^r"
+   },
+   {
+    "from_anchor": "iⁿ + iⁿ⁺¹ + iⁿ⁺² + iⁿ⁺³ = 0",
+    "fact": "i⁴^k = 1 for integer k",
+    "quote": "For any integer k, the general terms are i⁴^k = 1",
+    "source_card_id": "wc-math11-cnaqe-v3-014",
+    "level": 15,
+    "better": "i^(4k+r) = i^r"
+   },
+   {
+    "from_anchor": "iⁿ + iⁿ⁺¹ + iⁿ⁺² + iⁿ⁺³ = 0",
+    "fact": "i⁻¹ = −i",
+    "quote": "i⁻¹ = 1/i = -i, it is not simply -1 or i",
+    "source_card_id": "wc-math11-cnaqe-v3-014",
+    "level": 40,
+    "better": "i⁻² = −1, i⁻³ = i"
+   },
+   {
+    "from_anchor": "√−a = i√a",
+    "fact": "√x √y ≠ √(xy) if x,y < 0",
+    "quote": "property √x √y = √(xy) fails if both x and y are negative real numbers",
+    "source_card_id": "wc-math11-cnaqe-v3-015",
+    "level": 60,
+    "better": "√a · √b = √ab"
+   },
+   {
+    "from_anchor": "|z| = |z|",
+    "fact": "Modulus is √(a² + b²)",
+    "quote": "The modulus |z| is calculated as √(a² + b²). When we calculate the modulus of the conjugate |Ż|, we find √(a² + (-b)²).",
+    "source_card_id": "wc-math11-cnaqe-v3-032",
+    "level": 10,
+    "better": "|z| = √(x² + y²)"
+   },
+   {
+    "from_anchor": "D < 0: Complex Roots",
+    "fact": "i = √−1",
+    "quote": "we introduce the imaginary unit i = √-1. The roots are no longer real but complex.",
+    "source_card_id": "wc-math11-cnaqe-v3-039",
+    "level": 10,
+    "better": "i² = −1"
+   },
+   {
+    "from_anchor": "Conjugate ž = a − ib",
+    "fact": "|z| = 0 ⇔ z = 0",
+    "quote": "|z| = 0 if and only if z = 0",
+    "source_card_id": "wc-math11-cnaqe-v3-065",
+    "level": 25,
+    "better": "|z| = √(x² + y²)"
+   },
+   {
+    "from_anchor": "z⁻¹ = ž/|z|²",
+    "fact": "zž = |z|²",
+    "quote": "Since zž = (a+ib)(a-ib) = a² + b² = |z|²",
+    "source_card_id": "wc-math11-cnaqe-v3-066",
+    "level": 25,
+    "better": "z z = |z|²"
+   },
+   {
+    "from_anchor": "(z₁ + z₂)³",
+    "fact": "i³ = −i",
+    "quote": "forgetting the negative sign when cubing 'i' (recall i³ = -i).",
+    "source_card_id": "wc-math11-cnaqe-v3-071",
+    "level": 40,
+    "better": "i^(4k+r) = i^r"
+   },
+   {
+    "from_anchor": "(z₁ + z₂)³",
+    "fact": "Ordering doesn't apply",
+    "quote": "Note that while identities hold, certain real-valued properties like ordering (z₁ > z₂) do not apply to complex numbers.",
+    "source_card_id": "wc-math11-cnaqe-v3-071",
+    "level": 60,
+    "better": "z = a + ib"
+   },
+   {
+    "from_anchor": "(z₁ + z₂)²",
+    "fact": "z₁z₂ = z₂z₁",
+    "quote": "Since z₁z₂ = z₂z₁ (commutative law), the middle terms combine to 2z₁z₂.",
+    "source_card_id": "wc-math11-cnaqe-v3-077",
+    "level": 35,
+    "better": "z₁ z₂"
+   },
+   {
+    "from_anchor": "(z₁ + z₂)²",
+    "fact": "i² = −1",
+    "quote": "Forgetting that i² = -1 when expanding the z₁² and z₂² terms.",
+    "source_card_id": "wc-math11-cnaqe-v3-077",
+    "level": 25,
+    "better": "i² = −1"
+   }
+  ],
+  "qa": 6,
+  "accepted_sets": 38,
+  "spent": 0.6823,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-080",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "i⁻² = −1, i⁻³ = i",
+    "level": 20,
+    "why": "Negative integer powers of i are calculated using its definition, where i⁴^k = 1 and i² = -1"
+   },
+   "level": 20,
+   "level_reason": "from the card's own fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-080.f1",
+     "text": "I⁻³ = i⁴⁻³ = i¹",
+     "peek": "Example: i⁻³ = i⁴⁻³ = i¹",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Example: i⁻³ = i⁴⁻³ = i¹",
+     "source_card_id": "wc-math11-cnaqe-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates the reduction step."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-080.f2",
+     "text": "I⁻ⁿ = 1/iⁿ",
+     "peek": "To compute i raised to a negative integer power, we use the multiplicative inverse property: i⁻ⁿ = 1/iⁿ",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "To compute i raised to a negative integer power, we use the multiplicative inverse property: i⁻ⁿ = 1/iⁿ",
+     "source_card_id": "wc-math11-cnaqe-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the general property for negative powers."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-080"
+   ],
+   "source_quotes": [
+    "Example: i⁻³ = i⁴⁻³ = i¹",
+    "To compute i raised to a negative integer power, we use the multiplicative inverse property: i⁻ⁿ = 1/iⁿ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Negative integer powers of i are calculated using its definition, where i⁴^k = 1 and i² = -1"
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-002",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "z = a + ib",
+    "level": 12,
+    "why": "A complex number z consists of a real part Re(z) = a and an imaginary part Im(z) = b, where both a and b are real numbers."
+   },
+   "level": 12,
+   "level_reason": "Standard notation for complex algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-002.f1",
+     "text": "Purely real if b = 0",
+     "peek": "If b = 0, the number is purely real",
+     "level": 15,
+     "level_reason": "Definition of specific subsets.",
+     "type": "condition",
+     "source_quote": "If b = 0, the number is purely real",
+     "source_card_id": "wc-math11-cnaqe-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines purely real condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-002.f2",
+     "text": "Purely imaginary if a = 0",
+     "peek": "If a = 0, the number is called purely imaginary",
+     "level": 15,
+     "level_reason": "Definition of specific subsets.",
+     "type": "condition",
+     "source_quote": "If a = 0, the number is called purely imaginary",
+     "source_card_id": "wc-math11-cnaqe-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines purely imaginary condition."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-002"
+   ],
+   "source_quotes": [
+    "If b = 0, the number is purely real",
+    "If a = 0, the number is called purely imaginary"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A complex number z consists of a real part Re(z) = a and an imaginary part Im(z) = b, where both a and b are real numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-003",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "z₁ = z₂",
+    "level": 20,
+    "why": "Two complex numbers are equal only if their real parts match and their imaginary parts match independently."
+   },
+   "level": 20,
+   "level_reason": "Basis for solving complex equations by equating parts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-003.f1",
+     "text": "Same point in Argand plane",
+     "peek": "Two complex numbers are equal if and only if they represent the exact same point in the Argand plane",
+     "level": 25,
+     "level_reason": "Geometric interpretation.",
+     "type": "consequence",
+     "source_quote": "represent the exact same point in the Argand plane",
+     "source_card_id": "wc-math11-cnaqe-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives geometric intuition for equality."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-003.f2",
+     "text": "Cannot use z₁ > z₂",
+     "peek": "Complex numbers cannot be compared by 'greater than' or 'less than' unless they are purely real",
+     "level": 45,
+     "level_reason": "Important limit of the complex number field.",
+     "type": "condition",
+     "source_quote": "Complex numbers cannot be compared by 'greater than' or 'less than'",
+     "source_card_id": "wc-math11-cnaqe-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States non-ordered nature of complex numbers."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-003"
+   ],
+   "source_quotes": [
+    "represent the exact same point in the Argand plane",
+    "Complex numbers cannot be compared by 'greater than' or 'less than'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Two complex numbers are equal only if their real parts match and their imaginary parts match independently."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-007",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "z⁻¹",
+    "level": 35,
+    "why": "The identity is 1+i0"
+   },
+   "level": 35,
+   "level_reason": "Requires knowledge of conjugates and division.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-007.f1",
+     "text": "Identity is 1 + i0",
+     "peek": "The multiplicative identity for complex numbers is 1 + i0",
+     "level": 15,
+     "level_reason": "Basic property.",
+     "type": "value",
+     "source_quote": "The multiplicative identity for complex numbers is 1 + i0",
+     "source_card_id": "wc-math11-cnaqe-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the multiplicative identity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-007.f2",
+     "text": "No inverse for 0 + i0",
+     "peek": "The inverse does not exist for the zero complex number 0 + i0",
+     "level": 40,
+     "level_reason": "Mathematical boundary condition.",
+     "type": "condition",
+     "source_quote": "The inverse does not exist for the zero complex number 0 + i0",
+     "source_card_id": "wc-math11-cnaqe-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the exception for the inverse."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-007"
+   ],
+   "source_quotes": [
+    "The multiplicative identity for complex numbers is 1 + i0",
+    "The inverse does not exist for the zero complex number 0 + i0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The identity is 1+i0"
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-015",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "√−a = i√a",
+    "level": 20,
+    "why": "Defines imaginary numbers for negative radicands in the complex system."
+   },
+   "level": 20,
+   "level_reason": "The introductory step to solving equations with negative discriminants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-015.f1",
+     "text": "Condition: a > 0",
+     "peek": "For any positive real number a, the square root of -a is i times the square root of a.",
+     "level": 10,
+     "level_reason": "Standard definition of imaginary numbers.",
+     "type": "condition",
+     "source_quote": "For any positive real number a, the square root of -a is defined as the imaginary number i√a",
+     "source_card_id": "wc-math11-cnaqe-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-015.f2",
+     "text": "Principal root is i√a",
+     "peek": "By convention, √(-a) specifically denotes the principal root i√a.",
+     "level": 30,
+     "level_reason": "Clarity on root convention vs. general solutions.",
+     "type": "other",
+     "source_quote": "symbol √(-a) specifically denotes the principal root i√a",
+     "source_card_id": "wc-math11-cnaqe-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies it is the principal root."
+     }
+    }
+   ],
+   "lookalike_key": "radical_sign",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-015"
+   ],
+   "source_quotes": [
+    "For any positive real number a, the square root of -a is defined as the imaginary number i√a",
+    "symbol √(-a) specifically denotes the principal root i√a"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines imaginary numbers for negative radicands in the complex system."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-016",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "√a · √b = √(ab)",
+    "level": 40,
+    "why": "Governs the multiplication of radicals; requires caution with negative numbers."
+   },
+   "level": 40,
+   "level_reason": "Nuanced rule important for avoiding fundamental errors in algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-016.f1",
+     "text": "Condition: a ≥ 0 or b ≥ 0",
+     "peek": "This identity is true only if at least one of the real numbers a or b is non-negative.",
+     "level": 55,
+     "level_reason": "Explains the boundary of real-number radical rules.",
+     "type": "condition",
+     "source_quote": "identity √a · √b = √ab is true only if at least one of the real numbers a or b is non-negative",
+     "source_card_id": "wc-math11-cnaqe-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Accurately gives the condition for the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-016.f2",
+     "text": "Fails if both a < 0, b < 0",
+     "peek": "The rule √a · √b = √ab fails if both a and b are negative.",
+     "level": 45,
+     "level_reason": "Core restriction in complex arithmetic.",
+     "type": "consequence",
+     "source_quote": "it fails if both are negative",
+     "source_card_id": "wc-math11-cnaqe-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clearly states when the rule fails."
+     }
+    }
+   ],
+   "lookalike_key": "radical_sign",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-016"
+   ],
+   "source_quotes": [
+    "identity √a · √b = √ab is true only if at least one of the real numbers a or b is non-negative",
+    "it fails if both are negative"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Governs the multiplication of radicals; requires caution with negative numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-019",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Im(z) = (z − z)/(2i)",
+    "level": 25,
+    "why": "Isolates the imaginary component of a complex number algebraically."
+   },
+   "level": 25,
+   "level_reason": "Fundamental identity used to prove properties of complex functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-019.f1",
+     "text": "Im(z) is a real number",
+     "peek": "The imaginary part Im(z) does not include the unit 'i'; it is a real value.",
+     "level": 50,
+     "level_reason": "High-frequency error: including 'i' in the imaginary part.",
+     "type": "other",
+     "source_quote": "Im(z) is a real number; the 'i' is not included in the definition of the imaginary part",
+     "source_card_id": "wc-math11-cnaqe-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that the imaginary part is a real coefficient."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-019.f2",
+     "text": "Cancels the real parts",
+     "peek": "Subtracting the conjugate effectively removes the real component.",
+     "level": 20,
+     "level_reason": "Mechanism of the formula.",
+     "type": "consequence",
+     "source_quote": "This operation effectively cancels the real parts and doubles the imaginary vector.",
+     "source_card_id": "wc-math11-cnaqe-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the result of subtracting the conjugate."
+     }
+    }
+   ],
+   "lookalike_key": "re_im_identity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-019"
+   ],
+   "source_quotes": [
+    "Im(z) is a real number; the 'i' is not included in the definition of the imaginary part",
+    "This operation effectively cancels the real parts and doubles the imaginary vector."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Isolates the imaginary component of a complex number algebraically."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-026",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Re(z₁z₂)",
+    "level": 25,
+    "why": "Finds the real component of a product from the components of its factors."
+   },
+   "level": 25,
+   "level_reason": "Essential for understanding how complex rotation affects real coordinates.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-026.f1",
+     "text": "Result: ac − bd",
+     "peek": "Real part of product = (Real1 × Real2) - (Imag1 × Imag2).",
+     "level": 20,
+     "level_reason": "Basic expansion of complex multiplication.",
+     "type": "value",
+     "source_quote": "real part is formed by the 'Real × Real' and 'Imaginary × Imaginary' products",
+     "source_card_id": "wc-math11-cnaqe-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the explicit real part of the product."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-026.f2",
+     "text": "i² = −1 causes subtraction",
+     "peek": "The product of the imaginary components becomes a negative real term due to i².",
+     "level": 15,
+     "level_reason": "Logical basis of the formula sign.",
+     "type": "cause",
+     "source_quote": "imaginary unit satisfies i² = -1, the last term becomes -bd",
+     "source_card_id": "wc-math11-cnaqe-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the product of imaginary parts yields a subtraction."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-026"
+   ],
+   "source_quotes": [
+    "real part is formed by the 'Real × Real' and 'Imaginary × Imaginary' products",
+    "imaginary unit satisfies i² = -1, the last term becomes -bd"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Finds the real component of a product from the components of its factors."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-027",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "|i| = 1",
+    "level": 10,
+    "why": "Defines the magnitude of the unit imaginary number."
+   },
+   "level": 10,
+   "level_reason": "Simplest magnitude fact in complex numbers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-027.f1",
+     "text": "|i| = √(0² + 1²)",
+     "peek": "For i = 0 + 1i, the modulus is the square root of 0 squared plus 1 squared.",
+     "level": 10,
+     "level_reason": "Direct application of modulus formula.",
+     "type": "value",
+     "source_quote": "Substituting a = 0 and b = 1 into the formula, we get |i| = √(0² + 1²) = √1 = 1",
+     "source_card_id": "wc-math11-cnaqe-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the direct substitution into the modulus formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-027.f2",
+     "text": "i lies on the unit circle",
+     "peek": "Geometrically, i is one unit away from the origin on the imaginary axis.",
+     "level": 15,
+     "level_reason": "Visualizing the imaginary unit's magnitude.",
+     "type": "site",
+     "source_quote": "Geometrically, this means i lies exactly on the unit circle in the Argand plane",
+     "source_card_id": "wc-math11-cnaqe-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the geometric interpretation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-027.f3",
+     "text": "|±i| = |±1| = 1",
+     "peek": "The modulus of i, -i, 1, or -1 is always 1.",
+     "level": 20,
+     "level_reason": "Useful generalization for common unit values.",
+     "type": "value",
+     "source_quote": "Any number of the form ±i or ±1 has a modulus of 1.",
+     "source_card_id": "wc-math11-cnaqe-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Generalises the property."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-027"
+   ],
+   "source_quotes": [
+    "Substituting a = 0 and b = 1 into the formula, we get |i| = √(0² + 1²) = √1 = 1",
+    "Geometrically, this means i lies exactly on the unit circle in the Argand plane",
+    "Any number of the form ±i or ±1 has a modulus of 1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the magnitude of the unit imaginary number."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-028",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "d = |z₁ − z₂|",
+    "level": 15,
+    "why": "Calculates Euclidean distance between two complex points in the Argand plane."
+   },
+   "level": 15,
+   "level_reason": "Foundational geometry concept in complex numbers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-028.f1",
+     "text": "d = √[(x₁−x₂)² + (y₁−y₂)²]",
+     "peek": "The modulus of the difference is √[(x₁ − x₂)² + (y₁ − y₂)²], the Euclidean distance formula.",
+     "level": 15,
+     "level_reason": "Basic definition of distance in the complex plane.",
+     "type": "value",
+     "source_quote": "The modulus of this difference is √[(x₁ - x₂)² + (y₁ - y₂)²], which is exactly the Euclidean distance formula",
+     "source_card_id": "wc-math11-cnaqe-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the distance formula precisely."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-028.f2",
+     "text": "z₁ − z₂: Vector from z₂ to z₁",
+     "peek": "z₁ − z₂ is the vector connecting the tip of z₂ to the tip of z₁.",
+     "level": 30,
+     "level_reason": "Geometric interpretation as vector subtraction.",
+     "type": "consequence",
+     "source_quote": "z₁ - z₂ is the vector connecting the tip of z₂ to the tip of z₁.",
+     "source_card_id": "wc-math11-cnaqe-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives geometric intuition for the difference vector."
+     }
+    }
+   ],
+   "lookalike_key": "complex-dist",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-028"
+   ],
+   "source_quotes": [
+    "The modulus of this difference is √[(x₁ - x₂)² + (y₁ - y₂)²], which is exactly the Euclidean distance formula",
+    "z₁ - z₂ is the vector connecting the tip of z₂ to the tip of z₁."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates Euclidean distance between two complex points in the Argand plane."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-030",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Parallel­ogram Law",
+    "level": 50,
+    "why": "Relates the magnitudes of the sum and difference of complex numbers."
+   },
+   "level": 50,
+   "level_reason": "Standard JEE identity for locus and magnitude problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-030.f1",
+     "text": "LHS = |z₁+z₂|² + |z₁−z₂|²",
+     "peek": "The sum of the squares of the lengths of the diagonals of the parallelogram.",
+     "level": 25,
+     "level_reason": "Definition of the terms in the identity.",
+     "type": "symbol",
+     "source_quote": "The sum of the squares of the lengths of the diagonals of the parallelogram formed by z₁ and z₂",
+     "source_card_id": "wc-math11-cnaqe-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clearly states the left hand side of the law."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-030.f2",
+     "text": "RHS = 2(|z₁|² + |z₂|²)",
+     "peek": "Twice the sum of the squares of the sides of the parallelogram.",
+     "level": 25,
+     "level_reason": "Equated value in the identity.",
+     "type": "symbol",
+     "source_quote": "equals twice the sum of the squares of its sides.",
+     "source_card_id": "wc-math11-cnaqe-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clearly states the right hand side of the law."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-030.f3",
+     "text": "|z₁+z₂| = |z₁−z₂| ⇒ Rectangle",
+     "peek": "If diagonals are equal, the parallelogram is a rectangle and z₁/z₂ is purely imaginary.",
+     "level": 70,
+     "level_reason": "Geometric deduction from the parallelogram property.",
+     "type": "consequence",
+     "source_quote": "If |z₁ + z₂| = |z₁ - z₂|, then the diagonals are equal, implying the parallelogram is a rectangle",
+     "source_card_id": "wc-math11-cnaqe-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Useful geometric consequence of the equality condition."
+     }
+    }
+   ],
+   "lookalike_key": "complex-dist",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-030"
+   ],
+   "source_quotes": [
+    "The sum of the squares of the lengths of the diagonals of the parallelogram formed by z₁ and z₂",
+    "equals twice the sum of the squares of its sides.",
+    "If |z₁ + z₂| = |z₁ - z₂|, then the diagonals are equal, implying the parallelogram is a rectangle"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the magnitudes of the sum and difference of complex numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-033",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Argand Plane",
+    "level": 10,
+    "why": "The geometric foundation where complex numbers are treated as points or vectors."
+   },
+   "level": 10,
+   "level_reason": "Entry-point for visualizing complex numbers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-033.f1",
+     "text": "z = x + iy ↔ P(x, y)",
+     "peek": "Every complex number z = a + ib is associated with an ordered pair of real numbers (a, b).",
+     "level": 10,
+     "level_reason": "Basic mapping of algebra to geometry.",
+     "type": "symbol",
+     "source_quote": "Every complex number z = a + ib is associated with an ordered pair of real numbers (a, b).",
+     "source_card_id": "wc-math11-cnaqe-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the fundamental mapping of the plane."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-033.f2",
+     "text": "Horizontal axis: Real part",
+     "peek": "The horizontal axis represents the real part (a).",
+     "level": 10,
+     "level_reason": "Standard axis naming convention.",
+     "type": "site",
+     "source_quote": "The horizontal axis represents the real part (a), while the vertical axis represents the imaginary part (b).",
+     "source_card_id": "wc-math11-cnaqe-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the horizontal axis."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-033.f3",
+     "text": "Vertical axis: Imaginary part",
+     "peek": "The vertical axis is used to plot the imaginary coefficient of the complex number.",
+     "level": 10,
+     "level_reason": "Standard axis naming convention.",
+     "type": "site",
+     "source_quote": "the vertical axis represents the imaginary part (b).",
+     "source_card_id": "wc-math11-cnaqe-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the vertical axis."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-033"
+   ],
+   "source_quotes": [
+    "Every complex number z = a + ib is associated with an ordered pair of real numbers (a, b).",
+    "The horizontal axis represents the real part (a), while the vertical axis represents the imaginary part (b).",
+    "the vertical axis represents the imaginary part (b)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The geometric foundation where complex numbers are treated as points or vectors."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-034",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Real Axis",
+    "level": 10,
+    "why": "Identifies where purely real numbers reside in the complex plane."
+   },
+   "level": 10,
+   "level_reason": "Defines the x-axis in the complex context.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-034.f1",
+     "text": "Im(z) = 0 ⇒ z ∈ ℝ",
+     "peek": "A complex number on the horizontal axis has zero imaginary part, making it real.",
+     "level": 15,
+     "level_reason": "Algebraic definition of the real axis.",
+     "type": "condition",
+     "source_quote": "any point lying on the horizontal axis has a y-coordinate of zero. This means the complex number is of the form z = a + i0",
+     "source_card_id": "wc-math11-cnaqe-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the strict condition for lying on the Real axis."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-034.f2",
+     "text": "Point: (x, 0)",
+     "peek": "For any real number x, its representation in the complex plane is always the point (x, 0).",
+     "level": 10,
+     "level_reason": "Coordinate representation.",
+     "type": "other",
+     "source_quote": "For any real number x, its representation in the complex plane is always the point (x, 0).",
+     "source_card_id": "wc-math11-cnaqe-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the coordinate form."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-034.f3",
+     "text": "z = a + i0",
+     "peek": "The point is simply the real number 'a'.",
+     "level": 5,
+     "level_reason": "Standard form for real numbers.",
+     "type": "symbol",
+     "source_quote": "complex number is of the form z = a + i0, which is simply the real number 'a'.",
+     "source_card_id": "wc-math11-cnaqe-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows algebraic form of a real number in the plane."
+     }
+    }
+   ],
+   "lookalike_key": "complex-axes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-034"
+   ],
+   "source_quotes": [
+    "any point lying on the horizontal axis has a y-coordinate of zero. This means the complex number is of the form z = a + i0",
+    "For any real number x, its representation in the complex plane is always the point (x, 0).",
+    "complex number is of the form z = a + i0, which is simply the real number 'a'."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies where purely real numbers reside in the complex plane."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-035",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Imaginary Axis",
+    "level": 10,
+    "why": "Defines the vertical dimension of purely imaginary numbers."
+   },
+   "level": 10,
+   "level_reason": "Defines the y-axis in the complex context.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-035.f1",
+     "text": "Re(z) = 0 ⇒ z = iy",
+     "peek": "Points on the vertical axis have an x-coordinate of zero and are purely imaginary.",
+     "level": 15,
+     "level_reason": "Algebraic definition of the imaginary axis.",
+     "type": "condition",
+     "source_quote": "Points on the vertical axis of the Argand plane have an x-coordinate of zero. These points represent purely imaginary numbers",
+     "source_card_id": "wc-math11-cnaqe-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the strict condition for lying on the Imaginary axis."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-035.f2",
+     "text": "i: Repre­sented by (0, 1)",
+     "peek": "The unit imaginary number i is situated at (0, 1) on the Argand plane.",
+     "level": 15,
+     "level_reason": "Location of the unit imaginary.",
+     "type": "value",
+     "source_quote": "The unit 'i' itself is represented by the point (0, 1).",
+     "source_card_id": "wc-math11-cnaqe-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the coordinate location of the imaginary unit."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-035.f3",
+     "text": "Origin (0, 0): z = 0",
+     "peek": "The intersection of the real and imaginary axes is the complex number 0 + 0i.",
+     "level": 10,
+     "level_reason": "Definition of the zero point.",
+     "type": "site",
+     "source_quote": "intersecting it at the origin (0, 0), which represents the complex number 0 + 0i.",
+     "source_card_id": "wc-math11-cnaqe-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Confirms the origin lies on the axis."
+     }
+    }
+   ],
+   "lookalike_key": "complex-axes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-035"
+   ],
+   "source_quotes": [
+    "Points on the vertical axis of the Argand plane have an x-coordinate of zero. These points represent purely imaginary numbers",
+    "The unit 'i' itself is represented by the point (0, 1).",
+    "intersecting it at the origin (0, 0), which represents the complex number 0 + 0i."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the vertical dimension of purely imaginary numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-036",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Arg in QIII: −(π − α)",
+    "level": 50,
+    "why": "Determines the principal argument for numbers with negative real and imaginary parts."
+   },
+   "level": 50,
+   "level_reason": "Quadrant-specific logic is a common area for student errors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-036.f1",
+     "text": "Principal range: (−π, π]",
+     "peek": "The principle argument is constrained to the interval (−π, π].",
+     "level": 25,
+     "level_reason": "Standard range requirement.",
+     "type": "other",
+     "source_quote": "to keep the principal argument within the standard interval of (-π, π]",
+     "source_card_id": "wc-math11-cnaqe-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the interval driving the principal argument rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-036.f2",
+     "text": "α = tan⁻¹|y/x|",
+     "peek": "α is the acute angle between the segment and the negative real axis.",
+     "level": 30,
+     "level_reason": "Initial angle calculation.",
+     "type": "value",
+     "source_quote": "acute angle α between the segment and the negative real axis is tan⁻¹|y/x|.",
+     "source_card_id": "wc-math11-cnaqe-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the formula for the acute reference angle."
+     }
+    }
+   ],
+   "lookalike_key": "complex-arg",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-036"
+   ],
+   "source_quotes": [
+    "to keep the principal argument within the standard interval of (-π, π]",
+    "acute angle α between the segment and the negative real axis is tan⁻¹|y/x|."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the principal argument for numbers with negative real and imaginary parts."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-037",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "arg(positive real) = 0",
+    "level": 20,
+    "why": "Simplifies the argument for numbers on the positive x-axis."
+   },
+   "level": 20,
+   "level_reason": "Basic case for argument calculation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-037.f1",
+     "text": "z = a + 0i, a > 0",
+     "peek": "Any complex number lying strictly on the positive real axis.",
+     "level": 15,
+     "level_reason": "Defines the subset of numbers.",
+     "type": "condition",
+     "source_quote": "A complex number z = a + ib where a > 0 and b = 0 lies exactly on the positive x-axis",
+     "source_card_id": "wc-math11-cnaqe-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Sets up the conditions for the argument."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-037.f2",
+     "text": "arg(0) is undefined",
+     "peek": "For the origin (z = 0), the argument cannot be determined.",
+     "level": 60,
+     "level_reason": "A subtle exception to the argument definition.",
+     "type": "other",
+     "source_quote": "Note that for the origin (z = 0), the argument is undefined because the direction cannot be determined.",
+     "source_card_id": "wc-math11-cnaqe-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Crucial edge case note about the origin."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-037.f3",
+     "text": "Polar: a(cos 0 + i sin 0)",
+     "peek": "The polar form for a positive real number uses an angle of 0.",
+     "level": 30,
+     "level_reason": "Application in polar conversion.",
+     "type": "example",
+     "source_quote": "For all a > 0, the polar form is simply a(cos 0 + i sin 0).",
+     "source_card_id": "wc-math11-cnaqe-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the resulting polar form."
+     }
+    }
+   ],
+   "lookalike_key": "complex-arg",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-037"
+   ],
+   "source_quotes": [
+    "A complex number z = a + ib where a > 0 and b = 0 lies exactly on the positive x-axis",
+    "Note that for the origin (z = 0), the argument is undefined because the direction cannot be determined.",
+    "For all a > 0, the polar form is simply a(cos 0 + i sin 0)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies the argument for numbers on the positive x-axis."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-038",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "arg(iy) = π/2",
+    "level": 25,
+    "why": "Arguments for purely imaginary numbers with positive coefficients."
+   },
+   "level": 25,
+   "level_reason": "Key case for imaginary axis arguments.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-038.f1",
+     "text": "z = 0 + iy, y > 0",
+     "peek": "Condition where the real part is zero and the imaginary coefficient is positive.",
+     "level": 15,
+     "level_reason": "Defines the specific ray in the plane.",
+     "type": "condition",
+     "source_quote": "When a complex number has a zero real part and a positive imaginary part (z = 0 + iy, y > 0)",
+     "source_card_id": "wc-math11-cnaqe-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the condition for a positive imaginary number."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-038.f2",
+     "text": "90° counter-clock­wise",
+     "peek": "Multiplying by 'i' represents a 90° rotation from the real axis.",
+     "level": 30,
+     "level_reason": "Geometric visualization of the argument.",
+     "type": "consequence",
+     "source_quote": "The vector from the origin to this point is perpendicular to the positive real axis in the counter-clockwise direction.",
+     "source_card_id": "wc-math11-cnaqe-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the geometric intuition."
+     }
+    }
+   ],
+   "lookalike_key": "complex-arg",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-038"
+   ],
+   "source_quotes": [
+    "When a complex number has a zero real part and a positive imaginary part (z = 0 + iy, y > 0)",
+    "The vector from the origin to this point is perpendicular to the positive real axis in the counter-clockwise direction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Arguments for purely imaginary numbers with positive coefficients."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-039",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "D < 0: Complex Roots",
+    "level": 30,
+    "why": "Determines roots when the discriminant of a quadratic is negative."
+   },
+   "level": 30,
+   "level_reason": "Standard technique for solving quadratics in the complex plane.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-039.f1",
+     "text": "Roots: p ± iq",
+     "peek": "Complex roots always occur in conjugate pairs of the form p ± iq.",
+     "level": 35,
+     "level_reason": "Describes the nature of the solutions.",
+     "type": "product",
+     "source_quote": "The resulting roots are always of the form p ± iq.",
+     "source_card_id": "wc-math11-cnaqe-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-039.f2",
+     "text": "x = [−b ± i√|D|] / 2a",
+     "peek": "Shortcut for calculating roots when the discriminant is negative.",
+     "level": 40,
+     "level_reason": "Formula adaptation for complex cases.",
+     "type": "value",
+     "source_quote": "If D is negative, write the roots as x = [-b ± i√|D|] / 2a.",
+     "source_card_id": "wc-math11-cnaqe-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-039"
+   ],
+   "source_quotes": [
+    "The resulting roots are always of the form p ± iq.",
+    "If D is negative, write the roots as x = [-b ± i√|D|] / 2a."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines roots when the discriminant of a quadratic is negative."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-040",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ax² + bx + c = 0 (D < 0)",
+    "level": 25,
+    "why": "Explains the origin of complex roots in quadratic equations."
+   },
+   "level": 25,
+   "level_reason": "Covers the standard extension of the quadratic formula to complex numbers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-040.f1",
+     "text": "√D = i√(4ac − b²)",
+     "peek": "For negative D, the square root involves the imaginary unit i and the absolute value.",
+     "level": 35,
+     "level_reason": "Introduces basic complex root calculation using the discriminant.",
+     "type": "consequence",
+     "source_quote": "rewrite √D as √( -1 × (4ac - b²) ), which equals i√(4ac - b²)",
+     "source_card_id": "wc-math11-cnaqe-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-040.f2",
+     "text": "Roots are complex numbers",
+     "peek": "Extension into the complex plane ensures every quadratic equation has exactly two roots.",
+     "level": 20,
+     "level_reason": "Fundamental definition of roots for negative D.",
+     "type": "consequence",
+     "source_quote": "The two roots obtained are complex numbers. This extension into the complex plane ensures that every quadratic equation has exactly two roots",
+     "source_card_id": "wc-math11-cnaqe-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-040.f3",
+     "text": "Real part: −b/(2a)",
+     "peek": "The real component of the complex solution for a quadratic with real coefficients.",
+     "level": 25,
+     "level_reason": "Specific formula component for complex roots.",
+     "type": "value",
+     "source_quote": "The real part of the root is -b/2a",
+     "source_card_id": "wc-math11-cnaqe-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-040.f4",
+     "text": "Imaginary: ±[√(4ac − b²)]/(2a)",
+     "peek": "The imaginary component of the complex solution.",
+     "level": 30,
+     "level_reason": "Specific formula component for complex roots.",
+     "type": "value",
+     "source_quote": "imaginary part is ±[√(4ac - b²)]/2a",
+     "source_card_id": "wc-math11-cnaqe-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "quadratic-roots",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-040"
+   ],
+   "source_quotes": [
+    "rewrite √D as √( -1 × (4ac - b²) ), which equals i√(4ac - b²)",
+    "The two roots obtained are complex numbers. This extension into the complex plane ensures that every quadratic equation has exactly two roots",
+    "The real part of the root is -b/2a",
+    "imaginary part is ±[√(4ac - b²)]/2a"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains the origin of complex roots in quadratic equations."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-042",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "√(a + ib)",
+    "level": 40,
+    "why": "Algorithm for finding the square root of any complex number."
+   },
+   "level": 40,
+   "level_reason": "Introduction to complex algebraic manipulation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-042.f1",
+     "text": "Equate (x + iy)² = a + ib",
+     "peek": "The standard method involves squaring an assumed root x + iy and matching components.",
+     "level": 30,
+     "level_reason": "Basic procedural step for the calculation.",
+     "type": "other",
+     "source_quote": "Finding the square root of a complex number z = a + ib involves determining a complex number w = x + iy such that w² = z",
+     "source_card_id": "wc-math11-cnaqe-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-042.f2",
+     "text": "|w| = √|z|",
+     "peek": "The modulus of the square root is the square root of the modulus of the original number.",
+     "level": 55,
+     "level_reason": "Useful shortcut for verification and JEE-level speed.",
+     "type": "value",
+     "source_quote": "The modulus of the square root is the square root of the modulus: |w| = √|z|",
+     "source_card_id": "wc-math11-cnaqe-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "complex-roots-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-042"
+   ],
+   "source_quotes": [
+    "Finding the square root of a complex number z = a + ib involves determining a complex number w = x + iy such that w² = z",
+    "The modulus of the square root is the square root of the modulus: |w| = √|z|"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Algorithm for finding the square root of any complex number."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-043",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "x² − y² = a, 2xy = b",
+    "level": 35,
+    "why": "Fundamental simultaneous equations for complex square roots."
+   },
+   "level": 35,
+   "level_reason": "Intermediate step in complex number arithmetic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-043.f1",
+     "text": "x and y are real",
+     "peek": "By definition of x + iy, the variables x and y must yield real values.",
+     "level": 35,
+     "level_reason": "Clarifies the nature of the variables in the derivation.",
+     "type": "condition",
+     "source_quote": "These equations always yield real values for x and y because we defined them as the real and imaginary components",
+     "source_card_id": "wc-math11-cnaqe-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-043.f2",
+     "text": "Relates (x + iy)² parts",
+     "peek": "The difference of squares relates to the real part, and their product to the imaginary part.",
+     "level": 30,
+     "level_reason": "Explains the algebraic source of the equations.",
+     "type": "cause",
+     "source_quote": "When we set (x + iy)² = a + ib, the expansion x² + 2ixy - y² leads directly to two simultaneous equations",
+     "source_card_id": "wc-math11-cnaqe-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-043.f3",
+     "text": "If b > 0, x and y same sign",
+     "peek": "When the imaginary part is positive, the real and imaginary parts of the root have the same sign.",
+     "level": 40,
+     "level_reason": "Sign convention crucial for correct root pairing.",
+     "type": "condition",
+     "source_quote": "If b > 0, x and y have the same sign",
+     "source_card_id": "wc-math11-cnaqe-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "complex-roots-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-043"
+   ],
+   "source_quotes": [
+    "These equations always yield real values for x and y because we defined them as the real and imaginary components",
+    "When we set (x + iy)² = a + ib, the expansion x² + 2ixy - y² leads directly to two simultaneous equations",
+    "If b > 0, x and y have the same sign"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental simultaneous equations for complex square roots."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-044",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "x² + y² = |z|",
+    "level": 50,
+    "why": "Identity used to linearize the square root equations."
+   },
+   "level": 50,
+   "level_reason": "Essential algebraic identity for decoupling non-linear systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-044.f1",
+     "text": "x² = (|z| + a)/2",
+     "peek": "Formula for the square of the real part of the root.",
+     "level": 45,
+     "level_reason": "Direct formula for calculation speed.",
+     "type": "value",
+     "source_quote": "x² = (|z| + a)/2",
+     "source_card_id": "wc-math11-cnaqe-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-044.f2",
+     "text": "y² = (|z| − a)/2",
+     "peek": "Formula for the square of the imaginary part of the root.",
+     "level": 45,
+     "level_reason": "Direct formula for calculation speed.",
+     "type": "value",
+     "source_quote": "y² = (|z| - a)/2",
+     "source_card_id": "wc-math11-cnaqe-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "complex-roots-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-044"
+   ],
+   "source_quotes": [
+    "x² = (|z| + a)/2",
+    "y² = (|z| - a)/2"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identity used to linearize the square root equations."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-045",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Square Root Signs",
+    "level": 45,
+    "why": "Correct pairing of x and y based on the imaginary part b."
+   },
+   "level": 45,
+   "level_reason": "Refinement of the square root process to avoid errors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-045.f1",
+     "text": "Roots: ±(x + iy) if b > 0",
+     "peek": "When b is positive, x and y maintain the same sign in both roots.",
+     "level": 40,
+     "level_reason": "Standard result for positive imaginary parts.",
+     "type": "consequence",
+     "source_quote": "two square roots are always of the form ±(x + iy) if b > 0",
+     "source_card_id": "wc-math11-cnaqe-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-045.f2",
+     "text": "Sign matches 2xy = b",
+     "peek": "The product xy must have the same sign as the imaginary component b.",
+     "level": 40,
+     "level_reason": "Conceptual rule for sign determination.",
+     "type": "condition",
+     "source_quote": "sign of the product xy in the square root of a + ib must match the sign of the imaginary part b",
+     "source_card_id": "wc-math11-cnaqe-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "complex-roots-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-045"
+   ],
+   "source_quotes": [
+    "two square roots are always of the form ±(x + iy) if b > 0",
+    "sign of the product xy in the square root of a + ib must match the sign of the imaginary part b"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Correct pairing of x and y based on the imaginary part b."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-046",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "√i",
+    "level": 40,
+    "why": "Common standard value for the square root of the imaginary unit."
+   },
+   "level": 40,
+   "level_reason": "Key standard result in complex algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-046.f1",
+     "text": "√i = ±(1 + i)/√2",
+     "peek": "The exact values for the square root of i.",
+     "level": 30,
+     "level_reason": "Fundamental complex value to memorize.",
+     "type": "value",
+     "source_quote": "The square root of i is ±(1 + i) / √2",
+     "source_card_id": "wc-math11-cnaqe-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-046.f2",
+     "text": "Argument is 45°",
+     "peek": "Taking the root halves the argument of i (90°) to 45°.",
+     "level": 50,
+     "level_reason": "Links arithmetic to polar geometric properties.",
+     "type": "consequence",
+     "source_quote": "i has an argument of 90°. Its square root should have an argument of 90°/2 = 45°",
+     "source_card_id": "wc-math11-cnaqe-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-046.f3",
+     "text": "x² − y² = 0, 2xy = 1",
+     "peek": "The specific equations solved to find √i.",
+     "level": 40,
+     "level_reason": "Applies the square root method to a unit case.",
+     "type": "other",
+     "source_quote": "To find √i, we set a = 0 and b = 1. The fundamental equations become x² - y² = 0 and 2xy = 1",
+     "source_card_id": "wc-math11-cnaqe-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "complex-roots-calc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-046"
+   ],
+   "source_quotes": [
+    "The square root of i is ±(1 + i) / √2",
+    "i has an argument of 90°. Its square root should have an argument of 90°/2 = 45°",
+    "To find √i, we set a = 0 and b = 1. The fundamental equations become x² - y² = 0 and 2xy = 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Common standard value for the square root of the imaginary unit."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-048",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "1, ω, and ω²",
+    "level": 30,
+    "why": "Standard notation for the cube roots of unity."
+   },
+   "level": 30,
+   "level_reason": "Standard definitions and properties for complex roots.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-048.f1",
+     "text": "|ω| = 1 and |ω²| = 1",
+     "peek": "All cube roots of unity lie on the unit circle in the Argand plane.",
+     "level": 30,
+     "level_reason": "Basic property of roots of unity.",
+     "type": "value",
+     "source_quote": "Their magnitudes are always 1",
+     "source_card_id": "wc-math11-cnaqe-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-048.f2",
+     "text": "Real part of ω is −1/2",
+     "peek": "The real component of the complex cube roots is always -0.5.",
+     "level": 25,
+     "level_reason": "Numeric fact for identification.",
+     "type": "value",
+     "source_quote": "The real part of both complex roots is -1/2",
+     "source_card_id": "wc-math11-cnaqe-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-048.f3",
+     "text": "ω² is reflection of ω",
+     "peek": "In the Argand plane, ω² is the reflection of ω across the real axis.",
+     "level": 40,
+     "level_reason": "Connects conjugation to geometry.",
+     "type": "consequence",
+     "source_quote": "Geometrically, ω² is the reflection of ω across the real axis",
+     "source_card_id": "wc-math11-cnaqe-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "roots-of-unity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-048"
+   ],
+   "source_quotes": [
+    "Their magnitudes are always 1",
+    "The real part of both complex roots is -1/2",
+    "Geometrically, ω² is the reflection of ω across the real axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard notation for the cube roots of unity."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-049",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "1 + ω + ω² = 0",
+    "level": 40,
+    "why": "Fundamental sum property of cube roots of unity."
+   },
+   "level": 40,
+   "level_reason": "Primary simplification rule for complex arithmetic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-049.f1",
+     "text": "Resultant vector is zero",
+     "peek": "Representing the roots as vectors from the origin gives a balanced sum.",
+     "level": 45,
+     "level_reason": "Geometric interpretation of the sum property.",
+     "type": "consequence",
+     "source_quote": "if you represent these three numbers as vectors from the origin in the Argand plane, their resultant is the zero vector",
+     "source_card_id": "wc-math11-cnaqe-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-049.f2",
+     "text": "Use: 1 + ω = −ω²",
+     "peek": "The sum property is frequently used to simplify binomials to monomials.",
+     "level": 35,
+     "level_reason": "Practical application for problem solving.",
+     "type": "other",
+     "source_quote": "It allows us to replace (1 + ω) with -ω², or (ω + ω²) with -1",
+     "source_card_id": "wc-math11-cnaqe-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "roots-unity-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-049"
+   ],
+   "source_quotes": [
+    "if you represent these three numbers as vectors from the origin in the Argand plane, their resultant is the zero vector",
+    "It allows us to replace (1 + ω) with -ω², or (ω + ω²) with -1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental sum property of cube roots of unity."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-050",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ω³ = 1",
+    "level": 35,
+    "why": "Periodicity and product property of the cube roots of unity."
+   },
+   "level": 35,
+   "level_reason": "Core periodic property for exponent reduction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-050.f1",
+     "text": "Cycle: ω, ω², 1",
+     "peek": "Powers of ω repeat every three steps, similar to i repeating every four.",
+     "level": 25,
+     "level_reason": "Basic cyclic property.",
+     "type": "consequence",
+     "source_quote": "the powers of ω follow a periodic pattern: ω¹ = ω, ω² = ω², ω³ = 1, ω⁴ = ω, and so on",
+     "source_card_id": "wc-math11-cnaqe-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-050.f2",
+     "text": "ωⁿ = ω^(n mod 3)",
+     "peek": "To find any power, divide the exponent by 3 and use the remainder.",
+     "level": 40,
+     "level_reason": "Application to high exponents common in exams.",
+     "type": "other",
+     "source_quote": "To find ωⁿ, just calculate ω^(n mod 3)",
+     "source_card_id": "wc-math11-cnaqe-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-050.f3",
+     "text": "Rotation by 120°",
+     "peek": "Multiplying by ω corresponds to a 120-degree rotation in the Argand plane.",
+     "level": 55,
+     "level_reason": "Advanced geometric interpretation.",
+     "type": "consequence",
+     "source_quote": "multiplying by ω is a rotation by 120° in the Argand plane",
+     "source_card_id": "wc-math11-cnaqe-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "roots-unity-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-050"
+   ],
+   "source_quotes": [
+    "the powers of ω follow a periodic pattern: ω¹ = ω, ω² = ω², ω³ = 1, ω⁴ = ω, and so on",
+    "To find ωⁿ, just calculate ω^(n mod 3)",
+    "multiplying by ω is a rotation by 120° in the Argand plane"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Periodicity and product property of the cube roots of unity."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-051",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "|1 − ω| = √3",
+    "level": 50,
+    "why": "Distance property of cube roots forming a triangle."
+   },
+   "level": 50,
+   "level_reason": "Integration of geometry and complex numbers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-051.f1",
+     "text": "Forms equilateral triangle",
+     "peek": "The three roots of unity form a triangle where all sides equal √3.",
+     "level": 40,
+     "level_reason": "Geometric structure identification.",
+     "type": "other",
+     "source_quote": "they form an equilateral triangle. The origin (0,0) acts as the centroid",
+     "source_card_id": "wc-math11-cnaqe-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-051.f2",
+     "text": "Origin is the centroid",
+     "peek": "Because 1+ω+ω²=0, the origin is the center of the formed triangle.",
+     "level": 50,
+     "level_reason": "Connects root sum to triangle centers.",
+     "type": "consequence",
+     "source_quote": "The origin (0,0) acts as the centroid, circumcentre, and orthocentre",
+     "source_card_id": "wc-math11-cnaqe-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "roots-unity-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-051"
+   ],
+   "source_quotes": [
+    "they form an equilateral triangle. The origin (0,0) acts as the centroid",
+    "The origin (0,0) acts as the centroid, circumcentre, and orthocentre"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distance property of cube roots forming a triangle."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-052",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "x² − x + 1 = 0",
+    "level": 35,
+    "why": "Specific quadratic with roots related to the cube roots of unity but with a sign flip."
+   },
+   "level": 35,
+   "level_reason": "Middle-level concept involving complex roots and specific quadratic forms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-052.f1",
+     "text": "Roots: −ω and −ω²",
+     "peek": "The roots of the equation x² − x + 1 = 0 are −ω and −ω².",
+     "level": 35,
+     "level_reason": "Distinguishes between standard and sign-flipped cube root quadratics.",
+     "type": "consequence",
+     "source_quote": "the roots of x² - x + 1 = 0 must be -ω and -ω²",
+     "source_card_id": "wc-math11-cnaqe-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-cnaqe-v3-048",
+      "correction": "These are roots of x² + x + 1 = 0; the negative x term flips the root signs."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-052.f2",
+     "text": "Roots are cube roots of −1",
+     "peek": "These roots are the cube roots of −1 (excluding the real root −1).",
+     "level": 40,
+     "level_reason": "Connects quadratic roots to higher-order roots of unity.",
+     "type": "consequence",
+     "source_quote": "These roots are the cube roots of -1 (excluding the real root -1)",
+     "source_card_id": "wc-math11-cnaqe-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-cnaqe-v3-048",
+      "correction": "These are roots of x³+1=0 (-1, -ω, -ω²), not x³-1=0 (1, ω, ω²)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-052.f3",
+     "text": "Arguments: π/3 and 5π/3",
+     "peek": "The roots have arguments of π/3 (60°) and 5π/3 (300°).",
+     "level": 45,
+     "level_reason": "Geometric interpretation in the complex plane.",
+     "type": "value",
+     "source_quote": "their arguments are π/3 (60°) and 5π/3 (300°)",
+     "source_card_id": "wc-math11-cnaqe-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-052.f4",
+     "text": "Modulus is 1",
+     "peek": "The roots −ω and −ω² have a modulus of 1.",
+     "level": 20,
+     "level_reason": "Basic property of cube roots of unity and their negatives.",
+     "type": "value",
+     "source_quote": "These roots have a modulus of 1",
+     "source_card_id": "wc-math11-cnaqe-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "cube_root_quadratics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-052"
+   ],
+   "source_quotes": [
+    "the roots of x² - x + 1 = 0 must be -ω and -ω²",
+    "These roots are the cube roots of -1 (excluding the real root -1)",
+    "their arguments are π/3 (60°) and 5π/3 (300°)",
+    "These roots have a modulus of 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Specific quadratic with roots related to the cube roots of unity but with a sign flip."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-053",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a³ − b³ factor­ization",
+    "level": 40,
+    "why": "Extends real factorization into complex linear factors for JEE simplifications."
+   },
+   "level": 40,
+   "level_reason": "Standard identity used in advanced algebraic manipulation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-053.f1",
+     "text": "Factor: (a − bω)",
+     "peek": "One of the complex linear factors of a³ − b³ is (a − bω).",
+     "level": 40,
+     "level_reason": "Linear factorization using complex roots.",
+     "type": "product",
+     "source_quote": "a³ - b³ = (a - b)(a - bω)(a - bω²)",
+     "source_card_id": "wc-math11-cnaqe-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-053.f2",
+     "text": "Factors: (a − b⋅root)",
+     "peek": "The linear factors are always (a − b⋅root) where root is 1, ω, or ω².",
+     "level": 35,
+     "level_reason": "General rule for constructing the factors.",
+     "type": "consequence",
+     "source_quote": "The linear factors are always (a - b⋅root) where root belongs to {1, ω, ω²}",
+     "source_card_id": "wc-math11-cnaqe-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-cnaqe-v3-042",
+      "correction": "Roots must be subtracted: (a - bω) and (a - bω²) for a³ - b³."
+     }
+    }
+   ],
+   "lookalike_key": "cubic_identities",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-053"
+   ],
+   "source_quotes": [
+    "a³ - b³ = (a - b)(a - bω)(a - bω²)",
+    "The linear factors are always (a - b⋅root) where root belongs to {1, ω, ω²}"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Extends real factorization into complex linear factors for JEE simplifications."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-054",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "z₁ + z₂ = −b/a",
+    "level": 25,
+    "why": "Relates roots and coefficients for quadratics with complex coefficients."
+   },
+   "level": 25,
+   "level_reason": "Foundational property of quadratic equations in any field.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-054.f1",
+     "text": "Holds for complex a, b, c",
+     "peek": "Vieta's formula for the sum of roots holds even if coefficients are complex.",
+     "level": 25,
+     "level_reason": "Extension of real Vieta's formulas to the complex field.",
+     "type": "condition",
+     "source_quote": "where a, b, and c can be complex and a ≠ 0",
+     "source_card_id": "wc-math11-cnaqe-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-054.f2",
+     "text": "z₂ = (−b/a) − z₁",
+     "peek": "If you know one root z₁, the other is found by subtracting it from −b/a.",
+     "level": 30,
+     "level_reason": "Practical problem-solving shortcut.",
+     "type": "consequence",
+     "source_quote": "If you know one root of a complex quadratic, subtract it from -b/a to find the other",
+     "source_card_id": "wc-math11-cnaqe-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "vieta_complex",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-054"
+   ],
+   "source_quotes": [
+    "where a, b, and c can be complex and a ≠ 0",
+    "If you know one root of a complex quadratic, subtract it from -b/a to find the other"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates roots and coefficients for quadratics with complex coefficients."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-055",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "z = ±i√(c/a)",
+    "level": 30,
+    "why": "Quickly identifies purely imaginary roots when the linear term is missing."
+   },
+   "level": 30,
+   "level_reason": "Specific case of quadratics frequently tested in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-055.f1",
+     "text": "Needs b = 0",
+     "peek": "Purely imaginary roots exist when the linear term bz is absent.",
+     "level": 20,
+     "level_reason": "Basic structural condition for purely imaginary roots.",
+     "type": "condition",
+     "source_quote": "If the linear term is absent and ac > 0",
+     "source_card_id": "wc-math11-cnaqe-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-055.f2",
+     "text": "Needs ac > 0",
+     "peek": "For roots to be purely imaginary in az² + c = 0, a and c must have the same sign.",
+     "level": 40,
+     "level_reason": "Specific constraint to avoid real roots.",
+     "type": "condition",
+     "source_quote": "If both have the same sign (ac > 0), then z² = -c/a",
+     "source_card_id": "wc-math11-cnaqe-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-055.f3",
+     "text": "Roots are on y-axis",
+     "peek": "Geometrically, these roots lie on the imaginary axis of the Argand plane.",
+     "level": 30,
+     "level_reason": "Geometric interpretation of the solution.",
+     "type": "site",
+     "source_quote": "these roots lie on the imaginary axis (y-axis) of the Argand plane",
+     "source_card_id": "wc-math11-cnaqe-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-055"
+   ],
+   "source_quotes": [
+    "If the linear term is absent and ac > 0",
+    "If both have the same sign (ac > 0), then z² = -c/a",
+    "these roots lie on the imaginary axis (y-axis) of the Argand plane"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quickly identifies purely imaginary roots when the linear term is missing."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-059",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Conjugate Root Theorem",
+    "level": 60,
+    "why": "Critical distinction: conjugate pairs only occur for real coefficients."
+   },
+   "level": 60,
+   "level_reason": "Tests a student's conceptual understanding of coefficient types.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-059.f1",
+     "text": "Real coeffs: roots are z, z*",
+     "peek": "If coefficients are real, non-real roots must occur in conjugate pairs.",
+     "level": 40,
+     "level_reason": "Core theorem for real-coefficient polynomials.",
+     "type": "condition",
+     "source_quote": "For polynomials with real coefficients, non-real roots occur in conjugate pairs",
+     "source_card_id": "wc-math11-cnaqe-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-059.f2",
+     "text": "Complex coeffs: no z* pair",
+     "peek": "If any coefficient is non-real, roots do not necessarily form conjugate pairs.",
+     "level": 65,
+     "level_reason": "Advanced clarification for JEE problems involving imaginary coefficients.",
+     "type": "consequence",
+     "source_quote": "if any coefficient (a, b, or c) is non-real, this symmetry breaks",
+     "source_card_id": "wc-math11-cnaqe-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-059"
+   ],
+   "source_quotes": [
+    "For polynomials with real coefficients, non-real roots occur in conjugate pairs",
+    "if any coefficient (a, b, or c) is non-real, this symmetry breaks"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Critical distinction: conjugate pairs only occur for real coefficients."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-060",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a²+b²+c²−ab−bc−ca",
+    "level": 75,
+    "why": "Factorizes symmetric real sums into complex linear forms."
+   },
+   "level": 75,
+   "level_reason": "High-level identity used for symmetric polynomials and cubic equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-060.f1",
+     "text": "Factor: (a+bω+cω²)",
+     "peek": "One factor is the sum of terms multiplied by cube roots of unity.",
+     "level": 70,
+     "level_reason": "Advanced factorization involving ω and ω².",
+     "type": "product",
+     "source_quote": "can be written as the product of two complex linear factors: (a + bω + cω²)",
+     "source_card_id": "wc-math11-cnaqe-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-cnaqe-v3-050",
+      "correction": "ω is a cube root of unity, so ω³ = 1. Do not confuse with i² = −1."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-060.f2",
+     "text": "Uses 1 + ω + ω² = 0",
+     "peek": "The factorization relies on the property that the sum of cube roots is zero.",
+     "level": 40,
+     "level_reason": "Fundamental property of ω used in the proof.",
+     "type": "condition",
+     "source_quote": "specifically that 1 + ω + ω² = 0 and ω³ = 1",
+     "source_card_id": "wc-math11-cnaqe-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-060"
+   ],
+   "source_quotes": [
+    "can be written as the product of two complex linear factors: (a + bω + cω²)",
+    "specifically that 1 + ω + ω² = 0 and ω³ = 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Factorizes symmetric real sums into complex linear forms."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-061",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "|z| = √(x² + y²)",
+    "level": 15,
+    "why": "Defines the magnitude or distance of a complex number from the origin."
+   },
+   "level": 15,
+   "level_reason": "Fundamental definition for all complex number arithmetic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-061.f1",
+     "text": "|z| is distance OP",
+     "peek": "|z| is the length of the line segment from the origin O to point P(x, y).",
+     "level": 10,
+     "level_reason": "Geometric definition of modulus.",
+     "type": "consequence",
+     "source_quote": "|z| is the length of the line segment OP",
+     "source_card_id": "wc-math11-cnaqe-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Geometric definition of the modulus."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-061.f2",
+     "text": "|z| is real and ≥ 0",
+     "peek": "Since distance is non-negative, the modulus is always a real number ≥ 0.",
+     "level": 15,
+     "level_reason": "Basic property of the modulus result.",
+     "type": "value",
+     "source_quote": "the modulus is always a real number ≥ 0",
+     "source_card_id": "wc-math11-cnaqe-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the non-negative real range of modulus."
+     }
+    }
+   ],
+   "lookalike_key": "modulus_definition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-061"
+   ],
+   "source_quotes": [
+    "|z| is the length of the line segment OP",
+    "the modulus is always a real number ≥ 0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the magnitude or distance of a complex number from the origin."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-066",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "z⁻¹ = ž/|z|²",
+    "level": 30,
+    "why": "Formula to compute the multiplicative inverse of any non-zero complex number."
+   },
+   "level": 30,
+   "level_reason": "Essential for division operations in complex algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-066.f1",
+     "text": "Re(z⁻¹) = a/(a²+b²)",
+     "peek": "The real part of the inverse is the real coefficient divided by the squared modulus.",
+     "level": 35,
+     "level_reason": "Explicit component form of the inverse.",
+     "type": "value",
+     "source_quote": "The real part of the inverse is a/(a²+b²)",
+     "source_card_id": "wc-math11-cnaqe-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the explicit real part of the inverse."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-066.f2",
+     "text": "Im(z⁻¹) = −b/(a²+b²)",
+     "peek": "The imaginary part of the inverse carries the negative of the original imaginary part.",
+     "level": 35,
+     "level_reason": "Explicit component form of the inverse.",
+     "type": "value",
+     "source_quote": "the imaginary part is -b/(a²+b²)",
+     "source_card_id": "wc-math11-cnaqe-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the explicit imaginary part of the inverse."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-066"
+   ],
+   "source_quotes": [
+    "The real part of the inverse is a/(a²+b²)",
+    "the imaginary part is -b/(a²+b²)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formula to compute the multiplicative inverse of any non-zero complex number."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-068",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "z + (−z) = 0",
+    "level": 15,
+    "why": "Defines the additive inverse and the identity element in the complex field."
+   },
+   "level": 15,
+   "level_reason": "Introduces fundamental additive properties of complex numbers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-068.f1",
+     "text": "Identity: 0 + i0",
+     "peek": "The additive identity for the set of complex numbers is 0 + i0, denoted simply as 0",
+     "level": 10,
+     "level_reason": "Basics of complex number definitions and identity elements.",
+     "type": "symbol",
+     "source_quote": "The additive identity for the set of complex numbers is 0 + i0, denoted simply as 0.",
+     "source_card_id": "wc-math11-cnaqe-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the additive identity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-068.f2",
+     "text": "−z = −a + i(−b)",
+     "peek": "For z = a + ib, the unique additive inverse −z is defined as −a + i(−b)",
+     "level": 15,
+     "level_reason": "Basic definition of additive inverse.",
+     "type": "other",
+     "source_quote": "For every complex number z = a + ib, there exists a unique additive inverse denoted as -z, defined as -a + i(-b).",
+     "source_card_id": "wc-math11-cnaqe-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the additive inverse explicitly."
+     }
+    }
+   ],
+   "lookalike_key": "complex-identities",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-068"
+   ],
+   "source_quotes": [
+    "The additive identity for the set of complex numbers is 0 + i0, denoted simply as 0.",
+    "For every complex number z = a + ib, there exists a unique additive inverse denoted as -z, defined as -a + i(-b)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the additive inverse and the identity element in the complex field."
+  },
+  {
+   "set_id": "mf-wc-math11-cnaqe-v3-076",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "√a · √b = √ab",
+    "level": 60,
+    "why": "Specifies valid conditions for multiplying radical expressions."
+   },
+   "level": 60,
+   "level_reason": "Advanced restriction on basic radical laws.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-076.f1",
+     "text": "Holds if a = 0 or b = 0",
+     "peek": "If a = 0 or b = 0, the property √a × √b = √(ab) holds true",
+     "level": 55,
+     "level_reason": "Boundary case for radical identities.",
+     "type": "condition",
+     "source_quote": "If a = 0 or b = 0, the property √a × √b = √(ab) holds true.",
+     "source_card_id": "wc-math11-cnaqe-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides boundary conditions where the rule holds."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-cnaqe-v3-076.f2",
+     "text": "Fails if both a, b < 0",
+     "peek": "This identity fails if both a and b are negative, as i × i = -1, whereas √((-1)(-1)) = 1",
+     "level": 75,
+     "level_reason": "Frequent trap involving square roots of negatives.",
+     "type": "condition",
+     "source_quote": "this identity fails if both a and b are negative, as i × i = -1, whereas √((-1)(-1)) = 1.",
+     "source_card_id": "wc-math11-cnaqe-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the crucial failing condition for the rule."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-cnaqe-v3-015",
+      "correction": "This property fails for two negatives; √-a = i√a is a definition to handle them."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-cnaqe-v3-076"
+   ],
+   "source_quotes": [
+    "If a = 0 or b = 0, the property √a × √b = √(ab) holds true.",
+    "this identity fails if both a and b are negative, as i × i = -1, whereas √((-1)(-1)) = 1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Specifies valid conditions for multiplying radical expressions."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-1d478377-b154-",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Locus of arg(z − z₀) = α is?",
+    "level": 25,
+    "why": "arg(z−z₀)=α represents a ray starting at z₀ (excluded) making angle α with real axis."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-1d478377-b154-.a",
+     "text": "Ray from z₀ at angle α",
+     "peek": "Locus of arg(z − z₀) = α is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Ray from z₀ at angle α",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "1d478377-b154-4f9b-b3b3-93237ce50ab6"
+   ],
+   "source_quotes": [
+    "Locus of arg(z − z₀) = α is?",
+    "Ray from z₀ at angle α"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "arg(z−z₀)=α represents a ray starting at z₀ (excluded) making angle α with real axis."
+  },
+  {
+   "set_id": "mq-2b13d633-8fe8-",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Argument of z = 1 − i (fourth quadrant)?",
+    "level": 25,
+    "why": "z=1−i lies in Q4; arg = −arctan(1/1) = −π/4."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-2b13d633-8fe8-.a",
+     "text": "−π/4",
+     "peek": "Argument of z = 1 − i (fourth quadrant)?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "−π/4",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "2b13d633-8fe8-45f4-bb18-53b37bca8914"
+   ],
+   "source_quotes": [
+    "Argument of z = 1 − i (fourth quadrant)?",
+    "−π/4"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "z=1−i lies in Q4; arg = −arctan(1/1) = −π/4."
+  },
+  {
+   "set_id": "mq-3444c425-1003-",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "The value of i + i² + i³ + i⁴ is?",
+    "level": 25,
+    "why": "i+(−1)+(−i)+1 = 0; sum of one full cycle of powers of i is 0."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-3444c425-1003-.a",
+     "text": "0",
+     "peek": "The value of i + i² + i³ + i⁴ is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "0",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "3444c425-1003-45bd-b22e-6db6fb9156c0"
+   ],
+   "source_quotes": [
+    "The value of i + i² + i³ + i⁴ is?",
+    "0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "i+(−1)+(−i)+1 = 0; sum of one full cycle of powers of i is 0."
+  },
+  {
+   "set_id": "mq-6df3f9e3-09f3-",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "E^{iθ} + e^{−iθ} equals?",
+    "level": 25,
+    "why": "The sine terms cancel and the cosines add, giving 2cosθ."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-6df3f9e3-09f3-.a",
+     "text": "2cosθ",
+     "peek": "e^{iθ} + e^{−iθ} equals?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "2cosθ",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "6df3f9e3-09f3-4465-a82f-1a85905c219a"
+   ],
+   "source_quotes": [
+    "E^{iθ} + e^{−iθ} equals?",
+    "2cosθ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "The sine terms cancel and the cosines add, giving 2cosθ."
+  },
+  {
+   "set_id": "mq-7fc3a5a8-da7c-",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "For |z − z₀| ≤ r, the locus is?",
+    "level": 25,
+    "why": "|z−z₀|≤r includes boundary and interior — a closed disk of radius r."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-7fc3a5a8-da7c-.a",
+     "text": "Closed disk",
+     "peek": "For |z − z₀| ≤ r, the locus is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Closed disk",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "7fc3a5a8-da7c-4143-8084-e517344be876"
+   ],
+   "source_quotes": [
+    "For |z − z₀| ≤ r, the locus is?",
+    "Closed disk"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "|z−z₀|≤r includes boundary and interior — a closed disk of radius r."
+  },
+  {
+   "set_id": "mq-d196636f-00d8-",
+   "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "If |z − 1| = |z + 1|, z lies on?",
+    "level": 25,
+    "why": "Equidistant from 1 and -1 on real axis means z lies on imaginary axis (x=0)."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-d196636f-00d8-.a",
+     "text": "Imaginary axis",
+     "peek": "If |z − 1| = |z + 1|, z lies on?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "Imaginary axis",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "d196636f-00d8-45c3-9462-4cfa161851fb"
+   ],
+   "source_quotes": [
+    "If |z − 1| = |z + 1|, z lies on?",
+    "Imaginary axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Equidistant from 1 and -1 on real axis means z lies on imaginary axis (x=0)."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-math11-cnaqe-v3-063",
+   "title": "Cardan's 'Useless' Solutions (1545)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-cnaqe-v3-064",
+   "title": "Albert Girard's Fundamental Acceptance (1625)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-cnaqe-v3-072",
+   "title": "Extending Real Numbers to Solve Quadratic Equations",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-cnaqe-v3-078",
+   "title": "Historical Roots: Mahavira on Square Roots",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-cnaqe-v3-022",
+   "title": "The Triangle Inequality: |z₁ + z₂| ≤ |z₁| + |z₂|",
+   "reason": "near_duplicate",
+   "of": "wc-math11-cnaqe-v3-012"
+  },
+  {
+   "card": "wc-math11-cnaqe-v3-021",
+   "title": "Condition for Purely Imaginary Numbers: z + z̄ = 0",
+   "reason": "near_duplicate",
+   "of": "wc-math11-cnaqe-v3-020"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math11-cnaqe-v3-001",
+  "wc-math11-cnaqe-v3-002",
+  "wc-math11-cnaqe-v3-003",
+  "wc-math11-cnaqe-v3-004",
+  "wc-math11-cnaqe-v3-005",
+  "wc-math11-cnaqe-v3-006",
+  "wc-math11-cnaqe-v3-007",
+  "wc-math11-cnaqe-v3-008",
+  "wc-math11-cnaqe-v3-009",
+  "wc-math11-cnaqe-v3-010",
+  "wc-math11-cnaqe-v3-011",
+  "wc-math11-cnaqe-v3-012",
+  "wc-math11-cnaqe-v3-013",
+  "wc-math11-cnaqe-v3-014",
+  "wc-math11-cnaqe-v3-015",
+  "wc-math11-cnaqe-v3-016",
+  "wc-math11-cnaqe-v3-018",
+  "wc-math11-cnaqe-v3-019",
+  "wc-math11-cnaqe-v3-020",
+  "wc-math11-cnaqe-v3-023",
+  "wc-math11-cnaqe-v3-024",
+  "wc-math11-cnaqe-v3-025",
+  "wc-math11-cnaqe-v3-026",
+  "wc-math11-cnaqe-v3-027",
+  "wc-math11-cnaqe-v3-028",
+  "wc-math11-cnaqe-v3-029",
+  "wc-math11-cnaqe-v3-030",
+  "wc-math11-cnaqe-v3-031",
+  "wc-math11-cnaqe-v3-032",
+  "wc-math11-cnaqe-v3-033",
+  "wc-math11-cnaqe-v3-034",
+  "wc-math11-cnaqe-v3-035",
+  "wc-math11-cnaqe-v3-036",
+  "wc-math11-cnaqe-v3-037",
+  "wc-math11-cnaqe-v3-038",
+  "wc-math11-cnaqe-v3-039",
+  "wc-math11-cnaqe-v3-040",
+  "wc-math11-cnaqe-v3-041",
+  "wc-math11-cnaqe-v3-042",
+  "wc-math11-cnaqe-v3-043",
+  "wc-math11-cnaqe-v3-044",
+  "wc-math11-cnaqe-v3-045",
+  "wc-math11-cnaqe-v3-046",
+  "wc-math11-cnaqe-v3-047",
+  "wc-math11-cnaqe-v3-048",
+  "wc-math11-cnaqe-v3-049",
+  "wc-math11-cnaqe-v3-050",
+  "wc-math11-cnaqe-v3-051",
+  "wc-math11-cnaqe-v3-052",
+  "wc-math11-cnaqe-v3-053",
+  "wc-math11-cnaqe-v3-054",
+  "wc-math11-cnaqe-v3-055",
+  "wc-math11-cnaqe-v3-056",
+  "wc-math11-cnaqe-v3-057",
+  "wc-math11-cnaqe-v3-058",
+  "wc-math11-cnaqe-v3-059",
+  "wc-math11-cnaqe-v3-060",
+  "wc-math11-cnaqe-v3-061",
+  "wc-math11-cnaqe-v3-062",
+  "wc-math11-cnaqe-v3-065",
+  "wc-math11-cnaqe-v3-066",
+  "wc-math11-cnaqe-v3-067",
+  "wc-math11-cnaqe-v3-068",
+  "wc-math11-cnaqe-v3-069",
+  "wc-math11-cnaqe-v3-070",
+  "wc-math11-cnaqe-v3-071",
+  "wc-math11-cnaqe-v3-073",
+  "wc-math11-cnaqe-v3-074",
+  "wc-math11-cnaqe-v3-075",
+  "wc-math11-cnaqe-v3-076",
+  "wc-math11-cnaqe-v3-077",
+  "wc-math11-cnaqe-v3-079",
+  "wc-math11-cnaqe-v3-080",
+  "wc-math11-cnaqe-v3-081"
+ ],
+ "import": {
+  "batch_id": "b-b7dc43aa0c8d",
+  "at": "2026-12-22T00:46:13.002080+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 38,
+  "imported": 38,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+    "set_count": 38,
+    "content_ceiling": 65,
+    "content_hash": "sha256:7805f28ca5a2537505ff073d5bc11be03735d37cca9d143734d54f909d42b287"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-b715cbfce77f",
+   "at": "2026-12-22T00:46:13.028468+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 6,
+   "imported": 4,
+   "rejected": [
+    {
+     "set_id": "mq-2b13d633-8fe8-",
+     "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+     "reasons": [
+      "lint: ['worked_calc']"
+     ]
+    },
+    {
+     "set_id": "mq-6df3f9e3-09f3-",
+     "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+     "reasons": [
+      "lint: ['tex_residue']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-math-11-complex-numbers-and-quadratic-equations",
+     "set_count": 42,
+     "content_ceiling": 65,
+     "content_hash": "sha256:0c4544aee0969e008b36361306ed07f717378d5c74f2b424832b5a11a1957c30"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

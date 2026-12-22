@@ -1,0 +1,6574 @@
+{
+ "at": "2026-12-22T04:06:58.671837+00:00",
+ "chapter": "jee-math-12-three-dimensional-geometry",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-12-three-dimensional-geometry",
+  "skipped_by_model": 5,
+  "traps": 2,
+  "traps_verified": 2,
+  "traps_unresolved": 3,
+  "traps_dropped_by_verifier": 4,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Sum of cos² is 1 [this_anchor] (pro): Better placed under the cosine identity anchor.",
+   "Sum of sin² is 2 [teaches] (pro): Pure restatement of the anchor formula in words.",
+   "Cos²α + cos²β + cos²γ = 1 [this_anchor] (pro): Better placed under its own identity anchor.",
+   "Has two sets of DCs [correct/this_anchor/teaches] (pro): A directed line has exactly one set of DCs.",
+   "Sum of squares equals 1 [teaches] (pro): Pure translation of the anchor into words.",
+   "x = lr, y = mr, z = nr [teaches] (pro): Pure substitution step used in the proof of the identity.",
+   "k is a non-zero constant [teaches] (pro): Missing equation context; a lone condition fragment.",
+   "r̂ = lî + mĵ + nk̂ [teaches] (pro): Exact restatement of the anchor.",
+   "cos θ = |l₁l₂ + m₁m₂ + n₁n₂| [teaches] (pro): Pure algebraic expansion of the anchor sum.",
+   "3l² = 1 [teaches] (pro): Pure substitution algebraic step.",
+   "a₁/a₂ = b₁/b₂ = c₁/c₂ [this_anchor] (pro): General parallelism formula, better under its own anchor.",
+   "l² + m² + n² = 1 [this_anchor] (pro): Belongs under its specific formulation anchor.",
+   "sin²α + sin²β + sin²γ = 2 [this_anchor] (pro): Better under its own sine sum identity anchor.",
+   "a₁/a₂ = b₁/b₂ = c₁/c₂ [this_anchor] (pro): Matches its own explicit formula anchor perfectly.",
+   "X-axis DCs: (1, 0, 0) [this_anchor] (pro): True of the X-axis, not true of the anchor (Z-axis).",
+   "DRs are not unique [this_anchor] (pro): Better placed under Direction Ratios anchor.",
+   "b₁⃗ = a₁î + b₁ĵ + c₁k̂ [this_anchor/teaches] (pro): Just defines a standard vector from components",
+   "Direction Cosines: (l, m, n) [this_anchor/teaches] (pro): Merely a label for the variables",
+   "Common perpen­dicular: b₁⃗ × b₂⃗ [this_anchor] (pro): Better placed under the common perpendicular anchor",
+   "r = a + λb: line equation [this_anchor/teaches] (pro): Just defines the standard line equation",
+   "Direction is b₁ × b₂ [this_anchor] (pro): Better placed under the unnormalized normal vector",
+   "Condition: lines intersect [correct/entailed/teaches] (pro): Coplanar lines can also be parallel, not just intersect",
+   "d = |(b₁ × b₂) · (a₂ − a₁)|/|b₁ × b₂| [this_anchor/teaches] (pro): Exact match for another specific formula anchor",
+   "Skew lines: non-parallel [correct/teaches] (pro): Missing non-coplanar condition; intersecting lines are also non-parallel",
+   "n̂ = (b₁ × b₂)/|b₁ × b₂| [this_anchor/teaches] (pro): Matches perfectly with another standalone anchor"
+  ],
+  "lint_examples": [
+   "Unique for directed lines: label_tile",
+   "Proportional to DCs: label_tile",
+   "PQ = aî + bĵ + ck̂: ascii_subscript",
+   "PQ = √(∑(x₂ − x₁)²): ascii_subscript",
+   "Non-neg­ative scalar: label_tile",
+   "Invariant of point order: label_tile",
+   "Fails if A and B coincide: label_tile",
+   "p = PQ cos θ: ascii_subscript",
+   "p = 0 if PQ ⊥ line: ascii_subscript",
+   "Perpen­dicular to Z-axis: label_tile",
+   "Finds plane inter­sections: label_tile",
+   "Used for inter­sections: label_tile",
+   "Independent of magnitudes: label_tile",
+   "Valid for skew lines too: label_tile",
+   "Direction ratios proportional: label_tile",
+   "Unique point (x, y, z): label_tile",
+   "Image Q satisfies PQ = 2·PF: ascii_subscript",
+   "ANCHOR SD in Unit Cube = 1/√3: worked_calc",
+   "Area = ½ |AB × AP|: ascii_subscript",
+   "d = |AP × b̂|: ascii_subscript",
+   "Σ (DR product) = 0: ascii_subscript",
+   "|| components disappear: label_tile",
+   "Unit vector along line: label_tile",
+   "Infinite sets for one line: label_tile",
+   "Uses dot product of vectors: label_tile",
+   "DRs act as vector components: label_tile",
+   "Translate lines to origin: label_tile",
+   "a locates the starting point: label_tile",
+   "Mutually perpen­dicular to lines: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 20,
+   "fact_ascii_subscript": 8,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "quote_not_verbatim": 5,
+   "under_2_after_lint": 5,
+   "number_not_in_source": 2,
+   "tile_fit": 2,
+   "under_2_after_gates": 2,
+   "no_source_card": 1,
+   "anchor_fit": 2,
+   "verifier_this_anchor": 16,
+   "verifier_teaches": 15,
+   "under_2_after_verify": 9,
+   "verifier_correct": 3,
+   "verifier_entailed": 1,
+   "ambiguous_across_anchors": 5,
+   "under_2_after_ambiguity": 3
+  },
+  "trap_sources": {
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-math12-tdg-v3-002",
+    "fact": "Has two sets of DCs",
+    "quote": "a line effectively has two sets of direction cosines, each being the negative of the other.",
+    "why": "A directed line has exactly one set of DCs.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-tdg-v3-058",
+    "fact": "Condition: lines intersect",
+    "quote": "Two lines r = a₁ + λb₁ and r = a₂ + μb₂ are coplanar if they either intersect or are parallel.",
+    "why": "Coplanar lines can also be parallel, not just intersect",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-tdg-v3-089",
+    "fact": "Skew lines: non-parallel",
+    "quote": "skew lines, which are non-parallel and non-coplanar; they never meet but have a fixed minimum gap.",
+    "why": "Missing non-coplanar condition; intersecting lines are also non-parallel",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 27,
+   "canon": 0
+  },
+  "facts_checked": 157,
+  "escalated": 157,
+  "escalate_why": {
+   "all_pro": 157
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 132,
+  "struct_sets": 1,
+  "writer_cards": 75,
+  "writer_skips": [
+   {
+    "card": "wc-math12-tdg-v3-007",
+    "why": "Redundant facts from clusters c4, c5"
+   },
+   {
+    "card": "wc-math12-tdg-v3-048",
+    "why": "Fewer than 2 unique grounded facts."
+   },
+   {
+    "card": "wc-math12-tdg-v3-068",
+    "why": "No recognisable anchor formula or concept."
+   },
+   {
+    "card": "wc-math12-tdg-v3-084",
+    "why": "No recognisable math anchor formula"
+   },
+   {
+    "card": "wc-math12-tdg-v3-088",
+    "why": "No recognisable math anchor formula"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math12-tdg-v3-011",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-011",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-011",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-002",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-002",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-003",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-003",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-005",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-008",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-012",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-012",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-013",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-013",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-013",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-015",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-015",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-016",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-018",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-018",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-019",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-019",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-019",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-020",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-021",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-023",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-023",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-023",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-024",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-024",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-024",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-025",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-025",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-033",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-037",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-038",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-038",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-038",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-039",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-039",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-040",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-041",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-041",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-044",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-044",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-046",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-046",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-049",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-049",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-050",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-050",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-051",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-051",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-051",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-053",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-056",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-056",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-057",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-058",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-059",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-061",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-061",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-062",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-063",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-063",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-064",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-065",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-071",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-072",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-072",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-073",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-073",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-074",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-074",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-076",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-077",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-078",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-078",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-080",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-080",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-081",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-085",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-085",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-085",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-089",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-089",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-089",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-093",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-093",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-tdg-v3-093",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 17,
+  "live_cards": 80,
+  "pilot_cards": 0,
+  "eligible": 76,
+  "skipped": 4,
+  "skip_reasons": {
+   "procedure_only": 1,
+   "worked_example": 2,
+   "near_duplicate": 1
+  },
+  "drafted_sets": 61,
+  "traps_proposed": 8,
+  "reanchor": [
+   {
+    "from_anchor": "sin²α + sin²β + sin²γ = 2",
+    "fact": "Sum of cos² is 1",
+    "quote": "Remember the identity: Sum of cos² is 1; sum of sin² is 2",
+    "source_card_id": "wc-math12-tdg-v3-011",
+    "level": 35,
+    "better": "cos²α + cos²β + cos²γ = 1"
+   },
+   {
+    "from_anchor": "sin²α + sin²β + sin²γ = 2",
+    "fact": "Cos²α + cos²β + cos²γ = 1",
+    "quote": "its direction cosines is always unity: cos²α + cos²β + cos²γ = 1.",
+    "source_card_id": "wc-math12-tdg-v3-011",
+    "level": 35,
+    "better": "cos²α + cos²β + cos²γ = 1"
+   },
+   {
+    "from_anchor": "Collinearity of 3 Points",
+    "fact": "a₁/a₂ = b₁/b₂ = c₁/c₂",
+    "quote": "direction ratios (DRs) must be proportional. If A=(x₁,y₁,z₁), B=(x₂,y₂,z₂), and C=(x₃,y₃,z₃)",
+    "source_card_id": "wc-math12-tdg-v3-016",
+    "level": 25,
+    "better": "a₁/a₂ = b₁/b₂ = c₁/c₂"
+   },
+   {
+    "from_anchor": "cos²α + cos²β + cos²γ = 1",
+    "fact": "l² + m² + n² = 1",
+    "quote": "cosines of these angles, l = cos α, m = cos β, and n = cos γ, are the direction cosines (DCs).",
+    "source_card_id": "wc-math12-tdg-v3-019",
+    "level": 15,
+    "better": "l² + m² + n² = 1"
+   },
+   {
+    "from_anchor": "cos²α + cos²β + cos²γ = 1",
+    "fact": "sin²α + sin²β + sin²γ = 2",
+    "quote": "Always check this sum to verify if given values are valid DCs. Note: sin²α + sin²β + sin²γ = 2.",
+    "source_card_id": "wc-math12-tdg-v3-019",
+    "level": 45,
+    "better": "sin²α + sin²β + sin²γ = 2"
+   },
+   {
+    "from_anchor": "Parallel Lines in 3D",
+    "fact": "a₁/a₂ = b₁/b₂ = c₁/c₂",
+    "quote": "Two lines are parallel if and only if their direction ratios are proportional, satisfying a₁/a₂ = b₁/b₂ = c₁/c₂.",
+    "source_card_id": "wc-math12-tdg-v3-020",
+    "level": 20,
+    "better": "a₁/a₂ = b₁/b₂ = c₁/c₂"
+   },
+   {
+    "from_anchor": "b⃗ = aî + bĵ + ck̂",
+    "fact": "DRs are not unique",
+    "quote": "Unlike direction cosines, DRs are not unique; any scalar multiple of b also represents the same line direction.",
+    "source_card_id": "wc-math12-tdg-v3-024",
+    "level": 50,
+    "better": "Direction Ratios"
+   },
+   {
+    "from_anchor": "SD = |(b₁⃗×b₂⃗)·(a₂⃗-a₁⃗)|/|b₁⃗×b₂⃗|",
+    "fact": "Common perpen­dicular: b₁⃗ × b₂⃗",
+    "quote": "The common perpendicular direction is b₁ × b₂.",
+    "source_card_id": "wc-math12-tdg-v3-041",
+    "level": 30,
+    "better": "n⃗ = b₁⃗ × b₂⃗"
+   },
+   {
+    "from_anchor": "n̂ = (b⃗₁ × b⃗₂)/|b⃗₁ × b⃗₂|",
+    "fact": "Direction is b₁ × b₂",
+    "quote": "Thus, the direction of this shortest path is given by the cross product b₁ × b₂",
+    "source_card_id": "wc-math12-tdg-v3-050",
+    "level": 35,
+    "better": "n⃗ = b₁⃗ × b₂⃗"
+   }
+  ],
+  "qa": 0,
+  "accepted_sets": 49,
+  "spent": 0.604,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math12-tdg-v3-001",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Direction Cosines",
+    "level": 15,
+    "why": "Uniquely defines a line's orientation in 3D space relative to coordinate axes."
+   },
+   "level": 15,
+   "level_reason": "Introduction to 3D geometry coordinate components.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-001.f1",
+     "text": "l = cos α, m = cos β, n = cos γ",
+     "peek": "Direction cosines l, m, and n are the cosines of angles a line makes with the positive x, y, and z-axes.",
+     "level": 10,
+     "level_reason": "Definition of direction cosines using angles.",
+     "type": "symbol",
+     "source_quote": "l = cos α, m = cos β, and n = cos γ, are known as direction cosines",
+     "source_card_id": "wc-math12-tdg-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the basic definition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-001.f2",
+     "text": "Values are between −1 and 1",
+     "peek": "The values of direction cosines l, m, and n are always between -1 and 1.",
+     "level": 15,
+     "level_reason": "Basic range constraint for cosine values.",
+     "type": "condition",
+     "source_quote": "The values of l, m, and n are always between -1 and 1.",
+     "source_card_id": "wc-math12-tdg-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides important range constraint."
+     }
+    }
+   ],
+   "lookalike_key": "dir_props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-001"
+   ],
+   "source_quotes": [
+    "l = cos α, m = cos β, and n = cos γ, are known as direction cosines",
+    "The values of l, m, and n are always between -1 and 1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Uniquely defines a line's orientation in 3D space relative to coordinate axes."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-002",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Directed Lines",
+    "level": 25,
+    "why": "Explains how reversing direction affects the signs of orientation components."
+   },
+   "level": 25,
+   "level_reason": "Understanding vector-like properties of directed lines.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-002.f1",
+     "text": "Reverse: (−l, −m, −n)",
+     "peek": "Reversing the direction of a line changes its direction cosines from (l, m, n) to (-l, -m, -n).",
+     "level": 25,
+     "level_reason": "Effect of direction reversal on sign.",
+     "type": "consequence",
+     "source_quote": "the direction cosines change from (l, m, n) to (-l, -m, -n).",
+     "source_card_id": "wc-math12-tdg-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how DCs flip on reversal."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-002.f2",
+     "text": "Angles are supple­ments",
+     "peek": "If we reverse the direction of a line, the direction angles are replaced by their supplements.",
+     "level": 30,
+     "level_reason": "Trigonometric reason for sign reversal.",
+     "type": "cause",
+     "source_quote": "If we reverse the direction of a line, the direction angles are replaced by their supplements.",
+     "source_card_id": "wc-math12-tdg-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the angle change."
+     }
+    }
+   ],
+   "lookalike_key": "dir_props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-002"
+   ],
+   "source_quotes": [
+    "the direction cosines change from (l, m, n) to (-l, -m, -n).",
+    "If we reverse the direction of a line, the direction angles are replaced by their supplements."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how reversing direction affects the signs of orientation components."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-004",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Parallel Lines",
+    "level": 15,
+    "why": "Parallelism in 3D geometry is defined by orientation identity rather than intersection."
+   },
+   "level": 15,
+   "level_reason": "Basic property of parallel translation in 3D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-004.f1",
+     "text": "Share same set of DCs",
+     "peek": "Any two parallel lines in space share the same set of direction cosines.",
+     "level": 15,
+     "level_reason": "Definition of parallel lines in terms of orientation.",
+     "type": "consequence",
+     "source_quote": "Any two parallel lines in space share the same set of direction cosines.",
+     "source_card_id": "wc-math12-tdg-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a key property of parallel lines."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-004.f2",
+     "text": "Makes identical angles",
+     "peek": "Parallel lines make identical angles with the coordinate axes.",
+     "level": 20,
+     "level_reason": "Geometric basis for shared direction cosines.",
+     "type": "cause",
+     "source_quote": "Since parallel lines make identical angles with the coordinate axes",
+     "source_card_id": "wc-math12-tdg-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why DCs are shared."
+     }
+    }
+   ],
+   "lookalike_key": "dir_props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-004"
+   ],
+   "source_quotes": [
+    "Any two parallel lines in space share the same set of direction cosines.",
+    "Since parallel lines make identical angles with the coordinate axes"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Parallelism in 3D geometry is defined by orientation identity rather than intersection."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-006",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Normal­ization",
+    "level": 30,
+    "why": "Standard procedure to convert arbitrary direction ratios into unique direction cosines."
+   },
+   "level": 30,
+   "level_reason": "Practical application of vector normalization to lines.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-006.f1",
+     "text": "Results satisfy l²+m²+n²=1",
+     "peek": "Normalized direction cosines always satisfy the sum of squares identity.",
+     "level": 35,
+     "level_reason": "Verification of the normalization process.",
+     "type": "consequence",
+     "source_quote": "The results will always satisfy the l² + m² + n² = 1 condition.",
+     "source_card_id": "wc-math12-tdg-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Confirms the normalized output property."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-006.f2",
+     "text": "Has two sets: ± signs",
+     "peek": "Normalization gives two sets of direction cosines depending on the chosen direction.",
+     "level": 40,
+     "level_reason": "Addressing directionality in 3D geometry.",
+     "type": "consequence",
+     "source_quote": "The '±' sign indicates that a line has two sets of DCs depending on the chosen direction.",
+     "source_card_id": "wc-math12-tdg-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the existence of two opposite normalized directions."
+     }
+    }
+   ],
+   "lookalike_key": "dr_dc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-006"
+   ],
+   "source_quotes": [
+    "The results will always satisfy the l² + m² + n² = 1 condition.",
+    "The '±' sign indicates that a line has two sets of DCs depending on the chosen direction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard procedure to convert arbitrary direction ratios into unique direction cosines."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-008",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "DRs of Point Pair",
+    "level": 25,
+    "why": "Calculating direction ratios directly from endpoint coordinates of a segment."
+   },
+   "level": 25,
+   "level_reason": "Initial coordinate calculation for line direction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-008.f1",
+     "text": "a = x₂ − x₁, b = y₂ − y₁",
+     "peek": "The simplest set of DRs is the difference between respective coordinates of points P and Q.",
+     "level": 20,
+     "level_reason": "Finding DRs between two points.",
+     "type": "other",
+     "source_quote": "the simplest set of DRs is the difference between their respective coordinates.",
+     "source_card_id": "wc-math12-tdg-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines calculation for components."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-008.f2",
+     "text": "Ratios are constant",
+     "peek": "The ratios of coordinate differences remain constant for any two points on the same line.",
+     "level": 30,
+     "level_reason": "Linearity property in 3D space.",
+     "type": "condition",
+     "source_quote": "These ratios remain constant for any two points chosen on the same straight line.",
+     "source_card_id": "wc-math12-tdg-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States property along the straight line."
+     }
+    }
+   ],
+   "lookalike_key": "points_3d",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-008"
+   ],
+   "source_quotes": [
+    "the simplest set of DRs is the difference between their respective coordinates.",
+    "These ratios remain constant for any two points chosen on the same straight line."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculating direction ratios directly from endpoint coordinates of a segment."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-013",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "cos θ = |∑ l₁l₂|",
+    "level": 45,
+    "why": "Determines the angle between two lines using their direction cosines."
+   },
+   "level": 45,
+   "level_reason": "Applying dot product concepts to 3D line geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-013.f1",
+     "text": "Perpen­dicular: sum is 0",
+     "peek": "If two lines are perpendicular, the sum of products of their direction cosines is zero.",
+     "level": 45,
+     "level_reason": "Orthogonality condition in 3D.",
+     "type": "condition",
+     "source_quote": "If the lines are perpendicular, the sum of products is 0.",
+     "source_card_id": "wc-math12-tdg-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the perpendicularity condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-013.f2",
+     "text": "Angle is acute",
+     "peek": "The angle between two lines is conventionally taken as acute (0 to 90 degrees).",
+     "level": 50,
+     "level_reason": "Standard convention for geometry in space.",
+     "type": "condition",
+     "source_quote": "angle between two lines is conventionally taken as acute (0 to 90°).",
+     "source_card_id": "wc-math12-tdg-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains convention for lines."
+     }
+    }
+   ],
+   "lookalike_key": "angle_lines",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-013"
+   ],
+   "source_quotes": [
+    "If the lines are perpendicular, the sum of products is 0.",
+    "angle between two lines is conventionally taken as acute (0 to 90°)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the angle between two lines using their direction cosines."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-015",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Equally Inclined",
+    "level": 35,
+    "why": "Identifies the unique orientation where a line is balanced relative to all axes."
+   },
+   "level": 35,
+   "level_reason": "Common JEE special case for 3D lines.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-015.f1",
+     "text": "l = m = n = ±1/√3",
+     "peek": "A line equally inclined to the axes has direction cosines equal to ±1/√3.",
+     "level": 30,
+     "level_reason": "Standard result for cubic diagonal directions.",
+     "type": "value",
+     "source_quote": "its DCs are l = m = n = ±1/√3.",
+     "source_card_id": "wc-math12-tdg-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the explicit values."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-015.f2",
+     "text": "θ = cos⁻¹(1/√3)",
+     "peek": "The angle an equally inclined line makes with each axis is the inverse cosine of 1/√3.",
+     "level": 40,
+     "level_reason": "Calculating the specific inclination angle.",
+     "type": "value",
+     "source_quote": "The angle with each axis is the inverse cosine of 1/√3.",
+     "source_card_id": "wc-math12-tdg-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the explicit angle."
+     }
+    }
+   ],
+   "lookalike_key": "dir_props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-015"
+   ],
+   "source_quotes": [
+    "its DCs are l = m = n = ±1/√3.",
+    "The angle with each axis is the inverse cosine of 1/√3."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the unique orientation where a line is balanced relative to all axes."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-018",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P = (x₁ + lr, y₁ + mr, z₁ + nr)",
+    "level": 35,
+    "why": "Finds a point at a specific distance r along a line from a given point."
+   },
+   "level": 35,
+   "level_reason": "Parametric distance form of a line in 3D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-018.f1",
+     "text": "r > 0: point in line dir",
+     "peek": "If r is positive, the point is in the direction of the line.",
+     "level": 30,
+     "level_reason": "Understanding the sign of displacement r.",
+     "type": "condition",
+     "source_quote": "If r is positive, the point is in the direction of the line; if r is negative, it is in the opposite direction.",
+     "source_card_id": "wc-math12-tdg-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains sign convention for parameter."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-018.f2",
+     "text": "Requires normalized DCs",
+     "peek": "The formula requires direction cosines (l,m,n); direction ratios must be normalized first.",
+     "level": 60,
+     "level_reason": "Common trap: magnitude of DRs is not 1.",
+     "type": "condition",
+     "source_quote": "Using direction ratios (a, b, c) directly instead of converting them to normalized direction cosines (l, m, n) first.",
+     "source_card_id": "wc-math12-tdg-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important constraint for usage."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-018"
+   ],
+   "source_quotes": [
+    "If r is positive, the point is in the direction of the line; if r is negative, it is in the opposite direction.",
+    "Using direction ratios (a, b, c) directly instead of converting them to normalized direction cosines (l, m, n) first."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Finds a point at a specific distance r along a line from a given point."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-023",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r⃗ = a⃗ + λ b⃗",
+    "level": 30,
+    "why": "Vector equation for a line defined by a point and a direction."
+   },
+   "level": 30,
+   "level_reason": "Core Class 12 Vector Algebra concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-023.f1",
+     "text": "a⃗: position vector of A",
+     "peek": "In r = a + λb, vector 'a' is the position vector of the known point A.",
+     "level": 20,
+     "level_reason": "Symbolic definition in the vector equation.",
+     "type": "symbol",
+     "source_quote": "Let vector a be the position vector of point A and vector b be parallel to the line.",
+     "source_card_id": "wc-math12-tdg-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies position vector."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-023.f2",
+     "text": "b⃗: parallel direction",
+     "peek": "Vector 'b' is the direction vector parallel to the line.",
+     "level": 20,
+     "level_reason": "Symbolic definition of the direction component.",
+     "type": "symbol",
+     "source_quote": "Let vector a be the position vector of point A and vector b be parallel to the line.",
+     "source_card_id": "wc-math12-tdg-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies direction vector."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-023.f3",
+     "text": "λ: real scalar parameter",
+     "peek": "λ is a real scalar that varies from -∞ to +∞ to define all points on the line.",
+     "level": 25,
+     "level_reason": "Parameter definition for the line equation.",
+     "type": "symbol",
+     "source_quote": "AP = λb, where λ is a real scalar. Since AP = r - a, we get r - a = λb.",
+     "source_card_id": "wc-math12-tdg-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies parameter nature."
+     }
+    }
+   ],
+   "lookalike_key": "line-equations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-023"
+   ],
+   "source_quotes": [
+    "Let vector a be the position vector of point A and vector b be parallel to the line.",
+    "Let vector a be the position vector of point A and vector b be parallel to the line.",
+    "AP = λb, where λ is a real scalar. Since AP = r - a, we get r - a = λb."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Vector equation for a line defined by a point and a direction."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-024",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "b⃗ = aî + bĵ + ck̂",
+    "level": 35,
+    "why": "Represents the direction ratios as components of a direction vector."
+   },
+   "level": 35,
+   "level_reason": "Connects vector notation to the concept of direction ratios.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-024.f1",
+     "text": "(a, b, c): direction ratios",
+     "peek": "The coefficients a, b, and c are called the direction ratios (DRs) of the line.",
+     "level": 25,
+     "level_reason": "Relating vector components to DRs.",
+     "type": "symbol",
+     "source_quote": "If b = ai + bj + ck, the coefficients a, b, and c are called the direction ratios (DRs) of the line.",
+     "source_card_id": "wc-math12-tdg-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines components."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-024.f2",
+     "text": "Unit vector: b⃗/|b⃗|",
+     "peek": "The unit vector along the line is given by b/|b|.",
+     "level": 40,
+     "level_reason": "Conversion between DRs and unit vectors (DCs).",
+     "type": "consequence",
+     "source_quote": "If the direction ratios are given as a, b, c, then the unit vector along the line is b/|b|.",
+     "source_card_id": "wc-math12-tdg-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows corresponding unit vector."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-024"
+   ],
+   "source_quotes": [
+    "If b = ai + bj + ck, the coefficients a, b, and c are called the direction ratios (DRs) of the line.",
+    "If the direction ratios are given as a, b, c, then the unit vector along the line is b/|b|."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represents the direction ratios as components of a direction vector."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-025",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(x−x₁)/a=(y−y₁)/b=(z−z₁)/c",
+    "level": 40,
+    "why": "Cartesian symmetric form for a line in 3D space."
+   },
+   "level": 40,
+   "level_reason": "Standard 3D Cartesian representation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-025.f1",
+     "text": "(x₁, y₁, z₁): fixed point",
+     "peek": "The values (x₁, y₁, z₁) represent the coordinates of a fixed point on the line.",
+     "level": 25,
+     "level_reason": "Identifying components of the Cartesian equation.",
+     "type": "symbol",
+     "source_quote": "Cartesian form relates coordinates (x, y, z) to a point (x₁, y₁, z₁) and direction ratios (a, b, c).",
+     "source_card_id": "wc-math12-tdg-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies point variables."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-025.f2",
+     "text": "Coefficients must be +1",
+     "peek": "Ensure coefficients of x, y, and z are exactly +1 before identifying ratios.",
+     "level": 70,
+     "level_reason": "Standardization requirement to avoid traps.",
+     "type": "condition",
+     "source_quote": "Always ensure the coefficients of x, y, and z are exactly +1 before identifying the point and direction ratios.",
+     "source_card_id": "wc-math12-tdg-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Crucial method check."
+     }
+    }
+   ],
+   "lookalike_key": "line-equations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-025"
+   ],
+   "source_quotes": [
+    "Cartesian form relates coordinates (x, y, z) to a point (x₁, y₁, z₁) and direction ratios (a, b, c).",
+    "Always ensure the coefficients of x, y, and z are exactly +1 before identifying the point and direction ratios."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Cartesian symmetric form for a line in 3D space."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-027",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r⃗ = a⃗ + λ(b⃗ − a⃗)",
+    "level": 45,
+    "why": "Equation of a line passing through two specific points A and B."
+   },
+   "level": 45,
+   "level_reason": "Two-point form is a common secondary application.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-027.f1",
+     "text": "Direction: b⃗ − a⃗",
+     "peek": "The vector (b - a) acts as the direction vector for the line through A and B.",
+     "level": 30,
+     "level_reason": "Deriving direction from two points.",
+     "type": "consequence",
+     "source_quote": "A line through two points A(a) and B(b) has the direction vector (b - a).",
+     "source_card_id": "wc-math12-tdg-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies derived direction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-027.f2",
+     "text": "Segment if 0 ≤ λ ≤ 1",
+     "peek": "The position vector r lies on the segment AB if λ is between 0 and 1.",
+     "level": 65,
+     "level_reason": "Defining the segment within the infinite line.",
+     "type": "condition",
+     "source_quote": "If 0 ≤ λ ≤ 1, the point r lies on the line segment AB. This form is universal",
+     "source_card_id": "wc-math12-tdg-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contextualizes parameter bounds."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math12-tdg-v3-023",
+      "correction": "This specific range for λ defines a line segment only in the two-point form r = a + λ(b - a)."
+     }
+    }
+   ],
+   "lookalike_key": "line-equations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-027"
+   ],
+   "source_quotes": [
+    "A line through two points A(a) and B(b) has the direction vector (b - a).",
+    "If 0 ≤ λ ≤ 1, the point r lies on the line segment AB. This form is universal"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Equation of a line passing through two specific points A and B."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-029",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Line with ratio c = 0",
+    "level": 60,
+    "why": "Equation form when a line is perpendicular to the Z-axis."
+   },
+   "level": 60,
+   "level_reason": "Advanced case dealing with undefined denominators.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-029.f1",
+     "text": "z = z₁: coordinate locked",
+     "peek": "If a direction ratio (like c) is zero, that coordinate remains constant.",
+     "level": 55,
+     "level_reason": "Special case for vertical/horizontal lines in 3D.",
+     "type": "consequence",
+     "source_quote": "If a direction ratio is zero, the line is perpendicular to that axis. The coordinate remains constant, e.g., z = z₁.",
+     "source_card_id": "wc-math12-tdg-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-029.f2",
+     "text": "(x−x₁)/a = (y−y₁)/b",
+     "peek": "When c=0, the equation is split: (x-x₁)/a = (y-y₁)/b and z = z₁.",
+     "level": 65,
+     "level_reason": "Correct mathematical notation for non-standard symmetric forms.",
+     "type": "other",
+     "source_quote": "The equation is then written as (x-x₁)/a = (y-y₁)/b and z = z₁ separately.",
+     "source_card_id": "wc-math12-tdg-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the resulting equation form"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-029"
+   ],
+   "source_quotes": [
+    "If a direction ratio is zero, the line is perpendicular to that axis. The coordinate remains constant, e.g., z = z₁.",
+    "The equation is then written as (x-x₁)/a = (y-y₁)/b and z = z₁ separately."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Equation form when a line is perpendicular to the Z-axis."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-030",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "r⃗P = a⃗ + λ₀ b⃗",
+    "level": 40,
+    "why": "Locates a unique point on a line by choosing a specific parameter value."
+   },
+   "level": 40,
+   "level_reason": "Intermediate usage of parameters in line geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-030.f1",
+     "text": "λ = 0 gives point A",
+     "peek": "When the parameter λ = 0, we are at the given point A.",
+     "level": 15,
+     "level_reason": "Fundamental parametric value.",
+     "type": "value",
+     "source_quote": "When λ = 0, we are at the given point A.",
+     "source_card_id": "wc-math12-tdg-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the base case of the parameter"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-030.f2",
+     "text": "λ can be any real number",
+     "peek": "The parameter λ is not restricted to integers; it can be any real number.",
+     "level": 35,
+     "level_reason": "Addressing misconceptions about parameters.",
+     "type": "condition",
+     "source_quote": "λ can be any real number, including fractions or irrationals.",
+     "source_card_id": "wc-math12-tdg-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the domain of the parameter"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-030"
+   ],
+   "source_quotes": [
+    "When λ = 0, we are at the given point A.",
+    "λ can be any real number, including fractions or irrationals."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Locates a unique point on a line by choosing a specific parameter value."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-033",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "cos θ (Lines)",
+    "level": 25,
+    "why": "Determines the angular separation between two lines in 3D space."
+   },
+   "level": 25,
+   "level_reason": "Fundamental application of dot products in geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-033.f1",
+     "text": "cos θ = |b₁⃗ · b₂⃗| / (|b₁⃗| |b₂⃗|)",
+     "peek": "Angle θ is the ratio of the absolute dot product of direction vectors to the product of their magnitudes.",
+     "level": 20,
+     "level_reason": "Standard formula for angle between vectors/lines.",
+     "type": "other",
+     "source_quote": "cos θ is the ratio of the absolute dot product of these vectors to the product of their magnitudes.",
+     "source_card_id": "wc-math12-tdg-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the vector equivalent of the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-033.f2",
+     "text": "θ is acute: 0 to 90 degrees",
+     "peek": "The absolute value is used in the dot product to ensure the angle θ is acute.",
+     "level": 30,
+     "level_reason": "Geometric convention for angle between lines.",
+     "type": "condition",
+     "source_quote": "We use the absolute value to ensure θ is acute (0 to 90 degrees).",
+     "source_card_id": "wc-math12-tdg-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the purpose of the absolute value"
+     }
+    }
+   ],
+   "lookalike_key": "line-angles",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-033"
+   ],
+   "source_quotes": [
+    "cos θ is the ratio of the absolute dot product of these vectors to the product of their magnitudes.",
+    "We use the absolute value to ensure θ is acute (0 to 90 degrees)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the angular separation between two lines in 3D space."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-035",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a₁/a₂ = b₁/b₂ = c₁/c₂",
+    "level": 15,
+    "why": "Identifies when two lines share the same or opposite direction."
+   },
+   "level": 15,
+   "level_reason": "Basic spatial relationship learned early in 3D geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-035.f1",
+     "text": "b₁⃗ = λb₂⃗",
+     "peek": "In vector form, two lines are parallel if their direction vectors are multiples of each other.",
+     "level": 20,
+     "level_reason": "Vector representation of the parallelism condition.",
+     "type": "symbol",
+     "source_quote": "two lines are parallel if their direction vectors b₁ and b₂ satisfy b₁ = λb₂.",
+     "source_card_id": "wc-math12-tdg-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the vector equivalent condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-035.f2",
+     "text": "sin θ = 0",
+     "peek": "When ratios are proportional, the sine of the angle between them becomes zero.",
+     "level": 30,
+     "level_reason": "Trigonometric consequence of parallel directions.",
+     "type": "consequence",
+     "source_quote": "when ratios are proportional, the numerator becomes zero, leading to sin θ = 0.",
+     "source_card_id": "wc-math12-tdg-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects proportional ratios to the angle sine"
+     }
+    }
+   ],
+   "lookalike_key": "orthogonality",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-035"
+   ],
+   "source_quotes": [
+    "two lines are parallel if their direction vectors b₁ and b₂ satisfy b₁ = λb₂.",
+    "when ratios are proportional, the numerator becomes zero, leading to sin θ = 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies when two lines share the same or opposite direction."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-037",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "n⃗ = b₁⃗ × b₂⃗",
+    "level": 45,
+    "why": "Generates a direction orthogonal to two given lines for distance problems."
+   },
+   "level": 45,
+   "level_reason": "Intermediate vector application for shortest distance problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-037.f1",
+     "text": "n⃗ ⊥ b₁⃗ and n⃗ ⊥ b₂⃗",
+     "peek": "The vector cross product generates a new vector that is orthogonal to both b₁ and b₂.",
+     "level": 25,
+     "level_reason": "Primary property of the cross product in 3D.",
+     "type": "consequence",
+     "source_quote": "The vector cross product b₁ × b₂ generates a new vector that is orthogonal to both.",
+     "source_card_id": "wc-math12-tdg-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the fundamental property of the cross product"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-037.f2",
+     "text": "b₁⃗ × b₂⃗ ≠ 0⃗",
+     "peek": "Common perpendicular direction exists only if the original lines are not parallel.",
+     "level": 40,
+     "level_reason": "Constraint for the existence of a unique perpendicular direction.",
+     "type": "condition",
+     "source_quote": "This is only possible if the original lines are not parallel, as the cross product of parallel vectors is the zero vector.",
+     "source_card_id": "wc-math12-tdg-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary condition for a non-zero normal"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-037.f3",
+     "text": "b₁⃗, b₂⃗ are not parallel",
+     "peek": "Finding a direction perpendicular to two non-parallel lines is a frequent requirement.",
+     "level": 30,
+     "level_reason": "Contextual requirement for the operation.",
+     "type": "condition",
+     "source_quote": "finding a direction perpendicular to two non-parallel lines is a frequent requirement",
+     "source_card_id": "wc-math12-tdg-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the geometric condition for the lines"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-037"
+   ],
+   "source_quotes": [
+    "The vector cross product b₁ × b₂ generates a new vector that is orthogonal to both.",
+    "This is only possible if the original lines are not parallel, as the cross product of parallel vectors is the zero vector.",
+    "finding a direction perpendicular to two non-parallel lines is a frequent requirement"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Generates a direction orthogonal to two given lines for distance problems."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-038",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "cos α = a/√(a²+b²+c²)",
+    "level": 30,
+    "why": "Relates the direction ratios of a line to its orientation relative to the X-axis."
+   },
+   "level": 30,
+   "level_reason": "Core concept for defining line orientation in 3D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-038.f1",
+     "text": "Projection onto X: i = (1,0,0)",
+     "peek": "The X-axis direction is represented by the unit vector i = (1, 0, 0).",
+     "level": 25,
+     "level_reason": "Explains how the angle formula is derived via dot product.",
+     "type": "other",
+     "source_quote": "the X-axis direction is represented by the unit vector i = (1, 0, 0).",
+     "source_card_id": "wc-math12-tdg-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the derivation via dot product"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-038.f2",
+     "text": "If a=b=c, α = cos⁻¹(1/√3)",
+     "peek": "If a line is equally inclined to all axes, the angle with each axis is cos⁻¹(1/√3).",
+     "level": 55,
+     "level_reason": "Special case frequently asked in competitive exams.",
+     "type": "value",
+     "source_quote": "If a line is equally inclined to all axes, then a = b = c, and the angle with each axis is cos⁻¹(1/√3)",
+     "source_card_id": "wc-math12-tdg-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a specific useful case"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-038"
+   ],
+   "source_quotes": [
+    "the X-axis direction is represented by the unit vector i = (1, 0, 0).",
+    "If a line is equally inclined to all axes, then a = b = c, and the angle with each axis is cos⁻¹(1/√3)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the direction ratios of a line to its orientation relative to the X-axis."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-039",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "d = 0",
+    "level": 25,
+    "why": "Indicates that two lines share a common point in space."
+   },
+   "level": 25,
+   "level_reason": "Simple but important case of proximity in 3D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-039.f1",
+     "text": "Lines are coplanar",
+     "peek": "If a calculation for SD yields zero, the lines are coplanar and non-parallel.",
+     "level": 45,
+     "level_reason": "Relates zero distance to the coplanarity condition.",
+     "type": "condition",
+     "source_quote": "If a calculation for SD yields zero, it serves as a definitive test that the lines are coplanar and non-parallel.",
+     "source_card_id": "wc-math12-tdg-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric implication of zero distance"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-039.f2",
+     "text": "Shortest segment length: 0",
+     "peek": "At the point of intersection, the connecting segment has a length of zero.",
+     "level": 15,
+     "level_reason": "Intuitive understanding of intersection distance.",
+     "type": "value",
+     "source_quote": "at the point of intersection this segment has a length of zero, the shortest distance (SD) is null.",
+     "source_card_id": "wc-math12-tdg-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the distance is zero"
+     }
+    }
+   ],
+   "lookalike_key": "intersection-skew",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-039"
+   ],
+   "source_quotes": [
+    "If a calculation for SD yields zero, it serves as a definitive test that the lines are coplanar and non-parallel.",
+    "at the point of intersection this segment has a length of zero, the shortest distance (SD) is null."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Indicates that two lines share a common point in space."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-040",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Skew Lines",
+    "level": 40,
+    "why": "Describes lines in 3D that are neither parallel nor ever meet."
+   },
+   "level": 40,
+   "level_reason": "Unique Class 12 concept distinguishing 3D from 2D geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-040.f1",
+     "text": "Non-co­planar: d > 0",
+     "peek": "Skew lines are non-coplanar, meaning no single flat plane can contain both.",
+     "level": 35,
+     "level_reason": "Defining geometric property of skew lines.",
+     "type": "condition",
+     "source_quote": "Such lines are non-coplanar, meaning no single flat plane can contain both.",
+     "source_card_id": "wc-math12-tdg-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the defining geometric properties"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-040.f2",
+     "text": "b₁⃗ ≠ k b₂⃗",
+     "peek": "Skew lines have direction vectors that are not multiples of each other.",
+     "level": 30,
+     "level_reason": "Analytical check for non-parallelism.",
+     "type": "condition",
+     "source_quote": "their direction vectors are not multiples of each other.",
+     "source_card_id": "wc-math12-tdg-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the non-parallel condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-040.f3",
+     "text": "Scalar Triple Product ≠ 0",
+     "peek": "If the scalar triple product (a₂-a₁)·(b₁×b₂) is non-zero, the lines are skew.",
+     "level": 60,
+     "level_reason": "Mathematical test for skewness in 3D.",
+     "type": "consequence",
+     "source_quote": "If two lines are not parallel and the scalar triple product (a₂-a₁)·(b₁×b₂) is non-zero, they are skew.",
+     "source_card_id": "wc-math12-tdg-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the algebraic test for skew lines"
+     }
+    }
+   ],
+   "lookalike_key": "intersection-skew",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-040"
+   ],
+   "source_quotes": [
+    "Such lines are non-coplanar, meaning no single flat plane can contain both.",
+    "their direction vectors are not multiples of each other.",
+    "If two lines are not parallel and the scalar triple product (a₂-a₁)·(b₁×b₂) is non-zero, they are skew."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes lines in 3D that are neither parallel nor ever meet."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-041",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "SD = |(b₁⃗×b₂⃗)·(a₂⃗-a₁⃗)|/|b₁⃗×b₂⃗|",
+    "level": 65,
+    "why": "Calculates the exact minimum distance between any two lines in space."
+   },
+   "level": 65,
+   "level_reason": "Core formula for JEE 3D Geometry problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-041.f1",
+     "text": "Projection of (a₂⃗ − a₁⃗)",
+     "peek": "Calculate the projection of the vector joining two points on the lines onto the common perpendicular.",
+     "level": 55,
+     "level_reason": "Geometric interpretation of the numerator.",
+     "type": "other",
+     "source_quote": "we calculate the projection of the vector joining two points on the lines (a₂ - a₁) onto the common perpendicular.",
+     "source_card_id": "wc-math12-tdg-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-041.f2",
+     "text": "d is always positive",
+     "peek": "Absolute value is used in the numerator to ensure the distance d is positive.",
+     "level": 20,
+     "level_reason": "Scalar property of distance.",
+     "type": "condition",
+     "source_quote": "We use absolute value to ensure d is positive.",
+     "source_card_id": "wc-math12-tdg-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the need for the absolute value"
+     }
+    }
+   ],
+   "lookalike_key": "shortest-distance",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-041"
+   ],
+   "source_quotes": [
+    "we calculate the projection of the vector joining two points on the lines (a₂ - a₁) onto the common perpendicular.",
+    "We use absolute value to ensure d is positive."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the exact minimum distance between any two lines in space."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-042",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Cartesian SD Formula",
+    "level": 75,
+    "why": "Calculates distance directly from Cartesian coordinates and DRs."
+   },
+   "level": 75,
+   "level_reason": "Computationally intensive alternative to vector formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-042.f1",
+     "text": "Numerator: 3x3 Determinant",
+     "peek": "The 3x3 determinant has the first row as (x₂-x₁, y₂-y₁, z₂-z₁) and next rows as direction ratios.",
+     "level": 60,
+     "level_reason": "Mapping Cartesian components to the determinant structure.",
+     "type": "other",
+     "source_quote": "The 3x3 determinant has the first row as (x₂-x₁, y₂-y₁, z₂-z₁) and subsequent rows as the direction ratios of the two lines.",
+     "source_card_id": "wc-math12-tdg-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the structure of the numerator"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-042.f2",
+     "text": "Denom­inator: |b₁⃗ × b₂⃗|",
+     "peek": "The denominator corresponds to the magnitude of the cross product of the direction vectors.",
+     "level": 50,
+     "level_reason": "Geometric meaning of the denominator in Cartesian form.",
+     "type": "symbol",
+     "source_quote": "The denominator corresponds to the magnitude of the cross product of the direction vectors.",
+     "source_card_id": "wc-math12-tdg-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects the denominator to the vector form"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-042.f3",
+     "text": "Det = 0 ⇒ coplanarity",
+     "peek": "The determinant in the numerator checks for coplanarity; if zero, the lines are in one plane.",
+     "level": 70,
+     "level_reason": "Critical diagnostic use of the SD formula.",
+     "type": "consequence",
+     "source_quote": "The determinant in the numerator checks for coplanarity; if it is zero, the lines lie in the same plane.",
+     "source_card_id": "wc-math12-tdg-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of a zero determinant"
+     }
+    }
+   ],
+   "lookalike_key": "shortest-distance",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-042"
+   ],
+   "source_quotes": [
+    "The 3x3 determinant has the first row as (x₂-x₁, y₂-y₁, z₂-z₁) and subsequent rows as the direction ratios of the two lines.",
+    "The denominator corresponds to the magnitude of the cross product of the direction vectors.",
+    "The determinant in the numerator checks for coplanarity; if it is zero, the lines lie in the same plane."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates distance directly from Cartesian coordinates and DRs."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-044",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(a₂⃗-a₁⃗) · (b₁⃗×b₂⃗) = 0",
+    "level": 65,
+    "why": "The standard test for whether two non-parallel lines in space meet."
+   },
+   "level": 65,
+   "level_reason": "Advanced test for intersection of lines in 3D space.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-044.f1",
+     "text": "Scalar Triple Product = 0",
+     "peek": "Two non-parallel lines intersect if and only if their scalar triple product vanishes.",
+     "level": 60,
+     "level_reason": "Connecting intersection to the zero-distance condition.",
+     "type": "condition",
+     "source_quote": "they intersect if and only if the shortest distance between them is zero. From the SD formula, this occurs when the numerator |(a₂ - a₁) · (b₁ × b₂)| vanishes.",
+     "source_card_id": "wc-math12-tdg-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the expression as the scalar triple product"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-044.f2",
+     "text": "Vectors are coplanar",
+     "peek": "Intersection implies the vector joining points and the two direction vectors are coplanar.",
+     "level": 70,
+     "level_reason": "Geometric requirement for lines to meet.",
+     "type": "consequence",
+     "source_quote": "Physically, this means the three vectors (a₂ - a₁), b₁, and b₂ are coplanar",
+     "source_card_id": "wc-math12-tdg-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the zero product"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-044.f3",
+     "text": "Check b₁⃗ × b₂⃗ ≠ 0⃗ first",
+     "peek": "Parallel lines also have a zero triple product, so check for parallelism first.",
+     "level": 80,
+     "level_reason": "Nuance to avoid false positive for intersection.",
+     "type": "condition",
+     "source_quote": "Only checking the determinant and forgetting to check if the lines are parallel first; parallel lines also have a zero triple product.",
+     "source_card_id": "wc-math12-tdg-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a crucial prerequisite check"
+     }
+    }
+   ],
+   "lookalike_key": "intersection-skew",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-044"
+   ],
+   "source_quotes": [
+    "they intersect if and only if the shortest distance between them is zero. From the SD formula, this occurs when the numerator |(a₂ - a₁) · (b₁ × b₂)| vanishes.",
+    "Physically, this means the three vectors (a₂ - a₁), b₁, and b₂ are coplanar",
+    "Only checking the determinant and forgetting to check if the lines are parallel first; parallel lines also have a zero triple product."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The standard test for whether two non-parallel lines in space meet."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-045",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Image of a Point in a Line",
+    "level": 30,
+    "why": "Determines the reflection of a point across a 3D line acting as a mirror."
+   },
+   "level": 30,
+   "level_reason": "Standard 3D geometry problem involving reflections and midpoints.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-045.f1",
+     "text": "F is midpoint of PQ",
+     "peek": "The foot of the perpendicular F is the midpoint of the segment joining point P and its image Q.",
+     "level": 25,
+     "level_reason": "Basic geometric definition of a mirror reflection in 3D.",
+     "type": "condition",
+     "source_quote": "the foot F must be the midpoint of the segment joining P and Q",
+     "source_card_id": "wc-math12-tdg-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the key geometric relationship"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-045.f2",
+     "text": "Midpoint formula: F = (P+Q)/2",
+     "peek": "The coordinates of foot F are calculated as the average of the coordinates of point P and image Q.",
+     "level": 30,
+     "level_reason": "Procedural step to solve for image coordinates.",
+     "type": "consequence",
+     "source_quote": "Use the midpoint formula: F = (P + Q)/2 to solve for the coordinates of Q",
+     "source_card_id": "wc-math12-tdg-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formula to calculate the image"
+     }
+    }
+   ],
+   "lookalike_key": "3d-point-line-rel",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-045"
+   ],
+   "source_quotes": [
+    "the foot F must be the midpoint of the segment joining P and Q",
+    "Use the midpoint formula: F = (P + Q)/2 to solve for the coordinates of Q"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the reflection of a point across a 3D line acting as a mirror."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-046",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "d = |(a⃗ − α⃗) × b⃗|/|b⃗|",
+    "level": 35,
+    "why": "Calculates the shortest perpendicular distance from a point to a 3D line."
+   },
+   "level": 35,
+   "level_reason": "Standard vector formula application for point-line distance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-046.f1",
+     "text": "d = 0 if P lies on the line",
+     "peek": "The distance is zero if and only if the point's position vector satisfies the line equation.",
+     "level": 20,
+     "level_reason": "Basic property of distance in Euclidean space.",
+     "type": "condition",
+     "source_quote": "It is zero if the point lies on the line",
+     "source_card_id": "wc-math12-tdg-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the condition for zero distance"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-046.f2",
+     "text": "d = height of parallel­ogram",
+     "peek": "The cross product magnitude represents area; dividing by base length b gives the perpendicular height.",
+     "level": 45,
+     "level_reason": "Geometric interpretation connecting cross product to height.",
+     "type": "other",
+     "source_quote": "cross product magnitude represents the area of a parallelogram; dividing by the base length b gives the height",
+     "source_card_id": "wc-math12-tdg-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a geometric interpretation of the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-046.f3",
+     "text": "d² = |a−α|² − [(a−α)·b/|b|]²",
+     "peek": "The distance can be calculated using Pythagoras' theorem on the triangle formed by P, a, and the foot.",
+     "level": 55,
+     "level_reason": "Alternative formula derived from Pythagorean theorem.",
+     "type": "other",
+     "source_quote": "Distance = √(|a-α|² - [ (a-α)·b / |b| ]²). This is Pythagoras on the triangle",
+     "source_card_id": "wc-math12-tdg-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an alternative calculation method"
+     }
+    }
+   ],
+   "lookalike_key": "3d-point-line-dist",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-046"
+   ],
+   "source_quotes": [
+    "It is zero if the point lies on the line",
+    "cross product magnitude represents the area of a parallelogram; dividing by the base length b gives the height",
+    "Distance = √(|a-α|² - [ (a-α)·b / |b| ]²). This is Pythagoras on the triangle"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the shortest perpendicular distance from a point to a 3D line."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-049",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "(a⃗₂ − a⃗₁) · (b⃗₁ × b⃗₂) = 0",
+    "level": 40,
+    "why": "The necessary and sufficient condition for two lines to lie in the same plane."
+   },
+   "level": 40,
+   "level_reason": "Key concept for classifying relative positions of lines in 3D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-049.f1",
+     "text": "Scalar triple product is 0",
+     "peek": "Lines are coplanar if the scalar triple product of their displacement and direction vectors is zero.",
+     "level": 30,
+     "level_reason": "Fundamental vector condition for coplanarity.",
+     "type": "condition",
+     "source_quote": "lines are coplanar if the scalar triple product of (a₂ - a₁), b₁, and b₂ is zero",
+     "source_card_id": "wc-math12-tdg-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the condition algebraically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-049.f2",
+     "text": "Case 1: Lines intersect",
+     "peek": "Non-parallel coplanar lines must meet at exactly one point in space.",
+     "level": 35,
+     "level_reason": "Distinguishing between intersecting and parallel coplanar lines.",
+     "type": "condition",
+     "source_quote": "this condition is satisfied in two cases: first, if the lines intersect at exactly one point",
+     "source_card_id": "wc-math12-tdg-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States one of the two coplanar cases"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-049.f3",
+     "text": "Case 2: Lines are parallel",
+     "peek": "Coplanar lines that do not intersect must share the same direction vector.",
+     "level": 35,
+     "level_reason": "Defining parallelism as a subset of coplanarity.",
+     "type": "condition",
+     "source_quote": "second, if the lines are parallel, meaning they never meet but share the same direction",
+     "source_card_id": "wc-math12-tdg-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the second coplanar case"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-049.f4",
+     "text": "Product ≠ 0: Lines are skew",
+     "peek": "If the scalar triple product is non-zero, the lines are non-coplanar and called skew lines.",
+     "level": 40,
+     "level_reason": "Logical consequence for non-coplanar lines.",
+     "type": "consequence",
+     "source_quote": "If this product is non-zero, the lines are non-coplanar and called skew lines",
+     "source_card_id": "wc-math12-tdg-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the non-coplanar case"
+     }
+    }
+   ],
+   "lookalike_key": "3d-line-coplanarity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-049"
+   ],
+   "source_quotes": [
+    "lines are coplanar if the scalar triple product of (a₂ - a₁), b₁, and b₂ is zero",
+    "this condition is satisfied in two cases: first, if the lines intersect at exactly one point",
+    "second, if the lines are parallel, meaning they never meet but share the same direction",
+    "If this product is non-zero, the lines are non-coplanar and called skew lines"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The necessary and sufficient condition for two lines to lie in the same plane."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-050",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "n̂ = (b⃗₁ × b⃗₂)/|b⃗₁ × b⃗₂|",
+    "level": 35,
+    "why": "Finds the unit vector along the unique common perpendicular to two skew lines."
+   },
+   "level": 35,
+   "level_reason": "Standard vector calculation for common perpendiculars in 3D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-050.f1",
+     "text": "n is perpen­dicular to b₁",
+     "peek": "The shortest distance vector is orthogonal to the direction vector of the first line.",
+     "level": 30,
+     "level_reason": "Requirement for a vector to be a common perpendicular.",
+     "type": "condition",
+     "source_quote": "it must be perpendicular to the first line's direction vector b₁",
+     "source_card_id": "wc-math12-tdg-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the orthogonality property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-050.f2",
+     "text": "n is perpen­dicular to b₂",
+     "peek": "The shortest distance vector is orthogonal to the direction vector of the second line.",
+     "level": 30,
+     "level_reason": "Requirement for a vector to be a common perpendicular.",
+     "type": "condition",
+     "source_quote": "perpendicular to the first line's direction vector b₁ and the second line's direction vector b₂",
+     "source_card_id": "wc-math12-tdg-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the second orthogonality property"
+     }
+    }
+   ],
+   "lookalike_key": "3d-skew-sd",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-050"
+   ],
+   "source_quotes": [
+    "it must be perpendicular to the first line's direction vector b₁",
+    "perpendicular to the first line's direction vector b₁ and the second line's direction vector b₂"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Finds the unit vector along the unique common perpendicular to two skew lines."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-051",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Skew Lines Condition",
+    "level": 45,
+    "why": "Determines if two lines are non-coplanar, meaning they never intersect or meet."
+   },
+   "level": 45,
+   "level_reason": "Advanced classification of 3D lines requiring vector algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-051.f1",
+     "text": "(a₂−a₁)·(b₁×b₂) ≠ 0",
+     "peek": "A non-zero scalar triple product proves the lines do not lie in the same plane.",
+     "level": 45,
+     "level_reason": "Analytical condition using scalar triple product.",
+     "type": "condition",
+     "source_quote": "If the scalar triple product (a₂ - a₁) · (b₁ × b₂) is non-zero, it implies the vector connecting the lines has a component along the perpendicular",
+     "source_card_id": "wc-math12-tdg-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the algebraic condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-051.f2",
+     "text": "d is modulus of projection",
+     "peek": "Distance is the absolute magnitude of the projection of (a₂-a₁) onto the common perpendicular.",
+     "level": 50,
+     "level_reason": "Geometric interpretation of the SD formula.",
+     "type": "other",
+     "source_quote": "The distance d is the magnitude of the projection of the vector (a₂ - a₁) onto the direction of the common perpendicular",
+     "source_card_id": "wc-math12-tdg-v3-051",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the distance formula"
+     }
+    }
+   ],
+   "lookalike_key": "3d-line-classification",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-051"
+   ],
+   "source_quotes": [
+    "If the scalar triple product (a₂ - a₁) · (b₁ × b₂) is non-zero, it implies the vector connecting the lines has a component along the perpendicular",
+    "The distance d is the magnitude of the projection of the vector (a₂ - a₁) onto the direction of the common perpendicular"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if two lines are non-coplanar, meaning they never intersect or meet."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-053",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "d = |((a₂₋a₁)·(b₁×b₂))/|b₁×b₂||",
+    "level": 40,
+    "why": "Ensures the shortest distance is always calculated as a positive geometric length."
+   },
+   "level": 40,
+   "level_reason": "Focus on the scalar nature and magnitude of the distance formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-053.f1",
+     "text": "d ≥ 0: physical length",
+     "peek": "Shortest distance must be a non-negative scalar as it represents a geometric magnitude.",
+     "level": 20,
+     "level_reason": "Basic property of geometric distance.",
+     "type": "condition",
+     "source_quote": "Since the shortest distance d represents a physical length, we take the absolute value of the numerator. This ensures d ≥ 0",
+     "source_card_id": "wc-math12-tdg-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the physical meaning of d and the modulus"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-053.f2",
+     "text": "Numerator: Volume of shape",
+     "peek": "The scalar triple product in the numerator represents the volume of a parallelepiped.",
+     "level": 55,
+     "level_reason": "Advanced geometric interpretation of vector formulas.",
+     "type": "other",
+     "source_quote": "The numerator is the volume of a parallelepiped formed by (a₂-a₁), b₁, and b₂",
+     "source_card_id": "wc-math12-tdg-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the numerator"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-053.f3",
+     "text": "d = Volume / Base Area",
+     "peek": "Distance is calculated as the volume of the parallelepiped divided by the area of its base.",
+     "level": 60,
+     "level_reason": "Deep insight into the structure of the SD formula.",
+     "type": "other",
+     "source_quote": "Distance is volume divided by base area",
+     "source_card_id": "wc-math12-tdg-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the structure of the distance formula"
+     }
+    }
+   ],
+   "lookalike_key": "3d-skew-sd",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-053"
+   ],
+   "source_quotes": [
+    "Since the shortest distance d represents a physical length, we take the absolute value of the numerator. This ensures d ≥ 0",
+    "The numerator is the volume of a parallelepiped formed by (a₂-a₁), b₁, and b₂",
+    "Distance is volume divided by base area"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures the shortest distance is always calculated as a positive geometric length."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-055",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Line Symmetric Form",
+    "level": 50,
+    "why": "Standard representation of a line in 3D using a point and direction ratios."
+   },
+   "level": 50,
+   "level_reason": "Crucial skill for JEE: converting between line representations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-055.f1",
+     "text": "b = N₁ × N₂",
+     "peek": "The direction vector of a line formed by two intersecting planes is the cross product of their normals.",
+     "level": 65,
+     "level_reason": "Converting asymmetric (planar intersection) to symmetric form.",
+     "type": "consequence",
+     "source_quote": "if the line is given by two general planes N₁·r = d₁ and N₂·r = d₂, the direction vector b is N₁ × N₂",
+     "source_card_id": "wc-math12-tdg-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the direction vector from two planes"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-055.f2",
+     "text": "Ratios: (a, 1, c)",
+     "peek": "For asymmetric form x=ay+b, z=cy+d, the direction ratios are a, 1, and c.",
+     "level": 45,
+     "level_reason": "Specific parameter mapping for a common asymmetric case.",
+     "type": "value",
+     "source_quote": "the direction ratios are (a, 1, c) and a point on the line is (b, 0, d)",
+     "source_card_id": "wc-math12-tdg-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the ratios for the symmetric form"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-055.f3",
+     "text": "Point: (b, 0, d)",
+     "peek": "A point on the line x=ay+b, z=cy+d can be found by setting the common variable y to zero.",
+     "level": 40,
+     "level_reason": "Finding a specific point from asymmetric equations.",
+     "type": "value",
+     "source_quote": "the direction ratios are (a, 1, c) and a point on the line is (b, 0, d)",
+     "source_card_id": "wc-math12-tdg-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the point used in the symmetric form"
+     }
+    }
+   ],
+   "lookalike_key": "3d-line-rep",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-055"
+   ],
+   "source_quotes": [
+    "if the line is given by two general planes N₁·r = d₁ and N₂·r = d₂, the direction vector b is N₁ × N₂",
+    "the direction ratios are (a, 1, c) and a point on the line is (b, 0, d)",
+    "the direction ratios are (a, 1, c) and a point on the line is (b, 0, d)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard representation of a line in 3D using a point and direction ratios."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-056",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "d = |b⃗ × (a⃗₂ − a⃗₁)|/|b⃗|",
+    "level": 40,
+    "why": "Calculates the constant perpendicular separation between two parallel lines."
+   },
+   "level": 40,
+   "level_reason": "Specific formula for parallel lines, often confused with the skew line formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-056.f1",
+     "text": "Condition: b₁ = k·b₂",
+     "peek": "Two lines are parallel if their direction vectors are multiples of each other.",
+     "level": 25,
+     "level_reason": "Identifying parallelism via direction ratios.",
+     "type": "condition",
+     "source_quote": "In JEE problems, if b₁ = kb₂, we use the parallel distance formula",
+     "source_card_id": "wc-math12-tdg-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the condition to use the parallel lines formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-056.f2",
+     "text": "d is constant everywhere",
+     "peek": "Unlike skew lines, parallel lines are equidistant; the distance is independent of the choice of points.",
+     "level": 35,
+     "level_reason": "Geometric property distinguishing parallel from skew lines.",
+     "type": "other",
+     "source_quote": "Parallel lines maintain a fixed separation distance at every point, making the shortest distance unique",
+     "source_card_id": "wc-math12-tdg-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric property of distance for parallel lines"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math12-tdg-v3-041",
+      "correction": "Distance is constant only for parallel lines; for skew lines, it varies unless at the shortest gap."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-056.f3",
+     "text": "d is uniquely defined",
+     "peek": "There are infinitely many perpendiculars of the same length between parallel lines.",
+     "level": 40,
+     "level_reason": "Conceptual understanding of 'shortest distance' for parallel sets.",
+     "type": "other",
+     "source_quote": "parallel lines are 'equidistant'. The perpendicular dropped from any point P on L₁ to line L₂ will always have the same length d",
+     "source_card_id": "wc-math12-tdg-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the uniqueness of the constant distance"
+     }
+    }
+   ],
+   "lookalike_key": "3d-line-dist-parallel",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-056"
+   ],
+   "source_quotes": [
+    "In JEE problems, if b₁ = kb₂, we use the parallel distance formula",
+    "Parallel lines maintain a fixed separation distance at every point, making the shortest distance unique",
+    "parallel lines are 'equidistant'. The perpendicular dropped from any point P on L₁ to line L₂ will always have the same length d"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the constant perpendicular separation between two parallel lines."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-058",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "[a⃗₂ − a⃗₁, b⃗₁, b⃗₂] = 0",
+    "level": 40,
+    "why": "It is the essential condition for two lines to be coplanar in 3D space."
+   },
+   "level": 40,
+   "level_reason": "Standard 3D geometry topic involving vector products and line relations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-058.f1",
+     "text": "STP = (a⃗₂−a⃗₁) · (b⃗₁×b⃗₂)",
+     "peek": "Mathematical condition is the vanishing of the scalar triple product [a₂ - a₁, b₁, b₂] = 0",
+     "level": 40,
+     "level_reason": "Translating geometric coplanarity into a vector algebra condition.",
+     "type": "symbol",
+     "source_quote": "The mathematical condition for this is the vanishing of the scalar triple product [a₂ - a₁, b₁, b₂] = 0.",
+     "source_card_id": "wc-math12-tdg-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formula for the scalar triple product"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-058.f2",
+     "text": "Normal vector: b⃗₁ × b⃗₂",
+     "peek": "The resulting plane's normal is given by the cross product of the direction vectors",
+     "level": 45,
+     "level_reason": "Identifying the orientation of the plane containing the lines.",
+     "type": "product",
+     "source_quote": "The resulting plane's normal is given by b₁ × b₂.",
+     "source_card_id": "wc-math12-tdg-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the normal vector of the plane containing them"
+     }
+    }
+   ],
+   "lookalike_key": "line-coplanarity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-058"
+   ],
+   "source_quotes": [
+    "The mathematical condition for this is the vanishing of the scalar triple product [a₂ - a₁, b₁, b₂] = 0.",
+    "The resulting plane's normal is given by b₁ × b₂."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It is the essential condition for two lines to be coplanar in 3D space."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-059",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "0 ≤ λ ≤ 1",
+    "level": 55,
+    "why": "Defines the boundary for a point to lie within a line segment AB."
+   },
+   "level": 55,
+   "level_reason": "Requires logic beyond simple point-line distance formulas.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-059.f1",
+     "text": "r⃗ = a⃗ + λ(b⃗ − a⃗)",
+     "peek": "Parametric form of a segment r = a + λ(b-a) for 0 ≤ λ ≤ 1",
+     "level": 35,
+     "level_reason": "Standard parametric representation of a finite line segment.",
+     "type": "symbol",
+     "source_quote": "if the segment is r = a + λ(b-a) for 0 ≤ λ ≤ 1, check the value of λ",
+     "source_card_id": "wc-math12-tdg-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the parametric equation of the segment"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-059.f2",
+     "text": "If λ < 0: Use point A",
+     "peek": "If the foot lies outside where λ < 0, the shortest distance is to endpoint A",
+     "level": 55,
+     "level_reason": "Handling boundary cases for distance to a segment.",
+     "type": "condition",
+     "source_quote": "If λ < 0, use A; if λ > 1, use B.",
+     "source_card_id": "wc-math12-tdg-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the boundary condition rule for distance"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-059"
+   ],
+   "source_quotes": [
+    "if the segment is r = a + λ(b-a) for 0 ≤ λ ≤ 1, check the value of λ",
+    "If λ < 0, use A; if λ > 1, use B."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the boundary for a point to lie within a line segment AB."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-061",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "r⃗refl = a⃗' + λ b⃗'",
+    "level": 50,
+    "why": "Standard form for a reflected line by mirroring its origin and direction."
+   },
+   "level": 50,
+   "level_reason": "Involves multiple steps: reflecting points and direction vectors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-061.f1",
+     "text": "a⃗': reflection of a⃗",
+     "peek": "Find the reflection of point a and let it be a'",
+     "level": 30,
+     "level_reason": "Basics of point reflection in a plane.",
+     "type": "other",
+     "source_quote": "1) Find the reflection of point a (let it be a').",
+     "source_card_id": "wc-math12-tdg-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the reflected point"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-061.f2",
+     "text": "b⃗': reflect (a+b) − a'",
+     "peek": "Find reflected direction b' by reflecting point (a+b) and subtracting a'",
+     "level": 60,
+     "level_reason": "Intermediate vector subtraction method for direction reflection.",
+     "type": "other",
+     "source_quote": "Find the reflection of the direction vector b (let it be b') by reflecting a point like (a+b) and subtracting a'.",
+     "source_card_id": "wc-math12-tdg-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to find the reflected direction vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-061.f3",
+     "text": "b⃗' = b⃗: if line || plane",
+     "peek": "If the line is parallel to the mirror, the direction vector b remains unchanged",
+     "level": 45,
+     "level_reason": "Special case for parallel line reflection.",
+     "type": "condition",
+     "source_quote": "If the line is parallel to the mirror, only the point a reflects; the direction vector b remains unchanged.",
+     "source_card_id": "wc-math12-tdg-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the special case for a line parallel to plane"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-061"
+   ],
+   "source_quotes": [
+    "1) Find the reflection of point a (let it be a').",
+    "Find the reflection of the direction vector b (let it be b') by reflecting a point like (a+b) and subtracting a'.",
+    "If the line is parallel to the mirror, only the point a reflects; the direction vector b remains unchanged."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard form for a reflected line by mirroring its origin and direction."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-062",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "b⃗ · n⃗ = 0",
+    "level": 30,
+    "why": "The dot product condition for a line to be parallel to a plane."
+   },
+   "level": 30,
+   "level_reason": "Essential prerequisite for 3D geometry problems involving lines and planes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-062.f1",
+     "text": "b⃗ ⊥ n⃗",
+     "peek": "Direction vector b must be perpendicular to the normal vector n",
+     "level": 25,
+     "level_reason": "Fundamental geometric relationship between line and plane vectors.",
+     "type": "condition",
+     "source_quote": "the direction vector of the line, b, must be perpendicular to the normal vector of the plane, n.",
+     "source_card_id": "wc-math12-tdg-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the dot product being 0"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-062.f2",
+     "text": "Lies in plane: a⃗ · n⃗ = d",
+     "peek": "If b·n=0 and point a satisfies a·n=d, the line lies on the plane",
+     "level": 40,
+     "level_reason": "Distinguishing parallel lines from coincident lines.",
+     "type": "condition",
+     "source_quote": "If, additionally, the point a on the line satisfies the plane equation (a·n = d), the line lies on the plane.",
+     "source_card_id": "wc-math12-tdg-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the condition for the line to lie in the plane"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-062"
+   ],
+   "source_quotes": [
+    "the direction vector of the line, b, must be perpendicular to the normal vector of the plane, n.",
+    "If, additionally, the point a on the line satisfies the plane equation (a·n = d), the line lies on the plane."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The dot product condition for a line to be parallel to a plane."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-064",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "d = √(x² + y²)",
+    "level": 35,
+    "why": "Calculates distance of a line parallel to the Z-axis from the Z-axis itself."
+   },
+   "level": 35,
+   "level_reason": "Specific geometric application of the distance formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-064.f1",
+     "text": "Z-axis: x = 0, y = 0",
+     "peek": "The z-axis is defined by the equations x = 0 and y = 0",
+     "level": 15,
+     "level_reason": "Fundamental coordinate axis definition.",
+     "type": "symbol",
+     "source_quote": "The z-axis is defined by the equations x = 0 and y = 0.",
+     "source_card_id": "wc-math12-tdg-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the Z-axis mathematically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-064.f2",
+     "text": "d: 2D distance in xy-plane",
+     "peek": "Shortest distance between line (x=a, y=b) and z-axis is the horizontal distance",
+     "level": 40,
+     "level_reason": "Applying 2D distance logic to 3D geometry for specific cases.",
+     "type": "value",
+     "source_quote": "The shortest distance between a line parallel to the z-axis (x=a, y=b) and the z-axis itself is the horizontal distance in the xy-plane.",
+     "source_card_id": "wc-math12-tdg-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to calculate the distance"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-064"
+   ],
+   "source_quotes": [
+    "The z-axis is defined by the equations x = 0 and y = 0.",
+    "The shortest distance between a line parallel to the z-axis (x=a, y=b) and the z-axis itself is the horizontal distance in the xy-plane."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates distance of a line parallel to the Z-axis from the Z-axis itself."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-065",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "d = |b⃗ × (a⃗₂ − a⃗₁)|/|b⃗|",
+    "level": 40,
+    "why": "Computes the constant perpendicular distance between two parallel lines in space."
+   },
+   "level": 40,
+   "level_reason": "Standard formula for parallel lines, requiring cross product knowledge.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-065.f1",
+     "text": "Direction: same b⃗",
+     "peek": "Parallel lines share the same direction vector b",
+     "level": 20,
+     "level_reason": "Defining characteristic of parallel lines in vector form.",
+     "type": "symbol",
+     "source_quote": "Since they have the same direction, their vector equations share the same direction vector b.",
+     "source_card_id": "wc-math12-tdg-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States that parallel lines share a direction vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-065.f2",
+     "text": "d: projection of ST ⊥ b⃗",
+     "peek": "Distance is the projection of vector ST in the direction perpendicular to b",
+     "level": 45,
+     "level_reason": "Geometric interpretation of the parallel distance formula.",
+     "type": "consequence",
+     "source_quote": "The distance is the projection of the vector ST in the direction perpendicular to b.",
+     "source_card_id": "wc-math12-tdg-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains distance as a projection"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-065.f3",
+     "text": "Skew formula: undefined",
+     "peek": "Using skew lines formula for parallel lines makes denominator zero",
+     "level": 55,
+     "level_reason": "Critical trap: identifying why the skew formula fails for parallel lines.",
+     "type": "other",
+     "source_quote": "Using the skew lines formula for parallel lines; the denominator |b1 × b2| will become zero, leading to an undefined result.",
+     "source_card_id": "wc-math12-tdg-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Warns against using the skew formula"
+     }
+    }
+   ],
+   "lookalike_key": "shortest-distance",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-065"
+   ],
+   "source_quotes": [
+    "Since they have the same direction, their vector equations share the same direction vector b.",
+    "The distance is the projection of the vector ST in the direction perpendicular to b.",
+    "Using the skew lines formula for parallel lines; the denominator |b1 × b2| will become zero, leading to an undefined result."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Computes the constant perpendicular distance between two parallel lines in space."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-069",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "d = |ST⃗| sin θ",
+    "level": 40,
+    "why": "Uses trigonometry and cross-products to find distance between parallel lines."
+   },
+   "level": 40,
+   "level_reason": "Derivational concept for the parallel distance formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-069.f1",
+     "text": "Distance is constant",
+     "peek": "When dealing with parallel lines, the distance between them is constant",
+     "level": 15,
+     "level_reason": "Fundamental property of parallel lines.",
+     "type": "condition",
+     "source_quote": "When dealing with parallel lines, the distance between them is constant.",
+     "source_card_id": "wc-math12-tdg-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a key property of parallel lines"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-069.f2",
+     "text": "TP ⊥ l₁",
+     "peek": "P is the foot of the perpendicular dropped from point T to line l1",
+     "level": 30,
+     "level_reason": "Defining the foot of the perpendicular for distance.",
+     "type": "site",
+     "source_quote": "We then find the point P on line l1 such that the segment TP is perpendicular to l1.",
+     "source_card_id": "wc-math12-tdg-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines point P geometrically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-069.f3",
+     "text": "Cross product: gives sin θ",
+     "peek": "Relationship between ST and direction b leads to cross product formula",
+     "level": 40,
+     "level_reason": "Connecting trigonometry to vector cross products.",
+     "type": "cause",
+     "source_quote": "if θ is the angle between the vector ST and the direction vector b of the lines, then d = |TP| = |ST| sin θ.",
+     "source_card_id": "wc-math12-tdg-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates the angle to the cross product conceptually"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-069"
+   ],
+   "source_quotes": [
+    "When dealing with parallel lines, the distance between them is constant.",
+    "We then find the point P on line l1 such that the segment TP is perpendicular to l1.",
+    "if θ is the angle between the vector ST and the direction vector b of the lines, then d = |TP| = |ST| sin θ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Uses trigonometry and cross-products to find distance between parallel lines."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-071",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "ST⃗ = a⃗₂ − a⃗₁",
+    "level": 30,
+    "why": "A connecting vector between any two points on two separate lines."
+   },
+   "level": 30,
+   "level_reason": "Fundamental component for all 3D line-distance calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-071.f1",
+     "text": "Bridge: uses position vectors",
+     "peek": "The vector ST = a2 - a1 is the simplest bridge between lines",
+     "level": 20,
+     "level_reason": "Identifying the components of a connecting vector.",
+     "type": "symbol",
+     "source_quote": "The vector ST = a2 - a1 is the simplest such bridge.",
+     "source_card_id": "wc-math12-tdg-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the vector ST is formed"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-071.f2",
+     "text": "Projection is unique d",
+     "peek": "Projection of any connecting vector onto the perpendicular yields unique distance d",
+     "level": 50,
+     "level_reason": "Explaining why the choice of points a1, a2 doesn't change d.",
+     "type": "consequence",
+     "source_quote": "the projection of any such vector onto the common perpendicular will always yield the same unique shortest distance d.",
+     "source_card_id": "wc-math12-tdg-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains that any bridge yields the same distance"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-071"
+   ],
+   "source_quotes": [
+    "The vector ST = a2 - a1 is the simplest such bridge.",
+    "the projection of any such vector onto the common perpendicular will always yield the same unique shortest distance d."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A connecting vector between any two points on two separate lines."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-072",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "l = (x₂−x₁)/(PQ)",
+    "level": 25,
+    "why": "Definition of direction cosines for a line segment joining two points."
+   },
+   "level": 25,
+   "level_reason": "Core introductory concept in 3D geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-072.f1",
+     "text": "DRs: (Δx, Δy, Δz)",
+     "peek": "Vector PQ has components (x2-x1, y2-y1, z2-z1) which are direction ratios",
+     "level": 20,
+     "level_reason": "Basic definition of direction ratios from points.",
+     "type": "symbol",
+     "source_quote": "These components are the direction ratios of the line.",
+     "source_card_id": "wc-math12-tdg-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the direction ratios from two points"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-072.f2",
+     "text": "Normalizer: length PQ",
+     "peek": "Dividing each ratio by the length gives direction cosines",
+     "level": 25,
+     "level_reason": "Standard procedure to convert DRs to DCs.",
+     "type": "other",
+     "source_quote": "Dividing each ratio by this length gives the direction cosines l = (x₂-x₁)/PQ, m = (y₂-y₁)/PQ, and n = (z₂-z₁)/PQ.",
+     "source_card_id": "wc-math12-tdg-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the normalization to find cosines"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-072.f3",
+     "text": "l² + m² + n² = 1",
+     "peek": "The sum of the squares of these cosines is always exactly one",
+     "level": 30,
+     "level_reason": "Fundamental identity of direction cosines.",
+     "type": "value",
+     "source_quote": "The sum of the squares of these cosines is always exactly one.",
+     "source_card_id": "wc-math12-tdg-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the fundamental identity for direction cosines"
+     }
+    }
+   ],
+   "lookalike_key": "dr-dc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-072"
+   ],
+   "source_quotes": [
+    "These components are the direction ratios of the line.",
+    "Dividing each ratio by this length gives the direction cosines l = (x₂-x₁)/PQ, m = (y₂-y₁)/PQ, and n = (z₂-z₁)/PQ.",
+    "The sum of the squares of these cosines is always exactly one."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Definition of direction cosines for a line segment joining two points."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-073",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "l = a/√(a²+b²+c²)",
+    "level": 30,
+    "why": "Normalizing direction ratios (a,b,c) to obtain direction cosines (l,m,n)."
+   },
+   "level": 30,
+   "level_reason": "Basic conversion required for angle calculations between lines.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-073.f1",
+     "text": "Ratios are proportional",
+     "peek": "Direction ratios (a, b, c) are any three numbers proportional to cosines",
+     "level": 15,
+     "level_reason": "Defining the relationship between DRs and DCs.",
+     "type": "condition",
+     "source_quote": "Direction ratios (a, b, c) are any three numbers proportional to the direction cosines (l, m, n).",
+     "source_card_id": "wc-math12-tdg-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines direction ratios in relation to cosines"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-073.f2",
+     "text": "Constant k = 1/√(Σa²)",
+     "peek": "Find exact cosines from ratios using proportionality constant k",
+     "level": 35,
+     "level_reason": "Mathematical derivation of the normalization factor.",
+     "type": "value",
+     "source_quote": "we can find the exact cosines from ratios by calculating the proportionality constant k = 1/√(a² + b² + c²).",
+     "source_card_id": "wc-math12-tdg-v3-073",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the proportionality constant"
+     }
+    }
+   ],
+   "lookalike_key": "dr-dc",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-073"
+   ],
+   "source_quotes": [
+    "Direction ratios (a, b, c) are any three numbers proportional to the direction cosines (l, m, n).",
+    "we can find the exact cosines from ratios by calculating the proportionality constant k = 1/√(a² + b² + c²)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Normalizing direction ratios (a,b,c) to obtain direction cosines (l,m,n)."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-074",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Direction Ratios",
+    "level": 20,
+    "why": "They define the orientation of a line in 3D space without needing normalization."
+   },
+   "level": 20,
+   "level_reason": "Introductory 3D geometry concept defining line orientation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-074.f1",
+     "text": "Line via origin: DRs are (x,y,z)",
+     "peek": "For lines through the origin, direction ratios are the coordinates of any point on the line",
+     "level": 15,
+     "level_reason": "Fundamental definition of direction ratios in 3D geometry.",
+     "type": "other",
+     "source_quote": "For lines through the origin, direction ratios are the coordinates of any point on the line.",
+     "source_card_id": "wc-math12-tdg-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the rule for finding DRs via the origin"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-074.f2",
+     "text": "Proportional to cos α, β, γ",
+     "peek": "Direction ratios are proportional to the direction cosines",
+     "level": 25,
+     "level_reason": "Explains the relationship between ratios and normalized cosines.",
+     "type": "consequence",
+     "source_quote": "Direction ratios are proportional to the direction cosines.",
+     "source_card_id": "wc-math12-tdg-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates DRs to direction cosines"
+     }
+    }
+   ],
+   "lookalike_key": "dir-components",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-074"
+   ],
+   "source_quotes": [
+    "For lines through the origin, direction ratios are the coordinates of any point on the line.",
+    "Direction ratios are proportional to the direction cosines."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "They define the orientation of a line in 3D space without needing normalization."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-076",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sinθ formula",
+    "level": 50,
+    "why": "Useful for measuring perpendicularity and checking if lines are parallel."
+   },
+   "level": 50,
+   "level_reason": "More complex formula involving determinants and cross-product logic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-076.f1",
+     "text": "Numerator: cross product mag",
+     "peek": "The numerator represents the magnitude of the cross product of the two direction vectors",
+     "level": 45,
+     "level_reason": "Relates the sine formula to the magnitude of the vector cross product.",
+     "type": "symbol",
+     "source_quote": "The numerator represents the magnitude of the cross product of the two direction vectors.",
+     "source_card_id": "wc-math12-tdg-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the numerator of the sine formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-076.f2",
+     "text": "sinθ = 0 for parallel lines",
+     "peek": "This formula is particularly useful when checking for parallelism, as sinθ becomes zero",
+     "level": 35,
+     "level_reason": "Specific condition for parallel lines using the sine measure.",
+     "type": "condition",
+     "source_quote": "This formula is particularly useful when checking for parallelism, as sinθ becomes zero when lines are parallel.",
+     "source_card_id": "wc-math12-tdg-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the condition for parallel lines using sine"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-076.f3",
+     "text": "Derived from 1 − cos²θ",
+     "peek": "It is derived from the identity sin²θ = 1 - cos²θ",
+     "level": 40,
+     "level_reason": "Shows the trigonometric origin of the coordinate-based sine formula.",
+     "type": "other",
+     "source_quote": "It is derived from the identity sin²θ = 1 - cos²θ.",
+     "source_card_id": "wc-math12-tdg-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the origin of the formula"
+     }
+    }
+   ],
+   "lookalike_key": "line-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-076"
+   ],
+   "source_quotes": [
+    "The numerator represents the magnitude of the cross product of the two direction vectors.",
+    "This formula is particularly useful when checking for parallelism, as sinθ becomes zero when lines are parallel.",
+    "It is derived from the identity sin²θ = 1 - cos²θ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Useful for measuring perpendicularity and checking if lines are parallel."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-077",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Angle between Lines",
+    "level": 45,
+    "why": "Defines how to find the tilt between lines that may not even intersect."
+   },
+   "level": 45,
+   "level_reason": "Covers the geometric conceptualization of angles for skew lines.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-077.f1",
+     "text": "θ is the acute angle",
+     "peek": "The angle θ between L₁ and L₂ is defined as the acute angle between L'₁ and L'₂",
+     "level": 20,
+     "level_reason": "Standard convention for the angle between two lines.",
+     "type": "condition",
+     "source_quote": "The angle θ between L₁ and L₂ is defined as the acute angle between L'₁ and L'₂.",
+     "source_card_id": "wc-math12-tdg-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the specific angle chosen"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-077.f2",
+     "text": "Intersection not required",
+     "peek": "For skew lines, no such point exists; attempt to find the angle between parallel vectors instead",
+     "level": 55,
+     "level_reason": "Important realization that angle exists even for non-intersecting lines.",
+     "type": "condition",
+     "source_quote": "Attempting to find an intersection point before finding the angle; for skew lines, no such point exists.",
+     "source_card_id": "wc-math12-tdg-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that skew lines also have an angle between them"
+     }
+    }
+   ],
+   "lookalike_key": "line-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-077"
+   ],
+   "source_quotes": [
+    "The angle θ between L₁ and L₂ is defined as the acute angle between L'₁ and L'₂.",
+    "Attempting to find an intersection point before finding the angle; for skew lines, no such point exists."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how to find the tilt between lines that may not even intersect."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-078",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "cosθ = |l₁l₂ + m₁m₂ + n₁n₂|",
+    "level": 35,
+    "why": "Highly efficient angle formula when direction cosines are already known."
+   },
+   "level": 35,
+   "level_reason": "Simplification of the general angle formula using normalized cosines.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-078.f1",
+     "text": "Requires l² + m² + n² = 1",
+     "peek": "Direction cosines (l, m, n) are a special set of direction ratios where l² + m² + n² = 1",
+     "level": 25,
+     "level_reason": "Normalization condition required to use this simplified formula.",
+     "type": "condition",
+     "source_quote": "Direction cosines (l, m, n) are a special set of direction ratios where l² + m² + n² = 1.",
+     "source_card_id": "wc-math12-tdg-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the condition required for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-078.f2",
+     "text": "Absolute value ensures 0−90°",
+     "peek": "We take the absolute value to ensure the resulting angle θ is acute (0 ≤ θ ≤ 90°)",
+     "level": 20,
+     "level_reason": "Explains the use of modulus for the acute angle convention.",
+     "type": "condition",
+     "source_quote": "We take the absolute value |l₁l₂ + m₁m₂ + n₁n₂| to ensure the resulting angle θ is acute",
+     "source_card_id": "wc-math12-tdg-v3-078",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the use of the absolute value"
+     }
+    }
+   ],
+   "lookalike_key": "line-angle",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-078"
+   ],
+   "source_quotes": [
+    "Direction cosines (l, m, n) are a special set of direction ratios where l² + m² + n² = 1.",
+    "We take the absolute value |l₁l₂ + m₁m₂ + n₁n₂| to ensure the resulting angle θ is acute"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Highly efficient angle formula when direction cosines are already known."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-080",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r⃗ = a⃗ + λ(b⃗ − a⃗)",
+    "level": 40,
+    "why": "The unique vector equation for a line passing through two specific points."
+   },
+   "level": 40,
+   "level_reason": "Derivation of the two-point form of a 3D line.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-080.f1",
+     "text": "b − a gives the direction",
+     "peek": "If the points are A with vector a and B with vector b, the vector (b - a) provides the fixed direction",
+     "level": 35,
+     "level_reason": "Core requirement for finding the direction vector from two points.",
+     "type": "symbol",
+     "source_quote": "If the points are A with position vector a and B with position vector b, the vector (b - a) provides the fixed direction.",
+     "source_card_id": "wc-math12-tdg-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of b - a"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-080.f2",
+     "text": "AP is collinear with AB",
+     "peek": "Any arbitrary point P on the line must satisfy the condition that the vector AP is collinear with AB",
+     "level": 50,
+     "level_reason": "The geometric constraint that defines the line algebraically.",
+     "type": "condition",
+     "source_quote": "Any arbitrary point P on the line must satisfy the condition that the vector AP is collinear with AB.",
+     "source_card_id": "wc-math12-tdg-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the underlying geometric collinearity condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-080.f3",
+     "text": "2 points fix 3D orientation",
+     "peek": "Once a second distinct point is fixed, only one straight path can join them",
+     "level": 15,
+     "level_reason": "Fundamental principle of Euclidean geometry in 3D.",
+     "type": "other",
+     "source_quote": "Once a second distinct point is fixed, only one straight path can join them and extend infinitely.",
+     "source_card_id": "wc-math12-tdg-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the sufficiency of two points"
+     }
+    }
+   ],
+   "lookalike_key": "line-eqn",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-080"
+   ],
+   "source_quotes": [
+    "If the points are A with position vector a and B with position vector b, the vector (b - a) provides the fixed direction.",
+    "Any arbitrary point P on the line must satisfy the condition that the vector AP is collinear with AB.",
+    "Once a second distinct point is fixed, only one straight path can join them and extend infinitely."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The unique vector equation for a line passing through two specific points."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-081",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r⃗ = a⃗ + λb⃗",
+    "level": 25,
+    "why": "The standard vector equation defining a line through point 'a' parallel to 'b'."
+   },
+   "level": 25,
+   "level_reason": "Core standard form for representing lines in vector geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-081.f1",
+     "text": "|b| is usually not 1",
+     "peek": "The vector b represents the direction and its magnitude |b| is generally not equal to unity",
+     "level": 45,
+     "level_reason": "Dispels the common misconception that 'b' must be a unit vector.",
+     "type": "condition",
+     "source_quote": "the vector b represents the direction and its magnitude |b| is generally not equal to unity.",
+     "source_card_id": "wc-math12-tdg-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that direction vector need not be a unit vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-081.f2",
+     "text": "λ scales to any point P",
+     "peek": "The scalar λ scales the vector 'b' to reach any point 'P' on the line",
+     "level": 30,
+     "level_reason": "Explains how the parameter λ generates the entire line.",
+     "type": "other",
+     "source_quote": "The scalar λ scales the vector 'b' to reach any point 'P' on the line.",
+     "source_card_id": "wc-math12-tdg-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the role of the parameter lambda"
+     }
+    }
+   ],
+   "lookalike_key": "line-eqn",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-081"
+   ],
+   "source_quotes": [
+    "the vector b represents the direction and its magnitude |b| is generally not equal to unity.",
+    "The scalar λ scales the vector 'b' to reach any point 'P' on the line."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The standard vector equation defining a line through point 'a' parallel to 'b'."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-085",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "cosγ = (z₂ − z₁)/(PQ)",
+    "level": 45,
+    "why": "Determines the direction cosine with the z-axis using point projections."
+   },
+   "level": 45,
+   "level_reason": "Geometric derivation of direction cosines from segments.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-085.f1",
+     "text": "γ is angle with z-axis",
+     "peek": "The angle γ that PQ makes with the z-axis (or a line parallel to it) satisfies cos γ = (z₂ - z₁) / PQ",
+     "level": 35,
+     "level_reason": "Defines the specific angle being calculated.",
+     "type": "symbol",
+     "source_quote": "The angle γ that PQ makes with the z-axis (or a line parallel to it) satisfies cos γ = (z₂ - z₁) / PQ.",
+     "source_card_id": "wc-math12-tdg-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the specific angle variable"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-085.f2",
+     "text": "Uses vertical change z₂ − z₁",
+     "peek": "the length QN represents the vertical change (z₂ - z₁), and PQ is the hypotenuse",
+     "level": 40,
+     "level_reason": "Explains the geometric component used in the ratio.",
+     "type": "other",
+     "source_quote": "the length QN represents the vertical change (z₂ - z₁), and PQ is the hypotenuse.",
+     "source_card_id": "wc-math12-tdg-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the numerator component geometrically"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-085.f3",
+     "text": "cosγ = 1: parallel to z",
+     "peek": "The vertical change is 6 - 3 = 3. Thus, cos γ = 3/3 = 1. This means the line is parallel to the z-axis",
+     "level": 45,
+     "level_reason": "Demonstrates a special case of the formula.",
+     "type": "example",
+     "source_quote": "Thus, cos γ = 3/3 = 1. This means the line is parallel to the z-axis.",
+     "source_card_id": "wc-math12-tdg-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a useful specific case"
+     }
+    }
+   ],
+   "lookalike_key": "dir-components",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-085"
+   ],
+   "source_quotes": [
+    "The angle γ that PQ makes with the z-axis (or a line parallel to it) satisfies cos γ = (z₂ - z₁) / PQ.",
+    "the length QN represents the vertical change (z₂ - z₁), and PQ is the hypotenuse.",
+    "Thus, cos γ = 3/3 = 1. This means the line is parallel to the z-axis."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the direction cosine with the z-axis using point projections."
+  },
+  {
+   "set_id": "mf-wc-math12-tdg-v3-093",
+   "chapter_id": "jee-math-12-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "PQ⃗ = d n̂",
+    "level": 50,
+    "why": "Defines the shortest distance between lines as a vector to find specific points P and Q."
+   },
+   "level": 50,
+   "level_reason": "Extends scalar distance to vector analysis in coordinate geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-093.f1",
+     "text": "n̂ is unique for skew lines",
+     "peek": "The direction of the shortest distance vector is unique as it is perpendicular to both lines.",
+     "level": 50,
+     "level_reason": "Advanced conceptual fact about uniqueness in 3D geometry.",
+     "type": "condition",
+     "source_quote": "The direction of this vector, denoted by the unit vector n-hat, is unique",
+     "source_card_id": "wc-math12-tdg-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a property of the normal vector"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-tdg-v3-093.f2",
+     "text": "Fails if b₁, b₂ are collinear",
+     "peek": "The definition of n-hat fails if the line direction vectors b₁ and b₂ are parallel.",
+     "level": 60,
+     "level_reason": "Identifies the critical constraint for vector formulation.",
+     "type": "condition",
+     "source_quote": "This definition fails only if b₁ and b₂ are collinear (parallel lines).",
+     "source_card_id": "wc-math12-tdg-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the failure condition for the cross product"
+     }
+    }
+   ],
+   "lookalike_key": "3d-line-distance",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-tdg-v3-093"
+   ],
+   "source_quotes": [
+    "The direction of this vector, denoted by the unit vector n-hat, is unique",
+    "This definition fails only if b₁ and b₂ are collinear (parallel lines)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the shortest distance between lines as a vector to find specific points P and Q."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-math12-tdg-v3-047",
+   "title": "Step 1 for SD: Identifying Vector Components",
+   "reason": "procedure_only"
+  },
+  {
+   "card": "wc-math12-tdg-v3-070",
+   "title": "Example 9: Calculating Skew Distance",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-tdg-v3-096",
+   "title": "Angle Calculation: Example 8 Result cos⁻¹(8√3 / 15)",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-tdg-v3-028",
+   "title": "Two-point Cartesian form of a line",
+   "reason": "near_duplicate",
+   "of": "wc-math12-tdg-v3-025"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math12-tdg-v3-001",
+  "wc-math12-tdg-v3-002",
+  "wc-math12-tdg-v3-003",
+  "wc-math12-tdg-v3-004",
+  "wc-math12-tdg-v3-005",
+  "wc-math12-tdg-v3-006",
+  "wc-math12-tdg-v3-007",
+  "wc-math12-tdg-v3-008",
+  "wc-math12-tdg-v3-009",
+  "wc-math12-tdg-v3-011",
+  "wc-math12-tdg-v3-012",
+  "wc-math12-tdg-v3-013",
+  "wc-math12-tdg-v3-015",
+  "wc-math12-tdg-v3-016",
+  "wc-math12-tdg-v3-017",
+  "wc-math12-tdg-v3-018",
+  "wc-math12-tdg-v3-019",
+  "wc-math12-tdg-v3-020",
+  "wc-math12-tdg-v3-021",
+  "wc-math12-tdg-v3-023",
+  "wc-math12-tdg-v3-024",
+  "wc-math12-tdg-v3-025",
+  "wc-math12-tdg-v3-027",
+  "wc-math12-tdg-v3-029",
+  "wc-math12-tdg-v3-030",
+  "wc-math12-tdg-v3-031",
+  "wc-math12-tdg-v3-032",
+  "wc-math12-tdg-v3-033",
+  "wc-math12-tdg-v3-034",
+  "wc-math12-tdg-v3-035",
+  "wc-math12-tdg-v3-037",
+  "wc-math12-tdg-v3-038",
+  "wc-math12-tdg-v3-039",
+  "wc-math12-tdg-v3-040",
+  "wc-math12-tdg-v3-041",
+  "wc-math12-tdg-v3-042",
+  "wc-math12-tdg-v3-044",
+  "wc-math12-tdg-v3-045",
+  "wc-math12-tdg-v3-046",
+  "wc-math12-tdg-v3-048",
+  "wc-math12-tdg-v3-049",
+  "wc-math12-tdg-v3-050",
+  "wc-math12-tdg-v3-051",
+  "wc-math12-tdg-v3-052",
+  "wc-math12-tdg-v3-053",
+  "wc-math12-tdg-v3-054",
+  "wc-math12-tdg-v3-055",
+  "wc-math12-tdg-v3-056",
+  "wc-math12-tdg-v3-057",
+  "wc-math12-tdg-v3-058",
+  "wc-math12-tdg-v3-059",
+  "wc-math12-tdg-v3-061",
+  "wc-math12-tdg-v3-062",
+  "wc-math12-tdg-v3-063",
+  "wc-math12-tdg-v3-064",
+  "wc-math12-tdg-v3-065",
+  "wc-math12-tdg-v3-068",
+  "wc-math12-tdg-v3-069",
+  "wc-math12-tdg-v3-071",
+  "wc-math12-tdg-v3-072",
+  "wc-math12-tdg-v3-073",
+  "wc-math12-tdg-v3-074",
+  "wc-math12-tdg-v3-075",
+  "wc-math12-tdg-v3-076",
+  "wc-math12-tdg-v3-077",
+  "wc-math12-tdg-v3-078",
+  "wc-math12-tdg-v3-079",
+  "wc-math12-tdg-v3-080",
+  "wc-math12-tdg-v3-081",
+  "wc-math12-tdg-v3-083",
+  "wc-math12-tdg-v3-084",
+  "wc-math12-tdg-v3-085",
+  "wc-math12-tdg-v3-088",
+  "wc-math12-tdg-v3-089",
+  "wc-math12-tdg-v3-093",
+  "wc-math12-tdg-v3-095"
+ ],
+ "import": {
+  "batch_id": "b-0ac8666f2083",
+  "at": "2026-12-22T04:06:58.648730+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 49,
+  "imported": 46,
+  "rejected": [
+   {
+    "set_id": "mf-wc-math12-tdg-v3-065",
+    "chapter_id": "jee-math-12-three-dimensional-geometry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-tdg-v3-056"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math12-tdg-v3-080",
+    "chapter_id": "jee-math-12-three-dimensional-geometry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-tdg-v3-027"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math12-tdg-v3-081",
+    "chapter_id": "jee-math-12-three-dimensional-geometry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-tdg-v3-023"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-12-three-dimensional-geometry",
+    "set_count": 46,
+    "content_ceiling": 70,
+    "content_hash": "sha256:d77e532614e127f907626de0e9b0eea18fe83206aa2c25173d957661b77f1434"
+   }
+  ],
+  "status": "ok",
+  "retired_stale": 0
+ }
+}

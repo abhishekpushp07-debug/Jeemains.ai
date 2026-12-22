@@ -1,6 +1,6 @@
-# Sample sheet · jee-chem-11-equilibrium · 20 of 46 factory sets (v2)
+# Sample sheet · jee-chem-11-equilibrium · 20 of 65 factory sets (v2)
 
-## 1. Ice-Water Equilibrium  ·  L15 (process)  ·  `mf-wc-chem11-e-v3-001`
+## 1. Ice-Water at 273 K  ·  L15 (process)  ·  `mf-wc-chem11-e-v3-001`
 - level reason: Basic definition of phase equilibrium and melting point.
 - why: In a closed system at 273 K and 1 atm, the rates of melting and freezing are equal, keeping the mass of ice and water constant.
 - lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-001
@@ -11,37 +11,36 @@
 | 2 | Rate melting = Rate freezing | 20 | At equilibrium the rate of melting equals the rate of freezing. | wc-chem11-e-v3-001 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Total mass stays fixed | 10 | total mass of ice and water stays fixed in an insulated container | wc-chem11-e-v3-001 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 2. Electrolytes  ·  L15 (concept)  ·  `mf-wc-chem11-e-v3-037`
-- level reason: Introductory concept for ionic equilibrium and electrochemistry
-- why: Substances that enable electrical conduction in solution via ions
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-037
+## 2. Homo­geneous equilibrium  ·  L15 (concept)  ·  `mf-wc-chem11-e-v3-013`
+- level reason: Fundamental classification of equilibrium types.
+- why: It describes systems where all reactants and products exist in a single uniform phase.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-013
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Produce ions in water | 10 | electrolytes like sodium chloride dissociate into mobile cations and anions | wc-chem11-e-v3-037 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | G ∝ [Ions] | 25 | as the concentration of a salt increases, the number of charge carriers rises, leading to higher conductance | wc-chem11-e-v3-037 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Sugar: non-electrolyte | 15 | Non-electrolytes, like sugar, do not conduct because they remain as neutral molecules | wc-chem11-e-v3-037 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | System: single uniform phase | 15 | Homogeneous equilibria occur when the chemical system forms a single uniform phase. | wc-chem11-e-v3-013 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | No phase boundaries exist | 40 | These principles apply strictly to systems where no phase boundaries exist. | wc-chem11-e-v3-013 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 3. Normal Boiling Point  ·  L20 (value)  ·  `mf-wc-chem11-e-v3-004`
-- level reason: Defines a standard physical constant.
-- why: The normal boiling point is the specific temperature where a liquid's equilibrium vapour pressure equals 1 atm (1.013 bar).
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-004
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | P(vapour) = P(external) | 25 | vapour pressure of a liquid becomes equal to the external atmospheric pressure | wc-chem11-e-v3-004 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Defined at 1.013 bar | 20 | normal' boiling point is defined strictly at 1.013 bar | wc-chem11-e-v3-004 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 4. Le Chatelier  ·  L20 (concept)  ·  `mf-wc-chem11-e-v3-030`
-- level reason: Fundamental qualitative tool in chemical equilibrium
-- why: Predicts how a system at equilibrium responds to external stress
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-030
+## 3. Ksp = S²  ·  L15 (formula)  ·  `mf-wc-chem11-e-v3-065`
+- level reason: Standard introductory formula for ionic equilibrium.
+- why: Calculates the solubility product for 1:1 binary salts like AgCl.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-065
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | System opposes stress | 10 | A system at equilibrium responds to any change in conditions by shifting its composition to oppose and minimize the external stress | wc-chem11-e-v3-030 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Shift occurs if Q ≠ K | 30 | the equilibrium state is disturbed because the reaction quotient Q no longer equals the equilibrium constant K | wc-chem11-e-v3-030 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Stress is not cancelled | 60 | While the system minimizes the change, it rarely cancels it out completely | wc-chem11-e-v3-030 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Salt type: AB | 10 | In a binary salt of type AB, such as AgCl or BaSO₄ | wc-chem11-e-v3-065 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Ksp = [A⁺][B⁻] | 15 | solubility product expression becomes Ksp = [A⁺][B⁻] = (S)(S) = S² | wc-chem11-e-v3-065 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Condition: No hydrolysis | 60 | This formula assumes that the ions do not react further with water (no hydrolysis) | wc-chem11-e-v3-065 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 4. Dynamic Equilibrium  ·  L20 (concept)  ·  `mf-wc-chem11-e-v3-007`
+- level reason: Nuanced understanding of equilibrium beyond just 'stopping'.
+- why: Clarifies that reactions do not stop at equilibrium; they continue at equal rates.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-007
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Net change is zero | 15 | chemical equilibrium is a state of 'dynamic' balance where the net change is zero despite continuous microscopic activity. | wc-chem11-e-v3-007 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | NH₃ + ND₃ → NH₂D scrambling | 60 | mixing NH₃ and ND₃ at equilibrium results in the formation of mixed species like NH₂D and NHD₂. | wc-chem11-e-v3-007 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 5. Qsp < Ksp  ·  L20 (concept)  ·  `mf-wc-chem11-e-v3-069`
 - level reason: Basic understanding of unsaturated solutions.
@@ -54,89 +53,82 @@
 | 2 | More salt can dissolve | 20 | ionic product is less than the solubility constant, meaning no precipitate exists and more salt can dissolve | wc-chem11-e-v3-069 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Solution: Clear | 15 | The solution remains clear and homogeneous | wc-chem11-e-v3-069 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 6. Concen­tration Shift  ·  L25 (process)  ·  `mf-wc-chem11-e-v3-031`
-- level reason: Direct application of Le Chatelier to concentration changes
-- why: Explains how adding or removing species drives the reaction direction
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-031
+## 6. Ionic equilibrium  ·  L25 (concept)  ·  `mf-wc-chem11-e-v3-039`
+- level reason: Foundational concept for starting aqueous chemistry.
+- why: Ionic equilibrium is the dynamic balance between unionized molecules and their dissociated ions in a weak electrolyte solution.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-039
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Qc < Kc: Forward shift | 20 | adding a reactant increases the denominator of the reaction quotient expression, making Q < K | wc-chem11-e-v3-031 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Remove product: yield ↑ | 35 | removing a product reduces the numerator, again making Q < K and forcing a forward shift | wc-chem11-e-v3-031 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Solids do not shift | 50 | Assuming adding a solid reactant shifts the equilibrium; only species in the K expression (aq or g) cause a shift | wc-chem11-e-v3-031 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Only for weak electrolytes | 20 | Ionic equilibrium only applies to weak electrolytes. | wc-chem11-e-v3-039 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Ionize rate = Recombine rate | 30 | the rate of the forward reaction (ionization) equals the rate of the backward reaction | wc-chem11-e-v3-039 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | T depends: Ka changes | 40 | This equilibrium is highly sensitive to the common ion effect and changes in concentration or temperature. | wc-chem11-e-v3-039 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 7. Ksp = 4S³  ·  L25 (formula)  ·  `mf-wc-chem11-e-v3-066`
-- level reason: Requires understanding of stoichiometric exponents.
-- why: Relates solubility product to molar solubility for AB₂ or A₂B type salts.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-066
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Salt type: AB₂ or A₂B | 20 | When a salt of type AB₂ (like PbCl₂ or CaF₂) dissolves | wc-chem11-e-v3-066 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | [Anion] = 2S | 30 | concentration of the anion [B⁻] is 2S due to stoichiometry | wc-chem11-e-v3-066 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 8. Prod­uct-favored reaction  ·  L30 (concept)  ·  `mf-wc-chem11-e-v3-026`
-- level reason: Qualitative understanding of equilibrium composition.
-- why: Describes reactions that proceed significantly toward products at equilibrium.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-026
+## 7. Law of Mass Action  ·  L30 (formula)  ·  `mf-wc-chem11-e-v3-009`
+- level reason: Introduction to quantitative equilibrium laws.
+- why: At a fixed temperature, the ratio of product concentrations to reactant concentrations (each to their stoichiometric power) is a constant.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-009
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Large negative ΔG° | 20 | A large negative ΔG° value indicates a highly product-favored reaction where the equilibrium constant K is much greater than 1. | wc-chem11-e-v3-026 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Does not account for kinetics | 55 | The prediction is purely thermodynamic and does not account for catalysts or kinetics. | wc-chem11-e-v3-026 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Coefficients become powers | 25 | concentration is raised to the power of its stoichiometric coefficient | wc-chem11-e-v3-009 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Product / Reactant ratio | 20 | product of the molar concentrations of the products divided by the product of the molar concentrations of the reactants | wc-chem11-e-v3-009 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 9. Exothermic Shift  ·  L30 (concept)  ·  `mf-wc-chem11-e-v3-035`
-- level reason: Specific application of Le Chatelier to heat-releasing reactions
-- why: Relates heat release to temperature-induced equilibrium shifts
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-035
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Heat is a product | 15 | In an exothermic reaction, heat can be treated as a product | wc-chem11-e-v3-035 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | T ↑: shift to left | 25 | adding heat (raising temperature) pushes the reaction in the direction that absorbs heat—the endothermic or reverse direction | wc-chem11-e-v3-035 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | N₂ + 3H₂ ⇌ 2NH₃: ΔH < 0 | 45 | In the synthesis of ammonia (ΔH = -92.38 kJ/mol), higher temperatures favor the reactants N₂ and H₂ | wc-chem11-e-v3-035 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 10. Kw  ·  L30 (value)  ·  `mf-wc-chem11-e-v3-048`
-- level reason: Fundamental constant for aqueous equilibrium and pH calculations.
-- why: Kw is the product of molar concentrations of H+ and OH- ions, constant at a given temperature.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-048
+## 8. Pressure Shift  ·  L30 (process)  ·  `mf-wc-chem11-e-v3-032`
+- level reason: Explains gaseous equilibrium behavior under mechanical stress
+- why: Determines how gaseous equilibria respond to volume and pressure changes
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-032
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Kw = 1.0 × 10⁻¹⁴ at 298 K | 15 | At 298 K, its value is exactly 1.0 × 10⁻¹⁴ | wc-chem11-e-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Increases as T rises | 55 | the value of Kw increases as the temperature rises | wc-chem11-e-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Δng = 0: no P effect | 40 | If Δng = 0, pressure has no effect on the equilibrium composition | wc-chem11-e-v3-032 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | V halved: all [C] double | 55 | If volume is halved, total pressure doubles, and the molar concentration of every species doubles | wc-chem11-e-v3-032 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 11. Knew = (Koriginal)ⁿ  ·  L35 (formula)  ·  `mf-wc-chem11-e-v3-011`
-- level reason: Common algebraic manipulation in JEE equilibrium problems.
-- why: Multiplying the stoichiometric coefficients of a balanced equation by a factor n raises the equilibrium constant Kc to the power n.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-011
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Halving: Knew = √Kc | 35 | halving the coefficients results in the square root of the original Kc | wc-chem11-e-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Equation must be stated | 25 | equilibrium constant value is meaningless unless the corresponding balanced equation is explicitly stated | wc-chem11-e-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 12. Acid Strength  ·  L35 (concept)  ·  `mf-wc-chem11-e-v3-046`
-- level reason: Intermediate concept involving ionization constants and degrees of dissociation.
-- why: Acid strength is the tendency to donate protons (H⁺) to a base, usually water, in an aqueous environment.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-046
+## 9. Lewis Concept  ·  L30 (concept)  ·  `mf-wc-chem11-e-v3-045`
+- level reason: Essential for understanding organic mechanisms and coordination complexes.
+- why: Acids are electron-pair acceptors; bases are electron-pair donors
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-045
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Strong acid: HCl, HClO₄ | 20 | Strong acids like HCl or HClO₄ dissociate completely in water | wc-chem11-e-v3-046 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Weak acid: CH₃COOH | 20 | Weak acids like acetic acid (CH₃COOH) exist in a dynamic equilibrium with their ions | wc-chem11-e-v3-046 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Acid: e⁻ pair acceptor | 15 | an acid is a species that accepts an electron pair | wc-chem11-e-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Base: e⁻ pair donor | 15 | a base is a species that donates one | wc-chem11-e-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | BF₃: incomplete octet | 35 | BF₃ is a Lewis acid because boron has an incomplete octet and can accept a lone pair from NH₃ | wc-chem11-e-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 4 | Forms coordinate bond | 40 | The reaction typically forms a coordinate covalent bond | wc-chem11-e-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 13. Purification of NaCl  ·  L35 (process)  ·  `mf-wc-chem11-e-v3-078`
-- level reason: Classic industrial application of the common ion effect.
-- why: Uses the common ion effect to precipitate pure table salt from impure brine.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-078
+## 10. Reaction Quotient Qsp  ·  L30 (concept)  ·  `mf-wc-chem11-e-v3-068`
+- level reason: Key concept for predicting solubility outcomes.
+- why: Predicts whether a sparingly soluble salt will precipitate.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-068
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Qsp = [Na⁺][Cl⁻] > Ksp | 35 | the ionic product Qsp = [Na⁺][Cl⁻] exceeds the Ksp of NaCl, causing pure sodium chloride to precipitate. | wc-chem11-e-v3-078 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | MgCl₂ remains dissolved | 55 | impurities like MgCl₂ remain in solution because their Ksp is not exceeded. | wc-chem11-e-v3-078 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Qsp < Ksp: Unsaturated | 30 | if Qsp is less than Ksp, the solution is unsaturated and more solid can dissolve | wc-chem11-e-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Qsp = Ksp: Saturated | 30 | If Qsp equals Ksp, the solution is saturated and at equilibrium | wc-chem11-e-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Qsp > Ksp: Precipitation | 35 | If Qsp exceeds Ksp, the system is supersaturated, and precipitation occurs until Qsp relaxes to Ksp | wc-chem11-e-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 14. Degree of Ionization α  ·  L40 (value)  ·  `mf-wc-chem11-e-v3-038`
+## 11. Kb  ·  L35 (value)  ·  `mf-wc-chem11-e-v3-051`
+- level reason: Parallel concept to Ka for basic solutions.
+- why: Kb measures the strength of a weak base by the extent of its reaction with water to produce OH- ions.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-051
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Lower pKb: stronger base | 25 | a lower pKb indicates a stronger base | wc-chem11-e-v3-051 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | NH₃ Kb = 1.77 × 10⁻⁵ | 30 | A 0.1 M solution of a base has Kb = 1.77 × 10⁻⁵ | wc-chem11-e-v3-051 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 12. Active Mass  ·  L40 (concept)  ·  `mf-wc-chem11-e-v3-012`
+- level reason: Covers exclusions (solids/liquids) and units.
+- why: Active mass, used in the Law of Mass Action, is practically represented by molar concentration (mol/L) for species in solution or gas phase.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-012
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Unit: mol/L | 15 | active mass is taken as the molar concentration, expressed in moles per litre | wc-chem11-e-v3-012 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Pure solid: active mass = 1 | 45 | pure solids and pure liquids, the active mass is considered constant and conventionally taken as unity | wc-chem11-e-v3-012 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Conc = n/V | 10 | molar concentration, expressed in moles per litre (mol/L or M) | wc-chem11-e-v3-012 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 13. Degree of Ionization α  ·  L40 (value)  ·  `mf-wc-chem11-e-v3-038`
 - level reason: Quantitative measure of dissociation crucial for pH calculations
 - why: Quantifies the extent to which an electrolyte dissociates into ions
 - lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-038
@@ -148,39 +140,46 @@
 | 3 | Dilution: α increases | 55 | As the solution is diluted, the degree of ionization for weak electrolytes increases | wc-chem11-e-v3-038 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 4 | α = √(Ka/C) | 60 | Use Ostwald's Dilution Law (α = sqrt(K/C)) only for weak species | wc-chem11-e-v3-038 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 15. K vs Temper­ature  ·  L45 (concept)  ·  `mf-wc-chem11-e-v3-029`
-- level reason: Explains the thermodynamic basis for Le Chatelier's temperature effect
-- why: Temperature is the only factor that changes the actual value of the equilibrium constant K
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-029
+## 14. ΔG° = −RT ln K  ·  L45 (formula)  ·  `mf-wc-chem11-e-v3-025`
+- level reason: Standard thermodynamic link between Gibbs energy and K.
+- why: At equilibrium, ΔG is zero and Q equals K, leading to the direct link between the equilibrium constant and standard Gibbs energy: ΔG° = -RT 
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-025
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | K is specific to a T | 15 | The equilibrium constant K is not a universal constant; it is specific to a temperature | wc-chem11-e-v3-029 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | ΔH° < 0: T ↑, K ↓ | 40 | For an exothermic reaction (ΔH° < 0), increasing T makes the term -ΔH°/RT less positive, decreasing K | wc-chem11-e-v3-029 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | ΔH° > 0: T ↑, K ↑ | 40 | For an endothermic reaction (ΔH° > 0), increasing T makes K larger, favoring products | wc-chem11-e-v3-029 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 4 | T changes K, not just Q | 55 | a temperature change actually changes the target value K itself | wc-chem11-e-v3-029 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | ΔG° < 0: K > 1 | 35 | A negative ΔG° results in K > 1, while a positive ΔG° leads to K < 1 | wc-chem11-e-v3-025 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | T must be constant | 40 | It holds only at constant temperature. | wc-chem11-e-v3-025 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 16. Sparingly Soluble Salts  ·  L45 (value)  ·  `mf-wc-chem11-e-v3-063`
-- level reason: Classification relevant for qualitative and gravimetric analysis.
-- why: Salts with very low solubility that are the focus of Ksp calculations.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-063
+## 15. Successive Ionization  ·  L45 (process)  ·  `mf-wc-chem11-e-v3-054`
+- level reason: Applies equilibrium principles to complex, multi-step acid systems.
+- why: Describes the stepwise release of protons from acids with multiple acidic hydrogens.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-054
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | S < 0.01 M | 40 | Category III (Sparingly Soluble) includes salts where S < 0.01 M | wc-chem11-e-v3-063 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | AgCl: sparingly soluble | 25 | Category III (Sparingly Soluble) includes salts where S < 0.01 M, such as LiF or AgCl. | wc-chem11-e-v3-063 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | [Solid] remains constant | 55 | we can assume the concentration of the solid salt remains constant. | wc-chem11-e-v3-063 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Kₐ₁ > Kₐ₂ > Kₐ₃ | 35 | Ka₁ is always the largest because it is easier to remove a proton from a neutral molecule than from a negatively charged ion | wc-chem11-e-v3-054 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | pH depends mostly on Kₐ₁ | 50 | the H⁺ concentration is often assumed to come almost entirely from the first ionization step | wc-chem11-e-v3-054 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | [X²⁻] ≈ Kₐ₂ for diprotic | 75 | The concentration of the divalent anion [X²⁻] in a diprotic acid is roughly Ka₂. | wc-chem11-e-v3-054 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 17. Ka × Kb = Kw  ·  L50 (formula)  ·  `mf-wc-chem11-e-v3-052`
-- level reason: Required for interconverting constants of conjugate pairs in complex problems.
-- why: The product of Ka for an acid and Kb for its conjugate base always equals the ionic product of water.
-- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-052
+## 16. Salting out of soap  ·  L45 (process)  ·  `mf-wc-chem11-e-v3-079`
+- level reason: Real-world application of the common ion effect.
+- why: Industrial process to recover soap by adding NaCl to a saturated solution.
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-079
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | pKa + pKb = 14 | 30 | pKa + pKb = 14 | wc-chem11-e-v3-052 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | NH₄⁺ Ka = 5.65 × 10⁻¹⁰ | 55 | Ka(NH₄⁺) = Kw / Kb = 10⁻¹⁴ / (1.77 × 10⁻⁵) = 5.65 × 10⁻¹⁰ | wc-chem11-e-v3-052 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Only for conjugate pair | 45 | it only holds for a conjugate pair (like HF and F⁻) | wc-chem11-e-v3-052 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | NaCl adds common Na⁺ | 40 | NaCl dissociates completely, providing a high concentration of Na⁺ ions | wc-chem11-e-v3-079 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Qsp > Ksp: soap precipitates | 45 | ionic product [RCOO⁻][Na⁺] becomes greater than the Ksp of the soap | wc-chem11-e-v3-079 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 17. Salt Hydrolysis  ·  L50 (process)  ·  `mf-wc-chem11-e-v3-056`
+- level reason: Requires connecting salt ions to their weak/strong parents.
+- why: Salts interact with water to regenerate their parent acids or bases, affecting the final pH of the solution based on the strength of the par
+- lint/fit: clean · schema: ok · sources: wc-chem11-e-v3-056
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | WA-SB: basic solution | 55 | Anions from weak acids (like CH₃COO⁻) take H⁺ from water, releasing OH⁻ and making the solution basic. | wc-chem11-e-v3-056 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | SA-WB: acidic solution | 55 | Cations from weak bases (like NH₄⁺) donate H⁺ to water, making it acidic. | wc-chem11-e-v3-056 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 18. Ksp = 108S⁵  ·  L50 (formula)  ·  `mf-wc-chem11-e-v3-067`
 - level reason: High power dependence and complex stoichiometry.

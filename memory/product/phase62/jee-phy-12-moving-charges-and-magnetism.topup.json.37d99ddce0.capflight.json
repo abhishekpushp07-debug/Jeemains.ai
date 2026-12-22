@@ -1,0 +1,486 @@
+{
+"specs": {
+"To use a galvanometer as a voltmeter, it must be connected in parallel with the circuit section.": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "resistor",
+"label": "R"
+}
+],
+[
+{
+"type": "galvanometer",
+"label": "G"
+},
+{
+"type": "resistor",
+"label": "R_s"
+}
+]
+],
+"external": [
+{
+"type": "cell",
+"label": "V"
+}
+],
+"caption": "Galvanometer with series resistor R_s as a voltmeter"
+},
+"When the loop plane is not along the field, forces on BC and DA are collinear.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 5,
+"label": "F_{BC}"
+},
+{
+"deg": 270,
+"mag": 5,
+"label": "F_{DA}"
+}
+],
+"caption": "Collinear forces on loop sides BC and DA"
+},
+"In Figure 4.18, the area vector A is directed into the plane of the paper.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 270,
+"mag": 5,
+"label": "A"
+}
+],
+"caption": "Area vector A directed into the plane of the paper"
+},
+"In Example 4.10, initial torque is 0 (θ = 0) and final torque at 90° is 20 N m.": {
+"family": "graph",
+"x": {
+"label": "θ (°)",
+"min": 0,
+"max": 90
+},
+"y": {
+"label": "τ (N m)",
+"min": 0,
+"max": 25
+},
+"curves": [
+{
+"fn": "20*sin(x*pi/180)",
+"label": "τ = NIAB sin θ"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 0,
+"label": "θ=0"
+},
+{
+"x": 90,
+"y": 20,
+"label": "τ=20"
+}
+],
+"caption": "Torque vs angle for the loop in Example 4.10"
+},
+"FIGURE 4.19(a) shows area vector A of loop ABCD making an arbitrary angle θ with field B.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 10,
+"label": "B"
+},
+{
+"deg": 45,
+"mag": 8,
+"label": "A",
+"angle_label": "θ"
+}
+],
+"caption": "Area vector A at angle θ with magnetic field B"
+},
+"Area vector A of a loop is in the direction of the external magnetic field during maximum flux.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 10,
+"label": "B"
+},
+{
+"deg": 0,
+"mag": 8,
+"label": "A"
+}
+],
+"caption": "Area vector A parallel to field B (Maximum flux)"
+},
+"The direction of field Ba is downwards when conductors are placed horizontally, per the right-hand rule.": {
+"family": "field",
+"kind": "wire",
+"current": "out",
+"caption": "Field Ba directed downwards at conductor b"
+},
+"The magnitude of Ba is given by (μ₀ * Ia) / (2 * π * d).": {
+"family": "field",
+"kind": "wire",
+"current": "out",
+"caption": "Magnitude of field Ba = (μ₀ * Ia) / (2 * π * d)"
+},
+"Example 4.9(a): Current east to west (θ = 90°), force per unit length is 3 × 10⁻⁵ N/m downwards.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 270,
+"mag": 3,
+"label": "f"
+}
+],
+"caption": "Force per unit length (3e-5 N/m) acting downwards"
+},
+"The 3 × 10⁻⁵ N/m force from Earth's field exceeds the 2 × 10⁻⁷ N/m ampere definition value.": {
+"family": "graph",
+"x": {
+"label": "Case",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "F/L (N/m)",
+"min": 0,
+"max": 4e-05
+},
+"bars": [
+{
+"x": 1,
+"y": 3e-05,
+"label": "Ex 4.9"
+},
+{
+"x": 2,
+"y": 2e-07,
+"label": "Ampere"
+}
+],
+"caption": "Comparison of Earth's magnetic force vs Ampere definition"
+},
+"In Example 4.8, the magnetic field magnitude inside the solenoid is 6.28 × 10⁻³ T.": {
+"family": "field",
+"kind": "solenoid",
+"front": "up",
+"caption": "Magnetic field B = 6.28 mT inside the solenoid"
+},
+"Ba is the magnetic field set up by conductor 'a' at the position of conductor 'b'.": {
+"family": "field",
+"kind": "wire",
+"current": "out",
+"caption": "Magnetic field Ba produced by current in conductor a"
+},
+"Ampere hypothesized all magnetic phenomena are due to circulating electric currents.": {
+"family": "field",
+"kind": "wire",
+"current": "out",
+"caption": "Ampere's hypothesis: B due to circulating currents"
+},
+"The circular loop is placed in a plane with its centre at origin O and radius R.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 5,
+"label": "R"
+},
+{
+"deg": 0,
+"mag": 10,
+"label": "x"
+}
+],
+"caption": "Circular loop of radius R with point P at distance x"
+},
+"The magnitude |dl × r| equals r dl for the circular loop elements.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 180,
+"mag": 5,
+"label": "dl"
+},
+{
+"deg": 90,
+"mag": 5,
+"label": "r"
+}
+],
+"caption": "Perpendicular elements dl and r for the circular loop"
+},
+"Components of dB perpendicular to the x-axis sum to zero over the loop.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 5,
+"label": "dB_{\\perp}"
+},
+{
+"deg": 270,
+"mag": 5,
+"label": "-dB_{\\perp}"
+}
+],
+"caption": "Cancellation of perpendicular dB components"
+},
+"The dB⊥ component of dl is cancelled by the diametrically opposite dl element.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 5,
+"label": "dB_{1\\perp}"
+},
+{
+"deg": 270,
+"mag": 5,
+"label": "dB_{2\\perp}"
+}
+],
+"caption": "Diametrically opposite dl elements cancelling dB_perp"
+},
+"At the centre of the loop (x=0), the magnetic field B is (μ₀I / 2R) i-hat.": {
+"family": "field",
+"kind": "wire",
+"current": "out",
+"caption": "Field B = (μ₀I / 2R) at the center of the loop"
+},
+"Magnetic field magnitude of a semicircle is half that of a circular loop.": {
+"family": "field",
+"kind": "wire",
+"current": "out",
+"caption": "Magnetic field of a semicircle (half that of a loop)"
+},
+"B for the 12 A, 2.0 cm semicircle is 1.9 × 10⁻⁴ T, directed into the plane.": {
+"family": "field",
+"kind": "wire",
+"current": "in",
+"caption": "B = 1.9e-4 T directed into plane for a 12 A semicircle"
+},
+"Bending the wire in the opposite way results in same B magnitude but opposite direction.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 5,
+"label": "B"
+},
+{
+"deg": 180,
+"mag": 5,
+"label": "-B"
+}
+],
+"caption": "Reversed field direction for opposite wire bending"
+},
+"Magnetic field at the centre of a coil with N turns is B = μ₀NI / 2R.": {
+"family": "field",
+"kind": "solenoid",
+"front": "up",
+"caption": "Magnetic field at the center of a coil with N turns"
+}
+},
+"report": {
+"template_planned": 28,
+"spec_written": 26,
+"code_ok": 25,
+"judged_ok": 22,
+"ideas": 49,
+"template_coverage_after": 0.449
+},
+"why": {
+"The magnitude of force Fba on segment L is (μ₀ * Ia * Ib * L) / (2 * π * d).": "Force vector direction for attractive parallel currents is incorrect.",
+"In Figure 4.7, XY is a finite conductor carrying current I.": "Idea specifies a finite conductor XY, but diagram shows an infinite wire."
+},
+"figplan": {
+"Hydrogen percentage is calculated using the formula: %H = (2 * m1 * 100) / (18 * m).": "concept",
+"In the Dumas method, nitrogen gas is collected in the upper part of the graduated tube.": "photo:Dumas nitrometer",
+"Percentage of nitrogen by Kjeldahl method is calculated as (1.4 * M * 2 * (V - V1/2)) / m.": "concept",
+"In Problem 8.24, 0.157 g of organic compound yielded 0.4813 g of barium sulphate precipitate.": "concept",
+"The quantitative percentage of sulphur calculated in Problem 8.24 is exactly 42.10%.": "concept",
+"Carbocation stability follows the order: (CH3)3C+ > (CH3)2CH+ > CH3CH+CH2CH3 > CH3CH2CH2+.": "cstab",
+"Hyperconjugation in propropene is illustrated by the orbital diagram shown in Figure 8.4(b).": "concept",
+"Resonance in hyperconjugation gives the C-H bond a partial ionic character.": "concept",
+"The structural formula of 2,3-Dibromo-1-phenylpentane consists of a five-carbon chain with bromine and phenyl substituents.": "skeletal",
+"4-Ethyl-1-fluoro-2-nitrobenzene is represented by a benzene ring with fluoro, nitro, and ethyl groups.": "skeletal",
+"Hexane is a straight-chain alkane with 6 carbon atoms and the molecular formula C6H14.": "skeletal",
+"Nonane is a straight-chain alkane with 9 carbon atoms and the molecular formula C9H20.": "skeletal",
+"Icosane is a straight-chain alkane with 20 carbon atoms and the molecular formula C20H42.": "skeletal",
+"Triacontane is a straight-chain alkane with 30 carbon atoms and the molecular formula C30H62.": "skeletal",
+"Alkanes form a homologous series where members differ from each other by -CH2 groups.": "concept",
+"Sulfonic acids containing the -SO3H functional group use the suffix -sulfonic acid in nomenclature.": "concept",
+"The suffix -ol is used to denote the presence of the -OH (hydroxyl) functional group.": "concept",
+"In the trivial system, 1,3-Dibromobenzene is commonly referred to as m-dibromobenzene.": "skeletal",
+"In the trivial system, 1,4-Dibromobenzene is commonly referred to as p-dibromobenzene.": "skeletal",
+"The molecular formula C5H12 represents three distinct compounds that are classified as chain isomers.": "skeletal",
+"Cyclohexane serves as a typical example of a homocyclic alicyclic organic compound.": "skeletal",
+"Cyclohexene is classified as a homocyclic alicyclic compound containing a double bond within the ring.": "skeletal",
+"Alicyclic rings containing atoms other than carbon are specifically referred to as heterocyclic.": "skeletal",
+"Thiophene is a heterocyclic aromatic compound containing a sulphur atom in its ring structure.": "skeletal",
+"Pyridine is an example of a heterocyclic aromatic compound featuring a nitrogen atom.": "skeletal",
+"The hydroxyl functional group in organic chemistry is represented by the notation –OH.": "concept",
+"Individual members belonging to a specific homologous series are termed homologues.": "concept",
+"Haloalkanes, alkanols, and alkanals are common examples of different homologous series.": "concept",
+"Lone pairs of electrons on heteroatoms like oxygen or nitrogen may be omitted in structures.": "skeletal",
+"In bond-line formulas, heteroatoms such as oxygen, chlorine, and nitrogen must be specifically written.": "skeletal",
+"3-Methyloctane is represented as CH3CH2CH(CH3)CH2CH2CH2CH2CH3 or in its corresponding zigzag bond-line form.": "skeletal",
+"A dashed-wedge depicts a covalent bond projecting out of the paper plane away from the observer.": "concept",
+"In wedge formulas, the broad end of the wedge is always oriented towards the observer.": "concept",
+"Figure 8.1 illustrates the standard Wedge-and-dash representation of a methane (CH4) molecule.": "concept",
+"Ball-and-spring models utilize springs instead of sticks to represent multiple bonds like C=C in ethene.": "photo:ball and spring model",
+"The space-filling model conveys atomic volume but does not explicitly show chemical bonds.": "photo:space filling model",
+"Figure 8.2 compares the Framework, Ball-and-stick, and Space-filling models of an organic molecule.": "photo:molecular models",
+"The expanded formula of CH3CH2COCH2CH3 shows a central carbonyl C=O bonded to two ethyl groups.": "skeletal",
+"The compound HOCH2CH2NH2 is represented in bond-line form as a segment with terminal OH and NH2.": "skeletal",
+"A carbon atom utilizing an sp hybrid orbital possesses exactly 50% s character.": "concept",
+"Pi bonds serve as the most reactive centres in organic molecules containing multiple bonds.": "sigmapi",
+"The structure HC≡CCH=CHCH3 consists of 10 sigma bonds and 3 pi bonds in total.": "concept",
+"The molecule CH2=C=CHCH3 contains exactly 9 sigma bonds and 2 pi bonds.": "concept",
+"The central carbon atom in methyl chloride (CH3Cl) is sp3 hybridized.": "concept",
+"In acetone (CH3)2CO, the methyl carbons are sp3 while the carbonyl carbon is sp2 hybridized.": "concept",
+"In methyl cyanide (CH3CN), the carbons are sp3 and sp hybridized respectively.": "concept",
+"The carbon atom in formamide (HCONH2) exhibits sp2 hybridization.": "concept",
+"In CH3CH=CHCN, the carbon atoms follow the hybridization sequence: sp3, sp2, sp2, and sp.": "concept",
+"Formaldehyde (H2C=O) contains an sp2 hybridized carbon, resulting in a trigonal planar shape.": "concept",
+"Organic compounds are essential and vital for sustaining all known life on Earth.": "concept",
+"Organic chemistry includes complex molecules like DNA for genetic information and various proteins.": "photo:DNA double helix",
+"Proteins are essential compounds that constitute our blood, muscles, and skin tissues.": "photo:human muscle tissue",
+"Organic compounds are found in clothing, fuels, polymers, dyes, and modern medicines.": "photo:textiles and medicines",
+"The chemical formula for ammonium cyanate, used in Wöhler's synthesis, is NH4CNO.": "concept",
+"The chemical formula for urea, synthesized from ammonium cyanate in 1828, is NH2CONH2.": "concept",
+"Modern organic chemistry was established following the development of the electronic theory of covalent bonding.": "concept",
+"Galvanometers act as detectors to verify current flow, commonly used in Wheatstone’s bridge circuits.": "circuit",
+"When used as a detector, the galvanometer pointer's neutral position is in the scale's middle.": "photo:galvanometer scale",
+"The galvanometer pointer deflects right or left based on the specific direction of current flow.": "concept",
+"Galvanometers are sensitive enough to produce full-scale deflection with currents of approximately one microampere.": "concept",
+"An ammeter's resistance is RG rs / (RG + rs), roughly equal to rs when RG >> rs.": "circuit",
+"To measure voltage, a galvanometer must be connected in parallel with the circuit section.": "circuit",
+"Voltmeters must draw minimal current to prevent significant alteration of the original circuit voltage.": "concept",
+"Measuring device disturbances are standardly kept under one per cent of the measured value.": "graph",
+"A voltmeter is constructed by connecting a high resistance R in series with a galvanometer.": "circuit",
+"The total resistance of a voltmeter arrangement is RG + R, which is approximately R.": "circuit",
+"The internal resistance of a galvanometer is directly proportional to the length of its wire.": "concept",
+"In Example 4.12, the galvanometer to be converted has a resistance of 60.00 ohms.": "circuit",
+"In Example 4.12, a shunt resistance of 0.02 ohms is applied for ammeter conversion.": "circuit",
+"An ideal ammeter is defined as a measuring instrument with zero internal resistance.": "concept",
+"When loops are tilted, forces on arms BC and DA are equal, opposite, and collinear.": "concept",
+"Figure 4.18(a) depicts a rectangular coil in a B-field with magnetic moment m pointing down.": "concept",
+"In Figure 4.18(a), torque acts along the axis, initiating anticlockwise rotation of the coil.": "concept",
+"The right-hand thumb rule determines the direction of a current loop's area vector A.": "photo:right-hand rule",
+"In Figure 4.18, the defined area vector A is directed into the plane of the paper.": "concept",
+"Example 4.10 describes a 100-turn, 10 cm radius circular coil carrying 3.2 A current.": "photo:circular coil",
+"Using B = μ₀NI / 2R, the central magnetic field in Example 4.10 is 2 × 10⁻³ T.": "concept",
+"In Example 4.10, the magnetic moment m is 10 A m² since π × 3.2 ≈ 10.": "concept",
+"In Example 4.10, torque increases from 0 at θ = 0 to 20 N m at 90°.": "concept",
+"Figure 4.19(a) shows area vector A at an arbitrary angle θ relative to magnetic field B.": "vectors",
+"Horizontal loops cannot rotate about vertical axes because torque always stays in the loop's plane.": "concept",
+"Maximum flux orientation occurs when the loop's area vector aligns with the external magnetic field.": "concept",
+"Flux is maximized when the loop's field and the external field are both normal to the plane.": "concept",
+"Loops assume a circular shape to maximize flux because circles enclose the greatest area per perimeter.": "concept",
+"The current loop is fundamentally regarded as the most elementary magnetic element.": "concept",
+"Magnetic field on a circular loop's axis is B = (μ0 I R²) / [2(x² + R²)^(3/2)].": "graph",
+"For distances x >> R, the axial magnetic field simplifies to B = (μ0 I R²) / (2x³).": "graph",
+"The area A of a circular current loop is calculated as πR².": "concept",
+"Axial magnetic field for x >> R can be expressed as B = (μ0 2m) / (4π x³).": "graph",
+"In the electrostatic analogy, the magnetic constant μ0 corresponds to the electric constant 1/ε0.": "concept",
+"Electric field E is (2p)/(4πε₀x³) on the axis and (p)/(4πε₀x³) on the perpendicular bisector.": "concept",
+"For x >> R, the magnetic field in the loop's plane is (μ0 m) / (4π x³).": "graph",
+"Equations 4.25(a) and 4.25(b) reach exact precision when applied to a point magnetic dipole.": "concept",
+"Electric dipoles consist of two elementary units known as charges or electric monopoles.": "concept",
+"In magnetic studies, the magnetic dipole or current loop is the most fundamental unit.": "concept",
+"Scientific observations have not yet confirmed the existence of magnetic monopoles.": "concept",
+"Ampere proposed the theory that all magnetic phenomena result from circulating electric currents.": "concept",
+"Electrons and protons possess intrinsic magnetic moments not produced by any circulating currents.": "photo:spinning electron",
+"Ampere researched how magnetic force varies with current, conductor geometry, and distance between 1820-25.": "photo:Andre-Marie Ampere",
+"For horizontal conductors, the right-hand rule indicates the magnetic field Ba is directed downwards.": "field",
+"The magnitude of the magnetic field Ba is calculated as (mu_0 * Ia) / (2 * pi * d).": "concept",
+"Force Fba on segment L of conductor 'b' is (mu_0 * Ia * Ib * L) / (2 * pi * d).": "concept",
+"Force Fab on segment L is equal to Fba but directed specifically toward conductor 'b'.": "field",
+"Parallel currents flowing in opposite directions (antiparallel) exert a repulsive force on each other.": "concept",
+"Unlike electrostatic charges, like (parallel) currents attract while like charges repel.": "concept",
+"Newton’s third law might not apply to forces involving time-dependent currents or moving charges.": "concept",
+"The current definition of the ampere was officially adopted by the international community in 1946.": "concept",
+"Example 4.9: Earth's horizontal magnetic field is 3.0 × 10⁻⁵ T, south to north.": "concept",
+"Example 4.9(a): Current flowing east-to-west (θ = 90°) experiences a 3 × 10⁻⁵ N/m downward force.": "concept",
+"Example 4.9(b): Current flowing south-to-north (θ = 0°) experiences zero magnetic force.": "vectors",
+"Standardizing the ampere requires eliminating Earth's field, which is stronger than the 2 × 10⁻⁷ N/m definition.": "concept",
+"In an ideal long solenoid, the magnetic field between adjacent neighboring turns effectively vanishes.": "concept",
+"At the exterior mid-point Q, the magnetic field has no component perpendicular to the axis.": "concept",
+"Total enclosed current Ie in an Amperian loop equals current I multiplied by (n h).": "concept",
+"Example 4.8 specifies a solenoid with length 0.5 m, radius 1 cm, and 500 turns.": "photo:solenoid",
+"The solenoid in Example 4.8 operates with a steady electric current of 5 A.": "concept",
+"The galvanometer gives a full-scale deflection for a current of the order of µA.": "photo:moving coil galvanometer",
+"To use a galvanometer as a voltmeter, it must be connected in parallel with the circuit section.": "circuit",
+"Disturbance due to a measuring device is usually kept below one per cent.": "concept",
+"Galvanometer resistance is proportional to the length of the wire used in the coil.": "concept",
+"When the loop plane is not along the field, forces on BC and DA are collinear.": "vectors",
+"In Figure 4.18, the area vector A is directed into the plane of the paper.": "vectors",
+"Example 4.10: The circular coil has 100 turns, radius 10 cm, and carries 3.2 A current.": "photo:circular coil",
+"In Example 4.10, the center magnetic field B = μ₀NI / 2R is calculated as 2 × 10⁻³ T.": "concept",
+"In Example 4.10, the magnetic moment m is calculated as 10 A m² using π × 3.2 = 10.": "concept",
+"In Example 4.10, initial torque is 0 (θ = 0) and final torque at 90° is 20 N m.": "graph",
+"FIGURE 4.19(a) shows area vector A of loop ABCD making an arbitrary angle θ with field B.": "vectors",
+"Area vector A of a loop is in the direction of the external magnetic field during maximum flux.": "vectors",
+"Maximum flux occurs when the loop's magnetic field and external field are both normal to the plane.": "field",
+"Ampere suggested that all magnetism is due to circulating currents.": "photo:Andre Marie Ampere",
+"Elementary particles like electrons or protons carry an intrinsic magnetic moment not from circulating currents.": "concept",
+"The direction of field Ba is downwards when conductors are placed horizontally, per the right-hand rule.": "field",
+"The magnitude of Ba is given by (μ₀ * Ia) / (2 * π * d).": "field",
+"The magnitude of force Fba on segment L is (μ₀ * Ia * Ib * L) / (2 * π * d).": "concept",
+"Force Fab on segment L of 'a' due to 'b' is equal to Fba directed towards 'b'.": "vectors",
+"Newton’s third law may not hold for forces between charges/conductors with time-dependent currents.": "concept",
+"The current definition of the ampere was adopted in 1946.": "concept",
+"Example 4.9: Earth's horizontal magnetic field is 3.0 × 10⁻⁵ T from geographic south to north.": "concept",
+"Example 4.9(a): Current east to west (θ = 90°), force per unit length is 3 × 10⁻⁵ N/m downwards.": "vectors",
+"Example 4.9(b): For current south to north (θ = 0°), force per unit length is 0.": "concept",
+"The 3 × 10⁻⁵ N/m force from Earth's field exceeds the 2 × 10⁻⁷ N/m ampere definition value.": "graph",
+"In Example 4.8, n = 500 / 0.5 = 1000 turns/m.": "photo:solenoid",
+"In Example 4.8, the magnetic field magnitude inside the solenoid is 6.28 × 10⁻³ T.": "field",
+"Ba is the magnetic field set up by conductor 'a' at the position of conductor 'b'.": "field",
+"Ampere’s circuital law is an alternative way to express the Biot-Savart law.": "concept",
+"Right-hand rule: curled fingers show loop traversal, thumb gives positive current direction.": "photo:right hand thumb",
+"Simplified Ampere's law equation: BL = µ₀Ie.": "concept",
+"L is the length of the part of the loop where B is tangential.": "concept",
+"Andre Marie Ampere (1775–1836) was a French physicist, mathematician, and chemist.": "photo:Andre Marie Ampere",
+"Ampere founded the science of electrodynamics.": "concept",
+"Ampere mastered advanced mathematics by the age of 12.": "concept",
+"In 1827, Ampere published 'Mathematical Theory of Electrodynamic Phenomena Deduced Solely from Experiments'.": "photo:scientific treatise",
+"Ampere hypothesized all magnetic phenomena are due to circulating electric currents.": "field",
+"Ampere died of pneumonia at 61; his gravestone bears 'Tandem Felix' (Happy at last).": "photo:tombstone",
+"Ampere’s law is to Biot-Savart law what Gauss’s law is to Coulomb’s law.": "concept",
+"For r < a inside a wire with uniform current, enclosed current Ie = I(r²/a²).": "concept",
+"For r < a inside a wire, magnetic field B = (µ₀Ir) / (2πa²).": "field",
+"For r < a inside a wire, the magnetic field B is proportional to r.": "graph",
+"Ampere’s law cannot be applied to extract B = µ₀I/2R for a circular loop centre.": "concept",
+"The circular loop is placed in a plane with its centre at origin O and radius R.": "vectors",
+"The magnitude |dl × r| equals r dl for the circular loop elements.": "vectors",
+"dB magnitude is (μ₀ / 4π) * (I dl / (x² + R²)).": "concept",
+"Components of dB perpendicular to the x-axis sum to zero over the loop.": "vectors",
+"The dB⊥ component of dl is cancelled by the diametrically opposite dl element.": "vectors",
+"At the centre of the loop (x=0), the magnetic field B is (μ₀I / 2R) i-hat.": "field",
+"Example 4.5: A 12 A current wire is bent into a semi-circular arc of radius 2.0 cm.": "photo:bent wire",
+"Magnetic field magnitude of a semicircle is half that of a circular loop.": "field",
+"B for the 12 A, 2.0 cm semicircle is 1.9 × 10⁻⁴ T, directed into the plane.": "field",
+"Bending the wire in the opposite way results in same B magnitude but opposite direction.": "vectors",
+"Example 4.6: Tightly wound 100 turn coil, radius 10 cm, current 1 A.": "photo:wound coil",
+"For a tightly wound coil, each circular element is taken to have the same radius R.": "concept",
+"Magnetic field at the centre of a coil with N turns is B = μ₀NI / 2R.": "field",
+"Field at centre of 100 turn, 10 cm radius, 1 A coil is 6.28 × 10⁻⁴ T.": "field",
+"All magnetic fields are due to currents and intrinsic magnetic moments of particles.": "concept",
+"In Figure 4.7, XY is a finite conductor carrying current I.": "concept",
+"Magnetic field dB magnitude is inversely proportional to the square of the distance r.": "graph"
+}
+}

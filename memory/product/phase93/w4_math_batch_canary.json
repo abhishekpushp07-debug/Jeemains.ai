@@ -1,0 +1,779 @@
+{
+ "since": "2026-12-21T22:09:28",
+ "at": "2026-12-21T22:50:16.892116+00:00",
+ "subject": "math",
+ "batch": "canary",
+ "mode": "canary",
+ "run": {
+  "estimate": 1.65,
+  "eligible": {
+   "jee-math-11-sequences-and-series": 101,
+   "jee-math-12-integrals": 139,
+   "jee-math-11-straight-lines": 90
+  },
+  "chapters": {
+   "jee-math-11-sequences-and-series": {
+    "live_cards": 107,
+    "eligible": 101,
+    "skipped": 6,
+    "struct_sets": 3,
+    "writer_cards": 98,
+    "drafted_sets": 72,
+    "accepted_sets": 47,
+    "qa": 2,
+    "traps": 2,
+    "facts_checked": 184,
+    "escalated": 156,
+    "calib_sampled": 4,
+    "calib_agree": 2,
+    "spent": 0.7797,
+    "ai_calls": 20,
+    "cached_ai": 0,
+    "imported": [
+     47,
+     0
+    ]
+   },
+   "jee-math-12-integrals": {
+    "live_cards": 166,
+    "eligible": 139,
+    "skipped": 27,
+    "struct_sets": 2,
+    "writer_cards": 137,
+    "drafted_sets": 102,
+    "accepted_sets": 60,
+    "qa": 7,
+    "traps": 1,
+    "facts_checked": 260,
+    "escalated": 208,
+    "calib_sampled": 15,
+    "calib_agree": 11,
+    "spent": 1.2063,
+    "ai_calls": 26,
+    "cached_ai": 0,
+    "imported": [
+     56,
+     4
+    ]
+   },
+   "jee-math-11-straight-lines": {
+    "live_cards": 98,
+    "eligible": 90,
+    "skipped": 8,
+    "struct_sets": 8,
+    "writer_cards": 82,
+    "drafted_sets": 68,
+    "accepted_sets": 53,
+    "qa": 0,
+    "traps": 0,
+    "facts_checked": 192,
+    "escalated": 159,
+    "calib_sampled": 10,
+    "calib_agree": 9,
+    "spent": 0.7565,
+    "ai_calls": 17,
+    "cached_ai": 0,
+    "imported": [
+     51,
+     2
+    ]
+   }
+  },
+  "bucket_spent": 2.7425
+ },
+ "report": [
+  {
+   "chapter": "jee-math-11-sequences-and-series",
+   "live_cards": 107,
+   "eligible": 101,
+   "skipped": 6,
+   "skip_reasons": {
+    "worked_example": 2,
+    "long_derivation": 2,
+    "near_duplicate": 2
+   },
+   "cited_cards": 47,
+   "coverage_eligible": 0.465,
+   "coverage_all": 0.439,
+   "sets": 49,
+   "card_sets": 47,
+   "qa": 2,
+   "bands": {
+    "L1-30": 24,
+    "L31-70": 25
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 24,
+    "50": 23,
+    "85": 0
+   },
+   "traps": 2,
+   "spent": 0.7797,
+   "usd_per_eligible": 0.00772,
+   "usd_per_set": 0.0159,
+   "struct_sets": 3,
+   "writer_cards": 98,
+   "facts_checked": 184,
+   "escalation_pct": 84.8,
+   "calib_sampled": 4,
+   "calib_agree": 2,
+   "accepted_by_flash": 26,
+   "accepted_by_pro": 110,
+   "rejects": {
+    "number_not_in_source": 7,
+    "under_2_after_gates": 7,
+    "quote_not_verbatim": 6,
+    "under_2_after_lint": 9,
+    "tile_fit": 1,
+    "no_source_card": 1,
+    "verifier_correct": 10,
+    "verifier_teaches": 25,
+    "verifier_this_anchor": 28,
+    "under_2_after_verify": 23,
+    "verifier_entailed": 1,
+    "ambiguous_across_anchors": 3,
+    "under_2_after_ambiguity": 2
+   }
+  },
+  {
+   "chapter": "jee-math-12-integrals",
+   "live_cards": 166,
+   "eligible": 139,
+   "skipped": 27,
+   "skip_reasons": {
+    "worked_example": 19,
+    "long_derivation": 3,
+    "near_duplicate": 5
+   },
+   "cited_cards": 56,
+   "coverage_eligible": 0.403,
+   "coverage_all": 0.337,
+   "sets": 60,
+   "card_sets": 56,
+   "qa": 4,
+   "bands": {
+    "L1-30": 30,
+    "L31-70": 27,
+    "L71-100": 3
+   },
+   "content_ceiling": 85,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 30,
+    "50": 25,
+    "85": 5
+   },
+   "traps": 1,
+   "spent": 1.2063,
+   "usd_per_eligible": 0.00868,
+   "usd_per_set": 0.0201,
+   "struct_sets": 2,
+   "writer_cards": 137,
+   "facts_checked": 260,
+   "escalation_pct": 80.0,
+   "calib_sampled": 15,
+   "calib_agree": 11,
+   "accepted_by_flash": 48,
+   "accepted_by_pro": 127,
+   "rejects": {
+    "anchor_glyph": 16,
+    "under_2_after_lint": 12,
+    "quote_not_verbatim": 9,
+    "under_2_after_gates": 5,
+    "tile_fit": 1,
+    "no_source_card": 1,
+    "verifier_this_anchor": 31,
+    "verifier_teaches": 75,
+    "under_2_after_verify": 38,
+    "verifier_correct": 26,
+    "ambiguous_across_anchors": 5,
+    "under_2_after_ambiguity": 4
+   }
+  },
+  {
+   "chapter": "jee-math-11-straight-lines",
+   "live_cards": 98,
+   "eligible": 90,
+   "skipped": 8,
+   "skip_reasons": {
+    "long_derivation": 5,
+    "worked_example": 1,
+    "history_trivia": 1,
+    "near_duplicate": 1
+   },
+   "cited_cards": 51,
+   "coverage_eligible": 0.567,
+   "coverage_all": 0.52,
+   "sets": 51,
+   "card_sets": 51,
+   "qa": 0,
+   "bands": {
+    "L1-30": 34,
+    "L31-70": 17
+   },
+   "content_ceiling": 65,
+   "deal_L20_full_cap3": true,
+   "deal_L50_full_cap4": true,
+   "window_sets": {
+    "20": 34,
+    "50": 19,
+    "85": 0
+   },
+   "traps": 0,
+   "spent": 0.7565,
+   "usd_per_eligible": 0.00841,
+   "usd_per_set": 0.0148,
+   "struct_sets": 8,
+   "writer_cards": 82,
+   "facts_checked": 192,
+   "escalation_pct": 82.8,
+   "calib_sampled": 10,
+   "calib_agree": 9,
+   "accepted_by_flash": 32,
+   "accepted_by_pro": 115,
+   "rejects": {
+    "under_2_after_lint": 8,
+    "quote_not_verbatim": 7,
+    "under_2_after_gates": 5,
+    "number_not_in_source": 2,
+    "anchor_fit": 1,
+    "tile_fit": 2,
+    "no_source_card": 1,
+    "verifier_teaches": 25,
+    "verifier_correct": 25,
+    "under_2_after_verify": 14,
+    "verifier_this_anchor": 14,
+    "verifier_entailed": 1,
+    "ambiguous_across_anchors": 2,
+    "under_2_after_ambiguity": 1
+   }
+  }
+ ],
+ "booked_since_plan": 2.7425,
+ "card_review": [
+  {
+   "card": "wc-math11-sas-v3-036",
+   "fact": "Have n terms",
+   "quote": "have n terms: a, ar, ar², ..., arⁿ⁻¹",
+   "why": "Meaningless sentence fragment without context",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-036",
+   "fact": "The product P is a · (ar) · (ar²)",
+   "quote": "The product P is a · (ar) · (ar²) ",
+   "why": "Incomplete expression for the product of n terms",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-061",
+   "fact": "Is never less than the G.M",
+   "quote": "is never less than the G.M",
+   "why": "Meaningless sentence fragment",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-061",
+   "fact": "= (x + 1/x)/2 and G.M",
+   "quote": "= (x + 1/x)/2 and G.M",
+   "why": "Incomplete mathematical fragment",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-061",
+   "fact": "= √(x · 1/x) = 1",
+   "quote": "= √(x · 1/x) = 1",
+   "why": "Incomplete equation without context",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-031",
+   "fact": "Term n: (10ⁿ − 1)",
+   "quote": "Each term can now be written as (10ⁿ - 1)",
+   "why": "Missing the k/9 factor; term n is not just 10^n-1.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-082",
+   "fact": "Converges if n → ∞",
+   "quote": "the sum would converge to a/(1-r).",
+   "why": "Missing condition: only converges if |r| < 1.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-092",
+   "fact": "Numerator factor gives 0",
+   "quote": "Check for factors in the numerator that might make specific terms zero",
+   "why": "Vague statement missing conditions for when it equals 0.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-108",
+   "fact": "Diverges as n → ∞",
+   "quote": "Such terms never reach a finite non-zero limit as n goes to infinity",
+   "why": "Alternating GPs converge if |r| < 1; lacks condition",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sas-v3-109",
+   "fact": "n² term dominates",
+   "quote": "as n increases, the n² term dominates the behavior",
+   "why": "Card has an error; n³ dominates a cubic sequence",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-111",
+   "fact": "∫ √t (1 − t²)² dt",
+   "quote": "This converts the trigonometric integral into a polynomial-like integral: ∫ √t (1 - t²)² dt",
+   "why": "Expression meaningless out of context; specific worked calculation.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-111",
+   "fact": "The limits must be adjusted",
+   "quote": "The limits must be adjusted: for φ=0, t=0; for φ=π/2, t=1",
+   "why": "Missing crucial condition: only true for definite integrals.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-111",
+   "fact": "For φ=0, t=0",
+   "quote": "The limits must be adjusted: for φ=0, t=0; for φ=π/2, t=1",
+   "why": "Specific calculation limit step.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-111",
+   "fact": "For φ=π/2, t=1",
+   "quote": "The limits must be adjusted: for φ=0, t=0; for φ=π/2, t=1",
+   "why": "Specific calculation limit step.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-011",
+   "fact": "Integral is always positive",
+   "quote": "the integral is always positive where defined, meaning the tangent function is always increasing",
+   "why": "Mathematically false; tan x can be negative where defined.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-012",
+   "fact": "Negative sign is mandatory",
+   "quote": "Forgetting the negative sign. Unlike tan x giving sec² x, cot x gives -cosec² x.",
+   "why": "Vague imperative without context.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-013",
+   "fact": "Result is negative",
+   "quote": "Remember that integrals resulting in 'co-' functions are negative.",
+   "why": "Vague statement without context.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-014",
+   "fact": "Fails for n = −1",
+   "quote": "The general power rule for integration, ∫ x^n dx = [x^(n+1)/(n+1)], is mathematically undefined when n = -1",
+   "why": "Misleading: the power rule fails for n=-1, not this rule.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-014",
+   "fact": "Use log|x|, not log x",
+   "quote": "The absolute value |x| is crucial because the logarithm function is only defined for positive real numbers",
+   "why": "Method tip / imperative.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-017",
+   "fact": "Substitute t = g(x)",
+   "quote": "By setting g(x) = t, the g'(x) dx part simply becomes dt",
+   "why": "Method tip / imperative.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-018",
+   "fact": "Substitute t = ax + b",
+   "quote": "where a and b are constants and a ≠ 0, we can substitute t = ax + b.",
+   "why": "Method tip / imperative.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-020",
+   "fact": "No negative sign",
+   "quote": "since the derivative of the denominator (sin x) is positive (cos x), no negative sign appears.",
+   "why": "Vague phrase independent of context.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-038",
+   "fact": "Condition: differ­entiable u, v",
+   "quote": "The formula assumes the functions are differentiable",
+   "why": "v needs only to be integrable, not differentiable",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-044",
+   "fact": "x/2 √(x²−a²) − a²/2 log|x+√|",
+   "quote": "∫ √(x²-a²) dx = x/2√(x²-a²)-a²/2log|x+√(x²-a²)|",
+   "why": "Square root content is missing in the tile text",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-045",
+   "fact": "Represents area of semicircle",
+   "quote": "Geometrically, the integral ∫√(a² - x²) dx represents the area under a semicircle",
+   "why": "Indefinite integral is an area function, not the area itself",
+   "tier": "flash+calib"
+  },
+  {
+   "card": "wc-math12-i-v3-070",
+   "fact": "∫₀ⁿ [x] dx = n(n−1)/2",
+   "quote": "∫₀ⁿ [x] dx = n(n-1)/2, n ∈ mathbbZ⁺",
+   "why": "Fails if n is not an integer (missing n ∈ ℤ⁺)",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-072",
+   "fact": "If sum is 1, Ans: (b−a)/2",
+   "quote": "If f(x) + f(a+b-x) = 1 in a fraction, the integral is simply (b-a)/2.",
+   "why": "Vague wording; does not specify what sum is 1",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-076",
+   "fact": "Graph: rotational symmetry",
+   "quote": "An odd function satisfies the condition f(-x) = -f(x), meaning its graph has rotational symmetry about the origin.",
+   "why": "Missing 'about the origin' for rotational symmetry",
+   "tier": "flash+calib"
+  },
+  {
+   "card": "wc-math12-i-v3-098",
+   "fact": "Result: 4/15 (1 − x⁻³)⁵/⁴",
+   "quote": "Substituting back: (4/15)(1 - x⁻³)^(5/4) + C.",
+   "why": "Missing constant of integration C",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-113",
+   "fact": "Requires completing the square",
+   "quote": "rewrite the quadratic by completing the square to apply the standard integral formula",
+   "why": "This anchor is already a completed square form",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-157",
+   "fact": "Quadratic: Use (Bx + C)",
+   "quote": "irreducible quadratic: (x-a)(x²+bx+c) gives A/(x-a) + (Bx+C)/(x²+bx+c).",
+   "why": "Missing condition: quadratic must be irreducible to require this form.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-165",
+   "fact": "x becomes (a+b)/2",
+   "quote": "∫_a^b x f(x) dx = (a+b)/2 ∫_a^b f(x) dx",
+   "why": "Missing condition: x only becomes (a+b)/2 if f(a+b-x) = f(x).",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-166",
+   "fact": "dx = 2t dt",
+   "quote": "substituting x+2 = t² but forgetting to square the 't' in the dx calculation; always derive dx = 2t dt carefully.",
+   "why": "If ax+b=t², then a dx = 2t dt, not dx = 2t dt.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-168",
+   "fact": "Integration constant C = 0",
+   "quote": "the constant of integration C is omitted because it cancels out during the subtraction F(b) − F(a).",
+   "why": "C is not 0; it simply cancels out during subtraction.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-170",
+   "fact": "y/2√(y²+a²) + a²/2 log|y+...|",
+   "quote": "∫ √(y²+a²) dy = y/2√(y²+a²) + a²/2log|y+√(y²+a²)|+C",
+   "why": "Using '...' makes the mathematical expression formally incomplete and ambiguous.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math12-i-v3-186",
+   "fact": "Decom­position: (Cx + D)/(x²+1)",
+   "quote": "The decomposition form is A/(x-1) + B/(x+1) + (Cx+D)/(x²+1).",
+   "why": "This is the decomposition of 1/(x⁴-1), not of the polynomial x⁴-1 itself.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-014",
+   "fact": "The line falls from left to right",
+   "quote": "For 90° < θ < 180° (obtuse), θ is in the second quadrant where tangent is negative; the line falls from left to right",
+   "why": "Missing the necessary condition (slope < 0) to be generally true.",
+   "tier": "flash+calib"
+  },
+  {
+   "card": "wc-math11-sl-v3-024",
+   "fact": "The slope is zero",
+   "quote": "If a line is horizontal, Δy is 0, so the slope is zero",
+   "why": "Missing the necessary condition (horizontal line).",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-080",
+   "fact": "Ax + C = 0",
+   "quote": "Setting y = 0 gives the x-intercept: Ax + C = 0, so x = -C/A",
+   "why": "Meaningless algebraic fragment without context.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-080",
+   "fact": "X = −C/A",
+   "quote": "Setting y = 0 gives the x-intercept: Ax + C = 0, so x = -C/A",
+   "why": "Misleading standalone; missing the context of an x-intercept.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-080",
+   "fact": "By + C = 0",
+   "quote": "Similarly, setting x = 0 gives the y-intercept: By + C = 0, so y = -C/B",
+   "why": "Meaningless algebraic fragment without context.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-080",
+   "fact": "Y = −C/B",
+   "quote": "Similarly, setting x = 0 gives the y-intercept: By + C = 0, so y = -C/B",
+   "why": "Misleading standalone; missing the context of a y-intercept.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-101",
+   "fact": "Height = √3a",
+   "quote": "Here s=2a, so height = √3a",
+   "why": "False generally; height is only √3a if the side is 2a.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-101",
+   "fact": "H² + a² = (2a)²",
+   "quote": "and the third vertex (h, 0): h² + a² = (2a)².",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-101",
+   "fact": "Solving gives h² = 3a²",
+   "quote": "Solving gives h² = 3a², so h = ±√3a",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-102",
+   "fact": "7)² + (0",
+   "quote": "Substituting the coordinates, we get (x – 7)² + (0 – 6)² = (x – 3)² + (0 – 4)²",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-102",
+   "fact": "6)² = (x",
+   "quote": "Substituting the coordinates, we get (x – 7)² + (0 – 6)² = (x – 3)² + (0 – 4)²",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-102",
+   "fact": "3)² + (0",
+   "quote": "Substituting the coordinates, we get (x – 7)² + (0 – 6)² = (x – 3)² + (0 – 4)²",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-102",
+   "fact": "14x + 49 + 36 = x²",
+   "quote": "Expanding both sides: x² – 14x + 49 + 36 = x² – 6x + 9 + 16",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-102",
+   "fact": "6x + 9 + 16",
+   "quote": "Expanding both sides: x² – 14x + 49 + 36 = x² – 6x + 9 + 16",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-102",
+   "fact": "–14x + 85 = –6x + 25",
+   "quote": "The x² terms cancel out, leaving a linear equation: –14x + 85 = –6x + 25",
+   "why": "Meaningless algebraic fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-009",
+   "fact": "θ = 90° ⇒ tan 90°",
+   "quote": "Since tan 90° involves a division by zero in the ratio sin 90° / cos 90°, the value is not a real number",
+   "why": "Incomplete and meaningless fragment.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-037",
+   "fact": "Equal magnitude, m = 1",
+   "quote": "If intercepts are equal in magnitude but opposite in sign, m is 1.",
+   "why": "Missing condition 'opposite in sign'",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-046",
+   "fact": "cosω = A/√(A² + B²)",
+   "quote": "resulting coefficients of x and y represent cosω and sinω",
+   "why": "Sign depends on C; lacks the plus-minus.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-060",
+   "fact": "Det ≠ 0: lines form triangle",
+   "quote": "If the determinant is non-zero, the lines form a triangle",
+   "why": "Fails if two lines are parallel.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-071",
+   "fact": "+ sign: origin bisector",
+   "quote": "To find the bisector of the angle containing the origin, make C₁ and C₂ positive; then the '+' sign gives that bisector",
+   "why": "Fails if C1 or C2 is negative.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-072",
+   "fact": "A₁A₂ + B₁B₂ > 0: + is obtuse",
+   "quote": "A1A₂ + B1B₂ > 0 ⇒ + is obtuse",
+   "why": "Strictly false if C1, C2 not positive.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-072",
+   "fact": "A₁A₂ + B₁B₂ < 0: + is acute",
+   "quote": "If the product sum is negative, the '+' sign yields the acute bisector",
+   "why": "Strictly false if C1, C2 not positive.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-082",
+   "fact": "Dist point to line = image",
+   "quote": "The distance from the point to the line is exactly equal to the distance from the line to the image.",
+   "why": "Equates a distance to a point; mathematically incorrect phrasing.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-087",
+   "fact": "Needs two data points",
+   "quote": "To find the specific relationship, we need two data points (C₁, L₁) and (C₂, L₂)",
+   "why": "A line can be found with just one point and slope.",
+   "tier": "pro"
+  },
+  {
+   "card": "wc-math11-sl-v3-089",
+   "fact": "x: independent variable",
+   "quote": "selling price (x) acts as the independent variable and the quantity sold (y) as the dependent variable",
+   "why": "In coordinate geometry, x is not inherently the independent variable.",
+   "tier": "pro"
+  }
+ ],
+ "calibration": {
+  "subject": "math",
+  "at": "2026-12-21T22:50:16.848339+00:00",
+  "chapters": [
+   "jee-math-11-sequences-and-series",
+   "jee-math-12-integrals",
+   "jee-math-11-straight-lines"
+  ],
+  "sampled": 29,
+  "agree": 22,
+  "agreement": 0.7586,
+  "threshold": 0.97,
+  "all_pro": true,
+  "disagreements": [
+   {
+    "set": "wc-math11-sas-v3-036",
+    "fact": "A, ar, ar², ..., arⁿ⁻¹",
+    "pro": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    },
+    "why": "General terms of a G.P., not specific to the product"
+   },
+   {
+    "set": "wc-math11-sas-v3-073",
+    "fact": "a is the first term",
+    "pro": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    },
+    "why": "Just a label for a standard variable."
+   },
+   {
+    "set": "wc-math12-i-v3-045",
+    "fact": "Represents area of semicircle",
+    "pro": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    },
+    "why": "Indefinite integral is an area function, not the area itself"
+   },
+   {
+    "set": "wc-math12-i-v3-073",
+    "fact": "Uses additive property P₂",
+    "pro": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    },
+    "why": "Method label / reference to a property name"
+   },
+   {
+    "set": "wc-math12-i-v3-076",
+    "fact": "Graph: rotational symmetry",
+    "pro": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    },
+    "why": "Missing 'about the origin' for rotational symmetry"
+   },
+   {
+    "set": "wc-math12-i-v3-175",
+    "fact": "Multiply by xⁿ⁻¹",
+    "pro": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    },
+    "why": "This is a procedural method tip."
+   },
+   {
+    "set": "wc-math11-sl-v3-014",
+    "fact": "The line falls from left to right",
+    "pro": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    },
+    "why": "Missing the necessary condition (slope < 0) to be generally true."
+   }
+  ]
+ }
+}

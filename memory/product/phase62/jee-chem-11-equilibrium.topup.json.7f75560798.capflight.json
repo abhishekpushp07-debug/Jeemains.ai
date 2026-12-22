@@ -1,0 +1,289 @@
+{
+"specs": {
+"Barium sulphate ($BaSO_4$) at 298 K has a calculated molar solubility ($S$) of $1.05 \\times 10^{-5}$ mol L⁻¹.": {
+"family": "ksp",
+"salt": "BaSO₄",
+"Ksp": 1.1e-10,
+"x": 1,
+"y": 1,
+"common": 0
+},
+"For the salt $A_2X_3$, the experimental solubility product $K_{sp}$ is $1.1 \\times 10^{-23}$.": {
+"family": "ksp",
+"salt": "A₂X₃",
+"Ksp": 1.1e-23,
+"x": 2,
+"y": 3,
+"common": 0
+},
+"In weak acid salt equilibria, the ratio $[X^-] / [HX]$ is determined by $K_a / [H^+]$.": {
+"family": "graph",
+"x": {
+"label": "pH",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "[X⁻]/[HX]",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "10**(x-4.74)",
+"label": "Ratio vs pH"
+}
+]
+},
+"Solubility $S$ at a specific pH relates to $K_{sp}$ by $K_{sp} = S^2 \\{K_a / (K_a + [H^+])\\}$.": {
+"family": "graph",
+"x": {
+"label": "pH",
+"min": 0,
+"max": 14
+},
+"y": {
+"label": "S (mol/L)",
+"min": 0,
+"max": 0.01
+},
+"curves": [
+{
+"fn": "sqrt(1e-10 * (10**-x + 1e-5) / 1e-5)",
+"label": "S(pH)"
+}
+]
+},
+"The equation for solubility as a function of pH is $S = \\{K_{sp} ([H^+] + K_a) / K_a\\}^{1/2}$.": {
+"family": "graph",
+"x": {
+"label": "pH",
+"min": 0,
+"max": 14
+},
+"y": {
+"label": "S (mol/L)",
+"min": 0,
+"max": 0.01
+},
+"curves": [
+{
+"fn": "sqrt(1e-10 * (10**-x + 1e-5) / 1e-5)",
+"label": "S(pH)"
+}
+]
+},
+"For all aqueous solutions, the water ionization relationship $pH + pOH = pK_w$ must be satisfied.": {
+"family": "kw",
+"pH": 7
+},
+"pH paper determines pH for fresh juices, soft drinks, body fluids, and various water samples.": {
+"family": "phscale",
+"H": 1e-07
+},
+"For the heterogeneous equilibrium $CaCO_3 (s) \\rightleftharpoons CaO(s) + CO_2(g)$, $K_p = 167$ at 1073 K.": {
+"family": "kpkc",
+"Kc": 1.87,
+"T": 1073,
+"dn": 1
+},
+"The Haber process equilibrium $N_2 (g) + 3H_2 (g) \\rightleftharpoons 2NH_3 (g)$ has $K_c = 1.7 \\times 10^2$ at 500 K.": {
+"family": "eqconc",
+"kf": 170,
+"kr": 1,
+"A0": 1
+},
+"For $H_2 (g) + I_2 (g) \\rightleftharpoons 2HI (g)$, the equilibrium constant is 54.8 at 700 K.": {
+"family": "eqconc",
+"kf": 54.8,
+"kr": 1,
+"A0": 1
+},
+"In the reduction $FeO (s) + CO (g) \\rightleftharpoons Fe (s) + CO_2 (g)$, $K_p = 0.265$ atm at 1050 K.": {
+"family": "kpkc",
+"Kc": 0.265,
+"T": 1050,
+"dn": 0
+},
+"At 500 K, the equilibrium constant $K_c$ for ammonia synthesis is measured as 0.061.": {
+"family": "eqconc",
+"kf": 0.061,
+"kr": 1,
+"A0": 1
+},
+"Bromine monochloride decomposition $2BrCl (g) \\rightleftharpoons Br_2 (g) + Cl_2 (g)$ has $K_c = 32$ at 500 K.": {
+"family": "eqconc",
+"kf": 32,
+"kr": 1,
+"A0": 1
+},
+"At 1127 K and 1 atm, the $C(s)/CO_2(g)$ equilibrium mixture contains 90.55% CO by mass.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 800,
+"max": 1500
+},
+"y": {
+"label": "CO %",
+"min": 0,
+"max": 100
+},
+"points": [
+{
+"x": 1127,
+"y": 90.55,
+"label": "Eq point"
+}
+]
+},
+"Vinegar is an acidic solution typically showing a measured pH of 3.76.": {
+"family": "phscale",
+"H": 0.000174
+},
+"The ionization constant $K_a$ of hydrofluoric acid ($HF$) at 298 K is $6.8 \\times 10^{-4}$.": {
+"family": "weakacid",
+"Ka": 0.00068,
+"C": 0.1
+},
+"Hydrocyanic acid ($HCN$) is very weak, with $K_a = 4.8 \\times 10^{-9}$ at 298 K.": {
+"family": "weakacid",
+"Ka": 4.8e-09,
+"C": 0.1
+},
+"Phenol, acting as a very weak acid, has an ionization constant of $1.0 \\times 10^{-10}$.": {
+"family": "weakacid",
+"Ka": 1e-10,
+"C": 0.1
+},
+"The first ionization constant ($K_{a1}$) of the diprotic acid $H_2S$ is $9.1 \\times 10^{-8}$.": {
+"family": "weakacid",
+"Ka": 9.1e-08,
+"C": 0.1
+},
+"The second dissociation constant ($K_{a2}$) of $H_2S$ is significantly smaller at $1.2 \\times 10^{-13}$.": {
+"family": "weakacid",
+"Ka": 1.2e-13,
+"C": 0.1
+},
+"Acetic acid, a common weak acid, has an ionization constant $K_a = 1.74 \\times 10^{-5}$.": {
+"family": "weakacid",
+"Ka": 1.74e-05,
+"C": 0.1
+},
+"A 0.005 M aqueous solution of the base codeine has a pH of 9.95.": {
+"family": "phscale",
+"H": 1.12e-10
+},
+"The pH of human muscle fluid is slightly acidic with a value of 6.83.": {
+"family": "phscale",
+"H": 1.48e-07
+},
+"Human stomach fluid is highly acidic, typically maintaining a pH around 1.2.": {
+"family": "phscale",
+"H": 0.0631
+},
+"Human blood is slightly basic, strictly maintained at a pH of 7.38.": {
+"family": "phscale",
+"H": 4.17e-08
+},
+"The pH of milk is nearly neutral, typically measured at 6.8.": {
+"family": "phscale",
+"H": 1.58e-07
+},
+"Black coffee is acidic, with a typical pH value of 5.0.": {
+"family": "phscale",
+"H": 1e-05
+},
+"Tomato juice is moderately acidic, showing a pH of approximately 4.2.": {
+"family": "phscale",
+"H": 6.31e-05
+},
+"Lemon juice is highly acidic, with a typical pH value of 2.2.": {
+"family": "phscale",
+"H": 0.00631
+},
+"Egg white is a basic biological substance with a pH value of 7.8.": {
+"family": "phscale",
+"H": 1.58e-08
+}
+},
+"report": {
+"template_planned": 44,
+"spec_written": 43,
+"code_ok": 41,
+"judged_ok": 30,
+"ideas": 51,
+"template_coverage_after": 0.588
+},
+"why": {
+"The reaction $2NOCl (g) \\rightleftharpoons 2NO (g) + Cl_2 (g)$ has $K_p = 1.8 \\times 10^{-2}$ at 500 K.": "Generic concentration graph does not match specific NOCl reaction.",
+"The reaction $NO (g) + O_3 (g) \\rightleftharpoons NO_2 (g) + O_2 (g)$ has $K_c = 6.3 \\times 10^{14}$ at 1000 K.": "Generic concentration graph does not match specific NO reaction.",
+"The formation of nitrous oxide $2N_2 (g) + O_2 (g) \\rightleftharpoons 2N_2O (g)$ has $K_c = 2.0 \\times 10^{-37}$.": "Generic concentration graph does not match specific N2O reaction.",
+"For $2SO_2(g) + O_2(g) \\rightleftharpoons 2SO_3 (g)$ at 450 K, $K_p$ is $2.0 \\times 10^{10}$ bar⁻¹.": "Generic concentration graph does not match specific SO2 reaction.",
+"In a 0.1 M bromoacetic acid solution, the degree of ionization $\\alpha$ is 0.132.": "Degree of ionization alpha mismatch with 0.132",
+"The $pK_a$ value for acetic acid, calculated as $-\\log(K_a)$, is 4.74.": "Shows acetic acid pKa instead of pKa calculation value"
+},
+"figplan": {
+"Barium sulphate ($BaSO_4$) at 298 K has a calculated molar solubility ($S$) of $1.05 \\times 10^{-5}$ mol L⁻¹.": "ksp",
+"For the salt $A_2X_3$, the experimental solubility product $K_{sp}$ is $1.1 \\times 10^{-23}$.": "ksp",
+"Problem 6.26: The calculated molar solubility $S$ of $A_2X_3$ is $1.0 \\times 10^{-5}$ mol/L.": "ksp",
+"Ferric ion is quantitatively estimated by precipitation as its hydroxide or hydrated ferric oxide.": "photo:iron hydroxide precipitate",
+"Barium ion is quantitatively estimated through precipitation in the form of its sulphate, $BaSO_4$.": "photo:barium sulphate precipitate",
+"In weak acid salt equilibria, the ratio $[X^-] / [HX]$ is determined by $K_a / [H^+]$.": "graph",
+"Solubility $S$ at a specific pH relates to $K_{sp}$ by $K_{sp} = S^2 \\{K_a / (K_a + [H^+])\\}$.": "graph",
+"The equation for solubility as a function of pH is $S = \\{K_{sp} ([H^+] + K_a) / K_a\\}^{1/2}$.": "graph",
+"For all aqueous solutions, the water ionization relationship $pH + pOH = pK_w$ must be satisfied.": "kw",
+"pH paper determines pH for fresh juices, soft drinks, body fluids, and various water samples.": "phscale",
+"The reaction $2NOCl (g) \\rightleftharpoons 2NO (g) + Cl_2 (g)$ has $K_p = 1.8 \\times 10^{-2}$ at 500 K.": "concept",
+"For the heterogeneous equilibrium $CaCO_3 (s) \\rightleftharpoons CaO(s) + CO_2(g)$, $K_p = 167$ at 1073 K.": "kpkc",
+"The reaction $NO (g) + O_3 (g) \\rightleftharpoons NO_2 (g) + O_2 (g)$ has $K_c = 6.3 \\times 10^{14}$ at 1000 K.": "concept",
+"The formation of nitrous oxide $2N_2 (g) + O_2 (g) \\rightleftharpoons 2N_2O (g)$ has $K_c = 2.0 \\times 10^{-37}$.": "concept",
+"For $2SO_2(g) + O_2(g) \\rightleftharpoons 2SO_3 (g)$ at 450 K, $K_p$ is $2.0 \\times 10^{10}$ bar⁻¹.": "concept",
+"The Haber process equilibrium $N_2 (g) + 3H_2 (g) \\rightleftharpoons 2NH_3 (g)$ has $K_c = 1.7 \\times 10^2$ at 500 K.": "eqconc",
+"Water vapor and carbon monoxide react at 725 K: $H_2O (g) + CO (g) \\rightleftharpoons H_2 (g) + CO_2 (g)$.": "concept",
+"For $H_2 (g) + I_2 (g) \\rightleftharpoons 2HI (g)$, the equilibrium constant is 54.8 at 700 K.": "eqconc",
+"In the reduction $FeO (s) + CO (g) \\rightleftharpoons Fe (s) + CO_2 (g)$, $K_p = 0.265$ atm at 1050 K.": "kpkc",
+"At 500 K, the equilibrium constant $K_c$ for ammonia synthesis is measured as 0.061.": "eqconc",
+"Bromine monochloride decomposition $2BrCl (g) \\rightleftharpoons Br_2 (g) + Cl_2 (g)$ has $K_c = 32$ at 500 K.": "eqconc",
+"At 1127 K and 1 atm, the $C(s)/CO_2(g)$ equilibrium mixture contains 90.55% CO by mass.": "graph",
+"Standard Gibbs energies of formation at 298K: $NO_2=52.0$, $NO=87.0$, $O_2=0$ (kJ/mol).": "concept",
+"The reaction $H_2(g) + Br_2(g) \\rightleftharpoons 2HBr(g)$ reaches equilibrium with $K_c = 1.6 \\times 10^5$ at 1024K.": "concept",
+"Hydrogen production from methane $CH_4 (g) + H_2O (g) \\rightleftharpoons CO (g) + 3H_2 (g)$ is endothermic.": "concept",
+"The gas-phase decomposition of $PCl_5$ to $PCl_3$ and $Cl_2$ has $\\Delta_rH^\\circ = 124.0$ kJ mol⁻¹.": "concept",
+"Methane, used for dihydrogen production, is primarily extracted from natural gas sources.": "photo:natural gas flame",
+"In stage one, methane reacts with high-temperature steam to produce $CO$ and $H_2$.": "concept",
+"The water gas shift reaction is defined as $CO (g) + H_2O (g) \\rightleftharpoons CO_2 (g) + H_2 (g)$.": "concept",
+"For the water gas shift reaction at 400°C, the equilibrium constant $K_p$ equals 10.1.": "eqconc",
+"The dissociation of chlorine $Cl_2 (g) \\rightleftharpoons 2Cl (g)$ has a very small $K_c = 5 \\times 10^{-39}$.": "concept",
+"The reaction $Cl_2 (g) + 2NO (g) \\rightleftharpoons 2NOCl (g)$ has $K_c = 3.7 \\times 10^8$.": "eqconc",
+"For the reaction $Cl_2 (g) + 2NO_2 (g) \\rightleftharpoons 2NO_2Cl (g)$, $K_c$ is 1.8.": "eqconc",
+"Ozone formation $3O_2 (g) \\rightleftharpoons 2O_3 (g)$ has a negligible $K_c = 2.0 \\times 10^{-50}$ at 25°C.": "concept",
+"At 25°C, the equilibrium concentration of $O_2$ in air is approximately $1.6 \\times 10^{-2}$ M.": "concept",
+"Methanation reaction $CO(g) + 3H_2(g) \\rightleftharpoons CH_4(g) + H_2O(g)$ has $K_c = 3.90$ at 1300 K.": "eqconc",
+"Soft drinks contain a hydrogen ion concentration of approximately $3.8 \\times 10^{-3}$ M.": "concept",
+"Vinegar is an acidic solution typically showing a measured pH of 3.76.": "phscale",
+"The ionization constant $K_a$ of hydrofluoric acid ($HF$) at 298 K is $6.8 \\times 10^{-4}$.": "weakacid",
+"Formic acid ($HCOOH$) has an ionization constant $K_a$ of $1.8 \\times 10^{-4}$ at 298 K.": "weakacid",
+"Hydrocyanic acid ($HCN$) is very weak, with $K_a = 4.8 \\times 10^{-9}$ at 298 K.": "weakacid",
+"Phenol, acting as a very weak acid, has an ionization constant of $1.0 \\times 10^{-10}$.": "weakacid",
+"The first ionization constant ($K_{a1}$) of the diprotic acid $H_2S$ is $9.1 \\times 10^{-8}$.": "weakacid",
+"The second dissociation constant ($K_{a2}$) of $H_2S$ is significantly smaller at $1.2 \\times 10^{-13}$.": "weakacid",
+"Acetic acid, a common weak acid, has an ionization constant $K_a = 1.74 \\times 10^{-5}$.": "weakacid",
+"In a 0.1 M bromoacetic acid solution, the degree of ionization $\\alpha$ is 0.132.": "concept",
+"Codeine, a weak base found in medicine, has the chemical formula $C_{18}H_{21}NO_3$.": "concept",
+"A 0.005 M aqueous solution of the base codeine has a pH of 9.95.": "phscale",
+"The ionization constant for aniline, a weak organic base, is provided in Table 6.7.": "concept",
+"The $pK_a$ value for acetic acid, calculated as $-\\log(K_a)$, is 4.74.": "concept",
+"Dimethylamine, a weak organic base, has an ionization constant $K_b$ of $5.4 \\times 10^{-4}$.": "weakacid",
+"The pH of human muscle fluid is slightly acidic with a value of 6.83.": "phscale",
+"Human stomach fluid is highly acidic, typically maintaining a pH around 1.2.": "phscale",
+"Human blood is slightly basic, strictly maintained at a pH of 7.38.": "phscale",
+"Human saliva is slightly acidic, typically found at a pH of 6.4.": "concept",
+"The pH of milk is nearly neutral, typically measured at 6.8.": "phscale",
+"Black coffee is acidic, with a typical pH value of 5.0.": "phscale",
+"Tomato juice is moderately acidic, showing a pH of approximately 4.2.": "phscale",
+"Lemon juice is highly acidic, with a typical pH value of 2.2.": "phscale",
+"Egg white is a basic biological substance with a pH value of 7.8.": "phscale"
+}
+}

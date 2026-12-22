@@ -1,0 +1,4998 @@
+{
+ "at": "2026-12-21T23:20:10.732029+00:00",
+ "chapter": "jee-chem-12-coordination-compounds",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-12-coordination-compounds",
+  "skipped_by_model": 6,
+  "traps": 4,
+  "traps_verified": 6,
+  "traps_unresolved": 9,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Cisplatin is a drug [this_anchor] (pro): Specific application of cisplatin belongs under its own anchor",
+   "Fe²⁺ test: negative [correct] (pro): Missing condition: only true for specific complexes like K4[Fe(CN)6]",
+   "Hybrid­ization: sp³d² [correct] (pro): Missing condition: high spin complexes can also be tetrahedral (sp3)",
+   "[CoF₆]³⁻: n = 4 [this_anchor] (pro): Fact specific to this complex belongs under its own anchor",
+   "[NiCl₄]²⁻: param­agnetic [this_anchor] (pro): Fact specific to this complex belongs under its own anchor",
+   "[Ni(CN)₄]²⁻: Diamagnetic [this_anchor] (pro): Fact specific to this complex belongs under its own anchor",
+   "Hybrid­ization is d²sp³ [correct] (pro): Missing condition: only true for Coordination Number 6",
+   "[Ti(H₂O)₆]³⁺ is violet [this_anchor] (pro): Fact specific to this complex belongs under its own anchor",
+   "Chlorophyll: Mg²⁺ [this_anchor] (pro): Belongs under specific compound",
+   "Vitamin B₁₂: Co³⁺ [this_anchor] (pro): Specific anchor exists",
+   "Pb poisoning: EDTA [this_anchor] (pro): Specific anchor exists",
+   "Cause: d-d transition [teaches] (pro): Lacks context of what it causes (colour)",
+   "Ni(CO)₄: oxidation state 0 [this_anchor] (pro): Belongs to specific complex anchor",
+   "Fe(CO)₅: trigonal bipyramidal [this_anchor] (pro): Belongs to specific complex anchor",
+   "Δₜ ≈ 4/9 Δₒ [this_anchor] (pro): Relates directly to tetrahedral splitting",
+   "d⁰/d¹⁰ is colourless [this_anchor] (pro): General principle with own anchor",
+   "Ligands: alphabetical order [this_anchor] (pro): Belongs under naming order anchor",
+   "NH₃: named as ammine [this_anchor] (pro): Belongs under ligand names anchor",
+   "Ni²⁺(aq): green hexaaqua [this_anchor] (pro): Specific property of the hexaaqua ion, better under its own anchor",
+   "d¹−d³: always d²sp³ [correct/teaches] (pro): Missing condition: only true for octahedral complexes",
+   "Nitrito-N: Yellow [correct/teaches] (pro): Color yellow is specific to this complex, not generally true",
+   "Complex: Use bis/tris [correct/teaches] (pro): Ambiguous wording; it is complex ligands, not the complex itself",
+   "Tetrahedral: 0 isomers [correct/teaches] (pro): MABXL tetrahedral has 2 optical isomers; not 0 isomers",
+   "No MA₂B₂ geometric isomers [this_anchor] (pro): General property of tetrahedral geometry, not this complex"
+  ],
+  "lint_examples": [
+   "CN = 6: Octahedral: ascii_subscript",
+   "CN = 4: Tetrahedral: ascii_subscript",
+   "Cation named first: label_tile",
+   "Anions end in -o: label_tile",
+   "Identifies linkage isomers: label_tile",
+   "n = 2: μ ≈ 2.83 BM: ascii_subscript",
+   "μ = 1.73 BM: n = 1: ascii_subscript",
+   "μ = 5.92 BM: n = 5: ascii_subscript",
+   "Free ion d-orbitals degenerate: label_tile",
+   "ANCHOR Δₜ = 4/9 Δₒ: worked_calc",
+   "μ ≈ 4.899 BM: ascii_subscript",
+   "M → CO: pi bond: ascii_subscript",
+   "Zn displaces Au: label_tile",
+   "I⁻ < F⁻ < H₂O < NH₃ < CO: ascii_subscript",
+   "CO/CN⁻: strong field: ascii_subscript",
+   "Independent of metal: label_tile",
+   "Absorbs blue-green: label_tile",
+   "Absorbs yel­low-green: label_tile",
+   "Transmits violet: label_tile",
+   "Ni oxidation state is +II: ascii_subscript",
+   "Metal ends in '-ate': label_tile",
+   "Cation named first: label_tile",
+   "Cation named before anion: label_tile",
+   "Magnetic moment: μ = 0 BM: ascii_subscript",
+   "[Mn(CN)₆]³⁻: n = 2 (low spin): ascii_subscript",
+   "Absorbs red and blue-violet: label_tile",
+   "CN⁻: Δ₀ > P (low spin): ascii_subscript",
+   "[Fe(CN)₆]³⁻: n = 1: ascii_subscript",
+   "μ ≈ 1.73 BM: ascii_subscript",
+   "μ ≈ 5.92 BM: ascii_subscript",
+   "I⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O: ascii_subscript",
+   "H₂O < NH₃ < en < CN⁻ < CO: ascii_subscript",
+   "CN⁻, CO: large Δ₀, low-spin: ascii_subscript",
+   "Lowers complex symmetry: label_tile",
+   "Ammine listed before Aqua: label_tile",
+   "Metal retains elemental name: label_tile",
+   "Used for 'di' in ligand name: label_tile"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 19,
+   "fact_label_tile": 17,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "tile_fit": 17,
+   "under_2_after_gates": 11,
+   "quote_not_verbatim": 12,
+   "under_2_after_lint": 6,
+   "anchor_fit": 8,
+   "number_not_in_source": 3,
+   "verifier_this_anchor": 16,
+   "verifier_correct": 7,
+   "under_2_after_verify": 9,
+   "verifier_teaches": 5,
+   "ambiguous_across_anchors": 18,
+   "under_2_after_ambiguity": 8
+  },
+  "trap_sources": {
+   "writer": 4
+  },
+  "card_review": [
+   {
+    "card": "wc-chem12-cc-v3-008",
+    "fact": "Fe²⁺ test: negative",
+    "quote": "K₄[Fe(CN)₆] gives K⁺ and [Fe(CN)₆]⁴⁻, but no free Fe²⁺ or CN⁻.",
+    "why": "Missing condition: only true for specific complexes like K4[Fe(CN)6]",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-cc-v3-032",
+    "fact": "Hybrid­ization: sp³d²",
+    "quote": "the metal must use its outer 4d orbitals for octahedral hybridization, resulting in sp³d².",
+    "why": "Missing condition: high spin complexes can also be tetrahedral (sp3)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-cc-v3-036",
+    "fact": "Hybrid­ization is d²sp³",
+    "quote": "For d¹-d³, hybridization is always d²sp³ for CN 6.",
+    "why": "Missing condition: only true for Coordination Number 6",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-cc-v3-131",
+    "fact": "d¹−d³: always d²sp³",
+    "quote": "For ions with d¹-d³, the geometry is always d²sp³ as two d-orbitals are always vacant.",
+    "why": "Missing condition: only true for octahedral complexes",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-cc-v3-138",
+    "fact": "Nitrito-N: Yellow",
+    "quote": "coordinates through the Nitrogen atom, it is called nitrito-N (or nitro), and the resulting complex [Co(NH₃)₅(NO₂)]Cl₂ is yellow",
+    "why": "Color yellow is specific to this complex, not generally true",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-cc-v3-143",
+    "fact": "Complex: Use bis/tris",
+    "quote": "if the ligand name already contains a numerical prefix (like triphenylphosphine), we use bis, tris, or tetrakis",
+    "why": "Ambiguous wording; it is complex ligands, not the complex itself",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-cc-v3-151",
+    "fact": "Tetrahedral: 0 isomers",
+    "quote": "not possible in tetrahedral complexes because all four positions are equivalent and adjacent to each other",
+    "why": "MABXL tetrahedral has 2 optical isomers; not 0 isomers",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 39,
+   "canon": 0
+  },
+  "facts_checked": 135,
+  "escalated": 135,
+  "escalate_why": {
+   "all_pro": 135
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 111,
+  "struct_sets": 0,
+  "writer_cards": 81,
+  "writer_skips": [
+   {
+    "card": "wc-chem12-cc-v3-038",
+    "why": "Fewer than 2 grounded facts"
+   },
+   {
+    "card": "wc-chem12-cc-v3-039",
+    "why": "No recognisable anchor or formula"
+   },
+   {
+    "card": "wc-chem12-cc-v3-049",
+    "why": "Redundant with theory clusters"
+   },
+   {
+    "card": "wc-chem12-cc-v3-073",
+    "why": "Redundant with c3 for this complex"
+   },
+   {
+    "card": "wc-chem12-cc-v3-099",
+    "why": "Redundant with c9 for Ti complex"
+   },
+   {
+    "card": "wc-chem12-cc-v3-101",
+    "why": "Redundant with c7 and c10 rules"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem12-cc-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-007",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-008",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-008",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-008",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-013",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-013",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-017",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-032",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-032",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-033",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-034",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-034",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-036",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-036",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-036",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-041",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-041",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-043",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-043",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-046",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-047",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-048",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-057",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-057",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-070",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-070",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-070",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-070",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-072",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-072",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-072",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-075",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-076",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-085",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-085",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-087",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-087",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-087",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-089",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-089",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-090",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-090",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-090",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-093",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-093",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-095",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-095",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-100",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-100",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-100",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-100",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-102",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-102",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-102",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-106",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-106",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-106",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-107",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-107",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-107",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-111",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-111",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-111",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-112",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-112",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-120",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-120",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-123",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-123",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-124",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-124",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-131",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-131",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-134",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-134",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-134",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-135",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-135",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-135",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-138",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-138",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-142",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-142",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-142",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-143",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-143",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-143",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-143",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-146",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-146",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-146",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-151",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-151",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-151",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-152",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-152",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-153",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-153",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-162",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-162",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-163",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-163",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-164",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-164",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-164",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-cc-v3-164",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 6,
+  "live_cards": 157,
+  "pilot_cards": 0,
+  "eligible": 81,
+  "skipped": 1,
+  "skip_reasons": {
+   "history_trivia": 1
+  },
+  "drafted_sets": 49,
+  "traps_proposed": 7,
+  "reanchor": [
+   {
+    "from_anchor": "Isomerism",
+    "fact": "Cisplatin is a drug",
+    "quote": "Cis-platin is a drug, while trans-platin is not.",
+    "source_card_id": "wc-chem12-cc-v3-007",
+    "level": 40,
+    "better": "Cis-platin"
+   },
+   {
+    "from_anchor": "High Spin Complexes",
+    "fact": "[CoF₆]³⁻: n = 4",
+    "quote": "In [CoF₆]³⁻, the 3d⁶ electrons remain distributed across five orbitals, leaving four electrons unpaired.",
+    "source_card_id": "wc-chem12-cc-v3-032",
+    "level": 75,
+    "better": "[CoF₆]³⁻"
+   },
+   {
+    "from_anchor": "sp³ Hybrid­ization",
+    "fact": "[NiCl₄]²⁻: param­agnetic",
+    "quote": "The resulting structure has two unpaired electrons, making it paramagnetic.",
+    "source_card_id": "wc-chem12-cc-v3-033",
+    "level": 65,
+    "better": "[NiCl₄]²⁻"
+   },
+   {
+    "from_anchor": "dsp² Hybrid­ization",
+    "fact": "[Ni(CN)₄]²⁻: Diamagnetic",
+    "quote": "In [Ni(CN)₄]²⁻, all electrons are paired, making the complex diamagnetic.",
+    "source_card_id": "wc-chem12-cc-v3-034",
+    "level": 65,
+    "better": "[Ni(CN)₄]²⁻"
+   },
+   {
+    "from_anchor": "d-d Transition",
+    "fact": "[Ti(H₂O)₆]³⁺ is violet",
+    "quote": "[Ti(H₂O)₆]³⁺, the single d¹ electron absorbs blue-green light (≈ 498 nm)",
+    "source_card_id": "wc-chem12-cc-v3-046",
+    "level": 60,
+    "better": "[Ti(H₂O)₆]³⁺"
+   },
+   {
+    "from_anchor": "Biological Coordi­nation",
+    "fact": "Chlorophyll: Mg²⁺",
+    "quote": "Chlorophyll, the green pigment in plants responsible for photosynthesis, is a coordination compound of Mg²⁺.",
+    "source_card_id": "wc-chem12-cc-v3-070",
+    "level": 20,
+    "better": "Chlorophyll"
+   },
+   {
+    "from_anchor": "Biological Coordi­nation",
+    "fact": "Vitamin B₁₂: Co³⁺",
+    "quote": "Co³⁺ = Vitamin B₁₂.",
+    "source_card_id": "wc-chem12-cc-v3-070",
+    "level": 25,
+    "better": "Vitamin B₁₂"
+   },
+   {
+    "from_anchor": "Biological Coordi­nation",
+    "fact": "Pb poisoning: EDTA",
+    "quote": "In medicine, EDTA is used to remove excess Ca²⁺ or treat lead poisoning by forming stable chelates.",
+    "source_card_id": "wc-chem12-cc-v3-070",
+    "level": 50,
+    "better": "Chelation Therapy"
+   },
+   {
+    "from_anchor": "Homoleptic carbonyls",
+    "fact": "Ni(CO)₄: oxidation state 0",
+    "quote": "In these compounds, the metal is usually in a zero oxidation state.",
+    "source_card_id": "wc-chem12-cc-v3-090",
+    "level": 25,
+    "better": "[Ni(CO)₄]"
+   },
+   {
+    "from_anchor": "Homoleptic carbonyls",
+    "fact": "Fe(CO)₅: trigonal bipyramidal",
+    "quote": "Examples include Ni(CO)₄ (tetrahedral), Fe(CO)₅ (trigonal bipyramidal), and Cr(CO)₆ (octahedral).",
+    "source_card_id": "wc-chem12-cc-v3-090",
+    "level": 40,
+    "better": "[Fe(CO)₅]"
+   },
+   {
+    "from_anchor": "Δₒ factors",
+    "fact": "Δₜ ≈ 4/9 Δₒ",
+    "quote": "Δt for tetrahedral complexes is roughly 4/9 of Δ₀ for octahedral complexes of the same metal and ligands.",
+    "source_card_id": "wc-chem12-cc-v3-095",
+    "level": 50,
+    "better": "Tetrahedral splitting"
+   },
+   {
+    "from_anchor": "[Ti(H₂O)₆]³⁺",
+    "fact": "d⁰/d¹⁰ is colourless",
+    "quote": "No d-electrons (d0) or full d-orbitals (d10) = no d-d transition = colourless (e.g., Sc3+, Zn2+).",
+    "source_card_id": "wc-chem12-cc-v3-102",
+    "level": 60,
+    "better": "d⁰ and d¹⁰ Systems"
+   },
+   {
+    "from_anchor": "IUPAC Naming",
+    "fact": "Ligands: alphabetical order",
+    "quote": "The naming starts with the ligands in the coordination sphere in alphabetical order",
+    "source_card_id": "wc-chem12-cc-v3-107",
+    "level": 15,
+    "better": "Ligand naming order"
+   },
+   {
+    "from_anchor": "IUPAC Naming",
+    "fact": "NH₃: named as ammine",
+    "quote": "'ammine' (with two 'm's) precedes 'chlorido' and 'methanamine' alphabetically.",
+    "source_card_id": "wc-chem12-cc-v3-107",
+    "level": 20,
+    "better": "Ligand Names"
+   },
+   {
+    "from_anchor": "Stepwise Substitution",
+    "fact": "Ni²⁺(aq): green hexaaqua",
+    "quote": "In aqueous solution, Ni2+ exists as the green hexaaqua complex [Ni(H₂O)₆]2+.",
+    "source_card_id": "wc-chem12-cc-v3-123",
+    "level": 15,
+    "better": "[Ni(H₂O)₆]²⁺"
+   },
+   {
+    "from_anchor": "[Ni(CO)₄]",
+    "fact": "No MA₂B₂ geometric isomers",
+    "quote": "geometry does not show geometrical isomerism for MA₂B₂ types",
+    "source_card_id": "wc-chem12-cc-v3-164",
+    "level": 65,
+    "better": "Tetrahedral isomers"
+   }
+  ],
+  "accepted_sets": 32,
+  "qa": 0,
+  "spent": 0.4889,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem12-cc-v3-008",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Coordi­nation Complex",
+    "level": 25,
+    "why": "Double salts dissociate completely into simple ions; complexes retain the central coordination entity."
+   },
+   "level": 25,
+   "level_reason": "Key distinction for ionic behavior in solution.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-008.f1",
+     "text": "Entity stays whole in water",
+     "peek": "A coordination complex retains its identity in aqueous solution",
+     "level": 25,
+     "level_reason": "Distinguishing property from double salts",
+     "type": "consequence",
+     "source_quote": "a coordination complex like K₄[Fe(CN)₆] retains its identity.",
+     "source_card_id": "wc-chem12-cc-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key property distinguishing complexes from double salts"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-008.f2",
+     "text": "Formula: uses [ ]",
+     "peek": "Coordination complexes are represented by square brackets in formulas",
+     "level": 15,
+     "level_reason": "Notational convention",
+     "type": "symbol",
+     "source_quote": "Complexes = '[ ]' in formula, entity stays whole.",
+     "source_card_id": "wc-chem12-cc-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard notation rule for coordination complexes"
+     }
+    }
+   ],
+   "lookalike_key": "cc-vs-ds",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-008"
+   ],
+   "source_quotes": [
+    "a coordination complex like K₄[Fe(CN)₆] retains its identity.",
+    "Complexes = '[ ]' in formula, entity stays whole."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Double salts dissociate completely into simple ions; complexes retain the central coordination entity."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-013",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Complex Formulas",
+    "level": 15,
+    "why": "The entire coordination entity is enclosed in square brackets; polyatomic ligands and abbreviations are put in parentheses."
+   },
+   "level": 15,
+   "level_reason": "Basic nomenclature rules.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-013.f1",
+     "text": "[ ]: Coordi­nation sphere",
+     "peek": "The entire entity (metal plus ligands) is enclosed in square brackets",
+     "level": 15,
+     "level_reason": "Standard bracket notation",
+     "type": "symbol",
+     "source_quote": "the entire entity (metal plus ligands) is enclosed in square brackets [ ].",
+     "source_card_id": "wc-chem12-cc-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches proper formula notation for coordination spheres"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-013.f2",
+     "text": "(NH₃): Polyatomic ligand",
+     "peek": "Individual formulas of polyatomic ligands are enclosed in parentheses",
+     "level": 20,
+     "level_reason": "Parentheses usage for ligands",
+     "type": "symbol",
+     "source_quote": "If a ligand consists of multiple atoms (polyatomic), its individual formula must be enclosed in parentheses ( ).",
+     "source_card_id": "wc-chem12-cc-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Example of formatting polyatomic ligands"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-013.f3",
+     "text": "(en): Abbreviated ligand",
+     "peek": "Abbreviations like en for ethane-1,2-diamine are put in parentheses",
+     "level": 25,
+     "level_reason": "Correct use of abbreviations",
+     "type": "symbol",
+     "source_quote": "This also applies to abbreviated ligands like (en) for ethane-1,2-diamine.",
+     "source_card_id": "wc-chem12-cc-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Example of formatting abbreviated ligands"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-013"
+   ],
+   "source_quotes": [
+    "the entire entity (metal plus ligands) is enclosed in square brackets [ ].",
+    "If a ligand consists of multiple atoms (polyatomic), its individual formula must be enclosed in parentheses ( ).",
+    "This also applies to abbreviated ligands like (en) for ethane-1,2-diamine."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The entire coordination entity is enclosed in square brackets; polyatomic ligands and abbreviations are put in parentheses."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-017",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ligand Names",
+    "level": 30,
+    "why": "Anionic ligands end in '-o' (or '-ido'), while specific neutral ligands have special names: aqua, ammine, carbonyl, and nitrosyl."
+   },
+   "level": 30,
+   "level_reason": "Essential vocabulary for IUPAC naming.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-017.f1",
+     "text": "NH₃: ammine",
+     "peek": "The neutral ligand ammonia is specifically named ammine with a double m",
+     "level": 35,
+     "level_reason": "Spelling nuance for NH3",
+     "type": "symbol",
+     "source_quote": "ammonia is 'ammine' (note the double 'm')",
+     "source_card_id": "wc-chem12-cc-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches specific neutral ligand nomenclature"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-017.f2",
+     "text": "H₂O: aqua",
+     "peek": "The neutral ligand water is specifically named aqua",
+     "level": 25,
+     "level_reason": "Standard neutral ligand name",
+     "type": "symbol",
+     "source_quote": "water is 'aqua'",
+     "source_card_id": "wc-chem12-cc-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches specific neutral ligand nomenclature"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-017.f3",
+     "text": "CO: carbonyl",
+     "peek": "The neutral ligand carbon monoxide is specifically named carbonyl",
+     "level": 25,
+     "level_reason": "Standard neutral ligand name",
+     "type": "symbol",
+     "source_quote": "carbon monoxide is 'carbonyl'",
+     "source_card_id": "wc-chem12-cc-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches specific neutral ligand nomenclature"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-017"
+   ],
+   "source_quotes": [
+    "ammonia is 'ammine' (note the double 'm')",
+    "water is 'aqua'",
+    "carbon monoxide is 'carbonyl'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Anionic ligands end in '-o' (or '-ido'), while specific neutral ligands have special names: aqua, ammine, carbonyl, and nitrosyl."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-036",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "d¹, d², d³ Ions",
+    "level": 40,
+    "why": "Metal ions with 1, 2, or 3 d-electrons always have two vacant d-orbitals available for inner orbital d²sp³ hybridization."
+   },
+   "level": 40,
+   "level_reason": "Covers specific electronic configurations and their fixed geometries.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-036.f1",
+     "text": "Two 3d orbitals are vacant",
+     "peek": "Ions like Ti³⁺, V³⁺, Cr³⁺ have two empty 3d orbitals (eg set) ready for hybridization.",
+     "level": 40,
+     "level_reason": "Explains the 'why' behind the fixed hybridization.",
+     "type": "condition",
+     "source_quote": "This leaves the two eg orbitals (dx²-y², dz²) empty.",
+     "source_card_id": "wc-chem12-cc-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the orbital availability of these configurations"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-036.f2",
+     "text": "Ti³⁺: 3d¹ config­uration",
+     "peek": "Titanium(III) has a 3d¹ configuration with only one electron in the 3d subshell.",
+     "level": 30,
+     "level_reason": "Simple example of a d¹ ion.",
+     "type": "example",
+     "source_quote": "Ti³⁺ has 3d¹ configuration. Only 1 electron is in the 3d subshell.",
+     "source_card_id": "wc-chem12-cc-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an example of a relevant ion configuration"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-036"
+   ],
+   "source_quotes": [
+    "This leaves the two eg orbitals (dx²-y², dz²) empty.",
+    "Ti³⁺ has 3d¹ configuration. Only 1 electron is in the 3d subshell."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Metal ions with 1, 2, or 3 d-electrons always have two vacant d-orbitals available for inner orbital d²sp³ hybridization."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-040",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Crystal Field Theory",
+    "level": 45,
+    "why": "CFT views the metal-ligand bond as purely ionic, arising from electrostatic interactions between metal ions and ligands treated as point cha"
+   },
+   "level": 45,
+   "level_reason": "Introduction to the major electrostatic model in coordination chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-040.f1",
+     "text": "Bond is purely ionic",
+     "peek": "CFT views the metal-ligand bond as arising purely from electrostatic interactions.",
+     "level": 40,
+     "level_reason": "The core assumption of the theory.",
+     "type": "condition",
+     "source_quote": "views the metal-ligand bond as purely ionic, arising from electrostatic interactions",
+     "source_card_id": "wc-chem12-cc-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core postulate of Crystal Field Theory"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-040.f2",
+     "text": "Ligands are point charges",
+     "peek": "Ligands are treated as point negative charges (anions) or point dipoles (neutral).",
+     "level": 45,
+     "level_reason": "Essential model detail for ligands.",
+     "type": "condition",
+     "source_quote": "ligands that act as point negative charges (anions) or point dipoles",
+     "source_card_id": "wc-chem12-cc-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core postulate of Crystal Field Theory"
+     }
+    }
+   ],
+   "lookalike_key": "bonding-theories",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-040"
+   ],
+   "source_quotes": [
+    "views the metal-ligand bond as purely ionic, arising from electrostatic interactions",
+    "ligands that act as point negative charges (anions) or point dipoles"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "CFT views the metal-ligand bond as purely ionic, arising from electrostatic interactions between metal ions and ligands treated as point cha"
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-041",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Octahedral Splitting",
+    "level": 50,
+    "why": "In an octahedral field, d-orbitals split into a lower energy t2g set (dxy, dyz, dxz) and a higher energy eg set (dz2, dx2-y2)."
+   },
+   "level": 50,
+   "level_reason": "Requires understanding of spatial orbital orientation and energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-041.f1",
+     "text": "ΔE(eg) = +0.6 Δₒ",
+     "peek": "The eg set (dz², dx²−y²) is raised by 0.6 Δₒ (3/5 Δₒ) from the barycenter.",
+     "level": 50,
+     "level_reason": "Quantitative energy shift for eg orbitals.",
+     "type": "value",
+     "source_quote": "The eg set is raised by 3/5 Δo",
+     "source_card_id": "wc-chem12-cc-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the quantitative energy split for eg orbitals"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-041.f2",
+     "text": "ΔE(t2g) = −0.4 Δₒ",
+     "peek": "The t2g set (dxy, dyz, dxz) is lowered by 0.4 Δₒ (2/5 Δₒ) from the barycenter.",
+     "level": 50,
+     "level_reason": "Quantitative energy shift for t2g orbitals.",
+     "type": "value",
+     "source_quote": "the t2g set is lowered by 2/5 Δo from the barycenter",
+     "source_card_id": "wc-chem12-cc-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the quantitative energy split for t2g orbitals"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-041.f3",
+     "text": "eg: lobes point at ligands",
+     "peek": "The dz² and dx²−y² orbitals point directly along the axes where ligands approach.",
+     "level": 55,
+     "level_reason": "Geometric reason for the higher repulsion of eg.",
+     "type": "cause",
+     "source_quote": "eg orbitals (dx2-y2 and dz2) have lobes pointing directly along these axes",
+     "source_card_id": "wc-chem12-cc-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains spatial origin of eg orbital energy increase"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-041.f4",
+     "text": "t2g: dxy, dyz, dxz",
+     "peek": "The t2g set contains the dxy, dyz, and dxz orbitals.",
+     "level": 40,
+     "level_reason": "Identification of orbital components.",
+     "type": "symbol",
+     "source_quote": "lower energy t2g set (dxy, dyz, dxz)",
+     "source_card_id": "wc-chem12-cc-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the orbitals comprising the t2g set"
+     }
+    }
+   ],
+   "lookalike_key": "cft-splitting",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-041"
+   ],
+   "source_quotes": [
+    "The eg set is raised by 3/5 Δo",
+    "the t2g set is lowered by 2/5 Δo from the barycenter",
+    "eg orbitals (dx2-y2 and dz2) have lobes pointing directly along these axes",
+    "lower energy t2g set (dxy, dyz, dxz)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In an octahedral field, d-orbitals split into a lower energy t2g set (dxy, dyz, dxz) and a higher energy eg set (dz2, dx2-y2)."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-043",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Δₒ > P",
+    "level": 60,
+    "why": "Ligands with Δo > P force electrons to pair in the lower t2g orbitals, resulting in the minimum possible number of unpaired electrons."
+   },
+   "level": 60,
+   "level_reason": "Compares splitting energy and pairing energy to determine electron spin.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-043.f1",
+     "text": "Result: Low Spin complex",
+     "peek": "When Δₒ > P, electrons pair in t2g orbitals, forming a Low Spin complex.",
+     "level": 55,
+     "level_reason": "Defines the resulting complex type.",
+     "type": "consequence",
+     "source_quote": "Δₒ > P ⇒ Low Spin",
+     "source_card_id": "wc-chem12-cc-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the consequence of strong field splitting"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-043.f2",
+     "text": "e⁻ pair in t2g orbitals",
+     "peek": "The 4th, 5th, and 6th electrons pair in the lower t2g set rather than occupying eg.",
+     "level": 60,
+     "level_reason": "Specific electron distribution rule.",
+     "type": "consequence",
+     "source_quote": "fourth, fifth, and sixth electrons will pair up in the t2g set",
+     "source_card_id": "wc-chem12-cc-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the electronic behavior causing low spin"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-043"
+   ],
+   "source_quotes": [
+    "Δₒ > P ⇒ Low Spin",
+    "fourth, fifth, and sixth electrons will pair up in the t2g set"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ligands with Δo > P force electrons to pair in the lower t2g orbitals, resulting in the minimum possible number of unpaired electrons."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-047",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Comple­mentary Color",
+    "level": 60,
+    "why": "The observed color of a coordination compound is not the color it absorbs, but the 'leftover' or complementary color of the visible spectrum"
+   },
+   "level": 60,
+   "level_reason": "Requires the VIBGYOR wheel logic and absorption-emission understanding.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-047.f1",
+     "text": "Absorb Red → See Blue",
+     "peek": "If a complex absorbs in the red region (approx 600 nm), it will appear blue.",
+     "level": 55,
+     "level_reason": "Direct example of complementarity.",
+     "type": "example",
+     "source_quote": "if a complex absorbs in the red region (≈ 600 nm), it will appear blue",
+     "source_card_id": "wc-chem12-cc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard complementary color pair taught in NCERT"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-047.f2",
+     "text": "Absorb Yellow → See Violet",
+     "peek": "Absorption of yellow light (e.g. in [CoCl(NH₃)₅]²⁺) yields a violet color.",
+     "level": 55,
+     "level_reason": "Direct example of complementarity.",
+     "type": "example",
+     "source_quote": "absorbs yellow light (≈ 535 nm). The light emerging is the complement of yellow, which is violet.",
+     "source_card_id": "wc-chem12-cc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard complementary color pair taught in NCERT"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-047.f3",
+     "text": "Δdepends on oxidation state",
+     "peek": "The exact color depends on the magnitude of Δ, influenced by the metal's oxidation state.",
+     "level": 65,
+     "level_reason": "Variables affecting the absorption energy.",
+     "type": "cause",
+     "source_quote": "magnitude of Δ, which is influenced by the metal's oxidation state",
+     "source_card_id": "wc-chem12-cc-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important factor affecting crystal field splitting"
+     }
+    }
+   ],
+   "lookalike_key": "complex-color",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-047"
+   ],
+   "source_quotes": [
+    "if a complex absorbs in the red region (≈ 600 nm), it will appear blue",
+    "absorbs yellow light (≈ 535 nm). The light emerging is the complement of yellow, which is violet.",
+    "magnitude of Δ, which is influenced by the metal's oxidation state"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The observed color of a coordination compound is not the color it absorbs, but the 'leftover' or complementary color of the visible spectrum"
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-057",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Wilkinson's catalyst",
+    "level": 25,
+    "why": "Crucial industrial homogeneous catalyst for the selective hydrogenation of alkenes."
+   },
+   "level": 25,
+   "level_reason": "Standard industrial coordination complex taught in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-057.f1",
+     "text": "Metal: Rh(+I)",
+     "peek": "The rhodium metal center is in the +1 oxidation state",
+     "level": 25,
+     "level_reason": "Specific knowledge of the metal oxidation state in the complex.",
+     "type": "value",
+     "source_quote": "The rhodium metal center is in the +1 oxidation state",
+     "source_card_id": "wc-chem12-cc-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the oxidation state of the central metal"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-057.f2",
+     "text": "Type: Homo­geneous catalyst",
+     "peek": "It operates in the same phase as the reactants",
+     "level": 35,
+     "level_reason": "Distinction between homogeneous and heterogeneous catalysis.",
+     "type": "condition",
+     "source_quote": "Being a homogeneous catalyst, it operates in the same phase as the reactants",
+     "source_card_id": "wc-chem12-cc-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the phase nature of the catalyst"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-057"
+   ],
+   "source_quotes": [
+    "The rhodium metal center is in the +1 oxidation state",
+    "Being a homogeneous catalyst, it operates in the same phase as the reactants"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Crucial industrial homogeneous catalyst for the selective hydrogenation of alkenes."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-072",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "[Co(NH₃)₆]³⁺",
+    "level": 35,
+    "why": "Archetypal inner-orbital octahedral complex used to teach ligand field effects."
+   },
+   "level": 35,
+   "level_reason": "Standard example for VBT and CFT in Class 12 Chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-072.f1",
+     "text": "Metal ion: Co³⁺ (3d⁶)",
+     "peek": "Cobalt ion is in +3 state with a 3d⁶ configuration",
+     "level": 25,
+     "level_reason": "Basic oxidation state and electron counting.",
+     "type": "value",
+     "source_quote": "cobalt ion is in the +3 oxidation state. The ground state electronic configuration of Co is [Ar] 3d⁷ 4s², so Co³⁺ has a 3d⁶ configuration.",
+     "source_card_id": "wc-chem12-cc-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-072.f2",
+     "text": "Type: Inner orbital",
+     "peek": "It is termed an 'inner orbital' or 'low spin' complex",
+     "level": 40,
+     "level_reason": "Classification based on orbital usage.",
+     "type": "other",
+     "source_quote": "Because it uses the inner (3d) orbitals, it is termed an 'inner orbital' or 'low spin' complex.",
+     "source_card_id": "wc-chem12-cc-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "octahedral-co",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-072"
+   ],
+   "source_quotes": [
+    "cobalt ion is in the +3 oxidation state. The ground state electronic configuration of Co is [Ar] 3d⁷ 4s², so Co³⁺ has a 3d⁶ configuration.",
+    "Because it uses the inner (3d) orbitals, it is termed an 'inner orbital' or 'low spin' complex."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Archetypal inner-orbital octahedral complex used to teach ligand field effects."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-075",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Hybrid­isation model",
+    "level": 65,
+    "why": "Theoretical framework for predicting geometry and magnetic properties in complexes."
+   },
+   "level": 65,
+   "level_reason": "High-level conceptual understanding of bonding theories.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-075.f1",
+     "text": "Nature: Mathe­matical model",
+     "peek": "Hybridisation is a conceptual tool using wave equation manipulation",
+     "level": 60,
+     "level_reason": "Subtle conceptual distinction between model and reality.",
+     "type": "other",
+     "source_quote": "Hybridisation is a conceptual tool using wave equation manipulation to explain geometry; it is not a physical process",
+     "source_card_id": "wc-chem12-cc-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-075.f2",
+     "text": "Method: Mixing wave functions",
+     "peek": "Involves mathematical mixing of atomic wave functions",
+     "level": 55,
+     "level_reason": "Definition of the hybridisation process.",
+     "type": "other",
+     "source_quote": "It involves the mathematical mixing of atomic wave functions (s, p, and d orbitals) to produce equivalent hybrid orbitals.",
+     "source_card_id": "wc-chem12-cc-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-075.f3",
+     "text": "Fails: Electronic spectra",
+     "peek": "Fails to explain electronic spectra and temperature-dependent magnetism",
+     "level": 80,
+     "level_reason": "Advanced limitations of the VBT/hybridisation model.",
+     "type": "condition",
+     "source_quote": "It effectively fails to explain the electronic spectra and the precise temperature dependence of magnetic susceptibility.",
+     "source_card_id": "wc-chem12-cc-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-075"
+   ],
+   "source_quotes": [
+    "Hybridisation is a conceptual tool using wave equation manipulation to explain geometry; it is not a physical process",
+    "It involves the mathematical mixing of atomic wave functions (s, p, and d orbitals) to produce equivalent hybrid orbitals.",
+    "It effectively fails to explain the electronic spectra and the precise temperature dependence of magnetic susceptibility."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Theoretical framework for predicting geometry and magnetic properties in complexes."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-076",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "[MnCl₆]³⁻",
+    "level": 55,
+    "why": "Classic example of a high-spin octahedral complex with a weak field ligand."
+   },
+   "level": 55,
+   "level_reason": "Combines CFT splitting, configuration, and magnetism.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-076.f1",
+     "text": "Metal: Mn³⁺ (3d⁴)",
+     "peek": "Manganese is in the +3 oxidation state with 3d⁴ configuration",
+     "level": 25,
+     "level_reason": "Basic electronic configuration task.",
+     "type": "value",
+     "source_quote": "Manganese in [MnCl₆]³⁻ is in the +3 oxidation state with a 3d⁴ electronic configuration.",
+     "source_card_id": "wc-chem12-cc-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-076.f2",
+     "text": "Condition: Δₒ < P",
+     "peek": "Crystal field splitting (Δₒ) is less than pairing energy (P)",
+     "level": 65,
+     "level_reason": "Requires comparing energetic parameters (CFT core).",
+     "type": "condition",
+     "source_quote": "meaning the crystal field splitting energy (Δₒ) is less than the pairing energy (P).",
+     "source_card_id": "wc-chem12-cc-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-076.f3",
+     "text": "n = 4 unpaired e⁻",
+     "peek": "Results in four unpaired electrons (t₂g³ eg¹)",
+     "level": 45,
+     "level_reason": "Deducing spin state from ligand strength.",
+     "type": "value",
+     "source_quote": "This results in four unpaired electrons (t₂g³ eg¹).",
+     "source_card_id": "wc-chem12-cc-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-076"
+   ],
+   "source_quotes": [
+    "Manganese in [MnCl₆]³⁻ is in the +3 oxidation state with a 3d⁴ electronic configuration.",
+    "meaning the crystal field splitting energy (Δₒ) is less than the pairing energy (P).",
+    "This results in four unpaired electrons (t₂g³ eg¹)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Classic example of a high-spin octahedral complex with a weak field ligand."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-085",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Emerald color",
+    "level": 50,
+    "why": "Explains light transmission and absorption based on d-d transition bands."
+   },
+   "level": 50,
+   "level_reason": "Application of CFT to gemstone optics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-085.f1",
+     "text": "Absorbs: Blue + Yellow-Red",
+     "peek": "Cr³⁺ in emerald absorbs blue and yellow-red light",
+     "level": 50,
+     "level_reason": "Specific absorption frequencies in beryl host.",
+     "type": "other",
+     "source_quote": "Cr³⁺ ion in an octahedral field has absorption bands shifted towards the yellow-red and blue regions.",
+     "source_card_id": "wc-chem12-cc-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-085.f2",
+     "text": "Transmits: Green light",
+     "peek": "Gemstone transmits the green wavelength of the spectrum",
+     "level": 40,
+     "level_reason": "Basic understanding of transmission vs absorption.",
+     "type": "consequence",
+     "source_quote": "remaining light that reaches our eyes is enriched in the green wavelength.",
+     "source_card_id": "wc-chem12-cc-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-085"
+   ],
+   "source_quotes": [
+    "Cr³⁺ ion in an octahedral field has absorption bands shifted towards the yellow-red and blue regions.",
+    "remaining light that reaches our eyes is enriched in the green wavelength."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains light transmission and absorption based on d-d transition bands."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-087",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Crystal Field Theory",
+    "level": 40,
+    "why": "Dominant electrostatic model for transition metal coordination bonding."
+   },
+   "level": 40,
+   "level_reason": "Foundation of modern inorganic chemistry at Class 12 level.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-087.f1",
+     "text": "Model: Electro­static",
+     "peek": "Treats ligands as point charges or dipoles",
+     "level": 30,
+     "level_reason": "Fundamental premise of CFT.",
+     "type": "other",
+     "source_quote": "Crystal Field Theory (CFT) is an electrostatic model that describes the interaction between the central metal ion and its surrounding ligands.",
+     "source_card_id": "wc-chem12-cc-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-087.f2",
+     "text": "Bond: Purely ionic",
+     "peek": "CFT treats the metal-ligand bond as purely ionic",
+     "level": 75,
+     "level_reason": "Critical understanding of the theory's limitations.",
+     "type": "condition",
+     "source_quote": "However, CFT treats the M-L bond as purely ionic, which is a major conceptual limitation",
+     "source_card_id": "wc-chem12-cc-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-cc-v3-075",
+      "correction": "The Hybridisation model (VBT) assumes covalent bonding via orbital overlap."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-087.f3",
+     "text": "Explains: d-d transitions",
+     "peek": "Accounts for color via splitting of d-orbitals",
+     "level": 40,
+     "level_reason": "Primary application of the theory.",
+     "type": "consequence",
+     "source_quote": "main success of CFT lies in its ability to explain why transition metal complexes are coloured (via d-d transitions)",
+     "source_card_id": "wc-chem12-cc-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "bonding-theories",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-087"
+   ],
+   "source_quotes": [
+    "Crystal Field Theory (CFT) is an electrostatic model that describes the interaction between the central metal ion and its surrounding ligands.",
+    "However, CFT treats the M-L bond as purely ionic, which is a major conceptual limitation",
+    "main success of CFT lies in its ability to explain why transition metal complexes are coloured (via d-d transitions)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Dominant electrostatic model for transition metal coordination bonding."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-089",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "π-back­bonding",
+    "level": 80,
+    "why": "Explains the exceptional strength of neutral ligands like CO in metal complexes."
+   },
+   "level": 80,
+   "level_reason": "Top-tier JEE Inorganic concept regarding advanced bonding.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-089.f1",
+     "text": "Theory: Molecular Orbital",
+     "peek": "MOT describes orbital overlap and π-bonding",
+     "level": 80,
+     "level_reason": "Connecting specific phenomena to the appropriate theoretical model.",
+     "type": "other",
+     "source_quote": "For a complete description including sigma and pi bonding, Molecular Orbital Theory (MOT) is used.",
+     "source_card_id": "wc-chem12-cc-v3-089",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-089.f2",
+     "text": "Example: Metal carbonyls",
+     "peek": "Explains why CO is a very strong ligand",
+     "level": 70,
+     "level_reason": "Application to a specific class of compounds.",
+     "type": "example",
+     "source_quote": "Advanced theories explain why CO is a very strong ligand due to pi-backbonding",
+     "source_card_id": "wc-chem12-cc-v3-089",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "bonding-theories",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-089"
+   ],
+   "source_quotes": [
+    "For a complete description including sigma and pi bonding, Molecular Orbital Theory (MOT) is used.",
+    "Advanced theories explain why CO is a very strong ligand due to pi-backbonding"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains the exceptional strength of neutral ligands like CO in metal complexes."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-093",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "[Au(CN)₂]⁻ extraction",
+    "level": 40,
+    "why": "The MacArthur-Forrest process uses cyanide complexes to recover noble metals."
+   },
+   "level": 40,
+   "level_reason": "Application of coordination chemistry in industrial metallurgy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-093.f1",
+     "text": "Needs O₂ and H₂O",
+     "peek": "Gold is extracted by forming soluble dicyanido-complexes in the presence of oxygen and water",
+     "level": 45,
+     "level_reason": "Required reagents for the oxidation of gold in cyanide leaching.",
+     "type": "condition",
+     "source_quote": "Gold and silver are extracted by forming soluble dicyanido-complexes, such as [Au(CN)₂]⁻, in the presence of oxygen and water.",
+     "source_card_id": "wc-chem12-cc-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-093.f2",
+     "text": "Zn: the reducing agent",
+     "peek": "In the MacArthur-Forrest process, Zn acts as the reducing agent to displace Au or Ag",
+     "level": 30,
+     "level_reason": "Classification of Zn's role in the metallurgy of noble metals.",
+     "type": "other",
+     "source_quote": "In extraction (MacArthur-Forrest), Zn acts as the reducing agent to displace Au/Ag from their cyanide complexes.",
+     "source_card_id": "wc-chem12-cc-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "noble-metal-refining",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-093"
+   ],
+   "source_quotes": [
+    "Gold and silver are extracted by forming soluble dicyanido-complexes, such as [Au(CN)₂]⁻, in the presence of oxygen and water.",
+    "In extraction (MacArthur-Forrest), Zn acts as the reducing agent to displace Au/Ag from their cyanide complexes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The MacArthur-Forrest process uses cyanide complexes to recover noble metals."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-095",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Δₒ factors",
+    "level": 50,
+    "why": "Determines the splitting magnitude which controls color and magnetism."
+   },
+   "level": 50,
+   "level_reason": "Essential factors for predicting high/low spin behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-095.f1",
+     "text": "Fe³⁺ Δₒ > Fe²⁺ Δₒ",
+     "peek": "Higher oxidation states pull ligands closer, increasing the field strength and splitting Δₒ",
+     "level": 55,
+     "level_reason": "Effect of metal charge on crystal field splitting.",
+     "type": "consequence",
+     "source_quote": "higher oxidation states (e.g., Fe³⁺ vs Fe²⁺) pull ligands closer, increasing the field strength and thus Δ₀.",
+     "source_card_id": "wc-chem12-cc-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-095.f2",
+     "text": "3d < 4d < 5d",
+     "peek": "The magnitude of Δₒ increases as you move down the group from 3d to 5d metals",
+     "level": 65,
+     "level_reason": "Trend in splitting energy for different transition series.",
+     "type": "value",
+     "source_quote": "Moving down the group (3d < 4d < 5d).",
+     "source_card_id": "wc-chem12-cc-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "cft-splitting",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-095"
+   ],
+   "source_quotes": [
+    "higher oxidation states (e.g., Fe³⁺ vs Fe²⁺) pull ligands closer, increasing the field strength and thus Δ₀.",
+    "Moving down the group (3d < 4d < 5d)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the splitting magnitude which controls color and magnetism."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-100",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Tetrahedral splitting",
+    "level": 55,
+    "why": "Explains why tetrahedral complexes differ in energy and spin from octahedral ones."
+   },
+   "level": 55,
+   "level_reason": "Standard comparison of octahedral vs tetrahedral crystal fields.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-100.f1",
+     "text": "Δₜ = 4/9 Δₒ",
+     "peek": "The splitting energy Δₜ is roughly 4/9 of the octahedral splitting energy Δₒ",
+     "level": 40,
+     "level_reason": "Core quantitative relation between the two geometries.",
+     "type": "value",
+     "source_quote": "For the same metal and ligand, Δₜ is roughly 4/9 of Δ₀.",
+     "source_card_id": "wc-chem12-cc-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-100.f2",
+     "text": "t₂ higher, e lower",
+     "peek": "In a tetrahedral field, the t₂ set rises in energy while the e set lowers",
+     "level": 45,
+     "level_reason": "Orbital splitting pattern inversion relative to octahedral.",
+     "type": "consequence",
+     "source_quote": "Consequently, the t₂ set rises in energy while the e set lowers, exactly opposite to the octahedral case.",
+     "source_card_id": "wc-chem12-cc-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-cc-v3-041",
+      "correction": "In octahedral fields, eg is higher energy and t2g is lower energy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-100.f3",
+     "text": "Almost always high-spin",
+     "peek": "Because Δₜ is small, it rarely exceeds the pairing energy, resulting in high-spin complexes",
+     "level": 60,
+     "level_reason": "Key logical conclusion from small splitting energy.",
+     "type": "consequence",
+     "source_quote": "Because Δₜ is small, it rarely exceeds the pairing energy; hence, tetrahedral complexes are almost exclusively high-spin.",
+     "source_card_id": "wc-chem12-cc-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-100.f4",
+     "text": "No 'g' subscript",
+     "peek": "The 'g' subscript is removed because a tetrahedron lacks a center of inversion",
+     "level": 65,
+     "level_reason": "Symmetry-based nomenclature rule often tested in exams.",
+     "type": "condition",
+     "source_quote": "Crucially, the 'g' (gerade) subscript is removed because a tetrahedron lacks a center of inversion.",
+     "source_card_id": "wc-chem12-cc-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "cft-geometry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-100"
+   ],
+   "source_quotes": [
+    "For the same metal and ligand, Δₜ is roughly 4/9 of Δ₀.",
+    "Consequently, the t₂ set rises in energy while the e set lowers, exactly opposite to the octahedral case.",
+    "Because Δₜ is small, it rarely exceeds the pairing energy; hence, tetrahedral complexes are almost exclusively high-spin.",
+    "Crucially, the 'g' (gerade) subscript is removed because a tetrahedron lacks a center of inversion."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why tetrahedral complexes differ in energy and spin from octahedral ones."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-102",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "[Ti(H₂O)₆]³⁺",
+    "level": 40,
+    "why": "Standard octahedral d¹ complex used to teach the origin of color."
+   },
+   "level": 40,
+   "level_reason": "Classic textbook example of d-d transitions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-102.f1",
+     "text": "Config­uration: 3d¹",
+     "peek": "The [Ti(H₂O)₆]³⁺ ion contains titanium in a 3d¹ configuration",
+     "level": 20,
+     "level_reason": "Identifying the electronic state of the metal ion.",
+     "type": "value",
+     "source_quote": "The [Ti(H₂O)₆]3+ ion contains Ti³⁺ with a 3d¹ configuration.",
+     "source_card_id": "wc-chem12-cc-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-102.f2",
+     "text": "t₂g → eg transition",
+     "peek": "Color arises from an electron jumping from a lower-energy t₂g to a higher-energy eg orbital",
+     "level": 40,
+     "level_reason": "Explaining the mechanism of light absorption.",
+     "type": "other",
+     "source_quote": "electron absorbs a photon of specific energy to jump to an empty higher-energy eg orbital. This is known as a d-d transition.",
+     "source_card_id": "wc-chem12-cc-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "complex-color",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-102"
+   ],
+   "source_quotes": [
+    "The [Ti(H₂O)₆]3+ ion contains Ti³⁺ with a 3d¹ configuration.",
+    "electron absorbs a photon of specific energy to jump to an empty higher-energy eg orbital. This is known as a d-d transition."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard octahedral d¹ complex used to teach the origin of color."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-106",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Prussian Blue",
+    "level": 25,
+    "why": "The formula Fe4[Fe(CN)₆]3 represents the stoichiometry required to balance the charges of Iron(III) and the hexacyanidoferrate(II) ion."
+   },
+   "level": 25,
+   "level_reason": "Basics of formula writing and balancing charges in complex salts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-106.f1",
+     "text": "Outer iron: Fe³⁺ (ferric)",
+     "peek": "The outer iron is Fe³⁺ (ferric) while the inner coordination sphere contains Fe²⁺.",
+     "level": 35,
+     "level_reason": "Distinguishing between two different oxidation states of the same metal.",
+     "type": "value",
+     "source_quote": "The outer iron is Fe³⁺ (ferric), while the inner coordination sphere contains Fe²⁺ (ferrous)",
+     "source_card_id": "wc-chem12-cc-v3-106",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-cc-v3-135",
+      "correction": "In ferricyanide [Fe(CN)6]3-, the iron is inside the coordination sphere."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-106.f2",
+     "text": "[Fe(CN)₆]⁴⁻: net charge 4−",
+     "peek": "The coordination entity [Fe(CN)₆] carries a net charge of 4−.",
+     "level": 20,
+     "level_reason": "Calculating net charge of a complex ion.",
+     "type": "value",
+     "source_quote": "The coordination entity [Fe(CN)₆] carries a net charge of 4- (since +2 + 6(-1) = -4).",
+     "source_card_id": "wc-chem12-cc-v3-106",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-106.f3",
+     "text": "Total atoms per unit: 43",
+     "peek": "One formula unit of Fe₄[Fe(CN)₆]₃ contains a total of 43 atoms.",
+     "level": 40,
+     "level_reason": "Stoichiometric atom counting in complex formulas.",
+     "type": "value",
+     "source_quote": "Total atoms = 7 + 18 + 18 = 43.",
+     "source_card_id": "wc-chem12-cc-v3-106",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-106"
+   ],
+   "source_quotes": [
+    "The outer iron is Fe³⁺ (ferric), while the inner coordination sphere contains Fe²⁺ (ferrous)",
+    "The coordination entity [Fe(CN)₆] carries a net charge of 4- (since +2 + 6(-1) = -4).",
+    "Total atoms = 7 + 18 + 18 = 43."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The formula Fe4[Fe(CN)₆]3 represents the stoichiometry required to balance the charges of Iron(III) and the hexacyanidoferrate(II) ion."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-111",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "[Ni(CN)₄]²⁻",
+    "level": 45,
+    "why": "[Ni(CN)₄]²⁻ is a square planar, diamagnetic complex where Ni²⁺ undergoes dsp² hybridisation due to electron pairing by CN⁻."
+   },
+   "level": 45,
+   "level_reason": "Connects ligand strength to hybridisation and magnetic property.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-111.f1",
+     "text": "Hybrid­isation: dsp²",
+     "peek": "Ni²⁺ undergoes dsp² hybridisation due to electron pairing by strong field CN⁻.",
+     "level": 40,
+     "level_reason": "Requires knowledge of inner d-orbital involvement.",
+     "type": "symbol",
+     "source_quote": "[Ni(CN)₄]²⁻ is a square planar, diamagnetic complex where Ni²⁺ undergoes dsp² hybridisation",
+     "source_card_id": "wc-chem12-cc-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-cc-v3-164",
+      "correction": "[Ni(CO)4] is tetrahedral with sp3 hybridization, unlike square planar [Ni(CN)4]2-."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-111.f2",
+     "text": "CN⁻: strong field ligand",
+     "peek": "Cyanide is a strong field ligand that forces unpaired 3d electrons to pair up.",
+     "level": 30,
+     "level_reason": "Identifies the cause of electron pairing.",
+     "type": "condition",
+     "source_quote": "Cyanide is a strong field ligand that forces the two unpaired 3d electrons to pair up",
+     "source_card_id": "wc-chem12-cc-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "Ni_complexes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-111"
+   ],
+   "source_quotes": [
+    "[Ni(CN)₄]²⁻ is a square planar, diamagnetic complex where Ni²⁺ undergoes dsp² hybridisation",
+    "Cyanide is a strong field ligand that forces the two unpaired 3d electrons to pair up"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "[Ni(CN)₄]²⁻ is a square planar, diamagnetic complex where Ni²⁺ undergoes dsp² hybridisation due to electron pairing by CN⁻."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-112",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Magnetic Moment",
+    "level": 50,
+    "why": "[Mn(CN)₆]³⁻ has two unpaired electrons while [FeF₆]³⁻ has five, illustrating how ligand strength dictates electron pairing and spin."
+   },
+   "level": 50,
+   "level_reason": "Applies VBT/CFT to predict unpaired electrons in d⁴ and d⁵ systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-112.f1",
+     "text": "[FeF₆]³⁻: n = 5 (high spin)",
+     "peek": "In [FeF₆]³⁻, Fe³⁺ is d⁵ and F⁻ is a weak ligand, leaving 5 electrons unpaired.",
+     "level": 45,
+     "level_reason": "High-spin case for d⁵.",
+     "type": "value",
+     "source_quote": "in [FeF₆]³⁻, Fe³⁺ is d⁵. Since F⁻ is a weak ligand, no pairing occurs, leaving all 5 electrons unpaired",
+     "source_card_id": "wc-chem12-cc-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Applicable to the anchor directly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-112.f2",
+     "text": "Strong ligand: lower n",
+     "peek": "Strong field ligands lead to lower numbers of unpaired electrons (low spin).",
+     "level": 30,
+     "level_reason": "General trend in spin state.",
+     "type": "consequence",
+     "source_quote": "Strong ligand = Lower 'n' (Low Spin). Weak ligand = Higher 'n' (High Spin).",
+     "source_card_id": "wc-chem12-cc-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "General rule clearly stated"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-112"
+   ],
+   "source_quotes": [
+    "in [FeF₆]³⁻, Fe³⁺ is d⁵. Since F⁻ is a weak ligand, no pairing occurs, leaving all 5 electrons unpaired",
+    "Strong ligand = Lower 'n' (Low Spin). Weak ligand = Higher 'n' (High Spin)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "[Mn(CN)₆]³⁻ has two unpaired electrons while [FeF₆]³⁻ has five, illustrating how ligand strength dictates electron pairing and spin."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-120",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "[Co(CN)₆]³⁻",
+    "level": 55,
+    "why": "Strong CN⁻ ligands create a massive Δₒ, pushing absorption into the UV region (310 nm), leaving the complex pale yellow."
+   },
+   "level": 55,
+   "level_reason": "Understanding why some d-block complexes appear colorless or pale.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-120.f1",
+     "text": "Absorption: 310 nm (UV)",
+     "peek": "In [Co(CN)₆]³⁻, the energy required corresponds to the ultraviolet region at 310 nm.",
+     "level": 50,
+     "level_reason": "Specific UV absorption data.",
+     "type": "value",
+     "source_quote": "it corresponds to the ultraviolet (UV) region of the electromagnetic spectrum, specifically at 310 nm.",
+     "source_card_id": "wc-chem12-cc-v3-120",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies absorption directly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-120.f2",
+     "text": "Cause: very large Δₒ",
+     "peek": "The six strong-field CN⁻ ligands produce a very large crystal field splitting.",
+     "level": 40,
+     "level_reason": "Linking ligand strength to UV shift.",
+     "type": "cause",
+     "source_quote": "In [Co(CN)₆]³⁻, the six CN⁻ ligands produce a very large crystal field splitting (Δₒ).",
+     "source_card_id": "wc-chem12-cc-v3-120",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the cause of UV absorption"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-120"
+   ],
+   "source_quotes": [
+    "it corresponds to the ultraviolet (UV) region of the electromagnetic spectrum, specifically at 310 nm.",
+    "In [Co(CN)₆]³⁻, the six CN⁻ ligands produce a very large crystal field splitting (Δₒ)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Strong CN⁻ ligands create a massive Δₒ, pushing absorption into the UV region (310 nm), leaving the complex pale yellow."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-134",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "[Cu(H₂O)₄]²⁺ color",
+    "level": 20,
+    "why": "Explains why copper salts are blue and how d-d transitions determine coordination complex colors."
+   },
+   "level": 20,
+   "level_reason": "Fundamental coordination chemistry concept of complementary colors",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-134.f1",
+     "text": "Absorbs: Red light",
+     "peek": "In the complex [Cu(H₂O)₄]²⁺, the d-d transition energy corresponds to red light (wavelength ≈ 600 nm)",
+     "level": 25,
+     "level_reason": "Basics of color observation via absorbed wavelengths",
+     "type": "cause",
+     "source_quote": "the d-d transition energy corresponds to red light (wavelength ≈ 600 nm)",
+     "source_card_id": "wc-chem12-cc-v3-134",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the absorbed color"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-134.f2",
+     "text": "Appears: Blue",
+     "peek": "The resulting transmitted light, depleted of red, appears blue to the human eye",
+     "level": 15,
+     "level_reason": "Common observation of copper(II) solutions",
+     "type": "consequence",
+     "source_quote": "The resulting transmitted light, depleted of red, appears blue to the human eye",
+     "source_card_id": "wc-chem12-cc-v3-134",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the complementary perceived color"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-134.f3",
+     "text": "Mechanism: d-d transition",
+     "peek": "The perceived color is the 'leftover' light after specific frequencies are absorbed for d-d transitions",
+     "level": 40,
+     "level_reason": "Linking visual color to electronic energy levels",
+     "type": "cause",
+     "source_quote": "perceived color of a coordination compound is the 'leftover' light after specific frequencies are absorbed for d-d transitions",
+     "source_card_id": "wc-chem12-cc-v3-134",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the phenomenon responsible"
+     }
+    }
+   ],
+   "lookalike_key": "complex-color",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-134"
+   ],
+   "source_quotes": [
+    "the d-d transition energy corresponds to red light (wavelength ≈ 600 nm)",
+    "The resulting transmitted light, depleted of red, appears blue to the human eye",
+    "perceived color of a coordination compound is the 'leftover' light after specific frequencies are absorbed for d-d transitions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why copper salts are blue and how d-d transitions determine coordination complex colors."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-135",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "[Fe(CN)₆]³⁻",
+    "level": 50,
+    "why": "Classic example of low-spin octahedral complexes with strong field ligands."
+   },
+   "level": 50,
+   "level_reason": "Core VBT application requiring electron configuration and ligand analysis",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-135.f1",
+     "text": "Unpaired e⁻: n = 1",
+     "peek": "The five electrons in 3d pair up to occupy three t2g orbitals, resulting in two pairs and one single unpaired electron",
+     "level": 50,
+     "level_reason": "Determining spin state from ligand strength",
+     "type": "value",
+     "source_quote": "resulting in two pairs and one single unpaired electron",
+     "source_card_id": "wc-chem12-cc-v3-135",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct number of unpaired electrons"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-135.f2",
+     "text": "Type: Low-spin complex",
+     "peek": "The resulting geometry is octahedral and is classified as an inner orbital or low-spin complex",
+     "level": 30,
+     "level_reason": "VBT classification of coordination entities",
+     "type": "other",
+     "source_quote": "resulting geometry is octahedral and is classified as an inner orbital or low-spin complex",
+     "source_card_id": "wc-chem12-cc-v3-135",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct classification of the complex"
+     }
+    }
+   ],
+   "lookalike_key": "vbt-iron",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-135"
+   ],
+   "source_quotes": [
+    "resulting in two pairs and one single unpaired electron",
+    "resulting geometry is octahedral and is classified as an inner orbital or low-spin complex"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Classic example of low-spin octahedral complexes with strong field ligands."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-142",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Formula writing",
+    "level": 15,
+    "why": "Standard IUPAC rules for representing coordination entities in notation."
+   },
+   "level": 15,
+   "level_reason": "Elementary rules for coordination chemistry notation",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-142.f1",
+     "text": "Use: Square brackets",
+     "peek": "The central metal atom and its attached ligands... must be enclosed within square brackets [ ]",
+     "level": 10,
+     "level_reason": "Primary notation rule",
+     "type": "symbol",
+     "source_quote": "central metal atom and its attached ligands constitute the coordination sphere, which must be enclosed within square brackets [ ]",
+     "source_card_id": "wc-chem12-cc-v3-142",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches to enclose the sphere in square brackets"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-142.f2",
+     "text": "Order: Metal first",
+     "peek": "Inside these brackets, the metal is listed first, followed by ligands in alphabetical order",
+     "level": 20,
+     "level_reason": "Organizational rule within brackets",
+     "type": "other",
+     "source_quote": "Inside these brackets, the metal is listed first, followed by ligands in alphabetical order",
+     "source_card_id": "wc-chem12-cc-v3-142",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct ordering rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-142.f3",
+     "text": "Gap: No spaces allowed",
+     "peek": "Critically, there should be no spaces between the symbols of the metal and the ligands",
+     "level": 15,
+     "level_reason": "Formatting detail often tested",
+     "type": "condition",
+     "source_quote": "there should be no spaces between the symbols of the metal and the ligands",
+     "source_card_id": "wc-chem12-cc-v3-142",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct formatting rule"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-142"
+   ],
+   "source_quotes": [
+    "central metal atom and its attached ligands constitute the coordination sphere, which must be enclosed within square brackets [ ]",
+    "Inside these brackets, the metal is listed first, followed by ligands in alphabetical order",
+    "there should be no spaces between the symbols of the metal and the ligands"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard IUPAC rules for representing coordination entities in notation."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-143",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "IUPAC Naming",
+    "level": 30,
+    "why": "Systematic method to derive names from coordination compound formulas."
+   },
+   "level": 30,
+   "level_reason": "Core nomenclature skills for class 12 chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-143.f1",
+     "text": "Order: Ligands first",
+     "peek": "IUPAC name... is constructed by first naming the ligands alphabetically, then the metal",
+     "level": 20,
+     "level_reason": "Sequence rule for naming",
+     "type": "other",
+     "source_quote": "IUPAC name of a coordination compound is constructed by first naming the ligands alphabetically, then the metal",
+     "source_card_id": "wc-chem12-cc-v3-143",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct rule for naming"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-143.f2",
+     "text": "Anion: End in '-o'",
+     "peek": "Anionic ligands end in '-o' (e.g., chlorido)",
+     "level": 25,
+     "level_reason": "Suffix rule for anionic species",
+     "type": "other",
+     "source_quote": "Anionic ligands end in '-o' (e.g., chlorido)",
+     "source_card_id": "wc-chem12-cc-v3-143",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct suffix rule"
+     }
+    }
+   ],
+   "lookalike_key": "naming-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-143"
+   ],
+   "source_quotes": [
+    "IUPAC name of a coordination compound is constructed by first naming the ligands alphabetically, then the metal",
+    "Anionic ligands end in '-o' (e.g., chlorido)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Systematic method to derive names from coordination compound formulas."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-146",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Double complex salts",
+    "level": 45,
+    "why": "Rules for naming ionic compounds where both ions are coordination complexes."
+   },
+   "level": 45,
+   "level_reason": "Advanced nomenclature for JEE-level complexity",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-146.f1",
+     "text": "Order: Cation then Anion",
+     "peek": "The cationic part is named first, followed by the anionic part",
+     "level": 20,
+     "level_reason": "General ionic naming sequence",
+     "type": "other",
+     "source_quote": "cationic part is named first, followed by the anionic part",
+     "source_card_id": "wc-chem12-cc-v3-146",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct naming sequence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-146.f2",
+     "text": "Anion Metal: End in '-ate'",
+     "peek": "The metal in the anion must end with the suffix '-ate'",
+     "level": 35,
+     "level_reason": "Specific rule for anionic coordination spheres",
+     "type": "other",
+     "source_quote": "metal in the anion must end with the suffix '-ate'",
+     "source_card_id": "wc-chem12-cc-v3-146",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct suffix rule for the anionic part"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-146.f3",
+     "text": "Ag in anion: Argentate",
+     "peek": "For certain metals like silver (argentate), iron (ferrate), or gold (aurate), Latin stems are used",
+     "level": 45,
+     "level_reason": "Latin nomenclature for specific metals",
+     "type": "symbol",
+     "source_quote": "For certain metals like silver (argentate), iron (ferrate), or gold (aurate), Latin stems are used in the anionic form",
+     "source_card_id": "wc-chem12-cc-v3-146",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Accurate example of Latin stem use"
+     }
+    }
+   ],
+   "lookalike_key": "naming-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-146"
+   ],
+   "source_quotes": [
+    "cationic part is named first, followed by the anionic part",
+    "metal in the anion must end with the suffix '-ate'",
+    "For certain metals like silver (argentate), iron (ferrate), or gold (aurate), Latin stems are used in the anionic form"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Rules for naming ionic compounds where both ions are coordination complexes."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-151",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "[MABXL] isomers",
+    "level": 55,
+    "why": "The specific case of square planar complexes with four different ligands."
+   },
+   "level": 55,
+   "level_reason": "High-level spatial reasoning in coordination chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-151.f1",
+     "text": "Total count: 3 isomers",
+     "peek": "If all four ligands are different (type [MABXL]), the number of isomers increases to three",
+     "level": 50,
+     "level_reason": "Fixed number of isomers for this geometry",
+     "type": "value",
+     "source_quote": "if all four ligands are different (type [MABXL]), the number of isomers increases to three",
+     "source_card_id": "wc-chem12-cc-v3-151",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "True for square planar complexes of this type"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-151.f2",
+     "text": "Logic: Rotate 3 partners",
+     "peek": "Fix one ligand and rotate the others: A can be trans to B, trans to X, or trans to L",
+     "level": 60,
+     "level_reason": "Methodological approach to counting isomers",
+     "type": "other",
+     "source_quote": "To find them, fix one ligand (say 'A') and rotate the others: A can be trans to B, trans to X, or trans to L",
+     "source_card_id": "wc-chem12-cc-v3-151",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Valid method to derive isomers"
+     }
+    }
+   ],
+   "lookalike_key": "isomer-counts",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-151"
+   ],
+   "source_quotes": [
+    "if all four ligands are different (type [MABXL]), the number of isomers increases to three",
+    "To find them, fix one ligand (say 'A') and rotate the others: A can be trans to B, trans to X, or trans to L"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The specific case of square planar complexes with four different ligands."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-162",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Bis, Tris prefixes",
+    "level": 40,
+    "why": "Avoids ambiguity in naming ligands that already have numerical prefixes."
+   },
+   "level": 40,
+   "level_reason": "Intermediate naming convention for complex ligands",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-162.f1",
+     "text": "3 en: tris(ethane-1,2-diam­ine)",
+     "peek": "Three ethane-1,2-diamine ligands are called 'tris(ethane-1,2-diamine)' to avoid 'tri-di' ambiguity",
+     "level": 40,
+     "level_reason": "Applying special prefixes to bidentate ligands",
+     "type": "example",
+     "source_quote": "three of them are called 'tris(ethane-1,2-diamine)'",
+     "source_card_id": "wc-chem12-cc-v3-162",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Good illustrative example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-162.f2",
+     "text": "Counter ion: no prefix used",
+     "peek": "Counter ions never get numerical prefixes; e.g., sulfate, not trisulphate",
+     "level": 30,
+     "level_reason": "Preventing common errors in naming external ions",
+     "type": "condition",
+     "source_quote": "counter ions never get numerical prefixes",
+     "source_card_id": "wc-chem12-cc-v3-162",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important naming rule"
+     }
+    }
+   ],
+   "lookalike_key": "naming-rules",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-162"
+   ],
+   "source_quotes": [
+    "three of them are called 'tris(ethane-1,2-diamine)'",
+    "counter ions never get numerical prefixes"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Avoids ambiguity in naming ligands that already have numerical prefixes."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-163",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Octahedral",
+    "level": 15,
+    "why": "The most common geometry for six-coordinate transition metal complexes."
+   },
+   "level": 15,
+   "level_reason": "Fundamental geometric shape in coordination chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-163.f1",
+     "text": "Coordi­nation number is 6",
+     "peek": "The most prevalent geometry for coordination numbers of six is the octahedron",
+     "level": 10,
+     "level_reason": "Primary definition of octahedral coordination",
+     "type": "condition",
+     "source_quote": "most prevalent geometry for coordination numbers of six is the octahedron",
+     "source_card_id": "wc-chem12-cc-v3-163",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct mapping to CN"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-163.f2",
+     "text": "6 donor atoms at vertices",
+     "peek": "Six donor atoms arranged at the vertices of an octahedron around a central metal",
+     "level": 15,
+     "level_reason": "Geometrical description of the complex",
+     "type": "other",
+     "source_quote": "Six donor atoms arranged at the vertices of an octahedron around a central metal",
+     "source_card_id": "wc-chem12-cc-v3-163",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct structural definition"
+     }
+    }
+   ],
+   "lookalike_key": "coordination-geometry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-163"
+   ],
+   "source_quotes": [
+    "most prevalent geometry for coordination numbers of six is the octahedron",
+    "Six donor atoms arranged at the vertices of an octahedron around a central metal"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The most common geometry for six-coordinate transition metal complexes."
+  },
+  {
+   "set_id": "mf-wc-chem12-cc-v3-164",
+   "chapter_id": "jee-chem-12-coordination-compounds",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "[Ni(CO)₄]",
+    "level": 40,
+    "why": "Prototypical tetrahedral complex of a zero-valent transition metal."
+   },
+   "level": 40,
+   "level_reason": "Specific application of geometry and oxidation state to a common complex",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-164.f1",
+     "text": "Ni oxidation state is 0",
+     "peek": "Nickel atom is in a zero oxidation state in this complex",
+     "level": 30,
+     "level_reason": "Identifying the unusual zero oxidation state in carbonyls",
+     "type": "value",
+     "source_quote": "nickel atom is in a zero oxidation state",
+     "source_card_id": "wc-chem12-cc-v3-164",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct oxidation state"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-cc-v3-164.f2",
+     "text": "sp³ hybrid­isation of metal",
+     "peek": "Occurs when the metal undergoes sp³ hybridisation in valence bond terms",
+     "level": 50,
+     "level_reason": "Connecting geometry to VBT hybridisation",
+     "type": "cause",
+     "source_quote": "arrangement occurs when the metal undergoes sp³ hybridisation",
+     "source_card_id": "wc-chem12-cc-v3-164",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct hybridisation"
+     }
+    }
+   ],
+   "lookalike_key": "coordination-geometry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-cc-v3-164"
+   ],
+   "source_quotes": [
+    "nickel atom is in a zero oxidation state",
+    "arrangement occurs when the metal undergoes sp³ hybridisation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Prototypical tetrahedral complex of a zero-valent transition metal."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem12-cc-v3-086",
+   "title": "Historical Source of Rubies: Mogok Marble",
+   "reason": "history_trivia"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem12-cc-v3-005",
+  "wc-chem12-cc-v3-007",
+  "wc-chem12-cc-v3-008",
+  "wc-chem12-cc-v3-011",
+  "wc-chem12-cc-v3-013",
+  "wc-chem12-cc-v3-015",
+  "wc-chem12-cc-v3-017",
+  "wc-chem12-cc-v3-021",
+  "wc-chem12-cc-v3-022",
+  "wc-chem12-cc-v3-032",
+  "wc-chem12-cc-v3-033",
+  "wc-chem12-cc-v3-034",
+  "wc-chem12-cc-v3-035",
+  "wc-chem12-cc-v3-036",
+  "wc-chem12-cc-v3-038",
+  "wc-chem12-cc-v3-039",
+  "wc-chem12-cc-v3-040",
+  "wc-chem12-cc-v3-041",
+  "wc-chem12-cc-v3-043",
+  "wc-chem12-cc-v3-044",
+  "wc-chem12-cc-v3-046",
+  "wc-chem12-cc-v3-047",
+  "wc-chem12-cc-v3-048",
+  "wc-chem12-cc-v3-049",
+  "wc-chem12-cc-v3-057",
+  "wc-chem12-cc-v3-061",
+  "wc-chem12-cc-v3-070",
+  "wc-chem12-cc-v3-072",
+  "wc-chem12-cc-v3-073",
+  "wc-chem12-cc-v3-075",
+  "wc-chem12-cc-v3-076",
+  "wc-chem12-cc-v3-077",
+  "wc-chem12-cc-v3-082",
+  "wc-chem12-cc-v3-085",
+  "wc-chem12-cc-v3-087",
+  "wc-chem12-cc-v3-089",
+  "wc-chem12-cc-v3-090",
+  "wc-chem12-cc-v3-093",
+  "wc-chem12-cc-v3-094",
+  "wc-chem12-cc-v3-095",
+  "wc-chem12-cc-v3-096",
+  "wc-chem12-cc-v3-097",
+  "wc-chem12-cc-v3-099",
+  "wc-chem12-cc-v3-100",
+  "wc-chem12-cc-v3-101",
+  "wc-chem12-cc-v3-102",
+  "wc-chem12-cc-v3-104",
+  "wc-chem12-cc-v3-105",
+  "wc-chem12-cc-v3-106",
+  "wc-chem12-cc-v3-107",
+  "wc-chem12-cc-v3-111",
+  "wc-chem12-cc-v3-112",
+  "wc-chem12-cc-v3-118",
+  "wc-chem12-cc-v3-119",
+  "wc-chem12-cc-v3-120",
+  "wc-chem12-cc-v3-123",
+  "wc-chem12-cc-v3-124",
+  "wc-chem12-cc-v3-125",
+  "wc-chem12-cc-v3-128",
+  "wc-chem12-cc-v3-131",
+  "wc-chem12-cc-v3-134",
+  "wc-chem12-cc-v3-135",
+  "wc-chem12-cc-v3-136",
+  "wc-chem12-cc-v3-138",
+  "wc-chem12-cc-v3-139",
+  "wc-chem12-cc-v3-142",
+  "wc-chem12-cc-v3-143",
+  "wc-chem12-cc-v3-146",
+  "wc-chem12-cc-v3-151",
+  "wc-chem12-cc-v3-152",
+  "wc-chem12-cc-v3-153",
+  "wc-chem12-cc-v3-154",
+  "wc-chem12-cc-v3-155",
+  "wc-chem12-cc-v3-159",
+  "wc-chem12-cc-v3-160",
+  "wc-chem12-cc-v3-161",
+  "wc-chem12-cc-v3-162",
+  "wc-chem12-cc-v3-163",
+  "wc-chem12-cc-v3-164",
+  "wc-chem12-cc-v3-165",
+  "wc-chem12-cc-v3-166"
+ ],
+ "import": {
+  "batch_id": "b-29d14ece191f",
+  "at": "2026-12-21T23:20:10.712438+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 32,
+  "imported": 25,
+  "rejected": [
+   {
+    "set_id": "mf-wc-chem12-cc-v3-041",
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-cc-v3-115"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-cc-v3-087",
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-cc-v3-040"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-cc-v3-102",
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-cc-v3-121"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-cc-v3-111",
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-cc-v3-103"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-cc-v3-120",
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-cc-v3-098"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-cc-v3-142",
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-cc-v3-012"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-cc-v3-164",
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-cc-v3-067"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-12-coordination-compounds",
+    "set_count": 104,
+    "content_ceiling": 85,
+    "content_hash": "sha256:cba1bb319c31f4b6257184b6adbd83cb48be5f17afa111a4d975f9ed5295f7d1"
+   }
+  ],
+  "status": "ok"
+ }
+}

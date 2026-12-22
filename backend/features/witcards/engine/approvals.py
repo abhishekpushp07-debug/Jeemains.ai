@@ -114,6 +114,19 @@ class ScopeError(RuntimeError):
     pass
 
 
+def _carry():
+    """root 21 Dec: a booked Match subject carry moves cap between the two subject approvals (same ledger file as core.BUCKETS)."""
+    import json
+    import os
+    f = "/app/backend/data/match_carries.json"
+    for c in (json.load(open(f)) if os.path.exists(f) else []):
+        APPROVALS[c["from"] + "-*"]["cap"] = round(APPROVALS[c["from"] + "-*"]["cap"] - c["amount"], 4)
+        APPROVALS[c["to"] + "-*"]["cap"] = round(APPROVALS[c["to"] + "-*"]["cap"] + c["amount"], 4)
+
+
+_carry()
+
+
 def check(name: str, bucket: str, cap: float, **scope):
     hits = sorted(((k, v) for k, v in APPROVALS.items() if fnmatch.fnmatch(name, k.split("@")[0])), key=lambda kv: -len(kv[0].split("@")[0]))
     ok = [v for _, v in hits]  # "pattern@bucket": same pass, another bucket; the most specific pattern wins (pilot2* over pilot*)

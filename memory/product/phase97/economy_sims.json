@@ -1,0 +1,104 @@
+{
+ "rf_model": {
+  "median_xp_per_min": 60.0,
+  "median_coins_per_min": 11.5,
+  "mean_xp_per_min": 62.12,
+  "mean_coins_per_min": 13.96,
+  "rounds": 20000
+ },
+ "sims": 1800,
+ "levels": [
+  10,
+  20,
+  30,
+  40,
+  55,
+  70,
+  80,
+  90,
+  100
+ ],
+ "base_table": {
+  "scale": 1.0,
+  "coin_scale": 1.0,
+  "pay": {
+   "solo": {
+    "attempt": 5,
+    "clear": 20,
+    "per_star": 10,
+    "coins_per_star": 2
+   },
+   "duel": {
+    "played": 20,
+    "win": 60,
+    "win_coins": 50
+   },
+   "rival": {
+    "played": 10,
+    "win": 20,
+    "win_coins": 10
+   },
+   "room": {
+    "played": 20,
+    "first": 60,
+    "first_coins": 40,
+    "second": 30,
+    "second_coins": 15
+   },
+   "gangwar": {
+    "played": 20,
+    "win": 40,
+    "win_coins": 30
+   }
+  },
+  "median_xp_per_min": 7.52,
+  "median_coins_per_min": 0.0,
+  "mean_xp_per_min": 18.28,
+  "mean_coins_per_min": 5.82,
+  "rounds": 5400
+ },
+ "raw_xp_factor": 7.979,
+ "raw_coin_factor": 2.399,
+ "coin_metric": "mean_coins_per_min",
+ "calibrated": {
+  "scale": 7.89,
+  "coin_scale": 2.39,
+  "pay": {
+   "solo": {
+    "attempt": 40,
+    "clear": 160,
+    "per_star": 80,
+    "coins_per_star": 5
+   },
+   "duel": {
+    "played": 160,
+    "win": 475,
+    "win_coins": 120
+   },
+   "rival": {
+    "played": 80,
+    "win": 160,
+    "win_coins": 24
+   },
+   "room": {
+    "played": 160,
+    "first": 475,
+    "first_coins": 96,
+    "second": 235,
+    "second_coins": 36
+   },
+   "gangwar": {
+    "played": 160,
+    "win": 315,
+    "win_coins": 72
+   }
+  },
+  "median_xp_per_min": 60.17,
+  "median_coins_per_min": 0.0,
+  "mean_xp_per_min": 145.84,
+  "mean_coins_per_min": 14.02,
+  "rounds": 5400
+ },
+ "xp_ratio": 1.003,
+ "coin_ratio": 1.004
+}

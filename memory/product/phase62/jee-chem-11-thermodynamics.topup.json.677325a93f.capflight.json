@@ -1,0 +1,230 @@
+{
+"specs": {
+"For a reaction with log K = 2.38, the equilibrium constant K equals 2.4 × 10².": {
+"family": "graph",
+"x": {
+"label": "log K",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "K",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "10**x",
+"label": "K = 10^(log K)"
+}
+],
+"points": [
+{
+"x": 2.38,
+"y": 240,
+"label": "K = 2.4 × 10²"
+}
+]
+},
+"Methane combustion: ΔH° < ΔU° because the gaseous moles decrease during the reaction.": {
+"family": "dhdu",
+"dU_kJ": -885.35,
+"dn_g": -2,
+"T": 298
+},
+"The standard enthalpy of formation (ΔfH°) of CO(g) is –110 kJ mol–1.": {
+"family": "energy",
+"levels": [
+0,
+-110
+],
+"names": [
+"C(s) + ½O₂(g)",
+"CO(g)"
+]
+},
+"The standard enthalpy of formation (ΔfH°) of N2O(g) is 81 kJ mol–1.": {
+"family": "energy",
+"levels": [
+0,
+81
+],
+"names": [
+"N₂(g) + ½O₂(g)",
+"N₂O(g)"
+]
+},
+"The standard enthalpy of formation (ΔfH°) of N2O4(g) is 9.7 kJ mol–1.": {
+"family": "energy",
+"levels": [
+0,
+9.7
+],
+"names": [
+"N₂(g) + 2O₂(g)",
+"N₂O₄(g)"
+]
+},
+"Born-Haber Step 3: Dissociation 1/2 Cl2(g) → Cl(g) requires 121 kJ mol–1.": {
+"family": "bornhaber",
+"salt": "NaCl",
+"steps": {
+"sublimation": 108.4,
+"ionization": 496,
+"½ dissociation": 121,
+"electron gain": -348.6,
+"lattice": -788
+}
+},
+"Born-Haber Step 4: Electron gain Cl(g) + e– → Cl–(g) releases –348.6 kJ mol–1.": {
+"family": "bornhaber",
+"salt": "NaCl",
+"steps": {
+"sublimation": 108.4,
+"ionization": 496,
+"½ dissociation": 121,
+"electron gain": -348.6,
+"lattice": -788
+}
+},
+"The solubility of most salts in water increases as the temperature rises.": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "S (g/100g)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "20 * 1.02**x",
+"label": "Solubility"
+}
+]
+},
+"Dissolving 1 mol HCl(g) in 10 mol water (HCl.10 aq) yields ∆H = –69.01 kJ/mol.": {
+"family": "graph",
+"x": {
+"label": "n (moles H₂O)",
+"min": 0,
+"max": 50
+},
+"y": {
+"label": "ΔH (kJ/mol)",
+"min": -80,
+"max": 0
+},
+"curves": [
+{
+"fn": "-75.9 * x / (x + 1)",
+"label": "ΔH_sol"
+}
+],
+"points": [
+{
+"x": 10,
+"y": -69.01,
+"label": "HCl·10H₂O"
+}
+]
+},
+"During phase change of ice at constant pressure, the temperature remains constant at 273 K.": {
+"family": "heatcurve",
+"focus": "fusion"
+},
+"Standard enthalpy of fusion (∆fusH0) for H2O(s) → H2O(l) is 6.00 kJ mol–1.": {
+"family": "heatcurve",
+"focus": "fusion"
+},
+"Melting is an endothermic process; therefore, all enthalpies of fusion have positive values.": {
+"family": "heatcurve",
+"focus": "fusion"
+},
+"Standard enthalpy of vaporisation (∆vapH0) for water at its boiling point is +40.79 kJ mol–1.": {
+"family": "heatcurve",
+"focus": "vaporization"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 25,
+"code_ok": 21,
+"judged_ok": 13,
+"ideas": 44,
+"template_coverage_after": 0.295
+},
+"why": {
+"Reaction NO(g) + 1/2 O2(g) → NO2(g) has standard enthalpy –74 kJ mol–1.": "Incorrect enthalpy value, idea specifies -74 kJ mol-1.",
+"In Figure 5.11, Gas A molecules are black dots and Gas B are white dots.": "Idea specifies Gas A (black) and Gas B (white).",
+"Enthalpy to break the third C-H bond in methane (CH2 → CH + H) is +452 kJ/mol.": "Idea specifies third C-H bond enthalpy +452 kJ/mol.",
+"∆fH° calculation: (Sum of ∆fH° bonds of products) – (Sum of ∆fH° bonds of reactants).": "Idea defines formula using bond energies, diagram shows Hess cycle.",
+"The lattice enthalpy of solid sodium chloride (NaCl) is +788 kJ mol–1.": "Diagram shows full Born-Haber cycle instead of lattice enthalpy definition.",
+"Born-Haber Step 1: Sublimation of sodium metal, Na(s) → Na(g), requires 108.4 kJ mol–1.": "Diagram shows full Born-Haber cycle instead of sublimation step."
+},
+"figplan": {
+"For a reaction with log K = 2.38, the equilibrium constant K equals 2.4 × 10².": "graph",
+"In N2O4(g) ⇌ 2NO2(g) at 50% dissociation and 1 atm, p(NO2) is 1.0/1.5 atm.": "concept",
+"Methane combustion: ΔH° < ΔU° because the gaseous moles decrease during the reaction.": "dhdu",
+"Standard enthalpy of combustion (ΔcH°) of methane at 298 K is –890.3 kJ mol–1.": "photo:burning methane",
+"Standard enthalpy of combustion (ΔcH°) of dihydrogen at 298 K is –285.8 kJ mol–1.": "photo:hydrogen flame",
+"Reaction of NH2CN(s) with O2(g) at 298 K has internal energy change ΔU = –742.7 kJ mol–1.": "concept",
+"Molar heat capacity of aluminium (Al) is 24 J mol–1 K–1.": "photo:aluminium block",
+"Molar heat capacity (Cp) of liquid water H2O(l) is 75.3 J mol–1 K–1.": "photo:beaker of water",
+"Molar heat capacity (Cp) of solid ice H2O(s) is 36.8 J mol–1 K–1.": "photo:ice cube",
+"The standard enthalpy of formation (ΔfH°) of CO(g) is –110 kJ mol–1.": "energy",
+"The standard enthalpy of formation (ΔfH°) of N2O(g) is 81 kJ mol–1.": "energy",
+"The standard enthalpy of formation (ΔfH°) of N2O4(g) is 9.7 kJ mol–1.": "energy",
+"The standard enthalpy of formation (ΔfH°) of carbon tetrachloride (CCl4) is –135.5 kJ mol–1.": "concept",
+"Standard enthalpy of atomisation (ΔaH°) of carbon C(g) is 715.0 kJ mol–1.": "concept",
+"Standard enthalpy of atomisation (ΔaH°) of Cl2 is 242 kJ mol–1.": "concept",
+"Reaction 1/2 N2(g) + 1/2 O2(g) → NO(g) has standard enthalpy 90 kJ mol–1.": "energy",
+"Reaction NO(g) + 1/2 O2(g) → NO2(g) has standard enthalpy –74 kJ mol–1.": "concept",
+"In Figure 5.11, Gas A molecules are black dots and Gas B are white dots.": "concept",
+"Translational motion involves gas molecules moving in a straight line in any direction.": "photo:gas molecular motion",
+"Standard enthalpy of formation (ΔfH°) of liquid water H2O(l) is –285.83 kJ mol–1.": "concept",
+"The calculated standard enthalpy of formation (ΔfH°) of benzene is –48.51 kJ mol–1.": "concept",
+"Enthalpy to break the third C-H bond in methane (CH2 → CH + H) is +452 kJ/mol.": "concept",
+"Table 5.3(b): Mean bond enthalpy of N = N double bond is 418 kJ mol–1.": "concept",
+"Table 5.3(b): Mean bond enthalpy of O = O double bond is 498 kJ mol–1.": "bondenth",
+"Table 5.3(b): Mean bond enthalpy of N ≡ N triple bond is 946 kJ mol–1.": "bondenth",
+"Table 5.3(b): Mean bond enthalpy of C ≡ N triple bond is 891 kJ mol–1.": "bondenth",
+"Bond formation enthalpy (∆fHbond) is heat change when 1 mole of bonds forms from gaseous atoms.": "concept",
+"∆fH° calculation: (Sum of ∆fH° bonds of products) – (Sum of ∆fH° bonds of reactants).": "concept",
+"Thermodynamics uses the same symbol for both bond dissociation enthalpy and mean bond enthalpy.": "concept",
+"The bond enthalpy of H–H bond in dihydrogen is 435.8 kJ/mol.": "bondenth",
+"Bond enthalpies (kJ/mol): F–H is 569, F–F is 155, and F–C is 439.": "graph",
+"Bond enthalpies (kJ/mol): Cl–Cl is 243 and Cl–H is 431.": "graph",
+"The lattice enthalpy of solid sodium chloride (NaCl) is +788 kJ mol–1.": "concept",
+"Born-Haber Step 1: Sublimation of sodium metal, Na(s) → Na(g), requires 108.4 kJ mol–1.": "concept",
+"Born-Haber Step 2: Ionization of sodium, Na(g) → Na+(g) + e–, requires 496 kJ mol–1.": "bornhaber",
+"Born-Haber Step 3: Dissociation 1/2 Cl2(g) → Cl(g) requires 121 kJ mol–1.": "bornhaber",
+"Born-Haber Step 4: Electron gain Cl(g) + e– → Cl–(g) releases –348.6 kJ mol–1.": "bornhaber",
+"NaCl lattice internal energy is smaller than lattice enthalpy by 2RT, equalling +783 kJ mol–1.": "concept",
+"Temperature dependence: ∆rH°(T) = ∆rH°(0) + ∫ ∆rCP°dT integrated from 0 to T.": "concept",
+"For gaseous ions or atoms in ionization processes, Cp = 5/2 R and CV = 3/2 R.": "concept",
+"Ionization enthalpy is calculated as Ionization energy plus 5/2 RT.": "concept",
+"Electron gain enthalpy equals –(Electron affinity) – 5/2 RT.": "concept",
+"At infinite dilution, interactions between ions or solute molecules are considered negligible.": "concept",
+"For most ionic compounds, the enthalpy of solution ∆solH° is positive (endothermic).": "concept",
+"The solubility of most salts in water increases as the temperature rises.": "graph",
+"Many fluoride salts tend to be less soluble than their corresponding chloride salts.": "concept",
+"For NaCl(s), hydration enthalpy is –784 kJ mol–1 and solution enthalpy is +4 kJ mol–1.": "concept",
+"Enthalpy of dilution is the enthalpy change when additional solvent is added to a solution.": "concept",
+"Dissolving 1 mol HCl(g) in 10 mol water (HCl.10 aq) yields ∆H = –69.01 kJ/mol.": "graph",
+"Dissolving 1 mol HCl(g) in 25 mol water (HCl.25 aq) yields ∆H = –72.03 kJ/mol.": "graph",
+"Dissolving 1 mol HCl(g) in 40 mol water (HCl.40 aq) yields ∆H = –72.79 kJ/mol.": "graph",
+"Dissolving 1 mol HCl(g) in infinite water (HCl.∞ aq) yields ∆H = –74.85 kJ/mol.": "graph",
+"The enthalpy of dilution for HCl from 25 aq to 40 aq is –0.76 kJ/mol.": "concept",
+"Enthalpy of dilution is the heat withdrawn from surroundings as more solvent is added.": "concept",
+"Reaction enthalpy is used to calculate heating/cooling needs for industrial reactions at constant temperature.": "photo:industrial reactor",
+"During phase change of ice at constant pressure, the temperature remains constant at 273 K.": "heatcurve",
+"Standard enthalpy of fusion (∆fusH0) for H2O(s) → H2O(l) is 6.00 kJ mol–1.": "heatcurve",
+"Melting is an endothermic process; therefore, all enthalpies of fusion have positive values.": "heatcurve",
+"Standard enthalpy of vaporisation (∆vapH0) for water at its boiling point is +40.79 kJ mol–1.": "heatcurve",
+"Dry ice (solid CO2) sublimes at 195 K with ∆subH0 = 25.2 kJ mol–1.": "photo:dry ice subliming"
+}
+}

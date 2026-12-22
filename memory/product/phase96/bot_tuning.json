@@ -1,0 +1,122 @@
+{
+ "target": "bot win rate 35-55% (aim 45%) vs the median sim student (route greedy, 1.5 s/swipe, no slips)",
+ "bot": "route greedy + a random legal swipe with probability `mistake`; pace 1.2 s (L1) .. 2.2 s (L100) +- 0.4 s",
+ "grid": {
+  "L1-30": {
+   "0.0": {
+    "sims": 1000,
+    "bot_win_rate": 0.63,
+    "ties": 0
+   },
+   "0.1": {
+    "sims": 1000,
+    "bot_win_rate": 0.576,
+    "ties": 0
+   },
+   "0.2": {
+    "sims": 1000,
+    "bot_win_rate": 0.512,
+    "ties": 0
+   },
+   "0.3": {
+    "sims": 1000,
+    "bot_win_rate": 0.462,
+    "ties": 0
+   },
+   "0.45": {
+    "sims": 1000,
+    "bot_win_rate": 0.417,
+    "ties": 0
+   },
+   "0.6": {
+    "sims": 1000,
+    "bot_win_rate": 0.333,
+    "ties": 0
+   }
+  },
+  "L31-70": {
+   "0.0": {
+    "sims": 1000,
+    "bot_win_rate": 0.404,
+    "ties": 1
+   },
+   "0.1": {
+    "sims": 1000,
+    "bot_win_rate": 0.374,
+    "ties": 0
+   },
+   "0.2": {
+    "sims": 1000,
+    "bot_win_rate": 0.364,
+    "ties": 0
+   },
+   "0.3": {
+    "sims": 1000,
+    "bot_win_rate": 0.352,
+    "ties": 0
+   },
+   "0.45": {
+    "sims": 1000,
+    "bot_win_rate": 0.302,
+    "ties": 0
+   },
+   "0.6": {
+    "sims": 1000,
+    "bot_win_rate": 0.291,
+    "ties": 0
+   }
+  },
+  "L71-100": {
+   "0.0": {
+    "sims": 1000,
+    "bot_win_rate": 0.375,
+    "ties": 0
+   },
+   "0.1": {
+    "sims": 1000,
+    "bot_win_rate": 0.382,
+    "ties": 0
+   },
+   "0.2": {
+    "sims": 1000,
+    "bot_win_rate": 0.38,
+    "ties": 0
+   },
+   "0.3": {
+    "sims": 1000,
+    "bot_win_rate": 0.329,
+    "ties": 0
+   },
+   "0.45": {
+    "sims": 1000,
+    "bot_win_rate": 0.292,
+    "ties": 0
+   },
+   "0.6": {
+    "sims": 1000,
+    "bot_win_rate": 0.264,
+    "ties": 1
+   }
+  }
+ },
+ "chosen": {
+  "L1-30": {
+   "mistake": 0.3,
+   "sims": 1000,
+   "bot_win_rate": 0.462,
+   "ties": 0
+  },
+  "L31-70": {
+   "mistake": 0.0,
+   "sims": 1000,
+   "bot_win_rate": 0.404,
+   "ties": 1
+  },
+  "L71-100": {
+   "mistake": 0.1,
+   "sims": 1000,
+   "bot_win_rate": 0.382,
+   "ties": 0
+  }
+ }
+}

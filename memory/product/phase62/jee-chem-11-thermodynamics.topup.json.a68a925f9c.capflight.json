@@ -1,0 +1,339 @@
+{
+"specs": {
+"Methane combustion: standard enthalpy change (ΔH°) is less than internal energy change (ΔU°).": {
+"family": "dhdu",
+"dU_kJ": -885.0,
+"dn_g": -2.0,
+"T": 298,
+"caption": "Methane combustion: ΔH° = ΔU° + ΔngRT"
+},
+"Reaction of NH2CN(s) with dioxygen at 298 K yields ΔU = –742.7 kJ mol–1.": {
+"family": "dhdu",
+"dU_kJ": -742.7,
+"dn_g": 0.5,
+"T": 298,
+"caption": "Combustion of NH2CN: ΔH from ΔU and Δng"
+},
+"Reaction NO(g) + 1/2 O2(g) → NO2(g) standard enthalpy is –74 kJ mol–1.": {
+"family": "energy",
+"levels": [
+0,
+50,
+-74
+],
+"names": [
+"NO + ½O2",
+"TS",
+"NO2"
+],
+"caption": "Enthalpy profile for oxidation of NO to NO2"
+},
+"∆fH° calculation: sum ∆fH° bonds of products – sum ∆fH° bonds of reactants.": {
+"family": "bondenth",
+"broken": {
+"H-H": 1,
+"Cl-Cl": 1
+},
+"formed": {
+"H-Cl": 2
+},
+"caption": "ΔfH° from sum of broken and formed bond enthalpies"
+},
+"At temperature T, ∆rH°(T) = ∆rH°(0) + integral ∆rCP°dT from 0 to T.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 0,
+"max": 500
+},
+"y": {
+"label": "ΔrH° (kJ/mol)",
+"min": 0,
+"max": 1500
+},
+"curves": [
+{
+"fn": "100 + 2*x",
+"label": "ΔrH°(T)"
+}
+],
+"caption": "Variation of reaction enthalpy with temperature"
+},
+"The enthalpy of dilution for HCl from 25 aq to 40 aq is –0.76 kJ/mol.": {
+"family": "graph",
+"x": {
+"label": "n (mol H2O)",
+"min": 20,
+"max": 45
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -76,
+"max": -70
+},
+"points": [
+{
+"x": 25,
+"y": -74.0,
+"label": "25 aq"
+},
+{
+"x": 40,
+"y": -74.76,
+"label": "40 aq"
+}
+],
+"caption": "Enthalpy of dilution for HCl from 25 to 40 moles"
+},
+"Reaction CO(g) + 1/2O2(g) → CO2(g) has standard enthalpy ∆rH° = –283.0 kJ mol–1.": {
+"family": "hess",
+"steps": [
+-110.5,
+-283.0
+],
+"species": [
+"C + O2",
+"CO + ½O2",
+"CO2"
+],
+"caption": "Hess cycle for the combustion of CO"
+},
+"Hess's Law calculates standard enthalpy of formation for CO(g) from graphite as –110.5 kJ mol–1.": {
+"family": "hess",
+"steps": [
+-110.5,
+-283.0
+],
+"species": [
+"C + O2",
+"CO + ½O2",
+"CO2"
+],
+"caption": "Hess's Law: Enthalpy of formation for CO"
+},
+"In the graphite combustion experiment (Problem 5.6), the system temperature rises from 298 to 299 K.": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "T (K)",
+"min": 297,
+"max": 300
+},
+"curves": [
+{
+"fn": "298 + 0.01*x",
+"label": "T rise"
+}
+],
+"caption": "Temperature rise in graphite combustion experiment"
+},
+"Combustion of 1g graphite evolves –20.7 kJ of heat.": {
+"family": "graph",
+"x": {
+"label": "m (g)",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "q (kJ)",
+"min": -50,
+"max": 0
+},
+"curves": [
+{
+"fn": "-20.7*x",
+"label": "Heat evolved"
+}
+],
+"caption": "Heat evolved per gram of graphite combusted"
+},
+"Volume change (ΔV) is defined as (Vf – Vi) or the product l × A.": {
+"family": "pv",
+"states": [
+{
+"label": "Vi",
+"V": 1,
+"P": 4
+},
+{
+"label": "Vf",
+"V": 3,
+"P": 4
+}
+],
+"processes": [
+"isobaric"
+],
+"gamma": 1.4,
+"caption": "Volume change ΔV = Vf - Vi on a PV diagram"
+},
+"Mechanical force exerted on a piston is calculated as pex × A.": {
+"family": "pv",
+"states": [
+{
+"label": "i",
+"V": 4,
+"P": 1
+},
+{
+"label": "f",
+"V": 2,
+"P": 2
+}
+],
+"processes": [
+"isothermal"
+],
+"gamma": 1.4,
+"caption": "Mechanical force work: isothermal compression"
+},
+"Formula w = –pex ΔV uses a negative sign so work is positive during compression.": {
+"family": "pv",
+"states": [
+{
+"label": "i",
+"V": 5,
+"P": 2
+},
+{
+"label": "f",
+"V": 2,
+"P": 2
+}
+],
+"processes": [
+"isobaric"
+],
+"gamma": 1.4,
+"caption": "Work w = -pex ΔV during isobaric compression"
+},
+"For finite steps of pressure change during compression, total work w = – Σ p ΔV.": {
+"family": "pv",
+"states": [
+{
+"label": "A",
+"V": 4,
+"P": 1
+},
+{
+"label": "B",
+"V": 2,
+"P": 1
+},
+{
+"label": "C",
+"V": 2,
+"P": 3
+}
+],
+"processes": [
+"isobaric",
+"isochoric"
+],
+"gamma": 1.4,
+"caption": "Total work as sum of discrete pressure steps"
+},
+"For isothermal irreversible change, heat transfer q = –w = pex (Vf – Vi).": {
+"family": "pv",
+"states": [
+{
+"label": "i",
+"V": 2,
+"P": 4
+},
+{
+"label": "f",
+"V": 4,
+"P": 2
+}
+],
+"processes": [
+"isothermal"
+],
+"gamma": 1.4,
+"caption": "Heat transfer q = -w in irreversible expansion"
+},
+"The difference between enthalpy change (ΔH) and internal energy change (ΔU) is negligible for condensed phases.": {
+"family": "dhdu",
+"dU_kJ": -500.0,
+"dn_g": 0.0,
+"T": 298,
+"caption": "ΔH ≈ ΔU for reactions in condensed phases"
+}
+},
+"report": {
+"template_planned": 38,
+"spec_written": 36,
+"code_ok": 22,
+"judged_ok": 16,
+"ideas": 50,
+"template_coverage_after": 0.32
+},
+"why": {},
+"figplan": {
+"Methane combustion: standard enthalpy change (ΔH°) is less than internal energy change (ΔU°).": "dhdu",
+"The standard enthalpy of combustion for methane at 298 K is –890.3 kJ mol–1.": "graph",
+"The standard enthalpy of combustion for dihydrogen at 298 K is –285.8 kJ mol–1.": "concept",
+"Reaction of NH2CN(s) with dioxygen at 298 K yields ΔU = –742.7 kJ mol–1.": "dhdu",
+"The standard enthalpy of formation (ΔfH°) for N2O(g) is 81 kJ mol–1.": "concept",
+"The standard enthalpy of formation (ΔfH°) for N2O4(g) is 9.7 kJ mol–1.": "concept",
+"The standard enthalpy of formation (ΔfH°) for CCl4 is –135.5 kJ mol–1.": "concept",
+"The enthalpy of atomisation (ΔaH°) for gaseous carbon C(g) is 715.0 kJ mol–1.": "photo:carbon atoms",
+"Reaction 1/2 N2(g) + 1/2 O2(g) → NO(g) standard enthalpy is 90 kJ mol–1.": "energy",
+"Reaction NO(g) + 1/2 O2(g) → NO2(g) standard enthalpy is –74 kJ mol–1.": "energy",
+"Figure 5.11 represents gas A with black dots and gas B with white dots.": "concept",
+"Translational motion involves molecules moving along a straight line in any spatial direction.": "concept",
+"The standard enthalpy of formation (ΔfH°) of liquid water is –285.83 kJ mol–1.": "concept",
+"The calculated standard enthalpy of formation (ΔfH°) of benzene is –48.51 kJ mol–1.": "concept",
+"Enthalpy for the third C-H bond break (CH2 → CH + H) is +452 kJ mol–1.": "concept",
+"The mean bond enthalpy for the O=O double bond is 498 kJ mol–1.": "bondenth",
+"The mean bond enthalpy for the N≡N triple bond is 946 kJ mol–1.": "concept",
+"The mean bond enthalpy for the C≡N triple bond is 891 kJ mol–1.": "bondenth",
+"∆fH° calculation: sum ∆fH° bonds of products – sum ∆fH° bonds of reactants.": "bondenth",
+"Thermodynamics uses the same symbol for bond dissociation enthalpy and mean bond enthalpy.": "concept",
+"Bond enthalpies: F–H is 569, F–F is 155, F–C is 439 kJ/mol.": "bondenth",
+"Bond enthalpies: Cl–Cl is 243 kJ/mol and Cl–H is 431 kJ/mol.": "bondenth",
+"Born-Haber Step 2: Sodium atom ionization Na(g) → Na+(g) + e–, ∆iH° = 496 kJ mol–1.": "concept",
+"Born-Haber Step 4: Chlorine electron gain Cl(g) + e– → Cl–(g), ∆egH° = –348.6 kJ mol–1.": "concept",
+"At temperature T, ∆rH°(T) = ∆rH°(0) + integral ∆rCP°dT from 0 to T.": "graph",
+"The enthalpy of dilution for HCl from 25 aq to 40 aq is –0.76 kJ/mol.": "graph",
+"Solid CO2 (dry ice) sublimes at 195 K; ∆subH0 = 25.2 kJ mol–1.": "concept",
+"Naphthalene sublimes slowly with a standard enthalpy of sublimation (∆subH0) of 73.0 kJ mol–1.": "concept",
+"Acetone has weaker dipole-dipole forces than water, requiring less heat for 1 mole vaporization.": "concept",
+"At 298 K, the standard enthalpy of vaporization (∆vapH0) for water is 44.01 kJ mol–1.": "concept",
+"The stable reference state for elemental sulphur is rhombic sulphur (Srhombic).": "photo:rhombic sulfur",
+"Standard molar enthalpy of formation for CH4(g) is –74.81 kJ mol–1.": "concept",
+"Standard molar enthalpy of formation for liquid C2H5OH is –277.7 kJ mol–1.": "concept",
+"Table 5.1 lists standard enthalpies of fusion and vaporization with respective Tf and Tb.": "photo:data table",
+"Table 5.2 provides standard molar enthalpies of formation (∆fH0) at 298 K.": "photo:data table",
+"The standard enthalpy of formation (∆fH0) for CaO(s) is –635.1 kJ mol–1.": "concept",
+"The standard enthalpy of formation (∆fH0) for CaCO3(s) is –1206.9 kJ mol–1.": "concept",
+"The standard enthalpy of formation (∆fH0) for Fe2O3(s) is –824.2 kJ mol–1.": "concept",
+"Reaction Fe2O3(s) + 3H2(g) → 2Fe(s) + 3H2O(l) yields ∆rH° = –33.3 kJ mol–1.": "concept",
+"Reaction 1/2Fe2O3(s) + 3/2H2(g) → Fe(s) + 3/2H2O(l) yields ∆rH° = –16.6 kJ mol–1.": "concept",
+"Reaction CO(g) + 1/2O2(g) → CO2(g) has standard enthalpy ∆rH° = –283.0 kJ mol–1.": "hess",
+"Hess's Law calculates standard enthalpy of formation for CO(g) from graphite as –110.5 kJ mol–1.": "hess",
+"Heat change measurement at constant pressure (qp) is typically performed under atmospheric pressure.": "photo:calorimeter",
+"The quantity of heat generated in a reaction is calculated by q = –CV × ΔT.": "photo:bomb calorimeter",
+"Problem 5.6: 1g graphite is burnt in excess oxygen at 298 K, 1 atm.": "photo:graphite",
+"In the graphite combustion experiment (Problem 5.6), the system temperature rises from 298 to 299 K.": "graph",
+"The heat capacity of the specific bomb calorimeter used in Problem 5.6 is 20.7 kJ/K.": "photo:bomb calorimeter",
+"Combustion of 1g graphite evolves –20.7 kJ of heat.": "graph",
+"Internal energy change (ΔU) for 1 mol graphite combustion is –2.48 × 10^2 kJ mol–1.": "concept",
+"For graphite combustion Δng = 0, so ΔH = ΔU = –2.48 × 10^2 kJ mol–1.": "dhdu",
+"Volume change (ΔV) is defined as (Vf – Vi) or the product l × A.": "pv",
+"Mechanical force exerted on a piston is calculated as pex × A.": "pv",
+"Formula w = –pex ΔV uses a negative sign so work is positive during compression.": "pv",
+"Work performed on a system during compression is assigned a positive sign.": "pv",
+"For finite steps of pressure change during compression, total work w = – Σ p ΔV.": "pv",
+"Irreversible processes are defined as any thermodynamic processes that are not reversible.": "concept",
+"Joule's experiments showed that heat transfer q = 0 for isothermal expansion into vacuum.": "concept",
+"For isothermal irreversible change, heat transfer q = –w = pex (Vf – Vi).": "pv",
+"The difference between enthalpy change (ΔH) and internal energy change (ΔU) is negligible for condensed phases.": "dhdu",
+"The Greek term 'enthalpien' translates to 'to warm' or 'heat content'.": "concept"
+}
+}

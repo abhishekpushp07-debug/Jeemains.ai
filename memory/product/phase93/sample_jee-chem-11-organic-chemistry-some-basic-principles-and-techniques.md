@@ -208,7 +208,7 @@
 | 2 | %N = (1.4 × Meq) / Mass | 75 | %N = (1.4 × Meq of acid used) / Mass of compound | wc-chem11-ocsbpat-v3-073 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Factor 1.4: (14 / 1000) × 100 | 85 | factor 1.4 comes from (14 g/mol / 1000 mL/L) × 100 to convert to percentage | wc-chem11-ocsbpat-v3-073 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 20. Direct Oxygen Estimation  ·  L70 (process)  ·  `mf-wc-chem11-ocsbpat-v3-082`
+## 20. Estimation of Oxygen  ·  L70 (process)  ·  `mf-wc-chem11-ocsbpat-v3-082`
 - level reason: Complex multi-step stoichiometric reactions.
 - why: Oxygen is estimated by converting it to CO over hot coke, then to CO₂ using I₂O₅, and measuring the CO₂ mass produced.
 - lint/fit: clean · schema: ok · sources: wc-chem11-ocsbpat-v3-082

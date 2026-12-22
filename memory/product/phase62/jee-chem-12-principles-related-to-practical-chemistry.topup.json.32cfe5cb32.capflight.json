@@ -1,0 +1,142 @@
+{
+"specs": {
+"ΔSol H sign depends on lattice vs hydration energy and varies with temperature.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 280,
+"max": 350
+},
+"y": {
+"label": "ΔSol H (kJ/mol)",
+"min": -10,
+"max": 10
+},
+"curves": [
+{
+"fn": "0.15*(x-298) + 2",
+"label": "ΔH_sol"
+}
+],
+"caption": "Variation of enthalpy of solution with temperature"
+},
+"Acidimetry involves using standard solutions of acids to determine base concentration.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 25.0,
+"caption": "Titration of a base with a standard acid"
+},
+"Burette readings are recorded in two columns: Initial (x) and Final (y).": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 12.4,
+"final": 36.8,
+"caption": "Recording initial and final burette readings"
+},
+"Aniline yellow is prepared by rearranging diazoaminobenzene with aniline hydrochloride.": {
+"family": "scheme",
+"reactants": [
+"c1ccc(cc1)N=NNc2ccccc2",
+"Nc1ccccc1.Cl"
+],
+"products": [
+"Nc1ccc(cc1)N=Nc2ccccc2"
+],
+"conditions": "Heat",
+"caption": "Rearrangement of diazoaminobenzene to aniline yellow"
+},
+"Acetic acid converts excess aniline into water-soluble aniline acetate for removal.": {
+"family": "scheme",
+"reactants": [
+"Nc1ccccc1",
+"CC(=O)O"
+],
+"products": [
+"c1ccc(cc1)[NH3+].CC(=O)[O-]"
+],
+"caption": "Formation of water-soluble aniline acetate"
+},
+"p-Aminoazobenzene is the chemical name for the dye commonly known as Aniline Yellow.": {
+"family": "skeletal",
+"smiles": "Nc1ccc(cc1)N=Nc2ccccc2",
+"name": "p-aminoazobenzene"
+},
+"p-Toluidine forms an azo dye via diazotisation and coupling with β–naphthol.": {
+"family": "skeletal",
+"smiles": "Cc1ccc(cc1)N=Nc2c(O)ccc3ccccc23",
+"name": "1-(p-tolylazo)-2-naphthol"
+}
+},
+"report": {
+"template_planned": 17,
+"spec_written": 17,
+"code_ok": 7,
+"judged_ok": 7,
+"ideas": 48,
+"template_coverage_after": 0.146
+},
+"why": {},
+"figplan": {
+"Reaction equation: 2I– (aq) + H2O2 (l) + 2H+ (aq) → I2(g) + 2H2O (l).": "concept",
+"Flask C contains 10mL thiosulphate (0.04M), 20mL KI (0.1M), and 70mL distilled water.": "photo:conical flask C",
+"Flask D contains 10mL thiosulphate (0.04M), 30mL KI (0.1M), and 60mL distilled water.": "photo:conical flask D",
+"Hazard: Contact of hydrogen peroxide with combustible material may cause fire.": "concept",
+"Use the same measuring cylinders for different sets, cleaning them thoroughly between solutions.": "photo:measuring cylinder",
+"Adding ferric chloride to NaOH solution forms a negatively charged hydrated ferric oxide sol.": "concept",
+"Safety: Do not eat, drink, or smoke while performing laboratory experiments.": "photo:safety warning sign",
+"Calorimeter constant (W) is the heat absorbed by the calorimeter parts per degree temperature rise.": "photo:calorimeter setup",
+"ΔSol H sign depends on lattice vs hydration energy and varies with temperature.": "graph",
+"Anions to detect: CO3 2-, S2-, SO3 2-, SO4 2-, NO2-, NO3-, Cl-, Br-, I-, PO4 3-, C2O4 2-, CH3COO-.": "concept",
+"Carbonate reaction: Na2CO3 + H2SO4 → Na2SO4 + H2O + CO2.": "concept",
+"Sulphide detection reaction: (CH3COO)2Pb + H2S → PbS + 2CH3COOH.": "concept",
+"Acidimetry involves using standard solutions of acids to determine base concentration.": "apparatus",
+"Alkalimetry involves using standard solutions of bases to determine acid concentration.": "apparatus",
+"KMnO4 reacts with HCl: 2KMnO4 + 16 HCl → 2KCl + 2 MnCl2 + 5Cl2 + 8 H2O.": "concept",
+"Overall equation: 2KMnO4 + 3H2SO4 + 5H2C2O4 → K2SO4 + 2MnSO4 + 8H2O + 10 CO2.": "concept",
+"In the oxalic acid titration, the oxalate ion (C2O4 2-) is oxidised to CO2.": "concept",
+"Reduction half-reaction: 2 KMnO4 + 3H2SO4 → K2SO4 + 2 MnSO4 + 3H2O + 5 [O].": "concept",
+"Oxidation half-reaction: 2 FeSO4(NH4)2SO4.6H2O + H2SO4 + [O] → Fe2(SO4)3 + 2(NH4)2SO4 + 13 H2O.": "concept",
+"The overall redox reaction involves 2KMnO4, 8H2SO4, and 10 Mohr's salt molecules.": "concept",
+"Overall ionic equation: MnO4– + 5Fe2+ + 8H+ → Mn2+ + 5Fe3+ + 4H2O.": "concept",
+"Titration uses 10mL 0.05M Mohr’s salt with 5mL 1.0M H2SO4.": "photo:titration flask",
+"Burette readings are recorded in two columns: Initial (x) and Final (y).": "apparatus",
+"Volume (V) of KMnO4 used is calculated as V = (y–x) mL.": "apparatus",
+"In the balanced molarity equation for this redox titration, the coefficient a1 equals 1.": "concept",
+"Acetanilide synthesis: Mix 5mL aniline, 5mL acetic anhydride, and 5mL glacial acetic acid.": "photo:reagents flask",
+"Recrystallise acetanilide from hot water containing a few drops of methanol or ethanol.": "photo:recrystallisation setup",
+"Distil pyridine before use because absorbed moisture prevents the acetylation reaction.": "photo:distillation apparatus",
+"Dispense pyridine in an efficient fume cupboard while wearing disposable glasses for safety.": "photo:fume cupboard",
+"Alternative acetanilide method: Use 1mL aniline, 1mL glacial acetic acid, and 1mL acetyl chloride.": "photo:boiling tube",
+"In the alternative method, add acetyl chloride in small lots of 0.3mL.": "photo:dropper addition",
+"Heat the alternative method mixture for five minutes in a boiling water bath.": "photo:water bath",
+"Safety warning: Acetanilide is toxic and may cause cyanosis upon exposure.": "concept",
+"Aniline yellow is prepared by rearranging diazoaminobenzene with aniline hydrochloride.": "scheme",
+"The rearrangement to form aniline yellow requires aniline to act as the solvent.": "concept",
+"Materials: 3g diazoaminobenzene, 7mL aniline, 1.5g aniline hydrochloride, 9mL glacial acetic acid.": "photo:chemicals on balance",
+"Dissolve 3g of finely powdered diazoaminobenzene into 7mL of aniline solvent.": "photo:dissolving powder",
+"A 100mL conical flask contains the diazoaminobenzene and aniline starting mixture.": "photo:conical flask",
+"Add 1.5g of finely powdered aniline hydrochloride to the diazoaminobenzene-aniline solution.": "photo:adding aniline hydrochloride",
+"Warm the mixture on a water bath at 40-45°C for approximately one hour.": "photo:water bath 45C",
+"The reaction mixture requires occasional shaking while being warmed on the water bath.": "photo:shaking flask",
+"After warming, the mixture must stand at room temperature for about 30 minutes.": "photo:flask on bench",
+"Add 9mL of glacial acetic acid (diluted 1:1 with water) to the mixture.": "photo:adding dilute acid",
+"Acetic acid converts excess aniline into water-soluble aniline acetate for removal.": "scheme",
+"The mixture stands for 15 minutes with occasional stirring after acetic acid addition.": "photo:stirring rod",
+"Filter the p-aminoazobenzene product and wash it with a small amount of cold water.": "photo:filtration setup",
+"Dry the filtered p-aminoazobenzene crystals between the folds of a filter paper.": "photo:drying crystals",
+"Recrystallise a small portion of the crude p-aminoazobenzene from carbon tetrachloride.": "photo:recrystallisation CCl4",
+"Maintain the reaction mixture temperature strictly between 40°C and 50°C.": "photo:thermometer in mixture",
+"Wash the crude product repeatedly using small volumes of water to remove impurities.": "photo:washing precipitate",
+"p-Aminoazobenzene is the chemical name for the dye commonly known as Aniline Yellow.": "skeletal",
+"The alternative procedure for p-aminoazobenzene synthesis requires 6mL of aniline.": "photo:measuring cylinder",
+"The alternative procedure requires 4mL of 1.0M hydrochloric acid (HCl).": "photo:HCl bottle",
+"Prepare benzene diazonium chloride solution using 2mL of aniline for the alternative procedure.": "concept",
+"Prepare a separate solution of 4mL aniline in 4mL 1.0M HCl.": "photo:test tube solution",
+"Slowly add cold aniline hydrochloride solution into cold benzene diazonium chloride solution.": "photo:mixing cold solutions",
+"p-Toluidine forms an azo dye via diazotisation and coupling with β–naphthol.": "skeletal",
+"Benzylamine does not form an azo dye upon diazotisation followed by β–naphthol coupling.": "skeletal",
+"N-Methylaniline does not form an azo dye upon diazotisation followed by β–naphthol coupling.": "skeletal",
+"Diazonium chloride salts are usually characteristically soluble in water.": "concept"
+}
+}

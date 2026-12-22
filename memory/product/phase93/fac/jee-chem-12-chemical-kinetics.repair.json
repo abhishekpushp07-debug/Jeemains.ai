@@ -1,0 +1,2620 @@
+{
+ "at": "2026-12-21T23:43:06.941874+00:00",
+ "chapter": "jee-chem-12-chemical-kinetics",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-12-chemical-kinetics",
+  "skipped_by_model": 6,
+  "traps": 1,
+  "traps_verified": 5,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH −d[R]/dt = k[A]ˣ[B]ʸ",
+   "ANCHOR-GLYPH [R] = [R]₀ e⁻ᵏᵗ",
+   "ANCHOR-GLYPH k = A e⁻ᴱᵃ/ᴿᵀ",
+   "ANCHOR-GLYPH r = k[A]ˣ[B]ʸ",
+   "ANCHOR-GLYPH Rate Law: k[A]ˣ[B]ʸ",
+   "ΔH remains identical [teaches] (pro): Missing condition (when a catalyst is added)",
+   "n = log(rate ratio)/log(C) [correct/teaches] (pro): Denominator should be log of concentration ratio",
+   "Doubling rate: order 1 [correct/teaches] (pro): Missing condition: when concentration is doubled",
+   "10 K rise: rate doubles [this_anchor] (pro): Fits perfectly under the specific 10K Rule anchor",
+   "Z: colli­sions/vol/sec [this_anchor] (pro): Definition of Z belongs under Collision Frequency Z",
+   "Z ∝ √T [teaches] (pro): Pure algebraic restatement of the anchor",
+   "Z: 10²⁵ to 10²⁸ s⁻¹ [this_anchor] (pro): Magnitude of Z belongs under Collision Frequency Z",
+   "Unit: J mol⁻¹ [teaches] (pro): Missing condition (unit of what? Activation energy)",
+   "Unit of k: time⁻¹ [entailed] (pro): Card contains a typo (time^-4); meaning is not strictly entailed",
+   "N₂O₅ → NO₂ + O₂ [this_anchor] (pro): Specific example fits better under N2O5 decomposition",
+   "Slope of ln k vs 1/T: −Ea/R [this_anchor] (pro): Slope is derived directly from the logarithmic form",
+   "A: frequency factor [this_anchor] (pro): Belongs under the specific variable's anchor",
+   "Term is Boltzmann fraction [teaches] (pro): Missing condition (which term? the exponential term)",
+   "Slope is −k/2.303 [correct/teaches] (pro): Slope is -k/2.303 for log plot, but -k for ln plot.",
+   "log[R] vs t is linear [this_anchor] (pro): General property of first-order reactions, better under that anchor.",
+   "N = N₀ / 2ⁿ [this_anchor] (pro): General decay equation is better placed under Half-life.",
+   "Rate ∝ number of nuclei [this_anchor] (pro): General principle of radioactive decay, not just Sr-90.",
+   "10°C rise doubles k [this_anchor] (pro): Specific heuristic is perfectly placed under the 10K Rule.",
+   "150−200s: 1.40 × 10⁻⁴ M/s [teaches] (pro): Merely a specific calculation step without general teaching value.",
+   "Rate decreases over time [correct/this_anchor/teaches] (pro): Needs condition (n > 0); zero-order rates do not decrease.",
+   "Unit: mol L⁻¹s⁻¹ [this_anchor/teaches] (pro): States standard unit, better placed under Rate units.",
+   "Reactant rate: positive [correct/teaches] (pro): Reactant rate of change (d[R]/dt) is negative, not positive.",
+   "Rate ∝ [Concen­tration] [correct/this_anchor/teaches] (pro): Lacks the required condition (true only for first-order).",
+   "Decreases over time [correct/teaches] (pro): Lacks the needed condition (not true for zero-order).",
+   "Zero-order: constant rate [this_anchor] (pro): Defines zero-order behavior, better under a zero-order anchor.",
+   "t½ = 0.693/k [this_anchor] (pro): Formula for half-life is better placed under Half-life.",
+   "Slope = −k/2.303 [correct/teaches] (pro): Slope is -k/2.303 for a log plot, not an ln plot.",
+   "k unit: time⁻¹ [this_anchor] (pro): Units depend on reaction order; belongs under specific order.",
+   "Appearance: 2 × con­sumption [correct/teaches] (pro): Ambiguous as it does not specify which product species.",
+   "SI Unit: mol L⁻¹s⁻¹ [this_anchor] (pro): States the standard unit, better placed under Rate units."
+  ],
+  "lint_examples": [
+   "Catalyst lowers Ea: label_tile",
+   "Rate ∝ [A]ˣ [B]ʸ: unsafe_glyph",
+   "Specific to T and medium: label_tile",
+   "Rate at unit [Conc]: label_tile",
+   "Isolate one reactant: label_tile",
+   "ANCHOR t₁/2 = 0.693/k: worked_calc",
+   "One reactant in excess: label_tile",
+   "Ester hydrolysis: label_tile",
+   "Eliminates ln A: label_tile",
+   "Lower Ea path provided: label_tile",
+   "Regen­erated at the end: label_tile",
+   "Lowers Eaf and Eab equally: label_tile",
+   "Reaches Eq much faster: label_tile",
+   "Reactants as hard spheres: label_tile",
+   "Physical contact needed: label_tile",
+   "Peak on energy diagram: label_tile",
+   "Ignores internal structure: label_tile",
+   "Overes­timates complex rates: label_tile",
+   "Correct spatial alignment: label_tile",
+   "Rate = P Z e⁻ᴱᵃ/ᴿᵀ: unsafe_glyph",
+   "High-energy config­uration: label_tile",
+   "TS sits at peak: label_tile",
+   "If KE < Eₐ: no reaction: ascii_subscript",
+   "Studies reaction speeds: label_tile",
+   "Eₐ = 209.5 kJ/mol: ascii_subscript",
+   "Fraction x = e^(−Eₐ/(RT)): ascii_subscript",
+   "2ˣ = 2.82: x ≈ 1.5: unsafe_glyph",
+   "Signifies chain mechanism: label_tile",
+   "Change one variable at a time: label_tile",
+   "Avoids product interference: label_tile",
+   "ANCHOR t₁/₂ = 0.693/k: worked_calc",
+   "k = A e^(−Eₐ/(RT)): ascii_subscript",
+   "Lower Eₐ path: label_tile",
+   "Trace amounts suffice: label_tile",
+   "Assumes hard spheres: label_tile",
+   "Developed by Trautz & Lewis: label_tile",
+   "Rate = k[HI]⁰ = k: ascii_subscript",
+   "Occurs on active sites: label_tile",
+   "Every available site occupied: label_tile",
+   "Defined for elementary steps: label_tile",
+   "Avoids back-reac­tions: label_tile",
+   "r₀ = k[A]₀ˣ[B]₀ʸ: unsafe_glyph",
+   "ANCHOR t₉₉% = 2 × t₉₀%: worked_calc",
+   "Slope of the chord: label_tile",
+   "Assumes linear change: label_tile",
+   "−½Δ[HI]/Δt = Δ[H₂]/Δt: ascii_subscript"
+  ],
+  "lint": {
+   "fact_label_tile": 33,
+   "fact_unsafe_glyph": 4,
+   "anchor_worked_calc": 3,
+   "fact_ascii_subscript": 6
+  },
+  "reject": {
+   "quote_not_verbatim": 4,
+   "under_2_after_lint": 17,
+   "anchor_glyph": 5,
+   "under_2_after_gates": 1,
+   "no_source_card": 1,
+   "verifier_teaches": 15,
+   "under_2_after_verify": 13,
+   "verifier_correct": 9,
+   "verifier_this_anchor": 17,
+   "verifier_entailed": 1,
+   "ambiguous_across_anchors": 2,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-chem12-ck-v3-018",
+    "fact": "n = log(rate ratio)/log(C)",
+    "quote": "n = log(Rate₂/Rate₁) / log(C₂/C₁)",
+    "why": "Denominator should be log of concentration ratio",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-018",
+    "fact": "Doubling rate: order 1",
+    "quote": "If the rate doubles, the order is one.",
+    "why": "Missing condition: when concentration is doubled",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-113",
+    "fact": "Slope is −k/2.303",
+    "quote": "Plotting log[N₂O₅] against time yields a straight line with a slope of -k/2.303, confirming the first-order nature.",
+    "why": "Slope is -k/2.303 for log plot, but -k for ln plot.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-121",
+    "fact": "Rate decreases over time",
+    "quote": "the rate is decreasing as concentration decreases, it suggests a positive order.",
+    "why": "Needs condition (n > 0); zero-order rates do not decrease.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-123",
+    "fact": "Reactant rate: positive",
+    "quote": "rav = -(-0.0110)/100 = 1.10 × 10⁻⁴ mol L⁻¹s⁻¹.",
+    "why": "Reactant rate of change (d[R]/dt) is negative, not positive.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-123",
+    "fact": "Rate ∝ [Concen­tration]",
+    "quote": "typical for a first-order reaction where the rate is directly proportional to concentration.",
+    "why": "Lacks the required condition (true only for first-order).",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-125",
+    "fact": "Decreases over time",
+    "quote": "the reaction speed is highest at the beginning and slows down continuously.",
+    "why": "Lacks the needed condition (not true for zero-order).",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-137",
+    "fact": "Slope = −k/2.303",
+    "quote": "the plot of log[N₂O₅] versus time gives a negative slope equal to -k/2.303.",
+    "why": "Slope is -k/2.303 for a log plot, not an ln plot.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-ck-v3-145",
+    "fact": "Appearance: 2 × con­sumption",
+    "quote": "the rate of NO₂ production is twice the rate of N₂O₅ consumption.",
+    "why": "Ambiguous as it does not specify which product species.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 26,
+   "canon": 1
+  },
+  "facts_checked": 75,
+  "escalated": 75,
+  "escalate_why": {
+   "all_pro": 75
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 2,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 45,
+  "struct_sets": 0,
+  "writer_cards": 60,
+  "writer_skips": [
+   {
+    "card": "wc-chem12-ck-v3-074",
+    "why": "Redundant with c8 and c9"
+   },
+   {
+    "card": "wc-chem12-ck-v3-124",
+    "why": "Redundant: same formula and concepts as c0"
+   },
+   {
+    "card": "wc-chem12-ck-v3-133",
+    "why": "Redundant: N₂O₅ stoichiometry better in c8/c10."
+   },
+   {
+    "card": "wc-chem12-ck-v3-143",
+    "why": "Redundant: concepts covered in c2 and c0."
+   },
+   {
+    "card": "wc-chem12-ck-v3-148",
+    "why": "Redundant: overlaps with c8 and stoichiometry rules."
+   },
+   {
+    "card": "wc-chem12-ck-v3-150",
+    "why": "Redundant: same calculation and concepts as c0."
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem12-ck-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-012",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-012",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-018",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-018",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-041",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-049",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-055",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-077",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-077",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-077",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-081",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-081",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-085",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-085",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-095",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-098",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-098",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-103",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-103",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-103",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-103",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-105",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-105",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-105",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-105",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-109",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-109",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-111",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-111",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-113",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-113",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-114",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-114",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-114",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-116",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-116",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-121",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-121",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-121",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-123",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-123",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-123",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-125",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-125",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-125",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-126",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-126",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-137",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-137",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-137",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-145",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-145",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-145",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-147",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-ck-v3-147",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 3,
+  "live_cards": 138,
+  "pilot_cards": 0,
+  "eligible": 60,
+  "skipped": 7,
+  "skip_reasons": {
+   "worked_example": 4,
+   "near_duplicate": 3
+  },
+  "drafted_sets": 28,
+  "traps_proposed": 7,
+  "reanchor": [
+   {
+    "from_anchor": "Maxwell-Boltz­mann",
+    "fact": "10 K rise: rate doubles",
+    "quote": "For many reactions, a mere 10 K rise in temperature approximately doubles the rate constant.",
+    "source_card_id": "wc-chem12-ck-v3-055",
+    "level": 35,
+    "better": "10K Rule"
+   },
+   {
+    "from_anchor": "Z ∝ √T",
+    "fact": "Z: colli­sions/vol/sec",
+    "quote": "The collision frequency Z is the count of collisions occurring in a unit volume every second.",
+    "source_card_id": "wc-chem12-ck-v3-077",
+    "level": 15,
+    "better": "Collision Frequency Z"
+   },
+   {
+    "from_anchor": "Z ∝ √T",
+    "fact": "Z: 10²⁵ to 10²⁸ s⁻¹",
+    "quote": "For most bimolecular reactions at room temperature, Z is roughly 10²⁵ to 10²⁸ collisions per second.",
+    "source_card_id": "wc-chem12-ck-v3-077",
+    "level": 40,
+    "better": "Collision Frequency Z"
+   },
+   {
+    "from_anchor": "First-order reaction",
+    "fact": "N₂O₅ → NO₂ + O₂",
+    "quote": "decomposition of N₂O₅ into NO₂ and O₂ is a frequently studied first-order reaction.",
+    "source_card_id": "wc-chem12-ck-v3-103",
+    "level": 20,
+    "better": "N₂O₅ decom­position"
+   },
+   {
+    "from_anchor": "k = A exp(−Ea/(RT))",
+    "fact": "Slope of ln k vs 1/T: −Ea/R",
+    "quote": "The slope of a plot of ln k versus 1/T is -Ea/R. Use this to find activation energy",
+    "source_card_id": "wc-chem12-ck-v3-105",
+    "level": 40,
+    "better": "ln k = ln A − Ea/(RT)"
+   },
+   {
+    "from_anchor": "k = A exp(−Ea/(RT))",
+    "fact": "A: frequency factor",
+    "quote": "A is the pre-exponential factor (frequency factor) and Ea is the activation energy.",
+    "source_card_id": "wc-chem12-ck-v3-105",
+    "level": 25,
+    "better": "Arrhenius factor (A)"
+   },
+   {
+    "from_anchor": "ln[R] = −kt + ln[R]₀",
+    "fact": "log[R] vs t is linear",
+    "quote": "For 1st order, a plot of log[R] vs time is linear; a plot of [R] vs time is a curve.",
+    "source_card_id": "wc-chem12-ck-v3-113",
+    "level": 25,
+    "better": "First-order reaction"
+   },
+   {
+    "from_anchor": "⁹⁰Sr decay",
+    "fact": "N = N₀ / 2ⁿ",
+    "quote": "Amount remaining = (Initial Amount) / 2ⁿ, where n = total time / half-life.",
+    "source_card_id": "wc-chem12-ck-v3-114",
+    "level": 30,
+    "better": "Half-life"
+   },
+   {
+    "from_anchor": "⁹⁰Sr decay",
+    "fact": "Rate ∝ number of nuclei",
+    "quote": "radioactive decay is always a first-order process, meaning the rate of decay is proportional to the number of nuclei present.",
+    "source_card_id": "wc-chem12-ck-v3-114",
+    "level": 35,
+    "better": "Radioactive decay"
+   },
+   {
+    "from_anchor": "Temper­ature sensitivity",
+    "fact": "10°C rise doubles k",
+    "quote": "In many reactions, a mere 10°C rise can approximately double the rate constant.",
+    "source_card_id": "wc-chem12-ck-v3-116",
+    "level": 25,
+    "better": "10K Rule"
+   },
+   {
+    "from_anchor": "Instant­aneous rate",
+    "fact": "Zero-order: constant rate",
+    "quote": "Assuming the rate is constant throughout the reaction; it only stays constant for zero-order reactions.",
+    "source_card_id": "wc-chem12-ck-v3-125",
+    "level": 45,
+    "better": "[R] = −kt + [R]₀"
+   },
+   {
+    "from_anchor": "ln([R]₀/[R]) = kt",
+    "fact": "t½ = 0.693/k",
+    "quote": "the half-life (t½ = 0.693/k) is constant for first-order processes.",
+    "source_card_id": "wc-chem12-ck-v3-137",
+    "level": 30,
+    "better": "Half-life"
+   },
+   {
+    "from_anchor": "ln([R]₀/[R]) = kt",
+    "fact": "k unit: time⁻¹",
+    "quote": "remember that for first order, k is always in time⁻¹ and independent of concentration.",
+    "source_card_id": "wc-chem12-ck-v3-137",
+    "level": 40,
+    "better": "First-order rate constant"
+   },
+   {
+    "from_anchor": "Rate conversion",
+    "fact": "SI Unit: mol L⁻¹s⁻¹",
+    "quote": "In chemical kinetics, the standard SI unit for rate is mol L⁻¹s⁻¹.",
+    "source_card_id": "wc-chem12-ck-v3-147",
+    "level": 10,
+    "better": "Rate units"
+   }
+  ],
+  "accepted_sets": 14,
+  "qa": 0,
+  "spent": 0.3698,
+  "ai_calls": 8,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem12-ck-v3-003",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "r = −d[R]/dt",
+    "level": 15,
+    "why": "Ensures reaction rates are always reported as positive values."
+   },
+   "level": 15,
+   "level_reason": "Introductory convention for chemical kinetics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-003.f1",
+     "text": "Rate must be positive",
+     "peek": "By mathematical convention, a 'rate' must be a positive quantity",
+     "level": 15,
+     "level_reason": "Fundamental sign convention in kinetics",
+     "type": "condition",
+     "source_quote": "By mathematical convention, a 'rate' must be a positive quantity.",
+     "source_card_id": "wc-chem12-ck-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-003.f2",
+     "text": "Δ[R] is negative",
+     "peek": "Reactant concentration decreases over time, making Δ[R] = [R]₂ − [R]₁ a negative number",
+     "level": 20,
+     "level_reason": "Explains why the negative sign is necessary",
+     "type": "cause",
+     "source_quote": "Δ[R] = [R]₂ - [R]₁ is a negative number.",
+     "source_card_id": "wc-chem12-ck-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-003.f3",
+     "text": "Multiply by −1",
+     "peek": "To convert reactant change into a positive rate, multiply the term by −1",
+     "level": 25,
+     "level_reason": "Operational rule for rate expressions",
+     "type": "consequence",
+     "source_quote": "To convert this into a positive rate of reaction, we multiply the term by -1.",
+     "source_card_id": "wc-chem12-ck-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-003"
+   ],
+   "source_quotes": [
+    "By mathematical convention, a 'rate' must be a positive quantity.",
+    "Δ[R] = [R]₂ - [R]₁ is a negative number.",
+    "To convert this into a positive rate of reaction, we multiply the term by -1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures reaction rates are always reported as positive values."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-014",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Rate constant k",
+    "level": 35,
+    "why": "Quantifies the intrinsic speed of a reaction at a given temperature."
+   },
+   "level": 35,
+   "level_reason": "Understanding the proportionality constant in kinetics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-014.f1",
+     "text": "Depends only on T",
+     "peek": "Rate constant depends on the nature of the reaction and temperature, not concentrations",
+     "level": 45,
+     "level_reason": "Crucial distinction regarding k's invariance",
+     "type": "condition",
+     "source_quote": "depends only on the nature of the reaction and the temperature",
+     "source_card_id": "wc-chem12-ck-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-014.f2",
+     "text": "Units: (mol L⁻¹)¹⁻ⁿ s⁻¹",
+     "peek": "The units of k change depending on the overall order (n) of the reaction",
+     "level": 55,
+     "level_reason": "General formula for k units based on order",
+     "type": "unit",
+     "source_quote": "Units of k = (mol L⁻¹)¹⁻ⁿ s⁻¹, where n is the overall order",
+     "source_card_id": "wc-chem12-ck-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "kinetic-units",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-014"
+   ],
+   "source_quotes": [
+    "depends only on the nature of the reaction and the temperature",
+    "Units of k = (mol L⁻¹)¹⁻ⁿ s⁻¹, where n is the overall order"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the intrinsic speed of a reaction at a given temperature."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-031",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Order vs Molecularity",
+    "level": 55,
+    "why": "Distinguishes between experimental behavior and theoretical mechanisms."
+   },
+   "level": 55,
+   "level_reason": "Advanced conceptual comparison in kinetics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-031.f1",
+     "text": "Order can be zero",
+     "peek": "Reaction order can be zero, fractional, or negative based on experimental data",
+     "level": 35,
+     "level_reason": "Range of possible values for order",
+     "type": "condition",
+     "source_quote": "It describes how the rate changes with concentration and can be zero, fractional, or negative.",
+     "source_card_id": "wc-chem12-ck-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-031.f2",
+     "text": "Molecularity is whole number",
+     "peek": "Molecularity is always a non-zero whole number representing colliding species",
+     "level": 40,
+     "level_reason": "Constraint on molecularity values",
+     "type": "condition",
+     "source_quote": "it is always a non-zero whole number.",
+     "source_card_id": "wc-chem12-ck-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "order-vs-stoich",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-031"
+   ],
+   "source_quotes": [
+    "It describes how the rate changes with concentration and can be zero, fractional, or negative.",
+    "it is always a non-zero whole number."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes between experimental behavior and theoretical mechanisms."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-041",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Radioactive decay",
+    "level": 45,
+    "why": "Nuclear processes that strictly follow first-order kinetics."
+   },
+   "level": 45,
+   "level_reason": "Application of kinetics to nuclear chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-041.f1",
+     "text": "Always first-order",
+     "peek": "All natural and artificial radioactive decays are first-order processes",
+     "level": 25,
+     "level_reason": "Fundamental rule for nuclear kinetics",
+     "type": "condition",
+     "source_quote": "Radioactive decay is always first-order.",
+     "source_card_id": "wc-chem12-ck-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-041.f2",
+     "text": "k (λ) independent of T, P",
+     "peek": "The decay constant λ is independent of external conditions like temperature or pressure",
+     "level": 60,
+     "level_reason": "Distinguishes nuclear from chemical rate constants",
+     "type": "condition",
+     "source_quote": "is independent of external conditions like temperature or pressure",
+     "source_card_id": "wc-chem12-ck-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-ck-v3-014",
+      "correction": "Chemical rate constants k depend on T, unlike radioactive decay constants (λ)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-041.f3",
+     "text": "Rate ∝ N",
+     "peek": "The rate of disintegration is proportional to the number of nuclei present at that instant",
+     "level": 40,
+     "level_reason": "Rate law for radioactive processes",
+     "type": "symbol",
+     "source_quote": "the rate of disintegration (-dN/dt) is proportional to the number of nuclei (N) present",
+     "source_card_id": "wc-chem12-ck-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-041"
+   ],
+   "source_quotes": [
+    "Radioactive decay is always first-order.",
+    "is independent of external conditions like temperature or pressure",
+    "the rate of disintegration (-dN/dt) is proportional to the number of nuclei (N) present"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Nuclear processes that strictly follow first-order kinetics."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-049",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Activation energy",
+    "level": 20,
+    "why": "Activation energy is the minimum kinetic energy reactants must possess to undergo a chemical transformation into products."
+   },
+   "level": 20,
+   "level_reason": "Core concept defining reaction feasibility and speed.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-049.f1",
+     "text": "Ea = E(complex) − E(reactants)",
+     "peek": "The activation energy is the difference between the energy of the activated complex and the reactants.",
+     "level": 25,
+     "level_reason": "Calculation of barrier height from a potential energy diagram.",
+     "type": "value",
+     "source_quote": "Ea = (Energy of Activated Complex) - (Energy of Reactants).",
+     "source_card_id": "wc-chem12-ck-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-049.f2",
+     "text": "Ea is always positive",
+     "peek": "For a forward reaction, the activation energy is always a positive quantity.",
+     "level": 30,
+     "level_reason": "Important sign convention for kinetic barriers.",
+     "type": "value",
+     "source_quote": "It is always a positive quantity for the forward reaction.",
+     "source_card_id": "wc-chem12-ck-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-049.f3",
+     "text": "Ea determines reaction rate",
+     "peek": "Low Ea reactions are fast even at low T; high Ea reactions require significant heating.",
+     "level": 15,
+     "level_reason": "Basic link between barrier and kinetics.",
+     "type": "consequence",
+     "source_quote": "The value of Ea determines the reaction rate: reactions with low Ea are fast even at low temperatures",
+     "source_card_id": "wc-chem12-ck-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "reaction-energies",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-049"
+   ],
+   "source_quotes": [
+    "Ea = (Energy of Activated Complex) - (Energy of Reactants).",
+    "It is always a positive quantity for the forward reaction.",
+    "The value of Ea determines the reaction rate: reactions with low Ea are fast even at low temperatures"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Activation energy is the minimum kinetic energy reactants must possess to undergo a chemical transformation into products."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-055",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Maxwell-Boltz­mann",
+    "level": 55,
+    "why": "Raising temperature flattens and shifts the Maxwell-Boltzmann curve right, significantly increasing high-energy molecules."
+   },
+   "level": 55,
+   "level_reason": "Requires understanding statistical distribution curves.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-055.f1",
+     "text": "Total area remains constant",
+     "peek": "The area under the curve stays constant because the total number of molecules is unchanged.",
+     "level": 60,
+     "level_reason": "Corrects a common misconception about the integral of the distribution.",
+     "type": "condition",
+     "source_quote": "The area stays constant because the total number of molecules is unchanged.",
+     "source_card_id": "wc-chem12-ck-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-055.f2",
+     "text": "T ↑: peak moves right",
+     "peek": "Increasing temperature causes the distribution peak to shift toward higher energy values.",
+     "level": 50,
+     "level_reason": "Visual interpretation of distribution shifts.",
+     "type": "consequence",
+     "source_quote": "this causes the peak to move toward higher energy values and shift downward",
+     "source_card_id": "wc-chem12-ck-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "mb-distribution",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-055"
+   ],
+   "source_quotes": [
+    "The area stays constant because the total number of molecules is unchanged.",
+    "this causes the peak to move toward higher energy values and shift downward"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Raising temperature flattens and shifts the Maxwell-Boltzmann curve right, significantly increasing high-energy molecules."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-081",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Transition State Theory",
+    "level": 40,
+    "why": "Collision theory emphasizes the dynamic impact, while Transition State theory focuses on the static energy barrier of the activated complex."
+   },
+   "level": 40,
+   "level_reason": "Comparative theory typically met in late NCERT/JEE prep.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-081.f1",
+     "text": "Focus: energy barrier",
+     "peek": "Transition State theory focuses on the static energy barrier of the activated complex",
+     "level": 20,
+     "level_reason": "Basic theoretical focus.",
+     "type": "other",
+     "source_quote": "Transition State theory focuses on the static energy barrier of the activated complex.",
+     "source_card_id": "wc-chem12-ck-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-081.f2",
+     "text": "Rate: complex decom­position",
+     "peek": "The rate is determined by the concentration of the activated complex and its rate of decomposition",
+     "level": 45,
+     "level_reason": "Mechanistic detail of the theory.",
+     "type": "cause",
+     "source_quote": "the rate is determined by the concentration of this complex and its rate of decomposition into products.",
+     "source_card_id": "wc-chem12-ck-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-081.f3",
+     "text": "Is thermo­dynamic approach",
+     "peek": "Transition State theory is more 'thermodynamic', focusing on the formation of an unstable intermediate",
+     "level": 55,
+     "level_reason": "Conceptual classification versus Collision Theory.",
+     "type": "other",
+     "source_quote": "Transition State theory is more 'thermodynamic', focusing on the formation of an unstable intermediate",
+     "source_card_id": "wc-chem12-ck-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "kinetic-theories",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-081"
+   ],
+   "source_quotes": [
+    "Transition State theory focuses on the static energy barrier of the activated complex.",
+    "the rate is determined by the concentration of this complex and its rate of decomposition into products.",
+    "Transition State theory is more 'thermodynamic', focusing on the formation of an unstable intermediate"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Collision theory emphasizes the dynamic impact, while Transition State theory focuses on the static energy barrier of the activated complex."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-085",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Chemical Kinetics",
+    "level": 10,
+    "why": "Chemical kinetics studies reaction speeds, their mechanisms, and the external conditions that control the rate of chemical change."
+   },
+   "level": 10,
+   "level_reason": "Introduction to the chapter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-085.f1",
+     "text": "Needs experi­mental rate law",
+     "peek": "By determining the rate law experimentally, we can understand the molecular-level details",
+     "level": 30,
+     "level_reason": "Key experimental nature of kinetics.",
+     "type": "condition",
+     "source_quote": "By determining the rate law experimentally, we can understand the molecular-level details",
+     "source_card_id": "wc-chem12-ck-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-085.f2",
+     "text": "Rate ≠ spontaneity",
+     "peek": "Kinetic data cannot determine the ultimate equilibrium position of a reaction",
+     "level": 50,
+     "level_reason": "Important distinction between kinetics and thermodynamics.",
+     "type": "other",
+     "source_quote": "kinetic data cannot determine the ultimate equilibrium position of a reaction.",
+     "source_card_id": "wc-chem12-ck-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-085"
+   ],
+   "source_quotes": [
+    "By determining the rate law experimentally, we can understand the molecular-level details",
+    "kinetic data cannot determine the ultimate equilibrium position of a reaction."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Chemical kinetics studies reaction speeds, their mechanisms, and the external conditions that control the rate of chemical change."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-098",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Catalytic Efficiency",
+    "level": 25,
+    "why": "A tiny amount of catalyst can transform massive quantities of reactants because it is continuously recycled."
+   },
+   "level": 25,
+   "level_reason": "Foundational understanding of catalyst recycling.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-098.f1",
+     "text": "Forms temporary inter­mediate",
+     "peek": "The catalyst forms a transitory intermediate complex with reactants, then is released",
+     "level": 35,
+     "level_reason": "Mechanistic detail of the catalytic cycle.",
+     "type": "other",
+     "source_quote": "the catalyst forms a transitory intermediate complex with the reactants.",
+     "source_card_id": "wc-chem12-ck-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-098.f2",
+     "text": "Mass i = Mass f",
+     "peek": "Catalyst mass at start equals catalyst mass at end because it is recycled",
+     "level": 15,
+     "level_reason": "Fundamental conservation property.",
+     "type": "consequence",
+     "source_quote": "Catalyst mass at t=0 equals catalyst mass at t=end.",
+     "source_card_id": "wc-chem12-ck-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-098"
+   ],
+   "source_quotes": [
+    "the catalyst forms a transitory intermediate complex with the reactants.",
+    "Catalyst mass at t=0 equals catalyst mass at t=end."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A tiny amount of catalyst can transform massive quantities of reactants because it is continuously recycled."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-103",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "First-order reaction",
+    "level": 20,
+    "why": "Reactions where the rate depends linearly on the concentration of a single reactant."
+   },
+   "level": 20,
+   "level_reason": "Introductory chemical kinetics topic in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-103.f1",
+     "text": "t₁/2 = 0.693/k",
+     "peek": "For first-order reactions, the half-life is constant and calculated as t₁/2 = 0.693/k.",
+     "level": 15,
+     "level_reason": "Standard formula for first-order half-life.",
+     "type": "value",
+     "source_quote": "For first-order, t₁/2 = 0.693/k. Use this to quickly find k if the half-life is given",
+     "source_card_id": "wc-chem12-ck-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-103.f2",
+     "text": "Half-life is constant",
+     "peek": "The time taken for the pressure or concentration to drop by 50% is always the same.",
+     "level": 25,
+     "level_reason": "Key property distinguishing first-order from other orders.",
+     "type": "consequence",
+     "source_quote": "characterized by a constant half-life, meaning the time taken for the pressure or concentration to drop",
+     "source_card_id": "wc-chem12-ck-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "kinetics-order",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-103"
+   ],
+   "source_quotes": [
+    "For first-order, t₁/2 = 0.693/k. Use this to quickly find k if the half-life is given",
+    "characterized by a constant half-life, meaning the time taken for the pressure or concentration to drop"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Reactions where the rate depends linearly on the concentration of a single reactant."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-109",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Molecularity",
+    "level": 35,
+    "why": "The number of reacting species colliding simultaneously in an elementary step."
+   },
+   "level": 35,
+   "level_reason": "Concept distinguishing elementary steps from overall reaction kinetics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-109.f1",
+     "text": "Always a whole number",
+     "peek": "Molecularity is the count of reactant species in a single elementary step; it is always a whole number.",
+     "level": 20,
+     "level_reason": "Basic property of molecularity vs order.",
+     "type": "value",
+     "source_quote": "Molecularity is the count of reactant species in a single elementary step; it is always a whole number (1, 2, or 3).",
+     "source_card_id": "wc-chem12-ck-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-109.f2",
+     "text": "H₂O₂ + I⁻: molecularity 2",
+     "peek": "In the first step of H₂O₂ decomposition, one molecule and one ion collide; molecularity is 2.",
+     "level": 30,
+     "level_reason": "Application of definition to a specific catalyzed step.",
+     "type": "example",
+     "source_quote": "For the step H₂O₂ + I⁻ → H₂O + IO⁻, the molecularity is 1 (from H₂O₂) + 1 (from I⁻) = 2.",
+     "source_card_id": "wc-chem12-ck-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-109.f3",
+     "text": "Triple collision is rare",
+     "peek": "The probability of three or more molecules colliding simultaneously is extremely low.",
+     "level": 40,
+     "level_reason": "Physical reason why high molecularity is seldom observed.",
+     "type": "cause",
+     "source_quote": "probability of three or more molecules colliding simultaneously is extremely low, which is why multi-step mechanisms",
+     "source_card_id": "wc-chem12-ck-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "molecularity-vs-order",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-109"
+   ],
+   "source_quotes": [
+    "Molecularity is the count of reactant species in a single elementary step; it is always a whole number (1, 2, or 3).",
+    "For the step H₂O₂ + I⁻ → H₂O + IO⁻, the molecularity is 1 (from H₂O₂) + 1 (from I⁻) = 2.",
+    "probability of three or more molecules colliding simultaneously is extremely low, which is why multi-step mechanisms"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The number of reacting species colliding simultaneously in an elementary step."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-111",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Initial rate r₀",
+    "level": 40,
+    "why": "Rate measured at t=0 to determine reaction order without product interference."
+   },
+   "level": 40,
+   "level_reason": "Standard experimental technique for order determination.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-111.f1",
+     "text": "Measured at t = 0",
+     "peek": "Initial rate is measured at the start of the reaction when concentrations are exactly known.",
+     "level": 20,
+     "level_reason": "Defines the 'initial' timing.",
+     "type": "condition",
+     "source_quote": "Initial rate studies involve measuring the change in concentration over a very short time interval as soon as reactants are mixed.",
+     "source_card_id": "wc-chem12-ck-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the precise time condition for initial rate."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-111.f2",
+     "text": "Determines specific order",
+     "peek": "By varying one concentration while keeping the other constant, one can determine the specific order.",
+     "level": 40,
+     "level_reason": "Purpose of the initial rates method in lab/exam problems.",
+     "type": "other",
+     "source_quote": "By varying one concentration while keeping the other constant, one can determine the specific order with respect to each reactant.",
+     "source_card_id": "wc-chem12-ck-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the analytical purpose of the initial rate method."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-111"
+   ],
+   "source_quotes": [
+    "Initial rate studies involve measuring the change in concentration over a very short time interval as soon as reactants are mixed.",
+    "By varying one concentration while keeping the other constant, one can determine the specific order with respect to each reactant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Rate measured at t=0 to determine reaction order without product interference."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-126",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Rate Stoi­chiometry",
+    "level": 40,
+    "why": "Relates the rates of disappearance of reactants to the rates of appearance of products."
+   },
+   "level": 40,
+   "level_reason": "Crucial for solving multi-reactant stoichiometry problems in kinetics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-126.f1",
+     "text": "Rate = (Rate of species)/v",
+     "peek": "Reaction rate equals the rate of change of a species divided by its stoichiometric coefficient.",
+     "level": 35,
+     "level_reason": "Standardizing reaction rates across different species.",
+     "type": "other",
+     "source_quote": "Reaction Rate = (Rate of Change of Species) / (Stoichiometric Coefficient).",
+     "source_card_id": "wc-chem12-ck-v3-126",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Expresses the core normalization rule clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-126.f2",
+     "text": "2HI → H₂ + I₂: rate ratio",
+     "peek": "In HI decomposition, the rate of HI disappearance is twice the rate of H₂ formation.",
+     "level": 40,
+     "level_reason": "Applying stoichiometry to a specific decomposition reaction.",
+     "type": "example",
+     "source_quote": "the rate of HI disappearance (-Δ[HI]/Δt) is twice the rate of H₂ formation (Δ[H₂]/Δt).",
+     "source_card_id": "wc-chem12-ck-v3-126",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates the stoichiometric rate relationship via an example."
+     }
+    }
+   ],
+   "lookalike_key": "stoich_rates",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-126"
+   ],
+   "source_quotes": [
+    "Reaction Rate = (Rate of Change of Species) / (Stoichiometric Coefficient).",
+    "the rate of HI disappearance (-Δ[HI]/Δt) is twice the rate of H₂ formation (Δ[H₂]/Δt)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the rates of disappearance of reactants to the rates of appearance of products."
+  },
+  {
+   "set_id": "mf-wc-chem12-ck-v3-145",
+   "chapter_id": "jee-chem-12-chemical-kinetics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "2N₂O₅ → 4NO₂ + O₂",
+    "level": 40,
+    "why": "A classic gas-phase reaction used to study chemical kinetics and stoichiometry."
+   },
+   "level": 40,
+   "level_reason": "Practical application of stoichiometric coefficients in rate calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-145.f1",
+     "text": "Rate = −½Δ[N₂O₅]/Δt",
+     "peek": "Overall reaction rate is half the rate of disappearance of N₂O₅.",
+     "level": 35,
+     "level_reason": "Applying stoichiometry to reactant consumption.",
+     "type": "other",
+     "source_quote": "the rate of the overall reaction is half the rate of disappearance of N₂O₅",
+     "source_card_id": "wc-chem12-ck-v3-145",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly normalizes rate for the reactant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-ck-v3-145.f2",
+     "text": "Rate = ¼Δ[NO₂]/Δt",
+     "peek": "Overall reaction rate is one-fourth the rate of appearance of NO₂.",
+     "level": 35,
+     "level_reason": "Applying stoichiometry to product formation.",
+     "type": "other",
+     "source_quote": "one-fourth the rate of appearance of NO₂.",
+     "source_card_id": "wc-chem12-ck-v3-145",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly normalizes rate for the product NO2."
+     }
+    }
+   ],
+   "lookalike_key": "n2o5_kinetics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-ck-v3-145"
+   ],
+   "source_quotes": [
+    "the rate of the overall reaction is half the rate of disappearance of N₂O₅",
+    "one-fourth the rate of appearance of NO₂."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A classic gas-phase reaction used to study chemical kinetics and stoichiometry."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem12-ck-v3-058",
+   "title": "Calculating Activation Energy from Plot Slope",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-ck-v3-131",
+   "title": "Initial Average Rate: rav from 0 to 50 seconds",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-ck-v3-134",
+   "title": "Calculating the rate of production of NO₂",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-ck-v3-146",
+   "title": "Calculating average rate in molar per hour",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-ck-v3-021",
+   "title": "Zero-Order Reactions: Concentration Independence",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-ck-v3-028"
+  },
+  {
+   "card": "wc-chem12-ck-v3-139",
+   "title": "Arrhenius Pre-exponential Factor A",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-ck-v3-129"
+  },
+  {
+   "card": "wc-chem12-ck-v3-141",
+   "title": "First Order Kinetics: Decomposition of N₂O₅",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-ck-v3-092"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem12-ck-v3-003",
+  "wc-chem12-ck-v3-007",
+  "wc-chem12-ck-v3-012",
+  "wc-chem12-ck-v3-013",
+  "wc-chem12-ck-v3-014",
+  "wc-chem12-ck-v3-017",
+  "wc-chem12-ck-v3-018",
+  "wc-chem12-ck-v3-031",
+  "wc-chem12-ck-v3-038",
+  "wc-chem12-ck-v3-041",
+  "wc-chem12-ck-v3-044",
+  "wc-chem12-ck-v3-045",
+  "wc-chem12-ck-v3-048",
+  "wc-chem12-ck-v3-049",
+  "wc-chem12-ck-v3-055",
+  "wc-chem12-ck-v3-059",
+  "wc-chem12-ck-v3-060",
+  "wc-chem12-ck-v3-061",
+  "wc-chem12-ck-v3-062",
+  "wc-chem12-ck-v3-064",
+  "wc-chem12-ck-v3-067",
+  "wc-chem12-ck-v3-073",
+  "wc-chem12-ck-v3-074",
+  "wc-chem12-ck-v3-076",
+  "wc-chem12-ck-v3-077",
+  "wc-chem12-ck-v3-079",
+  "wc-chem12-ck-v3-081",
+  "wc-chem12-ck-v3-085",
+  "wc-chem12-ck-v3-086",
+  "wc-chem12-ck-v3-087",
+  "wc-chem12-ck-v3-088",
+  "wc-chem12-ck-v3-092",
+  "wc-chem12-ck-v3-095",
+  "wc-chem12-ck-v3-096",
+  "wc-chem12-ck-v3-098",
+  "wc-chem12-ck-v3-100",
+  "wc-chem12-ck-v3-101",
+  "wc-chem12-ck-v3-103",
+  "wc-chem12-ck-v3-105",
+  "wc-chem12-ck-v3-109",
+  "wc-chem12-ck-v3-110",
+  "wc-chem12-ck-v3-111",
+  "wc-chem12-ck-v3-113",
+  "wc-chem12-ck-v3-114",
+  "wc-chem12-ck-v3-115",
+  "wc-chem12-ck-v3-116",
+  "wc-chem12-ck-v3-121",
+  "wc-chem12-ck-v3-122",
+  "wc-chem12-ck-v3-123",
+  "wc-chem12-ck-v3-124",
+  "wc-chem12-ck-v3-125",
+  "wc-chem12-ck-v3-126",
+  "wc-chem12-ck-v3-133",
+  "wc-chem12-ck-v3-135",
+  "wc-chem12-ck-v3-137",
+  "wc-chem12-ck-v3-143",
+  "wc-chem12-ck-v3-145",
+  "wc-chem12-ck-v3-147",
+  "wc-chem12-ck-v3-148",
+  "wc-chem12-ck-v3-150"
+ ],
+ "import": {
+  "batch_id": "b-1f31022679e7",
+  "at": "2026-12-21T23:43:06.928121+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 14,
+  "imported": 11,
+  "rejected": [
+   {
+    "set_id": "mf-wc-chem12-ck-v3-055",
+    "chapter_id": "jee-chem-12-chemical-kinetics",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-ck-v3-053"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-ck-v3-109",
+    "chapter_id": "jee-chem-12-chemical-kinetics",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-ck-v3-030"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-ck-v3-145",
+    "chapter_id": "jee-chem-12-chemical-kinetics",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-ck-v3-128"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-12-chemical-kinetics",
+    "set_count": 82,
+    "content_ceiling": 80,
+    "content_hash": "sha256:a99f40a34d1db73e0b38911fc322c1134b3ef90bb3d11265a374a05cce72c6c4"
+   }
+  ],
+  "status": "ok"
+ }
+}

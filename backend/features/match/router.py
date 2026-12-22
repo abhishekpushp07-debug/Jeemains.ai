@@ -36,3 +36,21 @@ async def pilot_sets(chapter: str | None = Query(None, description="a pilot chap
 from features.match import api_v1  # noqa: E402
 
 router.include_router(api_v1.router)
+from features.match import portal  # noqa: E402  phase 95: history, events, open card (the portal flag is read by the catalog)
+
+router.include_router(portal.router)
+from features.match.duels import api as duels_api  # noqa: E402  phase 96a: live duels (/api/match/v1/duels/*)
+
+router.include_router(duels_api.router)
+from features.match.duels import rooms as rooms_api  # noqa: E402  phase 97b: rooms + Gang War (/api/match/v1/rooms/*, /gangwars/*)
+
+router.include_router(rooms_api.rooms_router)
+router.include_router(rooms_api.gw_router)
+from features.match import boards as boards_api  # noqa: E402  phase 97c: Friends League + All India
+from features.match.duels import cups as cups_api  # noqa: E402  phase 97c: Match cups + Cup Night
+
+router.include_router(cups_api.router)
+router.include_router(boards_api.router)
+from features.match import learning as learning_api  # noqa: E402  phase 98a: outcomes, revision queue, tile reports
+
+router.include_router(learning_api.router)

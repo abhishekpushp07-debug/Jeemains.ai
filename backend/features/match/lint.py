@@ -68,12 +68,24 @@ def sign_minus(t: str) -> str:
 
 
 def _ascii_minus(t: str) -> bool:
+    t = re.sub(r"(?<![A-Za-z])[A-Za-z]-(?=[A-Za-z]{3,})", "", t)  # x-intercept, y-axis, C-chain: a word hyphen (root 21 Dec, Maths canary)
     return bool(("=" in t or MATH.search(t)) and re.search(r"(?<=[\w)])\s*-\s*(?=[\w(])", t) and not re.search(r"[A-Za-z]{3,}-[A-Za-z]{3,}", t))
+
+
+PLACEHOLDER_ELLIPSIS = re.compile(r"\(\s*(\.\.\.|…)\s*\)|(^|[=(:⇒→])\s*(\.\.\.|…)")  # "sin⁻¹(...)", "= ...": a hidden formula
+
+
+def placeholder_ellipsis(text: str) -> bool:
+    """root 22 Dec: an ellipsis standing in for the formula ("sin⁻¹(...)", "= …") is banned in anchors and tiles; a genuine series
+    ellipsis between or after terms ("1² + 2² + … + n²", "n = 0, 1, 2, …", "f(aₙ₋₁, aₙ₋₂, …)") stays."""
+    return bool(PLACEHOLDER_ELLIPSIS.search(text.replace("\u00ad", "")))
 
 
 def fact_flags(text: str) -> list[str]:
     text = text.replace("\u00ad", "")  # soft hyphens are layout only (root 21 Dec): lint the words
     t, out = text.strip(), []
+    if placeholder_ellipsis(t):
+        out.append("placeholder_ellipsis")
     words = re.findall(r"[A-Za-z]+", t)
     if not SYMBOL.search(t) and not any(w.lower() in VERBS for w in words):
         out.append("label_tile")
@@ -122,7 +134,7 @@ def mixed_subscript(t: str) -> bool:
 WORD2 = set("is in of at to by or an as on up if it be we no so do am".split())
 SAFE_SUB = set("₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ")
 SAFE_SUP = set("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ")
-SAFE_MARK = {"\u20d7", "\u0302"}  # combining right arrow above, combining circumflex (hats); precomposed î ĵ are ordinary letters
+SAFE_MARK = {"\u20d7", "\u0302", "\u0304"}  # combining right arrow above, circumflex (hats), macron (means x̄, root 22 Dec: same font coverage as the hat - Geist-700 has both, 600 neither); precomposed î ĵ are ordinary letters
 CONFUSABLE = {"\ua700": "c", "\ua71c": "c", "\ua71d": "c",
               "\u1dbf": "°", "\u29b5": "°"}  # root 21 Dec (W4 note): the standard-state symbol is "°" (ΔfH°, ΔₐH°), never ᶿ / ⦵  # look-alike "subscripts"
 ABBREV = re.compile(r"\b(const|approx|eqn|eq|resp|wrt|w\.r\.t|avg|vs|i\.e|e\.g|etc|max|min|perp|accn|vel|disp|dir|mag|comp)\.", re.I)
@@ -210,7 +222,7 @@ def plain_words(t: str) -> list[str]:
 
 
 UNITS = set("kg mol Hz km cm mm nm Pa eV kJ kW MW Wb rad sr lx Bq Gy Sv dB kV mA mV GW".split())
-SYMCH = "₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ\u20d7\u0302"
+SYMCH = "₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ\u20d7\u0302\u0304"
 FUNCS = ("sin", "cos", "tan", "cot", "sec", "log", "ln", "exp")
 
 
@@ -303,6 +315,8 @@ QBLANK = lambda t: "__" in t or t.rstrip().endswith("?")  # noqa: E731 - a quest
 def anchor_flags(text: str) -> list[str]:
     text = text.replace("\u00ad", "")  # soft hyphens are layout only (root 21 Dec): lint the words
     t, out = text.strip(), []
+    if placeholder_ellipsis(t):
+        out.append("placeholder_ellipsis")
     if UNDERSCORE.search(t):
         out.append("underscore")
     if tex_residue(t):
@@ -353,6 +367,10 @@ def tex_words(t: str) -> str:
 
 
 CHARGE = re.compile(r"(?<=[A-Za-z₀-₉)\]])\^?\(?(\d?)([+-])\)?(?=$|[\s,;:)\]]|(?=\s?[→⇌]))")
+# root 21 Dec (chem12b sheet): an ordinal ionisation enthalpy "Δᵢ H₂(Mn)" reads like H₂ - it is IE₂(Mn), the chapters' dominant form
+IE_ORD = (re.compile(r"Δ[ᵢi]\s?H([₁₂₃₄])(?![A-Za-z₀-₉])"), r"IE\1")
+# root 22 Dec (repair sheet): a Δ-quantity glued to the next word / a relation glued to it - "ΔsolHcalculation", "ΔsolH> 0"
+DELTA_SPACE = [(re.compile(r"(Δ[a-zᵣₐₒ]{0,8}[HGSUV]°?)(?=[a-z]{5,}\b)(?!(?:surr|sys|total|system|surroundings)\b)"), r"\1 "), (re.compile(r"(?<=[A-Za-z°₀-₉⁰-⁹])([<>≤≥])(?=\s)"), r" \1")]
 CHEM_CANON = [(re.compile(r"Δ\s?([ᵣₐₒ]|r|f|c|a|o|vap|fus|sub|sol|hyd|ion|eg|lattice|bond|comb|neut|dil)\s?([HGSU])\s?(°|ᶿ|⦵)?"),
                lambda m: "Δ" + unicodedata.normalize("NFKC", m.group(1)) + m.group(2) + ("°" if m.group(3) else "")),
               (re.compile(r"(?<![A-Za-z])K([ₚₐₕ]|꜀)(?![A-Za-z₀-₉])"), lambda m: "K" + (unicodedata.normalize("NFKC", m.group(1)) if m.group(1) != "꜀" else "c")),
@@ -368,15 +386,23 @@ CHEM_CANON = [(re.compile(r"Δ\s?([ᵣₐₒ]|r|f|c|a|o|vap|fus|sub|sol|hyd|ion|
 MATH_CANON = [(re.compile(r"\s?<=>\s?|\s?<==>\s?|\s?\biff\b\s?"), " ⇔ "), (re.compile(r"\s?=>\s?|\s?\bimplies\b\s?"), " ⇒ "), (re.compile(r"\s?<=\s?"), " ≤ "),
               (re.compile(r"\s?>=\s?"), " ≥ "), (re.compile(r"\s?!=\s?"), " ≠ "), (re.compile(r"\^\(?-1\)?(?![\d.])"), "⁻¹"), (re.compile(r"\^2(?![\d.])"), "²"),
               (re.compile(r"\^3(?![\d.])"), "³"), (re.compile(r"\^n(?![A-Za-z\d])"), "ⁿ"), (re.compile(r"\bsqrt\s?\("), "√("), (re.compile(r"\binfinity\b|\binf\b"), "∞"),
-              (re.compile(r"\bpi\b"), "π")]
+              (re.compile(r"\bpi\b"), "π"), (re.compile(r"\s?-->?\s?|\s?->\s?"), " → "),  # lim x->0 -> lim x → 0
+              (re.compile(r"\barc(sin|cos|tan|cot|sec|cosec)\b|\ba(sin|cos|tan)\b(?=\s?\(|\s[a-zθ])"), lambda m: (m.group(1) or m.group(2)) + "⁻¹")]  # arcsin x / asin(x) -> sin⁻¹
+
+
+def _bond_dash(before: str) -> bool:
+    """root 22 Dec (repair rejects): a trailing "-" on a group written with bond dashes is a bond, never a charge -
+    -CO-NH-, -O-O-, CH₃-CO-, -CH₂-, (CH₃)₂CH- (an alkyl group); Cl-, OH-, MnO4- stay ions."""
+    tok = re.split(r"[\s(]", before)[-1] if not before.endswith(")") else before.split()[-1] if before.split() else before
+    return "-" in tok or bool(re.search(r"(?:\bCH|CH[₂₃]|\)[₂₃]?CH|[A-Z]=O)$", before))
 
 
 def subject_fix(t: str, subject: str) -> str:
     """phase 93 subject notation canon, $0 and meaning-preserving.
     Chemistry: H2SO4 -> H₂SO₄ (lint.fix), Fe3+ / Fe^3+ -> Fe³⁺, SO4 2- -> SO₄²⁻, 1s2 2p6 -> 1s² 2p⁶, -> / <=> -> → / ⇌, deg C -> °C;
                one form per symbol family: Kc Kp Ka Kb Kh Ksp (plain - c has no safe subscript), ΔrH° ΔfH° ΔcH° ΔvapH° (plain), E°cell.
-    Maths: <= >= != => <=> -> ≤ ≥ ≠ ⇒ ⇔, ^2 ^3 ^n ^-1 -> ² ³ ⁿ ⁻¹, sqrt( -> √(, pi -> π."""
-    t = unglue(tex_words(t))
+    Maths: <= >= != => <=> -> ≤ ≥ ≠ ⇒ ⇔, ^2 ^3 ^n ^-1 -> ² ³ ⁿ ⁻¹, sqrt( -> √(, pi -> π, -> -> →, arcsin x -> sin⁻¹ x."""
+    t = tex_words(t) if subject == "Mathematics" else unglue(tex_words(t))  # no glued-subscript rule in Maths: sinx, logx, dx are not P(output)
     t = re.sub(r"Δ\s+(?=[A-Za-z])", "Δ", t)  # the converter's "Δ S" -> "ΔS"
     if subject == "Chemistry":
         t = re.sub(r"(?<![A-Za-z0-9])([A-Z][a-z]?)\^?([1-8])([+-])(?=$|[\s,;:)\]→⇌])", lambda m: m.group(1) + m.group(2).translate(SUP) + ("⁺" if m.group(3) == "+" else "⁻")
@@ -387,14 +413,30 @@ def subject_fix(t: str, subject: str) -> str:
         t = re.sub(r"\(([A-Z][A-Za-z0-9₀-₉]*)\)(\d{1,2})(?=[\]A-Z(\s,;:⁺⁻→⇌]|$)", lambda m: f"({m.group(1)}){m.group(2).translate(SUB)}"
                    if _chem(m.group(1).translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")) + "1") else m.group(0), t)  # [Co(NH₃)6] -> [Co(NH₃)₆]
         t = re.sub(r"(?<=[A-Za-z₀-₉)\]])\s?(\^)?\(?(\d?)([+-])\)?(?=$|[\s,;:)\]]|[→⇌])",
-                   lambda m: (m.group(2).translate(SUP) + ("⁺" if m.group(3) == "+" else "⁻")) if (m.group(1) or m.group(2) or not m.string[m.start():m.start() + 1].isspace()) else m.group(0), t)
+                   lambda m: (m.group(2).translate(SUP) + ("⁺" if m.group(3) == "+" else "⁻")) if (m.group(1) or m.group(2) or not m.string[m.start():m.start() + 1].isspace())
+                   and not (m.group(3) == "-" and _bond_dash(m.string[:m.start()])) else m.group(0), t)
         t = re.sub(r"(?<![A-Za-z])([1-7])([spdf])(\d{1,2})(?![\d.])", lambda m: m.group(1) + m.group(2) + m.group(3).translate(SUP), t)
         t = re.sub(r"(?<![A-Za-z0-9])([df])(\d{1,2})(?![\d.A-Za-z])", lambda m: m.group(1) + m.group(2).translate(SUP) if 1 <= int(m.group(2)) <= 14 else m.group(0), t)  # d⁵, f⁷
-        for rx, w in CHEM_CANON:
+        for rx, w in CHEM_CANON + [IE_ORD] + DELTA_SPACE:
             t = rx.sub(w, t)
     elif subject == "Mathematics":
         for rx, w in MATH_CANON:
             t = rx.sub(w, t)
+        # root 21 Dec (Maths canary): a binary minus between operands is "−" (x-1, 1-r, (n-1), a-b, e^x - 1); a word hyphen stays (x-intercept, one-one)
+        t = re.sub(r"(?<=[0-9A-Za-z)\]²³ⁿ⁻¹|!])(\s?)-(\s?)(?=[0-9(√π|∞])", lambda m: m.group(1) + "−" + m.group(2), t)
+        t = re.sub(r"(?<![A-Za-z])([A-Za-zθαβ0-9])-([A-Za-zθαβ])(?![A-Za-z])", r"\1−\2", t)
+        t = re.sub(r"(?:(?<=^)|(?<=[\s=(,:\[{]))-(?=[(A-Za-zθ√π∞0-9](?![A-Za-z]{2}))", "−", t)  # a sign: = -(b−a), Slope: -a/b
+        # root 21 Dec (Maths canary sheet): a function of a ratio is bracketed - sin⁻¹ x/a -> sin⁻¹(x/a), log x/a -> log(x/a) (single
+        # letters only: "sin 2x/2" = (sin 2x)/2 is left alone); a leading fractional coefficient of a function: 1/a F(ax + b) -> (1/a)F(ax + b);
+        # set membership: x in [a, b] -> x ∈ [a, b]
+        t = re.sub(r"\b((?:sin|cos|tan|cot|sec|cosec)(?:⁻¹)?|log|ln)\s([a-zθ])/([a-zθ0-9])(?![\w(])", r"\1(\2/\3)", t)
+        t = re.sub(r"(?:(?<=^)|(?<=[\s:=(+−]))1/([a-z0-9]+)\s([A-Za-z])\(", r"(1/\1)\2(", t)
+        t = re.sub(r"\b([a-zθ])\sin\s(?=[\[(])", r"\1 ∈ ", t)
+        # root 22 Dec (math11 sheet): x << 1 -> x ≪ 1; nC0 / nCr / 4C2 written plain -> ⁿC₀ / ⁿCᵣ / ⁴C₂ (the chapters' form)
+        t = re.sub(r"\s?<<\s?", " ≪ ", re.sub(r"\s?>>\s?", " ≫ ", t))
+        t = re.sub(r"(?<![A-Za-z0-9⁰-⁹ⁿ])([n0-9])C([0-9rk])(?![A-Za-z0-9])", lambda m: m.group(1).translate(str.maketrans("n0123456789", "ⁿ⁰¹²³⁴⁵⁶⁷⁸⁹")) + "C" + m.group(2).translate(str.maketrans("0123456789rk", "₀₁₂₃₄₅₆₇₈₉ᵣₖ")), t)
+        t = re.sub(r"(?<=\S) - (?=\S)", " − ", t)
+        t = sign_minus(t)
     return re.sub(r"\s{2,}", " ", t).strip()
 
 
@@ -505,6 +547,8 @@ def unglue(t: str) -> str:
             return sub.lower() in W and whole not in EN and _beside_op(t, m.start(), m.end())
         if sub in GLUE_KEEP:
             return False
+        if sym.replace("\u20d7", "")[-1:].isupper() and whole.lstrip("σδ") in EN and not _beside_op(t, m.start(), m.end()):
+            return False  # a capitalised English word or name in prose: Prussian blue, Jones reagent (V(end) − ..., M(obs) = ... stay)
         if sub in W:
             return True
         if not _beside_op(t, m.start(), m.end()) or not _prefix(sub):

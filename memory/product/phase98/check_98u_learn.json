@@ -1,0 +1,86 @@
+{
+ "mode": "learn",
+ "gid": "tscheck-p98u-M31167",
+ "steps": {
+  "setup-due-speed": {
+   "label": "Nothing to revise — nice!",
+   "loadToLabelMs": [
+    2428,
+    1769,
+    1748,
+    1675,
+    1671
+   ],
+   "disabled": true
+  },
+  "JRN-nudge-L3": {
+   "appearedAfterMs": 6634,
+   "dir": "match-nudge-up",
+   "clearedBySwipe": true,
+   "movesBefore": "MOVES\n0",
+   "movesAfter": "MOVES\n1",
+   "secondNudge": false,
+   "seam": {
+    "nudge": null,
+    "used": true,
+    "level": 3,
+    "moves": 1
+   }
+  },
+  "JRN-hold-report-queued": {
+   "saved": "Report saved — we'll ask you after the round",
+   "playing": true,
+   "noSheetDuringRound": true,
+   "clock0": "TIME\n14s"
+  },
+  "JRN-results-queued-report": {
+   "count": "24 / 200",
+   "code": "match-report-result-received",
+   "msg": "Thanks — we'll check this tile."
+  },
+  "JRN-open-card-unfinished": {
+   "rows": [
+    "match-learned-row-0-star",
+    "match-learned-row-0-report",
+    "match-learned-row-1-star",
+    "match-learned-row-1-report",
+    "match-learned-row-2-star",
+    "match-learned-row-2-report"
+   ],
+   "card": null,
+   "backToResults": false
+  },
+  "JRN-star-important": {
+   "star": "match-learned-row-0-star",
+   "filled": true,
+   "tapAgainRemoves": true,
+   "favs": [
+    [
+     "witcards.marks",
+     "\"{\\\"fav_cards\\\":[\\\"wc-phy11-lom-v3-029\\\"],\\\"fav_chapters\\\":[],\\\"seen\\\":[]}\""
+    ]
+   ],
+   "deck": "Important\n1 / 1\nPhysics\n1 saved\nChemistry\n0 saved\nMaths\n0 saved\nNEWTON’S SECOND LAW OF MOTION\nNCERT 4.5 Newton’s Second Law of Motion\n1/1\nThe Newton: SI Unit of Force\nOne Newton (1 N) is the force that provides an acceleration of 1 m/s² to a mass of 1 kg.\nImportant\nPower"
+  },
+  "JRN-report-row-duplicate": {
+   "row": "match-learned-row-0-report",
+   "first": {
+    "count": "24 / 200",
+    "code": "match-report-result-received",
+    "msg": "Thanks — we'll check this tile."
+   },
+   "dup": {
+    "count": "24 / 200",
+    "code": "match-report-result-already_reported",
+    "msg": "You already reported this tile"
+   }
+  },
+  "Q-9803-learned-card-swipes": {
+   "error": "Error: locator.boundingBox: Error: strict mode violation: getByTestId('match-learned-card') resolved to 2 elements:\n    1) <div data-testid=\"match-learned-card\" class=\"css-view-g5y9jx r-gap-z5qs1h r-maxWidth-7mdpej r-minWidth-1e7him5 r-paddingBlock-11f147o r-paddingInline-gu64tb r-pointerEvents-633p"
+  },
+  "nudge-absent-L11": {
+   "error": "TimeoutError: locator.waitFor: Timeout 180000ms exceeded.\nCall log:\n  - waiting for getByTestId('match-play-block') to be visible\n"
+  }
+ },
+ "errs": []
+}

@@ -1,0 +1,223 @@
+{
+"specs": {
+"Reaction: 2I– (aq) + H2O2 (l) + 2H+ (aq) → I2(g) + 2H2O (l)": {
+"family": "scheme",
+"reactants": [
+"[I-]",
+"OO",
+"[H+]"
+],
+"products": [
+"II",
+"O"
+],
+"conditions": "Acidic",
+"arrows": []
+},
+"Carbonate reaction: Na2CO3 + H2SO4 → Na2SO4 + H2O + CO2": {
+"family": "scheme",
+"reactants": [
+"[Na+].[Na+].[O-]C(=O)[O-]",
+"OS(=O)(=O)O"
+],
+"products": [
+"[Na+].[Na+].[O-]S(=O)(=O)[O-]",
+"O",
+"O=C=O"
+],
+"conditions": "RT",
+"arrows": []
+},
+"Sulphide detection: (CH3COO)2Pb + H2S → PbS + 2CH3COOH": {
+"family": "scheme",
+"reactants": [
+"CC(=O)[O-].[Pb+2].[O-]C(C)=O",
+"S"
+],
+"products": [
+"[Pb+2].[S-2]",
+"CC(=O)O"
+],
+"conditions": "Precipitation",
+"arrows": []
+},
+"Alkalimetry involves the quantitative use of standard solutions of bases": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 24.3
+},
+"Oxalic-KMnO4: 2KMnO4 + 3H2SO4 + 5H2C2O4 → K2SO4 + 2MnSO4 + 8H2O + 10 CO2": {
+"family": "scheme",
+"reactants": [
+"[K+].[O-][Mn](=O)(=O)=O",
+"OS(=O)(=O)O",
+"OC(=O)C(=O)O"
+],
+"products": [
+"[K+].[K+].[O-]S(=O)(=O)[O-]",
+"[Mn+2].[O-]S(=O)(=O)[O-]",
+"O",
+"O=C=O"
+],
+"conditions": "60-70 °C",
+"arrows": []
+},
+"Reduction half-reaction: 2 KMnO4 + 3H2SO4 → K2SO4 + 2 MnSO4 + 3H2O + 5 [O]": {
+"family": "scheme",
+"reactants": [
+"[K+].[O-][Mn](=O)(=O)=O",
+"OS(=O)(=O)O"
+],
+"products": [
+"[K+].[K+].[O-]S(=O)(=O)[O-]",
+"[Mn+2].[O-]S(=O)(=O)[O-]",
+"O",
+"[O]"
+],
+"conditions": "Acidic",
+"arrows": []
+},
+"Mohr's salt oxidation: 2 FeSO4(NH4)2SO4.6H2O + H2SO4 + [O] → Fe2(SO4)3 + 2(NH4)2SO4 + 13 H2O": {
+"family": "scheme",
+"reactants": [
+"[Fe+2].[NH4+].[NH4+].[O-]S(=O)(=O)[O-].[O-]S(=O)(=O)[O-]",
+"OS(=O)(=O)O",
+"[O]"
+],
+"products": [
+"[Fe+3].[Fe+3].[O-]S(=O)(=O)[O-].[O-]S(=O)(=O)[O-].[O-]S(=O)(=O)[O-]",
+"[NH4+].[NH4+].[O-]S(=O)(=O)[O-]",
+"O"
+],
+"conditions": "Oxidation",
+"arrows": []
+},
+"Titration: 10 mL of 0.05 M Mohr's salt with ~5 mL 1.0 M H2SO4": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 5.0
+},
+"Benzylamine lacks an aromatic amino group and cannot form an azo dye": {
+"family": "skeletal",
+"smiles": "NCc1ccccc1",
+"name": "benzylamine"
+},
+"N-Methylaniline is a secondary amine and does not form an azo dye": {
+"family": "skeletal",
+"smiles": "CNc1ccccc1",
+"name": "N-methylaniline"
+},
+"Methyl orange is a common organic dye prepared in the school laboratory": {
+"family": "skeletal",
+"smiles": "CN(C)c1ccc(N=Nc2ccc(S(=O)(=O)[O-])cc2)cc1.[Na+]",
+"name": "methyl orange"
+},
+"Lucas test: 2° alcohols (1-5 min), 1° alcohols (very slow, days)": {
+"family": "graph",
+"x": {
+"label": "t (min)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Turbidity",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1/(1+exp(-2*(x-5)))",
+"label": "2° alcohol"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 1,
+"label": "3°"
+},
+{
+"x": 10,
+"y": 0,
+"label": "1°"
+}
+]
+}
+},
+"report": {
+"template_planned": 17,
+"spec_written": 17,
+"code_ok": 17,
+"judged_ok": 12,
+"ideas": 49,
+"template_coverage_after": 0.245
+},
+"why": {
+"KMnO4-HCl side reaction: 2KMnO4 + 16 HCl → 2KCl + 2 MnCl2 + 5Cl2 + 8 H2O": "Stoichiometry and chemical formulas in the equation are incorrect.",
+"Coupling: Add cold aniline hydrochloride solution slowly into cold benzene diazonium chloride solution": "Incorrect coupling reagents and products depicted for azo dye."
+},
+"figplan": {
+"Reaction: 2I– (aq) + H2O2 (l) + 2H+ (aq) → I2(g) + 2H2O (l)": "scheme",
+"Flask D: 10 mL 0.04 M sodium thiosulphate, 30 mL 0.1 M potassium iodide, 60 mL water": "photo:conical flask",
+"Adding ferric chloride to NaOH solution forms a negatively charged hydrated ferric oxide sol": "concept",
+"Hazard warning: Do not eat, drink, or smoke while performing laboratory experiments": "photo:hazard sign",
+"Calorimeter constant (W) is the heat capacity of the calorimeter's active contact parts": "concept",
+"ΔSol H variation depends on temperature and the balance of lattice versus hydration enthalpies": "concept",
+"Anions: CO3 2-, S2-, SO3 2-, SO4 2-, NO2-, NO3-, Cl-, Br-, I-, PO4 3-, C2O4 2-, CH3COO-": "photo:test tubes",
+"Carbonate reaction: Na2CO3 + H2SO4 → Na2SO4 + H2O + CO2": "scheme",
+"Sulphide detection: (CH3COO)2Pb + H2S → PbS + 2CH3COOH": "scheme",
+"Alkalimetry involves the quantitative use of standard solutions of bases": "apparatus",
+"KMnO4-HCl side reaction: 2KMnO4 + 16 HCl → 2KCl + 2 MnCl2 + 5Cl2 + 8 H2O": "concept",
+"Oxalic-KMnO4: 2KMnO4 + 3H2SO4 + 5H2C2O4 → K2SO4 + 2MnSO4 + 8H2O + 10 CO2": "scheme",
+"In the potassium permanganate titration, oxalate ion (C2O4 2-) is oxidized to CO2": "concept",
+"Reduction half-reaction: 2 KMnO4 + 3H2SO4 → K2SO4 + 2 MnSO4 + 3H2O + 5 [O]": "scheme",
+"Mohr's salt oxidation: 2 FeSO4(NH4)2SO4.6H2O + H2SO4 + [O] → Fe2(SO4)3 + 2(NH4)2SO4 + 13 H2O": "scheme",
+"Stoichiometry involves 2 moles of KMnO4, 8 of H2SO4, and 10 of Mohr's salt": "concept",
+"Titration: 10 mL of 0.05 M Mohr's salt with ~5 mL 1.0 M H2SO4": "apparatus",
+"Acetanilide prep: 5 mL aniline, 5 mL acetic anhydride, 5 mL glacial acetic acid": "photo:round bottom flask",
+"Reaction mixture must stand at room temperature for 30 minutes after warming": "photo:stopwatch",
+"Aniline yellow: Mixture stands for 15 minutes with occasional stirring after adding acetic acid": "photo:glass rod",
+"Dry filtered p-aminoazobenzene by pressing between folds of a filter paper": "photo:filter paper",
+"Recrystallise a small portion of crude p-aminoazobenzene from carbon tetrachloride": "photo:beaker",
+"Coupling: Add cold aniline hydrochloride solution slowly into cold benzene diazonium chloride solution": "concept",
+"Benzylamine lacks an aromatic amino group and cannot form an azo dye": "skeletal",
+"N-Methylaniline is a secondary amine and does not form an azo dye": "skeletal",
+"Methyl orange is a common organic dye prepared in the school laboratory": "skeletal",
+"Potash alum is synthesized from equimolar proportions of potassium sulphate and aluminium sulphate": "concept",
+"Formula: K2SO4.Al2(SO4)3.24H2O or 2KAl(SO4)2.12H2O": "concept",
+"Potash alum: 10 mL water, 6.6 g aluminium sulphate, 0.4 mL dilute H2SO4": "photo:beaker",
+"Add 2.4 g of powdered potassium sulphate to the dissolved aluminium sulphate solution": "photo:watch glass",
+"Heat the solution to approximately 40°C during the dissolution process": "photo:thermometer",
+"Crystals of potash alum are white in color": "photo:white crystals",
+"Wash potash alum crystals with a 1:1 cold water and alcohol mixture": "photo:wash bottle",
+"Mohr's salt: 3.5 g ferrous sulphate and 1.7 g ammonium sulphate in 5 mL water": "photo:conical flask",
+"Add 0.5 mL of dilute sulphuric acid to prevent hydrolysis of ferrous sulphate": "photo:pipette",
+"Mohr's salt crystals are characteristically light green in color": "photo:green crystals",
+"Prolonged heating of Mohr's salt may oxidise ferrous (Fe2+) to ferric (Fe3+) ions": "concept",
+"Oxidation of Fe2+ to Fe3+ changes the stoichiometry of Mohr's salt crystals": "concept",
+"Dry inorganic crystals by pressing between the folds of a filter paper": "photo:filter paper",
+"K4[Fe(CN)6] is a complex compound while Mohr's salt is a double salt": "concept",
+"Isomorphous substances share similar crystal structures and chemical formulations": "concept",
+"Bromine test: 0.1 g or 5 drops of compound in 2 mL carbon tetrachloride": "photo:test tube",
+"Bromine test uses a 2% solution of bromine in CCl4 or bromine water": "photo:reagent bottle",
+"Bayer’s test: 25-30 mg compound in 2 mL water or alcohol-free acetone": "photo:acetone bottle",
+"Bayer’s reagent: 1% KMnO4 solution with equal volume 1% sodium carbonate solution": "photo:purple solution",
+"Positive Bayer’s: Discharge of KMnO4 colour of more than one drop indicates unsaturation": "photo:test tube",
+"Alkaline conditions in Bayer’s test prevent confusion with aromatic substitution reactions": "concept",
+"Unsaturation is confirmed only when both bromine and Bayer’s tests are positive": "concept",
+"Solvents for bromine test: CCl4, CHCl3, dioxan, or water": "photo:solvent bottles",
+"Perform bromine and Bayer's tests at room temperature": "photo:thermometer",
+"Ceric ammonium nitrate: (NH4)2 [Ce(NO3)6] + 3ROH → [Ce(NO3)4(ROH)3] + 2NH4NO3": "concept",
+"Sodium hypochlorite oxidises potassium iodide into potassium hypoiodite for iodoform production": "concept",
+"Iodoform (CHI3) formation occurs after the cleavage of the C—C bond": "concept",
+"Lucas test: 2° alcohols (1-5 min), 1° alcohols (very slow, days)": "graph",
+"Ceric ammonium nitrate red colour fades on standing or with excess reagent": "photo:red complex",
+"Iodoform (Method 1): 0.2 mL compound, 10 mL 10% KI, 10 mL NaOCl": "photo:beaker",
+"Iodoform (Method 2): 2 mL 5% NaOH and potassium iodide-iodine reagent": "photo:test tube",
+"Potassium iodide-iodine reagent: 20 g KI and 10 g iodine in 100 mL water": "photo:iodine flask",
+"If no separation occurs at room temperature, warm the iodoform mixture to 60°C": "photo:water bath",
+"Lucas test applies only to alcohols that are soluble in the Lucas reagent": "concept"
+}
+}

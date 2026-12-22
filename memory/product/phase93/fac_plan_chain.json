@@ -1,0 +1,96 @@
+[
+ {
+  "factory": "v2",
+  "subject": "chem",
+  "batches": [
+   "repair",
+   "reanchor",
+   "circle_rewrite_repair",
+   "recheck"
+  ],
+  "budget": 8.0,
+  "since": "2026-12-21T22:51:03",
+  "step_budget": {
+   "repair": 5.0,
+   "reanchor": 1.8,
+   "circle_rewrite_repair": 0.6,
+   "recheck": 0.5
+  },
+  "order": {
+   "repair": [
+    "jee-chem-12-solutions",
+    "jee-chem-12-electrochemistry",
+    "jee-chem-11-thermodynamics",
+    "jee-chem-12-coordination-compounds",
+    "jee-chem-12-haloalkanes-and-haloarenes",
+    "jee-chem-11-chemical-bonding-and-molecular-structure",
+    "jee-chem-12-chemical-kinetics",
+    "jee-chem-12-biomolecules",
+    "jee-chem-11-equilibrium",
+    "jee-chem-12-alcohols-phenols-and-ethers",
+    "jee-chem-11-structure-of-atom",
+    "jee-chem-11-classification-of-elements-and-periodicity-in-properties",
+    "jee-chem-12-aldehydes-ketones-and-carboxylic-acids",
+    "jee-chem-12-p-block-elements",
+    "jee-chem-12-amines",
+    "jee-chem-12-principles-related-to-practical-chemistry",
+    "jee-chem-12-the-d-and-f-block-elements",
+    "jee-chem-11-some-basic-concepts-of-chemistry",
+    "jee-chem-11-redox-reactions",
+    "jee-chem-11-organic-chemistry-some-basic-principles-and-techniques",
+    "jee-chem-11-hydrocarbons"
+   ]
+  },
+  "writer_lean": false,
+  "pro_thinking": null,
+  "circle": true,
+  "pre": [],
+  "circle_budget": 0.6,
+  "recheck_items": [
+   {
+    "set_id": "mf-wc-chem12-cc-v3-042",
+    "target": "mf-wc-chem12-cc-v3-042.f2",
+    "to": "d⁴ strong field: −1.6Δₒ + P"
+   }
+  ],
+  "set_by": "main agent 21 Dec: root OK - Chemistry repair, declared $8 from match-jee-chem: coverage (root's order) -> q2 re-anchor -> fit-queue circle rewrites -> d⁴ tile + quantity-type q2 hits (item a)"
+ },
+ {
+  "carry": {
+   "from": "match-jee-chem",
+   "to": "match-jee-math"
+  },
+  "since": "2026-12-21T23:23:42-carry",
+  "note": "root 21 Dec decision 2: Chemistry W4 done (canary + scale + $8 repair); the unspent match-jee-chem remainder (~$13.17) carries to match-jee-math; parent stays $190"
+ },
+ {
+  "factory": "v2",
+  "subject": "math",
+  "batches": [
+   "canary_pro_recheck"
+  ],
+  "budget": 2.5,
+  "since": "2026-12-21T23:23:42-cpro",
+  "writer_lean": false,
+  "pro_thinking": null,
+  "circle": true,
+  "pre": [],
+  "set_by": "main agent 21 Dec: root OK - Maths canary_pro, up to $2.50 match-jee-math: Pro q0-q3 of every published canary fact (incl. sinh⁻¹), fails retire, sets under minimum drop"
+ },
+ {
+  "factory": "v2",
+  "subject": "math",
+  "batches": [
+   "math11",
+   "math12a",
+   "math12b"
+  ],
+  "budget": 21.0,
+  "since": "2026-12-21T23:23:42-scale",
+  "writer_lean": false,
+  "pro_thinking": null,
+  "circle": true,
+  "pre": [],
+  "set_by": "main agent 21 Dec: root OK - Maths scale all-Pro (calibration 75.9% < 97%), declared $21 cumulative, math11 -> math12a -> math12b, 1 evidence + 1 sheet per batch"
+ }
+]

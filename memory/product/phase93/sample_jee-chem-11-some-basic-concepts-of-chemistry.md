@@ -76,7 +76,7 @@
 | 2 | Unit: mol⁻¹ | 25 | When we express this number with the unit mol⁻¹, it is known as the Avogadro constant (NA). | wc-chem11-sbc-v3-042 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Role: Conversion factor | 20 | In stoichiometry, NA acts as the conversion factor between the number of particles and the amount in moles. | wc-chem11-sbc-v3-042 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 8. Mass percent (w/w %)  ·  L15 (formula)  ·  `mf-wc-chem11-sbc-v3-061`
+## 8. Mass % (w/w)  ·  L15 (formula)  ·  `mf-wc-chem11-sbc-v3-061`
 - level reason: Introductory concentration term in Class 11.
 - why: Commonly used in industry to express solute concentration by weight.
 - lint/fit: clean · schema: ok · sources: wc-chem11-sbc-v3-061
@@ -117,7 +117,7 @@
 | 1 | Same element: identical mass | 10 | It asserts that every atom of a given element, such as Oxygen, is identical to every other atom of that element in mass and behavior. | wc-chem11-sbc-v3-035 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | Diff elements: diff mass | 10 | Atoms of different elements, such as Gold and Silver, differ in mass. | wc-chem11-sbc-v3-035 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 12. Physical State Symbols  ·  L20 (concept)  ·  `mf-wc-chem11-sbc-v3-054`
+## 12. State Symbols  ·  L20 (concept)  ·  `mf-wc-chem11-sbc-v3-054`
 - level reason: Standard notation for chemical communication.
 - why: Indicates the phase of substances in a chemical reaction.
 - lint/fit: clean · schema: ok · sources: wc-chem11-sbc-v3-054
@@ -139,7 +139,7 @@
 | 2 | Lowest Moles/Coefficient | 35 | divide the available moles of each reactant by its respective stoichiometric coefficient in the balanced equation; the reactant with the lowest resulting value | wc-chem11-sbc-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem11-sbc-v3-058: The lowest mole-to-coefficient ratio identifies the reagent that runs out first. |
 | 3 | Needs balanced equation | 45 | Forgetting to balance the chemical equation first; stoichiometric ratios are meaningless without correct coefficients. | wc-chem11-sbc-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 14. Rounding: Even-Odd Rule  ·  L25 (process)  ·  `mf-wc-chem11-sbc-v3-030`
+## 14. Even-Odd Rule  ·  L25 (process)  ·  `mf-wc-chem11-sbc-v3-030`
 - level reason: More advanced rounding convention specific to scientific chemistry.
 - why: Eliminates upward bias in large datasets when rounding the digit 5.
 - lint/fit: clean · schema: ok · sources: wc-chem11-sbc-v3-030

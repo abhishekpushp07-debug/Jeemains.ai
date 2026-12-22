@@ -97,3 +97,48 @@
 - **Changes**: removed L<=20 hint mode; facts decor-only at every level, never an anchor's hue (coral blocked beside red), seeded + spread (no touching same, least-used), no symbol; +3 fact-only hues (orange, sky, coral); tip always "Match each fact to its formula"; one-time line on first ever round (key v2); tester check `hues` replaced
 - **Files modified**: frontend/src/match/ui/colours.ts, src/match/ui/game/{GameBoard.tsx,PlayScreen.tsx,Overlays.tsx}, src/match/state/round.ts
 - **Evidence**: phase94c/report.md "v5.3 colours never hint"; check_hues_v53.json; contrast_v53.json; shots/board_*_v53.png
+
+## Phase 95 — Match W6: JEE portals, deep links, resume, prefetch, resting, prod stripping
+- **Commit**: 0b40d426bb493612bd42842f63b4c06d72b91aa2
+- **Date**: 2026-12-21T22:42:00Z
+- **Changes**: catalog `features.portal` flag (missing=false, dev override, cached-first); JEE Home subject portals (lowest level / New / Coming soon / Resting); /match deep links with subject+chapter preselect; resume after kill (replayRound, 24h expiry, abandon); idle ETag prefetch + syllabus warm (skips save-data/2g/low memory); resting copy; results attribution; match-lab + dev hooks stripped by static __DEV__; part-2 seams.
+- **Files modified**: frontend/src/home/StoriesRow.tsx (surgical branch), src/match/state/{portal.ts,resume.ts,seams.ts,api.ts}, src/match/ui/portal/{PortalRings.tsx,ResumePrompt.tsx}, src/match/ui/setup/{gate.tsx,MatchSetup.tsx}, src/match/ui/game/{useMatchGame.ts,PlayScreen.tsx,Results.tsx}, app/match/*, app/match-lab.tsx
+- **Evidence**: memory/product/phase95/report.md, check_*.json, shots/*.webp; TTI Δ −1/−27 ms; bundle +368 B; tsc/eslint 0
+
+## Phase 95 part 2 — Match history, round_end events, "Open card"
+- **Commit**: 0b40d426bb493612bd42842f63b4c06d72b91aa2 (working tree; HEAD unchanged)
+- **Date**: 2026-12-21T23:19:28Z
+- **Changes**: setup "Recent rounds" + "Your best" (GET /match/v1/history, cached per player, collapsible); fire-and-forget round_end events with an offline queue (cap 50, 429 dropped); results/peek "Open card" via one batched /match/v1/cards call -> Chapter Stories viewer (chooser for 2-3 cards, hidden when missing); resume hardening (idle tail saved every 2 s; reload on /match/play never overwrites a saved round); seams.ts removed.
+- **Files modified**: frontend/src/match/state/{api.ts,events.ts,history.ts,cards.ts}, src/match/ui/setup/{History.tsx,MatchSetup.tsx}, src/match/ui/game/{Overlays.tsx,Results.tsx,PlayScreen.tsx,useMatchGame.ts}; removed src/match/state/seams.ts
+- **Evidence**: memory/product/phase95/report.md (part 2), check_p2_*.json, shots/*.webp; bundle +11 014 B vs part 1; TTI Δ −21 ms; tsc/eslint 0
+
+## Phase 95 fix — resumed rounds rejected with 422 bad_moves
+- **Commit**: 0b40d426bb493612bd42842f63b4c06d72b91aa2 (working tree; HEAD unchanged)
+- **Date**: 2026-12-22T01:20:00Z
+- **Root cause**: no-op swipes were logged as entries; long (resumed) rounds passed the server's 600-entry cap (rounds.py MAX_ENTRIES) -> bad_moves. The prompt counted log entries, not moves.
+- **Changes**: commit only entries that changed something (no-op dry steps discarded, time carried); 600-entry cap closes the round; one atomic resume record {sid, config, moves, ms, timeouts, elapsed} shared with finish (logOf); resume + prompt from replayRound; idle time as record clock; dev-only replay invariant; a finished-but-unanswered round is kept (final) and offered as "Send result".
+- **Files modified**: frontend/src/match/ui/game/useMatchGame.ts, src/match/state/resume.ts, src/match/ui/portal/ResumePrompt.tsx
+- **Evidence**: memory/product/phase95/report.md (fix section), check_p2_resume20.json (20/20 verified, 3 213 invariant checks, 0 fails), check_noop_equiv.json (300/300), check_p2_cap600.json, check_p2_resume_ended.json; bundle +4 094 B; tsc/eslint 0
+
+## Phase 95 follow-up — per-round log cap (mirror rounds.max_entries)
+- **Date**: 2026-12-22
+- **Changes**: replaced the hard-coded MAX_ENTRIES = 600 with maxEntries(cfg) = floor((time_limit_s*1000 + lives*TIMEOUT_EXTEND_MS) / MIN_DELTA_MS), using the engine's v2 constants; both call sites (drop at the cap, close the round at the cap) use it. A 422 log_too_long reaches the results screen as "Not verified (log_too_long)" through ApiError's code.
+- **Files**: frontend/src/match/state/logCap.ts (new), frontend/src/match/ui/game/useMatchGame.ts
+- **Verified**: tsc 0, eslint 0, scripts/match-test.mjs ALL PASS, maxEntries L1/5 = 1312 and L100/5 = 2550 (server equal), backend tests/test_match_phase95.py 7 passed, live server returns 422 log_too_long for 1313 entries at L1
+
+## Phase 96b — Match live duels UI
+- **Date**: 2026-12-22
+- **Changes**: duel client + live view (WS + 1.5 s poll), duel mode in useMatchGame (optional; solo unchanged), DuelBoard (memoised), OpponentStrip, DuelScreen (waiting/countdown/play/forfeit/waiting-for-rival/result/watch), DuelResult (server-verified only, h2h, rematch, share), setup entries (Quick Match, Challenge a friend, Join with code, Practice rival, inbox banner, friends playing now)
+- **Files**: new src/match/state/duels.ts, src/match/ui/duel/{DuelBoard,OpponentStrip,DuelScreen,DuelResult,DuelEntries}.tsx, app/match/duel.tsx; edited src/match/ui/game/useMatchGame.ts, src/match/ui/setup/{LevelDock,MatchSetup}.tsx
+- **Evidence**: memory/product/phase96/report_96b.md, check_96b_*.json, shots/duel_*.webp; tsc/eslint 0; match-test ALL PASS; p95b rounds/resume/regress green
+
+## Phase 97 UI — Match rewards + group play (frontend /app/frontend)
+- **Commit**: 0b40d426bb493612bd42842f63b4c06d72b91aa2 (working tree; changes uncommitted at write time)
+- **Date**: 2026-12-22T06:05:32Z
+- **Changes**: RewardLine on every result; Rival finished pill; rooms, Gang War, cups + Cup Night, Match League / All India boards; DuelBoard kind prop for room/gangwar routes
+- **Files**: see /app/memory/product/phase97/report_97u.md
+
+## Phase 97u follow-up — rooms code join / invites / decline, Gang War pick + open wars + inbox, open cups + join-code, server_now; duel idle-beat progress fix
+- **Commit**: 0b40d426bb493612bd42842f63b4c06d72b91aa2 (working tree)
+- **Date**: 2026-12-22T06:43:57Z
+- **Files**: see /app/memory/product/phase97/report_97u.md (Follow-up 97u)

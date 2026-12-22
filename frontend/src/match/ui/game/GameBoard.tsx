@@ -14,17 +14,19 @@ import type { Fx } from "./useMatchGame";
 export const boardSize = (w: number) => w; // v4.2: square cells, a square board
 
 type P = { s: Session; fx: Fx | null; col: Colours; byId: Map<string, SetDef>; w: number; reduce: boolean; dark: boolean; tint: string; deep: string;
-  onSwipe: (d: "up" | "down" | "left" | "right") => void; setScroll: (on: boolean) => void; onHold: (t: { title: string; body: string } | null) => void; surface: string; cell: string;
+  onSwipe: (d: "up" | "down" | "left" | "right") => void; setScroll: (on: boolean) => void; onHold: (t: HoldT | null) => void; surface: string; cell: string;
   hint?: { fact: number; anchor: number } | null; skin?: { rim: string; glow: string; shade: string; light: string } }; // 94c
 
 const NONE_T: TileView[] = [], NONE_S: Splash[] = [];
 
+/** The long-press view of a tile; set (+ fact for a fact tile, none for the anchor) name it for a tile report (98). */
+export type HoldT = { title: string; body: string; set?: string; fact?: string };
 export const GameBoard = memo(function GameBoard(p: P) {
   const { s, fx, byId, w, reduce, dark, tint, deep, col } = p;
   const [doneSeq, setDoneSeq] = useState(-1); // the move whose ghosts and splashes have finished
   const bumps = useRef<Record<number, number>>({});
   const hold = useRef(p.onHold); hold.current = p.onHold;
-  const live = useRef(new Map<number, { title: string; body: string }>());
+  const live = useRef(new Map<number, HoldT>());
   const peeks = useRef(new Map<number, () => void>());
   const release = useRef(() => hold.current(null)).current;
   const peekOf = (id: number) => { let f = peeks.current.get(id); if (!f) { f = () => { const v = live.current.get(id); if (v) hold.current(v); }; peeks.current.set(id, f); } return f; };
@@ -71,7 +73,7 @@ export const GameBoard = memo(function GameBoard(p: P) {
       const d0 = byId.get(t.set), f = t.kind === "fact" ? fact(t.set, t.fact) : undefined;
       const n = s.facts[t.set]?.length ?? 0, k = t.absorbed?.length ?? 0;
       const text = t.kind === "anchor" ? d0?.anchor.text ?? "" : f?.text ?? "";
-      live.current.set(t.id, t.kind === "anchor" ? { title: text, body: `${k} of ${n} facts joined` } : { title: text, body: t.frost ? `Frozen for ${t.frost} more moves` : "" });
+      live.current.set(t.id, t.kind === "anchor" ? { title: text, body: `${k} of ${n} facts joined`, set: t.set } : { title: text, body: t.frost ? `Frozen for ${t.frost} more moves` : "", set: t.set, fact: t.fact }); // 98: set/fact name the tile for "Report"
       const hue = t.kind === "anchor" ? col.anchor(t.set) : col.fact(t.id); // anchors their own hue; facts decoration only, never an anchor's (v5.3)
       return [{ ...base, key: `t${t.id}`, kind: t.kind, text, ...at, k, n, frost: t.frost, bump: bumps.current[t.id], born: born.has(t.id), delay: born.get(t.id), testID, hue, sym: false, glow: p.hint && (p.hint.fact === t.id || p.hint.anchor === t.id) ? true : undefined,
         onPeek: peekOf(t.id), onRelease: release, label: t.kind === "anchor" ? `Anchor: ${text}, ${k} of ${n} facts` : t.frost ? `Frozen fact: ${text}` : `Fact: ${text}` }];

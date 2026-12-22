@@ -1,0 +1,174 @@
+{
+"specs": {
+"Heat from 1000 mL 1M reactants is ten times that produced by 100 mL.": {
+"family": "graph",
+"x": {
+"label": "V (mL)",
+"min": 0,
+"max": 1200
+},
+"y": {
+"label": "q (kJ)",
+"min": 0,
+"max": 70
+},
+"curves": [
+{
+"fn": "0.0573*x",
+"label": "q = nΔH"
+}
+],
+"points": [
+{
+"x": 100,
+"y": 5.73,
+"label": "100mL"
+},
+{
+"x": 1000,
+"y": 57.3,
+"label": "1000mL"
+}
+],
+"caption": "Heat produced vs volume of 1M reactants"
+},
+"In the mixture method, temperatures follow the order: hot (th) > mixture (tm) > cold (tc).": {
+"family": "graph",
+"x": {
+"label": "State",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "T (°C)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 80,
+"label": "th"
+},
+{
+"x": 2,
+"y": 50,
+"label": "tm"
+},
+{
+"x": 3,
+"y": 20,
+"label": "tc"
+}
+],
+"caption": "Temperature order in mixture method"
+},
+"Titrimetric analysis involves the measurement of only volumes for determination.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 24.5,
+"caption": "Measuring volume in titrimetric analysis"
+},
+"Titrand is the technical term for the specific substance being titrated.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 5.2,
+"final": 28.7,
+"caption": "Burette dispensing titrant into titrand"
+},
+"A burette is a long graduated tube used to add standard solution precisely.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 50.0,
+"caption": "Graduated burette used for precise volume addition"
+},
+"Standard solution is not always in the burette in sodium hydroxide-oxalic acid titrations.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 2.5,
+"final": 22.8,
+"caption": "Standard NaOH solution in a burette"
+},
+"Equivalence point: physical or chemical property alterations detectable by indicators, potential, or current.": {
+"family": "titration",
+"Ca": 0.1,
+"Va": 25,
+"Cb": 0.1,
+"Ka": 1.8e-05,
+"caption": "pH change showing the equivalence point"
+}
+},
+"report": {
+"template_planned": 8,
+"spec_written": 7,
+"code_ok": 7,
+"judged_ok": 7,
+"ideas": 48,
+"template_coverage_after": 0.146
+},
+"why": {},
+"figplan": {
+"Reaction equation: 2I⁻(aq) + H₂O₂(l) + 2H⁺(aq) → I₂(g) + 2H₂O(l) in acidic medium.": "concept",
+"Required glassware: one 500 mL conical flask (A) and four 250 mL flasks (B-E).": "photo:conical flasks",
+"Flask C: 10 mL 0.04 M Na₂S₂O₃, 20 mL 0.1 M KI, 70 mL water.": "photo:measuring cylinder",
+"Flask D: 10 mL 0.04 M Na₂S₂O₃, 30 mL 0.1 M KI, 60 mL water.": "photo:measuring cylinder",
+"Hydrogen peroxide contact with combustible material is a hazard that may cause fire.": "photo:oxidizer symbol",
+"Clean measuring cylinders between different solutions if using the same cylinder for multiple observations.": "photo:cleaned cylinder",
+"Adding ferric chloride to NaOH solution forms a negatively charged hydrated ferric oxide sol.": "photo:ferric oxide sol",
+"Expel H₂S gas from arsenious sulphide sol using slow heating after passing the gas.": "photo:heating sol",
+"Hazard warning: do not eat, drink, or smoke while performing these laboratory experiments.": "photo:safety signs",
+"Excess starch, gum, or chlorides during sol preparation may cause the particles to precipitate.": "photo:precipitated sol",
+"The experiment uses 1 M concentrations for both HCl and NaOH solutions.": "photo:reagent bottles",
+"Take exactly 100 mL each of 1 M HCl and 1 M NaOH for procedure.": "photo:measuring cylinder",
+"Note the initial temperature (t₁°C) for both acid and base solutions before mixing.": "photo:thermometer",
+"Heat from 1000 mL 1M reactants is ten times that produced by 100 mL.": "graph",
+"Hot water used in the calorimeter constant procedure is typically 50-60°C.": "photo:hot water bath",
+"In the mixture method, temperatures follow the order: hot (th) > mixture (tm) > cold (tc).": "graph",
+"The calorimeter constant represents the heat capacity of the calorimeter, stirrer, and thermometer.": "concept",
+"ΔSol H varies with temperature and can be positive or negative depending on substance.": "concept",
+"Anions detected: CO₃²⁻, S²⁻, SO₃²⁻, SO₄²⁻, NO₂⁻, NO₃⁻, Cl⁻, Br⁻, I⁻, PO₄³⁻, C₂O₄²⁻, CH₃COO⁻.": "concept",
+"Analysis requires a measuring cylinder, test tube stand, test tube holder, and delivery tube.": "photo:test tube setup",
+"Step I Preliminary Test: add 1-2 mL dilute sulphuric acid to 0.1 g salt.": "photo:adding acid",
+"Nitrite (NO₂⁻) evolves brown NO₂ fumes turning acidified starch-KI solution blue.": "photo:brown gas",
+"Acetate (CH₃COO⁻) evolves vinegar-smelling vapours that turn blue litmus paper red.": "photo:litmus test",
+"Use water extract for confirmatory tests if the given salt is soluble in water.": "photo:beaker solution",
+"Use sodium carbonate extract for confirmatory tests if the salt is insoluble in water.": "photo:filter funnel",
+"Carbonate confirmation requires aqueous solution or solid salt; the extract already contains carbonate ions.": "concept",
+"Sodium carbonate extract: mix 1 g salt, 3 g Na₂CO₃, and 15 mL distilled water.": "photo:beaker",
+"Boil the sodium carbonate extract mixture for 10 minutes before cooling and filtering.": "photo:boiling flask",
+"Carbonate test: lime water milkiness disappears when CO₂ gas is passed for extended time.": "photo:clear lime water",
+"Barium chloride added to sulphite water extract forms a white barium sulphite precipitate.": "photo:white precipitate",
+"Barium sulphite dissolves in dilute HCl with the evolution of sulphur dioxide gas.": "photo:effervescence",
+"Acidified potassium permanganate is decolourised when added to the barium sulphite precipitate.": "photo:decolourised solution",
+"Nitrite ions produce a blue colour with KI, starch solution, and acetic acid.": "photo:blue solution",
+"Nitrite produces red colour with sulphanilic acid and 1-naphthylamine in acetic acid medium.": "photo:red dye",
+"Acetate ions produce a deep red colour with neutral ferric chloride solution.": "photo:red solution",
+"Boiling the red acetate-ferric chloride solution forms a brown-red precipitate.": "photo:brown-red precipitate",
+"Neutral FeCl₃ prep: add NaOH to FeCl₃ until permanent precipitate forms, then filter.": "photo:filter paper",
+"Excess CO₂ dissolves lime water milkiness by forming soluble calcium hydrogen carbonate, Ca(HCO₃)₂.": "concept",
+"Sulphide and sodium nitroprusside form the purple complex Na₄[Fe(CN)₅NOS].": "photo:purple complex",
+"SO₂ turns acidified potassium dichromate paper green by forming chromium sulphate, Cr₂(SO₄)₃.": "photo:green paper",
+"Barium sulphite decolourises acidified KMnO₄ because SO₂ reduces the MnO₄⁻ ions.": "concept",
+"The blue colour in nitrite starch-iodide test comes from starch interacting with liberated iodine.": "photo:blue starch-iodine",
+"Reaction: Na₂CO₃ + H₂SO₄ → Na₂SO₄ + H₂O + CO₂.": "concept",
+"Reaction: (CH₃COO)₂Pb + H₂S → PbS + 2CH₃COOH.": "concept",
+"Quantitative analysis establishes the chemical composition and amount of a substance in solution.": "concept",
+"Amounts in solution are determined via titrimetric analysis or gravimetric analysis methods.": "photo:analytical balance",
+"Titrimetric analysis involves the measurement of only volumes for determination.": "apparatus",
+"Gravimetric analysis involves the measurement of both volumes and mass.": "photo:weighing bottle",
+"Titrand is the technical term for the specific substance being titrated.": "apparatus",
+"A burette is a long graduated tube used to add standard solution precisely.": "apparatus",
+"Standard solution is not always in the burette in sodium hydroxide-oxalic acid titrations.": "apparatus",
+"Equivalence point: physical or chemical property alterations detectable by indicators, potential, or current.": "titration",
+"Acidimetry refers to titrations using standard solutions of acids.": "concept",
+"Alkalimetry refers to titrations using standard solutions of bases.": "concept",
+"Oxidation is defined as the transfer of electron(s) from a chemical species.": "concept",
+"Reduction is defined as the gain of electron(s) by a chemical species.": "concept",
+"Redox titrations involve electron transfer and changes in the oxidation potential.": "concept",
+"Redox indicators must have oxidation potentials intermediate between the titrand and titrant.": "concept",
+"KMnO₄ is primarily used in acidic media for quantitative redox analysis.": "photo:purple KMnO4",
+"Acidic KMnO₄ equation: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O.": "concept"
+}
+}

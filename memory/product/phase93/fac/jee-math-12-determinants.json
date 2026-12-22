@@ -1,0 +1,6727 @@
+{
+ "at": "2026-12-22T03:08:26.306129+00:00",
+ "chapter": "jee-math-12-determinants",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-12-determinants",
+  "skipped_by_model": 4,
+  "traps": 1,
+  "traps_verified": 5,
+  "traps_unresolved": 7,
+  "traps_dropped_by_verifier": 8,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH adj A = [Aᵢⱼ]ᵀ",
+   "If Δ = 0, quickly check Δx [teaches] (pro): Method tip",
+   "If Δx is not zero, stop [teaches] (pro): Method tip",
+   "Row 2 starts with − sign [this_anchor] (pro): Sign pattern rule belongs under the checkerboard anchor",
+   "Order 1: value is element [this_anchor] (pro): Definition of 1x1 determinant has no relation to 2x2 area",
+   "|A| = 0 [teaches] (pro): Missing condition (adj A)B ≠ O",
+   "(adj A)B ≠ O [teaches] (pro): Missing condition |A| = 0",
+   "Move constants to RHS [teaches] (pro): Method tip, not a mathematical fact",
+   "|A| = 0 [teaches] (pro): Missing condition (adj A)B ≠ O",
+   "(adj A)B ≠ O [teaches] (pro): Missing condition |A| = 0",
+   "ANCHOR 2 ≤ Det(A) ≤ 4: not recognisable",
+   "Product AB is non-singular [correct/teaches] (pro): Missing condition that A, B are non-singular",
+   "ANCHOR M₁₁ = a₂₂: not recognisable",
+   "A₁₁ = +M₁₁ [this_anchor/teaches] (pro): Better under general cofactor formula",
+   "Forms the Adjoint matrix [teaches] (pro): Vague method label",
+   "Δis sum of aᵢⱼ Aᵢⱼ [correct/teaches] (pro): Missing space and ambiguous indices",
+   "Cross-row sum is zero [this_anchor/teaches] (pro): Belongs under the zero sum anchor",
+   "Points lie on a straight line [this_anchor/teaches] (pro): Belongs under collinear equivalence anchor",
+   "Determinant must be zero [this_anchor/teaches] (pro): Belongs under collinear equivalence anchor",
+   "|A| ≠ 0: Unique solution [this_anchor/teaches] (pro): Belongs under Unique Solution anchor",
+   "Entries: Real numbers [correct/teaches] (pro): Determinants can have complex entries",
+   "Method: Laplace formula [this_anchor/teaches] (pro): Belongs under Laplace expansion",
+   "Sign: (−1)^(i + j) [this_anchor/teaches] (pro): Belongs under Sign Checkerboard anchor",
+   "Use (a³ + b³) identity [teaches] (pro): It is a method tip, not a teaching statement",
+   "Result: x³ − x² + 2 [teaches] (pro): Pure algebraic result of a specific calculation",
+   "A = [[1, 2], [4, 2]] [teaches] (pro): Just a specific example matrix from the text",
+   "Ratio is exactly 4 [teaches] (pro): States a numerical ratio for a specific problem",
+   "Scalar values must match [this_anchor] (pro): Describes equality of determinants, not scaling",
+   "adj(A) is transpose [correct/teaches] (pro): Misleading missing condition: it is transpose of cofactor matrix",
+   "det(A⁻¹) = 1/|A| [entailed] (pro): Fact is true but not stated in the source card",
+   "Only for square matrices [this_anchor] (pro): Applies generally to determinants, not just the 2x2 formula",
+   "|[a]| = a [this_anchor] (pro): This is for a 1x1 matrix, not the 2x2 formula anchor",
+   "|[3,x],[x,1]| = 3 − x² [entailed/teaches] (pro): Quote does not contain this specific numeric expansion",
+   "Δ = cos²θ + sin²θ [teaches] (pro): Pure algebraic restatement of the anchor",
+   "Expand: ad − bc = eh − Fg [correct/entailed/teaches] (pro): Contains a typo 'Fg' with uppercase F, incorrect algebra",
+   "Solutions: x = 6, x = −6 [teaches] (pro): Pure solution values to a specific problem",
+   "Expansion: x² − 36 = 0 [teaches] (pro): Pure algebraic restatement step",
+   "3x3: scales by 2³ = 8 [correct/entailed/teaches] (pro): Missing condition: true only if k = 2",
+   "Expand along zero rows [this_anchor/teaches] (pro): Method tip, and belongs under determinant expansion"
+  ],
+  "lint_examples": [
+   "Unique solution condition: label_tile",
+   "Maps matrix to scalar: label_tile",
+   "Captures invertibility: label_tile",
+   "Maps space to itself: label_tile",
+   "Retains original sign: label_tile",
+   "Independent of choice: label_tile",
+   "Adjacent signs flip: label_tile",
+   "Repeat first two columns: label_tile",
+   "Sum ↘ minus sum ↗: label_tile",
+   "kⁿ factor for n-volume: label_tile",
+   "Independent of order n: label_tile",
+   "Unit n-cube volume: label_tile",
+   "|AB| = |BA|: ascii_subscript",
+   "Expect two possible values: label_tile",
+   "Delete i-th row, j-th col: label_tile",
+   "Check­erboard sign pattern: label_tile",
+   "Expand along any row: label_tile",
+   "Use row with most zeros: label_tile",
+   "Uses four corner elements: label_tile",
+   "Valid for square matrices: label_tile",
+   "Swap main diagonal elements: label_tile",
+   "Reverse off-diagonal signs: label_tile",
+   "Yields a scalar matrix: label_tile",
+   "Guarantees unique solution: label_tile",
+   "Cancellation law: AB=AC ⇒ B=C: ascii_subscript",
+   "ANCHOR A⁻¹ = 1/|A| adj A: worked_calc",
+   "Order reverses in product: label_tile",
+   "Often infinite solutions: label_tile",
+   "Planes may coincide: label_tile",
+   "Planes meet at a line: label_tile",
+   "Calculate |A| first: label_tile",
+   "Align variables in columns: label_tile",
+   "Fast for one variable: label_tile",
+   "X = A⁻¹C solves AX = C: ascii_subscript",
+   "ANCHOR A⁻¹ = 1/(|A|) adj A: worked_calc",
+   "ANCHOR |A⁻¹| = 1/(|A|): worked_calc",
+   "Delete row i and column j: label_tile",
+   "Use absolute value: label_tile",
+   "Introduce point P(x, y): label_tile",
+   "Handles vertical lines: label_tile",
+   "Tests invertibility: label_tile",
+   "Matrix A vs det A: label_tile",
+   "Subtract reverse diagonal: label_tile",
+   "Pick row with most zeros: label_tile",
+   "Transpose for adjoint: label_tile",
+   "Strictly linear: label_tile",
+   "Stores coefficients: label_tile",
+   "Commu­tative operations: label_tile",
+   "kⁿ factor: label_tile",
+   "Equate scalar values: label_tile",
+   "Evaluate both sides: label_tile",
+   "Expand along first row: label_tile",
+   "Volume squashed into plane: label_tile",
+   "A = kB for order n: ascii_subscript",
+   "AA⁻¹ = A⁻¹A = I: ascii_subscript",
+   "Preserves area of shape: label_tile",
+   "k comes from n rows: label_tile",
+   "Use row with most zeros: label_tile",
+   "|A|=5, |B|=3 ⇒ |AB|=15: ascii_subscript",
+   "Proved by Cauchy and Binet: label_tile",
+   "Info on invertibility: label_tile",
+   "ANCHOR Area = 1/2 |Δ|: worked_calc"
+  ],
+  "lint": {
+   "fact_label_tile": 52,
+   "fact_ascii_subscript": 6,
+   "anchor_worked_calc": 4
+  },
+  "reject": {
+   "under_2_after_lint": 17,
+   "number_not_in_source": 4,
+   "anchor_glyph": 1,
+   "quote_not_verbatim": 3,
+   "under_2_after_gates": 4,
+   "verifier_teaches": 30,
+   "under_2_after_verify": 19,
+   "verifier_this_anchor": 13,
+   "verifier_anchor": 2,
+   "verifier_correct": 6,
+   "verifier_entailed": 4,
+   "ambiguous_across_anchors": 5,
+   "under_2_after_ambiguity": 4
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-math12-d-v3-075",
+    "fact": "Product AB is non-singular",
+    "quote": "their product AB is also non-singular",
+    "why": "Missing condition that A, B are non-singular",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-d-v3-081",
+    "fact": "Δis sum of aᵢⱼ Aᵢⱼ",
+    "quote": "sum of the products of elements of any single row (or column) with their respective cofactors",
+    "why": "Missing space and ambiguous indices",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-d-v3-088",
+    "fact": "Entries: Real numbers",
+    "quote": "For the purpose of the JEE and board exams, we focus on real entries",
+    "why": "Determinants can have complex entries",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-d-v3-109",
+    "fact": "adj(A) is transpose",
+    "quote": "Transposing this cofactor matrix gives the adjoint.",
+    "why": "Misleading missing condition: it is transpose of cofactor matrix",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-d-v3-121",
+    "fact": "Expand: ad − bc = eh − Fg",
+    "quote": "we expand both sides using the cross-multiplication rule: ad - bc.",
+    "why": "Contains a typo 'Fg' with uppercase F, incorrect algebra",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-d-v3-123",
+    "fact": "3x3: scales by 2³ = 8",
+    "quote": "in a 3x3 matrix, doubling every element increases the determinant by a factor of 2³ = 8.",
+    "why": "Missing condition: true only if k = 2",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 12,
+   "canon": 1
+  },
+  "facts_checked": 175,
+  "escalated": 175,
+  "escalate_why": {
+   "all_pro": 175
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 134,
+  "struct_sets": 1,
+  "writer_cards": 100,
+  "writer_skips": [
+   {
+    "card": "wc-math12-d-v3-062",
+    "why": "Fewer than 2 true facts."
+   },
+   {
+    "card": "wc-math12-d-v3-074",
+    "why": "No recognisable formula or 2 grounded facts"
+   },
+   {
+    "card": "wc-math12-d-v3-111",
+    "why": "No recognisable anchor formula or facts."
+   },
+   {
+    "card": "wc-math12-d-v3-124",
+    "why": "No recognisable math formula or facts."
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math12-d-v3-059",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-059",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-059",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-008",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-008",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-010",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-011",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-011",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-013",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-015",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-015",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-017",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-018",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-018",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-020",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-023",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-023",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-025",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-025",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-039",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-039",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-040",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-041",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-044",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-044",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-047",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-047",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-048",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-050",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-053",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-054",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-056",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-057",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-060",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-063",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-063",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-063",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-066",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-066",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-068",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-068",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-068",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-071",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-071",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-072",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-072",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-072",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-075",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-075",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-078",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-078",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-080",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-080",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-081",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-081",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-081",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-082",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-082",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-083",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-083",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-087",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-087",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-088",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-088",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-088",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-090",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-090",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-092",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-092",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-094",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-094",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-097",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-097",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-099",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-099",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-102",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-102",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-102",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-103",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-103",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-103",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-106",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-106",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-109",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-109",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-110",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-110",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-113",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-113",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-113",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-114",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-114",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-114",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-115",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-115",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-116",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-116",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-117",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-117",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-121",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-121",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-121",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-122",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-122",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-123",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-123",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-d-v3-123",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 8,
+  "live_cards": 113,
+  "pilot_cards": 0,
+  "eligible": 101,
+  "skipped": 12,
+  "skip_reasons": {
+   "worked_example": 7,
+   "history_trivia": 2,
+   "near_duplicate": 3
+  },
+  "drafted_sets": 71,
+  "traps_proposed": 10,
+  "reanchor": [
+   {
+    "from_anchor": "Δ = Σⱼ₌₁ⁿ aij Cij",
+    "fact": "Row 2 starts with − sign",
+    "quote": "Remember that Row 2 starts with a negative sign (- + -)",
+    "source_card_id": "wc-math12-d-v3-011",
+    "level": 25,
+    "better": "Sign Check­erboard"
+   },
+   {
+    "from_anchor": "Area = |ad − bc|",
+    "fact": "Order 1: value is element",
+    "quote": "The determinant of a matrix of order one is defined as the value of its single element.",
+    "source_card_id": "wc-math12-d-v3-017",
+    "level": 15,
+    "better": "|A| = det(A)"
+   },
+   {
+    "from_anchor": "|kA| = kⁿ|A|",
+    "fact": "Scalar values must match",
+    "quote": "determinant equality only requires the final scalar values to match.",
+    "source_card_id": "wc-math12-d-v3-106",
+    "level": 30,
+    "better": "Determinant Equality"
+   },
+   {
+    "from_anchor": "|A| = a₁₁a₂₂ − a₂₁a₁₂",
+    "fact": "Only for square matrices",
+    "quote": "Only square matrices possess a determinant.",
+    "source_card_id": "wc-math12-d-v3-113",
+    "level": 10,
+    "better": "|A|"
+   },
+   {
+    "from_anchor": "|A| = a₁₁a₂₂ − a₂₁a₁₂",
+    "fact": "|[a]| = a",
+    "quote": "For a 1x1 matrix [a], the determinant is simply the element a itself.",
+    "source_card_id": "wc-math12-d-v3-113",
+    "level": 20,
+    "better": "|A|"
+   }
+  ],
+  "qa": 3,
+  "accepted_sets": 46,
+  "spent": 0.6967,
+  "ai_calls": 14,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math12-d-v3-001",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "a₁b₂ − a₂b₁ ≠ 0",
+    "level": 15,
+    "why": "Determines if a system of two linear equations has a single, unique solution."
+   },
+   "level": 15,
+   "level_reason": "Basic diagnostic for 2D linear systems",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-001.f1",
+     "text": "Represents non-parallel lines",
+     "peek": "The lines intersect at exactly one point if their slopes are unequal (a₁/a₂ ≠ b₁/b₂)",
+     "level": 20,
+     "level_reason": "Connects algebraic condition to coordinate geometry",
+     "type": "consequence",
+     "source_quote": "They intersect at exactly one point if their slopes are unequal, meaning a₁/a₂ ≠ b₁/b₂",
+     "source_card_id": "wc-math12-d-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains geometric meaning"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-001.f2",
+     "text": "If zero: No unique solution",
+     "peek": "If a₁b₂ − a₂b₁ = 0, the lines are parallel or coincident, leading to no or infinite solutions",
+     "level": 25,
+     "level_reason": "Explains the significance of the zero-value case",
+     "type": "consequence",
+     "source_quote": "If this value is zero, the lines are either parallel or coincident, leading to no solution or infinitely many solutions",
+     "source_card_id": "wc-math12-d-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides contrapositive outcome"
+     }
+    }
+   ],
+   "lookalike_key": "unique-sol-2x2",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-001"
+   ],
+   "source_quotes": [
+    "They intersect at exactly one point if their slopes are unequal, meaning a₁/a₂ ≠ b₁/b₂",
+    "If this value is zero, the lines are either parallel or coincident, leading to no solution or infinitely many solutions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if a system of two linear equations has a single, unique solution."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-003",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "|A| = det(A)",
+    "level": 15,
+    "why": "Distinguishes determinant notation from absolute value or modulus symbols."
+   },
+   "level": 15,
+   "level_reason": "Focuses on notation and sign conventions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-003.f1",
+     "text": "Can be negative or zero",
+     "peek": "Unlike absolute value for numbers, the determinant |A| can be positive, negative, or zero",
+     "level": 15,
+     "level_reason": "Corrects a common misconception about the vertical bar notation",
+     "type": "value",
+     "source_quote": "the determinant |A| can be positive, negative, or zero",
+     "source_card_id": "wc-math12-d-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies distinction from absolute value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-003.f2",
+     "text": "Symbol: Vertical bars ||",
+     "peek": "Determinant elements are enclosed in vertical bars ||, while matrices use square brackets []",
+     "level": 10,
+     "level_reason": "Basic notation convention in matrix algebra",
+     "type": "symbol",
+     "source_quote": "matrix itself is enclosed in square brackets [], while the determinant elements are enclosed in vertical bars ||",
+     "source_card_id": "wc-math12-d-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches specific notation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-003.f3",
+     "text": "Example: |A| = −2",
+     "peek": "For matrix [[1,2],[3,4]], |A| = (1×4) − (3×2) = −2",
+     "level": 20,
+     "level_reason": "Numerical proof that the determinant result is not always positive",
+     "type": "example",
+     "source_quote": "Calculation: (1 × 4) - (3 × 2) = 4 - 6 = -2",
+     "source_card_id": "wc-math12-d-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates the property via example"
+     }
+    }
+   ],
+   "lookalike_key": "modulus-vs-det",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-003"
+   ],
+   "source_quotes": [
+    "the determinant |A| can be positive, negative, or zero",
+    "matrix itself is enclosed in square brackets [], while the determinant elements are enclosed in vertical bars ||",
+    "Calculation: (1 × 4) - (3 × 2) = 4 - 6 = -2"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes determinant notation from absolute value or modulus symbols."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-004",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Square Matrix only",
+    "level": 15,
+    "why": "Ensures the concept of determinant is only applied where it is mathematically defined."
+   },
+   "level": 15,
+   "level_reason": "Basic property regarding applicability of the determinant",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-004.f1",
+     "text": "Needs: rows = columns",
+     "peek": "A determinant is associated only with square matrices, where the number of rows equals the columns",
+     "level": 10,
+     "level_reason": "Foundational requirement for the existence of a determinant",
+     "type": "condition",
+     "source_quote": "associated only with square matrices, where the number of rows equals the number of columns",
+     "source_card_id": "wc-math12-d-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the dimensional condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-004.f2",
+     "text": "Rect­angular: undefined",
+     "peek": "For rectangular matrices (m × n, m ≠ n), the determinant is undefined",
+     "level": 15,
+     "level_reason": "Explicitly states the non-existence of det(A) for non-square A",
+     "type": "condition",
+     "source_quote": "det(A) are undefined if A is not square",
+     "source_card_id": "wc-math12-d-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States undefined status for rectangular cases"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-004"
+   ],
+   "source_quotes": [
+    "associated only with square matrices, where the number of rows equals the number of columns",
+    "det(A) are undefined if A is not square"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures the concept of determinant is only applied where it is mathematically defined."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-007",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Laplace expansion",
+    "level": 25,
+    "why": "General method to evaluate 3x3 determinants using sub-matrices."
+   },
+   "level": 25,
+   "level_reason": "Standard multi-step method for 3rd order determinants",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-007.f1",
+     "text": "Uses 2x2 sub-ma­trices",
+     "peek": "A 3x3 determinant is evaluated by breaking it down into a sum of three 2x2 determinants",
+     "level": 20,
+     "level_reason": "Basic procedural step for 3x3 evaluation",
+     "type": "other",
+     "source_quote": "evaluated by breaking it down into a sum of three 2x2 determinants",
+     "source_card_id": "wc-math12-d-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the recursive breakdown"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-007.f2",
+     "text": "Sign factor: (−1)^(i+j)",
+     "peek": "Each element aij is multiplied by the positional sign (−1)^(i+j)",
+     "level": 25,
+     "level_reason": "Essential rule for alternating signs in expansion",
+     "type": "symbol",
+     "source_quote": "A 'checkerboard' sign convention is applied: the element aij is multiplied by (-1)^(i+j)",
+     "source_card_id": "wc-math12-d-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the explicit sign factor formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-007"
+   ],
+   "source_quotes": [
+    "evaluated by breaking it down into a sum of three 2x2 determinants",
+    "A 'checkerboard' sign convention is applied: the element aij is multiplied by (-1)^(i+j)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "General method to evaluate 3x3 determinants using sub-matrices."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-008",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Expansion along R₁",
+    "level": 20,
+    "why": "The most common shortcut/path for evaluating a 3x3 determinant in exams."
+   },
+   "level": 20,
+   "level_reason": "Core calculation skill for Class 12 and JEE",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-008.f1",
+     "text": "Sign pattern: (+ − +)",
+     "peek": "Expansion along the first row follows the pattern: a₁₁(sub) − a₁₂(sub) + a₁₃(sub)",
+     "level": 20,
+     "level_reason": "Standard sign rule for the first row",
+     "type": "condition",
+     "source_quote": "Expansion along the first row follows the pattern: a₁₁(sub-det) − a₁₂(sub-det) + a₁₃(sub-det)",
+     "source_card_id": "wc-math12-d-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States explicit sign sequence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-008.f2",
+     "text": "a₁₂ sign is negative",
+     "peek": "The sign for a₁₂ is negative because (−1)^(1+2) = −1",
+     "level": 25,
+     "level_reason": "Common trap: students often forget the negative sign on the second term",
+     "type": "cause",
+     "source_quote": "The sign for a₁₂ is negative because (-1)^(1+2) = -1",
+     "source_card_id": "wc-math12-d-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights common error point"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-008.f3",
+     "text": "Uses weighted 2x2 segments",
+     "peek": "The expansion decomposes the 3 × 3 grid into weighted 2 × 2 segments",
+     "level": 30,
+     "level_reason": "Explains the logic of the method",
+     "type": "other",
+     "source_quote": "It effectively decomposes the 3 × 3 grid into weighted 2 × 2 segments",
+     "source_card_id": "wc-math12-d-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides intuitive explanation of mechanism"
+     }
+    }
+   ],
+   "lookalike_key": "row-expansion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-008"
+   ],
+   "source_quotes": [
+    "Expansion along the first row follows the pattern: a₁₁(sub-det) − a₁₂(sub-det) + a₁₃(sub-det)",
+    "The sign for a₁₂ is negative because (-1)^(1+2) = -1",
+    "It effectively decomposes the 3 × 3 grid into weighted 2 × 2 segments"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The most common shortcut/path for evaluating a 3x3 determinant in exams."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-010",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sign Check­erboard",
+    "level": 15,
+    "why": "Visual mnemonic for the positional sign factors in a 3x3 determinant."
+   },
+   "level": 15,
+   "level_reason": "Simplifies the complex power-of-minus-one rule into a visual grid",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-010.f1",
+     "text": "Start with + at (1,1)",
+     "peek": "Starting at the first element (1,1), the sign is positive because 1+1 is even",
+     "level": 15,
+     "level_reason": "Defines the starting point of the sign pattern",
+     "type": "condition",
+     "source_quote": "Starting at the first element (1,1), the sign is positive because 1+1=2 is even",
+     "source_card_id": "wc-math12-d-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches where the pattern begins"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-010.f2",
+     "text": "Row 2: (−, +, −)",
+     "peek": "The sign pattern for the second row is negative, positive, negative",
+     "level": 25,
+     "level_reason": "Important for expanding along non-top rows",
+     "type": "value",
+     "source_quote": "this pattern is: row 1 (+, -, +), row 2 (-, +, -), and row 3 (+, -, +)",
+     "source_card_id": "wc-math12-d-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives explicitly an alternating row"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-010"
+   ],
+   "source_quotes": [
+    "Starting at the first element (1,1), the sign is positive because 1+1=2 is even",
+    "this pattern is: row 1 (+, -, +), row 2 (-, +, -), and row 3 (+, -, +)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visual mnemonic for the positional sign factors in a 3x3 determinant."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-013",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|kA| = kⁿ|A|",
+    "level": 35,
+    "why": "Describes how scaling a matrix affects its determinant based on its order."
+   },
+   "level": 35,
+   "level_reason": "Crucial algebraic property with a common pitfall",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-013.f1",
+     "text": "k is factored from each row",
+     "peek": "Since there are n rows, we factor out k from each of the n rows individually",
+     "level": 35,
+     "level_reason": "Explains the 'power of n' derivation",
+     "type": "cause",
+     "source_quote": "Since there are n rows in a matrix of order n, we can factor out k from each of the n rows individually",
+     "source_card_id": "wc-math12-d-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the exponent is n"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math12-d-v3-004",
+      "correction": "Factoring k from every row only applies if the matrix is square (order n)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-013.f2",
+     "text": "Order n is crucial",
+     "peek": "For a 3x3 matrix, |2A| = 2³|A| = 8|A|, not 2|A|",
+     "level": 40,
+     "level_reason": "Common numerical trap in JEE questions",
+     "type": "value",
+     "source_quote": "For 3x3, |2A| is 8|A|, not 2|A| or 6|A|",
+     "source_card_id": "wc-math12-d-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Emphasizes dependency on matrix dimension"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-013"
+   ],
+   "source_quotes": [
+    "Since there are n rows in a matrix of order n, we can factor out k from each of the n rows individually",
+    "For 3x3, |2A| is 8|A|, not 2|A| or 6|A|"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how scaling a matrix affects its determinant based on its order."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-015",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|A| = a₁₁ a₂₂ ... ann",
+    "level": 20,
+    "why": "Instant evaluation of determinants for diagonal and triangular matrices."
+   },
+   "level": 20,
+   "level_reason": "Basic shortcut for common JEE matrix structures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-015.f1",
+     "text": "|A|: product of diagonal",
+     "peek": "The determinant of a diagonal matrix is the product of its diagonal elements.",
+     "level": 15,
+     "level_reason": "Fundamental property for specific matrix types.",
+     "type": "consequence",
+     "source_quote": "The determinant of a diagonal matrix is the product of its diagonal elements.",
+     "source_card_id": "wc-math12-d-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the property explicitly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-015.f2",
+     "text": "Applies to triangular matrices",
+     "peek": "This property also applies to upper and lower triangular matrices.",
+     "level": 25,
+     "level_reason": "Extends the rule to more general matrix shapes.",
+     "type": "condition",
+     "source_quote": "This property also applies to upper and lower triangular matrices.",
+     "source_card_id": "wc-math12-d-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Extends property to triangular matrices"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-015.f3",
+     "text": "One zero diagonal ⇒ |A| = 0",
+     "peek": "If any diagonal element is zero, the determinant is immediately zero.",
+     "level": 20,
+     "level_reason": "Crucial logical deduction for fast solving.",
+     "type": "consequence",
+     "source_quote": "If any diagonal element is zero, the determinant is immediately zero.",
+     "source_card_id": "wc-math12-d-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Logical corollary for determinant equal to zero"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-015"
+   ],
+   "source_quotes": [
+    "The determinant of a diagonal matrix is the product of its diagonal elements.",
+    "This property also applies to upper and lower triangular matrices.",
+    "If any diagonal element is zero, the determinant is immediately zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Instant evaluation of determinants for diagonal and triangular matrices."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-016",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|AB| = |A||B|",
+    "level": 30,
+    "why": "Crucial for avoiding complex matrix multiplications before taking determinants."
+   },
+   "level": 30,
+   "level_reason": "Key property used in matrix equations and JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-016.f1",
+     "text": "|Aⁿ| = |A|ⁿ",
+     "peek": "To find |Aⁿ|, simply calculate |A|ⁿ.",
+     "level": 30,
+     "level_reason": "Powerful tool for finding powers of determinants.",
+     "type": "consequence",
+     "source_quote": "To find |Aⁿ|, simply calculate |A|ⁿ.",
+     "source_card_id": "wc-math12-d-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides power rule corollary"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-016.f2",
+     "text": "|ABC| = |A||B||C|",
+     "peek": "This rule extends to multiple matrices such as |ABC| = |A||B||C|.",
+     "level": 25,
+     "level_reason": "Generalization of the product rule.",
+     "type": "consequence",
+     "source_quote": "This rule extends to multiple matrices such as |ABC| = |A||B||C|.",
+     "source_card_id": "wc-math12-d-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides multiple matrix extension"
+     }
+    }
+   ],
+   "lookalike_key": "det_prod",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-016"
+   ],
+   "source_quotes": [
+    "To find |Aⁿ|, simply calculate |A|ⁿ.",
+    "This rule extends to multiple matrices such as |ABC| = |A||B||C|."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Crucial for avoiding complex matrix multiplications before taking determinants."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-017",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Area = |ad − bc|",
+    "level": 30,
+    "why": "Relates linear transformations to physical geometric changes."
+   },
+   "level": 30,
+   "level_reason": "Foundational link between algebra and geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-017.f1",
+     "text": "Det is area scale factor",
+     "peek": "The determinant is the 'area scale factor'.",
+     "level": 35,
+     "level_reason": "Geometric interpretation of the 2D determinant.",
+     "type": "consequence",
+     "source_quote": "The determinant is the 'area scale factor'.",
+     "source_card_id": "wc-math12-d-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains geometric interpretation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-017.f2",
+     "text": "Always use absolute value",
+     "peek": "Forgetting the absolute value. Area is always positive, but a determinant can be negative.",
+     "level": 20,
+     "level_reason": "Ensures physical validity of the result.",
+     "type": "condition",
+     "source_quote": "Area is always positive, but a determinant can be negative, signifying a change in orientation.",
+     "source_card_id": "wc-math12-d-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches needed absolute value operation for area"
+     }
+    }
+   ],
+   "lookalike_key": "geo_det",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-017"
+   ],
+   "source_quotes": [
+    "The determinant is the 'area scale factor'.",
+    "Area is always positive, but a determinant can be negative, signifying a change in orientation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates linear transformations to physical geometric changes."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-018",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Area = |½ det(A)|",
+    "level": 20,
+    "why": "Standard formula for finding triangle area using coordinates."
+   },
+   "level": 20,
+   "level_reason": "Core coordinate geometry application.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-018.f1",
+     "text": "Area is non-neg­ative",
+     "peek": "Since area represents a physical extent, it must always be positive or zero.",
+     "level": 10,
+     "level_reason": "Physical constraint on geometric area.",
+     "type": "condition",
+     "source_quote": "Since area represents a physical extent, it must always be positive or zero.",
+     "source_card_id": "wc-math12-d-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why absolute value is needed"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-018.f2",
+     "text": "Sign: vertex orientation",
+     "peek": "The sign only indicates vertex orientation.",
+     "level": 45,
+     "level_reason": "Interpretation of the raw determinant sign.",
+     "type": "other",
+     "source_quote": "The sign only indicates vertex orientation.",
+     "source_card_id": "wc-math12-d-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains what the internal sign actually means"
+     }
+    }
+   ],
+   "lookalike_key": "geo_det",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-018"
+   ],
+   "source_quotes": [
+    "Since area represents a physical extent, it must always be positive or zero.",
+    "The sign only indicates vertex orientation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard formula for finding triangle area using coordinates."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-020",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Δ = 0 ⇔ Collinear",
+    "level": 30,
+    "why": "Determines if three points lie on a straight line."
+   },
+   "level": 30,
+   "level_reason": "Standard method for testing collinearity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-020.f1",
+     "text": "Slope is constant",
+     "peek": "it signifies that the change in y relative to the change in x is constant across all segments",
+     "level": 40,
+     "level_reason": "Connection to the concept of slope.",
+     "type": "cause",
+     "source_quote": "it signifies that the change in y relative to the change in x is constant across all segments",
+     "source_card_id": "wc-math12-d-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links collinearity to slope"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-020.f2",
+     "text": "Area is zero",
+     "peek": "If any two rows or columns ... become identical ... area is 0.",
+     "level": 30,
+     "level_reason": "Geometric definition of collinearity.",
+     "type": "consequence",
+     "source_quote": "If any two rows or columns of the coordinate matrix become identical or proportional after operations, area is 0.",
+     "source_card_id": "wc-math12-d-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links determinant to zero area"
+     }
+    }
+   ],
+   "lookalike_key": "geo_det",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-020"
+   ],
+   "source_quotes": [
+    "it signifies that the change in y relative to the change in x is constant across all segments",
+    "If any two rows or columns of the coordinate matrix become identical or proportional after operations, area is 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if three points lie on a straight line."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-021",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Minor Mij",
+    "level": 20,
+    "why": "The building block for cofactors and determinant expansion."
+   },
+   "level": 20,
+   "level_reason": "Fundamental definition in matrix theory.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-021.f1",
+     "text": "Applies for n ≥ 2",
+     "peek": "This concept applies only to square matrices where n ≥ 2.",
+     "level": 25,
+     "level_reason": "Defines the domain of the concept.",
+     "type": "condition",
+     "source_quote": "This concept applies only to square matrices where n ≥ 2.",
+     "source_card_id": "wc-math12-d-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States matrix order condition for minors"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-021.f2",
+     "text": "2x2: diag opposite element",
+     "peek": "For a 2x2 matrix, the minor of an element is simply the diagonally opposite element.",
+     "level": 30,
+     "level_reason": "Useful shortcut for 2x2 matrices.",
+     "type": "other",
+     "source_quote": "For a 2x2 matrix, the minor of an element is simply the diagonally opposite element.",
+     "source_card_id": "wc-math12-d-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides specific rule for 2x2 case"
+     }
+    }
+   ],
+   "lookalike_key": "minor_cofactor",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-021"
+   ],
+   "source_quotes": [
+    "This concept applies only to square matrices where n ≥ 2.",
+    "For a 2x2 matrix, the minor of an element is simply the diagonally opposite element."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The building block for cofactors and determinant expansion."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-022",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Order(Mij) = n − 1",
+    "level": 25,
+    "why": "Enables recursive calculation of high-order determinants."
+   },
+   "level": 25,
+   "level_reason": "Basic property of matrix minors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-022.f1",
+     "text": "Reduces dimen­sionality",
+     "peek": "When we extract a minor, we systematically reduce the dimensionality of the problem.",
+     "level": 35,
+     "level_reason": "Conceptual understanding of order reduction.",
+     "type": "consequence",
+     "source_quote": "When we extract a minor, we systematically reduce the dimensionality of the problem.",
+     "source_card_id": "wc-math12-d-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains structural reduction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-022.f2",
+     "text": "3x3 minor is 2x2 det",
+     "peek": "the minor of a 3x3 determinant is a 2x2 determinant",
+     "level": 20,
+     "level_reason": "Concrete example of order reduction.",
+     "type": "example",
+     "source_quote": "the minor of a 3x3 determinant is a 2x2 determinant, and the minor of a 2x2 determinant is a 1x1 determinant",
+     "source_card_id": "wc-math12-d-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the specific reduction outcome for 3x3"
+     }
+    }
+   ],
+   "lookalike_key": "minor_cofactor",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-022"
+   ],
+   "source_quotes": [
+    "When we extract a minor, we systematically reduce the dimensionality of the problem.",
+    "the minor of a 3x3 determinant is a 2x2 determinant, and the minor of a 2x2 determinant is a 1x1 determinant"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enables recursive calculation of high-order determinants."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-023",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Aij = (−1)^(i+j) Mij",
+    "level": 25,
+    "why": "Combines minor magnitude with positional signs for expansion."
+   },
+   "level": 25,
+   "level_reason": "Key definition for determinant expansion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-023.f1",
+     "text": "i+j even: Aij = Mij",
+     "peek": "If (i+j) is even, the cofactor equals the minor (Aij = Mij).",
+     "level": 20,
+     "level_reason": "Rule for even position indices.",
+     "type": "condition",
+     "source_quote": "If (i+j) is even, the cofactor equals the minor (Aij = Mij).",
+     "source_card_id": "wc-math12-d-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Simplifies calculation for even parity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-023.f2",
+     "text": "i+j odd: Aij = −Mij",
+     "peek": "If (i+j) is odd, the cofactor is the negative of the minor (Aij = -Mij).",
+     "level": 20,
+     "level_reason": "Rule for odd position indices.",
+     "type": "condition",
+     "source_quote": "If (i+j) is odd, the cofactor is the negative of the minor (Aij = -Mij).",
+     "source_card_id": "wc-math12-d-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Simplifies calculation for odd parity"
+     }
+    }
+   ],
+   "lookalike_key": "minor_cofactor",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-023"
+   ],
+   "source_quotes": [
+    "If (i+j) is even, the cofactor equals the minor (Aij = Mij).",
+    "If (i+j) is odd, the cofactor is the negative of the minor (Aij = -Mij)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Combines minor magnitude with positional signs for expansion."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-025",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "A₁₁ = d",
+    "level": 20,
+    "why": "Specific cofactor for a 2x2 matrix [[a, b], [c, d]]."
+   },
+   "level": 20,
+   "level_reason": "Simple specific case for 2x2 matrices.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-025.f1",
+     "text": "A₁₁ = (−1)¹⁺¹ M₁₁",
+     "peek": "The cofactor A₁₁ is defined as (-1)¹⁺¹ × M₁₁.",
+     "level": 15,
+     "level_reason": "Application of cofactor definition to A11.",
+     "type": "other",
+     "source_quote": "The cofactor A₁₁ is defined as (-1)¹⁺¹ × M₁₁.",
+     "source_card_id": "wc-math12-d-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the rigorous formula behind the shortcut"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-025.f2",
+     "text": "A₁₁ retains minor sign",
+     "peek": "only A₁₁ and A₂₂ retain the minor's original sign.",
+     "level": 30,
+     "level_reason": "Distinguishes diagonal from off-diagonal signs.",
+     "type": "consequence",
+     "source_quote": "only A₁₁ and A₂₂ retain the minor's original sign.",
+     "source_card_id": "wc-math12-d-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains sign preservation logic"
+     }
+    }
+   ],
+   "lookalike_key": "minor_cofactor",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-025"
+   ],
+   "source_quotes": [
+    "The cofactor A₁₁ is defined as (-1)¹⁺¹ × M₁₁.",
+    "only A₁₁ and A₂₂ retain the minor's original sign."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Specific cofactor for a 2x2 matrix [[a, b], [c, d]]."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-027",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "∑ aᵢⱼ Aₖⱼ = 0",
+    "level": 25,
+    "why": "This orthogonality property ensures the product of a matrix and its adjoint results in a diagonal matrix."
+   },
+   "level": 25,
+   "level_reason": "Key conceptual building block for adjoint and inverse matrices",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-027.f1",
+     "text": "Sum is 0 for i ≠ k",
+     "peek": "If we multiply the elements of row i by the cofactors of a different row k (i ≠ k), the resulting sum is 0",
+     "level": 30,
+     "level_reason": "Fundamental property of determinant row/column expansions",
+     "type": "consequence",
+     "source_quote": "multiply the elements of row i by the cofactors of a different row k (i ≠ k), the resulting sum is 0",
+     "source_card_id": "wc-math12-d-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States explicitly the vanishing condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-027.f2",
+     "text": "Same holds for columns",
+     "peek": "The sum of products of elements of one column with cofactors of a different column is also zero",
+     "level": 20,
+     "level_reason": "Extension of the property to column-wise expansion",
+     "type": "other",
+     "source_quote": "The same holds for columns",
+     "source_card_id": "wc-math12-d-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Extends property to columns"
+     }
+    }
+   ],
+   "lookalike_key": "det-expansion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-027"
+   ],
+   "source_quotes": [
+    "multiply the elements of row i by the cofactors of a different row k (i ≠ k), the resulting sum is 0",
+    "The same holds for columns"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "This orthogonality property ensures the product of a matrix and its adjoint results in a diagonal matrix."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-030",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A(adj A) = |A|I",
+    "level": 30,
+    "why": "Fundamental theorem proving the adjoint is a scaled version of the inverse."
+   },
+   "level": 30,
+   "level_reason": "Essential theorem for deriving the inverse formula",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-030.f1",
+     "text": "|A| = 0 gives zero matrix",
+     "peek": "If |A|=0, then A(adj A) is the zero matrix",
+     "level": 35,
+     "level_reason": "Special case for singular matrices",
+     "type": "consequence",
+     "source_quote": "If |A|=0, then A(adj A) is the zero matrix",
+     "source_card_id": "wc-math12-d-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches outcome for singular matrices"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-030.f2",
+     "text": "(adj A)A = A(adj A)",
+     "peek": "The product of a matrix and its adjoint is commutative",
+     "level": 30,
+     "level_reason": "Commutativity property in this specific matrix product",
+     "type": "other",
+     "source_quote": "A(adj A) = (adj A)A = |A|I",
+     "source_card_id": "wc-math12-d-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches commutativity of this specific product"
+     }
+    }
+   ],
+   "lookalike_key": "adj-theorems",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-030"
+   ],
+   "source_quotes": [
+    "If |A|=0, then A(adj A) is the zero matrix",
+    "A(adj A) = (adj A)A = |A|I"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental theorem proving the adjoint is a scaled version of the inverse."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-031",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "|A| = 0",
+    "level": 15,
+    "why": "Defines singular matrices that cannot be inverted."
+   },
+   "level": 15,
+   "level_reason": "Basic definition in determinant properties",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-031.f1",
+     "text": "Matrix is singular",
+     "peek": "A square matrix is called singular if its determinant is exactly zero",
+     "level": 10,
+     "level_reason": "Core vocabulary definition",
+     "type": "other",
+     "source_quote": "square matrix is called singular if its determinant is exactly zero",
+     "source_card_id": "wc-math12-d-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formal term for |A|=0"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-031.f2",
+     "text": "Matrix is non-invert­ible",
+     "peek": "If |A|=0, the matrix does not have an inverse because the formula for A⁻¹ involves division by |A|",
+     "level": 25,
+     "level_reason": "Relates singularity to invertibility",
+     "type": "consequence",
+     "source_quote": "does not have an inverse because the formula for A⁻¹ involves division by |A|",
+     "source_card_id": "wc-math12-d-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains non-invertibility"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-031.f3",
+     "text": "Rows are proportional",
+     "peek": "If any two rows or columns are proportional, the matrix is automatically singular",
+     "level": 35,
+     "level_reason": "A quick visual check for singularity",
+     "type": "condition",
+     "source_quote": "If any two rows or columns are proportional, the matrix is automatically singular",
+     "source_card_id": "wc-math12-d-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives a sufficient condition for |A|=0"
+     }
+    }
+   ],
+   "lookalike_key": "matrix-type",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-031"
+   ],
+   "source_quotes": [
+    "square matrix is called singular if its determinant is exactly zero",
+    "does not have an inverse because the formula for A⁻¹ involves division by |A|",
+    "If any two rows or columns are proportional, the matrix is automatically singular"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines singular matrices that cannot be inverted."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-034",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|adj A| = |A|ⁿ⁻¹",
+    "level": 50,
+    "why": "A frequent JEE topic relating the determinant of the adjoint to the original."
+   },
+   "level": 50,
+   "level_reason": "High-yield formula for competitive exams",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-034.f1",
+     "text": "n: order of matrix A",
+     "peek": "The determinant of the adjoint of a matrix A of order n is equal to the determinant of A raised to the power (n-1)",
+     "level": 40,
+     "level_reason": "Defining the variable in the exponent",
+     "type": "symbol",
+     "source_quote": "determinant of A raised to the power (n-1)",
+     "source_card_id": "wc-math12-d-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the variable n in the anchor formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-034.f2",
+     "text": "adj A singular if A is",
+     "peek": "If A is singular (|A|=0), its adjoint is also singular for n > 1",
+     "level": 55,
+     "level_reason": "Consequence for non-invertible matrices",
+     "type": "consequence",
+     "source_quote": "If A is singular, its adjoint is also singular for n > 1",
+     "source_card_id": "wc-math12-d-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an important property regarding singularity"
+     }
+    }
+   ],
+   "lookalike_key": "adj-theorems",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-034"
+   ],
+   "source_quotes": [
+    "determinant of A raised to the power (n-1)",
+    "If A is singular, its adjoint is also singular for n > 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A frequent JEE topic relating the determinant of the adjoint to the original."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-039",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "AX = B ⇒ X = A⁻¹B",
+    "level": 40,
+    "why": "The standard method for solving linear systems using matrix inversion."
+   },
+   "level": 40,
+   "level_reason": "Primary application of matrices to linear algebra",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-039.f1",
+     "text": "Pre-multiply by A⁻¹",
+     "peek": "When solving for X in AX = B, if A is non-singular, we must pre-multiply both sides by A⁻¹",
+     "level": 40,
+     "level_reason": "Differentiates from post-multiplication",
+     "type": "other",
+     "source_quote": "pre-multiply: A⁻¹(AX) = A⁻¹B, which simplifies to IX = A⁻¹B",
+     "source_card_id": "wc-math12-d-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the matrix operation needed to isolate X"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-039.f2",
+     "text": "Unique if |A| ≠ 0",
+     "peek": "The solution is unique provided |A| ≠ 0. If |A| = 0, the system may have no or infinite solutions",
+     "level": 45,
+     "level_reason": "Determines when a unique solution exists",
+     "type": "condition",
+     "source_quote": "solution is unique provided |A| ≠ 0",
+     "source_card_id": "wc-math12-d-v3-039",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary condition for a unique solution"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-039"
+   ],
+   "source_quotes": [
+    "pre-multiply: A⁻¹(AX) = A⁻¹B, which simplifies to IX = A⁻¹B",
+    "solution is unique provided |A| ≠ 0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The standard method for solving linear systems using matrix inversion."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-040",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "A⁻¹ from Polynomials",
+    "level": 70,
+    "why": "Fast method for high-order matrices using Cayley-Hamilton identities."
+   },
+   "level": 70,
+   "level_reason": "Advanced JEE technique bypassing cofactor calculations",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-040.f1",
+     "text": "Multiply equation by A⁻¹",
+     "peek": "If a matrix satisfies a polynomial equation, the inverse A⁻¹ can be isolated by multiplying the entire equation by A⁻¹",
+     "level": 60,
+     "level_reason": "A sophisticated shortcut technique",
+     "type": "other",
+     "source_quote": "inverse A⁻¹ can be isolated by multiplying the entire equation by A⁻¹",
+     "source_card_id": "wc-math12-d-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the first step of the technique"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-040.f2",
+     "text": "A⁻¹A = I",
+     "peek": "In polynomial matrix equations, remember that A⁻¹ * A = I, not the scalar 1",
+     "level": 55,
+     "level_reason": "Common notation pitfall during simplification",
+     "type": "other",
+     "source_quote": "Forgetting that A⁻¹ * I = A⁻¹, but A⁻¹ * A = I",
+     "source_card_id": "wc-math12-d-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Reminds of a fundamental matrix property used in the method"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-040.f3",
+     "text": "Singular if constant is 0",
+     "peek": "If the constant term of the characteristic polynomial is zero, then the matrix A is singular",
+     "level": 85,
+     "level_reason": "Linking polynomial properties to singularity",
+     "type": "consequence",
+     "source_quote": "If the constant term is O, then A is singular",
+     "source_card_id": "wc-math12-d-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the condition under which the method fails"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-040"
+   ],
+   "source_quotes": [
+    "inverse A⁻¹ can be isolated by multiplying the entire equation by A⁻¹",
+    "Forgetting that A⁻¹ * I = A⁻¹, but A⁻¹ * A = I",
+    "If the constant term is O, then A is singular"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fast method for high-order matrices using Cayley-Hamilton identities."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-041",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "adj I = I",
+    "level": 15,
+    "why": "Shows the identity matrix is its own adjoint, reflecting its role as the neutral element."
+   },
+   "level": 15,
+   "level_reason": "Introduces basic matrix properties and operations on identity matrices.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-041.f1",
+     "text": "Holds for orders n ≥ 1",
+     "peek": "The property adj I = I is valid for identity matrices of any size n × n.",
+     "level": 15,
+     "level_reason": "Basic property of the identity matrix and its adjoint.",
+     "type": "condition",
+     "source_quote": "It holds for all orders n ≥ 1.",
+     "source_card_id": "wc-math12-d-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the valid range of matrix orders"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-041.f2",
+     "text": "|I| = 1",
+     "peek": "The determinant of an identity matrix of any order is always 1.",
+     "level": 10,
+     "level_reason": "Fundamental determinant property.",
+     "type": "value",
+     "source_quote": "since |I| = 1, I⁻¹ = (adj I)/|I| = I/1 = I.",
+     "source_card_id": "wc-math12-d-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the inverse is also I"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-041.f3",
+     "text": "I is a diagonal matrix",
+     "peek": "The identity matrix has 1s on the main diagonal and 0s elsewhere.",
+     "level": 5,
+     "level_reason": "Definition of identity matrix.",
+     "type": "other",
+     "source_quote": "The identity matrix I is a special diagonal matrix where all diagonal elements are 1 and others are 0.",
+     "source_card_id": "wc-math12-d-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Reminds of the structure of the identity matrix"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-041"
+   ],
+   "source_quotes": [
+    "It holds for all orders n ≥ 1.",
+    "since |I| = 1, I⁻¹ = (adj I)/|I| = I/1 = I.",
+    "The identity matrix I is a special diagonal matrix where all diagonal elements are 1 and others are 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Shows the identity matrix is its own adjoint, reflecting its role as the neutral element."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-042",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "adj(adj A) = |A|ⁿ⁻² A",
+    "level": 45,
+    "why": "Connects taking the adjoint twice to a scalar multiple of the original matrix."
+   },
+   "level": 45,
+   "level_reason": "Advanced matrix property involving order-dependent exponents.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-042.f1",
+     "text": "For n = 2: adj(adj A) = A",
+     "peek": "In a 2x2 matrix, the double adjoint returns the original matrix exactly.",
+     "level": 40,
+     "level_reason": "Specific case for n=2 derived from the general power formula.",
+     "type": "consequence",
+     "source_quote": "For a square matrix of order n, the proportionality constant is |A| raised to the power n-2.",
+     "source_card_id": "wc-math12-d-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the specific simplification for a 2x2 matrix"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-042.f2",
+     "text": "For n = 3: |A| A",
+     "peek": "In a 3x3 matrix, the double adjoint equals the determinant times the original matrix.",
+     "level": 45,
+     "level_reason": "Standard 3x3 case common in JEE exams.",
+     "type": "consequence",
+     "source_quote": "For higher orders like n=3, it becomes |A|A.",
+     "source_card_id": "wc-math12-d-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the specific simplification for a 3x3 matrix"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-042.f3",
+     "text": "Needs non−sin­gular A",
+     "peek": "The identity is most useful and derived assuming the matrix has a non-zero determinant.",
+     "level": 50,
+     "level_reason": "Critical condition for using determinant-based properties.",
+     "type": "condition",
+     "source_quote": "It requires the matrix to be non-singular for most practical applications involving the determinant.",
+     "source_card_id": "wc-math12-d-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a necessary condition for the property's practical use"
+     }
+    }
+   ],
+   "lookalike_key": "double_adj",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-042"
+   ],
+   "source_quotes": [
+    "For a square matrix of order n, the proportionality constant is |A| raised to the power n-2.",
+    "For higher orders like n=3, it becomes |A|A.",
+    "It requires the matrix to be non-singular for most practical applications involving the determinant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Connects taking the adjoint twice to a scalar multiple of the original matrix."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-044",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "AX = B",
+    "level": 15,
+    "why": "Standard matrix representation of a system of linear equations."
+   },
+   "level": 15,
+   "level_reason": "Foundational step for solving linear systems using matrices.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-044.f1",
+     "text": "A is coefficient matrix",
+     "peek": "Matrix A contains the numerical coefficients of the variables x, y, and z.",
+     "level": 10,
+     "level_reason": "Fundamental definition of the matrix method components.",
+     "type": "symbol",
+     "source_quote": "A represents the n × n square matrix containing the coefficients of each variable",
+     "source_card_id": "wc-math12-d-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines matrix A in the equation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-044.f2",
+     "text": "X is column of unknowns",
+     "peek": "Matrix X is a vertical vector containing variables like x, y, and z.",
+     "level": 10,
+     "level_reason": "Defines the variable vector shape.",
+     "type": "symbol",
+     "source_quote": "X is a column matrix of the unknowns (x, y, z)",
+     "source_card_id": "wc-math12-d-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines matrix X in the equation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-044.f3",
+     "text": "B is column of constants",
+     "peek": "Matrix B contains the values from the right-hand side of the equations.",
+     "level": 10,
+     "level_reason": "Defines the constant vector.",
+     "type": "symbol",
+     "source_quote": "B is a column matrix of the constant terms on the right-hand side.",
+     "source_card_id": "wc-math12-d-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines matrix B in the equation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-044"
+   ],
+   "source_quotes": [
+    "A represents the n × n square matrix containing the coefficients of each variable",
+    "X is a column matrix of the unknowns (x, y, z)",
+    "B is a column matrix of the constant terms on the right-hand side."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard matrix representation of a system of linear equations."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-047",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "AX = O",
+    "level": 30,
+    "why": "Defines systems where all equations equal zero, ensuring at least one solution."
+   },
+   "level": 30,
+   "level_reason": "Introduces the concept of trivial and non-trivial solutions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-047.f1",
+     "text": "Always consistent",
+     "peek": "Homogeneous systems can never have no solution.",
+     "level": 25,
+     "level_reason": "Core property of homogeneous systems.",
+     "type": "consequence",
+     "source_quote": "This implies that a homogeneous system can never be inconsistent.",
+     "source_card_id": "wc-math12-d-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a fundamental property of homogeneous systems"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-047.f2",
+     "text": "x=y=z=0 is a solution",
+     "peek": "The origin is always a solution to a homogeneous system.",
+     "level": 20,
+     "level_reason": "Identifies the trivial solution.",
+     "type": "example",
+     "source_quote": "the values x = 0, y = 0, z = 0 will always satisfy every equation.",
+     "source_card_id": "wc-math12-d-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the trivial solution that is always present"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-047.f3",
+     "text": "|A| = 0: infinite solutions",
+     "peek": "If the determinant is zero, non-zero solutions exist alongside the trivial one.",
+     "level": 40,
+     "level_reason": "Condition for non-trivial solutions.",
+     "type": "consequence",
+     "source_quote": "if A is singular (|A| = 0), the system will have infinitely many non-zero solutions",
+     "source_card_id": "wc-math12-d-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the outcome when the matrix is singular"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-047.f4",
+     "text": "|A| ≠ 0: only zero solution",
+     "peek": "A non-singular homogeneous system has only the trivial solution.",
+     "level": 35,
+     "level_reason": "Uniqueness for homogeneous systems.",
+     "type": "consequence",
+     "source_quote": "If the matrix A is non-singular (|A| ≠ 0), this 'zero' solution is the only one.",
+     "source_card_id": "wc-math12-d-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the outcome when the matrix is non-singular"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-047"
+   ],
+   "source_quotes": [
+    "This implies that a homogeneous system can never be inconsistent.",
+    "the values x = 0, y = 0, z = 0 will always satisfy every equation.",
+    "if A is singular (|A| = 0), the system will have infinitely many non-zero solutions",
+    "If the matrix A is non-singular (|A| ≠ 0), this 'zero' solution is the only one."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines systems where all equations equal zero, ensuring at least one solution."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-048",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Unique Solution",
+    "level": 25,
+    "why": "Occurs when linear equations describe planes intersecting at one point."
+   },
+   "level": 25,
+   "level_reason": "Standard case for solving linear systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-048.f1",
+     "text": "|A| ≠ 0",
+     "peek": "The fundamental algebraic condition for a unique solution.",
+     "level": 20,
+     "level_reason": "Core requirement for uniqueness.",
+     "type": "condition",
+     "source_quote": "When the determinant of the coefficient matrix A is non-zero (|A| ≠ 0)",
+     "source_card_id": "wc-math12-d-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the algebraic condition for a unique solution"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-048.f2",
+     "text": "Planes are not parallel",
+     "peek": "Geometrically, the planes must not share common directions.",
+     "level": 30,
+     "level_reason": "Geometric interpretation.",
+     "type": "condition",
+     "source_quote": "the three planes are oriented such that they are not parallel",
+     "source_card_id": "wc-math12-d-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the geometric reality of a unique solution"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-048.f3",
+     "text": "X = A⁻¹B",
+     "peek": "The specific formula used to calculate the intersection point.",
+     "level": 20,
+     "level_reason": "Calculation method.",
+     "type": "consequence",
+     "source_quote": "This point is calculated using the matrix method X = A⁻¹B.",
+     "source_card_id": "wc-math12-d-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formula to find the point of intersection"
+     }
+    }
+   ],
+   "lookalike_key": "solution_types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-048"
+   ],
+   "source_quotes": [
+    "When the determinant of the coefficient matrix A is non-zero (|A| ≠ 0)",
+    "the three planes are oriented such that they are not parallel",
+    "This point is calculated using the matrix method X = A⁻¹B."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Occurs when linear equations describe planes intersecting at one point."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-049",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Infinite Solutions",
+    "level": 45,
+    "why": "Represent systems where equations are linearly dependent."
+   },
+   "level": 45,
+   "level_reason": "Considers dependent systems that are consistent.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-049.f1",
+     "text": "Use parameter z = k",
+     "peek": "Method to express a line of solutions algebraically.",
+     "level": 60,
+     "level_reason": "Procedural step for parametric solutions.",
+     "type": "other",
+     "source_quote": "To express these solutions, one variable is typically set as a parameter (e.g., z = k)",
+     "source_card_id": "wc-math12-d-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the method to express infinite solutions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-049.f2",
+     "text": "|A| = 0",
+     "peek": "Necessary condition for a system to have infinite solutions.",
+     "level": 35,
+     "level_reason": "Algebraic requirement.",
+     "type": "condition",
+     "source_quote": "Algebraically, this is suggested when |A| = 0 and (adj A)B = O.",
+     "source_card_id": "wc-math12-d-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the primary algebraic condition for infinite solutions"
+     }
+    }
+   ],
+   "lookalike_key": "solution_types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-049"
+   ],
+   "source_quotes": [
+    "To express these solutions, one variable is typically set as a parameter (e.g., z = k)",
+    "Algebraically, this is suggested when |A| = 0 and (adj A)B = O."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represent systems where equations are linearly dependent."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-050",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "|A| Check",
+    "level": 15,
+    "why": "The essential first step in determining how to solve a system."
+   },
+   "level": 15,
+   "level_reason": "Foundational check for solving systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-050.f1",
+     "text": "|A| ≠ 0: non−sin­gular",
+     "peek": "A non-zero determinant implies the matrix has an inverse.",
+     "level": 15,
+     "level_reason": "Links determinant value to matrix type.",
+     "type": "consequence",
+     "source_quote": "If |A| is non-zero, the matrix is non-singular and its inverse exists",
+     "source_card_id": "wc-math12-d-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains what a non-zero determinant implies"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-050.f2",
+     "text": "|A| = 0: singular",
+     "peek": "A zero determinant means the matrix is singular and has no inverse.",
+     "level": 15,
+     "level_reason": "Basic definition of singular matrices.",
+     "type": "consequence",
+     "source_quote": "If |A| is zero, the matrix is singular, and the system may have no solution",
+     "source_card_id": "wc-math12-d-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains what a zero determinant implies"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-050"
+   ],
+   "source_quotes": [
+    "If |A| is non-zero, the matrix is non-singular and its inverse exists",
+    "If |A| is zero, the matrix is singular, and the system may have no solution"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The essential first step in determining how to solve a system."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-052",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "X = A⁻¹B",
+    "level": 25,
+    "why": "The complete matrix solution for a non-singular system."
+   },
+   "level": 25,
+   "level_reason": "Main computational formula for variable values.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-052.f1",
+     "text": "X = 1/|A| (adj A)B",
+     "peek": "Expresses the solution using the adjoint-determinant relation.",
+     "level": 25,
+     "level_reason": "Standard working formula.",
+     "type": "other",
+     "source_quote": "X = A⁻¹B = 1/(|A|)(adj A)B",
+     "source_card_id": "wc-math12-d-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the expanded formula for solving X"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-052.f2",
+     "text": "B is constant matrix",
+     "peek": "Matrix B contains the values from the right-hand side of equations.",
+     "level": 15,
+     "level_reason": "Identification of components.",
+     "type": "symbol",
+     "source_quote": "B is the column matrix containing the constants from the right-hand side",
+     "source_card_id": "wc-math12-d-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies matrix B"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-052.f3",
+     "text": "Dimensions must match",
+     "peek": "An n x n adjoint must multiply an n x 1 column B.",
+     "level": 30,
+     "level_reason": "Matrix multiplication rule application.",
+     "type": "condition",
+     "source_quote": "The dimensions must match: an n x n adjoint multiplied by an n x 1 constant matrix.",
+     "source_card_id": "wc-math12-d-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the dimensional requirement for multiplication"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-052"
+   ],
+   "source_quotes": [
+    "X = A⁻¹B = 1/(|A|)(adj A)B",
+    "B is the column matrix containing the constants from the right-hand side",
+    "The dimensions must match: an n x n adjoint multiplied by an n x 1 constant matrix."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The complete matrix solution for a non-singular system."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-053",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "xᵢ = ([(adj A)B]ᵢ)/(|A|)",
+    "level": 20,
+    "why": "Extracts individual variable values from the matrix result."
+   },
+   "level": 20,
+   "level_reason": "Final calculation step in the matrix method.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-053.f1",
+     "text": "x = p/|A|, y = q/|A|",
+     "peek": "Shows how the column elements are scaled by the determinant.",
+     "level": 25,
+     "level_reason": "Step-by-step scaling process.",
+     "type": "example",
+     "source_quote": "if the result is a column [[p], [q], [r]], then x = p/|A|, y = q/|A|, and z = r/|A|.",
+     "source_card_id": "wc-math12-d-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates the final element-wise division step"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-053.f2",
+     "text": "|A| must be non−zero",
+     "peek": "The division is only possible if the detergent is not zero.",
+     "level": 20,
+     "level_reason": "Division by zero constraint.",
+     "type": "condition",
+     "source_quote": "For a unique solution, this scalar |A| must be non-zero.",
+     "source_card_id": "wc-math12-d-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the requirement to avoid division by zero"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-053.f3",
+     "text": "Result is column matrix X",
+     "peek": "The outcome is a column vector containing all unknowns.",
+     "level": 15,
+     "level_reason": "Defines the output structure.",
+     "type": "symbol",
+     "source_quote": "The resulting column matrix X = [[x], [y], [z]] gives the values of the unknowns.",
+     "source_card_id": "wc-math12-d-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies the format of the final result"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-053"
+   ],
+   "source_quotes": [
+    "if the result is a column [[p], [q], [r]], then x = p/|A|, y = q/|A|, and z = r/|A|.",
+    "For a unique solution, this scalar |A| must be non-zero.",
+    "The resulting column matrix X = [[x], [y], [z]] gives the values of the unknowns."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Extracts individual variable values from the matrix result."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-054",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "a₁x + b₁y = c₁",
+    "level": 20,
+    "why": "Foundational linear equation representing a line in 2D."
+   },
+   "level": 20,
+   "level_reason": "Applies 2D geometry to algebraic consistency.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-054.f1",
+     "text": "a₁/a₂ ≠ b₁/b₂: unique",
+     "peek": "Non-proportional coefficients ensure the lines intersect.",
+     "level": 20,
+     "level_reason": "Slope comparison for consistency.",
+     "type": "condition",
+     "source_quote": "If a1/a2 ≠ b1/b2, the lines intersect and a unique solution exists.",
+     "source_card_id": "wc-math12-d-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the algebraic condition for a unique solution"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-054.f2",
+     "text": "Parallel: inconsistent",
+     "peek": "Lines with same slope but different intercepts never meet.",
+     "level": 25,
+     "level_reason": "Condition for no solution in 2D.",
+     "type": "consequence",
+     "source_quote": "If the lines are parallel and distinct, the system is inconsistent (no solution).",
+     "source_card_id": "wc-math12-d-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correlates parallel lines with inconsistency"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-054"
+   ],
+   "source_quotes": [
+    "If a1/a2 ≠ b1/b2, the lines intersect and a unique solution exists.",
+    "If the lines are parallel and distinct, the system is inconsistent (no solution)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Foundational linear equation representing a line in 2D."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-055",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "x + y + z = k",
+    "level": 15,
+    "why": "Standard form for translating word problems into linear equations."
+   },
+   "level": 15,
+   "level_reason": "Introduction to mathematical modeling for JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-055.f1",
+     "text": "Sum of three numbers is 6",
+     "peek": "Translation example: x + y + z = 6.",
+     "level": 10,
+     "level_reason": "Primary modeling skill.",
+     "type": "example",
+     "source_quote": "'The sum of three numbers is 6' becomes x + y + z = 6.",
+     "source_card_id": "wc-math12-d-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an example of translating a word constraint"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-055.f2",
+     "text": "Missing variable: coeff 0",
+     "peek": "If a variable isn't mentioned, its coefficient in matrix A is zero.",
+     "level": 15,
+     "level_reason": "Important trap for building matrices.",
+     "type": "other",
+     "source_quote": "A missing variable in a statement implies a coefficient of 0.",
+     "source_card_id": "wc-math12-d-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to handle missing variables in standard form"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-055"
+   ],
+   "source_quotes": [
+    "'The sum of three numbers is 6' becomes x + y + z = 6.",
+    "A missing variable in a statement implies a coefficient of 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard form for translating word problems into linear equations."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-056",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Cramer's Rule",
+    "level": 25,
+    "why": "It provides a direct way to solve for variables using determinants without full matrix inversion."
+   },
+   "level": 25,
+   "level_reason": "Introduction to determinant-based solving in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-056.f1",
+     "text": "x = Δx/Δ, y = Δy/Δ",
+     "peek": "The solutions are x = Δx/Δ, y = Δy/Δ, and z = Δz/Δ, provided Δ ≠ 0.",
+     "level": 25,
+     "level_reason": "Core formula for solving linear systems via determinants.",
+     "type": "consequence",
+     "source_quote": "The solutions are x = Δx/Δ, y = Δy/Δ, and z = Δz/Δ, provided Δ ≠ 0.",
+     "source_card_id": "wc-math12-d-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formulas for solving variables using Cramer's rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-056.f2",
+     "text": "Condition: Δ ≠ 0",
+     "peek": "The solutions are x = Δx/Δ, y = Δy/Δ, and z = Δz/Δ, provided Δ ≠ 0.",
+     "level": 30,
+     "level_reason": "Essential condition to avoid division by zero.",
+     "type": "condition",
+     "source_quote": "The solutions are x = Δx/Δ, y = Δy/Δ, and z = Δz/Δ, provided Δ ≠ 0.",
+     "source_card_id": "wc-math12-d-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the condition required for the rule to work"
+     }
+    }
+   ],
+   "lookalike_key": "linear-solving",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-056"
+   ],
+   "source_quotes": [
+    "The solutions are x = Δx/Δ, y = Δy/Δ, and z = Δz/Δ, provided Δ ≠ 0.",
+    "The solutions are x = Δx/Δ, y = Δy/Δ, and z = Δz/Δ, provided Δ ≠ 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It provides a direct way to solve for variables using determinants without full matrix inversion."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-057",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Δx Determinant",
+    "level": 30,
+    "why": "Determines the specific numerator for the first variable in Cramer's Rule."
+   },
+   "level": 30,
+   "level_reason": "Step-by-step construction of determinants for solving.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-057.f1",
+     "text": "Replace col 1 with B",
+     "peek": "Δx is constructed by substituting the first column of the coefficient matrix A with the elements of constant matrix B.",
+     "level": 30,
+     "level_reason": "Specific construction rule for auxiliary determinants.",
+     "type": "other",
+     "source_quote": "substituting the first column of the coefficient matrix A with the elements of the constant matrix B.",
+     "source_card_id": "wc-math12-d-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to construct the delta-x determinant"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-057.f2",
+     "text": "x = Δx/Δ",
+     "peek": "This specific determinant is central to calculating the value of the first variable, usually x.",
+     "level": 20,
+     "level_reason": "Definition of the variable x in this context.",
+     "type": "consequence",
+     "source_quote": "This specific determinant is central to calculating the value of the first variable, usually x.",
+     "source_card_id": "wc-math12-d-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows what delta-x is used to calculate"
+     }
+    }
+   ],
+   "lookalike_key": "cramer-aux",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-057"
+   ],
+   "source_quotes": [
+    "substituting the first column of the coefficient matrix A with the elements of the constant matrix B.",
+    "This specific determinant is central to calculating the value of the first variable, usually x."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the specific numerator for the first variable in Cramer's Rule."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-058",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Δy and Δz",
+    "level": 30,
+    "why": "Used to find the second and third variables in a system of equations."
+   },
+   "level": 30,
+   "level_reason": "Extending Cramer's rule to multi-variable systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-058.f1",
+     "text": "Δy: Replace col 2 with B",
+     "peek": "Δy is obtained by keeping columns 1 and 3 of A intact while swapping column 2 for B.",
+     "level": 30,
+     "level_reason": "Specific column replacement rule for y.",
+     "type": "other",
+     "source_quote": "Δy is obtained by keeping columns 1 and 3 of A intact while swapping column 2 for B.",
+     "source_card_id": "wc-math12-d-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to construct the delta-y determinant"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-058.f2",
+     "text": "Δz: Replace col 3 with B",
+     "peek": "Similarly, Δz swaps column 3 for B.",
+     "level": 30,
+     "level_reason": "Specific column replacement rule for z.",
+     "type": "other",
+     "source_quote": "Similarly, Δz swaps column 3 for B.",
+     "source_card_id": "wc-math12-d-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to construct the delta-z determinant"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-058.f3",
+     "text": "y = Δy/Δ, z = Δz/Δ",
+     "peek": "y = Δy/Δ, z = Δz/Δ",
+     "level": 20,
+     "level_reason": "Formula definition.",
+     "type": "consequence",
+     "source_quote": "y = Δy/Δ, z = Δz/Δ",
+     "source_card_id": "wc-math12-d-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows how delta-y and delta-z are used to solve"
+     }
+    }
+   ],
+   "lookalike_key": "cramer-aux",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-058"
+   ],
+   "source_quotes": [
+    "Δy is obtained by keeping columns 1 and 3 of A intact while swapping column 2 for B.",
+    "Similarly, Δz swaps column 3 for B.",
+    "y = Δy/Δ, z = Δz/Δ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Used to find the second and third variables in a system of equations."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-060",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Infinite Solutions",
+    "level": 65,
+    "why": "Identifies systems where equations are redundant rather than unique."
+   },
+   "level": 65,
+   "level_reason": "Covers non-unique consistency cases often asked in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-060.f1",
+     "text": "Δ = Δx = Δy = Δz = 0",
+     "peek": "A system has infinitely many solutions if all determinants Δ, Δx, Δy, and Δz are zero.",
+     "level": 60,
+     "level_reason": "Identifies a special case beyond unique solutions.",
+     "type": "condition",
+     "source_quote": "system has infinitely many solutions if all determinants Δ, Δx, Δy, and Δz are zero.",
+     "source_card_id": "wc-math12-d-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the Cramer's rule condition for infinite solutions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-060.f2",
+     "text": "|A| = 0, (adj A)B = O",
+     "peek": "In matrix language, this is the condition |A| = 0 and (adj A)B = O.",
+     "level": 65,
+     "level_reason": "Equivalent matrix-form condition for infinite solutions.",
+     "type": "condition",
+     "source_quote": "In matrix language, this is the condition |A| = 0 and (adj A)B = O.",
+     "source_card_id": "wc-math12-d-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the equivalent matrix method condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-060.f3",
+     "text": "Set z = k to solve",
+     "peek": "We typically solve this by setting one variable (like z) to a constant k and solving for others.",
+     "level": 70,
+     "level_reason": "Method for finding the general solution form.",
+     "type": "other",
+     "source_quote": "solve this by setting one variable (like z) to a constant k and solving for others.",
+     "source_card_id": "wc-math12-d-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the method for expressing the infinite solutions"
+     }
+    }
+   ],
+   "lookalike_key": "linear-consistency",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-060"
+   ],
+   "source_quotes": [
+    "system has infinitely many solutions if all determinants Δ, Δx, Δy, and Δz are zero.",
+    "In matrix language, this is the condition |A| = 0 and (adj A)B = O.",
+    "solve this by setting one variable (like z) to a constant k and solving for others."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies systems where equations are redundant rather than unique."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-071",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "diag(x,y,z)⁻¹ = diag(1/x,1/y,1/z)",
+    "level": 20,
+    "why": "For a diagonal matrix with non-zero entries, the inverse is simply a diagonal matrix containing the reciprocals of the original elements."
+   },
+   "level": 20,
+   "level_reason": "Symmetry and simplification property in matrix algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-071.f1",
+     "text": "x, y, z must be non-zero",
+     "peek": "For the inverse to exist, all diagonal entries x, y, and z must be non-zero real numbers.",
+     "level": 20,
+     "level_reason": "Specific existence condition for diagonal matrix inverse.",
+     "type": "condition",
+     "source_quote": "x, y, and z must all be non-zero real numbers",
+     "source_card_id": "wc-math12-d-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Necessary condition for inverse"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-071.f2",
+     "text": "Determinant |A| = xyz",
+     "peek": "The determinant of a diagonal matrix is simply the product of its diagonal entries.",
+     "level": 15,
+     "level_reason": "Property of determinants for diagonal matrices.",
+     "type": "value",
+     "source_quote": "Its determinant is the product of these entries, |A| = xyz",
+     "source_card_id": "wc-math12-d-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Determinant of diagonal matrix"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-071.f3",
+     "text": "Cofactors are mostly zero",
+     "peek": "Cofactors of a diagonal matrix are zero except for the diagonal positions.",
+     "level": 35,
+     "level_reason": "Structural property of cofactors for diagonal matrices.",
+     "type": "other",
+     "source_quote": "cofactors of a diagonal matrix are also zero except for the diagonal positions",
+     "source_card_id": "wc-math12-d-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Property of diagonal matrix cofactors"
+     }
+    }
+   ],
+   "lookalike_key": "matrix-inverse",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-071"
+   ],
+   "source_quotes": [
+    "x, y, and z must all be non-zero real numbers",
+    "Its determinant is the product of these entries, |A| = xyz",
+    "cofactors of a diagonal matrix are also zero except for the diagonal positions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For a diagonal matrix with non-zero entries, the inverse is simply a diagonal matrix containing the reciprocals of the original elements."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-075",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "(AB)⁻¹ = B⁻¹A⁻¹",
+    "level": 30,
+    "why": "The inverse of a matrix product equals the product of their inverses taken in the opposite order, provided both matrices are non-singular."
+   },
+   "level": 30,
+   "level_reason": "Standard property taught after basic inverse calculation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-075.f1",
+     "text": "A, B must be non-singular",
+     "peek": "Both matrices A and B must be non-singular for the product inverse to exist.",
+     "level": 30,
+     "level_reason": "Critical prerequisite for the existence of inverses.",
+     "type": "condition",
+     "source_quote": "provided both matrices are non-singular",
+     "source_card_id": "wc-math12-d-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-075.f2",
+     "text": "Extends: (ABC)⁻¹ = C⁻¹B⁻¹A⁻¹",
+     "peek": "This property applies to any number of invertible matrices in a sequence by reversing order.",
+     "level": 40,
+     "level_reason": "Generalization of the product inverse property.",
+     "type": "example",
+     "source_quote": "applies to any number of invertible matrices in a sequence",
+     "source_card_id": "wc-math12-d-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the general extension"
+     }
+    }
+   ],
+   "lookalike_key": "reverse-order-property",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-075"
+   ],
+   "source_quotes": [
+    "provided both matrices are non-singular",
+    "applies to any number of invertible matrices in a sequence"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The inverse of a matrix product equals the product of their inverses taken in the opposite order, provided both matrices are non-singular."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-082",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Area = ½ |Det|",
+    "level": 25,
+    "why": "The area of a triangle with vertices (x₁, y₁), (x₂, y₂) and (x₃, y₃) is half the absolute value of a 3x3 determinant."
+   },
+   "level": 25,
+   "level_reason": "Standard coordinate geometry application in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-082.f1",
+     "text": "C₁: x₁, x₂, x₃",
+     "peek": "The first column of the determinant consists of the x-coordinates of the three vertices.",
+     "level": 15,
+     "level_reason": "Definition of the determinant structure for area.",
+     "type": "site",
+     "source_quote": "first column contains x-coordinates",
+     "source_card_id": "wc-math12-d-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines first column content"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-082.f2",
+     "text": "C₃ consists of ones",
+     "peek": "The third column of the 3x3 determinant used for area must be all ones.",
+     "level": 15,
+     "level_reason": "Standard setup for the 2D area determinant.",
+     "type": "site",
+     "source_quote": "third consists of ones",
+     "source_card_id": "wc-math12-d-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines third column content"
+     }
+    }
+   ],
+   "lookalike_key": "det-geometry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-082"
+   ],
+   "source_quotes": [
+    "first column contains x-coordinates",
+    "third consists of ones"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The area of a triangle with vertices (x₁, y₁), (x₂, y₂) and (x₃, y₃) is half the absolute value of a 3x3 determinant."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-090",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "det A",
+    "level": 10,
+    "why": "Notation to distinguish scalar determinant values from matrix arrays."
+   },
+   "level": 10,
+   "level_reason": "Fundamental literacy in matrix algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-090.f1",
+     "text": "|A| is a scalar",
+     "peek": "The determinant |A| represents a single scalar value for a square matrix A",
+     "level": 10,
+     "level_reason": "Distinguishes result type from the input matrix.",
+     "type": "value",
+     "source_quote": "representing a scalar value for a square matrix A.",
+     "source_card_id": "wc-math12-d-v3-090",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines what a determinant evaluates to"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-090.f2",
+     "text": "|A| is not absolute value",
+     "peek": "The notation |A| does not mean absolute value; it can be negative",
+     "level": 45,
+     "level_reason": "Crucial distinction to avoid modulus errors.",
+     "type": "condition",
+     "source_quote": "remember that |A| does not mean 'absolute value'; it can be negative or zero.",
+     "source_card_id": "wc-math12-d-v3-090",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important clarification of notation"
+     }
+    }
+   ],
+   "lookalike_key": "det_vs_mod",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-090"
+   ],
+   "source_quotes": [
+    "representing a scalar value for a square matrix A.",
+    "remember that |A| does not mean 'absolute value'; it can be negative or zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Notation to distinguish scalar determinant values from matrix arrays."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-097",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(adj A)⁻¹ = adj(A⁻¹)",
+    "level": 75,
+    "why": "Useful identity for simplifying expressions with inverses and adjoints."
+   },
+   "level": 75,
+   "level_reason": "Advanced property used in proofs and complex JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-097.f1",
+     "text": "Needs |A| ≠ 0",
+     "peek": "The matrix A must be non-singular for this inverse property to be defined",
+     "level": 70,
+     "level_reason": "Important restriction on applying the identity.",
+     "type": "condition",
+     "source_quote": "If |A| = 0, the inverse does not exist, and the formula is undefined.",
+     "source_card_id": "wc-math12-d-v3-097",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Condition for existence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-097.f2",
+     "text": "Square matrices only",
+     "peek": "This identity holds generally for square matrices",
+     "level": 50,
+     "level_reason": "Basic domain for adjoint operations.",
+     "type": "condition",
+     "source_quote": "The identity (adj A)⁻¹ = adj(A⁻¹) holds generally for square matrices.",
+     "source_card_id": "wc-math12-d-v3-097",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Domain of applicability"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-097"
+   ],
+   "source_quotes": [
+    "If |A| = 0, the inverse does not exist, and the formula is undefined.",
+    "The identity (adj A)⁻¹ = adj(A⁻¹) holds generally for square matrices."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Useful identity for simplifying expressions with inverses and adjoints."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-099",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|kA| = kⁿ|A|",
+    "level": 45,
+    "why": "Scaling property for determinants of order n matrices."
+   },
+   "level": 45,
+   "level_reason": "Critical property for scalar manipulation in determinants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-099.f1",
+     "text": "|2B| = 4|B| for n = 2",
+     "peek": "For order 2, doubling the matrix results in 2² = 4 times the determinant",
+     "level": 40,
+     "level_reason": "Specific case of the general scaling rule.",
+     "type": "value",
+     "source_quote": "For a 2x2 matrix, doubling the matrix quadruples the determinant.",
+     "source_card_id": "wc-math12-d-v3-099",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates specific n=2 case"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-099.f2",
+     "text": "Not linear like trace",
+     "peek": "Scalars do not pull out linearly from determinants as they do from traces",
+     "level": 65,
+     "level_reason": "Differentiates from other matrix scalar properties.",
+     "type": "other",
+     "source_quote": "proves that scalars do not pull out linearly from determinants as they do from traces.",
+     "source_card_id": "wc-math12-d-v3-099",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Distinguishes from linear operators"
+     }
+    }
+   ],
+   "lookalike_key": "scalar_det",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-099"
+   ],
+   "source_quotes": [
+    "For a 2x2 matrix, doubling the matrix quadruples the determinant.",
+    "proves that scalars do not pull out linearly from determinants as they do from traces."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Scaling property for determinants of order n matrices."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-114",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "|A| = |B| ⇒ f(x) = g(x)",
+    "level": 30,
+    "why": "Equating determinant values to solve for unknown variables."
+   },
+   "level": 30,
+   "level_reason": "Common question type in NCERT and boards.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-114.f1",
+     "text": "Not matrix equality",
+     "peek": "Do not confuse this with matrix equality where corresponding elements must be equal",
+     "level": 40,
+     "level_reason": "Common trap for beginners.",
+     "type": "other",
+     "source_quote": "Do not confuse this with matrix equality where corresponding elements must be equal; in determinants, only the final scalar values must match.",
+     "source_card_id": "wc-math12-d-v3-114",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies a major conceptual difference with matrices"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-114.f2",
+     "text": "Forms polynomial equation",
+     "peek": "A determinant involving variables can be expanded to form a polynomial equation",
+     "level": 25,
+     "level_reason": "Explains the algebraic conversion step.",
+     "type": "consequence",
+     "source_quote": "A determinant involving variables can be expanded to form a polynomial equation.",
+     "source_card_id": "wc-math12-d-v3-114",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the algebraic structure of the determinant equation"
+     }
+    }
+   ],
+   "lookalike_key": "det-properties",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-114"
+   ],
+   "source_quotes": [
+    "Do not confuse this with matrix equality where corresponding elements must be equal; in determinants, only the final scalar values must match.",
+    "A determinant involving variables can be expanded to form a polynomial equation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Equating determinant values to solve for unknown variables."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-116",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "|kA| = kⁿ|A|",
+    "level": 35,
+    "why": "Determines how scaling a matrix affects its determinant value."
+   },
+   "level": 35,
+   "level_reason": "Essential property for linear algebra problem solving.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-116.f1",
+     "text": "|−A| = (−1)ⁿ|A|",
+     "peek": "If k is -1, then |-A| = (-1)ⁿ |A|",
+     "level": 45,
+     "level_reason": "Special case for negative identity scaling.",
+     "type": "consequence",
+     "source_quote": "If k is -1, then |-A| = (-1)ⁿ |A|.",
+     "source_card_id": "wc-math12-d-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the specific case for k = -1"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-116.f2",
+     "text": "n = 3: |2A| = 8|A|",
+     "peek": "For a 3×3 matrix, |2A| = 8|A|. Always raise the scalar to the power of the matrix order",
+     "level": 25,
+     "level_reason": "Direct numerical application of the rule.",
+     "type": "example",
+     "source_quote": "For a 3×3 matrix, |2A| = 8|A|. Always raise the scalar to the power of the matrix order.",
+     "source_card_id": "wc-math12-d-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the scaling property with a concrete n=3 example"
+     }
+    }
+   ],
+   "lookalike_key": "det-properties",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-116"
+   ],
+   "source_quotes": [
+    "If k is -1, then |-A| = (-1)ⁿ |A|.",
+    "For a 3×3 matrix, |2A| = 8|A|. Always raise the scalar to the power of the matrix order."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines how scaling a matrix affects its determinant value."
+  },
+  {
+   "set_id": "mf-wc-math12-d-v3-121",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Determinant Equality",
+    "level": 20,
+    "why": "Distinguishes between matrix equality (element-wise) and scalar determinant equality."
+   },
+   "level": 20,
+   "level_reason": "Foundational algebra concept for solving equations involving square arrays.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-d-v3-121.f1",
+     "text": "Result is a scalar value",
+     "peek": "Determinant equality only requires the final scalar values to match.",
+     "level": 15,
+     "level_reason": "Basic definition of what a determinant represents compared to a matrix.",
+     "type": "consequence",
+     "source_quote": "determinant equality only requires the final scalar values to match.",
+     "source_card_id": "wc-math12-d-v3-121",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines what the determinant evaluates to conceptually"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-d-v3-121.f2",
+     "text": "Entries can differ",
+     "peek": "Allows for multiple values of x that satisfy the condition, even if the individual entries of the matrices differ.",
+     "level": 25,
+     "level_reason": "Conceptual understanding that different matrices can have equal determinants.",
+     "type": "consequence",
+     "source_quote": "values of x that satisfy the condition, even if the individual entries of the matrices differ significantly.",
+     "source_card_id": "wc-math12-d-v3-121",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights a key property of determinant equations"
+     }
+    }
+   ],
+   "lookalike_key": "det-vs-matrix-eq",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-d-v3-121"
+   ],
+   "source_quotes": [
+    "determinant equality only requires the final scalar values to match.",
+    "values of x that satisfy the condition, even if the individual entries of the matrices differ significantly."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes between matrix equality (element-wise) and scalar determinant equality."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-23903e5a-acb9-",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "If A³ = 2I, then A⁻¹ = ?",
+    "level": 25,
+    "why": "A·A² = 2I gives A·(A²/2) = I."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-23903e5a-acb9-.a",
+     "text": "A²/2",
+     "peek": "If A³ = 2I, then A⁻¹ = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "A²/2",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "23903e5a-acb9-452a-9b8a-37d91d1adcb2"
+   ],
+   "source_quotes": [
+    "If A³ = 2I, then A⁻¹ = ?",
+    "A²/2"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "A·A² = 2I gives A·(A²/2) = I."
+  },
+  {
+   "set_id": "mq-96ec0d74-07a5-",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "For A = diag(a, b, c), adj A equals?",
+    "level": 25,
+    "why": "Each diagonal cofactor is the product of the other two entries."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-96ec0d74-07a5-.a",
+     "text": "diag(bc, ac, ab)",
+     "peek": "For A = diag(a, b, c), adj A equals?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "diag(bc, ac, ab)",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "96ec0d74-07a5-4385-8650-7dfb127893f2"
+   ],
+   "source_quotes": [
+    "For A = diag(a, b, c), adj A equals?",
+    "diag(bc, ac, ab)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Each diagonal cofactor is the product of the other two entries."
+  },
+  {
+   "set_id": "mq-9d246a07-1f94-",
+   "chapter_id": "jee-math-12-determinants",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Matrix A is called singular if?",
+    "level": 25,
+    "why": "A square matrix is singular iff its determinant is zero."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-9d246a07-1f94-.a",
+     "text": "det(A) = 0",
+     "peek": "Matrix A is called singular if?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "det(A) = 0",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "9d246a07-1f94-4c15-90b9-876982a44151"
+   ],
+   "source_quotes": [
+    "Matrix A is called singular if?",
+    "det(A) = 0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "A square matrix is singular iff its determinant is zero."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-math12-d-v3-006",
+   "title": "Calculation of 2×2 Determinants: ad − bc",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-d-v3-069",
+   "title": "Example 16: Determinant Calculation",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-d-v3-073",
+   "title": "Cauchy and the Modern Term 'Determinant' (1812)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math12-d-v3-085",
+   "title": "Example 6: Manual Computation of Triangle Area",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-d-v3-089",
+   "title": "P.S. Laplace: Pioneer of Determinant Theory",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math12-d-v3-093",
+   "title": "Evaluating a 3×3 Determinant: Example 3",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-d-v3-101",
+   "title": "Numerical Evaluation: Exercise 4.1 Q1",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-d-v3-104",
+   "title": "Evaluating 3x3 Determinants by Expansion",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-d-v3-108",
+   "title": "2x2 System Solution: Example 16",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-d-v3-112",
+   "title": "Binet’s Theorem for Product Determinants",
+   "reason": "near_duplicate",
+   "of": "wc-math12-d-v3-016"
+  },
+  {
+   "card": "wc-math12-d-v3-096",
+   "title": "Consistency and Inconsistency of Systems",
+   "reason": "near_duplicate",
+   "of": "wc-math12-d-v3-046"
+  },
+  {
+   "card": "wc-math12-d-v3-043",
+   "title": "Determinant of Double Adjoint: |adj(adj A)| = |A|^((n-1)²)",
+   "reason": "near_duplicate",
+   "of": "wc-math12-d-v3-042"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math12-d-v3-001",
+  "wc-math12-d-v3-002",
+  "wc-math12-d-v3-003",
+  "wc-math12-d-v3-004",
+  "wc-math12-d-v3-005",
+  "wc-math12-d-v3-007",
+  "wc-math12-d-v3-008",
+  "wc-math12-d-v3-010",
+  "wc-math12-d-v3-011",
+  "wc-math12-d-v3-012",
+  "wc-math12-d-v3-013",
+  "wc-math12-d-v3-014",
+  "wc-math12-d-v3-015",
+  "wc-math12-d-v3-016",
+  "wc-math12-d-v3-017",
+  "wc-math12-d-v3-018",
+  "wc-math12-d-v3-019",
+  "wc-math12-d-v3-020",
+  "wc-math12-d-v3-021",
+  "wc-math12-d-v3-022",
+  "wc-math12-d-v3-023",
+  "wc-math12-d-v3-024",
+  "wc-math12-d-v3-025",
+  "wc-math12-d-v3-026",
+  "wc-math12-d-v3-027",
+  "wc-math12-d-v3-028",
+  "wc-math12-d-v3-029",
+  "wc-math12-d-v3-030",
+  "wc-math12-d-v3-031",
+  "wc-math12-d-v3-032",
+  "wc-math12-d-v3-033",
+  "wc-math12-d-v3-034",
+  "wc-math12-d-v3-036",
+  "wc-math12-d-v3-038",
+  "wc-math12-d-v3-039",
+  "wc-math12-d-v3-040",
+  "wc-math12-d-v3-041",
+  "wc-math12-d-v3-042",
+  "wc-math12-d-v3-044",
+  "wc-math12-d-v3-046",
+  "wc-math12-d-v3-047",
+  "wc-math12-d-v3-048",
+  "wc-math12-d-v3-049",
+  "wc-math12-d-v3-050",
+  "wc-math12-d-v3-052",
+  "wc-math12-d-v3-053",
+  "wc-math12-d-v3-054",
+  "wc-math12-d-v3-055",
+  "wc-math12-d-v3-056",
+  "wc-math12-d-v3-057",
+  "wc-math12-d-v3-058",
+  "wc-math12-d-v3-059",
+  "wc-math12-d-v3-060",
+  "wc-math12-d-v3-061",
+  "wc-math12-d-v3-062",
+  "wc-math12-d-v3-063",
+  "wc-math12-d-v3-064",
+  "wc-math12-d-v3-065",
+  "wc-math12-d-v3-066",
+  "wc-math12-d-v3-067",
+  "wc-math12-d-v3-068",
+  "wc-math12-d-v3-070",
+  "wc-math12-d-v3-071",
+  "wc-math12-d-v3-072",
+  "wc-math12-d-v3-074",
+  "wc-math12-d-v3-075",
+  "wc-math12-d-v3-076",
+  "wc-math12-d-v3-078",
+  "wc-math12-d-v3-080",
+  "wc-math12-d-v3-081",
+  "wc-math12-d-v3-082",
+  "wc-math12-d-v3-083",
+  "wc-math12-d-v3-084",
+  "wc-math12-d-v3-087",
+  "wc-math12-d-v3-088",
+  "wc-math12-d-v3-090",
+  "wc-math12-d-v3-091",
+  "wc-math12-d-v3-092",
+  "wc-math12-d-v3-094",
+  "wc-math12-d-v3-095",
+  "wc-math12-d-v3-097",
+  "wc-math12-d-v3-099",
+  "wc-math12-d-v3-100",
+  "wc-math12-d-v3-102",
+  "wc-math12-d-v3-103",
+  "wc-math12-d-v3-105",
+  "wc-math12-d-v3-106",
+  "wc-math12-d-v3-109",
+  "wc-math12-d-v3-110",
+  "wc-math12-d-v3-111",
+  "wc-math12-d-v3-113",
+  "wc-math12-d-v3-114",
+  "wc-math12-d-v3-115",
+  "wc-math12-d-v3-116",
+  "wc-math12-d-v3-117",
+  "wc-math12-d-v3-119",
+  "wc-math12-d-v3-120",
+  "wc-math12-d-v3-121",
+  "wc-math12-d-v3-122",
+  "wc-math12-d-v3-123",
+  "wc-math12-d-v3-124"
+ ],
+ "import": {
+  "batch_id": "b-98c2d28da432",
+  "at": "2026-12-22T03:08:26.266765+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 46,
+  "imported": 43,
+  "rejected": [
+   {
+    "set_id": "mf-wc-math12-d-v3-060",
+    "chapter_id": "jee-math-12-determinants",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-d-v3-049"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math12-d-v3-099",
+    "chapter_id": "jee-math-12-determinants",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-d-v3-013"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math12-d-v3-116",
+    "chapter_id": "jee-math-12-determinants",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-d-v3-013"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-12-determinants",
+    "set_count": 43,
+    "content_ceiling": 65,
+    "content_hash": "sha256:f992b7bd256f7ed150adb7490fd2055e8abe7fd9d6d513e7f35df63a78ea358d"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-10e91120eaee",
+   "at": "2026-12-22T03:08:26.295125+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 3,
+   "imported": 3,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-math-12-determinants",
+     "set_count": 46,
+     "content_ceiling": 65,
+     "content_hash": "sha256:5dda8ec61d92e745d652742b974ffd4fe0f8404f6c65edeb24f3582dfabff2ee"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

@@ -1,0 +1,5298 @@
+{
+ "at": "2026-12-21T23:50:02.166280+00:00",
+ "chapter": "jee-chem-12-biomolecules",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-12-biomolecules",
+  "skipped_by_model": 3,
+  "traps": 2,
+  "traps_verified": 6,
+  "traps_unresolved": 1,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Sucrose = Glu + Fru [this_anchor] (pro): Fact specifically defines sucrose",
+   "Maltose = Glu + Glu [this_anchor] (pro): Fact specifically defines maltose",
+   "Lactose = Gal + Glu [this_anchor] (pro): Fact specifically defines lactose",
+   "Protein is Positive (Cation) [teaches] (pro): Missing pH condition; positive only if pH < pI",
+   "Protein is Negative (Anion) [teaches] (pro): Missing pH condition; negative only if pH > pI",
+   "If higher, it becomes an anion [teaches] (pro): Incomplete sentence without context of pH",
+   "Sucrose: glucose + fructose [this_anchor] (pro): Fact specifically describes sucrose hydrolysis",
+   "Glucose is an aldohexose [this_anchor] (pro): Fact specifically describes glucose",
+   "Fructose is a ketohexose [this_anchor] (pro): Fact specifically describes fructose",
+   "Free hemiacetal at C₁ [correct] (pro): Ketoses like fructose have hemiketal at C2, not C1",
+   "Sucrose: α-1,2 linkage [this_anchor] (pro): Linkage specifically defines sucrose",
+   "Sucrose is non-redu­cing [this_anchor] (pro): Non-reducing property specific to sucrose",
+   "C₁ to C₅ linkage [correct] (pro): Ketopyranoses like fructopyranose have C2 to C6 linkages",
+   "C₆ stays outside ring [correct] (pro): In ketopyranoses, C6 is in the ring",
+   "Amylose: linear, soluble [this_anchor] (pro): Specific property of amylose",
+   "Amylo­pectin: branched [this_anchor] (pro): Specific property of amylopectin",
+   "Protein: >100 amino acids [this_anchor] (pro): Defines proteins in general, not just insulin",
+   "Link: Peptide bonds (-CO-NH⁻ [correct] (pro): Formula contains an incorrect minus sign instead of a bond",
+   "Solubility: water-sol­uble [this_anchor] (pro): Water solubility applies to the B complex class",
+   "Types: DNA and RNA [correct/this_anchor] (pro): DNA and RNA are types of nucleic acids, not nucleoproteins.",
+   "RNA: protein synthesis [this_anchor] (pro): This describes RNA, better suited under Nucleic Acids.",
+   "Structure: polynuc­leotides [correct/this_anchor] (pro): Nucleic acids are polynucleotides, not nucleoproteins directly.",
+   "Lack B₁₂: Pernicious anaemia [this_anchor] (pro): Specific disease caused by B12 deficiency belongs under B12.",
+   "Vitamin C: has no nitrogen [this_anchor] (pro): Specific property of Vitamin C belongs under its own anchor.",
+   "Amines: ammonia derivatives [this_anchor] (pro): General definition of amines, not specific to this hypothesis.",
+   "Suffix -amine: specific ID [teaches] (pro): Too vague and incomplete to teach a concept clearly.",
+   "Vitamin A: is an alcohol [this_anchor] (pro): Specific structural fact about Vitamin A belongs under it.",
+   "Optically active: α-C chiral [this_anchor] (pro): Chirality applies to all alpha-amino acids except glycine.",
+   "Forms a zwitterion [this_anchor] (pro): Generic property of all amino acids",
+   "Formula: -CO-NH⁻ [correct/entailed/teaches] (pro): It's a bond, not an anion; should be -CO-NH-",
+   "Amylose is linear C₁-C₄ [this_anchor] (pro): Defines amylose structure",
+   "Fat-soluble: stored in liver [this_anchor] (pro): Defines general property of fat-soluble vitamins",
+   "Water-sol­uble: excreted [this_anchor] (pro): General property of water-soluble vitamins",
+   "Exists as a zwitterion [this_anchor] (pro): Generic property of all amino acids",
+   "Is optically active [this_anchor] (pro): Generic property of almost all amino acids",
+   "Forms proteins on hydrolysis [correct/entailed/this_anchor/teaches] (pro): Proteins hydrolyze to form amino acids, not vice versa"
+  ],
+  "lint_examples": [
+   "Has >C=O and -OH groups: ascii_subscript, ascii_minus",
+   "Mainly cyclic in solution: label_tile",
+   "Locks the anomeric carbon: label_tile",
+   "Based on glyceral­dehyde: label_tile",
+   "Look at lowest chiral C: label_tile",
+   "-OH on Right = D: ascii_subscript",
+   "Fails Schiff's test: label_tile",
+   "Blue color with Iodine: label_tile",
+   "pI = (pKₐ₁ + pKₐ₂)/2: ascii_subscript",
+   "At pH < pI: Cation (+): ascii_subscript",
+   "At pH > pI: Anion (−): ascii_subscript",
+   "Soluble in water: label_tile",
+   "Folds into a sphere: label_tile",
+   "Intact during denat­uration: label_tile",
+   "Sequence dictates structure: label_tile",
+   "Restores activity: label_tile",
+   "Lock and Key principle: label_tile",
+   "Denatured by heat or pH: label_tile",
+   "Excreted in urine: label_tile",
+   "Vitamins B-complex and C: label_tile",
+   "Easily destroyed by heat: label_tile",
+   "Highly acidic in nature: label_tile",
+   "Sugar + Base + Phosphate: label_tile",
+   "Purine pairs with pyrimidine: label_tile",
+   "From endocrine glands: label_tile",
+   "Low-concen­tration messengers: label_tile",
+   "Travel in the blood: label_tile",
+   "Derived from cholesterol: label_tile",
+   "Lipid-sol­uble: label_tile",
+   "Bind to surface receptors: label_tile",
+   "Sensitive to pH and T: label_tile",
+   "Adrenal cortex failure: label_tile",
+   "Lowered stress handling: label_tile",
+   "Excess excreted in urine: label_tile",
+   "Oxidation: 2820 kJ/mol: ascii_subscript",
+   "Stored as glycogen: label_tile",
+   "Identical across all tissues: label_tile",
+   "Relies on hereditary nature: label_tile",
+   "Identify racial groups: label_tile",
+   "Maintain species stability: label_tile",
+   "Organic micronu­trients: label_tile",
+   "Constant for all cells: label_tile",
+   "pI = 10.76: highly basic: ascii_subscript",
+   "pI ≈ 3.22: acidic: ascii_subscript",
+   "pI ≈ 5.68: no net charge: ascii_subscript",
+   "Naturally in L-config­uration: label_tile",
+   "Highly hydrophobic: label_tile",
+   "Synthesized from Phe: label_tile",
+   "Insoluble in non-polar: label_tile",
+   "Ea(acid) ≈ 107 kJ/mol: ascii_subscript",
+   "Ea(sucrase) ≈ 40 kJ/mol: ascii_subscript",
+   "Insoluble in cold water: label_tile",
+   "joined by glycosidic links: label_tile",
+   "Synthesize Vitamin K: label_tile",
+   "Antibiotics cause deficiency: label_tile",
+   "CHO at the top: label_tile",
+   "Peptide bonds link monomers: label_tile",
+   "Yielded on hydrolysis: label_tile",
+   "Optically inactive: label_tile",
+   "Non-polar and hydrophobic: label_tile",
+   "Essential amino acid: label_tile",
+   "R = -(CH₃)₂CH-CH₂⁻: ascii_minus",
+   "Caused by pH or Temp change: label_tile",
+   "Plants synthesize vitamins: label_tile",
+   "Essential food factors: label_tile",
+   "Absorbed through intestine: label_tile",
+   "Needed for growth: label_tile",
+   "Maintains biological structures: label_tile",
+   "Maintains blood pH balance: label_tile",
+   "Linked via peptide bonds: label_tile"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 11,
+   "fact_ascii_minus": 2,
+   "fact_label_tile": 58
+  },
+  "reject": {
+   "under_2_after_lint": 19,
+   "quote_not_verbatim": 2,
+   "under_2_after_gates": 7,
+   "tile_fit": 6,
+   "number_not_in_source": 5,
+   "verifier_this_anchor": 27,
+   "under_2_after_verify": 14,
+   "verifier_teaches": 6,
+   "verifier_correct": 8,
+   "verifier_entailed": 2,
+   "ambiguous_across_anchors": 4,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-chem12-b-v3-005",
+    "fact": "Free hemiacetal at C₁",
+    "quote": "this corresponds to a free hemiacetal or hemiketal group at the anomeric carbon.",
+    "why": "Ketoses like fructose have hemiketal at C2, not C1",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-b-v3-019",
+    "fact": "C₁ to C₅ linkage",
+    "quote": "internal hemiacetal linkage between the C1 aldehyde and the C5 hydroxyl group.",
+    "why": "Ketopyranoses like fructopyranose have C2 to C6 linkages",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-b-v3-019",
+    "fact": "C₆ stays outside ring",
+    "quote": "C6 stays outside the ring as a -CH₂OH group.",
+    "why": "In ketopyranoses, C6 is in the ring",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-b-v3-040",
+    "fact": "Link: Peptide bonds (-CO-NH⁻",
+    "quote": "α-amino acids are linked together by peptide bonds (-CO-NH-)",
+    "why": "Formula contains an incorrect minus sign instead of a bond",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-b-v3-105",
+    "fact": "Types: DNA and RNA",
+    "quote": "There are two main types: Deoxyribonucleic Acid (DNA) and Ribonucleic Acid (RNA).",
+    "why": "DNA and RNA are types of nucleic acids, not nucleoproteins.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-b-v3-105",
+    "fact": "Structure: polynuc­leotides",
+    "quote": "Nucleic acids are long-chain polymers known as polynucleotides.",
+    "why": "Nucleic acids are polynucleotides, not nucleoproteins directly.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-b-v3-138",
+    "fact": "Formula: -CO-NH⁻",
+    "quote": "A dipeptide is formed when two amino acids join via a peptide linkage (-CO-NH-), which is chemically an amide bond.",
+    "why": "It's a bond, not an anion; should be -CO-NH-",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-b-v3-191",
+    "fact": "Forms proteins on hydrolysis",
+    "quote": "only α-amino acids serve as the building blocks for proteins upon hydrolysis",
+    "why": "Proteins hydrolyze to form amino acids, not vice versa",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 52,
+   "canon": 0
+  },
+  "facts_checked": 135,
+  "escalated": 135,
+  "escalate_why": {
+   "all_pro": 135
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 99,
+  "struct_sets": 2,
+  "writer_cards": 75,
+  "writer_skips": [
+   {
+    "card": "wc-chem12-b-v3-096",
+    "why": "Fewer than 2 grounded facts"
+   },
+   {
+    "card": "wc-chem12-b-v3-107",
+    "why": "Biographical context lacks grounded facts"
+   },
+   {
+    "card": "wc-chem12-b-v3-172",
+    "why": "Fewer than 2 unique factual statements"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem12-b-v3-004",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-004",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-004",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-050",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-050",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-050",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-001",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-002",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-002",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-003",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-003",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-005",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-005",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-006",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-006",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-019",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-019",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-019",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-025",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-025",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-025",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-037",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-037",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-040",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-094",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-094",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-095",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-100",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-100",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-100",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-100",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-102",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-102",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-102",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-102",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-103",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-103",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-103",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-103",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-104",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-104",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-105",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-105",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-105",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-105",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-109",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-110",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-110",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-110",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-110",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-113",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-113",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-114",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-114",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-114",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-116",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-116",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-116",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-120",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-120",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-120",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-122",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-122",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-122",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-123",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-123",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-123",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-125",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-125",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-125",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-126",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-126",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-127",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-127",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-127",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-130",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-130",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-131",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-131",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-131",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-132",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-132",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-132",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-133",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-133",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-137",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-137",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-137",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-138",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-138",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-138",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-138",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-139",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-139",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-139",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-144",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-144",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-153",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-153",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-153",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-153",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-158",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-158",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-158",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-160",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-160",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-164",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-164",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-173",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-173",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-174",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-174",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-175",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-175",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-190",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-190",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-191",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-191",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-b-v3-191",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 5,
+  "live_cards": 183,
+  "pilot_cards": 0,
+  "eligible": 77,
+  "skipped": 10,
+  "skip_reasons": {
+   "long_derivation": 5,
+   "history_trivia": 3,
+   "near_duplicate": 2
+  },
+  "drafted_sets": 48,
+  "traps_proposed": 8,
+  "reanchor": [
+   {
+    "from_anchor": "Oligosac­charides",
+    "fact": "Sucrose = Glu + Fru",
+    "quote": "Sucrose = Glu + Fru; Maltose = Glu + Glu; Lactose = Gal + Glu",
+    "source_card_id": "wc-chem12-b-v3-004",
+    "level": 35,
+    "better": "Sucrose"
+   },
+   {
+    "from_anchor": "Oligosac­charides",
+    "fact": "Maltose = Glu + Glu",
+    "quote": "Sucrose = Glu + Fru; Maltose = Glu + Glu; Lactose = Gal + Glu",
+    "source_card_id": "wc-chem12-b-v3-004",
+    "level": 35,
+    "better": "Maltose"
+   },
+   {
+    "from_anchor": "Oligosac­charides",
+    "fact": "Lactose = Gal + Glu",
+    "quote": "Sucrose = Glu + Fru; Maltose = Glu + Glu; Lactose = Gal + Glu",
+    "source_card_id": "wc-chem12-b-v3-004",
+    "level": 35,
+    "better": "Lactose"
+   },
+   {
+    "from_anchor": "Saccharide Classes",
+    "fact": "Sucrose: glucose + fructose",
+    "quote": "sucrose yielding glucose and fructose",
+    "source_card_id": "wc-chem12-b-v3-002",
+    "level": 35,
+    "better": "Sucrose"
+   },
+   {
+    "from_anchor": "Monosac­charides",
+    "fact": "Glucose is an aldohexose",
+    "quote": "glucose is an aldohexose (6 carbons, aldehyde)",
+    "source_card_id": "wc-chem12-b-v3-003",
+    "level": 20,
+    "better": "Glucose"
+   },
+   {
+    "from_anchor": "Monosac­charides",
+    "fact": "Fructose is a ketohexose",
+    "quote": "fructose is a ketohexose (6 carbons, ketone).",
+    "source_card_id": "wc-chem12-b-v3-003",
+    "level": 20,
+    "better": "Fructose"
+   },
+   {
+    "from_anchor": "Glycosidic Bond",
+    "fact": "Sucrose: α-1,2 linkage",
+    "quote": "the C1 of alpha-D-glucose is linked to the C2 of beta-D-fructose.",
+    "source_card_id": "wc-chem12-b-v3-006",
+    "level": 60,
+    "better": "Sucrose"
+   },
+   {
+    "from_anchor": "Glycosidic Bond",
+    "fact": "Sucrose is non-redu­cing",
+    "quote": "Non-reducing sugars do not reduce Tollens' or Fehling's reagents.",
+    "source_card_id": "wc-chem12-b-v3-006",
+    "level": 40,
+    "better": "Sucrose"
+   },
+   {
+    "from_anchor": "Starch",
+    "fact": "Amylose: linear, soluble",
+    "quote": "Amylose (15-20%) is a water-soluble, long unbranched chain.",
+    "source_card_id": "wc-chem12-b-v3-025",
+    "level": 45,
+    "better": "Amylose"
+   },
+   {
+    "from_anchor": "Starch",
+    "fact": "Amylo­pectin: branched",
+    "quote": "Amylopectin (80-85%) is water-insoluble and highly branched.",
+    "source_card_id": "wc-chem12-b-v3-025",
+    "level": 45,
+    "better": "Amylopectin"
+   },
+   {
+    "from_anchor": "Insulin",
+    "fact": "Protein: >100 amino acids",
+    "quote": "Proteins are generally defined as polypeptides with more than 100 amino acid residues",
+    "source_card_id": "wc-chem12-b-v3-037",
+    "level": 30,
+    "better": "Protein"
+   },
+   {
+    "from_anchor": "Vitamin B₂",
+    "fact": "Solubility: water-sol­uble",
+    "quote": "Unlike fat-soluble vitamins, the body does not store B-complex vitamins extensively",
+    "source_card_id": "wc-chem12-b-v3-100",
+    "level": 20,
+    "better": "Vitamin B complex"
+   },
+   {
+    "from_anchor": "Nucleo­proteins",
+    "fact": "RNA: protein synthesis",
+    "quote": "RNA participates in protein synthesis and regulation.",
+    "source_card_id": "wc-chem12-b-v3-105",
+    "level": 30,
+    "better": "Nucleic Acids"
+   },
+   {
+    "from_anchor": "Vitamin B complex",
+    "fact": "Lack B₁₂: Pernicious anaemia",
+    "quote": "whereas a lack of B12 causes Pernicious anaemia.",
+    "source_card_id": "wc-chem12-b-v3-110",
+    "level": 50,
+    "better": "Vitamin B₁₂"
+   },
+   {
+    "from_anchor": "Vital amine hypothesis",
+    "fact": "Vitamin C: has no nitrogen",
+    "quote": "Vitamin C (Ascorbic acid) has no nitrogen at all, proving the rule wrong.",
+    "source_card_id": "wc-chem12-b-v3-113",
+    "level": 20,
+    "better": "Vitamin C"
+   },
+   {
+    "from_anchor": "Vitamin",
+    "fact": "Vitamin A: is an alcohol",
+    "quote": "Vitamin A (an alcohol) and Vitamin C (an acid), lacked the amino (-NH₂) functional group",
+    "source_card_id": "wc-chem12-b-v3-114",
+    "level": 25,
+    "better": "Vitamin A"
+   },
+   {
+    "from_anchor": "Neutral amino acid",
+    "fact": "Optically active: α-C chiral",
+    "quote": "Except for glycine, all such alpha-amino acids are optically active",
+    "source_card_id": "wc-chem12-b-v3-116",
+    "level": 40,
+    "better": "α-amino acid"
+   },
+   {
+    "from_anchor": "Phenyl­alanine",
+    "fact": "Forms a zwitterion",
+    "quote": "behaving like a salt because it forms a zwitterion (+NH₃-CHR-COO-) in aqueous media.",
+    "source_card_id": "wc-chem12-b-v3-132",
+    "level": 30,
+    "better": "Zwitterion"
+   },
+   {
+    "from_anchor": "Polysac­charides",
+    "fact": "Amylose is linear C₁-C₄",
+    "quote": "Amylose is a linear C1-C4 polymer, while Amylopectin has C1-C4 chains with C1-C6 branching.",
+    "source_card_id": "wc-chem12-b-v3-144",
+    "level": 60,
+    "better": "Amylose"
+   },
+   {
+    "from_anchor": "Hypervit­aminosis",
+    "fact": "Fat-soluble: stored in liver",
+    "quote": "excessive intake—especially of fat-soluble vitamins (A, D, E, K)—leads to accumulation in the liver and adipose tissues, potentially causing toxicity.",
+    "source_card_id": "wc-chem12-b-v3-158",
+    "level": 40,
+    "better": "Fat−soluble vitamins"
+   },
+   {
+    "from_anchor": "Hypervit­aminosis",
+    "fact": "Water-sol­uble: excreted",
+    "quote": "Water-soluble vitamins are generally excreted in urine, but even they can strain renal functions or cause side effects at megadoses.",
+    "source_card_id": "wc-chem12-b-v3-158",
+    "level": 30,
+    "better": "Vitamins"
+   },
+   {
+    "from_anchor": "Glycine",
+    "fact": "Exists as a zwitterion",
+    "quote": "In aqueous solution, it exists as a zwitterion where the carboxyl group loses a proton and the amino group gains one.",
+    "source_card_id": "wc-chem12-b-v3-173",
+    "level": 50,
+    "better": "Zwitterion"
+   },
+   {
+    "from_anchor": "Alanine",
+    "fact": "Is optically active",
+    "quote": "Unlike glycine, alanine has a chiral α-carbon and is optically active.",
+    "source_card_id": "wc-chem12-b-v3-174",
+    "level": 30,
+    "better": "Chirality of Amino Acids"
+   }
+  ],
+  "accepted_sets": 33,
+  "qa": 0,
+  "spent": 0.2993,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem12-b-v3-001",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Carbo­hydrates",
+    "level": 15,
+    "why": "Basic definition of biomolecules based on functional groups and optical activity."
+   },
+   "level": 15,
+   "level_reason": "Introductory definition of the biomolecule class.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-001.f1",
+     "text": "Most are optically active",
+     "peek": "They are usually optically active due to asymmetric carbon atoms.",
+     "level": 25,
+     "level_reason": "Chirality is a key property in JEE biomolecules.",
+     "type": "consequence",
+     "source_quote": "Most are optically active because they possess asymmetric carbon atoms.",
+     "source_card_id": "wc-chem12-b-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-001.f2",
+     "text": "In nature: D-isomers rule",
+     "peek": "D-isomers are the most prevalent form found in nature.",
+     "level": 30,
+     "level_reason": "Standard biological distribution fact.",
+     "type": "value",
+     "source_quote": "In nature, D-isomers are most prevalent.",
+     "source_card_id": "wc-chem12-b-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-001.f3",
+     "text": "Acetic acid is NOT a carb",
+     "peek": "Acetic acid follows the hydrate formula Cx(H₂O)y but is not a carbohydrate.",
+     "level": 40,
+     "level_reason": "Important exception to the historical formula rule.",
+     "type": "example",
+     "source_quote": "some compounds like acetic acid follow it but are not carbohydrates.",
+     "source_card_id": "wc-chem12-b-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "carbs-def",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-001"
+   ],
+   "source_quotes": [
+    "Most are optically active because they possess asymmetric carbon atoms.",
+    "In nature, D-isomers are most prevalent.",
+    "some compounds like acetic acid follow it but are not carbohydrates."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Basic definition of biomolecules based on functional groups and optical activity."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-002",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Saccharide Classes",
+    "level": 20,
+    "why": "Categorization of sugars by the number of units released on hydrolysis."
+   },
+   "level": 20,
+   "level_reason": "Standard classification based on hydrolysis behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-002.f1",
+     "text": "Mono: cannot be hydrolyzed",
+     "peek": "Monosaccharides are the simplest and cannot be broken down further into simpler units.",
+     "level": 15,
+     "level_reason": "Basic definition of a monosaccharide.",
+     "type": "condition",
+     "source_quote": "Monosaccharides are the simplest; they cannot be broken down further into simpler units.",
+     "source_card_id": "wc-chem12-b-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-002.f2",
+     "text": "Oligo: 2 to 10 units",
+     "peek": "Oligosaccharides are composed of a few units, specifically 2 to 10.",
+     "level": 20,
+     "level_reason": "Quantitative range for oligosaccharides.",
+     "type": "value",
+     "source_quote": "Oligosaccharides are composed of a few units; for instance, disaccharides yield two units",
+     "source_card_id": "wc-chem12-b-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-002.f3",
+     "text": "Poly: >10 units",
+     "peek": "Polysaccharides yield a vast number (more than 10) of monosaccharide units.",
+     "level": 20,
+     "level_reason": "Definition of polymer-scale saccharides.",
+     "type": "value",
+     "source_quote": "Polysaccharides are high molecular weight polymers that yield a vast number of monosaccharide units",
+     "source_card_id": "wc-chem12-b-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-002"
+   ],
+   "source_quotes": [
+    "Monosaccharides are the simplest; they cannot be broken down further into simpler units.",
+    "Oligosaccharides are composed of a few units; for instance, disaccharides yield two units",
+    "Polysaccharides are high molecular weight polymers that yield a vast number of monosaccharide units"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Categorization of sugars by the number of units released on hydrolysis."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-005",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Reducing Sugars",
+    "level": 45,
+    "why": "Diagnostic tests (Tollens/Fehling) for free or hemiacetal carbonyl groups."
+   },
+   "level": 45,
+   "level_reason": "Requires understanding of functional group reactivity and isomerization.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-005.f1",
+     "text": "Cu²⁺ → Cu₂O (red)",
+     "peek": "Reducing sugars reduce Fehling's solution (Cu²⁺) to a red precipitate of Cu₂O.",
+     "level": 30,
+     "level_reason": "Standard observation for Fehling's test.",
+     "type": "product",
+     "source_quote": "reduce Fehling's solution (Cu2+ to Cu₂O red precipitate)",
+     "source_card_id": "wc-chem12-b-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-005.f2",
+     "text": "Ag⁺ → metallic Ag",
+     "peek": "Reducing sugars reduce Tollens' reagent (Ag⁺) to a silver mirror.",
+     "level": 30,
+     "level_reason": "Standard observation for Tollens' test.",
+     "type": "product",
+     "source_quote": "Tollens' reagent (Ag+ to metallic silver).",
+     "source_card_id": "wc-chem12-b-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-005.f3",
+     "text": "Ketoses reduce via base",
+     "peek": "Ketoses are reducing because they isomerize to aldoses in basic test conditions.",
+     "level": 65,
+     "level_reason": "Frequent conceptual trap regarding ketones.",
+     "type": "cause",
+     "source_quote": "ketoses can isomerize to aldoses under the basic conditions of the tests.",
+     "source_card_id": "wc-chem12-b-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "red-sugar",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-005"
+   ],
+   "source_quotes": [
+    "reduce Fehling's solution (Cu2+ to Cu₂O red precipitate)",
+    "Tollens' reagent (Ag+ to metallic silver).",
+    "ketoses can isomerize to aldoses under the basic conditions of the tests."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Diagnostic tests (Tollens/Fehling) for free or hemiacetal carbonyl groups."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-016",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Glucose anomalies",
+    "level": 65,
+    "why": "Experimental failures of the open-chain model leading to the cyclic structure."
+   },
+   "level": 65,
+   "level_reason": "Covers specific negative tests and their structural implications.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-016.f1",
+     "text": "Fails NaHSO₃ addition",
+     "peek": "Glucose does not form an addition product with sodium hydrogensulphite.",
+     "level": 65,
+     "level_reason": "Experimental evidence for cyclic form.",
+     "type": "consequence",
+     "source_quote": "does not form an addition product with sodium hydrogensulphite (NaHSO₃).",
+     "source_card_id": "wc-chem12-b-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-016.f2",
+     "text": "Pentaac­etate + NH₂OH: No",
+     "peek": "The pentaacetate of glucose does not react with hydroxylamine, showing the aldehyde is locked.",
+     "level": 80,
+     "level_reason": "Sophisticated test regarding blocked anomeric carbon.",
+     "type": "consequence",
+     "source_quote": "The pentaacetate of glucose does not react with hydroxylamine, indicating the absence of a free -CHO group.",
+     "source_card_id": "wc-chem12-b-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-016"
+   ],
+   "source_quotes": [
+    "does not form an addition product with sodium hydrogensulphite (NaHSO₃).",
+    "The pentaacetate of glucose does not react with hydroxylamine, indicating the absence of a free -CHO group."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Experimental failures of the open-chain model leading to the cyclic structure."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-037",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Insulin",
+    "level": 45,
+    "why": "The landmark protein that serves as an exception to the size-based definition."
+   },
+   "level": 45,
+   "level_reason": "Important exception in protein classification criteria.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-037.f1",
+     "text": "Has 51 amino acids",
+     "peek": "Insulin contains only 51 amino acid residues, fewer than the typical 100 for proteins.",
+     "level": 40,
+     "level_reason": "Key numerical exception for JEE.",
+     "type": "value",
+     "source_quote": "Despite containing only 51 amino acid residues, it is classified as a protein",
+     "source_card_id": "wc-chem12-b-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-037.f2",
+     "text": "Fixed 3D shape is key",
+     "peek": "Insulin is a protein because it has a well-defined, stable biological conformation.",
+     "level": 60,
+     "level_reason": "Conceptual reason for the exception.",
+     "type": "cause",
+     "source_quote": "classified as a protein because it possesses a well-defined, stable biological conformation.",
+     "source_card_id": "wc-chem12-b-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-037"
+   ],
+   "source_quotes": [
+    "Despite containing only 51 amino acid residues, it is classified as a protein",
+    "classified as a protein because it possesses a well-defined, stable biological conformation."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The landmark protein that serves as an exception to the size-based definition."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-069",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "DNA Double Helix",
+    "level": 40,
+    "why": "The secondary structure of DNA that stores genetic information via base pairing."
+   },
+   "level": 40,
+   "level_reason": "Major secondary structure concept",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-069.f1",
+     "text": "Strands are antiparallel",
+     "peek": "These strands are antiparallel and wound about each other",
+     "level": 30,
+     "level_reason": "Fundamental geometric orientation",
+     "type": "condition",
+     "source_quote": "strands are antiparallel and wound about each other",
+     "source_card_id": "wc-chem12-b-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-069.f2",
+     "text": "H-bonds: specific base pairs",
+     "peek": "The structure is stabilized by hydrogen bonding between specific base pairs",
+     "level": 35,
+     "level_reason": "Intermolecular forces holding strands",
+     "type": "cause",
+     "source_quote": "stabilized by hydrogen bonding between specific base pairs on opposite strands",
+     "source_card_id": "wc-chem12-b-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-069"
+   ],
+   "source_quotes": [
+    "strands are antiparallel and wound about each other",
+    "stabilized by hydrogen bonding between specific base pairs on opposite strands"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The secondary structure of DNA that stores genetic information via base pairing."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-094",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Victim identi­fication",
+    "level": 25,
+    "why": "Allows identification when physical features are destroyed."
+   },
+   "level": 25,
+   "level_reason": "Practical application of DNA concepts in forensics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-094.f1",
+     "text": "Compare: parents or offspring",
+     "peek": "Comparing the DNA of the deceased with that of potential parents or offspring",
+     "level": 30,
+     "level_reason": "Describes the forensic application.",
+     "type": "example",
+     "source_quote": "comparing the DNA of the deceased with that of potential parents or offspring",
+     "source_card_id": "wc-chem12-b-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-094.f2",
+     "text": "Sequence: chemically fixed",
+     "peek": "DNA is chemically fixed in the genome and remains constant throughout life",
+     "level": 45,
+     "level_reason": "Specific chemical nature of genetic stability.",
+     "type": "condition",
+     "source_quote": "DNA is chemically fixed in the genome and remains constant throughout life.",
+     "source_card_id": "wc-chem12-b-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "forensic-id",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-094"
+   ],
+   "source_quotes": [
+    "comparing the DNA of the deceased with that of potential parents or offspring",
+    "DNA is chemically fixed in the genome and remains constant throughout life."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Allows identification when physical features are destroyed."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-095",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Evolutionary history",
+    "level": 40,
+    "why": "DNA provides a molecular clock to track ancestry and divergence."
+   },
+   "level": 40,
+   "level_reason": "Connects genetics to long-term evolutionary science.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-095.f1",
+     "text": "Map: migration patterns",
+     "peek": "Identify specific genetic markers and mutations... map the migration patterns of human ancestors",
+     "level": 35,
+     "level_reason": "Relates mutations to historical tracking.",
+     "type": "consequence",
+     "source_quote": "identify specific genetic markers and mutations that have accumulated over time.",
+     "source_card_id": "wc-chem12-b-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-095.f2",
+     "text": "Molecular clock: divergence",
+     "peek": "It provides a molecular clock to estimate when different groups diverged from a common ancestor",
+     "level": 50,
+     "level_reason": "Advanced concept of temporal genetic analysis.",
+     "type": "other",
+     "source_quote": "It provides a molecular clock to estimate when different groups diverged from a common ancestor.",
+     "source_card_id": "wc-chem12-b-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-095"
+   ],
+   "source_quotes": [
+    "identify specific genetic markers and mutations that have accumulated over time.",
+    "It provides a molecular clock to estimate when different groups diverged from a common ancestor."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "DNA provides a molecular clock to track ancestry and divergence."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-100",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vitamin B₂",
+    "level": 15,
+    "why": "Also known as Riboflavin, essential for metabolic health."
+   },
+   "level": 15,
+   "level_reason": "Essential vitamin knowledge for class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-100.f1",
+     "text": "Name: Riboflavin",
+     "peek": "Vitamin B₂, scientifically termed Riboflavin, is a vital water-soluble micronutrient",
+     "level": 10,
+     "level_reason": "Basic IUPAC/scientific naming.",
+     "type": "symbol",
+     "source_quote": "Vitamin B₂, scientifically termed Riboflavin, is a vital water-soluble micronutrient",
+     "source_card_id": "wc-chem12-b-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-100.f2",
+     "text": "Source: milk and eggwhite",
+     "peek": "Most potent natural reservoirs for Riboflavin include dairy products like milk and animal proteins",
+     "level": 25,
+     "level_reason": "Dietary source identification.",
+     "type": "value",
+     "source_quote": "Most potent natural reservoirs for Riboflavin include dairy products like milk and animal proteins",
+     "source_card_id": "wc-chem12-b-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-100.f3",
+     "text": "Source: liver and kidney",
+     "peek": "Organ meats, particularly liver and kidney, provide exceptionally high concentrations",
+     "level": 30,
+     "level_reason": "Specific high-concentration sources.",
+     "type": "value",
+     "source_quote": "Organ meats, particularly liver and kidney, provide exceptionally high concentrations",
+     "source_card_id": "wc-chem12-b-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "b-vitamins",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-100"
+   ],
+   "source_quotes": [
+    "Vitamin B₂, scientifically termed Riboflavin, is a vital water-soluble micronutrient",
+    "Most potent natural reservoirs for Riboflavin include dairy products like milk and animal proteins",
+    "Organ meats, particularly liver and kidney, provide exceptionally high concentrations"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Also known as Riboflavin, essential for metabolic health."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-102",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vitamin D",
+    "level": 20,
+    "why": "Regulates calcium balance for healthy bones."
+   },
+   "level": 20,
+   "level_reason": "Commonly asked vitamin with dual deficiency names.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-102.f1",
+     "text": "Solubility: fat-soluble",
+     "peek": "Vitamin D belongs to the fat-soluble category, meaning it is stored in the liver",
+     "level": 15,
+     "level_reason": "Basic chemical classification.",
+     "type": "condition",
+     "source_quote": "Vitamin D belongs to the fat-soluble category, meaning it is stored in the liver",
+     "source_card_id": "wc-chem12-b-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Accurately states its solubility class."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-102.f2",
+     "text": "Deficiency: Rickets",
+     "peek": "Deficiency leads to Rickets in children, characterized by bone deformities",
+     "level": 20,
+     "level_reason": "Primary deficiency disease for children.",
+     "type": "consequence",
+     "source_quote": "Deficiency leads to Rickets in children, characterized by bone deformities",
+     "source_card_id": "wc-chem12-b-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core deficiency disease correctly linked."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-102.f3",
+     "text": "Sources: Fish, egg, sunlight",
+     "peek": "Dietary sources include fish liver oils and egg yolks... synthesis triggered by sunlight",
+     "level": 25,
+     "level_reason": "Mixed endogenous and exogenous sources.",
+     "type": "value",
+     "source_quote": "Dietary sources include fish liver oils and egg yolks.",
+     "source_card_id": "wc-chem12-b-v3-102",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Primary sources correctly listed."
+     }
+    }
+   ],
+   "lookalike_key": "vitamins-deficiency",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-102"
+   ],
+   "source_quotes": [
+    "Vitamin D belongs to the fat-soluble category, meaning it is stored in the liver",
+    "Deficiency leads to Rickets in children, characterized by bone deformities",
+    "Dietary sources include fish liver oils and egg yolks."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Regulates calcium balance for healthy bones."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-103",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vitamin E",
+    "level": 30,
+    "why": "Acts as an antioxidant to protect cell membranes."
+   },
+   "level": 30,
+   "level_reason": "Focus on membrane stability and RBC health.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-103.f1",
+     "text": "Name: Tocopherol",
+     "peek": "Vitamin E (Tocopherol) deficiency causes muscle weakness",
+     "level": 15,
+     "level_reason": "Scientific name identification.",
+     "type": "symbol",
+     "source_quote": "Vitamin E (Tocopherol) deficiency causes muscle weakness",
+     "source_card_id": "wc-chem12-b-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Chemical name correctly identified."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-103.f2",
+     "text": "Deficiency: fragile RBCs",
+     "peek": "lipid bilayer of RBC membranes becomes fragile, leading to increased hemolysis",
+     "level": 45,
+     "level_reason": "Physiological consequence of deficiency.",
+     "type": "consequence",
+     "source_quote": "lipid bilayer of RBC membranes becomes fragile, leading to increased hemolysis",
+     "source_card_id": "wc-chem12-b-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key cellular deficiency symptom stated."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-103.f3",
+     "text": "Causes: muscular weakness",
+     "peek": "its lack results in muscular dystrophy-like weakness and oxidative stress",
+     "level": 35,
+     "level_reason": "Muscular impact of deficiency.",
+     "type": "consequence",
+     "source_quote": "its lack results in muscular dystrophy-like weakness and oxidative stress",
+     "source_card_id": "wc-chem12-b-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Macroscopic deficiency symptom correctly stated."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-103.f4",
+     "text": "Source: vegetable oils",
+     "peek": "Common sources include vegetable oils like sunflower or wheat germ oil",
+     "level": 20,
+     "level_reason": "Primary dietary source.",
+     "type": "value",
+     "source_quote": "Common sources include vegetable oils like sunflower or wheat germ oil.",
+     "source_card_id": "wc-chem12-b-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Primary natural sources correctly listed."
+     }
+    }
+   ],
+   "lookalike_key": "vitamins-deficiency",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-103"
+   ],
+   "source_quotes": [
+    "Vitamin E (Tocopherol) deficiency causes muscle weakness",
+    "lipid bilayer of RBC membranes becomes fragile, leading to increased hemolysis",
+    "its lack results in muscular dystrophy-like weakness and oxidative stress",
+    "Common sources include vegetable oils like sunflower or wheat germ oil."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Acts as an antioxidant to protect cell membranes."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-104",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Chromo­somes",
+    "level": 15,
+    "why": "Physical carriers of genetic information in the cell."
+   },
+   "level": 15,
+   "level_reason": "Foundation of molecular genetics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-104.f1",
+     "text": "Site: cell nucleus",
+     "peek": "Within the nucleus, distinct particles called chromosomes act as the physical carriers",
+     "level": 10,
+     "level_reason": "Fundamental cellular location.",
+     "type": "site",
+     "source_quote": "Within the nucleus, distinct particles called chromosomes act as the physical carriers",
+     "source_card_id": "wc-chem12-b-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Cellular location correctly identified."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-104.f2",
+     "text": "Role: transmit traits",
+     "peek": "Chromosomes are specific nucleoprotein structures... that transmit genetic traits",
+     "level": 15,
+     "level_reason": "Biological function of heredity.",
+     "type": "consequence",
+     "source_quote": "transmit genetic traits from one generation to the next.",
+     "source_card_id": "wc-chem12-b-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Primary biological function correctly stated."
+     }
+    }
+   ],
+   "lookalike_key": "genetics-basis",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-104"
+   ],
+   "source_quotes": [
+    "Within the nucleus, distinct particles called chromosomes act as the physical carriers",
+    "transmit genetic traits from one generation to the next."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Physical carriers of genetic information in the cell."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-109",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Vitamins",
+    "level": 10,
+    "why": "Organic micronutrients essential for health."
+   },
+   "level": 10,
+   "level_reason": "General introductory concept for vitamins.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-109.f1",
+     "text": "Letters: A, B, C, D, E, K",
+     "peek": "assigned letters of the alphabet... (A, B, C, etc.) serves as a standard classification",
+     "level": 5,
+     "level_reason": "Alphabetical naming system.",
+     "type": "symbol",
+     "source_quote": "assigned letters of the alphabet. This nomenclature (A, B, C, etc.) serves as a standard",
+     "source_card_id": "wc-chem12-b-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the standard alphabetical naming convention."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-109.f2",
+     "text": "Body: cannot synthesize",
+     "peek": "cannot be synthesized by the human body in sufficient quantities",
+     "level": 25,
+     "level_reason": "Explains why they are dietary requirements.",
+     "type": "condition",
+     "source_quote": "cannot be synthesized by the human body in sufficient quantities.",
+     "source_card_id": "wc-chem12-b-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines a core characteristic of vitamins."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-109"
+   ],
+   "source_quotes": [
+    "assigned letters of the alphabet. This nomenclature (A, B, C, etc.) serves as a standard",
+    "cannot be synthesized by the human body in sufficient quantities."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Organic micronutrients essential for health."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-110",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vitamin B complex",
+    "level": 30,
+    "why": "A group of distinct vitamins that coexist and work together."
+   },
+   "level": 30,
+   "level_reason": "Detailed subgrouping of the B complex.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-110.f1",
+     "text": "B₁: Thiamine",
+     "peek": "Common sub-groups include Thiamine (B₁)",
+     "level": 20,
+     "level_reason": "Naming B-subgroups.",
+     "type": "symbol",
+     "source_quote": "Common sub-groups include Thiamine (B₁)",
+     "source_card_id": "wc-chem12-b-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies a member of the complex."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-110.f2",
+     "text": "B₁₂: Cyanoco­balamin",
+     "peek": "Common sub-groups include... Cyanocobalamin (B₁₂)",
+     "level": 30,
+     "level_reason": "Naming B-subgroups.",
+     "type": "symbol",
+     "source_quote": "and Cyanocobalamin (B₁₂). Each sub-group has a specific biochemical role",
+     "source_card_id": "wc-chem12-b-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies a member of the complex."
+     }
+    }
+   ],
+   "lookalike_key": "b-vitamins",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-110"
+   ],
+   "source_quotes": [
+    "Common sub-groups include Thiamine (B₁)",
+    "and Cyanocobalamin (B₁₂). Each sub-group has a specific biochemical role"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A group of distinct vitamins that coexist and work together."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-116",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Neutral amino acid",
+    "level": 25,
+    "why": "Describes amino acids where acidic and basic groups are balanced."
+   },
+   "level": 25,
+   "level_reason": "Core classification of amino acids for JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-116.f1",
+     "text": "Ratio: 1 -NH₂ to 1 -COOH",
+     "peek": "Neutral amino acids contain an equal number of amino and carboxyl groups.",
+     "level": 15,
+     "level_reason": "Fundamental definition based on group count.",
+     "type": "condition",
+     "source_quote": "Neutral amino acids contain an equal number of -NH₂ and -COOH groups",
+     "source_card_id": "wc-chem12-b-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the structural condition for neutral amino acids."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-116.f2",
+     "text": "Glycine: simplest example",
+     "peek": "Glycine, the simplest amino acid, is the standard example of a neutral amino acid.",
+     "level": 10,
+     "level_reason": "Standard example used in NCERT.",
+     "type": "example",
+     "source_quote": "Glycine, the simplest amino acid, is the standard example.",
+     "source_card_id": "wc-chem12-b-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the classic example of this category."
+     }
+    }
+   ],
+   "lookalike_key": "aa-class",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-116"
+   ],
+   "source_quotes": [
+    "Neutral amino acids contain an equal number of -NH₂ and -COOH groups",
+    "Glycine, the simplest amino acid, is the standard example."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes amino acids where acidic and basic groups are balanced."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-120",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Thiamine",
+    "level": 20,
+    "why": "Water-soluble Vitamin B₁ essential for metabolism."
+   },
+   "level": 20,
+   "level_reason": "Standard vitamin property and source.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-120.f1",
+     "text": "Source: yeast, milk, cereals",
+     "peek": "Primary natural sources include yeast, milk, cereals, and green vegetables.",
+     "level": 15,
+     "level_reason": "Basic dietary source recall.",
+     "type": "example",
+     "source_quote": "found in biological essentials like yeast, milk, cereals, and green vegetables.",
+     "source_card_id": "wc-chem12-b-v3-120",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Dietary sources correctly listed."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-120.f2",
+     "text": "Property: water-sol­uble",
+     "peek": "Vitamin B1, also called Thiamine, is a water-soluble vitamin.",
+     "level": 20,
+     "level_reason": "Important classification for solubility.",
+     "type": "condition",
+     "source_quote": "Vitamin B1, also called Thiamine, is a water-soluble vitamin",
+     "source_card_id": "wc-chem12-b-v3-120",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Solubility class correctly stated."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-120.f3",
+     "text": "Heat/alkali: B₁ destroyed",
+     "peek": "B1 is stable in acidic conditions but can be destroyed by heat and alkaline environments.",
+     "level": 50,
+     "level_reason": "Specific chemical stability fact often tested in detailed exams.",
+     "type": "condition",
+     "source_quote": "can be destroyed by heat and alkaline environments during cooking.",
+     "source_card_id": "wc-chem12-b-v3-120",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Chemical stability correctly described."
+     }
+    }
+   ],
+   "lookalike_key": "vit-b-complex",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-120"
+   ],
+   "source_quotes": [
+    "found in biological essentials like yeast, milk, cereals, and green vegetables.",
+    "Vitamin B1, also called Thiamine, is a water-soluble vitamin",
+    "can be destroyed by heat and alkaline environments during cooking."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Water-soluble Vitamin B₁ essential for metabolism."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-122",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Pyridoxine",
+    "level": 40,
+    "why": "Vitamin B₆, critical for preventing neurological excitement."
+   },
+   "level": 40,
+   "level_reason": "Specific vitamin deficiency and biochemical role.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-122.f1",
+     "text": "Deficiency: convulsions",
+     "peek": "The deficiency of Vitamin B6, also known as Pyridoxine, is linked to convulsions.",
+     "level": 30,
+     "level_reason": "Primary clinical symptom used to identify B6 in questions.",
+     "type": "consequence",
+     "source_quote": "deficiency of Vitamin B6, also known as Pyridoxine, is clinically linked to the occurrence of convulsions.",
+     "source_card_id": "wc-chem12-b-v3-122",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core deficiency symptom correctly stated."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-122.f2",
+     "text": "Cofactor: transa­mination",
+     "peek": "Vitamin B6 is a cofactor for enzymes involved in amino acid transamination.",
+     "level": 60,
+     "level_reason": "Higher-level metabolic role.",
+     "type": "other",
+     "source_quote": "vital cofactor for enzymes involved in amino acid metabolism, particularly transamination",
+     "source_card_id": "wc-chem12-b-v3-122",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Biochemical role correctly identified."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-122.f3",
+     "text": "Role: GABA synthesis",
+     "peek": "B6 deficiency impairs the synthesis of neurotransmitters like GABA.",
+     "level": 70,
+     "level_reason": "Specific biochemical mechanism for the symptom.",
+     "type": "cause",
+     "source_quote": "deficiency in B6 impairs the synthesis of neurotransmitters like GABA",
+     "source_card_id": "wc-chem12-b-v3-122",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specific neurotransmitter role correctly stated."
+     }
+    }
+   ],
+   "lookalike_key": "vit-b-complex",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-122"
+   ],
+   "source_quotes": [
+    "deficiency of Vitamin B6, also known as Pyridoxine, is clinically linked to the occurrence of convulsions.",
+    "vital cofactor for enzymes involved in amino acid metabolism, particularly transamination",
+    "deficiency in B6 impairs the synthesis of neurotransmitters like GABA"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Vitamin B₆, critical for preventing neurological excitement."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-123",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Cyanoco­balamin",
+    "level": 30,
+    "why": "Vitamin B₁₂, unique for its cobalt center and animal-only sources."
+   },
+   "level": 30,
+   "level_reason": "Focus on the unique metal content and dietary constraints.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-123.f1",
+     "text": "Metal center: Cobalt ion",
+     "peek": "Vitamin B12 contains a coordination complex with a cobalt ion at its center.",
+     "level": 25,
+     "level_reason": "High-yield JEE fact about vitamin composition.",
+     "type": "symbol",
+     "source_quote": "contains a coordination complex with a cobalt ion at its center.",
+     "source_card_id": "wc-chem12-b-v3-123",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key structural metal ion correctly identified."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-123.f2",
+     "text": "Sources: ani­mal-based foods",
+     "peek": "Dietary sources of B12 are strictly limited to animal-based foods: meat, fish, eggs.",
+     "level": 20,
+     "level_reason": "Important dietary distinction for vegetarians.",
+     "type": "example",
+     "source_quote": "dietary sources are strictly limited to animal-based foods: meat, fish, and eggs",
+     "source_card_id": "wc-chem12-b-v3-123",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Dietary restriction correctly stated."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-123.f3",
+     "text": "Curd: bacteria synthesize B₁₂",
+     "peek": "Curd is a source because the bacteria involved in fermentation synthesize B12.",
+     "level": 45,
+     "level_reason": "Nuanced exception to the 'animal-only' rule via fermentation.",
+     "type": "cause",
+     "source_quote": "curd (yogurt) is a significant source because the bacteria involved in fermentation synthesize B12.",
+     "source_card_id": "wc-chem12-b-v3-123",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a unique dietary source."
+     }
+    }
+   ],
+   "lookalike_key": "vit-b-complex",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-123"
+   ],
+   "source_quotes": [
+    "contains a coordination complex with a cobalt ion at its center.",
+    "dietary sources are strictly limited to animal-based foods: meat, fish, and eggs",
+    "curd (yogurt) is a significant source because the bacteria involved in fermentation synthesize B12."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Vitamin B₁₂, unique for its cobalt center and animal-only sources."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-125",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Vitamin E",
+    "level": 25,
+    "why": "A group of fat-soluble tocopherols acting as biological antioxidants."
+   },
+   "level": 25,
+   "level_reason": "Standard vitamin properties in NCERT/JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-125.f1",
+     "text": "Role: biological antioxidant",
+     "peek": "Its most vital role is as a biological antioxidant, protecting cell membranes.",
+     "level": 35,
+     "level_reason": "Defines the chemical function in the body.",
+     "type": "consequence",
+     "source_quote": "most vital role is as a biological antioxidant, protecting cell membranes from oxidative damage",
+     "source_card_id": "wc-chem12-b-v3-125",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Primary biochemical role correctly stated."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-125.f2",
+     "text": "Deficiency: RBC fragility",
+     "peek": "Deficiency leads to increased fragility of Red Blood Cells.",
+     "level": 40,
+     "level_reason": "Clinical consequence of deficiency.",
+     "type": "consequence",
+     "source_quote": "deficiency leads to increased fragility of RBCs and muscular weakness.",
+     "source_card_id": "wc-chem12-b-v3-125",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core deficiency symptom correctly identified."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-b-v3-102",
+      "correction": "RBC fragility is a sign of Vitamin E deficiency, whereas Vitamin D affects bone mineralization."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-125"
+   ],
+   "source_quotes": [
+    "most vital role is as a biological antioxidant, protecting cell membranes from oxidative damage",
+    "deficiency leads to increased fragility of RBCs and muscular weakness."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A group of fat-soluble tocopherols acting as biological antioxidants."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-127",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Lysine",
+    "level": 35,
+    "why": "An essential basic amino acid with a primary amine side chain."
+   },
+   "level": 35,
+   "level_reason": "Specific amino acid structure and properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-127.f1",
+     "text": "Side chain: -(CH₂)₄NH₂",
+     "peek": "Side chain is a linear four-carbon chain terminating in a primary amino group.",
+     "level": 45,
+     "level_reason": "Specific structural identification.",
+     "type": "other",
+     "source_quote": "side chain is a linear four-carbon chain terminating in a primary amino group (-NH₂).",
+     "source_card_id": "wc-chem12-b-v3-127",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly gives the side chain structure."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-127.f2",
+     "text": "Type: basic amino acid",
+     "peek": "Because it has two amino groups and one carboxyl, it is a basic amino acid.",
+     "level": 20,
+     "level_reason": "Basic chemical classification.",
+     "type": "other",
+     "source_quote": "two amino groups (one alpha and one epsilon) and only one carboxyl group, it is categorized as a basic",
+     "source_card_id": "wc-chem12-b-v3-127",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly classifies it based on pH property."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-127.f3",
+     "text": "Essential: must consume",
+     "peek": "Lysine is one of the ten essential amino acids that humans must consume.",
+     "level": 15,
+     "level_reason": "Nutritional importance.",
+     "type": "condition",
+     "source_quote": "one of the ten essential amino acids that humans must consume.",
+     "source_card_id": "wc-chem12-b-v3-127",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly notes it is an essential amino acid."
+     }
+    }
+   ],
+   "lookalike_key": "aa-class",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-127"
+   ],
+   "source_quotes": [
+    "side chain is a linear four-carbon chain terminating in a primary amino group (-NH₂).",
+    "two amino groups (one alpha and one epsilon) and only one carboxyl group, it is categorized as a basic",
+    "one of the ten essential amino acids that humans must consume."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An essential basic amino acid with a primary amine side chain."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-130",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Serine",
+    "level": 35,
+    "why": "A polar neutral amino acid with a hydroxymethyl side chain."
+   },
+   "level": 35,
+   "level_reason": "Focus on the polar but neutral side chain of Serine.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-130.f1",
+     "text": "Side chain: -CH₂OH",
+     "peek": "Its side chain consists of a single hydroxymethyl group (-CH₂OH).",
+     "level": 35,
+     "level_reason": "Identifies the polar functional group.",
+     "type": "other",
+     "source_quote": "side chain consists of a single hydroxymethyl group (-CH₂OH).",
+     "source_card_id": "wc-chem12-b-v3-130",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the side chain."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-130.f2",
+     "text": "Type: neutral amino acid",
+     "peek": "Serine is classified as a neutral amino acid with one amino and one carboxyl group.",
+     "level": 20,
+     "level_reason": "Chemical classification based on group count.",
+     "type": "other",
+     "source_quote": "classified as a neutral amino acid because it contains one amino and one carboxyl group.",
+     "source_card_id": "wc-chem12-b-v3-130",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly classifies it as a neutral amino acid."
+     }
+    }
+   ],
+   "lookalike_key": "aa-class",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-130"
+   ],
+   "source_quotes": [
+    "side chain consists of a single hydroxymethyl group (-CH₂OH).",
+    "classified as a neutral amino acid because it contains one amino and one carboxyl group."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A polar neutral amino acid with a hydroxymethyl side chain."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-131",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Cysteine",
+    "level": 30,
+    "why": "Crucial for forming disulfide bridges that stabilize protein structures."
+   },
+   "level": 30,
+   "level_reason": "Core biochemistry topic focusing on specific amino acid side chains.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-131.f1",
+     "text": "Side chain: -CH₂SH",
+     "peek": "Its unique feature is the thiol (sulfhydryl) group, -SH, in its side chain (-CH₂SH)",
+     "level": 15,
+     "level_reason": "Basic structural identification of an amino acid.",
+     "type": "symbol",
+     "source_quote": "Its unique feature is the thiol (sulfhydryl) group, -SH, in its side chain (-CH₂SH).",
+     "source_card_id": "wc-chem12-b-v3-131",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-131.f2",
+     "text": "Forms disulfide bond",
+     "peek": "Thiol group can undergo oxidation to form a disulfide bond (-S-S-) with another cysteine",
+     "level": 40,
+     "level_reason": "Specific reactivity essential for protein folding.",
+     "type": "consequence",
+     "source_quote": "This group is highly reactive and can undergo oxidation to form a disulfide bond (-S-S-) with another cysteine residue.",
+     "source_card_id": "wc-chem12-b-v3-131",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-131.f3",
+     "text": "Cys + Cys → Cystine + 2 H",
+     "peek": "Two cysteine molecules can oxidize to form one cystine molecule by removing 2 atoms of Hydrogen",
+     "level": 55,
+     "level_reason": "Stoichiometry of the oxidation process.",
+     "type": "product",
+     "source_quote": "Two cysteine molecules (M = 121 g/mol each) can oxidize to form one cystine molecule. In this process, 2 atoms of Hydrogen are removed.",
+     "source_card_id": "wc-chem12-b-v3-131",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-131"
+   ],
+   "source_quotes": [
+    "Its unique feature is the thiol (sulfhydryl) group, -SH, in its side chain (-CH₂SH).",
+    "This group is highly reactive and can undergo oxidation to form a disulfide bond (-S-S-) with another cysteine residue.",
+    "Two cysteine molecules (M = 121 g/mol each) can oxidize to form one cystine molecule. In this process, 2 atoms of Hydrogen are removed."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Crucial for forming disulfide bridges that stabilize protein structures."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-132",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Phenyl­alanine",
+    "level": 25,
+    "why": "An essential aromatic amino acid vital for protein synthesis and tyrosine production."
+   },
+   "level": 25,
+   "level_reason": "Introductory aromatic amino acid properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-132.f1",
+     "text": "Side chain: -CH₂-C₆H₅",
+     "peek": "Its side chain is a phenyl group attached to a methylene group (-CH₂-C₆H₅)",
+     "level": 15,
+     "level_reason": "Basic structural formula.",
+     "type": "symbol",
+     "source_quote": "Its side chain is a phenyl group attached to a methylene group (-CH₂-C₆H₅), making it highly hydrophobic and aromatic.",
+     "source_card_id": "wc-chem12-b-v3-132",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-132.f2",
+     "text": "Is an essential amino acid",
+     "peek": "Phenylalanine is an essential amino acid that must be obtained via diet",
+     "level": 10,
+     "level_reason": "Biological classification.",
+     "type": "condition",
+     "source_quote": "Phenylalanine is an essential amino acid that must be obtained via diet.",
+     "source_card_id": "wc-chem12-b-v3-132",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-132"
+   ],
+   "source_quotes": [
+    "Its side chain is a phenyl group attached to a methylene group (-CH₂-C₆H₅), making it highly hydrophobic and aromatic.",
+    "Phenylalanine is an essential amino acid that must be obtained via diet."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An essential aromatic amino acid vital for protein synthesis and tyrosine production."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-133",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Tyrosine",
+    "level": 35,
+    "why": "A phenolic amino acid that serves as a precursor for signaling molecules."
+   },
+   "level": 35,
+   "level_reason": "Detailed study of phenolic amino acid properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-133.f1",
+     "text": "Side: -CH₂-C₆H₄(OH)",
+     "peek": "Side chain is a phenol group attached to a methylene group: -CH₂-C₆H₄(OH)",
+     "level": 15,
+     "level_reason": "Chemical structure identification.",
+     "type": "symbol",
+     "source_quote": "Its side chain is a phenol group attached to a methylene group: -CH₂-C₆H₄(OH).",
+     "source_card_id": "wc-chem12-b-v3-133",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-133.f2",
+     "text": "Is more polar than Phe",
+     "peek": "Presence of the para-hydroxyl group makes it more polar than phenylalanine",
+     "level": 35,
+     "level_reason": "Effect of functional groups on polarity.",
+     "type": "condition",
+     "source_quote": "The presence of the para-hydroxyl group makes it more polar than phenylalanine and allows it to participate in hydrogen bonding.",
+     "source_card_id": "wc-chem12-b-v3-133",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-133"
+   ],
+   "source_quotes": [
+    "Its side chain is a phenol group attached to a methylene group: -CH₂-C₆H₄(OH).",
+    "The presence of the para-hydroxyl group makes it more polar than phenylalanine and allows it to participate in hydrogen bonding."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A phenolic amino acid that serves as a precursor for signaling molecules."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-137",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Zwitterion",
+    "level": 20,
+    "why": "Explains why amino acids behave as salts rather than simple organic molecules."
+   },
+   "level": 20,
+   "level_reason": "Fundamental concept in amino acid chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-137.f1",
+     "text": "Is a dipolar ion",
+     "peek": "Internal acid-base reaction forms a dipolar ion known as a Zwitterion",
+     "level": 10,
+     "level_reason": "Basic definition.",
+     "type": "other",
+     "source_quote": "This forms a dipolar ion known as a Zwitterion.",
+     "source_card_id": "wc-chem12-b-v3-137",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-137.f2",
+     "text": "Gives high melting points",
+     "peek": "Electrostatic attractions between these ions give amino acids properties typical of salts: high melting points",
+     "level": 20,
+     "level_reason": "Consequence of ionic behavior.",
+     "type": "consequence",
+     "source_quote": "The resulting strong electrostatic attractions between these ions give amino acids properties typical of salts: high melting points and solubility in water",
+     "source_card_id": "wc-chem12-b-v3-137",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-137.f3",
+     "text": "Shows amphoteric behavior",
+     "peek": "Zwitterions show amphoteric behavior, reacting with both acids and bases",
+     "level": 35,
+     "level_reason": "Key chemical property of dipolar ions.",
+     "type": "consequence",
+     "source_quote": "They show amphoteric behavior, reacting with both acids and bases.",
+     "source_card_id": "wc-chem12-b-v3-137",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-137"
+   ],
+   "source_quotes": [
+    "This forms a dipolar ion known as a Zwitterion.",
+    "The resulting strong electrostatic attractions between these ions give amino acids properties typical of salts: high melting points and solubility in water",
+    "They show amphoteric behavior, reacting with both acids and bases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why amino acids behave as salts rather than simple organic molecules."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-138",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Peptide linkage",
+    "level": 15,
+    "why": "The covalent bond that links amino acids to form the backbone of proteins."
+   },
+   "level": 15,
+   "level_reason": "Core building block of protein chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-138.f1",
+     "text": "Loses one H₂O molecule",
+     "peek": "Condensation reaction results in the loss of one water molecule",
+     "level": 15,
+     "level_reason": "Mechanism of formation.",
+     "type": "product",
+     "source_quote": "This condensation reaction results in the loss of one water molecule.",
+     "source_card_id": "wc-chem12-b-v3-138",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-138.f2",
+     "text": "Bonds are planar",
+     "peek": "Peptide bonds are planar and provide structural stability to the protein chain",
+     "level": 50,
+     "level_reason": "Structural insight into bond geometry.",
+     "type": "condition",
+     "source_quote": "Peptide bonds are planar and provide structural stability to the protein chain.",
+     "source_card_id": "wc-chem12-b-v3-138",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-138.f3",
+     "text": "Is chemically an amide bond",
+     "peek": "Peptide linkage is chemically an amide bond",
+     "level": 10,
+     "level_reason": "Classification of functional group.",
+     "type": "other",
+     "source_quote": "join via a peptide linkage (-CO-NH-), which is chemically an amide bond.",
+     "source_card_id": "wc-chem12-b-v3-138",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-138"
+   ],
+   "source_quotes": [
+    "This condensation reaction results in the loss of one water molecule.",
+    "Peptide bonds are planar and provide structural stability to the protein chain.",
+    "join via a peptide linkage (-CO-NH-), which is chemically an amide bond."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The covalent bond that links amino acids to form the backbone of proteins."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-139",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Tripeptides",
+    "level": 25,
+    "why": "Small protein sequences formed by three amino acid residues."
+   },
+   "level": 25,
+   "level_reason": "Sequence-level understanding of peptides.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-139.f1",
+     "text": "Has two peptide bonds",
+     "peek": "A tripeptide has only two -CO-NH- linkages despite the name 'tri-'",
+     "level": 30,
+     "level_reason": "Common trap for students.",
+     "type": "value",
+     "source_quote": "Despite the name 'tri-', it only contains two -CO-NH- linkages.",
+     "source_card_id": "wc-chem12-b-v3-139",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-139.f2",
+     "text": "Bonds = (Amino acids) − 1",
+     "peek": "Number of peptide bonds = (Number of amino acids) - 1",
+     "level": 20,
+     "level_reason": "Numerical relationship in polymers.",
+     "type": "other",
+     "source_quote": "Number of peptide bonds = (Number of amino acids) - 1. For a tripeptide, 3 - 1 = 2 bonds.",
+     "source_card_id": "wc-chem12-b-v3-139",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-139.f3",
+     "text": "Releases 2 H₂O",
+     "peek": "Formation of a tripeptide from 3 amino acids releases 2 moles of water",
+     "level": 40,
+     "level_reason": "Stoichiometry of peptide formation.",
+     "type": "product",
+     "source_quote": "3 Gly -> Tripeptide + 2 H₂O. If starting with 225 g of Glycine (3 moles), we produce 1 mole of tripeptide and 2 moles of water",
+     "source_card_id": "wc-chem12-b-v3-139",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-b-v3-138",
+      "correction": "A tripeptide has two peptide linkages, thus releasing 2 water molecules during formation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-139"
+   ],
+   "source_quotes": [
+    "Despite the name 'tri-', it only contains two -CO-NH- linkages.",
+    "Number of peptide bonds = (Number of amino acids) - 1. For a tripeptide, 3 - 1 = 2 bonds.",
+    "3 Gly -> Tripeptide + 2 H₂O. If starting with 225 g of Glycine (3 moles), we produce 1 mole of tripeptide and 2 moles of water"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Small protein sequences formed by three amino acid residues."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-153",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Fructose",
+    "level": 25,
+    "why": "The sweetest natural sugar, an important ketohexose isomer of glucose."
+   },
+   "level": 25,
+   "level_reason": "Core monosaccharide properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-153.f1",
+     "text": "Formula: C₆H₁₂O₆",
+     "peek": "Shares the molecular formula C₆H₁₂O₆ with glucose",
+     "level": 10,
+     "level_reason": "Basic molecular formula.",
+     "type": "symbol",
+     "source_quote": "It shares the molecular formula C₆H₁₂O₆ with glucose, making them functional isomers.",
+     "source_card_id": "wc-chem12-b-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-153.f2",
+     "text": "Is a Ketohexose",
+     "peek": "Fructose contains a ketonic carbonyl group located at carbon number 2",
+     "level": 20,
+     "level_reason": "Classification by functional group.",
+     "type": "other",
+     "source_quote": "fructose is a ketohexose, meaning it contains a ketonic carbonyl group located at carbon number 2.",
+     "source_card_id": "wc-chem12-b-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-153.f3",
+     "text": "Is strongly levorotatory",
+     "peek": "Belongs to the D-series but is strongly levorotatory, hence D(-)-fructose",
+     "level": 40,
+     "level_reason": "Important optical property related to its name.",
+     "type": "condition",
+     "source_quote": "It belongs to the D-series but is strongly levorotatory, hence the name D(-)-fructose.",
+     "source_card_id": "wc-chem12-b-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-153.f4",
+     "text": "Forms a furanose ring",
+     "peek": "In the solid state and in solution, it primarily exists as a five-membered cyclic furanose ring",
+     "level": 50,
+     "level_reason": "Cyclic structure identification.",
+     "type": "other",
+     "source_quote": "In the solid state and in solution, it primarily exists as a five-membered cyclic furanose ring.",
+     "source_card_id": "wc-chem12-b-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-153"
+   ],
+   "source_quotes": [
+    "It shares the molecular formula C₆H₁₂O₆ with glucose, making them functional isomers.",
+    "fructose is a ketohexose, meaning it contains a ketonic carbonyl group located at carbon number 2.",
+    "It belongs to the D-series but is strongly levorotatory, hence the name D(-)-fructose.",
+    "In the solid state and in solution, it primarily exists as a five-membered cyclic furanose ring."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The sweetest natural sugar, an important ketohexose isomer of glucose."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-160",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Glutamine",
+    "level": 35,
+    "why": "A polar neutral amino acid critical for nitrogen transport."
+   },
+   "level": 35,
+   "level_reason": "Study of amide-functionalized amino acids.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-160.f1",
+     "text": "R = -CH₂−CH₂−CONH₂",
+     "peek": "Its side chain consists of a two-carbon aliphatic chain ending in a primary amide functional group",
+     "level": 20,
+     "level_reason": "Structural formula of the side chain.",
+     "type": "symbol",
+     "source_quote": "Its side chain consists of a two-carbon aliphatic chain ending in a primary amide functional group.",
+     "source_card_id": "wc-chem12-b-v3-160",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-160.f2",
+     "text": "Provides H-bonding sites",
+     "peek": "In proteins, it provides sites for hydrogen bonding due to the amide",
+     "level": 35,
+     "level_reason": "Structural role in proteins.",
+     "type": "consequence",
+     "source_quote": "it provides sites for hydrogen bonding due to the carbonyl and amine components of the amide.",
+     "source_card_id": "wc-chem12-b-v3-160",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-160"
+   ],
+   "source_quotes": [
+    "Its side chain consists of a two-carbon aliphatic chain ending in a primary amide functional group.",
+    "it provides sites for hydrogen bonding due to the carbonyl and amine components of the amide."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A polar neutral amino acid critical for nitrogen transport."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-164",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "D-glucose config­uration",
+    "level": 30,
+    "why": "Emil Fischer determined the relative spatial arrangement of hydroxyl groups on the six-carbon chain of glucose."
+   },
+   "level": 30,
+   "level_reason": "Fundamental carbohydrate structure for Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-164.f1",
+     "text": "C₂ to C₅: Right-Left-Right-R",
+     "peek": "In D-glucose, the -OH sequence from C2 to C5 is Right-Left-Right-Right (RLRR)",
+     "level": 25,
+     "level_reason": "Basics of stereochemistry in biomolecules.",
+     "type": "condition",
+     "source_quote": "For D-glucose, remember the 'OH' sequence from C2 to C5: Right-Left-Right-Right (RLRR).",
+     "source_card_id": "wc-chem12-b-v3-164",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-164.f2",
+     "text": "C₃ OH: opposite C₂, C₄, C₅",
+     "peek": "In glucose, the C3 hydroxyl is always on the opposite side of C2, C4, and C5",
+     "level": 75,
+     "level_reason": "Common trap for students in 3D visualization.",
+     "type": "consequence",
+     "source_quote": "in glucose, the C3 hydroxyl is always on the opposite side of C2, C4, and C5.",
+     "source_card_id": "wc-chem12-b-v3-164",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-164"
+   ],
+   "source_quotes": [
+    "For D-glucose, remember the 'OH' sequence from C2 to C5: Right-Left-Right-Right (RLRR).",
+    "in glucose, the C3 hydroxyl is always on the opposite side of C2, C4, and C5."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Emil Fischer determined the relative spatial arrangement of hydroxyl groups on the six-carbon chain of glucose."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-175",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Valine",
+    "level": 40,
+    "why": "Valine (Val, V) is an essential amino acid with a branched, three-carbon isopropyl group as its side chain."
+   },
+   "level": 40,
+   "level_reason": "Intermediate amino acid chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-175.f1",
+     "text": "R = (CH₃)₂CH isopropyl",
+     "peek": "Its characteristic side chain (R) is the isopropyl group, -(CH₃)₂CH",
+     "level": 35,
+     "level_reason": "Specific R-group structure.",
+     "type": "other",
+     "source_quote": "Its characteristic side chain (R) is the isopropyl group, -(CH₃)₂CH.",
+     "source_card_id": "wc-chem12-b-v3-175",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-175.f2",
+     "text": "Sickle-cell: Glu → Val",
+     "peek": "In sickle-cell anemia, a single mutation replaces glutamic acid with valine in hemoglobin",
+     "level": 70,
+     "level_reason": "Higher level clinical application.",
+     "type": "example",
+     "source_quote": "In sickle-cell anemia, a single mutation replaces glutamic acid with valine in hemoglobin",
+     "source_card_id": "wc-chem12-b-v3-175",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "aa-identity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-175"
+   ],
+   "source_quotes": [
+    "Its characteristic side chain (R) is the isopropyl group, -(CH₃)₂CH.",
+    "In sickle-cell anemia, a single mutation replaces glutamic acid with valine in hemoglobin"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Valine (Val, V) is an essential amino acid with a branched, three-carbon isopropyl group as its side chain."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-190",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Proteins",
+    "level": 20,
+    "why": "Understanding proteins as polymers of amino acids is central to biochemistry."
+   },
+   "level": 20,
+   "level_reason": "Basic definition and chemical nature of proteins.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-190.f1",
+     "text": "Polymers of α-amino acids",
+     "peek": "Proteins are chemically defined as polymers of alpha-amino acids.",
+     "level": 20,
+     "level_reason": "Defines the chemical identity of proteins.",
+     "type": "cause",
+     "source_quote": "they are chemically defined as polymers of alpha-amino acids",
+     "source_card_id": "wc-chem12-b-v3-190",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-190.f2",
+     "text": "Only α-isomers in proteins",
+     "peek": "Only the alpha-isomer of amino acids is found in proteins.",
+     "level": 40,
+     "level_reason": "Highlights the stereochemical specificity of proteins.",
+     "type": "condition",
+     "source_quote": "Only the alpha-isomer of amino acids is found in proteins",
+     "source_card_id": "wc-chem12-b-v3-190",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "aa-polymers",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-190"
+   ],
+   "source_quotes": [
+    "they are chemically defined as polymers of alpha-amino acids",
+    "Only the alpha-isomer of amino acids is found in proteins"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Understanding proteins as polymers of amino acids is central to biochemistry."
+  },
+  {
+   "set_id": "mf-wc-chem12-b-v3-191",
+   "chapter_id": "jee-chem-12-biomolecules",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "α-amino acid",
+    "level": 30,
+    "why": "α-amino acids are the specific building blocks of all protein structures."
+   },
+   "level": 30,
+   "level_reason": "Structural classification of amino acids based on functional group position.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-b-v3-191.f1",
+     "text": "NH₂ and COOH on same carbon",
+     "peek": "α-amino acids have -NH₂ and -COOH on the same carbon atom.",
+     "level": 30,
+     "level_reason": "Fundamental structural definition of α-amino acids.",
+     "type": "other",
+     "source_quote": "α-amino acids have -NH₂ and -COOH on the same carbon atom",
+     "source_card_id": "wc-chem12-b-v3-191",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-b-v3-191.f2",
+     "text": "GABA: a non-protein γ-acid",
+     "peek": "GABA is a classic example of a non-protein γ-amino acid.",
+     "level": 50,
+     "level_reason": "Example of a non-protein amino acid for contrast.",
+     "type": "example",
+     "source_quote": "GABA is a classic example of a non-protein γ-amino acid",
+     "source_card_id": "wc-chem12-b-v3-191",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "aa-polymers",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-b-v3-191"
+   ],
+   "source_quotes": [
+    "α-amino acids have -NH₂ and -COOH on the same carbon atom",
+    "GABA is a classic example of a non-protein γ-amino acid"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "α-amino acids are the specific building blocks of all protein structures."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem12-b-v3-008",
+   "title": "Glucose Straight Chain Proof: HI Reduction",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-chem12-b-v3-009",
+   "title": "Carbonyl Group Proof: Oxime and Cyanohydrin",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-chem12-b-v3-010",
+   "title": "Aldehyde group proof: Oxidation to Gluconic Acid",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-chem12-b-v3-011",
+   "title": "Five -OH groups proof: Formation of Pentaacetate",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-chem12-b-v3-012",
+   "title": "Primary alcohol proof: Oxidation to Saccharic Acid",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-chem12-b-v3-097",
+   "title": "The 1968 Nobel Prize in Medicine",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-b-v3-106",
+   "title": "James Dewey Watson: Pioneer of Molecular Biology",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-b-v3-108",
+   "title": "The 1962 Nobel Prize for DNA Structure",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-b-v3-152",
+   "title": "Crystallisation of Beta-Glucose (β-form)",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-b-v3-151"
+  },
+  {
+   "card": "wc-chem12-b-v3-167",
+   "title": "Solubility of Carbohydrates: Glucose and Sucrose",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-b-v3-185"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem12-b-v3-001",
+  "wc-chem12-b-v3-002",
+  "wc-chem12-b-v3-003",
+  "wc-chem12-b-v3-004",
+  "wc-chem12-b-v3-005",
+  "wc-chem12-b-v3-006",
+  "wc-chem12-b-v3-014",
+  "wc-chem12-b-v3-016",
+  "wc-chem12-b-v3-019",
+  "wc-chem12-b-v3-025",
+  "wc-chem12-b-v3-032",
+  "wc-chem12-b-v3-037",
+  "wc-chem12-b-v3-039",
+  "wc-chem12-b-v3-040",
+  "wc-chem12-b-v3-049",
+  "wc-chem12-b-v3-050",
+  "wc-chem12-b-v3-053",
+  "wc-chem12-b-v3-056",
+  "wc-chem12-b-v3-067",
+  "wc-chem12-b-v3-069",
+  "wc-chem12-b-v3-072",
+  "wc-chem12-b-v3-073",
+  "wc-chem12-b-v3-074",
+  "wc-chem12-b-v3-079",
+  "wc-chem12-b-v3-084",
+  "wc-chem12-b-v3-086",
+  "wc-chem12-b-v3-092",
+  "wc-chem12-b-v3-094",
+  "wc-chem12-b-v3-095",
+  "wc-chem12-b-v3-096",
+  "wc-chem12-b-v3-100",
+  "wc-chem12-b-v3-102",
+  "wc-chem12-b-v3-103",
+  "wc-chem12-b-v3-104",
+  "wc-chem12-b-v3-105",
+  "wc-chem12-b-v3-107",
+  "wc-chem12-b-v3-109",
+  "wc-chem12-b-v3-110",
+  "wc-chem12-b-v3-113",
+  "wc-chem12-b-v3-114",
+  "wc-chem12-b-v3-116",
+  "wc-chem12-b-v3-119",
+  "wc-chem12-b-v3-120",
+  "wc-chem12-b-v3-122",
+  "wc-chem12-b-v3-123",
+  "wc-chem12-b-v3-125",
+  "wc-chem12-b-v3-126",
+  "wc-chem12-b-v3-127",
+  "wc-chem12-b-v3-128",
+  "wc-chem12-b-v3-130",
+  "wc-chem12-b-v3-131",
+  "wc-chem12-b-v3-132",
+  "wc-chem12-b-v3-133",
+  "wc-chem12-b-v3-137",
+  "wc-chem12-b-v3-138",
+  "wc-chem12-b-v3-139",
+  "wc-chem12-b-v3-142",
+  "wc-chem12-b-v3-144",
+  "wc-chem12-b-v3-153",
+  "wc-chem12-b-v3-158",
+  "wc-chem12-b-v3-160",
+  "wc-chem12-b-v3-162",
+  "wc-chem12-b-v3-164",
+  "wc-chem12-b-v3-168",
+  "wc-chem12-b-v3-169",
+  "wc-chem12-b-v3-172",
+  "wc-chem12-b-v3-173",
+  "wc-chem12-b-v3-174",
+  "wc-chem12-b-v3-175",
+  "wc-chem12-b-v3-176",
+  "wc-chem12-b-v3-178",
+  "wc-chem12-b-v3-180",
+  "wc-chem12-b-v3-181",
+  "wc-chem12-b-v3-182",
+  "wc-chem12-b-v3-189",
+  "wc-chem12-b-v3-190",
+  "wc-chem12-b-v3-191"
+ ],
+ "import": {
+  "batch_id": "b-d69bcf125acb",
+  "at": "2026-12-21T23:50:02.145502+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 33,
+  "imported": 25,
+  "rejected": [
+   {
+    "set_id": "mf-wc-chem12-b-v3-102",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-059"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-b-v3-103",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-112"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-b-v3-109",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-054"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-b-v3-125",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-112"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-b-v3-133",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-171"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-b-v3-137",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-031"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-b-v3-138",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-035"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-b-v3-190",
+    "chapter_id": "jee-chem-12-biomolecules",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-b-v3-187"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-12-biomolecules",
+    "set_count": 122,
+    "content_ceiling": 80,
+    "content_hash": "sha256:93534be6a50de12a21933a4b5802dfcd2ce780d6482cf282c5e93c3700a24b46"
+   }
+  ],
+  "status": "ok"
+ }
+}

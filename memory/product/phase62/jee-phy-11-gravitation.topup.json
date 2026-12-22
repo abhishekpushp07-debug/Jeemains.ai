@@ -1,78 +1,129 @@
 {
  "plan": {
-  "s01": [
-   "Focal Distance Sum: For any point on the orbit, the distance sum from both foci is constant.",
-   "Semi-Major Axis Calculation: Distance a is half the sum of the planet's perihelion and aphelion distances.",
-   "Areal Velocity Equation: dA/dt = L / (2m) remains constant for any planet in a central force field.",
-   "Central Force Property: A force directed towards the Sun ensures zero torque, conserving planetary angular momentum.",
-   "Law of Areas Generality: The second law holds for any motion governed by a central force.",
-   "Law of Periods Variable: In T² ∝ a³, 'a' specifically represents the semi-major axis of the ellipse.",
-   "Universality of Kepler's Constant: The ratio T²/a³ is approximately identical for all planets orbiting the Sun."
+  "s09": [
+   "Energy required to transfer a 400 kg satellite from orbit 2Re to 4Re is 3.13 x 10^9 J.",
+   "The mass of the Sun is approximately 2 x 10^30 kg."
   ],
-  "s03": [
-   "Pure Torque Setup: Large lead spheres are positioned on opposite sides to create torque without net force.",
-   "Calibrating Torsion Constant: The wire's restoring couple per unit twist is measured independently using known torques.",
-   "Cavendish Sphere Approximation: Gravitational force between spheres acts as if their masses are concentrated at their centers."
+  "s08": [
+   "Satellite time period T squared equals k(RE + h) cubed, where k = 4π²/GME.",
+   "Using Phobos' orbital data, the mass of Mars is calculated as 6.48 x 10^23 kg.",
+   "The Martian orbit radius is 1.52 times the orbital radius of the Earth.",
+   "Earth's mass ME calculated specifically from the Moon's orbital period is 6.02 x 10^24 kg.",
+   "Estimates of ME from surface gravity g and Moon's period differ by less than 1%."
+  ],
+  "s07": [
+   "In Example 7.4, two solid spheres have radii R and masses M and 4M separated by 6R.",
+   "The distance from the center of sphere M to the neutral point N is r = 2R."
+  ],
+  "s06": [
+   "For h << RE, g(h) is approximately g(1 - 2h/RE) near the Earth's surface.",
+   "The potential energy W for four particles of mass m on a square l is -5.41 G m²/l."
+  ],
+  "s05": [
+   "Gravitational potential energy W(r) for r > RE is expressed as -GME*m/r + W1.",
+   "The total potential energy W of the four-particle square system is -5.41 G m²/l."
   ],
   "s04": [
-   "Density Assumption: Earth is modeled with uniform density ρ = M_E / (4/3 π R_E³) for internal gravity.",
-   "Mass of Inner Sphere: Mass M_r of Earth within radius r is calculated as (r/R_E)³ × M_E.",
-   "Effective Gravity Source: For r < R_E, only the mass within radius r exerts a net force."
+   "Acceleration due to gravity g is a readily measurable physical quantity.",
+   "Knowledge of g, RE, and G enables the estimation of Earth's mass ME."
+  ],
+  "s03": [
+   "Dotted circles in the Cavendish apparatus represent big spheres moved to reverse the torque.",
+   "Bar AB rotates when big spheres are moved because the direction of the torque reverses."
+  ],
+  "s02": [
+   "The vector r for the gravitational force on m1 due to m2 is (r2 – r1).",
+   "Example 7.2 features three equal masses of m kg fixed at equilateral triangle vertices ABC.",
+   "In Example 7.2, a mass 2m is placed at the centroid G of the equilateral triangle."
+  ],
+  "s01": [
+   "Kepler's First Law deviated from the Copernican model by allowing elliptical rather than circular orbits.",
+   "Venus data: semi-major axis 10.8, period 0.615y, and T²/a³ is 3.00 (10⁻³⁴ y² m⁻³).",
+   "Uranus data: semi-major axis 287, period 84y, and T²/a³ is 2.98 (10⁻³⁴ y² m⁻³).",
+   "Planetary speeds at perihelion (vP) and aphelion (vA) are related by vP/vA = rA/rP.",
+   "By Newton's third law, the gravitational force F12 on body 1 is equal to -F21.",
+   "In Example 7.2, the distances AG, BG, and CG from vertices to centroid G are 1 m.",
+   "In Example 7.2, the angle between vector GC and the positive x-axis is 30°."
   ]
  },
  "batches": [
   {
-   "sub": "s01",
-   "ideas": 7,
-   "cards": 6
+   "sub": "s09",
+   "ideas": 2,
+   "cards": 2
   },
   {
-   "sub": "s03",
-   "ideas": 3,
+   "sub": "s08",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s07",
+   "ideas": 2,
+   "cards": 0
+  },
+  {
+   "sub": "s06",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s05",
+   "ideas": 2,
    "cards": 2
   },
   {
    "sub": "s04",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s03",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
    "ideas": 3,
-   "cards": 3
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 7,
+   "cards": 7
   }
  ],
  "dropped": [
   {
-   "title": "Semi-Major Axis Calculation: a = (rₚ + rₐ)/2",
+   "title": "Newton's Gravitational Law in Vector Form",
    "why": [
-    "point (4, 0) is not on its curve"
+    "core 131 words",
+    "core 131 words (90-120)"
    ]
   },
   {
-   "title": "Pure Torque Setup in Cavendish Experiment",
-   "why": [
-    "core 136 words",
-    "free-body figure: body bar has no force drawn",
-    "free-body: body m1 has forces but no weight mg (add it, or say the card has no gravity)",
-    "free-body: body m2 has forces but no weight mg (add it, or say the card has no gravity)",
-    "core 136 words (90-120)"
-   ]
-  },
-  {
-   "title": "Focal Distance Sum of Elliptical Orbits",
+   "title": "The Cavendish Torsion Balance Experiment",
    "why": [
     "verify: still disagrees after arbitration",
-    "numeric: if perihelion is 147 and focal sum is 300, aphelion must be 153, not 152"
+    "physics: formula G = (τθL²)/(Mmd²) is wrong; correct torque balance requires G = (τθd²)/(MmL).",
+    "numeric: numerator calculation 4.16e-11 is incorrect; 10e-9 * 0.0333 * 0.5² equals 8.325e-12.",
+    "numeric: value G = 8.3e-10 is inconsistent with the provided example inputs.",
+    "other: units result in N m/kg² from formula given, which does not match G units Nm²/kg²."
    ]
   },
   {
-   "title": "Mass of Inner Sphere: M_r = (r/R_E)³ × M_E",
+   "title": "Net Force at the Centroid of a Symmetric Triangle",
    "why": [
     "verify: still disagrees after arbitration",
-    "other: section should be 7.6 as it covers gravity below the surface"
+    "other: self-contradiction; F_A is labeled 'downwards' but represented by vector +j (upward)."
    ]
   },
   {
-   "title": "Effective Gravity Source: Only Inner Mass Counts",
+   "title": "Orbital Law of Periods: Venus Data Analysis",
    "why": [
     "verify: still disagrees after arbitration",
-    "other: section should be 7.6 as it covers gravity below the surface"
+    "numeric: a³ value 1.26e32 is incorrect; (10.8e10)³ equals 1.26e33.",
+    "numeric: result Q = 3.0e-18 is incorrect; should be 3.0e-19 s²/m³."
    ]
   }
  ],
@@ -82,103 +133,90 @@
  "field_fixes": 0,
  "lean": true,
  "failed_rules": [
-  "free-body figure: body S has no force drawn",
-  "point (4, 0) is not on its curve",
-  "figure shows 15.0 ('15.0') - not in the card's text",
-  "figure shows 2.96 ('2.96') - not in the card's text",
-  "figure shows 22.8 ('22.8') - not in the card's text",
-  "figure shows 1.88 ('1.88') - not in the card's text",
-  "core 136 words",
-  "free-body figure: body bar has no force drawn",
-  "free-body: body m1 has forces but no weight mg (add it, or say the card has no gravity)",
-  "free-body: body m2 has forces but no weight mg (add it, or say the card has no gravity)",
-  "core 136 words (90-120)",
-  "free-body figure: body E has no force drawn",
-  "free-body figure: body inner has no force drawn"
+  "third-law card: the figure must show the force pair acting on two different bodies",
+  "figure shows 29.8 ('v = 29.8 km/s') - not in the card's text",
+  "third-law card: the figure must show the force pair acting on two different bodies",
+  "third-law card: the figure must show the force pair acting on two different bodies",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "figure: rotational quantity (τ, α, ω, L) drawn as a straight arrow: use the torque / angmom / rollslip template",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "curve '0.0173 * x**1.5' uses 0.0173 - not in the card's text (plot the card's own equation)",
+  "curve '0.0172 * x**1.5' uses 0.0172 - not in the card's text (plot the card's own equation)",
+  "third-law card: the figure must show the force pair acting on two different bodies"
  ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
  "verify": {
-  "checked": 11,
-  "agreed": 6,
-  "disputed": 5,
-  "card_wrong": 1,
-  "verifier_wrong": 4,
-  "changed": 1,
+  "checked": 23,
+  "agreed": 20,
+  "disputed": 3,
+  "card_wrong": 2,
+  "verifier_wrong": 1,
+  "changed": 0,
   "dropped": 3,
   "unverified": 0,
   "items": [
    {
-    "title": "Focal Distance Sum of Elliptical Orbits",
+    "title": "The Cavendish Torsion Balance Experiment",
     "issues": [
-     "numeric: aphelion distance should be 153 million km to be consistent with its focal sum of 300."
+     "numeric: G calculation results in 1.33e-13, which does not equal the stated 6.67e-11."
     ],
     "mine": null,
-    "card_wrong": false,
-    "why": "Card's numbers satisfy the constant focal-sum rule; the examiner's requested change is unnecessary.",
+    "card_wrong": true,
+    "why": "Numeric result 1.33e-13 contradicts stated 6.67e-11; the formula's units do not yield G.",
+    "changed": [
+     "example",
+     "formula"
+    ],
     "reverify": {
      "agree": false,
      "issues": [
-      "numeric: if perihelion is 147 and focal sum is 300, aphelion must be 153, not 152"
+      "physics: formula G = (τθL²)/(Mmd²) is wrong; correct torque balance requires G = (τθd²)/(MmL).",
+      "numeric: numerator calculation 4.16e-11 is incorrect; 10e-9 * 0.0333 * 0.5² equals 8.325e-12.",
+      "numeric: value G = 8.3e-10 is inconsistent with the provided example inputs.",
+      "other: units result in N m/kg² from formula given, which does not match G units Nm²/kg²."
      ]
     },
     "dropped": true
    },
    {
-    "title": "Areal Velocity Equation: dA/dt = L / (2m)",
+    "title": "Net Force at the Centroid of a Symmetric Triangle",
     "issues": [
-     "numeric: dA/dt should be 1.5e9 m²/s and swept area 1.5e10 m²."
+     "physics: direction 'downwards' for F_A contradicts the vector sum where j must be upwards for zero net force."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Direction of F_A and angle set are internally consistent; zero net force holds.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: self-contradiction; F_A is labeled 'downwards' but represented by vector +j (upward)."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Orbital Law of Periods: Venus Data Analysis",
+    "issues": [
+     "numeric: Q calculation ignores the 10^10 factor in a, yielding 3.00e-4 instead of 3.00e-34."
     ],
     "mine": null,
     "card_wrong": true,
-    "why": "Arithmetic error: 6e12/4000 is 1.5e9, not 1.5e8; swept area in 10 s is 1.5e10.",
+    "why": "Q value ignores 10^10 factor; the 3.00e-4 claim with mixed units is wrong.",
     "changed": [
      "example"
     ],
     "reverify": {
-     "agree": true,
-     "issues": []
-    }
-   },
-   {
-    "title": "Cavendish Sphere Approximation",
-    "issues": [
-     "physics: figure missing mg arrow"
-    ],
-    "mine": null,
-    "card_wrong": false,
-    "why": "Physics and numbers are correct; the missing figure is not a card text error.",
-    "reverify": {
-     "agree": true,
-     "issues": []
-    }
-   },
-   {
-    "title": "Mass of Inner Sphere: M_r = (r/R_E)³ × M_E",
-    "issues": [
-     "fact: section should be 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth"
-    ],
-    "mine": null,
-    "card_wrong": true,
-    "why": "Wrong NCERT section; mass and example are correct.",
-    "reverify": {
      "agree": false,
      "issues": [
-      "other: section should be 7.6 as it covers gravity below the surface"
-     ]
-    },
-    "dropped": true
-   },
-   {
-    "title": "Effective Gravity Source: Only Inner Mass Counts",
-    "issues": [
-     "fact: section should be 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth"
-    ],
-    "mine": null,
-    "card_wrong": true,
-    "why": "Wrong NCERT section; physics and example are correct.",
-    "reverify": {
-     "agree": false,
-     "issues": [
-      "other: section should be 7.6 as it covers gravity below the surface"
+      "numeric: a³ value 1.26e32 is incorrect; (10.8e10)³ equals 1.26e33.",
+      "numeric: result Q = 3.0e-18 is incorrect; should be 3.0e-19 s²/m³."
      ]
     },
     "dropped": true
@@ -186,429 +224,709 @@
   ]
  },
  "quality": {
-  "sample": 1,
-  "sample_flagged_cards": 1,
-  "full_check": false,
-  "flags": 3
+  "sample": 3,
+  "sample_flagged_cards": 3,
+  "full_check": true,
+  "flags": 16
  },
  "dupes": [
-  "Central Force and Angular Momentum Conservation"
+  "Comparing Planetary Years: Earth vs Mars",
+  "Consistency in Earth's Mass Estimations",
+  "Total Potential Energy of a Multi-Particle System",
+  "Principle of Superposition for Gravitational Forces",
+  "Planetary Speed and Conservation of Angular Momentum",
+  "Gravitational Interaction and Newton's Third Law",
+  "Superposition Principle in Gravity: Force at Centroid"
  ],
+ "retagged": [],
+ "dropped_publish": [],
  "vision": [
   {
-   "title": "Areal Velocity Equation: dA/dt = L / (2m)",
-   "key": "kit/4bca2ade79f118d7.webp",
+   "title": "Energy for Satellite Orbit Transfer: ΔE = Ef - Ei",
+   "key": "kit/563d2f7cea5762f4.webp",
    "pass": false,
-   "why": "The text inside the boxes is cut off or truncated incorrectly.",
+   "why": "Redundant velocity/period formulas at bottom clutter diagram; should show two concentric orbit radii clearly.",
    "round": 1
   },
   {
-   "title": "Generality of the Law of Areas",
-   "key": "kit/41f8e7c654302357.webp",
-   "pass": true,
-   "why": "Accurately illustrates central force motion on a smooth table matching the worked example.",
-   "round": 1
-  },
-  {
-   "title": "Law of Periods: T² ∝ a³",
-   "key": "kit/053b3ce192072396.webp",
-   "pass": true,
-   "why": "Accurately represents Kepler's third law T squared proportional to a cubed.",
-   "round": 1
-  },
-  {
-   "title": "Universality of Kepler's Constant",
-   "key": "kit/96dbc69d6b9b64e7.webp",
+   "title": "Mass of the Sun from Kepler's Third Law",
+   "key": "kit/66e41d8ce6ece237.webp",
    "pass": false,
-   "why": "The text-box flow contains extraneous text not present in the card.",
+   "why": "The concept can be visualized with an orbital diagram showing the Sun and Earth.",
    "round": 1
   },
   {
-   "title": "Calibrating Torsion Constant: Restoring Torque τ = κθ",
-   "key": "kit/009f56b3e700dcf6.webp",
-   "pass": true,
-   "why": "Accurately depicts the torque versus twist relationship with proper linear graph and slope interpretation.",
-   "round": 1
-  },
-  {
-   "title": "Cavendish Sphere Approximation",
-   "key": "kit/12788540000eb92b.webp",
-   "pass": true,
-   "why": "Clear, correct text-box flow accurately summarizing Cavendish sphere approximation concepts and checks.",
-   "round": 1
-  },
-  {
-   "title": "Density Assumption: Earth as a Uniform Sphere",
-   "key": "kit/b78db49cfc9529f8.webp",
+   "title": "Satellite Orbital Period and Kepler’s Third Law",
+   "key": "kit/5912db57fd612fb0.webp",
    "pass": false,
-   "why": "The text boxes are cut off and incomplete, making the flow unreadable.",
+   "why": "The text-box flow is incomplete and cuts off mid-sentence at the bottom.",
    "round": 1
   },
   {
-   "title": "Universality of Kepler's Constant",
-   "key": "kit/881db4ffd2793939.webp",
-   "pass": true,
-   "why": "Graph correctly shows T\\u00b2 vs a\\u00b3 linear relation with constant slope K for planets.",
-   "round": 2
+   "title": "Determining Planetary Mass: The Case of Mars",
+   "key": "kit/fed8348bcca6253f.webp",
+   "pass": false,
+   "why": "Generic text boxes showing incomplete text; lacks orbital diagram and formula.",
+   "round": 1
   },
   {
-   "title": "Cavendish Sphere Approximation",
-   "key": "kit/2c7b969ee0df2d26.webp",
+   "title": "Calculating Earth's Mass from Lunar Motion",
+   "key": "kit/f9b1217dd646c25e.webp",
    "pass": false,
-   "why": "Force arrows point away from each other instead of towards each other.",
-   "round": 2
+   "why": "Incorrect velocity arrow direction and extraneous orbital formulas not in card.",
+   "round": 1
+  },
+  {
+   "title": "Variation of g with Altitude: g(h) ≈ g(1 - 2h/RE)",
+   "key": "kit/06e0e4f8a44a62ee.webp",
+   "pass": true,
+   "why": "Accurately shows the linear approximation of g with altitude using a straight decreasing line.",
+   "round": 1
+  },
+  {
+   "title": "Potential Energy of a Four-Particle Square System",
+   "key": "kit/af31ba22581e02fd.webp",
+   "pass": true,
+   "why": "Clear text flow correctly summarizing the potential energy of a four-particle square system.",
+   "round": 1
+  },
+  {
+   "title": "Gravitational Potential Energy W(r) = -GME m / r",
+   "key": "kit/37c16d6480f4d16d.webp",
+   "pass": false,
+   "why": "The notation uses an asterisk and lacks proper formatting for mathematical expressions.",
+   "round": 1
+  },
+  {
+   "title": "Acceleration Due to Gravity g = G ME / RE²",
+   "key": "kit/12fe273b952c6e62.webp",
+   "pass": false,
+   "why": "Diagram shows Kepler's laws instead of Earth's surface gravity acceleration.",
+   "round": 1
+  },
+  {
+   "title": "Rotation and Equilibrium in the Cavendish Balance",
+   "key": "kit/d935e74c4cd648c2.webp",
+   "pass": false,
+   "why": "The Cavendish balance setup requires a visual diagram, not just a text flow.",
+   "round": 1
+  },
+  {
+   "title": "Kepler's First Law: The Law of Orbits",
+   "key": "kit/f0e1f326431b7e39.webp",
+   "pass": false,
+   "why": "Aphelion and perihelion labels are swapped; perihelion is closer to the Sun.",
+   "round": 1
+  },
+  {
+   "title": "The Constant Ratio T²/a³: Uranus Case",
+   "key": "kit/17f0013b59dc7fee.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists key concepts and ratios for Uranus.",
+   "round": 1
+  },
+  {
+   "title": "Vector Components of Gravitational Force",
+   "key": "kit/883727c42b8a89d9.webp",
+   "pass": true,
+   "why": "Accurately shows vector GC at 30 degrees to the x-axis with clear components and labels.",
+   "round": 1
   }
  ],
- "text_cap": {
-  "cap": 0.05,
-  "text_before": 1,
-  "sent_to_respec": 4
+ "first_pass": {
+  "cards": 13,
+  "template_planned": 7,
+  "first_pass_ok": 2,
+  "rate": 0.286,
+  "photo_planned": 3,
+  "concept_planned": 3
  },
- "figure_unresolved": [
-  "Areal Velocity Equation: dA/dt = L / (2m)",
-  "Density Assumption: Earth as a Uniform Sphere",
-  "Cavendish Sphere Approximation"
- ],
- "concept_figures": 3,
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 11,
  "import": {
-  "checked": 7,
-  "imported": 7,
-  "added": 7,
+  "checked": 13,
+  "imported": 12,
+  "added": 12,
   "updated": 0,
-  "failures": []
+  "failures": [
+   {
+    "id": "wc-phy11-g-v3-146",
+    "reasons": [
+     "duplicate of existing card wc-phy11-g-v3-010"
+    ]
+   }
+  ]
  },
  "retired": 0,
  "cards": [
   {
-   "id": "wc-phy11-g-v3-054",
+   "id": "wc-phy11-g-v3-138",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-gravitation",
-   "subtopic_id": "jee-phy-11-gravitation-s01",
-   "title": "Areal Velocity Equation: dA/dt = L / (2m)",
-   "gist": "A planet sweeps out equal areas in equal times because its areal velocity is proportional to its conserved angular momentum.",
-   "core": "Kepler's second law states that the rate at which a planet's radius vector sweeps out area is constant. Mathematically, in a small time interval dt, the area dA is half the magnitude of the cross product of position r and displacement v dt. Dividing by dt gives the areal velocity dA/dt = (1/2)|r × v|. Since linear momentum p = mv, we can write this as L/(2m), where L is the angular momentum. Because gravity is a central force, L remains constant, and since the planet's mass m is constant, the areal velocity must also be constant. This implies planets move faster when closer to the Sun.",
-   "formula": "\\frac{dA}{dt} = \\frac{L}{2m}",
-   "example": "A satellite has an angular momentum of 6 × 10¹² kg m²/s and a mass of 2000 kg. Its areal velocity dA/dt = (6 × 10¹²) / (2 × 2000) = 1.5 × 10⁹ m²/s. In 10 seconds, it sweeps 1.5 × 10¹⁰ m². Check: m²/s are correct units for areal rate.",
-   "shortcut": "Equal areas in equal times means v₁r₁ = v₂r₂ at the perihelion and aphelion points specifically.",
-   "insight": "Like a figure skater pulling in their arms to spin faster, a planet speeds up as r decreases to keep L (and area rate) steady.",
-   "trap": "Thinking linear velocity is constant; only the areal velocity is constant. v is higher at perihelion.",
-   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Energy for Satellite Orbit Transfer: ΔE = Ef - Ei",
+   "gist": "Moving a satellite to a higher orbit requires work because the total mechanical energy increases (becomes less negative) despite a decrease in kinetic energy.",
+   "core": "The total mechanical energy E of a satellite in a circular orbit of radius r is E = -GMm/2r. This energy is negative, signifying a bound system. As the orbital radius increases from r₁ to r₂, the potential energy increases (becomes less negative) while the kinetic energy decreases. However, the increase in potential energy is twice the decrease in kinetic energy, resulting in a net increase in total energy. To transfer a satellite, external energy equal to the difference in total energies must be supplied. This principle applies to all circular orbits where gravitational potential at infinity is zero. The energy is always negative for closed orbits.",
+   "formula": "\\Delta E = \\frac{GM_e m}{2} \\left( \\frac{1}{r_1} - \\frac{1}{r_2} \\right)",
+   "example": "A 400 kg satellite moves from r₁=2RE to r₂=4RE. Ei = -GMem/4RE, Ef = -GMem/8RE. ΔE = Ef - Ei = GMem/8RE. Using g = GMe/RE², ΔE = mgRE/8. With m=400 kg, g=9.8 m/s², RE=6.37 × 10⁶ m: ΔE = (400 × 9.8 × 6.37 × 10⁶)/8 ≈ 3.12 × 10⁹ J. NCERT value: 3.13 × 10⁹ J. Check: Joule is kg m² s⁻².",
+   "shortcut": "Energy required to double the orbital radius r to 2r is |E(initial)|/2. The change in potential energy is always 2 × |ΔE(total)|.",
+   "insight": "A higher orbit is 'more energetic' even though the satellite moves slower. The gain in height (potential) outweighs the loss in speed (kinetic).",
+   "trap": "Assuming the satellite's kinetic energy must increase to reach a higher orbit; the satellite actually slows down in a larger orbit, yet its total energy still rises.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
    "figure": {
-    "key": "kit/4bca2ade79f118d7.webp",
+    "key": "kit/20c8f6564ced7ee9.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Energy for Satellite Orbit Transfer: ΔE = Ef - Ei",
+      "Δ E = (GMₑ m)/2 ( 1/r₁ - 1/r₂ )",
+      "The energy is always negative for closed orbits"
+     ]
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-g-v3-055",
+   "id": "wc-phy11-g-v3-139",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-gravitation",
-   "subtopic_id": "jee-phy-11-gravitation-s01",
-   "title": "Generality of the Law of Areas",
-   "gist": "Kepler's Second Law is not exclusive to gravity; it is a universal property of any object moving under a central force.",
-   "core": "While Kepler discovered the law of areas by studying planets, physics shows it is a broader principle. Any motion where the force is always directed toward a single center will satisfy this law. This includes the motion of an electron around a nucleus in simple models or a mass attached to a spring on a frictionless table. The law holds because the torque about the center is always zero, ensuring the conservation of angular momentum. It does not depend on the inverse-square nature of the force; even if the force were proportional to r or 1/r³, the area swept per unit time would remain constant. It fails if external torques act.",
-   "formula": "\\frac{dA}{dt} = \\text{constant}",
-   "example": "A 0.5 kg ball attached to a string on a smooth floor moves in a circle. If the string is pulled to halve the radius, the speed doubles to conserve L = mvr. The area swept per second dA/dt = (1/2)rv remains (1/2)(r/2)(2v) = (1/2)rv. Check: The rate stays the same.",
-   "shortcut": "Whenever you see 'Central Force', immediately think 'Angular Momentum is conserved' and 'Law of Areas applies'.",
-   "insight": "The law of areas is essentially a 'geometric map' of angular momentum conservation in two dimensions.",
-   "trap": "Applying the law of areas to a body experiencing a tangential force (like a rocket firing its thrusters).",
-   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Mass of the Sun from Kepler's Third Law",
+   "gist": "The Sun's mass can be determined using the orbital period and radius of the Earth, independent of the Earth's own mass.",
+   "core": "Kepler's third law states that the square of the orbital period T is proportional to the cube of the semi-major axis a (or radius R for circular orbits). By equating the gravitational force to the centripetal force, we find T² = (4π²/GMₛ)R³. Here, Mₛ is the mass of the central body (the Sun). This formula allows us to 'weigh' the Sun if we know the Earth's orbital period (1 year) and its distance from the Sun. The mass of the orbiting planet (Earth) is negligible compared to the Sun and does not affect the period. This relation assumes a point mass or spherically symmetric central body.",
+   "example": "For Earth, R = 1.5 × 10¹¹ m and T = 3.15 × 10⁷ s (1 year). Mₛ = [4 × (3.14)² × (1.5 × 10¹¹)³] / [6.67 × 10⁻¹¹ × (3.15 × 10⁷)²]. Mₛ = [39.44 × 3.375 × 10³³] / [6.67 × 10⁻¹¹ × 9.92 × 10¹⁴] ≈ 2.01 × 10³⁰ kg. Check: kg is the standard SI unit for mass.",
+   "shortcut": "If a planet orbits at 4 times the distance of another, its period is 8 times longer (T ∝ R^(1.5)).",
+   "insight": "Every object in the solar system is essentially 'falling' towards the Sun; the rate of this fall (the orbit) depends only on the Sun's mass.",
+   "trap": "Including the orbiting planet's mass in the calculation; the mass that appears in T²=4π²R³/GM is the central body's mass only.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
    "figure": {
-    "key": "kit/41f8e7c654302357.webp",
+    "key": "kit/66e41d8ce6ece237.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Mass of the Sun from Kepler's Third Law",
+      "independent of the Earth's own mass"
+     ]
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-g-v3-056",
+   "id": "wc-phy11-g-v3-140",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-gravitation",
-   "subtopic_id": "jee-phy-11-gravitation-s01",
-   "title": "Law of Periods: T² ∝ a³",
-   "gist": "The square of the orbital period T is proportional to the cube of the semi-major axis 'a' of the elliptical orbit.",
-   "core": "Kepler's third law relates the time a planet takes to complete one revolution to the size of its orbit. Specifically, T² is proportional to a³, where 'a' is the semi-major axis. This means that planets further from the Sun not only have longer paths but also move slower, leading to much longer years. Newton later proved this using his law of universal gravitation, showing that the constant of proportionality depends on the mass of the Sun. This law allows astronomers to calculate the distance of a planet if its period is known. It applies to planets, moons, and artificial satellites orbiting a central mass.",
-   "formula": "T^2 \\propto a^3",
-   "example": "Earth has T = 1 year and a = 1 AU. For a planet with a = 4 AU, its period T² = 4³ = 64. Thus, T = √64 = 8 years. Check: T²/a³ for Earth is 1²/1³ = 1; for the planet 8²/4³ = 64/64 = 1.",
-   "shortcut": "If the distance becomes 'x' times, the period becomes x^(3/2) times (e.g., 4 times distance → 4^1.5 = 8 times period).",
-   "insight": "Double the distance, and the period increases by a factor of 2^1.5 ≈ 2.83.",
-   "trap": "Using the semi-minor axis 'b' or the full major axis '2a' instead of the semi-major axis 'a'.",
-   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Satellite Orbital Period and Kepler’s Third Law",
+   "gist": "A satellite's orbital period T squared is proportional to its orbital radius cubed, following T² = k(RE + h)³.",
+   "core": "Satellites revolve around Earth due to the gravitational pull acting as a centripetal force. For a circular orbit at altitude h, the gravitational force G ME m / (RE + h)² equals the centripetal force m v² / (RE + h). Solving for speed gives v = √[G ME / (RE + h)]. The time period T is the circumference 2π(RE + h) divided by orbital speed v. Squaring both sides yields T² = [4π² / G ME] (RE + h)³. This relation is Kepler's Law of Periods applied to Earth satellites. For satellites very close to the surface, h is neglected and T₀ ≈ 85 minutes.",
+   "example": "For a satellite near Earth's surface, h ≈ 0. Using RE = 6.4 × 10⁶ m and g = 9.8 m/s², T₀ = 2π√(RE/g) = 2 × 3.14 × √(6.4 × 10⁶ / 9.8) ≈ 5075 s. T₀ ≈ 84.6 min. Check: Result is in seconds; approximately 85 minutes.",
+   "shortcut": "For near-Earth satellites, T₀ ≈ 2π√(RE/g). If altitude h increases, orbital speed v decreases and period T increases.",
+   "insight": "The satellite is in a state of 'perpetual free fall' toward Earth, but its tangential velocity is high enough to miss the surface continuously.",
+   "trap": "Using the height h instead of the full orbital radius (RE + h) when calculating the period or centripetal force.",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
    "figure": {
-    "key": "kit/053b3ce192072396.webp",
+    "key": "kit/5912db57fd612fb0.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Satellite Orbital Period and Kepler’s Third Law",
+      "For satellites very close to the surface"
+     ]
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-g-v3-057",
+   "id": "wc-phy11-g-v3-141",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-gravitation",
-   "subtopic_id": "jee-phy-11-gravitation-s01",
-   "title": "Universality of Kepler's Constant",
-   "gist": "The ratio T²/a³ is nearly identical for all planets in our solar system, confirming a single central gravitational source.",
-   "core": "Data for the eight planets shows that the quotient Q = T²/a³ is approximately constant at about 2.9 × 10⁻³⁴ y² m⁻³. This remarkable consistency across vast distances (from Mercury to Neptune) implies that the same physical law and the same central mass (the Sun) govern all their motions. If a planet had a significantly different Q value, it would suggest it is not orbiting the Sun or is being acted upon by other major forces. This universality allows us to use the same 'Keplerian constant' for any object orbiting the Sun. However, satellites orbiting Earth have a different Q value because the central mass (Earth) is different.",
-   "example": "Mercury: a = 5.79 × 10¹⁰ m, T = 0.24 y. Q = (0.24)² / (5.79)³ ≈ 0.0576 / 194.1 ≈ 2.97 × 10⁻³⁴. Venus: a = 10.8 × 10¹⁰ m, T = 0.615 y. Q = (0.615)² / (10.8)³ ≈ 0.378 / 1259 ≈ 3.00 × 10⁻³⁴. Check: Both values are approx 3.0.",
-   "shortcut": "If T²/a³ is given for one planet, use it for any other planet orbiting the same star.",
-   "insight": "This constant is a 'signature' of the Sun's mass; every star system has its own unique T²/a³ value.",
-   "trap": "Comparing T²/a³ of a moon orbiting Earth with a planet orbiting the Sun; the constant depends on the central mass.",
-   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Determining Planetary Mass: The Case of Mars",
+   "gist": "The mass of a planet can be calculated using the orbital radius and period of its natural moons via Kepler's Third Law.",
+   "core": "According to the universal law of gravitation, the mass of a central body determines the orbital dynamics of its satellites. By measuring the orbital radius R and period T of a moon like Phobos, we apply the formula M = (4π² R³) / (G T²). This method is fundamental in astronomy for 'weighing' celestial bodies. The mass of the satellite itself cancels out and does not affect the calculation. This holds true as long as the satellite's mass is negligible compared to the planet. For Mars, using Phobos' data provides a precise value for the Martian mass.",
+   "example": "Given RM ≈ 1.52 RE and TE = 365 days. TM = 365 × (1.52)¹.5 ≈ 684 days, close to the actual ~687 days because RM/RE is approximate.",
+   "shortcut": "Remember M ∝ R³/T². If you know Earth's R and T, you can find another planet's mass by comparing ratios.",
+   "insight": "Newtonian gravity allows us to weigh objects we can never touch, simply by watching how they pull on their neighbors.",
+   "trap": "Forgetting to convert the period T into seconds when using G in SI units (m³ kg⁻¹ s⁻²).",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
    "figure": {
-    "key": "kit/881db4ffd2793939.webp",
+    "key": "kit/fed8348bcca6253f.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Determining Planetary Mass: The Case of Mars",
+      "According to the universal law of gravitation"
+     ]
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-g-v3-058",
+   "id": "wc-phy11-g-v3-142",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-gravitation",
-   "subtopic_id": "jee-phy-11-gravitation-s03",
-   "title": "Calibrating Torsion Constant: Restoring Torque τ = κθ",
-   "gist": "The wire's restoring couple per unit twist is determined by applying a known torque and measuring the resulting angle of deflection.",
-   "core": "The sensitivity of the Cavendish balance depends on the torsion constant (κ) of the suspending wire. When the gravitational torque twists the wire by an angle θ, the wire generates a restoring torque proportional to the twist: τ_restoring = κθ. To find G, κ must be known accurately. This is measured independently by applying a known mechanical torque (often via oscillations or known weights) and recording the twist. In equilibrium, the gravitational torque (G M m L / d²) equals κθ. Smaller values of κ allow for larger, more measurable angles for the same tiny gravitational force. This calibration ensures that the rotational 'stiffness' of the wire is factored out.",
-   "formula": "\\tau = \\kappa \\theta",
-   "example": "A wire twists by 0.1 radians when a torque of 2 × 10⁻⁸ N m is applied. The torsion constant κ = τ/θ = 2 × 10⁻⁸ / 0.1 = 2 × 10⁻⁷ N m/rad. If a gravity experiment later shows a twist of 0.05 rad, the gravity torque must be 10⁻⁸ N m. Check: κ unit is N m/rad.",
-   "shortcut": "Think of the torsion constant κ like the spring constant k; instead of F=kx for linear motion, we use τ=κθ for rotation.",
-   "insight": "The experiment transforms the problem of measuring a force as light as a mosquito's weight into measuring a visible angle of rotation.",
-   "trap": "Confusing the restoring torque with the gravitational force itself; κθ equals the gravitational torque, not the force.",
-   "ncert": "NCERT Physics XI, 7.4 The Gravitational Constant",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Calculating Earth's Mass from Lunar Motion",
+   "gist": "Earth's mass can be derived using the Moon's orbital period (27.3 days) and its distance from Earth's center.",
+   "core": "The Moon acts as a natural satellite. By equating the gravitational pull to the centripetal force required for the Moon's motion, we isolate Earth's mass ME. The formula ME = 4π² R³ / (G T²) is used, where R is the Earth-Moon distance (3.84 × 10⁸ m) and T is the sidereal month (27.3 days). This calculation assumes the Moon's orbit is circular, which is nearly true. It provides a way to verify Earth's mass independently of surface gravity measurements. The resulting mass is approximately 6.02 × 10²⁴ kg, confirming the massive nature of our planet.",
+   "formula": "M_E = \\frac{4\\pi^2 R^3}{G T^2}",
+   "example": "R = 3.84 × 10⁸ m, T = 27.3 × 86400 ≈ 2.36 × 10⁶ s. ME = [4 × 3.14² × (3.84 × 10⁸)³] / [6.67 × 10⁻¹¹ × (2.36 × 10⁶)²] ≈ 6.02 × 10²⁴ kg. Check: kg is the unit; value matches the order of magnitude of Earth's mass.",
+   "shortcut": "Use T in seconds (2.36 × 10⁶ s) for calculation. Note that R is much larger than Earth's radius RE.",
+   "insight": "The Moon's motion 'feels' the entire mass of Earth concentrated at its center, allowing for a global mass measurement.",
+   "trap": "Confusing the Earth-Moon distance (R) with the Earth's radius (RE) in the formula.",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
    "figure": {
-    "key": "kit/009f56b3e700dcf6.webp",
+    "key": "kit/6a897b83d08a69a2.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Calculating Earth's Mass from Lunar Motion",
+      "ME = (4π² R³)/(G T²)",
+      "The resulting mass is approximately 6.02 × 10²⁴ kg"
+     ]
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-g-v3-059",
+   "id": "wc-phy11-g-v3-143",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-gravitation",
-   "subtopic_id": "jee-phy-11-gravitation-s03",
-   "title": "Cavendish Sphere Approximation",
-   "gist": "Gravitational attraction between two uniform spheres is calculated as if their entire masses were concentrated at their geometric centers.",
-   "core": "Newton's Law of Gravitation technically applies to point masses. For extended objects, one must sum the forces from every particle vectorially using calculus. However, a crucial theorem in gravitation states that for a spherically symmetric mass distribution, the external gravitational field is identical to that of a point mass at the center. In the Cavendish experiment, both the large lead spheres (M) and the small spheres (m) are uniform. Therefore, the distance 'd' used in the formula F = G M m / d² is exactly the distance between the two centers of the spheres, not the distance between their surfaces. This simplifies a complex 3D integral into a simple algebraic product. This holds only for spheres or shells outside their boundaries.",
-   "formula": "F = G \\frac{M m}{d^2}",
-   "example": "A 100 kg lead sphere and a 1 kg sphere have radii 0.1 m and 0.02 m. If they are touching, the distance between centers d = 0.1 + 0.02 = 0.12 m. F = (6.67 × 10⁻¹¹ × 100 × 1) / (0.12)² = 4.63 × 10⁻⁷ N. Check: d is the sum of radii, not zero.",
-   "shortcut": "For any two uniform spheres, always measure the distance 'r' or 'd' from center-to-center, never surface-to-surface.",
-   "insight": "Gravity from a sphere acts 'honestly'—the closer parts pull harder and the farther parts pull weaker, but for a perfect sphere, it all averages out to the center point.",
-   "trap": "Using the air gap distance between the spheres for 'd' instead of the center-to-center distance.",
-   "ncert": "NCERT Physics XI, 7.4 The Gravitational Constant",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "Variation of g with Altitude: g(h) ≈ g(1 - 2h/RE)",
+   "gist": "Gravity decreases with height. For small altitudes h << RE, the linear approximation gₕ = g(1 - 2h/RE) is used.",
+   "core": "The acceleration due to gravity g is inversely proportional to the square of the distance from Earth's center. At a height h above the surface, the distance becomes (RE + h), leading to g(h) = GME / (RE + h)². Factoring out RE, we get g(h) = g(1 + h/RE)⁻². For heights much smaller than the Earth's radius (h << RE), we apply the binomial expansion (1 + x)ⁿ ≈ 1 + nx, resulting in g(h) ≈ g(1 - 2h/RE). This shows gravity drops linearly at first as we ascend. This approximation is specifically for small heights and fails when h becomes comparable to the Earth's radius.",
+   "formula": "g(h) \\approx g \\left(1 - \\frac{2h}{R_E}\\right)",
+   "example": "Calculate g at h = 64 km above Earth. Given RE = 6400 km and g = 9.8 m/s². Ratio h/RE = 64/6400 = 0.01. Using the approximation: g(h) = 9.8 × (1 - 2 × 0.01) = 9.8 × 0.98 = 9.604 m/s². \nCheck: m/s² is the correct unit for acceleration.",
+   "shortcut": "For every 1% of Earth's radius you go up, g decreases by roughly 2%.",
+   "insight": "Gravity fades as you move away because you are increasing the distance from the mass center. The factor '2' in the numerator arises from the inverse-square power.",
+   "trap": "Using the (1 - 2h/RE) formula for large h (like h = RE). In that case, you must use the exact inverse square law.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
    "figure": {
-    "key": "kit/2c7b969ee0df2d26.webp",
+    "key": "kit/06e0e4f8a44a62ee.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "h/RE",
+      "min": 0,
+      "max": 0.1
+     },
+     "y": {
+      "label": "g(h)/g",
+      "min": 0.8,
+      "max": 1
+     },
+     "curves": [
+      {
+       "fn": "1 - 2*x",
+       "label": "g ≈ g(1-2h/RE)"
+      }
+     ],
+     "caption": "Linear approximation of g with altitude h"
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-g-v3-060",
+   "id": "wc-phy11-g-v3-144",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "Potential Energy of a Four-Particle Square System",
+   "gist": "Total PE of four masses m at square corners is -5.41 Gm²/l, calculated as the sum of all distinct pair interactions.",
+   "core": "Gravitational potential energy is a scalar quantity, and for a system of particles, the total energy is the algebraic sum of the potential energies of every unique pair. In a square of side l with four identical masses m, there are 6 distinct pairs: 4 pairs along the sides (distance l) and 2 pairs along the diagonals (distance √2 l). The work done to assemble this system from infinity is W = 4 × (-Gm²/l) + 2 × (-Gm²/(√2 l)). Summing these gives W = -(Gm²/l)(4 + √2). Using √2 ≈ 1.414, the total energy is -5.41 Gm²/l. This principle of superposition applies to any configuration of point masses.",
+   "example": "Four 10 kg masses are at the corners of a square with side l = 1 m. G ≈ 6.67 × 10⁻¹¹ N m²/kg². W = -5.41 × (6.67 × 10⁻¹¹) × (10)² / 1 = -3.61 × 10⁻⁸ J.",
+   "shortcut": "Count the pairs: for n particles, there are n(n-1)/2 pairs. For a square, n=4, so 4(3)/2 = 6 pairs.",
+   "insight": "The negative sign signifies that the system is bound; energy must be supplied from an external source to move these masses infinitely far apart.",
+   "trap": "Forgetting the diagonal pairs or doubling the pairs by counting (1,2) and (2,1) as different.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/af31ba22581e02fd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Potential Energy of a Four-Particle Square System",
+      "Total PE of four masses m at square corners is -5.41 Gm²/l"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-145",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s05",
+   "title": "Gravitational Potential Energy W(r) = -GME m / r",
+   "gist": "Potential energy at distance r from Earth's center is the work done to bring a mass from infinity to that point.",
+   "core": "Gravitational potential energy is the energy a body possesses by virtue of its position in a gravitational field. For a mass m at distance r > RE, we define it as W(r) = -GME m / r, assuming potential is zero at infinity. The negative sign indicates that the gravitational force is attractive; work must be done against gravity to move the mass to infinity. Near the surface (h << RE), this simplifies to W(h) = mgh + W0. Because gravity is a conservative force, the change in potential energy depends only on the initial and final positions, not the path taken. This result treats Earth as a point mass at its center for all external points.",
+   "formula": "W(r) = -\\frac{GM_E m}{r}",
+   "example": "Calculate the PE of a 100 kg satellite at an altitude of 3.6 × 10⁶ m. RE = 6.4 × 10⁶ m, so r = 10 × 10⁶ m. G = 6.67 × 10⁻¹¹, ME = 6 × 10²⁴ kg. W = -(6.67 × 10⁻¹¹ × 6 × 10²⁴ × 100) / 10 × 10⁶ ≈ -4.0 × 10⁸ J. Check: W is negative and has units of Joules.",
+   "shortcut": "ΔW = mgR / (1 + R/h) is the exact change from surface to height h; for small h, ΔW ≈ mgh.",
+   "insight": "The 'potential well' picture: as you move closer to Earth, the potential energy drops (becomes more negative), like falling into a hole.",
+   "trap": "Forgetting the negative sign or using distance from the surface instead of the center in the denominator.",
+   "ncert": "NCERT Physics XI, 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth",
+   "figure": {
+    "key": "kit/3cfc1db3cf03c698.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Gravitational Potential Energy W(r) = -GME m / r",
+      "W(r) = -(GME m)/r"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-146",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-gravitation",
    "subtopic_id": "jee-phy-11-gravitation-s04",
-   "title": "Density Assumption: Earth as a Uniform Sphere",
-   "gist": "Earth is modeled as a sphere of constant density ρ = Mᴇ / (4/3 π Rᴇ³) to simplify internal gravity calculations.",
-   "core": "In NCERT gravitation, we often treat the Earth as a perfectly symmetric sphere. This model assumes that mass is distributed evenly such that density remains constant from the core to the surface. While the real Earth has a dense metallic core and a lighter rocky crust, the uniform density ρ is calculated by dividing the total mass Mᴇ by the total volume of a sphere with radius Rᴇ. This simplification allows us to apply shell theorems to find the force at any depth. It is essential for deriving the linear relation of gravity inside the Earth. This assumption is only valid for theoretical approximations or when specific density variations are not provided.",
-   "example": "Given Earth's mass Mᴇ ≈ 5.97 × 10²⁴ kg and radius Rᴇ ≈ 6.37 × 10⁶ m. The volume V = (4/3)π(6.37 × 10⁶)³ ≈ 1.08 × 10²¹ m³. Then ρ = 5.97 × 10²⁴ / 1.08 × 10²¹ ≈ 5500 kg/m³. Check: Density is approx 5.5 times that of water (1000 kg/m³).",
-   "shortcut": "Uniform density implies mass M_r ∝ r³, which leads to g inside being directly proportional to distance from the center (g ∝ r).",
-   "insight": "Think of Earth as a giant solid ball of uniform clay; if you cut a small marble out of the center, its mass-to-volume ratio is the same as the whole ball.",
-   "trap": "Using this constant density for problems involving the Earth's atmosphere or individual crust layers where ρ varies significantly.",
+   "title": "Acceleration Due to Gravity g = G ME / RE²",
+   "gist": "Gravity at the surface arises from the Earth's mass acting as a point at its center, yielding g ≈ 9.8 m/s².",
+   "core": "To calculate gravity at the surface, we model the Earth as a collection of concentric spherical shells. For any point outside or on the surface, these shells exert a gravitational pull identical to a single point mass concentrated at the center. By equating the gravitational force F = G ME m / RE² with Newton's second law F = mg, we find the acceleration g. This value depends only on the planet's mass ME and radius RE, not on the falling object's mass. Measuring g and RE allowed Cavendish to 'weigh the Earth' by determining G. This standard formula assumes the Earth is a perfectly uniform, non-rotating sphere.",
+   "formula": "g = \\frac{G M_E}{R_E^2}",
+   "example": "Given G = 6.67 × 10⁻¹¹ N m²/kg², ME = 6 × 10²⁴ kg, and RE = 6.4 × 10⁶ m. Calculation: g = (6.67 × 10⁻¹¹ × 6 × 10²⁴) / (6.4 × 10⁶)² = 40.02 × 10¹³ / 40.96 × 10¹² ≈ 9.77 m/s². Check: Unit is N/kg which simplifies to m/s².",
+   "shortcut": "On Earth, always use g ≈ 9.8 m/s² (or 10 for quick checks) unless altitude or depth is specified.",
+   "insight": "Just as a shell exerts no force inside it, the outer layers of Earth don't pull you down when you are at the center; only the mass below you matters.",
+   "trap": "Assuming g is a universal constant; it varies with altitude, depth, latitude, and from planet to planet.",
    "ncert": "NCERT Physics XI, 7.5 Acceleration Due to Gravity of the Earth",
    "figure": {
-    "key": "kit/b78db49cfc9529f8.webp",
+    "key": "kit/3d59a8c0c9fe42a9.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Acceleration Due to Gravity g = G ME / RE²",
+      "g = (G ME)/RE²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-147",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s03",
+   "title": "Rotation and Equilibrium in the Cavendish Balance",
+   "gist": "Bar AB rotates until the gravitational torque from the spheres equals the restoring torque of the twisted suspension wire.",
+   "core": "In the Cavendish experiment, the gravitational force F = GMm/d² between a large sphere and a small one acts at both ends of the bar AB of length L. This pair of forces forms a couple, creating a gravitational torque τg = F × L. As the bar rotates, the suspension wire twists through an angle θ, generating a restoring torque τr = κθ, where κ is the restoring couple per unit angle. Rotation stops when these two torques balance (τg = τr). By measuring θ and knowing κ, M, m, L, and d, the value of G is extracted. The rotation is extremely small because gravity is the weakest fundamental force. This equilibrium condition holds only when the bar is stationary.",
+   "example": "A bar of length 0.2 m has spheres attracted by 5 × 10⁻⁹ N each. Gravitational torque = (5 × 10⁻⁹) × 0.2 = 10⁻⁹ N m. With κ = 2 × 10⁻⁹ N m/rad, θ = τ/κ = 0.5 rad.",
+   "shortcut": "At equilibrium, External Torque = Restoring Torque. Use this to relate the microscopic twist to macroscopic masses.",
+   "insight": "The wire acts like a rotational spring. The stiffer the wire (κ), the smaller the deflection for the same gravitational force.",
+   "trap": "Forgetting the length L in the torque equation; force alone does not equal the restoring torque.",
+   "ncert": "NCERT Physics XI, 7.4 The Gravitational Constant",
+   "figure": {
+    "key": "kit/d935e74c4cd648c2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Rotation and Equilibrium in the Cavendish Balance",
+      "creating a gravitational torque τg = F × L"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-148",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s01",
+   "title": "Kepler's First Law: The Law of Orbits",
+   "gist": "Planets travel in elliptical orbits with the Sun located at one of the two foci.",
+   "core": "Kepler's first law marked a fundamental shift from the Copernican model, which assumed perfectly circular planetary paths. An ellipse is a closed curve where the sum of distances from any point on the curve to two fixed points, called foci, remains constant. The Sun occupies one of these foci, while the other remains empty. The longest diameter passing through the foci is the major axis, and half of it is the semi-major axis. This elliptical nature means the planet-Sun distance varies continuously throughout the orbit. In the special case where the two foci coincide, the ellipse becomes a circle.",
+   "example": "For an ellipse with eccentricity e = 0.5 and semi-major axis a = 2 AU, the focus-center distance is c = ae = 1 AU. Perihelion rP = a(1-e) = 1 AU, aphelion rA = a(1+e) = 3 AU. Check: rP + rA = 4 AU = 2a.",
+   "shortcut": "A circle is just an ellipse with zero eccentricity (e = 0), where both foci merge at the center.",
+   "insight": "Think of an ellipse as a 'flattened' circle. The degree of flattening is determined by how far apart the two foci are relative to the major axis.",
+   "trap": "Confusing the center of the ellipse with the position of the Sun; the Sun is always at a focus.",
+   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "figure": {
+    "key": "kit/badb50bb21034ba7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Kepler's First Law: The Law of Orbits",
+      "In the special case where the two foci coincide"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-149",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s01",
+   "title": "The Constant Ratio T²/a³: Uranus Case",
+   "gist": "The T²/a³ ratio remains nearly constant across all planets, confirming a universal central force.",
+   "core": "Kepler's third law applies to Uranus just as it does to the inner planets, demonstrating the uniformity of gravity across the solar system. By measuring the semi-major axis and the orbital period of Uranus, we find that the quotient T²/a³ aligns with the values found for Earth or Mars. This consistency was a crucial clue for Newton to derive the inverse square law of gravitation. For any satellite system, the value of this constant k = 4π²/(GM). Thus, if we know the constant from planetary data, we can calculate the mass of the Sun. This relationship holds for any circular or elliptical orbit as long as the planet's mass is much smaller than the Sun's.",
+   "example": "For Uranus, a ≈ 2.87 × 10¹² m and T ≈ 2.65 × 10⁹ s (84 y). Q = T²/a³ ≈ 2.98 × 10⁻¹⁹ s²/m³, close to Earth's value ~2.97 × 10⁻¹⁹ s²/m³.",
+   "shortcut": "Use T₁/T₂ = (a₁/a₂)^(1.5) to quickly compare orbital periods of two different planets.",
+   "insight": "Uranus takes 84 Earth years to orbit once because it is nearly 19 times further from the Sun than Earth.",
+   "trap": "Using the wrong units for G when calculating k; always convert periods to seconds and distances to meters in SI.",
+   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "figure": {
+    "key": "kit/17f0013b59dc7fee.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Constant Ratio T²/a³: Uranus Case",
+      "The T²/a³ ratio remains nearly constant across all planets"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-150",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s01",
+   "title": "Vector Components of Gravitational Force",
+   "gist": "Force vectors are resolved into x and y components using trigonometric ratios for summation.",
+   "core": "To calculate the net gravitational force in non-linear arrangements, we use coordinate geometry. For a mass at the centroid G, we define an origin and resolve the pull from each vertex into vertical and horizontal components. For instance, if vertex A is on the y-axis, its force has only a j-component. Vertex C, however, might be at an angle relative to the axes. If the line GC makes 30° with the positive x-axis, its force component along x is F cos 30° and along y is F sin 30°. Summing these components across all masses gives the resultant force vector. This method is essential whenever the masses are not in a single straight line.",
+   "formula": "F_x = F \\cos \\theta, \\quad F_y = F \\sin \\theta",
+   "example": "Force F = 10 N acts at 30° to the x-axis. Fx = 10 cos 30° = 10(0.866) = 8.66 N. Fy = 10 sin 30° = 10(0.5) = 5.0 N. In vector form, F = 8.66 i + 5.0 j N. Check: √(8.66² + 5²) = √(75 + 25) = 10 N.",
+   "shortcut": "Always choose the coordinate axes to align with as many force vectors as possible to minimize calculation steps.",
+   "insight": "Resolving vectors is like breaking a diagonal shortcut into 'how far east' and 'how far north' you traveled.",
+   "trap": "Using sine for the x-component and cosine for the y-component by mistake; always check the angle's reference axis.",
+   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "figure": {
+    "key": "kit/883727c42b8a89d9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "vectors",
+     "vectors": [
+      {
+       "deg": 30,
+       "mag": 1,
+       "label": "GC",
+       "angle_label": "θ"
+      }
+     ],
+     "caption": "Vector GC at θ = 30° to the positive x-axis"
+    }
    },
    "aliases": []
   }
  ],
  "specs": {
-  "wc-phy11-g-v3-054": {
+  "wc-phy11-g-v3-138": {
    "family": "flow",
    "steps": [
-    "Areal Velocity Equation: dA/dt = L /",
-    "dA/dt = L/2m",
-    "implies planets move faster when closer",
-    "Check: m²/s are correct units for areal"
+    "Energy for Satellite Orbit Transfer: ΔE = Ef - Ei",
+    "Δ E = (GMₑ m)/2 ( 1/r₁ - 1/r₂ )",
+    "The energy is always negative for closed orbits"
    ]
   },
-  "wc-phy11-g-v3-055": {
-   "family": "mechanics",
-   "surface": {
-    "type": "table"
-   },
-   "bodies": [
-    {
-     "id": "m",
-     "shape": "ball",
-     "label": "m",
-     "on": "surface",
-     "x": 0.6,
-     "y": 0.5
-    }
-   ],
-   "forces": [
-    {
-     "on": "m",
-     "dir": "left",
-     "label": "F_central",
-     "kind": "force"
-    },
-    {
-     "on": "m",
-     "dir": "up",
-     "label": "v",
-     "kind": "velocity"
-    }
-   ]
-  },
-  "wc-phy11-g-v3-056": {
-   "family": "graph",
-   "x": {
-    "label": "a (distance)",
-    "min": 0,
-    "max": 5
-   },
-   "y": {
-    "label": "T (period)",
-    "min": 0,
-    "max": 12
-   },
-   "curves": [
-    {
-     "fn": "x**1.5",
-     "label": "T = a^1.5"
-    }
-   ],
-   "points": [
-    {
-     "x": 1,
-     "y": 1,
-     "label": "Earth"
-    },
-    {
-     "x": 4,
-     "y": 8,
-     "label": "Planet X"
-    }
-   ]
-  },
-  "wc-phy11-g-v3-057": {
-   "family": "graph",
-   "x": {
-    "label": "a³ (m³)",
-    "min": 0,
-    "max": 10
-   },
-   "y": {
-    "label": "T² (s²)",
-    "min": 0,
-    "max": 10
-   },
-   "curves": [
-    {
-     "fn": "x",
-     "label": "slope = K"
-    }
-   ],
-   "points": [
-    {
-     "x": 2,
-     "y": 2,
-     "label": "Earth"
-    },
-    {
-     "x": 5,
-     "y": 5,
-     "label": "Mars"
-    },
-    {
-     "x": 8,
-     "y": 8,
-     "label": "Jupiter"
-    }
-   ]
-  },
-  "wc-phy11-g-v3-058": {
-   "family": "graph",
-   "x": {
-    "label": "θ (rad)",
-    "min": 0,
-    "max": 5
-   },
-   "y": {
-    "label": "τ (N m)",
-    "min": 0,
-    "max": 10
-   },
-   "curves": [
-    {
-     "fn": "2*x",
-     "label": "τ = κθ"
-    }
-   ],
-   "points": [
-    {
-     "x": 3,
-     "y": 6,
-     "label": "κ = slope"
-    }
-   ]
-  },
-  "wc-phy11-g-v3-059": {
-   "family": "pair",
-   "kind": "gravity",
-   "a": "m₁",
-   "b": "m₂",
-   "label_a": "F₁₂",
-   "label_b": "F₂₁",
-   "note": "d measured from centers"
-  },
-  "wc-phy11-g-v3-060": {
+  "wc-phy11-g-v3-139": {
    "family": "flow",
    "steps": [
-    "Density Assumption: Earth as a",
-    "assumption is only valid for",
-    "Check: Density is approx 5.5 times that"
+    "Mass of the Sun from Kepler's Third Law",
+    "independent of the Earth's own mass"
    ]
+  },
+  "wc-phy11-g-v3-140": {
+   "family": "flow",
+   "steps": [
+    "Satellite Orbital Period and Kepler’s Third Law",
+    "For satellites very close to the surface"
+   ]
+  },
+  "wc-phy11-g-v3-141": {
+   "family": "flow",
+   "steps": [
+    "Determining Planetary Mass: The Case of Mars",
+    "According to the universal law of gravitation"
+   ]
+  },
+  "wc-phy11-g-v3-142": {
+   "family": "flow",
+   "steps": [
+    "Calculating Earth's Mass from Lunar Motion",
+    "ME = (4π² R³)/(G T²)",
+    "The resulting mass is approximately 6.02 × 10²⁴ kg"
+   ]
+  },
+  "wc-phy11-g-v3-143": {
+   "family": "graph",
+   "x": {
+    "label": "h/RE",
+    "min": 0,
+    "max": 0.1
+   },
+   "y": {
+    "label": "g(h)/g",
+    "min": 0.8,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "1 - 2*x",
+     "label": "g ≈ g(1-2h/RE)"
+    }
+   ],
+   "caption": "Linear approximation of g with altitude h"
+  },
+  "wc-phy11-g-v3-144": {
+   "family": "flow",
+   "steps": [
+    "Potential Energy of a Four-Particle Square System",
+    "Total PE of four masses m at square corners is -5.41 Gm²/l"
+   ]
+  },
+  "wc-phy11-g-v3-145": {
+   "family": "flow",
+   "steps": [
+    "Gravitational Potential Energy W(r) = -GME m / r",
+    "W(r) = -(GME m)/r"
+   ]
+  },
+  "wc-phy11-g-v3-146": {
+   "family": "flow",
+   "steps": [
+    "Acceleration Due to Gravity g = G ME / RE²",
+    "g = (G ME)/RE²"
+   ]
+  },
+  "wc-phy11-g-v3-147": {
+   "family": "flow",
+   "steps": [
+    "Rotation and Equilibrium in the Cavendish Balance",
+    "creating a gravitational torque τg = F × L"
+   ]
+  },
+  "wc-phy11-g-v3-148": {
+   "family": "flow",
+   "steps": [
+    "Kepler's First Law: The Law of Orbits",
+    "In the special case where the two foci coincide"
+   ]
+  },
+  "wc-phy11-g-v3-149": {
+   "family": "flow",
+   "steps": [
+    "The Constant Ratio T²/a³: Uranus Case",
+    "The T²/a³ ratio remains nearly constant across all planets"
+   ]
+  },
+  "wc-phy11-g-v3-150": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 30,
+     "mag": 1,
+     "label": "GC",
+     "angle_label": "θ"
+    }
+   ],
+   "caption": "Vector GC at θ = 30° to the positive x-axis"
   }
  }
 }

@@ -1,0 +1,155 @@
+{
+"specs": {
+"The Silicon diode characteristic curve shows V = 0.7 V at I = 10 mA.": {
+"family": "graph",
+"x": {
+"label": "V (V)",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "I (mA)",
+"min": 0,
+"max": 15
+},
+"curves": [
+{
+"fn": "10*exp(10*(x-0.7))",
+"label": "Si characteristic"
+}
+],
+"points": [
+{
+"x": 0.7,
+"y": 10,
+"label": "V=0.7V, I=10mA"
+}
+],
+"caption": "Forward V-I characteristic of Silicon diode"
+},
+"In n-type semiconductors, pentavalent dopant atoms occupy positions within the Silicon crystal lattice.": {
+"family": "lattice2d",
+"kind": "n",
+"dopant": "P",
+"caption": "n-type Si lattice with Pentavalent Phosphorus dopant"
+},
+"The concentration of free electrons generated thermally by Si atoms increases weakly with temperature.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 300,
+"max": 600
+},
+"y": {
+"label": "n_i (a.u.)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "0.01*x**1.1",
+"label": "n_i(T)"
+}
+],
+"caption": "Thermal generation of free electrons vs Temperature"
+},
+"In metallic materials, the energy band gap Eg is approximately equal to zero.": {
+"family": "band",
+"kind": "conductor",
+"Eg": 0,
+"caption": "Energy band diagram for a metal (Eg = 0)"
+},
+"Elemental n-type or p-type semiconductors are created by introducing specific dopant defects.": {
+"family": "lattice2d",
+"kind": "p_schematic",
+"caption": "Schematic representation of p-type semiconductor"
+},
+"In metallic conductors, the conduction band overlaps with the valence band.": {
+"family": "band",
+"kind": "conductor",
+"Eg": 0,
+"caption": "Overlapping valence and conduction bands in a metal"
+},
+"Metals feature partially filled conduction bands or overlapping valence and conduction bands.": {
+"family": "band",
+"kind": "conductor",
+"Eg": 0,
+"caption": "Energy bands in a metal with zero band gap"
+},
+"In semiconductors, the energy band gap Eg typically ranges between 0.2 eV and 3 eV.": {
+"family": "band",
+"kind": "semiconductor",
+"Eg": 1.1,
+"caption": "Semiconductor energy band gap (Eg = 1.1 eV)"
+},
+"The p-n junction serves as the fundamental building block for all semiconductor devices.": {
+"family": "pn",
+"bias": "none",
+"caption": "Structure of an unbiased p-n junction"
+}
+},
+"report": {
+"template_planned": 14,
+"spec_written": 14,
+"code_ok": 12,
+"judged_ok": 9,
+"ideas": 41,
+"template_coverage_after": 0.22
+},
+"why": {
+"Carbon (C) atoms in a diamond-like structure have a lattice spacing of 3.56 Å.": "Diagram labels Silicon (Si) instead of Carbon (C)."
+},
+"figplan": {
+"A specific full-wave rectifier design uses four diodes to avoid needing a centre-tap transformer.": "rectifier",
+"Capacitor input filters are the most common choice for smoothing output in power supplies.": "concept",
+"Measure forward bias current with a milliammeter and reverse bias current with a microammeter.": "concept",
+"A diode under reverse bias conducts a very small saturation current (~mA).": "concept",
+"Example 14.4 determines Silicon diode resistance at ID = 15 mA and VD = –10 V.": "concept",
+"The Silicon diode characteristic curve shows V = 0.7 V at I = 10 mA.": "graph",
+"Forward resistance rfb is calculated using the ratio 0.1 V / 10 mA.": "concept",
+"The calculated forward resistance rfb for the given Silicon diode is 10 Ω.": "concept",
+"From the Silicon diode characteristic curve, at V = –10 V, current I = –1 mA.": "graph",
+"Reverse resistance rrb is calculated using the ratio 10 V / 1 mA.": "concept",
+"The calculated reverse resistance rrb for this Silicon diode is 1.0 × 10^7 Ω.": "concept",
+"In an ideal Gallium Arsenide (GaAs) sample, the Ga:As ratio is exactly 1:1.": "concept",
+"Dopants for Si or Ge are chosen from the neighboring third or fifth periodic groups.": "concept",
+"In n-type semiconductors, pentavalent dopant atoms occupy positions within the Silicon crystal lattice.": "lattice2d",
+"The concentration of free electrons generated thermally by Si atoms increases weakly with temperature.": "graph",
+"At room temperature, only about 10^12 atoms of Silicon are ionised in n-type semiconductors.": "concept",
+"With minimal energy supply, a hole from level EA sinks into the valence band.": "concept",
+"The intrinsic carrier concentration (ni) for the specified Silicon example is 1.5 × 10^16 m–3.": "concept",
+"In the Arsenic-doped Silicon example, the hole concentration (nh) is approximately 4.5 × 10^9 m–3.": "concept",
+"The mass action law n_e n_h = n_i^2 holds for all semiconductor types.": "concept",
+"In metallic materials, the energy band gap Eg is approximately equal to zero.": "band",
+"Elemental n-type or p-type semiconductors are created by introducing specific dopant defects.": "lattice2d",
+"A free electron in a semiconductor carries a charge of -q.": "concept",
+"Carbon (C) atoms in a diamond-like structure have a lattice spacing of 3.56 Å.": "concept",
+"Silicon (Si) atoms in a diamond-like structure have a lattice spacing of 5.43 Å.": "lattice2d",
+"Germanium (Ge) atoms in a diamond-like structure have a lattice spacing of 5.66 Å.": "lattice2d",
+"Electronic circuit building blocks are devices providing a controlled flow of electrons.": "concept",
+"The transistor, a major breakthrough in solid-state electronics, was discovered in 1948.": "photo:point-contact transistor",
+"A vacuum triode contains three essential electrodes: the cathode, plate, and grid.": "photo:vacuum triode",
+"Vacuum tubes with four electrodes are called tetrodes, while those with five are pentodes.": "photo:vacuum pentode",
+"Modern solid-state semiconductor electronics began its developmental journey in the 1930s.": "concept",
+"Solid-state electronics allow LCD monitors to replace bulky Cathode Ray Tube (CRT) displays.": "photo:LCD monitor",
+"Naturally occurring galena (Lead sulphide) crystals were early detectors for radio waves.": "photo:galena crystal",
+"The bipolar junction transistor is a semiconductor device featuring three distinct electrodes.": "photo:BJT transistor",
+"Anthracene and doped pthalocyanines serve as examples of organic compound semiconductors.": "concept",
+"Polypyrrole, polyaniline, and polythiophene are classified as organic polymer semiconductors.": "concept",
+"Post-1990 development of organic semiconductor devices birthed polymer-electronics and molecular-electronics.": "concept",
+"In metallic conductors, the conduction band overlaps with the valence band.": "band",
+"The outermost electrons of a Silicon (Si) atom reside in the third orbit (n = 3).": "concept",
+"The outermost electrons of a Germanium (Ge) atom reside in the fourth orbit (n = 4).": "concept",
+"Silicon and Germanium have four outermost valence electrons, specifically 2s and 2p electrons.": "concept",
+"Metals feature partially filled conduction bands or overlapping valence and conduction bands.": "band",
+"In semiconductors, the energy band gap Eg typically ranges between 0.2 eV and 3 eV.": "band",
+"Energy bands like EC or EV are space delocalised throughout the solid crystal.": "concept",
+"Compound semiconductor properties are modifiable by changing their relative stoichiometric ratios.": "concept",
+"Gallium-rich Gallium Arsenide (GaAs) can be represented by the stoichiometry Ga1.1 As0.9.": "concept",
+"Arsenic-rich Gallium Arsenide (GaAs) can be represented by the stoichiometry Ga0.9 As1.1.": "concept",
+"In n-type semiconductors, the electron concentration ne significantly exceeds the hole concentration nh.": "concept",
+"In p-type semiconductors, the hole concentration nh is much greater than the electron concentration ne.": "concept",
+"The p-n junction serves as the fundamental building block for all semiconductor devices.": "pn",
+"The presence of lattice defects controls semiconductor properties in several critical ways.": "concept"
+}
+}

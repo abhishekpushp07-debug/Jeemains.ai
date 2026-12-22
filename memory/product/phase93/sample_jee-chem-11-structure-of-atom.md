@@ -206,5 +206,5 @@
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Zero at the nucleus | 60 | For a 1s orbital, although |ψ|² is maximum at the nucleus (r=0), the radial probability is zero there because the volume of the point is zero. | wc-chem11-soa-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | ψ²: density at a point | 45 | The wave function squared, |ψ|², represents the probability density at a specific point. | wc-chem11-soa-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Zero at the nucleus | 60 | For a 1s orbital, although \|ψ\|² is maximum at the nucleus (r=0), the radial probability is zero there because the volume of the point is zero. | wc-chem11-soa-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | ψ²: density at a point | 45 | The wave function squared, \|ψ\|², represents the probability density at a specific point. | wc-chem11-soa-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |

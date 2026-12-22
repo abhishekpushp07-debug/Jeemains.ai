@@ -1,0 +1,5484 @@
+{
+ "at": "2026-12-22T02:05:03.777310+00:00",
+ "chapter": "jee-math-11-statistics",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-11-statistics",
+  "skipped_by_model": 13,
+  "traps": 1,
+  "traps_verified": 2,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH c.f.ₖ = Σᵢ₌₁ᵏ fᵢ",
+   "ANCHOR σ = √(Variance) = 6.12: not recognisable",
+   "If not, recheck your l and C [correct/teaches] (pro): This is a method tip/instruction, not a mathematical fact.",
+   "In Example 7, N=50 [correct/teaches] (pro): Specific to Example 7, not a general truth.",
+   "Is 28 (the first to cross 25) [correct/teaches] (pro): Specific to the example, not general.",
+   "S.D.: widely used [teaches] (pro): Merely states it is widely used; doesn't teach mathematics.",
+   "Always equals zero [teaches] (pro): Pure restatement of the anchor equation in words.",
+   "Min sum: about median [correct/teaches] (pro): Missing the critical word 'absolute' for the sum of deviations.",
+   "x: sum divided by count n [teaches] (pro): Pure verbal restatement of the formula in the anchor.",
+   "Use mid-points for groups [this_anchor] (pro): Better placed under a grouped data or midpoint anchor.",
+   "Divides data into halves [this_anchor] (pro): Defines the median property, better suited under Median directly.",
+   "fᵢ is the specific count [this_anchor] (pro): Defines frequency f_i, better under a frequency anchor.",
+   "Denom­inator: sum of fᵢ [this_anchor] (pro): Belongs to the M.D. formula rather than the table layout.",
+   "Numerator: Σ fᵢ |xᵢ − x| [this_anchor] (pro): Belongs to the M.D. formula rather than the table layout.",
+   "Σ (xᵢ − x) = 0 [this_anchor] (pro): This is a separate property better placed under its own anchor.",
+   "M.D. is always non-neg­ative [this_anchor] (pro): Non-negativity is a general property of Mean Deviation.",
+   "New mean becomes kx [correct/teaches] (pro): Missing the overbar on x; 'kx' implies a variable, not mean.",
+   "Coeff. = M.D.(a)/a [teaches] (pro): Pure restatement of the formula.",
+   "Zero only if point is on x [correct] (pro): Missing overline on x changes meaning",
+   "Implies xᵢ = x for all i [correct] (pro): Missing overline on x changes meaning",
+   "ANCHOR Set A: 5 to 55: not recognisable",
+   "Bias: Increases with n [correct] (pro): False for proper scatter measure",
+   "Measure ∝ (1/n) Σ(xᵢ − x)² [correct] (pro): Missing overline on mean x",
+   "σ² = (1/n) Σ (xᵢ − x)² [correct] (pro): Missing overline on mean x",
+   "σ² = (1/N) Σ fᵢ(xᵢ − x)² [correct] (pro): Missing overline on mean x",
+   "Midpoint xᵢ: (80 + 90)/2 = 85 [teaches] (pro): Specific worked calculation",
+   "xᵢ − x = 85 − 62 = 23 [correct/teaches] (pro): Missing overline on mean x",
+   "Squares are non-neg­ative [this_anchor] (pro): Better placed under squared deviation",
+   "Lnew = Lold − 0.5 [correct] (pro): Assumes class gap is 1",
+   "yᵢ − y = xᵢ − x [correct] (pro): Missing overline on mean x and y",
+   "σ² = Σfᵢxᵢ²/N − (x)² [correct] (pro): Missing overline on mean x",
+   "A: middle assumed mean [correct] (pro): A does not have to be middle",
+   "Unit: Same as data [entailed] (pro): Card has no mention of units",
+   "Variance depends on n [this_anchor] (pro): Better placed under Variance",
+   "N = sum of frequencies [this_anchor] (pro): Defines N, but there is a dedicated anchor for it.",
+   "y = (x − A)/h [this_anchor] (pro): Defines step-deviation, which has its own specific anchor.",
+   "x = A + hȳ [this_anchor] (pro): It is the formula for the mean, belonging to its own anchor.",
+   "x = a + h(Σfᵢuᵢ / N) [this_anchor] (pro): Reconstruction of the mean is a separate dedicated anchor.",
+   "uᵢ are consecutive integers [correct/teaches] (pro): Missing condition: they are consecutive only for equal class widths.",
+   "h is the class width [this_anchor] (pro): Describes class width h, better suited under the step deviation formula.",
+   "N/2: Median class rank [this_anchor] (pro): Finding the median class rank belongs to the median formula conceptually.",
+   "Denom­inator in mean [this_anchor] (pro): Refers generically to the mean formula, better associated there.",
+   "xᵢ: class midpoint [this_anchor] (pro): Has its own exact dedicated anchor.",
+   "No gaps in intervals [this_anchor] (pro): Discusses continuity of intervals, not specifically class midpoints.",
+   "Peak is Modal Class [this_anchor] (pro): Relates to frequencies identifying the mode, not the midpoint.",
+   "ANCHOR Median Variables: not recognisable",
+   "c.f.₁ = f₁ = 6 [correct/teaches] (pro): Provides a specific numerical value true only of the example.",
+   "Mid-point x₁ = 5 [correct/this_anchor/teaches] (pro): Provides a specific numerical value true only of the example.",
+   "M.D. term: f₁|x₁ − M| [this_anchor] (pro): Belongs structurally to the total weighted Mean Deviation.",
+   "N = Σ fᵢ [this_anchor] (pro): Defines N, which has its own target anchor.",
+   "Median needs L − 0.5 [this_anchor] (pro): Refers to making classes continuous, a separate concept.",
+   "Weight: fᵢ × |xᵢ − x| [this_anchor] (pro): Relates directly to computing the weighted mean deviation sums.",
+   "Σ |xᵢ − M| is minimum [this_anchor] (pro): Strict mathematical property with an exact given anchor.",
+   "Scatter is dispersion [this_anchor] (pro): Relates directly to dispersion, which has its own anchor.",
+   "Range = 117 − 0 = 117 [correct/teaches] (pro): Specific example calculation that doesn't generalise.",
+   "Mean x = 530/10 = 53 [correct/teaches] (pro): Specific example calculation that doesn't generalise.",
+   "M.D. = Σ fᵢ|xᵢ − M| / N [this_anchor] (pro): It is the formula for Mean Deviation around Median.",
+   "Σ fᵢ(xᵢ − x) is 0 [this_anchor] (pro): Teaches that signed deviations sum to zero.",
+   "Total spread = 400 [correct/teaches] (pro): Provides a numerical value bound strictly to the card's example.",
+   "M.D. = 400 / 40 = 10 [correct/teaches] (pro): Provides a numerical value bound strictly to the card's example.",
+   "Σ fᵢxᵢ = 1800 [correct/teaches] (pro): Specific numerical sum derived strictly from the card's example.",
+   "Requires sorted data [this_anchor] (pro): Sorting requirement applies to Median, not grouped data formula.",
+   "Range = 60 − 46 = 14 [this_anchor/teaches] (pro): Specific calculation for Batsman B, better under Range.",
+   "Used when data is large [this_anchor] (pro): Describes when to use grouped frequency, not midpoint.",
+   "Equal widths simplify [this_anchor] (pro): Relates to class intervals generally, not midpoint formula.",
+   "σ²: Mean of squared diffs [this_anchor] (pro): Describes variance σ², not standard deviation σ.",
+   "σ² of 1st n: (n²−1)/12 [this_anchor] (pro): Provides variance formula, not standard deviation.",
+   "Multiply by k ⇒ k²σ² [this_anchor] (pro): Describes property of variance σ², not σ.",
+   "N = Σfᵢ [entailed] (pro): The definition of N is not stated in the source text.",
+   "Subtract (Σfᵢyᵢ/N)² term [teaches] (pro): Merely restates a term already visible in the anchor.",
+   "Use absolute values |xᵢ − x| [teaches] (pro): Merely restates the absolute value present in the anchor.",
+   "x = a + h(Σfᵢdᵢ/N) [this_anchor] (pro): Introduces mean formula, better placed under mean step-deviation anchor."
+  ],
+  "lint_examples": [
+   "Locates single value: label_tile",
+   "Misses data scattering: label_tile",
+   "ANCHOR x = 1/n Σᵢ₌₁ⁿ xᵢ: worked_calc",
+   "Simplest dispersion measure: label_tile",
+   "Ignores internal data: label_tile",
+   "Useless for spread: label_tile",
+   "Focuses on magnitude: label_tile",
+   "Length of segment: label_tile",
+   "ANCHOR M.D.(a) = 1/n Σ |xᵢ − a|: worked_calc",
+   "Baseline for variations: label_tile",
+   "Drops the negative sign: label_tile",
+   "Reflects distance on a line: label_tile",
+   "ANCHOR M.D.(M) = 1/n Σ |xᵢ − M|: worked_calc",
+   "Mandatory for median: label_tile",
+   "ANCHOR M = (x(n/2) + x(n/2+1))/2: worked_calc",
+   "Used for repeated values: label_tile",
+   "Sensitive to extremes: label_tile",
+   "Weighted by frequency fᵢ: label_tile",
+   "Considers every data point: label_tile",
+   "Separates location and spread: label_tile",
+   "Maintains original units: label_tile",
+   "Scales by |k|: label_tile",
+   "Treats deviations linearly: label_tile",
+   "Independent of origin: label_tile",
+   "xᵢ and a shift together: label_tile",
+   "New M.D. = |k| × Old M.D.: abbrev",
+   "Units match original data: label_tile",
+   "M.D. differs from Variance: label_tile",
+   "Less sensitive to outliers: label_tile",
+   "Treats deviations linearly: label_tile",
+   "Minimum about the median: label_tile",
+   "Useful for skewed data: label_tile",
+   "M.D. uses all obser­vations: label_tile",
+   "Obser­vations tightly clustered: label_tile",
+   "Measure of instrument precision: label_tile",
+   "Sensitive to sample size n: label_tile",
+   "Normalizing ensures fairness: label_tile",
+   "Average Squared Distance: label_tile",
+   "Assumes uniform spread: label_tile",
+   "Uses positive square root: label_tile",
+   "Matches units of data: label_tile",
+   "Sensitive to outliers: label_tile",
+   "Favors larger deviations: label_tile",
+   "Uses deviation square: label_tile",
+   "SD sensitive to outliers: label_tile",
+   "ANCHOR σ² = 1/N Σ fᵢ(xᵢ − x)²: worked_calc",
+   "Variance scales quad­ratically: label_tile",
+   "Frequencies act as weights: label_tile",
+   "Tracks births and deaths: label_tile",
+   "ANCHOR SD: σ = 1/N √[D]: worked_calc",
+   "Invariant to origin shift: label_tile",
+   "Analyzed Bills of Mortality: label_tile",
+   "Discovered population patterns: label_tile",
+   "Foundations for life tables: label_tile",
+   "Numerator for M.D.: label_tile, abbrev",
+   "Minimized about Median: label_tile",
+   "Locates Median Class: label_tile",
+   "Independent of N parity: label_tile",
+   "Bisects histogram area: label_tile",
+   "Assumes even spread: label_tile",
+   "C: previous cum. freq.: abbrev",
+   "Repres­entative value: label_tile",
+   "Ascending order required: label_tile",
+   "Benchmark for distance: label_tile",
+   "Used for c.f.: label_tile, abbrev",
+   "Average distance from Median: label_tile",
+   "Resistant to outliers: label_tile",
+   "C: prev. cumulative freq.: abbrev",
+   "Sensitive to outliers: label_tile",
+   "Less sensitive to outliers: label_tile",
+   "Fulcrum of distribution: label_tile",
+   "C: preceding c.f.: abbrev",
+   "Planned Purpose needed: label_tile",
+   "Primary vs Secondary data: label_tile",
+   "ANCHOR x = 1/n Σ xᵢ: worked_calc",
+   "Measures: Range, M.D., S.D.: abbrev",
+   "Relative to a central point: label_tile",
+   "Required for median formula: label_tile",
+   "Middle-most after sorting: label_tile",
+   "Ignores extreme magnitudes: label_tile",
+   "Unreliable if data skewed: label_tile",
+   "ANCHOR M.D.(x) = 1/n Σ|xᵢ−x|: worked_calc",
+   "ANCHOR M.D.(M) = 1/N Σfᵢ|xᵢ−M|: worked_calc",
+   "Constant class width h: label_tile",
+   "Use xᵢ for M.D. calculation: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 71,
+   "anchor_worked_calc": 9,
+   "fact_abbrev": 7
+  },
+  "reject": {
+   "under_2_after_lint": 24,
+   "quote_not_verbatim": 3,
+   "under_2_after_gates": 2,
+   "tile_fit": 1,
+   "no_source_card": 1,
+   "anchor_glyph": 1,
+   "verifier_anchor": 3,
+   "verifier_correct": 24,
+   "verifier_teaches": 22,
+   "under_2_after_verify": 30,
+   "verifier_this_anchor": 36,
+   "verifier_entailed": 2,
+   "ambiguous_across_anchors": 3,
+   "under_2_after_ambiguity": 3
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-math11-s-v3-156",
+    "fact": "If not, recheck your l and C",
+    "quote": "The median always lies within the median class; if not, recheck your l and C",
+    "why": "This is a method tip/instruction, not a mathematical fact.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-156",
+    "fact": "In Example 7, N=50",
+    "quote": "In Example 7, N=50, so N/2=25",
+    "why": "Specific to Example 7, not a general truth.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-156",
+    "fact": "Is 28 (the first to cross 25)",
+    "quote": "is 28 (the first to cross 25)",
+    "why": "Specific to the example, not general.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-013",
+    "fact": "Min sum: about median",
+    "quote": "the sum of absolute deviations is minimized when taken about the median",
+    "why": "Missing the critical word 'absolute' for the sum of deviations.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-029",
+    "fact": "New mean becomes kx",
+    "quote": "The new mean becomes kx̄ and the new deviations become |kxᵢ - kx̄| = |k||xᵢ - x̄|",
+    "why": "Missing the overbar on x; 'kx' implies a variable, not mean.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-075",
+    "fact": "Zero only if point is on x",
+    "quote": "If (xᵢ - x̄)² is zero, the point lies exactly on the mean",
+    "why": "Missing overline on x changes meaning",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-076",
+    "fact": "Implies xᵢ = x for all i",
+    "quote": "each individual term must be zero. Therefore, (xᵢ - x̄)² = 0 for every i, which implies xᵢ = x̄",
+    "why": "Missing overline on x changes meaning",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-080",
+    "fact": "Bias: Increases with n",
+    "quote": "The raw sum of squared deviations is not a proper measure of dispersion because it increases with the number of observations",
+    "why": "False for proper scatter measure",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-080",
+    "fact": "Measure ∝ (1/n) Σ(xᵢ − x)²",
+    "quote": "To compare scatter fairly across different sizes of data, we must normalize the sum by dividing by n.",
+    "why": "Missing overline on mean x",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-081",
+    "fact": "σ² = (1/n) Σ (xᵢ − x)²",
+    "quote": "Variance is defined as σ² = (1/n) Σ(xᵢ - x̄)². By taking the mean of the squared deviations, we eliminate the bias",
+    "why": "Missing overline on mean x",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-082",
+    "fact": "σ² = (1/N) Σ fᵢ(xᵢ − x)²",
+    "quote": "When calculating variance for a discrete frequency distribution, we use σ² = (1/N) Σ fᵢ(xᵢ - x̄)², where N = Σ fᵢ.",
+    "why": "Missing overline on mean x",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-096",
+    "fact": "xᵢ − x = 85 − 62 = 23",
+    "quote": "With a mean of 62, the deviation is 23.",
+    "why": "Missing overline on mean x",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-102",
+    "fact": "Lnew = Lold − 0.5",
+    "quote": "subtracting 0.5 from lower limits and adding 0.5 to upper limits.",
+    "why": "Assumes class gap is 1",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-105",
+    "fact": "yᵢ − y = xᵢ − x",
+    "quote": "the deviation for each point remains (yᵢ - ȳ) = (xᵢ + a) - (x̄ + a) = (xᵢ - x̄).",
+    "why": "Missing overline on mean x and y",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-110",
+    "fact": "σ² = Σfᵢxᵢ²/N − (x)²",
+    "quote": "Use Σfᵢ xᵢ² / N - (x̄)² to avoid calculating decimal deviations",
+    "why": "Missing overline on mean x",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-111",
+    "fact": "A: middle assumed mean",
+    "quote": "We choose an 'assumed mean' A (usually the middle value)",
+    "why": "A does not have to be middle",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-139",
+    "fact": "uᵢ are consecutive integers",
+    "quote": "For continuous classes of equal width, uᵢ will always be consecutive integers ..., -2, -1, 0, 1, 2, ...",
+    "why": "Missing condition: they are consecutive only for equal class widths.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-159",
+    "fact": "c.f.₁ = f₁ = 6",
+    "quote": "The frequency f₁ = 6 is also the first cumulative frequency (c.f.₁).",
+    "why": "Provides a specific numerical value true only of the example.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-159",
+    "fact": "Mid-point x₁ = 5",
+    "quote": "multiplied by the distance of the mid-point (5) from the median.",
+    "why": "Provides a specific numerical value true only of the example.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-165",
+    "fact": "Range = 117 − 0 = 117",
+    "quote": "Range = Max - Min = 117 - 0 = 117.",
+    "why": "Specific example calculation that doesn't generalise.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-165",
+    "fact": "Mean x = 530/10 = 53",
+    "quote": "Mean = 530/10 = 53.",
+    "why": "Specific example calculation that doesn't generalise.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-169",
+    "fact": "Total spread = 400",
+    "quote": "In Example 6, involving 40 observations, this sum reaches 400.",
+    "why": "Provides a numerical value bound strictly to the card's example.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-169",
+    "fact": "M.D. = 400 / 40 = 10",
+    "quote": "This total is then normalized by dividing by N to find the mean deviation.",
+    "why": "Provides a numerical value bound strictly to the card's example.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-s-v3-170",
+    "fact": "Σ fᵢxᵢ = 1800",
+    "quote": "this sum, 1800 in our standard case, represents the aggregate value of all observations.",
+    "why": "Specific numerical sum derived strictly from the card's example.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 78,
+   "canon": 0
+  },
+  "facts_checked": 166,
+  "escalated": 166,
+  "escalate_why": {
+   "all_pro": 166
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 91,
+  "struct_sets": 2,
+  "writer_cards": 123,
+  "writer_skips": [
+   {
+    "card": "wc-math11-s-v3-092",
+    "why": "Redundant: duplicate of c7's concept/anchor."
+   },
+   {
+    "card": "wc-math11-s-v3-093",
+    "why": "Redundant: duplicate of c7's concept/anchor."
+   },
+   {
+    "card": "wc-math11-s-v3-094",
+    "why": "Redundant: duplicate of c7's concept/anchor."
+   },
+   {
+    "card": "wc-math11-s-v3-095",
+    "why": "Redundant: duplicate of c7's concept/anchor."
+   },
+   {
+    "card": "wc-math11-s-v3-108",
+    "why": "Duplicated concept of translation invariance."
+   },
+   {
+    "card": "wc-math11-s-v3-112",
+    "why": "No recognisable anchor or facts"
+   },
+   {
+    "card": "wc-math11-s-v3-113",
+    "why": "History context lacks formulaic facts"
+   },
+   {
+    "card": "wc-math11-s-v3-114",
+    "why": "Descriptive history only"
+   },
+   {
+    "card": "wc-math11-s-v3-121",
+    "why": "Redundant with c7/c8"
+   },
+   {
+    "card": "wc-math11-s-v3-122",
+    "why": "Descriptive administrative history"
+   },
+   {
+    "card": "wc-math11-s-v3-124",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-125",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-126",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-127",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-128",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-129",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-130",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-131",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-134",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-136",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-137",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-138",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math11-s-v3-180",
+    "why": "Fewer than 2 true grounded facts"
+   },
+   {
+    "card": "wc-math11-s-v3-186",
+    "why": "Redundant with c5 and c0"
+   },
+   {
+    "card": "wc-math11-s-v3-194",
+    "why": "Redundant with c4"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math11-s-v3-099",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-099",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-099",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-156",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-156",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-156",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-002",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-004",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-006",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-008",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-013",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-014",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-014",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-018",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-018",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-020",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-024",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-024",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-026",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-026",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-029",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-029",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-031",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-032",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-075",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-076",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-078",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-078",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-079",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-079",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-079",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-080",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-080",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-081",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-081",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-082",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-082",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-082",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-096",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-096",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-096",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-100",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-100",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-100",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-102",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-102",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-103",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-103",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-105",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-105",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-105",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-107",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-107",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-109",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-109",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-110",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-110",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-111",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-111",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-111",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-115",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-115",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-116",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-116",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-116",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-117",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-117",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-117",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-119",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-119",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-120",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-120",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-139",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-139",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-139",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-139",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-140",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-140",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-140",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-141",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-141",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-141",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-141",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-142",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-142",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-142",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-143",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-143",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-146",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-146",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-151",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-151",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-157",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-157",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-159",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-159",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-159",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-160",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-160",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-160",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-162",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-162",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-162",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-165",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-165",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-165",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-168",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-168",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-169",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-169",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-169",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-170",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-170",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-171",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-171",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-174",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-174",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-178",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-178",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-182",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-182",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-182",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-188",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-188",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-188",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-188",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-189",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-189",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-189",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-197",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-197",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-197",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-197",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-199",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-199",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-199",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-202",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-s-v3-202",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 2,
+  "circle_misfit": 3,
+  "live_cards": 148,
+  "pilot_cards": 0,
+  "eligible": 125,
+  "skipped": 23,
+  "skip_reasons": {
+   "worked_example": 15,
+   "procedure_only": 1,
+   "history_trivia": 1,
+   "near_duplicate": 6
+  },
+  "drafted_sets": 64,
+  "traps_proposed": 5,
+  "reanchor": [
+   {
+    "from_anchor": "x = (Σ xᵢ)/n",
+    "fact": "Use mid-points for groups",
+    "quote": "For grouped data, mid-points are used to find these values",
+    "source_card_id": "wc-math11-s-v3-014",
+    "level": 25,
+    "better": "Class Midpoint x⁢ᵢ"
+   },
+   {
+    "from_anchor": "Sorting for Median",
+    "fact": "Divides data into halves",
+    "quote": "the median divides the data into two equal halves",
+    "source_card_id": "wc-math11-s-v3-018",
+    "level": 20,
+    "better": "Median (M)"
+   },
+   {
+    "from_anchor": "N = Σ fᵢ",
+    "fact": "fᵢ is the specific count",
+    "quote": "fi is its frequency (the number of times it appears)",
+    "source_card_id": "wc-math11-s-v3-020",
+    "level": 10,
+    "better": "Frequency f⁢ᵢ"
+   },
+   {
+    "from_anchor": "Table for M.D.",
+    "fact": "Denom­inator: sum of fᵢ",
+    "quote": "sum of the 'fi' column is your denominator",
+    "source_card_id": "wc-math11-s-v3-024",
+    "level": 15,
+    "better": "M.D.(x) = (Σf⁢ᵢ|x⁢ᵢ − x|)/N"
+   },
+   {
+    "from_anchor": "Table for M.D.",
+    "fact": "Numerator: Σ fᵢ |xᵢ − x|",
+    "quote": "sum of the last 'fi|xi-x̄|' column is your numerator",
+    "source_card_id": "wc-math11-s-v3-024",
+    "level": 20,
+    "better": "M.D.(x) = (Σf⁢ᵢ|x⁢ᵢ − x|)/N"
+   },
+   {
+    "from_anchor": "min Σ |xᵢ − a| ⇒ a = Median",
+    "fact": "Σ (xᵢ − x) = 0",
+    "quote": "sum of deviations from the mean is zero (Σ(xᵢ - x̄) = 0)",
+    "source_card_id": "wc-math11-s-v3-026",
+    "level": 40,
+    "better": "Σ (x⁢ᵢ − x) = 0"
+   },
+   {
+    "from_anchor": "M.D. Change of Scale",
+    "fact": "M.D. is always non-neg­ative",
+    "quote": "dispersion represents a distance and must always be non-negative, even if the multiplier k is negative",
+    "source_card_id": "wc-math11-s-v3-029",
+    "level": 35,
+    "better": "Mean Deviation"
+   },
+   {
+    "from_anchor": "fᵢ(xᵢ − x)²",
+    "fact": "Squares are non-neg­ative",
+    "quote": "the square ensures all deviations are non-negative, preventing them from canceling each other out.",
+    "source_card_id": "wc-math11-s-v3-096",
+    "level": 25,
+    "better": "(xᵢ − x)² ≥ 0"
+   },
+   {
+    "from_anchor": "Range = xmax − xmin",
+    "fact": "Variance depends on n",
+    "quote": "By dividing by the number of observations (n), we find the variance",
+    "source_card_id": "wc-math11-s-v3-116",
+    "level": 30,
+    "better": "Variance (σ²)"
+   },
+   {
+    "from_anchor": "σ² = Σfixi²/N − x²",
+    "fact": "N = sum of frequencies",
+    "quote": "It applies to discrete data, where N is the sum of frequencies",
+    "source_card_id": "wc-math11-s-v3-117",
+    "level": 15,
+    "better": "N = Σ fᵢ"
+   },
+   {
+    "from_anchor": "σₓ = h · σy",
+    "fact": "y = (x − A)/h",
+    "quote": "When data is transformed using y = (x - A)/h, where A is the assumed mean",
+    "source_card_id": "wc-math11-s-v3-119",
+    "level": 35,
+    "better": "yᵢ = (xᵢ − A)/h"
+   },
+   {
+    "from_anchor": "σx² = h² · σy²",
+    "fact": "x = A + hȳ",
+    "quote": "The new mean y relates to the original mean by x = A + hy",
+    "source_card_id": "wc-math11-s-v3-120",
+    "level": 40,
+    "better": "x = A + hȳ"
+   },
+   {
+    "from_anchor": "uᵢ = (xᵢ − a)/h",
+    "fact": "x = a + h(Σfᵢuᵢ / N)",
+    "quote": "The actual mean is then reconstructed using x̄ = a + h(Σfᵢdᵢ / N).",
+    "source_card_id": "wc-math11-s-v3-139",
+    "level": 40,
+    "better": "x = A + hȳ"
+   },
+   {
+    "from_anchor": "Assumed Mean a",
+    "fact": "h is the class width",
+    "quote": "The common factor 'h' represents the class width.",
+    "source_card_id": "wc-math11-s-v3-140",
+    "level": 10,
+    "better": "uᵢ = (xᵢ − a)/h"
+   },
+   {
+    "from_anchor": "N = Σ fᵢ",
+    "fact": "N/2: Median class rank",
+    "quote": "determines the rank (N/2) used to locate the median class.",
+    "source_card_id": "wc-math11-s-v3-142",
+    "level": 25,
+    "better": "M = l+[(N/2−C)/f]×h"
+   },
+   {
+    "from_anchor": "N = Σ fᵢ",
+    "fact": "Denom­inator in mean",
+    "quote": "This value is the denominator in the mean formula",
+    "source_card_id": "wc-math11-s-v3-142",
+    "level": 15,
+    "better": "x = (Σ fᵢ xᵢ)/N"
+   },
+   {
+    "from_anchor": "Σ fᵢ|xᵢ − M|",
+    "fact": "xᵢ: class midpoint",
+    "quote": "we assume data in each class is centered at its midpoint xᵢ.",
+    "source_card_id": "wc-math11-s-v3-143",
+    "level": 15,
+    "better": "Class Midpoint xᵢ"
+   },
+   {
+    "from_anchor": "Class Midpoint xᵢ",
+    "fact": "No gaps in intervals",
+    "quote": "observations are classified into different class-intervals without gaps along with their respective frequencies.",
+    "source_card_id": "wc-math11-s-v3-146",
+    "level": 20,
+    "better": "Data Correction"
+   },
+   {
+    "from_anchor": "Class Midpoint xᵢ",
+    "fact": "Peak is Modal Class",
+    "quote": "Notice the peak frequency (30) in the 125-135 class; this is the 'modal class'",
+    "source_card_id": "wc-math11-s-v3-146",
+    "level": 30,
+    "better": "Grouped Frequency"
+   },
+   {
+    "from_anchor": "c.f.₁ = f₁",
+    "fact": "M.D. term: f₁|x₁ − M|",
+    "quote": "Contribution of this class to Mean Deviation = f₁|x₁-M| = 6 × 23 = 138.",
+    "source_card_id": "wc-math11-s-v3-159",
+    "level": 25,
+    "better": "Σ fᵢ|xᵢ − M|"
+   },
+   {
+    "from_anchor": "Grouped Frequency",
+    "fact": "N = Σ fᵢ",
+    "quote": "The sum of all frequencies (N) must equal the total number of observations in the dataset.",
+    "source_card_id": "wc-math11-s-v3-160",
+    "level": 10,
+    "better": "N = Σ fᵢ"
+   },
+   {
+    "from_anchor": "Grouped Frequency",
+    "fact": "Median needs L − 0.5",
+    "quote": "converted to continuous boundaries by subtracting 0.5 from the lower limit",
+    "source_card_id": "wc-math11-s-v3-160",
+    "level": 40,
+    "better": "Class Correction"
+   },
+   {
+    "from_anchor": "Grouped Frequency",
+    "fact": "Weight: fᵢ × |xᵢ − x|",
+    "quote": "we multiply the deviation of the class mid-point by the frequency.",
+    "source_card_id": "wc-math11-s-v3-160",
+    "level": 25,
+    "better": "Σ fᵢ|xᵢ − x|"
+   },
+   {
+    "from_anchor": "Mean Deviation",
+    "fact": "Σ |xᵢ − M| is minimum",
+    "quote": "the sum of absolute deviations about the median is the minimum",
+    "source_card_id": "wc-math11-s-v3-162",
+    "level": 55,
+    "better": "min Σ |xᵢ − a| ⇒ a = Median"
+   },
+   {
+    "from_anchor": "x = (Σ xᵢ)/n",
+    "fact": "Scatter is dispersion",
+    "quote": "This scatter is called dispersion. Measuring dispersion helps in judging reliability",
+    "source_card_id": "wc-math11-s-v3-165",
+    "level": 20,
+    "better": "Dispersion"
+   },
+   {
+    "from_anchor": "Median (N is even)",
+    "fact": "M.D. = Σ fᵢ|xᵢ − M| / N",
+    "quote": "Once M is found, mean deviation is calculated by averaging fᵢ|xᵢ - M|.",
+    "source_card_id": "wc-math11-s-v3-168",
+    "level": 50,
+    "better": "M.D.(M) for Discrete"
+   },
+   {
+    "from_anchor": "Σ fᵢ|xᵢ − x|",
+    "fact": "Σ fᵢ(xᵢ − x) is 0",
+    "quote": "Calculating ∑ fᵢ(xᵢ - x̄) without absolute values, which always yields zero.",
+    "source_card_id": "wc-math11-s-v3-169",
+    "level": 60,
+    "better": "Σ (xᵢ − x) = 0"
+   },
+   {
+    "from_anchor": "M = l+[(N/2−C)/f]×h",
+    "fact": "Requires sorted data",
+    "quote": "This measure is often preferred in highly skewed data where the mean is pulled away by outliers. It fails if the data is not sorted.",
+    "source_card_id": "wc-math11-s-v3-171",
+    "level": 40,
+    "better": "Sorting for Median"
+   },
+   {
+    "from_anchor": "xᵢ = (L + U)/2",
+    "fact": "Used when data is large",
+    "quote": "This grouping is used when the data is large or the variable is continuous",
+    "source_card_id": "wc-math11-s-v3-182",
+    "level": 15,
+    "better": "Grouped Frequency"
+   },
+   {
+    "from_anchor": "xᵢ = (L + U)/2",
+    "fact": "Equal widths simplify",
+    "quote": "The widths of classes are usually equal to simplify calculation.",
+    "source_card_id": "wc-math11-s-v3-182",
+    "level": 20,
+    "better": "Grouped Frequency"
+   },
+   {
+    "from_anchor": "σ = √(Σ(xᵢ−x)²/n)",
+    "fact": "σ²: Mean of squared diffs",
+    "quote": "Variance (σ²) uses squared deviations to ensure all terms are non-negative",
+    "source_card_id": "wc-math11-s-v3-188",
+    "level": 30,
+    "better": "Variance (σ²)"
+   },
+   {
+    "from_anchor": "σ = √(Σ(xᵢ−x)²/n)",
+    "fact": "σ² of 1st n: (n²−1)/12",
+    "quote": "For first n natural numbers, variance σ² = (n² - 1) / 12.",
+    "source_card_id": "wc-math11-s-v3-188",
+    "level": 70,
+    "better": "Variance (σ²)"
+   },
+   {
+    "from_anchor": "σ = √(Σ(xᵢ−x)²/n)",
+    "fact": "Multiply by k ⇒ k²σ²",
+    "quote": "If every observation is multiplied by k, the new variance becomes k²σ².",
+    "source_card_id": "wc-math11-s-v3-188",
+    "level": 65,
+    "better": "Variance (σ²)"
+   },
+   {
+    "from_anchor": "dᵢ = (xᵢ − a)/h",
+    "fact": "x = a + h(Σfᵢdᵢ/N)",
+    "quote": "The mean is then computed as x̄ = a + h(Σfᵢdᵢ / N)",
+    "source_card_id": "wc-math11-s-v3-202",
+    "level": 30,
+    "better": "x = A + hȳ"
+   }
+  ],
+  "qa": 1,
+  "accepted_sets": 28,
+  "spent": 0.7626,
+  "ai_calls": 16,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math11-s-v3-002",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dispersion",
+    "level": 20,
+    "why": "It quantifies the variability and spread of observations around a center."
+   },
+   "level": 20,
+   "level_reason": "Introductory concept for variability in Class 11 Statistics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-002.f1",
+     "text": "Measures scatter or spread",
+     "peek": "Dispersion measures the scatter or spread of observations in a distribution",
+     "level": 10,
+     "level_reason": "Primary definition of the term",
+     "type": "other",
+     "source_quote": "Dispersion measures the scatter or spread of observations in a distribution",
+     "source_card_id": "wc-math11-s-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Accurately defines what dispersion measures."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-002.f2",
+     "text": "Small: high consistency",
+     "peek": "A small dispersion suggests that the data points are very close to the center, indicating high consistency",
+     "level": 25,
+     "level_reason": "Relates numerical spread to physical reliability",
+     "type": "consequence",
+     "source_quote": "A small dispersion suggests that the data points are very close to the center, indicating high consistency",
+     "source_card_id": "wc-math11-s-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the implication of a small dispersion."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-002.f3",
+     "text": "Large: less predict­ability",
+     "peek": "A large dispersion indicates a wide variety in the data, suggesting less predictability",
+     "level": 25,
+     "level_reason": "Explains the implication of widely spread data",
+     "type": "consequence",
+     "source_quote": "A large dispersion indicates a wide variety in the data, suggesting less predictability",
+     "source_card_id": "wc-math11-s-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the implication of a large dispersion."
+     }
+    }
+   ],
+   "lookalike_key": "central-vs-spread",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-002"
+   ],
+   "source_quotes": [
+    "Dispersion measures the scatter or spread of observations in a distribution",
+    "A small dispersion suggests that the data points are very close to the center, indicating high consistency",
+    "A large dispersion indicates a wide variety in the data, suggesting less predictability"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It quantifies the variability and spread of observations around a center."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-004",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Median (M)",
+    "level": 20,
+    "why": "It splits sorted data into two equal halves, resisting outliers."
+   },
+   "level": 20,
+   "level_reason": "Standard positional measure of center",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-004.f1",
+     "text": "Pos: (n+1)/2 if n is odd",
+     "peek": "If the number of observations n is odd, the median is the value at position (n+1)/2",
+     "level": 20,
+     "level_reason": "Basic calculation rule for discrete data",
+     "type": "condition",
+     "source_quote": "If the number of observations n is odd, the median is the value at position (n+1)/2",
+     "source_card_id": "wc-math11-s-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the positional formula for median with odd n."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-004.f2",
+     "text": "Not affected by outliers",
+     "peek": "The median is a measure of central tendency that is not affected by extreme outliers",
+     "level": 30,
+     "level_reason": "Highlighting its robustness compared to the mean",
+     "type": "consequence",
+     "source_quote": "The median is a measure of central tendency that is not affected by extreme outliers",
+     "source_card_id": "wc-math11-s-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a fundamental property of the median."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-004.f3",
+     "text": "Requires sorted data",
+     "peek": "To find the median, observations must first be arranged in ascending or descending order",
+     "level": 15,
+     "level_reason": "Pre-condition for valid calculation",
+     "type": "condition",
+     "source_quote": "observations must first be arranged in ascending or descending order",
+     "source_card_id": "wc-math11-s-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a necessary condition for calculating median."
+     }
+    }
+   ],
+   "lookalike_key": "mean-median",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-004"
+   ],
+   "source_quotes": [
+    "If the number of observations n is odd, the median is the value at position (n+1)/2",
+    "The median is a measure of central tendency that is not affected by extreme outliers",
+    "observations must first be arranged in ascending or descending order"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It splits sorted data into two equal halves, resisting outliers."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-006",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Measures of Spread",
+    "level": 20,
+    "why": "Different metrics provide different perspectives on data consistency."
+   },
+   "level": 20,
+   "level_reason": "Categorizes the different tools for quantifying dispersion",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-006.f1",
+     "text": "Range: overall span",
+     "peek": "The Range is the overall span of the data",
+     "level": 10,
+     "level_reason": "Classification of range",
+     "type": "other",
+     "source_quote": "The Range is the overall span",
+     "source_card_id": "wc-math11-s-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines range clearly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-006.f2",
+     "text": "M.D.: average distance",
+     "peek": "Mean Deviation calculates the average distance of all points from a central value",
+     "level": 25,
+     "level_reason": "Conceptual definition of M.D.",
+     "type": "other",
+     "source_quote": "Mean Deviation calculates the average distance of all points from a central value",
+     "source_card_id": "wc-math11-s-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a compact definition of mean deviation."
+     }
+    }
+   ],
+   "lookalike_key": "dispersion-metrics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-006"
+   ],
+   "source_quotes": [
+    "The Range is the overall span",
+    "Mean Deviation calculates the average distance of all points from a central value"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Different metrics provide different perspectives on data consistency."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-007",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Consistency",
+    "level": 25,
+    "why": "High consistency (low dispersion) indicates reliable and stable data."
+   },
+   "level": 25,
+   "level_reason": "Practical application of dispersion in data analysis",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-007.f1",
+     "text": "Low dispersion: consistent",
+     "peek": "When the dispersion is low, the observations are very close to the mean, implying high consistency",
+     "level": 25,
+     "level_reason": "Direct link between spread and reliability",
+     "type": "consequence",
+     "source_quote": "When the dispersion is low, the observations are very close to the mean, implying that the central tendency is a highly accurate representation",
+     "source_card_id": "wc-math11-s-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects low dispersion to data consistency."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-007.f2",
+     "text": "Zero spread: values same",
+     "peek": "For a set where all values are identical, the dispersion is zero",
+     "level": 15,
+     "level_reason": "Defines the lower limit of dispersion",
+     "type": "condition",
+     "source_quote": "For a set where all values are identical, the dispersion is zero",
+     "source_card_id": "wc-math11-s-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the condition for zero spread."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-007"
+   ],
+   "source_quotes": [
+    "When the dispersion is low, the observations are very close to the mean, implying that the central tendency is a highly accurate representation",
+    "For a set where all values are identical, the dispersion is zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "High consistency (low dispersion) indicates reliable and stable data."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-022",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "x = (Σ fᵢ xᵢ)/N",
+    "level": 20,
+    "why": "The mean is the weighted average where each value xi is multiplied by its frequency fi, summed, and then divided by the total N."
+   },
+   "level": 20,
+   "level_reason": "Application of the mean to frequency-based datasets.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-022.f1",
+     "text": "fᵢ acts as a weight",
+     "peek": "The frequency fi acts as a weight; higher frequency values pull the mean closer",
+     "level": 25,
+     "level_reason": "Conceptual understanding of weighted mean.",
+     "type": "other",
+     "source_quote": "The frequency fi acts as a weight",
+     "source_card_id": "wc-math11-s-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the role of f_i conceptually in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-022.f2",
+     "text": "Σ fᵢ xᵢ is the total sum",
+     "peek": "The sum of these products, Σ(fi * xi), gives the total sum of all observations",
+     "level": 20,
+     "level_reason": "Explains the numerator of the formula.",
+     "type": "consequence",
+     "source_quote": "sum of these products, Σ(fi * xi), gives the total sum",
+     "source_card_id": "wc-math11-s-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the numerator of the formula."
+     }
+    }
+   ],
+   "lookalike_key": "central-tendency",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-022"
+   ],
+   "source_quotes": [
+    "The frequency fi acts as a weight",
+    "sum of these products, Σ(fi * xi), gives the total sum"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The mean is the weighted average where each value xi is multiplied by its frequency fi, summed, and then divided by the total N."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-026",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "min Σ |xᵢ − a| ⇒ a = Median",
+    "level": 65,
+    "why": "The sum of absolute deviations Σ|xᵢ - a| is minimized when 'a' is the median of the dataset."
+   },
+   "level": 65,
+   "level_reason": "Crucial JEE property involving optimization in statistics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-026.f1",
+     "text": "f(a) has global minimum",
+     "peek": "the function f(a) = Σ|xᵢ - a| reaches its global minimum when 'a' equals the median",
+     "level": 60,
+     "level_reason": "Formal mathematical description of the property.",
+     "type": "consequence",
+     "source_quote": "function f(a) = Σ|xᵢ - a| reaches its global minimum when 'a' equals the median",
+     "source_card_id": "wc-math11-s-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Formalizes the concept of the global minimum."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-026.f2",
+     "text": "Not for squared deviations",
+     "peek": "this property does not hold for squared deviations, which are minimized by the mean",
+     "level": 75,
+     "level_reason": "Advanced distinction between M.D. and Variance optimization.",
+     "type": "condition",
+     "source_quote": "does not hold for squared deviations, which are minimized by the mean",
+     "source_card_id": "wc-math11-s-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies the difference between absolute and squared deviations."
+     }
+    }
+   ],
+   "lookalike_key": "optimization-stats",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-026"
+   ],
+   "source_quotes": [
+    "function f(a) = Σ|xᵢ - a| reaches its global minimum when 'a' equals the median",
+    "does not hold for squared deviations, which are minimized by the mean"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The sum of absolute deviations Σ|xᵢ - a| is minimized when 'a' is the median of the dataset."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-031",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Coeff. of M.D.",
+    "level": 30,
+    "why": "Allows comparison of variability between datasets with different units or magnitudes."
+   },
+   "level": 30,
+   "level_reason": "Introduces relative measures after absolute measures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-031.f1",
+     "text": "Is a dimen­sionless number",
+     "peek": "Since numerator and denominator have same units, the units cancel leaving a pure number",
+     "level": 25,
+     "level_reason": "Explains the relative nature of the coefficient.",
+     "type": "other",
+     "source_quote": "Since both the numerator and denominator have the same units, the units cancel out, leaving a pure number",
+     "source_card_id": "wc-math11-s-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the property that the coefficient is unitless."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-031.f2",
+     "text": "Lower: more concen­trated",
+     "peek": "A lower coefficient indicates that the data is more concentrated around the central value",
+     "level": 40,
+     "level_reason": "Interpreting the coefficient in terms of consistency.",
+     "type": "consequence",
+     "source_quote": "A lower coefficient indicates that the data is more concentrated around the central value relative to its magnitude",
+     "source_card_id": "wc-math11-s-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the interpretation of a lower coefficient."
+     }
+    }
+   ],
+   "lookalike_key": "relative-dispersion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-031"
+   ],
+   "source_quotes": [
+    "Since both the numerator and denominator have the same units, the units cancel out, leaving a pure number",
+    "A lower coefficient indicates that the data is more concentrated around the central value relative to its magnitude"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Allows comparison of variability between datasets with different units or magnitudes."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-032",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "M.D. = 0",
+    "level": 40,
+    "why": "Identifies the limiting case of zero variability in a dataset."
+   },
+   "level": 40,
+   "level_reason": "Critical understanding of the properties of absolute values in sums.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-032.f1",
+     "text": "Needs all xᵢ to be identical",
+     "peek": "Mean Deviation is zero if and only if all observations in the dataset are identical",
+     "level": 40,
+     "level_reason": "Teaches the strict requirement for zero dispersion.",
+     "type": "condition",
+     "source_quote": "Mean Deviation is zero if and only if all observations in the dataset are identical",
+     "source_card_id": "wc-math11-s-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the condition for M.D. being zero."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-032.f2",
+     "text": "M.D. > 0 if any xᵢ differs",
+     "peek": "If even a single data point differs from the rest, the M.D. will strictly be greater than zero",
+     "level": 45,
+     "level_reason": "Highlights the sensitivity of M.D. to any variation.",
+     "type": "consequence",
+     "source_quote": "If even a single data point differs from the rest, the M.D. will strictly be greater than zero",
+     "source_card_id": "wc-math11-s-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the contrapositive/inequality condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-032.f3",
+     "text": "Σ|xᵢ − a| must be zero",
+     "peek": "For M.D. to be zero, the sum of absolute deviations must be exactly zero",
+     "level": 35,
+     "level_reason": "Mathematical condition for the formula's numerator.",
+     "type": "condition",
+     "source_quote": "For M.D. to be exactly zero, the sum of absolute deviations Σ|xᵢ - a| must be zero",
+     "source_card_id": "wc-math11-s-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the intermediate step that requires all identical values."
+     }
+    }
+   ],
+   "lookalike_key": "zero-dispersion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-032"
+   ],
+   "source_quotes": [
+    "Mean Deviation is zero if and only if all observations in the dataset are identical",
+    "If even a single data point differs from the rest, the M.D. will strictly be greater than zero",
+    "For M.D. to be exactly zero, the sum of absolute deviations Σ|xᵢ - a| must be zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the limiting case of zero variability in a dataset."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-034",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Σ fᵢ |xᵢ − x|",
+    "level": 35,
+    "why": "The numerator of Mean Deviation representing total geometric distance from the center."
+   },
+   "level": 35,
+   "level_reason": "Conceptual hurdle: understanding why we use absolute values vs simple sums.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-034.f1",
+     "text": "Is total absolute dispersion",
+     "peek": "Summing weighted distances gives the total absolute dispersion of the dataset",
+     "level": 25,
+     "level_reason": "Defining the physical meaning of the summation.",
+     "type": "other",
+     "source_quote": "Summing these across all observations gives the total absolute dispersion",
+     "source_card_id": "wc-math11-s-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains what the summation physically represents."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-034.f2",
+     "text": "fi |xi − x| for grouped data",
+     "peek": "Multiply each absolute distance by its frequency fᵢ to find its contribution to the sum",
+     "level": 30,
+     "level_reason": "Step for frequency distributions.",
+     "type": "other",
+     "source_quote": "For grouped data, we multiply each distance by its frequency fi to find the total distance",
+     "source_card_id": "wc-math11-s-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies the term for grouped data components."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-034"
+   ],
+   "source_quotes": [
+    "Summing these across all observations gives the total absolute dispersion",
+    "For grouped data, we multiply each distance by its frequency fi to find the total distance"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The numerator of Mean Deviation representing total geometric distance from the center."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-035",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "M.D.(M) for Discrete",
+    "level": 40,
+    "why": "Procedure to find dispersion about the median in frequency-based datasets."
+   },
+   "level": 40,
+   "level_reason": "Combines median calculation with dispersion measurement.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-035.f1",
+     "text": "Find c.f. ≥ N/2",
+     "peek": "Median is the value whose cumulative frequency first reaches or exceeds N/2",
+     "level": 40,
+     "level_reason": "Key identification step for median in discrete data.",
+     "type": "condition",
+     "source_quote": "we find the first observation whose c.f. is greater than or equal to N/2",
+     "source_card_id": "wc-math11-s-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the condition to identify the median class or value."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-035.f2",
+     "text": "M.D.(M) = 1/N Σ fᵢ|xᵢ − M|",
+     "peek": "Formula for Mean Deviation about the Median using total frequency N",
+     "level": 35,
+     "level_reason": "Standard formula application.",
+     "type": "symbol",
+     "source_quote": "calculate the absolute deviations |xi - M| for every value, multiply by their respective frequencies",
+     "source_card_id": "wc-math11-s-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formula for a conceptual label anchor."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-035"
+   ],
+   "source_quotes": [
+    "we find the first observation whose c.f. is greater than or equal to N/2",
+    "calculate the absolute deviations |xi - M| for every value, multiply by their respective frequencies"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Procedure to find dispersion about the median in frequency-based datasets."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-075",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "(xᵢ − x)² ≥ 0",
+    "level": 30,
+    "why": "Fundamental property that ensures squared deviations do not cancel out."
+   },
+   "level": 30,
+   "level_reason": "Prerequisite for understanding Variance and Standard Deviation.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-075.f1",
+     "text": "Prevents signs cancelling",
+     "peek": "Squaring ensures every term is ≥ 0, overcoming the issue where deviations sum to zero",
+     "level": 35,
+     "level_reason": "Mathematical reasoning for squaring in variance.",
+     "type": "cause",
+     "source_quote": "Squaring ensures that every term is ≥ 0, which overcomes the sign issue where positive and negative deviations would otherwise sum to zero",
+     "source_card_id": "wc-math11-s-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-075.f2",
+     "text": "Is strictly increasing",
+     "peek": "Sum of squared deviations is a strictly increasing function of distance from the mean",
+     "level": 50,
+     "level_reason": "Functional property relevant for JEE optimization.",
+     "type": "consequence",
+     "source_quote": "this property ensures that the sum of squared deviations is a strictly increasing function of the distance from the mean",
+     "source_card_id": "wc-math11-s-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "squared-deviations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-075"
+   ],
+   "source_quotes": [
+    "Squaring ensures that every term is ≥ 0, which overcomes the sign issue where positive and negative deviations would otherwise sum to zero",
+    "this property ensures that the sum of squared deviations is a strictly increasing function of the distance from the mean"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental property that ensures squared deviations do not cancel out."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-079",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Σn²",
+    "level": 20,
+    "why": "Essential for calculating variance and sums of squares in sequences and statistics."
+   },
+   "level": 20,
+   "level_reason": "Fundamental identity used as a building block for variance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-079.f1",
+     "text": "Σᵢ₌₁ⁿ i² = n(n+1)(2n+1)/6",
+     "peek": "The sum of squares of the first n natural numbers is n(n+1)(2n+1)/6",
+     "level": 15,
+     "level_reason": "Basic sequence identity required for Class 11 statistics.",
+     "type": "value",
+     "source_quote": "The sum 1² + 2² + ... + n² is calculated using the algebraic formula n(n+1)(2n+1)/6.",
+     "source_card_id": "wc-math11-s-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-079.f2",
+     "text": "Condition: starts at 1",
+     "peek": "The formula applies only when the sequence begins at 1 and increases by 1.",
+     "level": 35,
+     "level_reason": "Crucial application constraint to avoid calculation errors.",
+     "type": "condition",
+     "source_quote": "It applies only when the sequence begins at 1 and increases by 1.",
+     "source_card_id": "wc-math11-s-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-079.f3",
+     "text": "Grows proportional to n³",
+     "peek": "The sum grows faster than the sum of natural numbers, proportional to n³, because each term is a square.",
+     "level": 25,
+     "level_reason": "Conceptual understanding of the growth rate of the series.",
+     "type": "consequence",
+     "source_quote": "The sum grows faster than the sum of natural numbers, proportional to n³, because each new term is a square.",
+     "source_card_id": "wc-math11-s-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-079.f4",
+     "text": "For n = 10, sum is 385",
+     "peek": "The sum of squares of the first 10 natural numbers is 385.",
+     "level": 20,
+     "level_reason": "Commonly used value in JEE and school examinations.",
+     "type": "value",
+     "source_quote": "Memorize the result for small n: n=10 is 385, n=5 is 55.",
+     "source_card_id": "wc-math11-s-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-079"
+   ],
+   "source_quotes": [
+    "The sum 1² + 2² + ... + n² is calculated using the algebraic formula n(n+1)(2n+1)/6.",
+    "It applies only when the sequence begins at 1 and increases by 1.",
+    "The sum grows faster than the sum of natural numbers, proportional to n³, because each new term is a square.",
+    "Memorize the result for small n: n=10 is 385, n=5 is 55."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Essential for calculating variance and sums of squares in sequences and statistics."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-081",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Variance (σ²)",
+    "level": 15,
+    "why": "Standardizes the measure of scatter by calculating the average squared deviation."
+   },
+   "level": 15,
+   "level_reason": "Standard introductory formula for statistics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-081.f1",
+     "text": "Is always non−neg­ative",
+     "peek": "The value of variance is always greater than or equal to zero.",
+     "level": 25,
+     "level_reason": "Basic property stemming from the squaring of deviations.",
+     "type": "condition",
+     "source_quote": "This value indicates how much, on average, the observations deviate from the center. It is always non-negative.",
+     "source_card_id": "wc-math11-s-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-081.f2",
+     "text": "Units are squared",
+     "peek": "Variance is expressed in the square of the original units (e.g., m² if data is in meters).",
+     "level": 30,
+     "level_reason": "Important for physical interpretations and dimensional consistency.",
+     "type": "unit",
+     "source_quote": "Variance is expressed in the square of the original units; for example, if xᵢ is in meters, σ² is in square meters.",
+     "source_card_id": "wc-math11-s-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "variance_vs_sd",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-081"
+   ],
+   "source_quotes": [
+    "This value indicates how much, on average, the observations deviate from the center. It is always non-negative.",
+    "Variance is expressed in the square of the original units; for example, if xᵢ is in meters, σ² is in square meters."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standardizes the measure of scatter by calculating the average squared deviation."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-082",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Grouped Variance",
+    "level": 35,
+    "why": "Extends variance to frequency distributions where data points are repeated."
+   },
+   "level": 35,
+   "level_reason": "Standard calculation required for Class 11 grouped data sets.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-082.f1",
+     "text": "N = Σ fᵢ",
+     "peek": "In the variance formula for grouped data, N represents the sum of all frequencies.",
+     "level": 20,
+     "level_reason": "Fundamental definition of total frequency N.",
+     "type": "symbol",
+     "source_quote": "where N = Σ fᵢ. For a continuous distribution, xᵢ becomes the midpoint of the classes.",
+     "source_card_id": "wc-math11-s-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-082.f2",
+     "text": "xᵢ: midpoint for classes",
+     "peek": "For continuous distributions, xᵢ is taken as the midpoint of the class interval.",
+     "level": 40,
+     "level_reason": "Prerequisite step for calculating variance in grouped data.",
+     "type": "condition",
+     "source_quote": "For a continuous distribution, xᵢ becomes the midpoint of the classes.",
+     "source_card_id": "wc-math11-s-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-082"
+   ],
+   "source_quotes": [
+    "where N = Σ fᵢ. For a continuous distribution, xᵢ becomes the midpoint of the classes.",
+    "For a continuous distribution, xᵢ becomes the midpoint of the classes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Extends variance to frequency distributions where data points are repeated."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-100",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "x = A + hȳ",
+    "level": 40,
+    "why": "The Step-Deviation method for efficiently calculating the mean of large or continuous datasets."
+   },
+   "level": 40,
+   "level_reason": "Intermediate method for calculating central tendency.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-100.f1",
+     "text": "yᵢ = (xᵢ − A)/h",
+     "peek": "We define yᵢ = (xᵢ - A)/h. This 'codes' the data into smaller, easier numbers",
+     "level": 35,
+     "level_reason": "Defining the transformed variable yᵢ.",
+     "type": "symbol",
+     "source_quote": "We define yᵢ = (xᵢ - A)/h. This 'codes' the data into smaller, easier numbers.",
+     "source_card_id": "wc-math11-s-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-100.f2",
+     "text": "h: common class width",
+     "peek": "h (usually class width). This 'Step-Deviation' method is vital for continuous distributions",
+     "level": 30,
+     "level_reason": "Identifying the scaling factor h.",
+     "type": "symbol",
+     "source_quote": "a common factor 'h' (usually class width).",
+     "source_card_id": "wc-math11-s-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-100.f3",
+     "text": "Mean is a linear operator",
+     "peek": "Because the mean is a linear operator, the relationship ̄x = A + hȳ holds",
+     "level": 55,
+     "level_reason": "Mathematical justification for the step-deviation formula.",
+     "type": "cause",
+     "source_quote": "Because the mean is a linear operator, the relationship ̄x = A + hȳ holds.",
+     "source_card_id": "wc-math11-s-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "step-deviation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-100"
+   ],
+   "source_quotes": [
+    "We define yᵢ = (xᵢ - A)/h. This 'codes' the data into smaller, easier numbers.",
+    "a common factor 'h' (usually class width).",
+    "Because the mean is a linear operator, the relationship ̄x = A + hȳ holds."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Step-Deviation method for efficiently calculating the mean of large or continuous datasets."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-103",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "σy² = k²σx²",
+    "level": 65,
+    "why": "Describes how variance scales quadratically when every observation is multiplied by a constant."
+   },
+   "level": 65,
+   "level_reason": "Fundamental property of dispersion under scaling operations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-103.f1",
+     "text": "yi = k·xi",
+     "peek": "When every observation xᵢ is scaled by a factor k to become yᵢ = kxᵢ",
+     "level": 50,
+     "level_reason": "Condition for the quadratic scaling of variance.",
+     "type": "condition",
+     "source_quote": "every observation xᵢ is scaled by a factor k to become yᵢ = kxᵢ",
+     "source_card_id": "wc-math11-s-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-103.f2",
+     "text": "σy = |k|σx",
+     "peek": "For standard deviation, the effect is linear: σy = |k|σx",
+     "level": 55,
+     "level_reason": "Distinguishing variance scaling from standard deviation scaling.",
+     "type": "consequence",
+     "source_quote": "For standard deviation, the effect is linear: σy = |k|σx.",
+     "source_card_id": "wc-math11-s-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "variance-transformation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-103"
+   ],
+   "source_quotes": [
+    "every observation xᵢ is scaled by a factor k to become yᵢ = kxᵢ",
+    "For standard deviation, the effect is linear: σy = |k|σx."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how variance scales quadratically when every observation is multiplied by a constant."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-105",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "σ²(x + a) = σ²(x)",
+    "level": 60,
+    "why": "Variance is invariant under translation, meaning shifting data doesn't change its spread."
+   },
+   "level": 60,
+   "level_reason": "Important theoretical property of dispersion measures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-105.f1",
+     "text": "yᵢ = xᵢ + a",
+     "peek": "If every observation xᵢ in a set is increased by a constant value 'a', the new observations become yᵢ = xᵢ + a",
+     "level": 40,
+     "level_reason": "Defining the translation operation on the dataset.",
+     "type": "condition",
+     "source_quote": "every observation xᵢ in a set is increased by a constant value 'a'",
+     "source_card_id": "wc-math11-s-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-105.f2",
+     "text": "Variance is origin blind",
+     "peek": "Only the mean changes; the variance is 'blind' to origin shifts",
+     "level": 55,
+     "level_reason": "Conceptual shortcut for translation problems.",
+     "type": "other",
+     "source_quote": "Only the mean changes; the variance is 'blind' to origin shifts.",
+     "source_card_id": "wc-math11-s-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "variance-transformation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-105"
+   ],
+   "source_quotes": [
+    "every observation xᵢ in a set is increased by a constant value 'a'",
+    "Only the mean changes; the variance is 'blind' to origin shifts."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Variance is invariant under translation, meaning shifting data doesn't change its spread."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-107",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Var(X ± C) = Var(X)",
+    "level": 55,
+    "why": "Formal statement of variance independence from changes in the origin."
+   },
+   "level": 55,
+   "level_reason": "Core property used to simplify statistical computations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-107.f1",
+     "text": "yᵢ = xᵢ − C",
+     "peek": "if we define yᵢ = xᵢ - C, then the mean ȳ is also shifted: ȳ = x̄ - C",
+     "level": 45,
+     "level_reason": "Mathematical setup for origin independence.",
+     "type": "symbol",
+     "source_quote": "if we define yᵢ = xᵢ - C, then the mean ȳ is also shifted",
+     "source_card_id": "wc-math11-s-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-107.f2",
+     "text": "Uses Assumed Mean method",
+     "peek": "allows us to subtract a large 'Assumed Mean' from every data point... without changing the final variance",
+     "level": 50,
+     "level_reason": "Application of translation invariance in calculations.",
+     "type": "other",
+     "source_quote": "subtract a large 'Assumed Mean' from every data point to make the numbers easier to square",
+     "source_card_id": "wc-math11-s-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "variance-transformation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-107"
+   ],
+   "source_quotes": [
+    "if we define yᵢ = xᵢ - C, then the mean ȳ is also shifted",
+    "subtract a large 'Assumed Mean' from every data point to make the numbers easier to square"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formal statement of variance independence from changes in the origin."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-109",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Data Correction",
+    "level": 75,
+    "why": "Method to fix mean and variance when specific observations are found to be incorrect."
+   },
+   "level": 75,
+   "level_reason": "Common JEE problem type involving multi-step correction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-109.f1",
+     "text": "Σ xnew = Σ xold − xw + xc",
+     "peek": "To fix the mean, subtract the wrong value from the incorrect total sum and add the right value",
+     "level": 60,
+     "level_reason": "Correcting the sum of observations for a new mean.",
+     "type": "other",
+     "source_quote": "subtract the wrong value from the incorrect total sum and add the right value",
+     "source_card_id": "wc-math11-s-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-109.f2",
+     "text": "Find incorrect Σxi² first",
+     "peek": "For variance... you must first find the incorrect sum of squares (Σxi²) using the incorrect variance and mean",
+     "level": 75,
+     "level_reason": "High-level step for correcting variance.",
+     "type": "other",
+     "source_quote": "first find the incorrect sum of squares (Σxi²) using the incorrect variance and mean.",
+     "source_card_id": "wc-math11-s-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-109.f3",
+     "text": "Correct Σxi²: −xw² + xc²",
+     "peek": "Correct this sum by subtracting the square of the wrong observation and adding the square of the correct one",
+     "level": 80,
+     "level_reason": "Specific formulaic correction for variance components.",
+     "type": "other",
+     "source_quote": "subtracting the square of the wrong observation and adding the square of the correct one.",
+     "source_card_id": "wc-math11-s-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-109"
+   ],
+   "source_quotes": [
+    "subtract the wrong value from the incorrect total sum and add the right value",
+    "first find the incorrect sum of squares (Σxi²) using the incorrect variance and mean.",
+    "subtracting the square of the wrong observation and adding the square of the correct one."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Method to fix mean and variance when specific observations are found to be incorrect."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-111",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "yᵢ = (xᵢ − A)/h",
+    "level": 55,
+    "why": "The variable transformation used in the step-deviation method to simplify arithmetic."
+   },
+   "level": 55,
+   "level_reason": "Practical computational method for large datasets.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-111.f1",
+     "text": "Var(x) = h² × Var(y)",
+     "peek": "The variance of x is then h² times the variance of y",
+     "level": 65,
+     "level_reason": "Key relationship between transformed and original variance.",
+     "type": "consequence",
+     "source_quote": "The variance of x is then h² times the variance of y.",
+     "source_card_id": "wc-math11-s-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-111.f2",
+     "text": "h: class width",
+     "peek": "a common factor h (usually the class width)",
+     "level": 30,
+     "level_reason": "Identifying the scaling constant.",
+     "type": "symbol",
+     "source_quote": "a common factor h (usually the class width).",
+     "source_card_id": "wc-math11-s-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "step-deviation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-111"
+   ],
+   "source_quotes": [
+    "The variance of x is then h² times the variance of y.",
+    "a common factor h (usually the class width)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The variable transformation used in the step-deviation method to simplify arithmetic."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-115",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Vital statistics",
+    "level": 20,
+    "why": "It monitors population growth and public welfare through demographic data."
+   },
+   "level": 20,
+   "level_reason": "Introduces basic terminology and historical context of statistics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-115.f1",
+     "text": "Origin: Arthashas­tra",
+     "peek": "Kautilya, also known as Chanakya, authored the Arthshastra around 300 B.C.",
+     "level": 20,
+     "level_reason": "Historical fact found in NCERT statistics introductions.",
+     "type": "site",
+     "source_quote": "authored the Arthshastra around 300 B.C., which serves as a landmark document in the history of statistics",
+     "source_card_id": "wc-math11-s-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-115.f2",
+     "text": "Records are descriptive",
+     "peek": "These records were primarily descriptive and used for immediate state objectives.",
+     "level": 25,
+     "level_reason": "Distinguishes ancient methods from modern inferential theory.",
+     "type": "condition",
+     "source_quote": "These records were primarily descriptive and used for immediate state objectives rather than for complex statistical inference",
+     "source_card_id": "wc-math11-s-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-115"
+   ],
+   "source_quotes": [
+    "authored the Arthshastra around 300 B.C., which serves as a landmark document in the history of statistics",
+    "These records were primarily descriptive and used for immediate state objectives rather than for complex statistical inference"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It monitors population growth and public welfare through demographic data."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-117",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "σ² = Σfixi²/N − x²",
+    "level": 40,
+    "why": "An efficient computational form for calculating variance."
+   },
+   "level": 40,
+   "level_reason": "Commonly used variance shortcut for discrete frequency distributions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-117.f1",
+     "text": "σ² is non-neg­ative",
+     "peek": "The result is always non-negative.",
+     "level": 20,
+     "level_reason": "Basic property of variance being a squared sum.",
+     "type": "condition",
+     "source_quote": "The result is always non-negative",
+     "source_card_id": "wc-math11-s-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes a direct mathematical property of the anchor formula's result."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-117.f2",
+     "text": "Subtract Square of Mean",
+     "peek": "Subtract the square of the overall mean from the average of the squares.",
+     "level": 35,
+     "level_reason": "Clarifies the order of operations in the shortcut formula.",
+     "type": "consequence",
+     "source_quote": "we first find the average of the squares of the data points, then subtract the square of the overall mean",
+     "source_card_id": "wc-math11-s-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a specific operation unique to this variance formula."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-s-v3-034",
+      "correction": "Mean Deviation uses absolute values; only Variance subtracts the square of the mean."
+     }
+    }
+   ],
+   "lookalike_key": "variance-forms",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-117"
+   ],
+   "source_quotes": [
+    "The result is always non-negative",
+    "we first find the average of the squares of the data points, then subtract the square of the overall mean"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "An efficient computational form for calculating variance."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-139",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "uᵢ = (xᵢ − a)/h",
+    "level": 20,
+    "why": "Scaling and shifting data simplifies arithmetic when calculating the mean of large values."
+   },
+   "level": 20,
+   "level_reason": "Introduces the standard step-deviation method for frequency distributions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-139.f1",
+     "text": "uᵢ: Step-devi­ation",
+     "peek": "Step-deviation is a refinement of the shortcut method where uᵢ = (xᵢ − a)/h.",
+     "level": 15,
+     "level_reason": "Basic definition of the step-deviation variable.",
+     "type": "symbol",
+     "source_quote": "Step-deviation is a refinement of the shortcut method. After shifting the origin by 'a', we divide the resulting deviations by the class width 'h'",
+     "source_card_id": "wc-math11-s-v3-139",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the step-deviation variable."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-139.f2",
+     "text": "Represents change of scale",
+     "peek": "Dividing deviations by the class width 'h' represents a change of scale in the data.",
+     "level": 25,
+     "level_reason": "Conceptual understanding of the transformation type.",
+     "type": "consequence",
+     "source_quote": "we divide the resulting deviations by the class width 'h', where dᵢ = (xᵢ - a) / h. This represents a change of scale.",
+     "source_card_id": "wc-math11-s-v3-139",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the statistical concept represented by the transformation."
+     }
+    }
+   ],
+   "lookalike_key": "stat-scaling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-139"
+   ],
+   "source_quotes": [
+    "Step-deviation is a refinement of the shortcut method. After shifting the origin by 'a', we divide the resulting deviations by the class width 'h'",
+    "we divide the resulting deviations by the class width 'h', where dᵢ = (xᵢ - a) / h. This represents a change of scale."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Scaling and shifting data simplifies arithmetic when calculating the mean of large values."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-140",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Assumed Mean a",
+    "level": 15,
+    "why": "Choosing a central value as the origin reduces large data to smaller, manageable deviations."
+   },
+   "level": 15,
+   "level_reason": "Standard parameters for grouping data.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-140.f1",
+     "text": "a is near the middle",
+     "peek": "The assumed mean 'a' is chosen from the data, often near the middle, to simplify calculations.",
+     "level": 10,
+     "level_reason": "Basic rule for selecting the assumed mean.",
+     "type": "condition",
+     "source_quote": "The assumed mean 'a' is chosen from the data, often near the middle.",
+     "source_card_id": "wc-math11-s-v3-140",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a useful heuristic for selecting the assumed mean."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-140.f2",
+     "text": "a is where uᵢ is zero",
+     "peek": "In a distribution table, the assumed mean 'a' is the xᵢ value where the step-deviation uᵢ is zero.",
+     "level": 25,
+     "level_reason": "Connecting the assumed mean to the transformed table.",
+     "type": "site",
+     "source_quote": "In a table, 'a' is the xᵢ value where the step-deviation dᵢ is zero.",
+     "source_card_id": "wc-math11-s-v3-140",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how to locate 'a' natively in a step-deviation table."
+     }
+    }
+   ],
+   "lookalike_key": "stat-scaling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-140"
+   ],
+   "source_quotes": [
+    "The assumed mean 'a' is chosen from the data, often near the middle.",
+    "In a table, 'a' is the xᵢ value where the step-deviation dᵢ is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Choosing a central value as the origin reduces large data to smaller, manageable deviations."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-141",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Median (Grouped)",
+    "level": 30,
+    "why": "Calculates the central value in continuous data where observations are spread across intervals."
+   },
+   "level": 30,
+   "level_reason": "Core interpolation method for continuous statistics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-141.f1",
+     "text": "l: lower limit of class",
+     "peek": "In the median formula, 'l' is the lower limit of the median class.",
+     "level": 10,
+     "level_reason": "Variable identification.",
+     "type": "symbol",
+     "source_quote": "'l' is the lower limit of the median class.",
+     "source_card_id": "wc-math11-s-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines l as the lower limit of the median class."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-141.f2",
+     "text": "f: median class frequency",
+     "peek": "In the median formula, 'f' is the frequency of the median class itself.",
+     "level": 10,
+     "level_reason": "Variable identification.",
+     "type": "symbol",
+     "source_quote": "'f' is the frequency of the median class itself",
+     "source_card_id": "wc-math11-s-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines f as the median class frequency."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-141.f3",
+     "text": "l < Median < l + h",
+     "peek": "The calculated median must always lie between the lower limit 'l' and upper limit 'l + h' of the median class.",
+     "level": 35,
+     "level_reason": "Important sanity check for students.",
+     "type": "condition",
+     "source_quote": "Always check that l < Median < l+h. If not, you picked the wrong class or variable.",
+     "source_card_id": "wc-math11-s-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important bound check for grouped median calculations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-141.f4",
+     "text": "Make data continuous",
+     "peek": "If data is not continuous, convert it by adjusting upper and lower limits before finding the median.",
+     "level": 55,
+     "level_reason": "Handling non-continuous data intervals.",
+     "type": "condition",
+     "source_quote": "one must first convert it into a continuous frequency distribution by subtracting a value from the lower limit and adding the same value",
+     "source_card_id": "wc-math11-s-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Essential prerequisite missing step for finding bounds accurately."
+     }
+    }
+   ],
+   "lookalike_key": "grouped-median",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-141"
+   ],
+   "source_quotes": [
+    "'l' is the lower limit of the median class.",
+    "'f' is the frequency of the median class itself",
+    "Always check that l < Median < l+h. If not, you picked the wrong class or variable.",
+    "one must first convert it into a continuous frequency distribution by subtracting a value from the lower limit and adding the same value"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the central value in continuous data where observations are spread across intervals."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-151",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Frequency fᵢ",
+    "level": 15,
+    "why": "Weights each observation according to its occurrence in the dataset."
+   },
+   "level": 15,
+   "level_reason": "Basic component of all grouped statistics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-151.f1",
+     "text": "fᵢ: count of occurrences",
+     "peek": "Frequencies fᵢ denote the number of times each unique observation xᵢ occurs.",
+     "level": 10,
+     "level_reason": "Basic definition of frequency.",
+     "type": "symbol",
+     "source_quote": "Frequencies fᵢ denote the number of times each unique observation xᵢ occurs in the total dataset.",
+     "source_card_id": "wc-math11-s-v3-151",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines what frequency counts."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-151.f2",
+     "text": "Acts like mass",
+     "peek": "Frequency acts like the 'mass' of a point; a higher fᵢ gives more weight to position xᵢ.",
+     "level": 40,
+     "level_reason": "Conceptual analogy for weighted averages.",
+     "type": "other",
+     "source_quote": "Frequency acts like the 'mass' of a point in physics; a point with fᵢ=5 is like a 5 kg mass",
+     "source_card_id": "wc-math11-s-v3-151",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "A useful physical analogy to intuition weighted averages."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-151"
+   ],
+   "source_quotes": [
+    "Frequencies fᵢ denote the number of times each unique observation xᵢ occurs in the total dataset.",
+    "Frequency acts like the 'mass' of a point in physics; a point with fᵢ=5 is like a 5 kg mass"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Weights each observation according to its occurrence in the dataset."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-162",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mean Deviation",
+    "level": 50,
+    "why": "Measures average absolute distance from a center, though mathematically limited."
+   },
+   "level": 50,
+   "level_reason": "Focuses on theoretical limitations and advanced properties of MD.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-162.f1",
+     "text": "Not differ­entiable at 0",
+     "peek": "The absolute value function prevents MD from being used in complex algebraic derivations",
+     "level": 75,
+     "level_reason": "High-level calculus-based limitation of the absolute deviation measure.",
+     "type": "condition",
+     "source_quote": "the absolute value function is not differentiable at zero, it complicates theoretical work.",
+     "source_card_id": "wc-math11-s-v3-162",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a mathematical limitation of using absolute values here."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-162.f2",
+     "text": "Standard Deviation is better",
+     "peek": "Squaring deviations (Variance/SD) is preferred over absolute values for scientific work",
+     "level": 45,
+     "level_reason": "Comparison of dispersion measures for engineering applications.",
+     "type": "other",
+     "source_quote": "Standard Deviation, which squares deviations to remove signs, is preferred for most scientific",
+     "source_card_id": "wc-math11-s-v3-162",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contrasts Mean Deviation with a more robust analytical measure."
+     }
+    }
+   ],
+   "lookalike_key": "dispersion-metrics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-162"
+   ],
+   "source_quotes": [
+    "the absolute value function is not differentiable at zero, it complicates theoretical work.",
+    "Standard Deviation, which squares deviations to remove signs, is preferred for most scientific"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Measures average absolute distance from a center, though mathematically limited."
+  },
+  {
+   "set_id": "mf-wc-math11-s-v3-189",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Unknown Obser­vations",
+    "level": 65,
+    "why": "Solve for two missing values using the linear sum from the mean and the sum of squares from the variance."
+   },
+   "level": 65,
+   "level_reason": "Common multi-step algebraic application of statistical formulas.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-s-v3-189.f1",
+     "text": "Mean gives sum x+y",
+     "peek": "The mean provides a linear equation for the sum of the missing values.",
+     "level": 40,
+     "level_reason": "First step in solving for two variables.",
+     "type": "consequence",
+     "source_quote": "The mean provides a linear equation for the sum of the missing values.",
+     "source_card_id": "wc-math11-s-v3-189",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how mean is used for unknown observations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-189.f2",
+     "text": "σ² gives sum of squares",
+     "peek": "The variance provides a second-degree equation involving the sum of their squares.",
+     "level": 50,
+     "level_reason": "Second step, forming a system of equations.",
+     "type": "consequence",
+     "source_quote": "The variance, which measures the average squared deviation, provides a second-degree equation involving the sum of their squares.",
+     "source_card_id": "wc-math11-s-v3-189",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how variance is used for unknown observations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-s-v3-189.f3",
+     "text": "Solve t² − St + P = 0",
+     "peek": "Solve the quadratic t² - St + xy = 0 where S is the sum and P is the product of unknowns.",
+     "level": 75,
+     "level_reason": "Efficient algebraic shortcut for finding the specific values.",
+     "type": "other",
+     "source_quote": "Then solve the quadratic t² - St + xy = 0 to find the two observations.",
+     "source_card_id": "wc-math11-s-v3-189",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the quadratic formulation to find unknowns."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-s-v3-189"
+   ],
+   "source_quotes": [
+    "The mean provides a linear equation for the sum of the missing values.",
+    "The variance, which measures the average squared deviation, provides a second-degree equation involving the sum of their squares.",
+    "Then solve the quadratic t² - St + xy = 0 to find the two observations."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Solve for two missing values using the linear sum from the mean and the sum of squares from the variance."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-b74903e5-480a-",
+   "chapter_id": "jee-math-11-statistics",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "If SD of x is σ, SD of (x − x)/σ is?",
+    "level": 25,
+    "why": "Standardised variable (x−x̄)/σ always has mean 0 and standard deviation 1."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-b74903e5-480a-.a",
+     "text": "1",
+     "peek": "If SD of x is σ, SD of (x − x̄)/σ is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "1",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "b74903e5-480a-4e96-a599-222d089757c9"
+   ],
+   "source_quotes": [
+    "If SD of x is σ, SD of (x − x̄)/σ is?",
+    "1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Standardised variable (x−x̄)/σ always has mean 0 and standard deviation 1."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-math11-s-v3-015",
+   "title": "Step 2: Calculating Raw Deviations (xᵢ − a)",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-083",
+   "title": "Example 8: Analyzing xi = 6, 8, ..., 24 with n=10",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-084",
+   "title": "Example 8: Sum of Squared Deviations Σ(xi - x̄)² = 330",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-085",
+   "title": "Example 8 Results: Mean, Variance, and σ",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-086",
+   "title": "Example 9 Totals: Discrete Frequency Analysis",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-089",
+   "title": "Calculation of Mean for Continuous Data: x̄ = Σfixi/N",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-104",
+   "title": "Example 13: Variance of Scaled Observations",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-106",
+   "title": "Example 14: Solving for Missing Observations",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-132",
+   "title": "Analyzing Frequency Table Components: Example 4",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-133",
+   "title": "Totals in Frequency Distributions: Example 4 Analysis",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-154",
+   "title": "Calculation of Σfᵢxᵢ for grouped data mean",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-158",
+   "title": "Step-by-Step Mean Deviation Setup",
+   "reason": "procedure_only"
+  },
+  {
+   "card": "wc-math11-s-v3-177",
+   "title": "The Statistical Legacy of Karl Pearson (1857–1936)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-s-v3-191",
+   "title": "Calculating M.D. for Grouped Data: Step-by-Step",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-195",
+   "title": "Concept of dispersion: Case study of batsman B",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-200",
+   "title": "M.D. Calculation for Grouped Data: Example 4",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-203",
+   "title": "Discrete Frequency SD: Example 11 Calculation",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-s-v3-021",
+   "title": "Total Observations N = Σ fi in Grouped Data",
+   "reason": "near_duplicate",
+   "of": "wc-math11-s-v3-142"
+  },
+  {
+   "card": "wc-math11-s-v3-101",
+   "title": "Shortcut for Variance: Step-Deviation Method",
+   "reason": "near_duplicate",
+   "of": "wc-math11-s-v3-111"
+  },
+  {
+   "card": "wc-math11-s-v3-135",
+   "title": "Total Weighted Absolute Deviation About Median",
+   "reason": "near_duplicate",
+   "of": "wc-math11-s-v3-169"
+  },
+  {
+   "card": "wc-math11-s-v3-190",
+   "title": "Mean Deviation About Mean: Ungrouped Data",
+   "reason": "near_duplicate",
+   "of": "wc-math11-s-v3-131"
+  },
+  {
+   "card": "wc-math11-s-v3-201",
+   "title": "Mean Deviation about Median: Grouped Discrete Data",
+   "reason": "near_duplicate",
+   "of": "wc-math11-s-v3-131"
+  },
+  {
+   "card": "wc-math11-s-v3-025",
+   "title": "Mean Deviation about Median for Discrete Data",
+   "reason": "near_duplicate",
+   "of": "wc-math11-s-v3-131"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math11-s-v3-001",
+  "wc-math11-s-v3-002",
+  "wc-math11-s-v3-003",
+  "wc-math11-s-v3-004",
+  "wc-math11-s-v3-005",
+  "wc-math11-s-v3-006",
+  "wc-math11-s-v3-007",
+  "wc-math11-s-v3-008",
+  "wc-math11-s-v3-009",
+  "wc-math11-s-v3-010",
+  "wc-math11-s-v3-012",
+  "wc-math11-s-v3-013",
+  "wc-math11-s-v3-014",
+  "wc-math11-s-v3-016",
+  "wc-math11-s-v3-017",
+  "wc-math11-s-v3-018",
+  "wc-math11-s-v3-019",
+  "wc-math11-s-v3-020",
+  "wc-math11-s-v3-022",
+  "wc-math11-s-v3-023",
+  "wc-math11-s-v3-024",
+  "wc-math11-s-v3-026",
+  "wc-math11-s-v3-027",
+  "wc-math11-s-v3-028",
+  "wc-math11-s-v3-029",
+  "wc-math11-s-v3-030",
+  "wc-math11-s-v3-031",
+  "wc-math11-s-v3-032",
+  "wc-math11-s-v3-033",
+  "wc-math11-s-v3-034",
+  "wc-math11-s-v3-035",
+  "wc-math11-s-v3-036",
+  "wc-math11-s-v3-075",
+  "wc-math11-s-v3-076",
+  "wc-math11-s-v3-077",
+  "wc-math11-s-v3-078",
+  "wc-math11-s-v3-079",
+  "wc-math11-s-v3-080",
+  "wc-math11-s-v3-081",
+  "wc-math11-s-v3-082",
+  "wc-math11-s-v3-087",
+  "wc-math11-s-v3-088",
+  "wc-math11-s-v3-090",
+  "wc-math11-s-v3-091",
+  "wc-math11-s-v3-092",
+  "wc-math11-s-v3-093",
+  "wc-math11-s-v3-094",
+  "wc-math11-s-v3-095",
+  "wc-math11-s-v3-096",
+  "wc-math11-s-v3-097",
+  "wc-math11-s-v3-098",
+  "wc-math11-s-v3-099",
+  "wc-math11-s-v3-100",
+  "wc-math11-s-v3-102",
+  "wc-math11-s-v3-103",
+  "wc-math11-s-v3-105",
+  "wc-math11-s-v3-107",
+  "wc-math11-s-v3-108",
+  "wc-math11-s-v3-109",
+  "wc-math11-s-v3-110",
+  "wc-math11-s-v3-111",
+  "wc-math11-s-v3-112",
+  "wc-math11-s-v3-113",
+  "wc-math11-s-v3-114",
+  "wc-math11-s-v3-115",
+  "wc-math11-s-v3-116",
+  "wc-math11-s-v3-117",
+  "wc-math11-s-v3-118",
+  "wc-math11-s-v3-119",
+  "wc-math11-s-v3-120",
+  "wc-math11-s-v3-121",
+  "wc-math11-s-v3-122",
+  "wc-math11-s-v3-123",
+  "wc-math11-s-v3-124",
+  "wc-math11-s-v3-125",
+  "wc-math11-s-v3-126",
+  "wc-math11-s-v3-127",
+  "wc-math11-s-v3-128",
+  "wc-math11-s-v3-129",
+  "wc-math11-s-v3-130",
+  "wc-math11-s-v3-131",
+  "wc-math11-s-v3-134",
+  "wc-math11-s-v3-136",
+  "wc-math11-s-v3-137",
+  "wc-math11-s-v3-138",
+  "wc-math11-s-v3-139",
+  "wc-math11-s-v3-140",
+  "wc-math11-s-v3-141",
+  "wc-math11-s-v3-142",
+  "wc-math11-s-v3-143",
+  "wc-math11-s-v3-144",
+  "wc-math11-s-v3-145",
+  "wc-math11-s-v3-146",
+  "wc-math11-s-v3-150",
+  "wc-math11-s-v3-151",
+  "wc-math11-s-v3-152",
+  "wc-math11-s-v3-156",
+  "wc-math11-s-v3-157",
+  "wc-math11-s-v3-159",
+  "wc-math11-s-v3-160",
+  "wc-math11-s-v3-162",
+  "wc-math11-s-v3-163",
+  "wc-math11-s-v3-165",
+  "wc-math11-s-v3-168",
+  "wc-math11-s-v3-169",
+  "wc-math11-s-v3-170",
+  "wc-math11-s-v3-171",
+  "wc-math11-s-v3-173",
+  "wc-math11-s-v3-174",
+  "wc-math11-s-v3-176",
+  "wc-math11-s-v3-178",
+  "wc-math11-s-v3-180",
+  "wc-math11-s-v3-181",
+  "wc-math11-s-v3-182",
+  "wc-math11-s-v3-183",
+  "wc-math11-s-v3-184",
+  "wc-math11-s-v3-185",
+  "wc-math11-s-v3-186",
+  "wc-math11-s-v3-188",
+  "wc-math11-s-v3-189",
+  "wc-math11-s-v3-192",
+  "wc-math11-s-v3-194",
+  "wc-math11-s-v3-197",
+  "wc-math11-s-v3-199",
+  "wc-math11-s-v3-202"
+ ],
+ "import": {
+  "batch_id": "b-00a845c52125",
+  "at": "2026-12-22T02:05:03.750335+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 28,
+  "imported": 28,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-11-statistics",
+    "set_count": 28,
+    "content_ceiling": 70,
+    "content_hash": "sha256:a03faa9d02d9565433a06276bee8e261841ee68dfcc0c8f35048123177452c43"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-7462507e68a9",
+   "at": "2026-12-22T02:05:03.769262+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-math-11-statistics",
+     "set_count": 29,
+     "content_ceiling": 70,
+     "content_hash": "sha256:09dd27ffc59c646d3f6bada6ebd166e80a119f5f6a56055aa58bb44ecd26c6f6"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

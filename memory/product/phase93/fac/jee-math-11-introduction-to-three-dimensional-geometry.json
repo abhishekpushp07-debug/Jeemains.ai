@@ -1,0 +1,3028 @@
+{
+ "at": "2026-12-22T01:04:44.737375+00:00",
+ "chapter": "jee-math-11-introduction-to-three-dimensional-geometry",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-11-introduction-to-three-dimensional-geometry",
+  "skipped_by_model": 3,
+  "traps": 0,
+  "traps_verified": 1,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR x = OL, y = LM: not recognisable",
+   "ANCHOR P = PlaneYZ ∩ ZX ∩ XY: not recognisable",
+   "z < 0 for V to VIII [this_anchor] (pro): Applies generally to octants V-VIII, not just IV, V, VI",
+   "ANCHOR PQ² = PA² + AQ²: not recognisable",
+   "ANCHOR AQ² = AN² + NQ²: not recognisable",
+   "PA² + PB² = 2k² [correct/teaches] (pro): Specific example, not universally true",
+   "Gives quadratic in 3D [correct/teaches] (pro): Locus is not always a quadratic",
+   "Isosceles if 2 sides equal [this_anchor] (pro): Applies to general triangles, not Pythagoras",
+   "2D rules apply in 3D [correct/this_anchor/teaches] (pro): Too broad, not all 2D rules apply",
+   "x-axis point: (x, 0, 0) [this_anchor] (pro): ",
+   "x: distance from y-axis [correct/teaches] (pro): Coordinates can be negative, distances are strictly positive",
+   "y: distance from x-axis [correct/teaches] (pro): Coordinates can be negative, distances are strictly positive",
+   "ANCHOR CA² = Σ Δx²: not recognisable",
+   "x: dist from YZ plane [correct/teaches] (pro): Coordinate x can be negative, distance is positive",
+   "x-axis: y = 0, z = 0 [this_anchor] (pro): "
+  ],
+  "lint_examples": [
+   "Floor = XY plane: ascii_subscript",
+   "z > 0: point is above XY: ascii_subscript",
+   "z < 0: point is below XY: ascii_subscript",
+   "x > 0: in front of YZ: ascii_subscript",
+   "x < 0: behind YZ-plane: ascii_subscript, ascii_minus",
+   "y > 0: right of ZX-plane: ascii_subscript, ascii_minus",
+   "y < 0: left of ZX-plane: ascii_subscript, ascii_minus",
+   "Named XOYZ: label_tile",
+   "Bound by rays OX, OY, OZ: label_tile",
+   "I to IV: z > 0: ascii_subscript",
+   "Octant II: (-, +, +): ascii_subscript",
+   "Common to all axes: label_tile",
+   "Meeting point of octants: label_tile",
+   "Octant V below Octant I: label_tile",
+   "ANCHOR Noctants = 2³ = 8: worked_calc",
+   "Height z = ± |PM|: ascii_subscript",
+   "ANCHOR z = dist(P, XY-plane): ascii_minus",
+   "ANCHOR x = dist(P, YZ-plane): ascii_minus",
+   "Intersection of XY & XZ: label_tile",
+   "Perp to x and z axes: label_tile",
+   "ANCHOR XY-plane: z = 0: ascii_minus",
+   "ANCHOR ZX-plane: y = 0: ascii_minus",
+   "Octant II: (-, +, +): ascii_subscript",
+   "z > 0 for Octants I to IV: ascii_subscript",
+   "Octant IV: (+, -, +): ascii_subscript",
+   "Octant VI: (-, +, -): ascii_subscript",
+   "Sum squares then root: label_tile",
+   "AB = BC or BC = CA or CA = AB: ascii_subscript",
+   "Right angle at vertex B: label_tile",
+   "AB = BC = CD = DA: ascii_subscript",
+   "AC = BD: ascii_subscript",
+   "Condition: 2a > AB: ascii_subscript",
+   "Locus is AB if 2a = AB: ascii_subscript",
+   "No points if 2a < AB: ascii_subscript",
+   "xG = (x₁+x₂+x₃)/3: ascii_subscript",
+   "xM = (x₁ + x₂)/2: ascii_subscript",
+   "PM = MQ = PQ/2: ascii_subscript",
+   "Right-an­gled if sum fits: label_tile",
+   "Locus of equidistant pts: label_tile",
+   "Uses three variables: label_tile",
+   "XY plane: z = 0: ascii_subscript",
+   "Formed by pairs of axes: label_tile",
+   "Systematic solid geometry: label_tile",
+   "Equations of second degree: label_tile",
+   "Octant II: (-, +, +): ascii_subscript",
+   "Octant VI: (-, +, -): ascii_subscript",
+   "Mutually perpen­dicular: label_tile",
+   "Perpen­dicular to XY plane: label_tile",
+   "Diagonal of parallel­opiped: label_tile",
+   "AB = CD and BC = AD: ascii_subscript",
+   "Midpoint AC = Midpoint BD: ascii_subscript",
+   "AC = BD for rectangle: ascii_subscript",
+   "AB = CD and BC = DA: ascii_subscript",
+   "Defined by n-tuple: label_tile",
+   "XY plane: z = 0: ascii_subscript"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 31,
+   "fact_ascii_minus": 3,
+   "fact_label_tile": 19,
+   "anchor_worked_calc": 1,
+   "anchor_ascii_minus": 4
+  },
+  "reject": {
+   "under_2_after_lint": 25,
+   "anchor_fit": 1,
+   "number_not_in_source": 2,
+   "under_2_after_gates": 2,
+   "tile_fit": 1,
+   "quote_not_verbatim": 1,
+   "verifier_anchor": 5,
+   "verifier_this_anchor": 5,
+   "under_2_after_verify": 5,
+   "verifier_correct": 6,
+   "verifier_teaches": 6
+  },
+  "trap_sources": {},
+  "card_review": [
+   {
+    "card": "wc-math11-ittdg-v3-050",
+    "fact": "PA² + PB² = 2k²",
+    "quote": "PA² + PB² = 2k² requires substituting the distance formula for P(x, y, z)",
+    "why": "Specific example, not universally true",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-ittdg-v3-050",
+    "fact": "Gives quadratic in 3D",
+    "quote": "results in an equation of the form x² + y² + z² + Dx + Ey + Fz + G = 0",
+    "why": "Locus is not always a quadratic",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-ittdg-v3-052",
+    "fact": "2D rules apply in 3D",
+    "quote": "3D, triangles always lie on a flat plane even though their vertices are defined in space",
+    "why": "Too broad, not all 2D rules apply",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-ittdg-v3-067",
+    "fact": "x: distance from y-axis",
+    "quote": "The x-coordinate (abscissa) represents the perpendicular distance of the point from the y-axis",
+    "why": "Coordinates can be negative, distances are strictly positive",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-ittdg-v3-067",
+    "fact": "y: distance from x-axis",
+    "quote": "while the y-coordinate (ordinate) represents its distance from the x-axis.",
+    "why": "Coordinates can be negative, distances are strictly positive",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-ittdg-v3-077",
+    "fact": "x: dist from YZ plane",
+    "quote": "coordinates represent the perpendicular distances of P from the YZ, ZX, and XY planes",
+    "why": "Coordinate x can be negative, distance is positive",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 20,
+   "canon": 0
+  },
+  "facts_checked": 74,
+  "escalated": 74,
+  "escalate_why": {
+   "all_pro": 74
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 2,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 50,
+  "struct_sets": 0,
+  "writer_cards": 66,
+  "writer_skips": [
+   {
+    "card": "wc-math11-ittdg-v3-056",
+    "why": "No recognisable formula or concept anchor"
+   },
+   {
+    "card": "wc-math11-ittdg-v3-057",
+    "why": "No recognisable formula or concept anchor"
+   },
+   {
+    "card": "wc-math11-ittdg-v3-074",
+    "why": "Historical facts lack identifiable anchor formula"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math11-ittdg-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-001",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-010",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-010",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-014",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-014",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-016",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-017",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-017",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-019",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-020",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-021",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-025",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-025",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-026",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-027",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-030",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-034",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-044",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-050",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-050",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-052",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-052",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-065",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-067",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-067",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-071",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-071",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-077",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-ittdg-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 4,
+  "live_cards": 72,
+  "pilot_cards": 0,
+  "eligible": 66,
+  "skipped": 6,
+  "skip_reasons": {
+   "long_derivation": 1,
+   "worked_example": 1,
+   "history_trivia": 2,
+   "near_duplicate": 2
+  },
+  "drafted_sets": 30,
+  "traps_proposed": 6,
+  "reanchor": [
+   {
+    "from_anchor": "Octants IV, V, VI",
+    "fact": "z < 0 for V to VIII",
+    "quote": "Octants V through VIII constitute the lower half-space where the z-coordinate is negative.",
+    "source_card_id": "wc-math11-ittdg-v3-026",
+    "level": 35,
+    "better": "Octant Signs"
+   },
+   {
+    "from_anchor": "XY Plane",
+    "fact": "x-axis point: (x, 0, 0)",
+    "quote": "a point on the x-axis has both y and z as zero (x, 0, 0).",
+    "source_card_id": "wc-math11-ittdg-v3-065",
+    "level": 30,
+    "better": "x-axis: (x, 0, 0)"
+   },
+   {
+    "from_anchor": "P(x, y, z)",
+    "fact": "x-axis: y = 0, z = 0",
+    "quote": "A point on an axis has two coordinates zero (e.g., x-axis is (x, 0, 0))",
+    "source_card_id": "wc-math11-ittdg-v3-077",
+    "level": 25,
+    "better": "x-axis: (x, 0, 0)"
+   }
+  ],
+  "qa": 0,
+  "accepted_sets": 20,
+  "spent": 0.3433,
+  "ai_calls": 9,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-001",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "3D Coordinate System",
+    "level": 10,
+    "why": "It defines the unique position of any object in physical space using three numerical values."
+   },
+   "level": 10,
+   "level_reason": "Introductory definition of spatial coordinates.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-001.f1",
+     "text": "Requires (x, y, z) triple",
+     "peek": "To define a position uniquely, we need three numerical values called coordinates (x, y, z)",
+     "level": 10,
+     "level_reason": "Basics of defining a point in three-dimensional space.",
+     "type": "condition",
+     "source_quote": "we need three mutually perpendicular planes. The distance of the point from each of these planes provides three numerical values",
+     "source_card_id": "wc-math11-ittdg-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-001.f2",
+     "text": "Uses 3 perpen­dicular planes",
+     "peek": "The system uses three mutually perpendicular planes to locate a point in Euclidean 3D space",
+     "level": 15,
+     "level_reason": "Definition of the geometric framework for 3D coordinates.",
+     "type": "other",
+     "source_quote": "To define such a position uniquely, we need three mutually perpendicular planes.",
+     "source_card_id": "wc-math11-ittdg-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-001.f3",
+     "text": "Distance is perpen­dicular",
+     "peek": "The distances to the coordinate planes must be measured along lines perpendicular to those planes",
+     "level": 25,
+     "level_reason": "Specific geometric condition for coordinate measurement.",
+     "type": "condition",
+     "source_quote": "The distances must be measured along lines perpendicular to these planes.",
+     "source_card_id": "wc-math11-ittdg-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "3d-coords",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-001"
+   ],
+   "source_quotes": [
+    "we need three mutually perpendicular planes. The distance of the point from each of these planes provides three numerical values",
+    "To define such a position uniquely, we need three mutually perpendicular planes.",
+    "The distances must be measured along lines perpendicular to these planes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines the unique position of any object in physical space using three numerical values."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-002",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Coordinate Planes",
+    "level": 15,
+    "why": "They serve as the fundamental reference surfaces for all spatial measurements."
+   },
+   "level": 15,
+   "level_reason": "Basic visualization of planes in 3D geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-002.f1",
+     "text": "x-coord: distance from YZ",
+     "peek": "The x-coordinate is the perpendicular distance of the point from the YZ-plane",
+     "level": 20,
+     "level_reason": "Correctly identifying which plane corresponds to which coordinate.",
+     "type": "consequence",
+     "source_quote": "distance from YZ-plane is the x-coordinate.",
+     "source_card_id": "wc-math11-ittdg-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-002.f2",
+     "text": "Axes are inter­sections",
+     "peek": "The lines where the coordinate planes intersect are the coordinate axes",
+     "level": 25,
+     "level_reason": "Geometric relationship between planes and axes.",
+     "type": "other",
+     "source_quote": "The lines where these planes intersect are the coordinate axes.",
+     "source_card_id": "wc-math11-ittdg-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "3d-planes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-002"
+   ],
+   "source_quotes": [
+    "distance from YZ-plane is the x-coordinate.",
+    "The lines where these planes intersect are the coordinate axes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "They serve as the fundamental reference surfaces for all spatial measurements."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-010",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Prime Notation",
+    "level": 25,
+    "why": "Explicitly names the positive and negative directions for each axis in an octant."
+   },
+   "level": 25,
+   "level_reason": "Alternative naming convention for octants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-010.f1",
+     "text": "Prime (') means negative",
+     "peek": "In octant notation, a prime symbol indicates that the coordinate along that axis is negative",
+     "level": 20,
+     "level_reason": "Decoding the prime symbol in 3D geometry.",
+     "type": "symbol",
+     "source_quote": "Prime (') means negative. No prime means positive. O is the origin divider.",
+     "source_card_id": "wc-math11-ittdg-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-010.f2",
+     "text": "X'OYZ: x < 0, y > 0, z > 0",
+     "peek": "X'OYZ denotes the octant where x is negative while y and z are positive",
+     "level": 30,
+     "level_reason": "Applying notation to determine coordinate signs.",
+     "type": "condition",
+     "source_quote": "X'OYZ denotes the region where x is negative, but y and z are positive.",
+     "source_card_id": "wc-math11-ittdg-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-010.f3",
+     "text": "X'OY'Z': Octant VII",
+     "peek": "The notation X'OY'Z' corresponds to Octant VII where all coordinates are negative",
+     "level": 40,
+     "level_reason": "Matching prime notation to Roman numeral octant numbering.",
+     "type": "example",
+     "source_quote": "Similarly, X'OY'Z' represents the region where all three coordinates are negative (Octant VII).",
+     "source_card_id": "wc-math11-ittdg-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "octant-id",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-010"
+   ],
+   "source_quotes": [
+    "Prime (') means negative. No prime means positive. O is the origin divider.",
+    "X'OYZ denotes the region where x is negative, but y and z are positive.",
+    "Similarly, X'OY'Z' represents the region where all three coordinates are negative (Octant VII)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explicitly names the positive and negative directions for each axis in an octant."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-016",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P ↔ (x, y, z)",
+    "level": 10,
+    "why": "Every point in 3D space corresponds to exactly one ordered triplet (x, y, z) and every triplet identifies exactly one point."
+   },
+   "level": 10,
+   "level_reason": "Fundamental axiom of analytical geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-016.f1",
+     "text": "Mapping: one-to-one",
+     "peek": "There is a perfect one-to-one correspondence between points and triplets.",
+     "level": 10,
+     "level_reason": "Basic property of the system.",
+     "type": "other",
+     "source_quote": "The Cartesian coordinate system establishes a perfect one-to-one correspondence between points in physical space and the set of ordered triplets",
+     "source_card_id": "wc-math11-ittdg-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-016.f2",
+     "text": "(1,2,3) ≠ (3,2,1)",
+     "peek": "Order matters: different triplets correspond to different points in space.",
+     "level": 15,
+     "level_reason": "Highlights the 'ordered' nature of triplets.",
+     "type": "example",
+     "source_quote": "(1, 2, 3) and (3, 2, 1) are two entirely different points in space.",
+     "source_card_id": "wc-math11-ittdg-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-016.f3",
+     "text": "Needs fixed origin",
+     "peek": "The correspondence assumes a fixed origin and fixed mutually perpendicular axes.",
+     "level": 25,
+     "level_reason": "Defines the frame of reference requirements.",
+     "type": "condition",
+     "source_quote": "It assumes a fixed origin and fixed mutually perpendicular axes.",
+     "source_card_id": "wc-math11-ittdg-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-016"
+   ],
+   "source_quotes": [
+    "The Cartesian coordinate system establishes a perfect one-to-one correspondence between points in physical space and the set of ordered triplets",
+    "(1, 2, 3) and (3, 2, 1) are two entirely different points in space.",
+    "It assumes a fixed origin and fixed mutually perpendicular axes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Every point in 3D space corresponds to exactly one ordered triplet (x, y, z) and every triplet identifies exactly one point."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-019",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "x-axis: (x, 0, 0)",
+    "level": 15,
+    "why": "Any point lying strictly on the x-axis has its y and z coordinates equal to zero."
+   },
+   "level": 15,
+   "level_reason": "Basic property of coordinate axes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-019.f1",
+     "text": "y = 0 and z = 0",
+     "peek": "For a point to lie on the x-axis, both y and z must be zero.",
+     "level": 10,
+     "level_reason": "Direct algebraic condition for the axis.",
+     "type": "condition",
+     "source_quote": "For a point to lie on the x-axis, its distance from the XY-plane (z) must be zero, and its distance from the XZ-plane (y) must also be zero.",
+     "source_card_id": "wc-math11-ittdg-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-019.f2",
+     "text": "Origin: (0, 0, 0)",
+     "peek": "The origin is the point on the axis where x is also zero.",
+     "level": 5,
+     "level_reason": "Simplest case on the axis.",
+     "type": "example",
+     "source_quote": "This rule applies to all points on the line, including the origin where x is also zero.",
+     "source_card_id": "wc-math11-ittdg-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "axis-points",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-019"
+   ],
+   "source_quotes": [
+    "For a point to lie on the x-axis, its distance from the XY-plane (z) must be zero, and its distance from the XZ-plane (y) must also be zero.",
+    "This rule applies to all points on the line, including the origin where x is also zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Any point lying strictly on the x-axis has its y and z coordinates equal to zero."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-020",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "y-axis: (0, y, 0)",
+    "level": 15,
+    "why": "For any point located on the y-axis, the x and z coordinates are precisely zero."
+   },
+   "level": 15,
+   "level_reason": "Basic property of coordinate axes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-020.f1",
+     "text": "x = 0 and z = 0",
+     "peek": "For any point located on the y-axis, the x and z coordinates are precisely zero.",
+     "level": 10,
+     "level_reason": "Direct algebraic condition for the axis.",
+     "type": "condition",
+     "source_quote": "For any point located on the y-axis, the x and z coordinates are precisely zero.",
+     "source_card_id": "wc-math11-ittdg-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-020.f2",
+     "text": "Inter­section: YZ & XY",
+     "peek": "The y-axis is the line where the YZ-plane and the XY-plane meet.",
+     "level": 30,
+     "level_reason": "Geometric definition as intersection of planes.",
+     "type": "site",
+     "source_quote": "The y-axis is the line where the YZ-plane and the XY-plane meet.",
+     "source_card_id": "wc-math11-ittdg-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "axis-points",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-020"
+   ],
+   "source_quotes": [
+    "For any point located on the y-axis, the x and z coordinates are precisely zero.",
+    "The y-axis is the line where the YZ-plane and the XY-plane meet."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For any point located on the y-axis, the x and z coordinates are precisely zero."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-021",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "z-axis: (0, 0, z)",
+    "level": 15,
+    "why": "A point residing on the z-axis always has an x-coordinate of zero and a y-coordinate of zero."
+   },
+   "level": 15,
+   "level_reason": "Basic property of coordinate axes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-021.f1",
+     "text": "x = 0 and y = 0",
+     "peek": "A point residing on the z-axis always has x and y coordinates of zero.",
+     "level": 10,
+     "level_reason": "Direct algebraic condition for the axis.",
+     "type": "condition",
+     "source_quote": "A point residing on the z-axis always has an x-coordinate of zero and a y-coordinate of zero.",
+     "source_card_id": "wc-math11-ittdg-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-021.f2",
+     "text": "Inter­section: XZ & YZ",
+     "peek": "The z-axis is formed by the intersection of the XZ and YZ planes.",
+     "level": 30,
+     "level_reason": "Geometric definition as intersection of planes.",
+     "type": "site",
+     "source_quote": "formed by the intersection of the XZ and YZ planes.",
+     "source_card_id": "wc-math11-ittdg-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-021.f3",
+     "text": "z: distance from XY-plane",
+     "peek": "The z-coordinate represents the directed distance from the XY-plane.",
+     "level": 15,
+     "level_reason": "Definition of z-coordinate along the axis.",
+     "type": "other",
+     "source_quote": "This coordinate represents the directed distance from the XY-plane along the z-axis.",
+     "source_card_id": "wc-math11-ittdg-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "axis-points",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-021"
+   ],
+   "source_quotes": [
+    "A point residing on the z-axis always has an x-coordinate of zero and a y-coordinate of zero.",
+    "formed by the intersection of the XZ and YZ planes.",
+    "This coordinate represents the directed distance from the XY-plane along the z-axis."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A point residing on the z-axis always has an x-coordinate of zero and a y-coordinate of zero."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-025",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Octants I, II, III",
+    "level": 30,
+    "why": "The signs of (x, y, z) define the octant"
+   },
+   "level": 30,
+   "level_reason": "Understanding octant naming conventions and signs.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-025.f1",
+     "text": "Octant I: (+, +, +)",
+     "peek": "In the First Octant (I), all coordinates are positive.",
+     "level": 25,
+     "level_reason": "Definition of the primary octant.",
+     "type": "value",
+     "source_quote": "In the First Octant (I), all coordinates are positive, corresponding to the region XOYZ.",
+     "source_card_id": "wc-math11-ittdg-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-025.f2",
+     "text": "Octant III: (-, -, +)",
+     "peek": "The Third Octant (III) has both x and y negative while z remains positive.",
+     "level": 35,
+     "level_reason": "Octant sign rules.",
+     "type": "value",
+     "source_quote": "The Third Octant (III) has both x and y negative while z remains positive.",
+     "source_card_id": "wc-math11-ittdg-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "octant-signs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-025"
+   ],
+   "source_quotes": [
+    "In the First Octant (I), all coordinates are positive, corresponding to the region XOYZ.",
+    "The Third Octant (III) has both x and y negative while z remains positive."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The signs of (x, y, z) define the octant"
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-027",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Octant Signs",
+    "level": 15,
+    "why": "Octant VII is (-,-,-) and Octant VIII is (+,-,-)"
+   },
+   "level": 15,
+   "level_reason": "Fundamental introduction to 3D coordinate geometry conventions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-027.f1",
+     "text": "Octant VII: (−, −, −)",
+     "peek": "The Seventh Octant (VII) is the space where all three coordinates x, y, and z are negative.",
+     "level": 10,
+     "level_reason": "Basic sign combination for the seventh octant.",
+     "type": "condition",
+     "source_quote": "The Seventh Octant (VII) is the space where all three coordinates x, y, and z are negative.",
+     "source_card_id": "wc-math11-ittdg-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-027.f2",
+     "text": "Octant VIII: (+, −, −)",
+     "peek": "The Eighth Octant (VIII) is characterized by a positive x, negative y, and negative z.",
+     "level": 12,
+     "level_reason": "Specific sign pattern for the eighth octant.",
+     "type": "condition",
+     "source_quote": "Eighth Octant (VIII) is characterized by a positive x-coordinate, a negative y-coordinate, and a negative z-coordinate.",
+     "source_card_id": "wc-math11-ittdg-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-027.f3",
+     "text": "VII and VIII: z < 0",
+     "peek": "The final two octants VII and VIII are located in the region where the z-coordinate is negative.",
+     "level": 15,
+     "level_reason": "Classification based on the z-axis region.",
+     "type": "condition",
+     "source_quote": "The final two octants are located in the region where the z-coordinate is negative.",
+     "source_card_id": "wc-math11-ittdg-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "octant-location",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-027"
+   ],
+   "source_quotes": [
+    "The Seventh Octant (VII) is the space where all three coordinates x, y, and z are negative.",
+    "Eighth Octant (VIII) is characterized by a positive x-coordinate, a negative y-coordinate, and a negative z-coordinate.",
+    "The final two octants are located in the region where the z-coordinate is negative."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Octant VII is (-,-,-) and Octant VIII is (+,-,-)"
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-029",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Point Projection on x-axis",
+    "level": 20,
+    "why": "The foot of the perpendicular from P(x, y, z) to the x-axis is (x, 0, 0), as y and z distances vanish on the axis."
+   },
+   "level": 20,
+   "level_reason": "Introduces the concept of orthogonal projections in 3D systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-029.f1",
+     "text": "Coor­dinates: (x, 0, 0)",
+     "peek": "The foot of the perpendicular from P(x, y, z) to the x-axis has coordinates (x, 0, 0).",
+     "level": 15,
+     "level_reason": "Standard form for a point on the x-axis.",
+     "type": "consequence",
+     "source_quote": "any point lying on the x-axis has zero displacement along the y and z directions, its coordinates are always of the form (x, 0, 0).",
+     "source_card_id": "wc-math11-ittdg-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-029.f2",
+     "text": "y and z coordinates are zero",
+     "peek": "To project onto the x-axis, the y and z distances vanish at the foot of the perpendicular.",
+     "level": 18,
+     "level_reason": "Reasoning for the vanishing coordinates on the axis.",
+     "type": "condition",
+     "source_quote": "The foot of the perpendicular from P(x, y, z) to the x-axis is (x, 0, 0), as y and z distances vanish on the axis.",
+     "source_card_id": "wc-math11-ittdg-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "orthogonal-projection",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-029"
+   ],
+   "source_quotes": [
+    "any point lying on the x-axis has zero displacement along the y and z directions, its coordinates are always of the form (x, 0, 0).",
+    "The foot of the perpendicular from P(x, y, z) to the x-axis is (x, 0, 0), as y and z distances vanish on the axis."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The foot of the perpendicular from P(x, y, z) to the x-axis is (x, 0, 0), as y and z distances vanish on the axis."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-030",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Point Projection on Plane",
+    "level": 25,
+    "why": "Projecting P(x, y, z) onto a coordinate plane (like ZX) involves zeroing the coordinate of the missing axis (y), resulting in (x, 0, z)."
+   },
+   "level": 25,
+   "level_reason": "Extends 1D projection logic to 2D coordinate planes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-030.f1",
+     "text": "ZX-plane: (x, 0, z)",
+     "peek": "Projecting P(x, y, z) onto the ZX-plane results in the point (x, 0, z).",
+     "level": 20,
+     "level_reason": "Standard result for projection on the ZX plane.",
+     "type": "example",
+     "source_quote": "Projecting P(x, y, z) onto a coordinate plane (like ZX) involves zeroing the coordinate of the missing axis (y), resulting in (x, 0, z).",
+     "source_card_id": "wc-math11-ittdg-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-030.f2",
+     "text": "Missing axis coord: 0",
+     "peek": "To find a projection on a plane, set the coordinate of the variable not named in the plane to zero.",
+     "level": 22,
+     "level_reason": "General rule for plane projections.",
+     "type": "condition",
+     "source_quote": "To find a point's projection on a plane, set the coordinate of the variable not named in the plane (e.g., y for ZX-plane) to zero.",
+     "source_card_id": "wc-math11-ittdg-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-030.f3",
+     "text": "Distance to ZX-plane: |y|",
+     "peek": "The distance from P(x, y, z) to the ZX-plane is the absolute value of its y-coordinate.",
+     "level": 30,
+     "level_reason": "Geometric interpretation of the 'missing' coordinate as distance.",
+     "type": "value",
+     "source_quote": "The distance from P to the ZX-plane is the absolute value of the y-coordinate, which is 4 units.",
+     "source_card_id": "wc-math11-ittdg-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "orthogonal-projection",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-030"
+   ],
+   "source_quotes": [
+    "Projecting P(x, y, z) onto a coordinate plane (like ZX) involves zeroing the coordinate of the missing axis (y), resulting in (x, 0, z).",
+    "To find a point's projection on a plane, set the coordinate of the variable not named in the plane (e.g., y for ZX-plane) to zero.",
+    "The distance from P to the ZX-plane is the absolute value of the y-coordinate, which is 4 units."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Projecting P(x, y, z) onto a coordinate plane (like ZX) involves zeroing the coordinate of the missing axis (y), resulting in (x, 0, z)."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-041",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "PA = PB",
+    "level": 55,
+    "why": "Find the locus PA = PB by expanding (x-x₁)² + (y-y₁)² + (z-z₁)² = (x-x₂)² + (y-y₂)² + (z-z₂)² to a linear form."
+   },
+   "level": 55,
+   "level_reason": "Derivation of linear equations from quadratic distance forms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-041.f1",
+     "text": "Quadratic terms cancel",
+     "peek": "Expanding squared distances causes x², y², and z² to cancel perfectly.",
+     "level": 45,
+     "level_reason": "Mathematical simplification step.",
+     "type": "consequence",
+     "source_quote": "Expanding the binomials for x, y, and z on both sides causes the quadratic terms x², y², and z² to cancel out perfectly.",
+     "source_card_id": "wc-math11-ittdg-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-041.f2",
+     "text": "Result is a plane",
+     "peek": "The equidistance locus PA = PB represents a linear equation (plane) in 3D.",
+     "level": 50,
+     "level_reason": "Geometric locus identification.",
+     "type": "consequence",
+     "source_quote": "This linear equation represents a plane in 3D.",
+     "source_card_id": "wc-math11-ittdg-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "locus-equation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-041"
+   ],
+   "source_quotes": [
+    "Expanding the binomials for x, y, and z on both sides causes the quadratic terms x², y², and z² to cancel out perfectly.",
+    "This linear equation represents a plane in 3D."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Find the locus PA = PB by expanding (x-x₁)² + (y-y₁)² + (z-z₁)² = (x-x₂)² + (y-y₂)² + (z-z₂)² to a linear form."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-042",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "PA² + PB² = k²",
+    "level": 75,
+    "why": "The sum of squared distances from two points equals a constant defines a sphere, provided the constant k² is large enough."
+   },
+   "level": 75,
+   "level_reason": "Advanced locus interpretation linking distance to sphere equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-042.f1",
+     "text": "Locus is a sphere",
+     "peek": "The equation describes a sphere where coefficients of squared terms are equal.",
+     "level": 60,
+     "level_reason": "Recognition of the general sphere form.",
+     "type": "consequence",
+     "source_quote": "This is the characteristic form of a sphere.",
+     "source_card_id": "wc-math11-ittdg-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-042.f2",
+     "text": "Center: midpoint of AB",
+     "peek": "The center of the resulting sphere is the midpoint of the segment AB.",
+     "level": 70,
+     "level_reason": "Crucial geometric insight for solving center/radius problems.",
+     "type": "site",
+     "source_quote": "The center of this sphere is the midpoint of AB.",
+     "source_card_id": "wc-math11-ittdg-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-042.f3",
+     "text": "Condition: k² ≥ AB²/2",
+     "peek": "A real sphere only exists if the constant k² is sufficiently large.",
+     "level": 85,
+     "level_reason": "Existence condition; subtle limit/trap.",
+     "type": "condition",
+     "source_quote": "For a real sphere to exist, k² must be at least AB²/2, since PA²+PB² ≥ AB²/2 always.",
+     "source_card_id": "wc-math11-ittdg-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "locus-equation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-042"
+   ],
+   "source_quotes": [
+    "This is the characteristic form of a sphere.",
+    "The center of this sphere is the midpoint of AB.",
+    "For a real sphere to exist, k² must be at least AB²/2, since PA²+PB² ≥ AB²/2 always."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The sum of squared distances from two points equals a constant defines a sphere, provided the constant k² is large enough."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-044",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Triangle Centroid G",
+    "level": 20,
+    "why": "Represents the geometric center and balance point of a triangle in 3D space."
+   },
+   "level": 20,
+   "level_reason": "Basic 3D geometry formula taught early in the chapter.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-044.f1",
+     "text": "Divide median in 2:1",
+     "peek": "The centroid G divides each median of the triangle in a 2:1 ratio.",
+     "level": 25,
+     "level_reason": "Fundamental property of a centroid in any triangle.",
+     "type": "consequence",
+     "source_quote": "the centroid G of a triangle divides each median in a 2:1 ratio",
+     "source_card_id": "wc-math11-ittdg-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-044.f2",
+     "text": "Is the geometric center",
+     "peek": "The centroid G serves as the unique geometric center of the triangle.",
+     "level": 10,
+     "level_reason": "Definitional role of the centroid.",
+     "type": "other",
+     "source_quote": "It serves as the geometric center of the triangle",
+     "source_card_id": "wc-math11-ittdg-v3-044",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-044"
+   ],
+   "source_quotes": [
+    "the centroid G of a triangle divides each median in a 2:1 ratio",
+    "It serves as the geometric center of the triangle"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represents the geometric center and balance point of a triangle in 3D space."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-047",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "d from x-axis",
+    "level": 35,
+    "why": "Determines the perpendicular distance from a 3D point to the x-axis."
+   },
+   "level": 35,
+   "level_reason": "Introduces the concept of projections and distances from lines in 3D.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-047.f1",
+     "text": "d = √(y² + z²)",
+     "peek": "The distance from P(x, y, z) to the x-axis depends only on the y and z coordinates.",
+     "level": 30,
+     "level_reason": "Specific application of the distance formula for axes.",
+     "type": "value",
+     "source_quote": "distance from P(x, y, z) to the x-axis depends only on its y and z coordinates: d = √(y² + z²)",
+     "source_card_id": "wc-math11-ittdg-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-047.f2",
+     "text": "Foot is (x, 0, 0)",
+     "peek": "The closest point on the x-axis to P(x, y, z) has the same x-coordinate and zero y, z.",
+     "level": 40,
+     "level_reason": "Geometric understanding of the perpendicular foot.",
+     "type": "site",
+     "source_quote": "closest point on the x-axis is A(x, 0, 0) because it shares the same x-coordinate",
+     "source_card_id": "wc-math11-ittdg-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "point-axis-distance",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-047"
+   ],
+   "source_quotes": [
+    "distance from P(x, y, z) to the x-axis depends only on its y and z coordinates: d = √(y² + z²)",
+    "closest point on the x-axis is A(x, 0, 0) because it shares the same x-coordinate"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the perpendicular distance from a 3D point to the x-axis."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-049",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "PQ + QR = PR",
+    "level": 40,
+    "why": "The condition for three points P, Q, and R to be collinear in space."
+   },
+   "level": 40,
+   "level_reason": "Standard method for checking alignment using distance formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-049.f1",
+     "text": "Lies on a same line",
+     "peek": "Points are collinear if they all lie on the same straight line in 3D space.",
+     "level": 15,
+     "level_reason": "Basic definition of collinearity.",
+     "type": "condition",
+     "source_quote": "Points P, Q, and R are collinear if they lie on the same straight line",
+     "source_card_id": "wc-math11-ittdg-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-049.f2",
+     "text": "Triangle area is zero",
+     "peek": "Collinearity implies the triangle formed by the points collapses to zero area.",
+     "level": 50,
+     "level_reason": "Connects distance to area properties in higher geometry.",
+     "type": "consequence",
+     "source_quote": "This condition implies the 'triangle' formed by these points has zero area",
+     "source_card_id": "wc-math11-ittdg-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-049"
+   ],
+   "source_quotes": [
+    "Points P, Q, and R are collinear if they lie on the same straight line",
+    "This condition implies the 'triangle' formed by these points has zero area"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The condition for three points P, Q, and R to be collinear in space."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-055",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "PQ = √(Δx² + Δy² + Δz²)",
+    "level": 10,
+    "why": "Calculates the straight-line distance between any two points in 3D space."
+   },
+   "level": 10,
+   "level_reason": "The most fundamental formula of 3D analytical geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-055.f1",
+     "text": "Δx = |x₂ − x₁|",
+     "peek": "One edge of the 3D box formed between points corresponds to the difference in x-coordinates.",
+     "level": 15,
+     "level_reason": "Components of the 3D distance derivation.",
+     "type": "symbol",
+     "source_quote": "Its edges are parallel to the axes, with lengths |x₂-x₁|, |y₂-y₁|, and |z₂-z₁|",
+     "source_card_id": "wc-math11-ittdg-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-055.f2",
+     "text": "d = √(x² + y² + z²) at O",
+     "peek": "The distance formula simplifies when one of the points is the origin (0, 0, 0).",
+     "level": 20,
+     "level_reason": "Commonly used special case of the distance formula.",
+     "type": "value",
+     "source_quote": "If one point is the origin O, the distance simplifies to the square root of x squared plus y squared plus z squared",
+     "source_card_id": "wc-math11-ittdg-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-055.f3",
+     "text": "Is the space diagonal",
+     "peek": "The distance PQ represents the longest diagonal of a box with edges parallel to the axes.",
+     "level": 30,
+     "level_reason": "Geometric interpretation of the formula.",
+     "type": "other",
+     "source_quote": "applying it again using the vertical edge gives the space diagonal PQ",
+     "source_card_id": "wc-math11-ittdg-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-055"
+   ],
+   "source_quotes": [
+    "Its edges are parallel to the axes, with lengths |x₂-x₁|, |y₂-y₁|, and |z₂-z₁|",
+    "If one point is the origin O, the distance simplifies to the square root of x squared plus y squared plus z squared",
+    "applying it again using the vertical edge gives the space diagonal PQ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the straight-line distance between any two points in 3D space."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-058",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Analytical Geometry",
+    "level": 15,
+    "why": "It links algebra with geometric loci, allowing shapes to be solved via equations."
+   },
+   "level": 15,
+   "level_reason": "Foundational history of the link between algebra and geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-058.f1",
+     "text": "Fermat: systematic equations",
+     "peek": "Fermat's approach was often more systematic in relating equations to curves than Descartes'.",
+     "level": 15,
+     "level_reason": "Basic historical context of the mathematical field.",
+     "type": "cause",
+     "source_quote": "Fermat's approach was often more systematic in relating equations to curves than Descartes'.",
+     "source_card_id": "wc-math11-ittdg-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-058.f2",
+     "text": "Transition to 3D: Euler",
+     "peek": "The transition to 3D space was not fully realized until the time of Parent and Euler.",
+     "level": 25,
+     "level_reason": "Introduces the evolution from 2D to 3D systems.",
+     "type": "consequence",
+     "source_quote": "The transition to 3D space, involving three coordinate planes, was only hinted at in their collective works and was not fully realized until the time of Parent and Euler.",
+     "source_card_id": "wc-math11-ittdg-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-058.f3",
+     "text": "Locus: f(x, y) = 0",
+     "peek": "Both lead to the point (x, y) satisfying f(x, y) = 0.",
+     "level": 10,
+     "level_reason": "Fundamental definition of a geometric locus in algebraic form.",
+     "type": "example",
+     "source_quote": "Both lead to the point (x, y) satisfying f(x,y)=0.",
+     "source_card_id": "wc-math11-ittdg-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-058"
+   ],
+   "source_quotes": [
+    "Fermat's approach was often more systematic in relating equations to curves than Descartes'.",
+    "The transition to 3D space, involving three coordinate planes, was only hinted at in their collective works and was not fully realized until the time of Parent and Euler.",
+    "Both lead to the point (x, y) satisfying f(x,y)=0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It links algebra with geometric loci, allowing shapes to be solved via equations."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-065",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "XY Plane",
+    "level": 20,
+    "why": "The boundary surface where vertical displacement is zero."
+   },
+   "level": 20,
+   "level_reason": "Foundation for 3D projections and axis identification.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-065.f1",
+     "text": "General point: (x, y, 0)",
+     "peek": "The general form of a point in the XY-plane is (x, y, 0).",
+     "level": 20,
+     "level_reason": "Standard representation of a point on a coordinate plane.",
+     "type": "other",
+     "source_quote": "the general form of a point in the XY-plane is (x, y, 0).",
+     "source_card_id": "wc-math11-ittdg-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-065.f2",
+     "text": "z = 0 always",
+     "peek": "For any point residing strictly on this plane, the z-coordinate is zero.",
+     "level": 15,
+     "level_reason": "Fundamental definition of the XY-plane.",
+     "type": "condition",
+     "source_quote": "the vertical displacement (z-coordinate) is zero.",
+     "source_card_id": "wc-math11-ittdg-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": "3d-system",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-065"
+   ],
+   "source_quotes": [
+    "the general form of a point in the XY-plane is (x, y, 0).",
+    "the vertical displacement (z-coordinate) is zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The boundary surface where vertical displacement is zero."
+  },
+  {
+   "set_id": "mf-wc-math11-ittdg-v3-076",
+   "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Space-Time Event",
+    "level": 65,
+    "why": "Coordinate representation of events in relativistic physics."
+   },
+   "level": 65,
+   "level_reason": "Advanced application of 3D geometry concepts to physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-076.f1",
+     "text": "Point P = (x, y, z, t)",
+     "peek": "An event is a point in 4D space defined by three spatial and one time coordinate.",
+     "level": 60,
+     "level_reason": "Integration of time as a geometric coordinate.",
+     "type": "symbol",
+     "source_quote": "event' is a point in 4D space defined by three spatial coordinates and one time coordinate",
+     "source_card_id": "wc-math11-ittdg-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-ittdg-v3-076.f2",
+     "text": "Fourth coordinate: ct",
+     "peek": "The time coordinate is often scaled by speed of light to maintain consistent units.",
+     "level": 70,
+     "level_reason": "Specific convention used in physics to unify spatial and temporal units.",
+     "type": "other",
+     "source_quote": "the fourth coordinate is often represented as 'ct' (light speed × time)",
+     "source_card_id": "wc-math11-ittdg-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": ""
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-ittdg-v3-076"
+   ],
+   "source_quotes": [
+    "event' is a point in 4D space defined by three spatial coordinates and one time coordinate",
+    "the fourth coordinate is often represented as 'ct' (light speed × time)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Coordinate representation of events in relativistic physics."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-math11-ittdg-v3-033",
+   "title": "Geometry of the 3D Distance Derivation",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math11-ittdg-v3-051",
+   "title": "Calculating Distance with Negative Coordinates",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-ittdg-v3-062",
+   "title": "The 1700 Presentation to the French Academy",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-ittdg-v3-068",
+   "title": "Leonhard Euler's Contribution (1707-1783)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-ittdg-v3-048",
+   "title": "Distance of P(x, y, z) from the y-axis: √(x² + z²)",
+   "reason": "near_duplicate",
+   "of": "wc-math11-ittdg-v3-036"
+  },
+  {
+   "card": "wc-math11-ittdg-v3-023",
+   "title": "Points in the YZ-plane: x = 0",
+   "reason": "near_duplicate",
+   "of": "wc-math11-ittdg-v3-022"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math11-ittdg-v3-001",
+  "wc-math11-ittdg-v3-002",
+  "wc-math11-ittdg-v3-004",
+  "wc-math11-ittdg-v3-005",
+  "wc-math11-ittdg-v3-006",
+  "wc-math11-ittdg-v3-007",
+  "wc-math11-ittdg-v3-008",
+  "wc-math11-ittdg-v3-009",
+  "wc-math11-ittdg-v3-010",
+  "wc-math11-ittdg-v3-011",
+  "wc-math11-ittdg-v3-012",
+  "wc-math11-ittdg-v3-013",
+  "wc-math11-ittdg-v3-014",
+  "wc-math11-ittdg-v3-015",
+  "wc-math11-ittdg-v3-016",
+  "wc-math11-ittdg-v3-017",
+  "wc-math11-ittdg-v3-018",
+  "wc-math11-ittdg-v3-019",
+  "wc-math11-ittdg-v3-020",
+  "wc-math11-ittdg-v3-021",
+  "wc-math11-ittdg-v3-022",
+  "wc-math11-ittdg-v3-024",
+  "wc-math11-ittdg-v3-025",
+  "wc-math11-ittdg-v3-026",
+  "wc-math11-ittdg-v3-027",
+  "wc-math11-ittdg-v3-029",
+  "wc-math11-ittdg-v3-030",
+  "wc-math11-ittdg-v3-034",
+  "wc-math11-ittdg-v3-035",
+  "wc-math11-ittdg-v3-036",
+  "wc-math11-ittdg-v3-037",
+  "wc-math11-ittdg-v3-038",
+  "wc-math11-ittdg-v3-039",
+  "wc-math11-ittdg-v3-040",
+  "wc-math11-ittdg-v3-041",
+  "wc-math11-ittdg-v3-042",
+  "wc-math11-ittdg-v3-043",
+  "wc-math11-ittdg-v3-044",
+  "wc-math11-ittdg-v3-045",
+  "wc-math11-ittdg-v3-046",
+  "wc-math11-ittdg-v3-047",
+  "wc-math11-ittdg-v3-049",
+  "wc-math11-ittdg-v3-050",
+  "wc-math11-ittdg-v3-052",
+  "wc-math11-ittdg-v3-053",
+  "wc-math11-ittdg-v3-055",
+  "wc-math11-ittdg-v3-056",
+  "wc-math11-ittdg-v3-057",
+  "wc-math11-ittdg-v3-058",
+  "wc-math11-ittdg-v3-059",
+  "wc-math11-ittdg-v3-060",
+  "wc-math11-ittdg-v3-061",
+  "wc-math11-ittdg-v3-063",
+  "wc-math11-ittdg-v3-064",
+  "wc-math11-ittdg-v3-065",
+  "wc-math11-ittdg-v3-066",
+  "wc-math11-ittdg-v3-067",
+  "wc-math11-ittdg-v3-069",
+  "wc-math11-ittdg-v3-070",
+  "wc-math11-ittdg-v3-071",
+  "wc-math11-ittdg-v3-072",
+  "wc-math11-ittdg-v3-073",
+  "wc-math11-ittdg-v3-074",
+  "wc-math11-ittdg-v3-075",
+  "wc-math11-ittdg-v3-076",
+  "wc-math11-ittdg-v3-077"
+ ],
+ "import": {
+  "batch_id": "b-a037f370a7af",
+  "at": "2026-12-22T01:04:44.722710+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 20,
+  "imported": 20,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-11-introduction-to-three-dimensional-geometry",
+    "set_count": 20,
+    "content_ceiling": 55,
+    "content_hash": "sha256:9c7bf0bfe01a5b9b89ffec1dc11639c76f96c5a00b96366eedd63c00fe1c239f"
+   }
+  ],
+  "status": "ok",
+  "retired_stale": 0
+ }
+}

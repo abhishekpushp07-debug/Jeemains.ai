@@ -1,0 +1,303 @@
+{
+"specs": {
+"The solubility product Ksp of AgCN is 6 × 10⁻¹⁷ at 298 K.": {
+"family": "ksp",
+"salt": "AgCN",
+"Ksp": 6e-17,
+"x": 1,
+"y": 1,
+"caption": "Solubility product of AgCN at 298 K"
+},
+"Comparing solubilities, Ni(OH)₂ (S = 0.58 × 10⁻⁴) is more soluble than AgCN (S = 7.8 × 10⁻⁹).": {
+"family": "graph",
+"x": {
+"label": "Salt",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "S (mol/L)",
+"min": 0,
+"max": 7e-05
+},
+"bars": [
+{
+"x": 1,
+"y": 5.8e-05,
+"label": "Ni(OH)₂"
+},
+{
+"x": 2,
+"y": 7.8e-09,
+"label": "AgCN"
+}
+],
+"caption": "Solubility comparison: Ni(OH)₂ vs AgCN"
+},
+"Common ion effect enables gravimetric estimation by ensuring almost complete precipitation of specific ions.": {
+"family": "qsp",
+"Q": 0.0001,
+"K": 1.8e-10,
+"caption": "Precipitation occurs when Qsp > Ksp"
+},
+"Fraction f, defined as [X⁻] / ([X⁻] + [HX]), equals Ka / (Ka + [H⁺]).": {
+"family": "weakacid",
+"Ka": 1.8e-05,
+"C": 0.1,
+"caption": "Dissociation fraction f = Ka / (Ka + [H⁺])"
+},
+"The fraction 'f' of the dissociated salt anion decreases as the pH of the solution decreases.": {
+"family": "graph",
+"x": {
+"label": "pH",
+"min": 0,
+"max": 14
+},
+"y": {
+"label": "f",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1.8e-5 / (1.8e-5 + 10**(-x))",
+"label": "f"
+}
+],
+"caption": "Dissociation fraction f vs pH for acetic acid"
+},
+"The equation pH + pOH = pKw is always satisfied for the ionization equilibrium of water.": {
+"family": "kw",
+"pH": 7,
+"caption": "Ionization of water: pH + pOH = 14"
+},
+"pH paper determines the approximate pH of juices, soft drinks, body fluids, and water samples.": {
+"family": "phscale",
+"H": 0.001,
+"caption": "pH scale for common juices and drinks"
+},
+"For the decomposition of NOCl at 500 K, Kp equals 1.8 × 10⁻².": {
+"family": "kpkc",
+"Kc": 0.000433,
+"T": 500,
+"dn": 1,
+"caption": "Kp for NOCl decomposition at 500 K"
+},
+"The equilibrium constant Kp for CaCO₃ decomposition is 167 at 1073 K.": {
+"family": "kpkc",
+"Kc": 1.87,
+"T": 1073,
+"dn": 1,
+"caption": "Kp for CaCO₃ decomposition at 1073 K"
+},
+"The reaction 2ICl (g) ⇌ I₂ (g) + Cl₂ (g) reaches equilibrium with Kc = 0.14.": {
+"family": "eqconc",
+"kf": 0.14,
+"kr": 1,
+"A0": 1,
+"caption": "Equilibrium of 2ICl ⇌ I₂ + Cl₂ with Kc = 0.14"
+},
+"At 899 K, the dehydrogenation of ethane to ethylene has Kp = 0.04 atm.": {
+"family": "kpkc",
+"Kc": 0.000535,
+"T": 899,
+"dn": 1,
+"caption": "Kp for ethane dehydrogenation at 899 K"
+},
+"Ethyl acetate formation involves the liquid-phase equilibrium of acetic acid and ethanol with ester and water.": {
+"family": "eqconc",
+"kf": 4,
+"kr": 1,
+"A0": 1,
+"caption": "Liquid-phase equilibrium for ethyl acetate formation"
+},
+"At 473 K, Kc for the gas-phase decomposition of PCl₅ into PCl₃ and Cl₂ is 8.3 × 10⁻³.": {
+"family": "kpkc",
+"Kc": 0.0083,
+"T": 473,
+"dn": 1,
+"caption": "Kc for PCl₅ decomposition at 473 K"
+},
+"For the FeO + CO ⇌ Fe + CO₂ equilibrium, Kp is 0.265 at 1050 K.": {
+"family": "kpkc",
+"Kc": 0.265,
+"T": 1050,
+"dn": 0,
+"caption": "Kp for FeO + CO ⇌ Fe + CO₂ at 1050 K"
+},
+"At 500 K, Kc for the equilibrium N₂ (g) + 3H₂ (g) ⇌ 2NH₃ (g) is 0.061.": {
+"family": "kpkc",
+"Kc": 0.061,
+"T": 500,
+"dn": -2,
+"caption": "Kc for N₂ + 3H₂ ⇌ 2NH₃ at 500 K"
+},
+"At 1127 K and 1 atm, the C(s)-CO₂-CO equilibrium mixture contains 90.55% CO by mass.": {
+"family": "graph",
+"x": {
+"label": "Gas",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "Mass %",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 1,
+"y": 90.55,
+"label": "CO"
+},
+{
+"x": 2,
+"y": 9.45,
+"label": "CO₂"
+}
+],
+"caption": "Mass % in C-CO₂-CO equilibrium at 1127 K"
+},
+"The reaction H₂ (g) + Br₂ (g) ⇌ 2HBr (g) has Kc = 1.6 × 10⁵ at 1024 K.": {
+"family": "kpkc",
+"Kc": 160000,
+"T": 1024,
+"dn": 0,
+"caption": "Kc for H₂ + Br₂ ⇌ 2HBr at 1024 K"
+},
+"The production of dihydrogen from methane (natural gas) and steam is an endothermic reaction.": {
+"family": "lechat",
+"kf": 1,
+"kr": 1,
+"A0": 1,
+"change": "K_up",
+"d": 0.5,
+"caption": "Temperature effect on methane-steam shift"
+},
+"The dissociation of Cl₂ into atomic chlorine has a negligible Kc of 5 × 10⁻³⁹.": {
+"family": "eqconc",
+"kf": 5e-39,
+"kr": 1,
+"A0": 1,
+"caption": "Negligible Cl₂ dissociation into atomic chlorine"
+},
+"The reaction Cl₂ (g) + 2NO (g) ⇌ 2NOCl (g) is highly product-favored with Kc = 3.7 × 10⁸.": {
+"family": "eqconc",
+"kf": 370000000.0,
+"kr": 1,
+"A0": 1,
+"caption": "Product-favored formation of NOCl"
+},
+"The formation of NO₂Cl from Cl₂ and NO₂ has an equilibrium constant Kc of 1.8.": {
+"family": "eqconc",
+"kf": 1.8,
+"kr": 1,
+"A0": 1,
+"caption": "Equilibrium of NO₂Cl formation"
+},
+"The conversion of oxygen to ozone (3O₂ ⇌ 2O₃) has Kc = 2.0 × 10⁻⁵⁰ at 25 °C.": {
+"family": "eqconc",
+"kf": 2e-50,
+"kr": 1,
+"A0": 1,
+"caption": "Conversion of oxygen to ozone at 25 °C"
+},
+"The methanation reaction CO + 3H₂ ⇌ CH₄ + H₂O reaches equilibrium at 1300 K.": {
+"family": "eqconc",
+"kf": 0.04,
+"kr": 1,
+"A0": 1,
+"caption": "Methanation reaction equilibrium at 1300 K"
+}
+},
+"report": {
+"template_planned": 42,
+"spec_written": 41,
+"code_ok": 41,
+"judged_ok": 23,
+"ideas": 52,
+"template_coverage_after": 0.442
+},
+"why": {
+"The solubility product constant expression for Barium sulphate is Ksp = [Ba²⁺][SO₄²⁻].": "Uses incorrect duplicate template with wrong text content.",
+"Zirconium phosphate dissociates into three Zr⁴⁺ cations and four PO₄³⁻ anions in aqueous solution.": "Uses incorrect duplicate template with wrong text content.",
+"For Zirconium phosphate, the solubility product is calculated as Ksp = (3S)³(4S)⁴ = 6912S⁷.": "Uses incorrect duplicate template with wrong text content.",
+"The general molar solubility S is given by the formula S = (Ksp / xˣ · yʸ)^(1 / x+y).": "Uses incorrect duplicate template with wrong text content.",
+"The solubility product Ksp of the salt A₂X₃ is 1.1 × 10⁻²³ at equilibrium.": "Uses incorrect duplicate template with wrong text content.",
+"The molar solubility S for salt A₂X₃ is calculated to be 1.0 × 10⁻⁵ mol/L.": "Uses incorrect duplicate template with wrong text content.",
+"In 0.10 M NaOH, the molar solubility of Ni(OH)₂ is reduced to 2.0 × 10⁻¹³ M.": "Incorrect solubility values and formula displayed on tile.",
+"The reaction NO (g) + O₃ (g) ⇌ NO₂ (g) + O₂ (g) has Kc = 6.3 × 10¹⁴.": "Kc value 6.3 x 10^14 incorrectly written out fully with typos",
+"The reaction 2N₂ (g) + O₂ (g) ⇌ 2N₂O (g) has an extremely small Kc of 2.0 × 10⁻³⁷.": "Equilibrium concentration of [B] is incorrectly zero at equilibrium",
+"Starting with 0.087 mol NO and 0.0437 mol Br₂, 0.0518 mol NOBr is obtained at equilibrium.": "Graph and formula do not match the specific numerical data.",
+"At 450 K, the equilibrium constant Kp for 2SO₂ + O₂ ⇌ 2SO₃ is 2.0 × 10¹⁰/bar.": "Incorrect Kp value displayed compared to question prompt.",
+"The equilibrium 2HI ⇌ H₂ + I₂ can be studied starting with HI at 0.2 atm.": "Graph and formula do not match the specific numerical data.",
+"At 500 K, the equilibrium constant Kc for ammonia synthesis (Haber process) is 1.7 × 10².": "Incorrect Kp value displayed for given Kc.",
+"Water and CO react at 725 K to establish equilibrium with H₂ and CO₂ gases.": "Graph and equation labels do not match water gas shift.",
+"At 700 K, the equilibrium constant for the reaction H₂ (g) + I₂ (g) ⇌ 2HI (g) is 54.8.": "Incorrect equation and constant relation for HI synthesis.",
+"Standard Gibbs energy of formation at 298 K: ΔfG°(NO₂) = 52.0 kJ/mol, ΔfG°(NO) = 87.0 kJ/mol.": "Incorrect reaction equation and irrelevant numerical values shown.",
+"Methane reacts with high-temperature steam to produce CO and H₂ in a two-stage process.": "Confusing duplicate labels [A] and [B] at different positions.",
+"The water gas shift reaction is CO (g) + H₂O (g) ⇌ CO₂ (g) + H₂ (g).": "Duplicate label [B] used for both reactant and product curves."
+},
+"figplan": {
+"Lithium fluoride (LiF) solubility is so low that it is commonly termed as insoluble.": "photo:lithium fluoride salt",
+"Solvation enthalpy is always negative, indicating that energy is released during the solvation process.": "concept",
+"In non-polar covalent solvents, small solvation enthalpies cannot overcome the lattice enthalpy of ionic salts.": "concept",
+"The solubility product constant expression for Barium sulphate is Ksp = [Ba²⁺][SO₄²⁻].": "concept",
+"At 298 K, the molar solubility (S) of Barium sulphate is 1.05 × 10⁻⁵ mol L⁻¹.": "ksp",
+"Zirconium phosphate is represented by the molecular formula (Zr⁴⁺)₃(PO₄³⁻)₄.": "concept",
+"Zirconium phosphate dissociates into three Zr⁴⁺ cations and four PO₄³⁻ anions in aqueous solution.": "concept",
+"For Zirconium phosphate, the solubility product is calculated as Ksp = (3S)³(4S)⁴ = 6912S⁷.": "concept",
+"The general molar solubility S is given by the formula S = (Ksp / xˣ · yʸ)^(1 / x+y).": "concept",
+"The solubility product Ksp of the salt A₂X₃ is 1.1 × 10⁻²³ at equilibrium.": "concept",
+"The molar solubility S for salt A₂X₃ is calculated to be 1.0 × 10⁻⁵ mol/L.": "concept",
+"The solubility product Ksp of Ni(OH)₂ is 2.0 × 10⁻¹⁵ at 298 K.": "ksp",
+"The solubility product Ksp of AgCN is 6 × 10⁻¹⁷ at 298 K.": "ksp",
+"Comparing solubilities, Ni(OH)₂ (S = 0.58 × 10⁻⁴) is more soluble than AgCN (S = 7.8 × 10⁻⁹).": "graph",
+"Common ion effect enables gravimetric estimation by ensuring almost complete precipitation of specific ions.": "qsp",
+"Silver ions are quantitatively estimated by precipitating them as silver chloride (AgCl).": "photo:AgCl precipitate",
+"Ferric ions are precipitated as hydroxides or hydrated ferric oxide for quantitative chemical estimation.": "photo:ferric hydroxide",
+"Barium ions are quantitatively estimated by precipitation as barium sulphate (BaSO₄).": "photo:BaSO4 precipitate",
+"In 0.10 M NaOH, the molar solubility of Ni(OH)₂ is reduced to 2.0 × 10⁻¹³ M.": "concept",
+"The ratio of conjugate base to weak acid [X⁻]/[HX] is equal to Ka / [H⁺].": "weakacid",
+"Fraction f, defined as [X⁻] / ([X⁻] + [HX]), equals Ka / (Ka + [H⁺]).": "weakacid",
+"The fraction 'f' of the dissociated salt anion decreases as the pH of the solution decreases.": "graph",
+"At a given pH, Ksp is related to solubility S by Ksp = S² {Ka / (Ka + [H⁺])}.": "ksp",
+"Solubility S of a weak acid salt at varying pH is S = {Ksp([H⁺] + Ka) / Ka}¹/².": "concept",
+"The equation pH + pOH = pKw is always satisfied for the ionization equilibrium of water.": "kw",
+"pH paper determines the approximate pH of juices, soft drinks, body fluids, and water samples.": "phscale",
+"For the decomposition of NOCl at 500 K, Kp equals 1.8 × 10⁻².": "kpkc",
+"The equilibrium constant Kp for CaCO₃ decomposition is 167 at 1073 K.": "kpkc",
+"The reaction NO (g) + O₃ (g) ⇌ NO₂ (g) + O₂ (g) has Kc = 6.3 × 10¹⁴.": "concept",
+"The reaction 2N₂ (g) + O₂ (g) ⇌ 2N₂O (g) has an extremely small Kc of 2.0 × 10⁻³⁷.": "concept",
+"Starting with 0.087 mol NO and 0.0437 mol Br₂, 0.0518 mol NOBr is obtained at equilibrium.": "concept",
+"At 450 K, the equilibrium constant Kp for 2SO₂ + O₂ ⇌ 2SO₃ is 2.0 × 10¹⁰/bar.": "concept",
+"The equilibrium 2HI ⇌ H₂ + I₂ can be studied starting with HI at 0.2 atm.": "concept",
+"At 500 K, the equilibrium constant Kc for ammonia synthesis (Haber process) is 1.7 × 10².": "concept",
+"Water and CO react at 725 K to establish equilibrium with H₂ and CO₂ gases.": "concept",
+"At 700 K, the equilibrium constant for the reaction H₂ (g) + I₂ (g) ⇌ 2HI (g) is 54.8.": "concept",
+"The reaction 2ICl (g) ⇌ I₂ (g) + Cl₂ (g) reaches equilibrium with Kc = 0.14.": "eqconc",
+"At 899 K, the dehydrogenation of ethane to ethylene has Kp = 0.04 atm.": "kpkc",
+"Ethyl acetate formation involves the liquid-phase equilibrium of acetic acid and ethanol with ester and water.": "eqconc",
+"In the ethyl acetate reaction, water is neither in excess nor acting as a solvent.": "concept",
+"At 473 K, Kc for the gas-phase decomposition of PCl₅ into PCl₃ and Cl₂ is 8.3 × 10⁻³.": "kpkc",
+"Steel production utilizes the reduction of iron(II) oxide by carbon monoxide in a reversible reaction.": "photo:steel furnace",
+"For the FeO + CO ⇌ Fe + CO₂ equilibrium, Kp is 0.265 at 1050 K.": "kpkc",
+"At 500 K, Kc for the equilibrium N₂ (g) + 3H₂ (g) ⇌ 2NH₃ (g) is 0.061.": "kpkc",
+"Bromine monochloride (BrCl) decomposition at 500 K has an equilibrium constant Kc of 32.": "eqconc",
+"At 1127 K and 1 atm, the C(s)-CO₂-CO equilibrium mixture contains 90.55% CO by mass.": "graph",
+"Standard Gibbs energy of formation at 298 K: ΔfG°(NO₂) = 52.0 kJ/mol, ΔfG°(NO) = 87.0 kJ/mol.": "concept",
+"The reaction H₂ (g) + Br₂ (g) ⇌ 2HBr (g) has Kc = 1.6 × 10⁵ at 1024 K.": "kpkc",
+"The production of dihydrogen from methane (natural gas) and steam is an endothermic reaction.": "lechat",
+"For PCl₅ (g) ⇌ PCl₃ (g) + Cl₂ (g), the standard enthalpy of reaction ΔrH° is 124.0 kJ/mol.": "concept",
+"Methane, the primary component of natural gas, serves as a feedstock for dihydrogen production.": "photo:natural gas",
+"Methane reacts with high-temperature steam to produce CO and H₂ in a two-stage process.": "concept",
+"The water gas shift reaction is CO (g) + H₂O (g) ⇌ CO₂ (g) + H₂ (g).": "concept",
+"In the water gas shift reaction, Kp equals 10.1 at a temperature of 400 °C.": "kpkc",
+"The dissociation of Cl₂ into atomic chlorine has a negligible Kc of 5 × 10⁻³⁹.": "eqconc",
+"The reaction Cl₂ (g) + 2NO (g) ⇌ 2NOCl (g) is highly product-favored with Kc = 3.7 × 10⁸.": "eqconc",
+"The formation of NO₂Cl from Cl₂ and NO₂ has an equilibrium constant Kc of 1.8.": "eqconc",
+"The conversion of oxygen to ozone (3O₂ ⇌ 2O₃) has Kc = 2.0 × 10⁻⁵⁰ at 25 °C.": "eqconc",
+"The equilibrium concentration of O₂ in atmospheric air at 25 °C is 1.6 × 10⁻².": "concept",
+"The methanation reaction CO + 3H₂ ⇌ CH₄ + H₂O reaches equilibrium at 1300 K.": "eqconc"
+}
+}

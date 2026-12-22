@@ -14,6 +14,90 @@ DOTSLASH = "/tmp/dotslash-cache"  # root 21 Dec: /root/.cache/dotslash -> here (
 DISK_LOW_MB, DISK_OK_MB = 400, 800  # root (iteration 106): pause paid lanes below 400 MB free on /app, resume above 800 MB
 
 
+DOTSLASH_LINK = "/root/.cache/dotslash"
+_ds_at = [0.0]
+
+
+def dotslash_guard(every_s: int = 300):
+    """root 21 Dec: `expo start` (frontend + mobile programs, @react-native/debugger-shell -> fb-dotslash fetch of React Native DevTools)
+    re-creates /root/.cache/dotslash as a REAL directory (~680 MB on /app) after a container restart. Every 5 min: if it is a real
+    directory, move its contents to /tmp/dotslash-cache and replace it with the symlink. Touches nothing else; one watchdog at a time."""
+    import fcntl
+    import shutil
+    if time.time() - _ds_at[0] < every_s:
+        return
+    _ds_at[0] = time.time()
+    os.makedirs(DOTSLASH, exist_ok=True)
+    if os.path.islink(DOTSLASH_LINK) or not os.path.isdir(DOTSLASH_LINK):
+        return
+    with open("/tmp/dotslash-guard.lock", "w") as lk:
+        try:
+            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return  # another watchdog is on it
+        if os.path.islink(DOTSLASH_LINK) or not os.path.isdir(DOTSLASH_LINK):
+            return
+        mb = sum(os.path.getsize(os.path.join(r, f)) for r, _d, fs in os.walk(DOTSLASH_LINK) for f in fs if not os.path.islink(os.path.join(r, f))) // 2**20
+        moved, failed = 0, 0
+        for e in os.listdir(DOTSLASH_LINK):
+            src, dst = os.path.join(DOTSLASH_LINK, e), os.path.join(DOTSLASH, e)
+            try:
+                if os.path.lexists(dst):  # already cached off /app: drop the /app copy
+                    shutil.rmtree(src) if os.path.isdir(src) and not os.path.islink(src) else os.remove(src)
+                else:
+                    shutil.move(src, dst)
+                moved += 1
+            except Exception:
+                failed += 1
+        try:
+            if not failed:
+                os.rmdir(DOTSLASH_LINK)
+                os.symlink(DOTSLASH, DOTSLASH_LINK)
+            state = "relinked" if not failed else f"{failed} entries left in place, will retry"
+        except Exception as e:
+            state = f"relink failed: {e}"
+        with open(LOG, "a") as f:
+            f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} DOTSLASH-GUARD {DOTSLASH_LINK} was a real dir ({mb} MB): moved {moved} entries to {DOTSLASH}, {state}\n")
+
+SUP_CONF = "/etc/supervisor/conf.d/supervisord.conf"
+
+
+def preview_dev_routes_guard(every_s: int = 300):
+    """root 22 Dec (phase 96a ops): PREVIEW ONLY; remove before any production check. The platform rewrites supervisord.conf on a
+    container restart, so every 5 min: if [program:backend] (preview APP_URL only) lacks DEV_ROUTES="1" in its environment line, add it
+    and `supervisorctl update backend` (restarts the backend only). Opens the Match duel routes; nothing else in the backend reads it."""
+    stamp = "/tmp/devroutes-guard.last"
+    try:
+        if os.path.exists(stamp) and time.time() - os.path.getmtime(stamp) < every_s:
+            return
+        open(stamp, "w").close()
+        with open("/tmp/devroutes-guard.lock", "w") as lk:
+            import fcntl
+            try:
+                fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                return
+            lines = open(SUP_CONF).read().split("\n")
+            sec, hit = None, None
+            for i, ln in enumerate(lines):
+                if ln.startswith("["):
+                    sec = ln.strip()
+                elif sec == "[program:backend]" and ln.startswith("environment="):
+                    hit = i
+            if hit is None or "preview.emergentagent.com" not in lines[hit] or 'DEV_ROUTES="1"' in lines[hit]:
+                return
+            lines[hit] += ',DEV_ROUTES="1"'
+            open(SUP_CONF, "w").write("\n".join(lines))
+            subprocess.run(["supervisorctl", "reread"], capture_output=True, timeout=60)
+            r = subprocess.run(["supervisorctl", "update", "backend"], capture_output=True, text=True, timeout=120)
+            with open(LOG, "a") as f:
+                f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} DEVROUTES-GUARD re-added DEV_ROUTES=1 to [program:backend] (preview only): {r.stdout.strip()[:120]}\n")
+    except Exception as e:
+        with open(LOG, "a") as f:
+            f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} DEVROUTES-GUARD failed: {e}\n")
+
+
+
 def disk_free_mb(path: str = "/app") -> int:
     import shutil
     return shutil.disk_usage(path).free // (1024 * 1024)
@@ -82,6 +166,8 @@ def main(argv):
                     with open(LOG, "a") as f:
                         f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {name} DISK-OK /app {free} MB free - resumed\n")
                 beat(name, "paused-disk" if low else "running", p.pid, reason=f"DISK-LOW /app {free} MB free" if low else "", cmd=cmd)
+                dotslash_guard()
+                preview_dev_routes_guard()
                 time.sleep(30)
         beat(name, {0: "done", 75: "restarting", 76: "held", 3: "refused", 42: "stopped"}.get(p.returncode, "crashed"), reason=f"exit {p.returncode}", cmd=cmd)
         if p.returncode == 0:

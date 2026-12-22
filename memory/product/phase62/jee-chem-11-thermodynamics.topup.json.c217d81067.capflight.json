@@ -1,0 +1,511 @@
+{
+"specs": {
+"For a reaction where log K = 2.38, the equilibrium constant K equals 2.4 × 10².": {
+"family": "graph",
+"x": {
+"label": "log K",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "K",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "10**x",
+"label": "K = 10^(log K)"
+}
+],
+"points": [
+{
+"x": 2.38,
+"y": 239.88,
+"label": "K=2.4x10²"
+}
+],
+"caption": "Relationship between log K and equilibrium constant K"
+},
+"Enthalpy changes (ΔH) for phase transitions like melting, vaporization, and sublimation are always positive.": {
+"family": "heatcurve",
+"focus": "fusion",
+"caption": "Positive enthalpy change during melting (fusion)"
+},
+"In methane combustion, the enthalpy change ΔH° is less than the internal energy change ΔU°.": {
+"family": "dhdu",
+"dU_kJ": -885.3,
+"dn_g": -2,
+"T": 298,
+"caption": "Methane combustion: ΔH° < ΔU° due to Δng = -2"
+},
+"The standard enthalpy of formation of carbon monoxide CO(g) is –110 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Formation",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -150,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": -110,
+"label": "ΔfH° CO"
+}
+],
+"caption": "Standard enthalpy of formation of CO(g)"
+},
+"The standard enthalpy of formation of carbon dioxide CO2(g) is –393 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Formation",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -450,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": -393,
+"label": "ΔfH° CO2"
+}
+],
+"caption": "Standard enthalpy of formation of CO2(g)"
+},
+"The standard enthalpy of formation of dinitrogen oxide N2O(g) is 81 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Formation",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 100
+},
+"bars": [
+{
+"x": 0.5,
+"y": 81,
+"label": "ΔfH° N2O"
+}
+],
+"caption": "Standard enthalpy of formation of N2O(g)"
+},
+"The standard enthalpy of formation (ΔfH°) of carbon tetrachloride CCl4 is –135.5 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Formation",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -200,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": -135.5,
+"label": "ΔfH° CCl4"
+}
+],
+"caption": "Standard enthalpy of formation of CCl4"
+},
+"Standard enthalpy of formation (ΔfH°) of CO2(g) is –393.5 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Formation",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -450,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": -393.5,
+"label": "ΔfH° CO2"
+}
+],
+"caption": "Standard enthalpy of formation of CO2(g)"
+},
+"Standard enthalpy of formation (ΔfH°) of H2O(l) is –285.83 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Formation",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -350,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": -285.83,
+"label": "ΔfH° H2O"
+}
+],
+"caption": "Standard enthalpy of formation of H2O(l)"
+},
+"The mean bond enthalpy of C=C is 611 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 700
+},
+"bars": [
+{
+"x": 0.5,
+"y": 611,
+"label": "C=C"
+}
+],
+"caption": "Mean bond enthalpy of C=C"
+},
+"The mean bond enthalpy of O=O is 498 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 600
+},
+"bars": [
+{
+"x": 0.5,
+"y": 498,
+"label": "O=O"
+}
+],
+"caption": "Mean bond enthalpy of O=O"
+},
+"The mean bond enthalpy of N≡N is 946 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 1000
+},
+"bars": [
+{
+"x": 0.5,
+"y": 946,
+"label": "N≡N"
+}
+],
+"caption": "Mean bond enthalpy of N≡N"
+},
+"The mean bond enthalpy of C≡C is 837 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 900
+},
+"bars": [
+{
+"x": 0.5,
+"y": 837,
+"label": "C≡C"
+}
+],
+"caption": "Mean bond enthalpy of C≡C"
+},
+"The mean bond enthalpy of C=N is 615 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 700
+},
+"bars": [
+{
+"x": 0.5,
+"y": 615,
+"label": "C=N"
+}
+],
+"caption": "Mean bond enthalpy of C=N"
+},
+"The mean bond enthalpy of C=O is 741 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 800
+},
+"bars": [
+{
+"x": 0.5,
+"y": 741,
+"label": "C=O"
+}
+],
+"caption": "Mean bond enthalpy of C=O"
+},
+"The mean bond enthalpy of C≡N is 891 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 1000
+},
+"bars": [
+{
+"x": 0.5,
+"y": 891,
+"label": "C≡N"
+}
+],
+"caption": "Mean bond enthalpy of C≡N"
+},
+"The mean bond enthalpy of C≡O is 1070 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 1200
+},
+"bars": [
+{
+"x": 0.5,
+"y": 1070,
+"label": "C≡O"
+}
+],
+"caption": "Mean bond enthalpy of C≡O"
+},
+"C–H bond enthalpy is 414 kJ/mol; C–C bond enthalpy is 347 kJ/mol.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 500
+},
+"bars": [
+{
+"x": 0.5,
+"y": 414,
+"label": "C-H"
+},
+{
+"x": 1.5,
+"y": 347,
+"label": "C-C"
+}
+],
+"caption": "Bond enthalpies of C-H and C-C"
+},
+"N–H is 389 kJ/mol; N–N is 159 kJ/mol; N–C is 293 kJ/mol.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 500
+},
+"bars": [
+{
+"x": 0.5,
+"y": 389,
+"label": "N-H"
+},
+{
+"x": 1.5,
+"y": 159,
+"label": "N-N"
+},
+{
+"x": 2.5,
+"y": 293,
+"label": "N-C"
+}
+],
+"caption": "Bond enthalpies of N-H, N-N, and N-C"
+},
+"O–H is 464, O–O is 138, O–C is 351, and O–N is 201 kJ/mol.": {
+"family": "graph",
+"x": {
+"label": "Bond",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": 0,
+"max": 500
+},
+"bars": [
+{
+"x": 0.5,
+"y": 464,
+"label": "O-H"
+},
+{
+"x": 1.5,
+"y": 138,
+"label": "O-O"
+},
+{
+"x": 2.5,
+"y": 351,
+"label": "O-C"
+},
+{
+"x": 3.5,
+"y": 201,
+"label": "O-N"
+}
+],
+"caption": "Bond enthalpies of O-H, O-O, O-C, and O-N"
+}
+},
+"report": {
+"template_planned": 33,
+"spec_written": 33,
+"code_ok": 30,
+"judged_ok": 20,
+"ideas": 45,
+"template_coverage_after": 0.444
+},
+"why": {
+"The standard enthalpy of combustion for graphite at 298 K is –393.5 kJ mol⁻¹.": "Incorrect representation, enthalpy of combustion should show exothermic drop.",
+"The molar heat capacity of aluminium (Al) is 24 J mol⁻¹ K⁻¹.": "Y-axis label q (J/mol) is dimensionally incorrect for molar heat capacity.",
+"For methane atomization (CH4(g) → C(g) + 4H(g)), ΔaH° is 1665 kJ mol⁻¹.": "Incorrect atomization enthalpy value or template used.",
+"Bond dissociation enthalpy of H–H bond in dihydrogen gas (H2) is 435.0 kJ mol⁻¹.": "Incorrect bond dissociation value for H2.",
+"Bond dissociation enthalpy for Cl2(g) → 2Cl(g) is 242 kJ mol⁻¹.": "Incorrect bond dissociation value for Cl2.",
+"Bond dissociation enthalpy for O2(g) → 2O(g) is 428 kJ mol⁻¹.": "Incorrect bond dissociation value for O2.",
+"Enthalpy for the second C-H bond break (CH3 → CH2 + H) is +439 kJ mol⁻¹.": "Incorrect value for second C-H bond breaking.",
+"The mean bond enthalpy of N=N is 418 kJ mol⁻¹.": "Incorrect mean bond enthalpy value for N=N.",
+"ΔrH° formula: Σ (ΔfH° bonds of reactants) – Σ (ΔfH° bonds of products).": "ΔrH° formula uses reactants minus products incorrectly, should be bonds broken minus formed."
+},
+"figplan": {
+"For a reaction where log K = 2.38, the equilibrium constant K equals 2.4 × 10².": "graph",
+"At 60°C and 1 atm pressure, dinitrogen tetroxide (N2O4) is 50 per cent dissociated.": "concept",
+"At 50% dissociation of N2O4 and 1 atm total pressure, partial pressure of NO2 is 1.0/1.5 atm.": "concept",
+"The equilibrium constant Kp for N2O4(g) ⇌ 2NO2(g) at 60°C (50% dissociation) is 1.33 atm.": "concept",
+"Enthalpy changes (ΔH) for phase transitions like melting, vaporization, and sublimation are always positive.": "heatcurve",
+"In methane combustion, the enthalpy change ΔH° is less than the internal energy change ΔU°.": "dhdu",
+"The standard enthalpy of combustion for methane at 298 K is –890.3 kJ mol⁻¹.": "graph",
+"The standard enthalpy of combustion for graphite at 298 K is –393.5 kJ mol⁻¹.": "concept",
+"The standard enthalpy of combustion for dihydrogen at 298 K is –285.8 kJ mol⁻¹.": "graph",
+"For the reaction of NH2CN(s) with dioxygen at 298 K, ΔU is –742.7 kJ mol⁻¹.": "concept",
+"The molar heat capacity of aluminium (Al) is 24 J mol⁻¹ K⁻¹.": "concept",
+"The molar heat capacity (Cp) of liquid water H2O(l) is 75.3 J mol⁻¹ K⁻¹.": "graph",
+"The molar heat capacity (Cp) of solid ice H2O(s) is 36.8 J mol⁻¹ K⁻¹.": "graph",
+"The enthalpy of combustion of carbon to CO2 is –393.5 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation of carbon monoxide CO(g) is –110 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation of carbon dioxide CO2(g) is –393 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation of dinitrogen oxide N2O(g) is 81 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation of dinitrogen tetroxide N2O4(g) is 9.7 kJ mol⁻¹.": "graph",
+"The standard enthalpy of combustion (ΔcH°) of graphite is –393 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation (ΔfH°) of carbon tetrachloride CCl4 is –135.5 kJ mol⁻¹.": "graph",
+"The enthalpy of atomisation (ΔaH°) of carbon C(g) is 715.0 kJ mol⁻¹.": "concept",
+"The enthalpy of atomisation (ΔaH°) of Cl2 is 242 kJ mol⁻¹.": "concept",
+"Standard reaction enthalpy for 1/2 N2(g) + 1/2 O2(g) → NO(g) is 90 kJ mol⁻¹.": "energy",
+"Standard reaction enthalpy for NO(g) + 1/2 O2(g) → NO2(g) is –74 kJ mol⁻¹.": "energy",
+"In Figure 5.11 diffusion, gas A is black dots and gas B is white dots.": "concept",
+"Translational motion involves molecules moving in a straight line in any direction through space.": "concept",
+"Combustion of one mole of glucose (C6H12O6) releases 2802.0 kJ of heat.": "concept",
+"Equation for glucose combustion: C6H12O6(s) + 6O2(g) → 6CO2(g) + 6H2O(l).": "concept",
+"Standard enthalpy of combustion for glucose (ΔcH°) is –2802.0 kJ mol⁻¹.": "graph",
+"Standard enthalpy of formation (ΔfH°) of CO2(g) is –393.5 kJ mol⁻¹.": "graph",
+"Standard enthalpy of formation (ΔfH°) of H2O(l) is –285.83 kJ mol⁻¹.": "graph",
+"The calculated standard enthalpy of formation (ΔfH°) of benzene is –48.51 kJ mol⁻¹.": "concept",
+"For methane atomization (CH4(g) → C(g) + 4H(g)), ΔaH° is 1665 kJ mol⁻¹.": "concept",
+"The enthalpy of atomization (ΔaH°) for sodium (Na(s) → Na(g)) is 108.4 kJ mol⁻¹.": "concept",
+"For metals like sodium, enthalpy of atomization equals enthalpy of sublimation.": "concept",
+"Bond Enthalpy is represented by the thermodynamic symbol ΔbondH°.": "concept",
+"Bond dissociation enthalpy of H–H bond in dihydrogen gas (H2) is 435.0 kJ mol⁻¹.": "concept",
+"Bond dissociation enthalpy for Cl2(g) → 2Cl(g) is 242 kJ mol⁻¹.": "concept",
+"Bond dissociation enthalpy for O2(g) → 2O(g) is 428 kJ mol⁻¹.": "concept",
+"All four C–H bonds in methane (CH4) are identical in bond length and energy.": "concept",
+"Enthalpy for the second C-H bond break (CH3 → CH2 + H) is +439 kJ mol⁻¹.": "concept",
+"Enthalpy for the third C-H bond break (CH2 → CH + H) is +452 kJ mol⁻¹.": "graph",
+"Mean C–H bond enthalpy in methane is 1/4 of 1665 kJ mol⁻¹ (416 kJ mol⁻¹).": "graph",
+"Mean C–H bond enthalpies vary slightly between compounds like CH3CH2Cl and CH3NO2.": "concept",
+"The mean bond enthalpy of N=N is 418 kJ mol⁻¹.": "concept",
+"The mean bond enthalpy of C=C is 611 kJ mol⁻¹.": "graph",
+"The mean bond enthalpy of O=O is 498 kJ mol⁻¹.": "graph",
+"The mean bond enthalpy of N≡N is 946 kJ mol⁻¹.": "graph",
+"The mean bond enthalpy of C≡C is 837 kJ mol⁻¹.": "graph",
+"The mean bond enthalpy of C=N is 615 kJ mol⁻¹.": "graph",
+"The mean bond enthalpy of C=O is 741 kJ mol⁻¹.": "graph",
+"The mean bond enthalpy of C≡N is 891 kJ mol⁻¹.": "graph",
+"The mean bond enthalpy of C≡O is 1070 kJ mol⁻¹.": "graph",
+"Enthalpy of bond formation (ΔfHbond) is heat change when one mole of bonds forms from gaseous atoms.": "concept",
+"ΔrH° formula: Σ (ΔfH° bonds of reactants) – Σ (ΔfH° bonds of products).": "concept",
+"The same symbol is used for both bond dissociation enthalpy and mean bond enthalpy.": "concept",
+"The H–H bond enthalpy is 435.8 kJ/mol.": "graph",
+"C–H bond enthalpy is 414 kJ/mol; C–C bond enthalpy is 347 kJ/mol.": "graph",
+"N–H is 389 kJ/mol; N–N is 159 kJ/mol; N–C is 293 kJ/mol.": "graph",
+"O–H is 464, O–O is 138, O–C is 351, and O–N is 201 kJ/mol.": "graph"
+}
+}

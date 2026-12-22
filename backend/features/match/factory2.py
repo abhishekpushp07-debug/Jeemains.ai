@@ -51,6 +51,16 @@ SUBJ = {"chem": {"subject": "Chemistry", "bucket": "match-jee-chem", "cap": 44.0
                  "canary": ["jee-math-11-sequences-and-series", "jee-math-12-integrals", "jee-math-11-straight-lines"]}}
 
 
+def _caps() -> None:
+    """subject caps follow the engine's bucket ledger (incl. a booked subject carry, core.match_carries)"""
+    from features.witcards.engine import core as wc
+    for v in SUBJ.values():
+        v["cap"] = wc.BUCKETS[v["bucket"]]
+
+
+_caps()
+
+
 def chapters(db, subj: str) -> list:
     return sorted(db["witcards"].distinct("chapter_id", {"chapter_id": {"$regex": "^" + SUBJ[subj]["prefix"]}, "hidden": {"$ne": True}}))
 
@@ -269,6 +279,7 @@ RISK = {"number": re.compile(r"\d|[½¼¾⅓⅔]|10[⁰-⁹⁻]|[⁰-⁹](?![⁺
 SUBJECT_RISK = {"Chemistry": {"reaction": re.compile(r"[→⇌]|\breagent|\byields?\b|\bgives?\b|\bproducts?\b|\bforms?\b|\breaction\b|\breduc|\boxidi|\bsynthes|\btest\b|\brearrang", re.I),
                               "named_reaction": re.compile(r"\b[A-Z][a-z]+(?:[-–][A-Z][a-z]+)*(?:'s|’s)?\s(?:reaction|rearrangement|synthesis|test|reagent|condensation|coupling|reduction|oxidation|process|rule|halogenation)\b")},
                 "Mathematics": {"identity": re.compile(r"[=≡⇔]"),
+                                "limit_special": re.compile(r"\blim\b|→|∞|\btends?\b|\bapproach|\b(?:sin|cos|tan|log|ln)\s?\(?(?:0|1|π|e)\b|π/\d|\b0!|\bspecial value", re.I),  # root 21 Dec: limits + special values
                                 "condition_domain": re.compile(r"[≠∈∉⊂⊆]|\|[a-zx]\|\s?[<>≤≥]|\bdomain\b|\brange\b|\bdefined\b|\bexists?\b|\bif\b|\bwhen\b|\bfor all\b|\bonly\b|\bconverg|\bcontinu|\bdifferentiab|\bcondition", re.I)}}
 
 
@@ -367,9 +378,15 @@ def verify_tiered(run: Run, items: list, others: list, subject: str, mode: str, 
         qs = questions if k == 0 and questions else None
         if not chunk and not qs:
             continue
-        r = _json(run.ai("text", *PRO, "Reply with JSON only.", prules + oth + "\n\nSETS:\n" + json.dumps([_body(it, to_pro[it["cluster"][0]["id"]], True) for it in chunk], ensure_ascii=False)
-                         + ("\n\nQUESTIONS:\n" + json.dumps([{kk: q[kk] for kk in ("q", "stem", "full", "options", "answer")} for q in qs], ensure_ascii=False) if qs else ""),
-                         est=0.06, params=pro_params()))
+        try:
+            r = _json(run.ai("text", *PRO, "Reply with JSON only.", prules + oth + "\n\nSETS:\n" + json.dumps([_body(it, to_pro[it["cluster"][0]["id"]], True) for it in chunk], ensure_ascii=False)
+                             + ("\n\nQUESTIONS:\n" + json.dumps([{kk: q[kk] for kk in ("q", "stem", "full", "options", "answer")} for q in qs], ensure_ascii=False) if qs else ""),
+                             est=0.06, params=pro_params()))
+        except CapReached:
+            if not OPTS.get("harvest"):
+                raise
+            stats["harvest_missed_chunks"] = stats.get("harvest_missed_chunks", 0) + 1  # $0 harvest: a cache miss is skipped, never paid
+            continue
         stats["pro_calls"] += 1
         for v in (r or {}).get("questions") or []:
             for q in qs or []:
@@ -401,6 +418,9 @@ def verify_tiered(run: Run, items: list, others: list, subject: str, mode: str, 
                 if not agree:
                     stats["calib_disagree"].append({"set": sid, "fact": f["text"], "pro": q, "why": x.get("why") or ""})
             failed = [kk for kk, ok in q.items() if not ok]
+            if failed == ["this_anchor"] and x.get("better"):  # root 21 Dec repair: a fact that is right but belongs under another anchor
+                stats.setdefault("reanchor", []).append({"from_anchor": it["set"]["anchor"]["text"], "fact": f["text"], "quote": f.get("source_quote"),
+                                                         "source_card_id": f.get("source_card_id"), "level": f.get("level"), "better": str(x["better"])[:160]})
             if failed:
                 for kk in failed:
                     stats["reject"]["verifier_" + kk] += 1
@@ -623,7 +643,7 @@ def sheet(db, ch: str, n: int = 20) -> str:
             q = v.get("q") or {}
             fl = lint.fact_flags(f["text"]) + ([] if tilefit.fits(f["text"]) else ["no_fit"])
             tr = f"→ {f['trap']['anchor_set_id']}: {f['trap']['correction']}" if f.get("trap") else ""
-            L.append(f"| {j} | {f['text'].replace(chr(173), '')} | {f['level']} | {f['source_quote']} | {f.get('source_card_id', '')} | "
+            L.append(f"| {j} | {f['text'].replace(chr(173), '').replace('|', chr(92) + '|')} | {f['level']} | {f['source_quote'].replace('|', chr(92) + '|')} | {f.get('source_card_id', '')} | "
                      f"{' / '.join('yes' if q.get(k) else 'no' for k in Q)} | {v.get('tier', '')} {('(' + ', '.join(v['escalated']) + ')') if v.get('escalated') else ''} | {', '.join(fl) or 'clean'} | {tr} |")
         L.append("")
     return "\n".join(L)
@@ -807,7 +827,40 @@ def circle_rewrite(budget: float, dry: bool = False) -> dict:
     return rep
 
 
-def lane(plan: dict) -> None:
+def carry(step: dict) -> dict:
+    """root 21 Dec: when a subject's work ends, its unspent cap carries to the next subject - one ledger line, booked once per since."""
+    from features.witcards.engine import approvals, core as wc
+    led = wc.match_carries()
+    if any(c.get("since") == step["since"] for c in led):
+        return {"skipped": "already booked", "carries": led}
+    fr, to = step["carry"]["from"], step["carry"]["to"]
+    amt = round(wc.BUCKETS[fr] - Run.spent_bucket(fr), 4)
+    if amt <= 0:
+        return {"skipped": f"nothing left in {fr}"}
+    c = {"from": fr, "to": to, "amount": amt, "since": step["since"], "at": now(), "note": step.get("note", "")}
+    json.dump(led + [c], open(wc.MATCH_CARRIES, "w"), indent=1)
+    wc.BUCKETS[fr] = round(wc.BUCKETS[fr] - amt, 4)
+    wc.BUCKETS[to] = round(wc.BUCKETS[to] + amt, 4)
+    approvals.APPROVALS[fr + "-*"]["cap"] = round(approvals.APPROVALS[fr + "-*"]["cap"] - amt, 4)
+    approvals.APPROVALS[to + "-*"]["cap"] = round(approvals.APPROVALS[to + "-*"]["cap"] + amt, 4)
+    _caps()
+    print("MATCHFAC2-CARRY", json.dumps(c), flush=True)
+    return c
+
+
+def lane(plan) -> None:
+    """A plan, or a list of plans run in order (root 21 Dec: Chemistry repair -> carry -> Maths canary_pro -> Maths scale)."""
+    if isinstance(plan, list):
+        for p in plan:
+            if p.get("carry"):
+                carry(p)
+            else:
+                lane_one(p)
+        return
+    lane_one(plan)
+
+
+def lane_one(plan: dict) -> None:
     """Supervised wc_matchfac (REQ-9308): holds, preview flag (supervisor-only), disk guard (watchdog), checkpoint resume, one
     cumulative plan budget, evidence at the end of each batch. Non-canary batches need the canary's calibration file."""
     subj = plan["subject"]
@@ -836,6 +889,35 @@ def lane(plan: dict) -> None:
             json.dump(dict(rr, since=plan["since"], at=now()), open(ev, "w"), ensure_ascii=False, indent=1, default=str)
             print("MATCHFAC2-CIRCLE", json.dumps({k: v for k, v in rr.items() if k not in ("done", "rejected")}), flush=True)
             continue
+        if name == "canary_pro_recheck":  # root 21 Dec (Maths): every published canary fact re-verified by Pro; fails retire, sets under minimum drop
+            from features.match import repair2
+            check(f"{SUBJ[subj]['bucket']}-canary-pro", SUBJ[subj]["bucket"], SUBJ[subj]["cap"])
+            items = [{"set_id": x["set_id"]} for x in db[SETS].find({"status": "published", "chapter_id": {"$in": B["canary"]}, "set_id": {"$regex": "^m[fq]-"}}, {"_id": 0, "set_id": 1})]
+            rr = repair2.recheck(items, float(plan["budget"]), "root 21 Dec Maths canary_pro: Pro q0-q3 of every canary fact", SUBJ[subj]["subject"], SUBJ[subj]["bucket"], "canary-pro")
+            for ch in B["canary"]:
+                open(f"{OUT}/sample_{ch}.md", "w").write(sheet(db, ch))
+            json.dump(dict(rr, since=plan["since"], at=now()), open(ev, "w"), ensure_ascii=False, indent=1, default=str)
+            print("MATCHFAC2-REPAIR", name, json.dumps({k: v for k, v in rr.items() if k not in ("results",)}, default=str)[:600], flush=True)
+            continue
+        if name in ("reanchor", "recheck", "circle_rewrite_repair"):  # root 21 Dec repair steps: one cumulative plan budget with the coverage repair
+            from features.match import repair2
+            extra = ["reanchor", "recheck", "circle-rewrite"]
+            left = round(float(plan["budget"]) - booked(db, SUBJ[subj]["bucket"], chapters(db, subj) + extra, plan["since"]), 4)
+            left = min(left, float((plan.get("step_budget") or {}).get(name, left)))
+            if left <= 0.01:
+                print("MATCHFAC2-REPAIR-STOP", name, "plan budget used", flush=True)
+                json.dump({"since": plan["since"], "at": now(), "skipped": "plan budget used"}, open(ev, "w"))
+                continue
+            if name == "reanchor":
+                rr = repair2.reanchor(subj, (plan.get("order") or {}).get("repair") or B["repair"], left, plan["since"])
+            elif name == "recheck":
+                items = list(plan.get("recheck_items") or []) + [{"set_id": h["set_id"], "target": h["fact_id"]} for h in repair2.quantity_scan(db)]
+                rr = repair2.recheck(items, left, "root 21 Dec Chemistry repair: recheck (quantity-type q2 hits + named items)")
+            else:
+                rr = circle_rewrite(min(left, float(plan.get("circle_budget", 0.8))))
+            json.dump(dict(rr, since=plan["since"], at=now()), open(ev, "w"), ensure_ascii=False, indent=1, default=str)
+            print("MATCHFAC2-REPAIR", name, json.dumps({k: v for k, v in rr.items() if k not in ("done", "failed", "results", "rejected")}, default=str)[:600], flush=True)
+            continue
         cal = json.load(open(calib_path(subj))) if os.path.exists(calib_path(subj)) else None
         if name == "canary":
             mode = plan.get("mode") or "canary"  # root 21 Dec: Chemistry canary all_pro (option c); Maths calibrates its own
@@ -846,9 +928,9 @@ def lane(plan: dict) -> None:
         if name == "canary_pro":  # calibration failed: the canary's Flash-only accepts are re-verified by Pro before scaling
             chs, mode = B["canary"], "all_pro"
         else:
-            chs = B[name]
+            chs = (plan.get("order") or {}).get(name) or B[name]
         t = time.time()
-        r = run_chapters(subj, chs, float(plan["budget"]), name, mode, since=plan["since"], repair=name == "repair")
+        r = run_chapters(subj, chs, min(float(plan["budget"]), float((plan.get("step_budget") or {}).get(name, plan["budget"]))), name, mode, since=plan["since"], repair=name == "repair")
         db = sync_db()
         if name == "canary" and mode == "canary":
             json.dump(calibration(subj, chs), open(calib_path(subj), "w"), ensure_ascii=False, indent=1)
@@ -859,6 +941,7 @@ def lane(plan: dict) -> None:
                    "booked_since_plan": booked(db, SUBJ[subj]["bucket"], chapters(db, subj), plan["since"]), "card_review": rev,
                    "calibration": json.load(open(calib_path(subj))) if os.path.exists(calib_path(subj)) else None},
                   open(ev, "w"), ensure_ascii=False, indent=1, default=str)
+        open(f"{OUT}/w4_{subj}_{name}_evidence.md", "w").write(evidence_md(subj, name))  # the orchestrator's evidence file, written at the batch end
         print("MATCHFAC2-BATCH-END", subj, name, round(time.time() - t), "s", flush=True)
 
 

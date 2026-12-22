@@ -1,0 +1,116 @@
+{
+"specs": {
+"Mixture method temperature order: hot water (th) > mixture (tm) > cold water (tc)": {
+"family": "graph",
+"x": {
+"label": "t (s)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "θ (°C)",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "50 + 30 * exp(-0.4 * x)",
+"label": "hot water"
+},
+{
+"fn": "50 - 30 * exp(-0.4 * x)",
+"label": "cold water"
+}
+],
+"points": [
+{
+"x": 0,
+"y": 80,
+"label": "th"
+},
+{
+"x": 0,
+"y": 20,
+"label": "tc"
+},
+{
+"x": 8,
+"y": 50,
+"label": "tm"
+}
+],
+"caption": "Temperature evolution in mixture method: th > tm > tc"
+}
+},
+"report": {
+"template_planned": 3,
+"spec_written": 1,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 51,
+"template_coverage_after": 0.02
+},
+"why": {},
+"figplan": {
+"Reaction equation: 2I– (aq) + H2O2 (l) + 2H+ (aq) → I2(g) + 2H2O (l)": "concept",
+"Apparatus: one 500 mL conical flask (A) and four 250 mL conical flasks (B, C, D, E)": "photo:conical flasks",
+"Flask A: 25 mL 3% H2O2, 25 mL 2.5 M H2SO4, 5 mL starch, 195 mL distilled water": "concept",
+"Flask C: 10 mL 0.04 M sodium thiosulphate, 20 mL 0.1 M potassium iodide, 70 mL water": "concept",
+"Flask D: 10 mL 0.04 M sodium thiosulphate, 30 mL 0.1 M potassium iodide, 60 mL water": "concept",
+"Hazard: Contact of hydrogen peroxide with combustible material may cause fire": "photo:hydrogen peroxide bottle",
+"Method: Use same measuring cylinders for observations in different sets, cleaning them between solutions": "photo:measuring cylinder",
+"Colloidal sulphur is formed by the aggregates of small molecules": "concept",
+"Adding ferric chloride to NaOH solution forms a negatively charged sol of hydrated ferric oxide": "concept",
+"Kipp’s apparatus passes hydrogen sulphide gas during arsenious sulphide sol preparation": "photo:Kipp’s apparatus",
+"Slow heating expels H2S gas from the prepared arsenious sulphide sol": "photo:beaker on tripod",
+"Safety: Do not eat, drink, or smoke while performing laboratory experiments": "photo:safety warning sign",
+"Excess starch, gum, or chlorides during sol preparation may trigger precipitation": "concept",
+"Experiment materials: three 250 mL beakers and one 500 mL beaker": "photo:nested beakers",
+"The experiment utilizes 1 M concentrations of both HCl and NaOH solutions": "concept",
+"Procedure: 100 mL of 1 M HCl is neutralised by 100 mL of 1 M NaOH": "photo:graduated cylinder",
+"The initial temperature of acid and base solutions is recorded as t1°C": "photo:thermometer in solution",
+"Heat evolved calculation: q = (100 + 100 + W) (t2 - t1) × 4.18 J": "concept",
+"Heat for 1000 mL 1M HCl/NaOH is ten times the heat from 100 mL samples": "concept",
+"Calorimeter constant conservation of energy equation: ΔH1 + ΔH2 = –ΔH3": "concept",
+"Formula m1Cp1(tm–tc) + m2Cp(tm–tc) + m3Cp(tm–th) = 0 uses masses of calorimeter and water": "concept",
+"Heat capacity is energy needed to raise 1 g of substance by 1 K or 1°C": "concept",
+"Required beakers: three 250 mL capacity and one 500 mL capacity": "photo:beakers",
+"Enthalpy of dissolution requires exactly 2 g of copper sulphate or potassium nitrate": "photo:weighing paper",
+"Beaker seal: Cardboard cover allows thermometer and stirrer to pass through": "photo:cardboard lid",
+"Fig 3.1: Setup includes Cardboard, Thermometer, Stirrer, Cotton wool, Beakers, and Wooden block": "concept",
+"Calorimeter constant procedure uses hot water typically at 50-60°C": "photo:hot water",
+"Mixture method temperature order: hot water (th) > mixture (tm) > cold water (tc)": "graph",
+"Total solution mass is solvent mass plus solute mass (100 + W1) g": "concept",
+"Finding potassium nitrate enthalpy: substitute it for copper sulphate in the procedure": "concept",
+"Temperature change for dissolution is defined as (t'2 - t'1) °C": "concept",
+"Enthalpy change of the calorimeter (beaker) equals W (t'2 - t'1)": "concept",
+"Enthalpy change of the solution: [(100 + W1) (t'2 - t'1)] 4.184 J": "concept",
+"Total enthalpy change of system: [W (t'2 - t'1) + (100 + W1) (t'2 – t'1)] × 4.184 J": "concept",
+"Heat liberated per 1 g copper sulphate dissolved: Total Heat / W1": "concept",
+"Molar mass of copper sulphate (CuSO4.5H2O) is 249.5 g": "concept",
+"Molar ΔSol H formula: 249.5 × [W(t'2-t'1) + (100+W1)(t'2-t'1)] 4.184 / W1 J/mol": "concept",
+"Temperature recording requires a thermometer with precise 0.1°C graduations": "photo:thermometer scale",
+"Constant determination: record hot water temperature immediately before mixing": "concept",
+"Precaution: Avoid using excessively large amounts of copper sulphate or potassium nitrate": "concept",
+"Procedure: Stir solution thoroughly to dissolve solid before recording temperature": "photo:glass stirrer",
+"Limit stirring: excessive motion may generate heat due to friction": "concept",
+"Copper sulphate is hygroscopic; it must be weighed quickly and carefully": "photo:copper sulphate crystals",
+"Insulation: Cotton wool fills the space between the 250 mL and 500 mL beakers": "photo:cotton wool insulation",
+"The calorimeter constant represents the effective heat capacity of the vessel and components": "concept",
+"Enthalpy of solution varies with temperature and can be positive or negative": "concept",
+"Anhydrous vs hydrated CuSO4 dissolution heat differs; temperature affects solubility magnitude": "concept",
+"Qualitative analysis: finding a substance's nature and identifying its constituents": "concept",
+"Semimicro analysis scale: uses 0.05 g substance and 1 mL solution": "photo:semimicro test tube",
+"Micro analysis scale requires extremely small amounts of the substance": "concept",
+"Steps: Preliminary exam, anion determination (wet tests), and cation determination (wet tests)": "concept",
+"Preliminary tests are efficient, typically performed within 10-15 minutes": "concept",
+"Dry tests: general appearance, physical properties, heating, flame, and bead tests": "photo:flame test",
+"Acidic salt solutions require sodium carbonate neutralization before testing for anions": "concept",
+"Sequence: Preliminary tests must always precede confirmatory tests for ions": "concept",
+"Target anions: CO3 2-, S2-, SO3 2-, SO4 2-, NO2-, NO3-, Cl-, Br-, I-, PO4 3-, C2O4 2-, CH3COO-": "concept",
+"Apparatus: measuring cylinder, test tube stand, holder, and delivery tube": "photo:test tube stand",
+"Step I: Add 1-2 mL dilute sulphuric acid to 0.1 g salt": "photo:test tube reaction",
+"Sulphite (SO3 2-): SO2 gas (burning sulphur smell) turns acidified K2Cr2O7 green": "concept",
+"Nitrite (NO2-): Brown NO2 fumes turn starch-KI solution blue": "concept"
+}
+}

@@ -5,9 +5,13 @@
 import { Redirect } from "expo-router";
 
 import { DEV_ROUTES } from "@/app/design-lab";
-import { MatchLab } from "@/src/match/ui/MatchLab";
+// Phase 95 (REQ-9513): the lab module is required only behind a STATIC condition, so a production build folds it to
+// null and Metro never bundles src/match/ui/MatchLab (verified by grepping the production web export).
+const Lab: React.ComponentType | null = __DEV__ || process.env.EXPO_PUBLIC_MATCH_PERF_EXPORT === "1"
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- a static require is what lets the build drop the lab
+  ? (require("@/src/match/ui/MatchLab") as typeof import("@/src/match/ui/MatchLab")).MatchLab : null;
 
 export default function MatchLabScreen() {
-  if (!DEV_ROUTES && process.env.EXPO_PUBLIC_MATCH_PERF_EXPORT !== "1") return <Redirect href="/" />;
-  return <MatchLab />;
+  if (!Lab || (!DEV_ROUTES && process.env.EXPO_PUBLIC_MATCH_PERF_EXPORT !== "1")) return <Redirect href="/" />;
+  return <Lab />;
 }

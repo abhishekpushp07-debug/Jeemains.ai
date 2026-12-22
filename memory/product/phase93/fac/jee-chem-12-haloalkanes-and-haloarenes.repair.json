@@ -1,0 +1,5110 @@
+{
+ "at": "2026-12-21T23:28:23.753054+00:00",
+ "chapter": "jee-chem-12-haloalkanes-and-haloarenes",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-12-haloalkanes-and-haloarenes",
+  "skipped_by_model": 4,
+  "traps": 5,
+  "traps_verified": 6,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Count X = 2: dihalo [this_anchor] (pro): Defines dihalo compounds generally, not geminal vs vicinal specifically",
+   "Synthesized in 1873 [this_anchor] (pro): Synthesis date relates to the molecule, not Paul Muller",
+   "H₂O + RMgX → R−H [this_anchor] (pro): Belongs under reaction of Grignard with water",
+   "SN2: Nu attacks from back [this_anchor] (pro): Describes stereochemistry of SN2, better placed under Walden inversion",
+   "Nobel Prize in 1912 [this_anchor/teaches] (pro): Historical trivia, not a chemical property of the reaction itself.",
+   "Forms C−C skeletons [this_anchor] (pro): Applies to the subsequent use of the reagent, not its formation.",
+   "CCl₄ + SbF₃ → CCl₂F₂ [entailed/this_anchor] (pro): SbF3 is not mentioned in text, and fits a reaction anchor better.",
+   "Limit: 900 ppm [correct] (pro): Misleading; 900 ppm is an acute toxicity threshold, not a safe limit.",
+   "Hazard: ozone depletion [this_anchor] (pro): Ozone depletion is unrelated to cardiac toxicity.",
+   "Stability: 3° > 2° > 1° [this_anchor] (pro): A general principle of radical stability, not specific to this anchor.",
+   "Bond length: 139 pm [this_anchor] (pro): Better placed under the specific bond length anchor.",
+   "Trend: F > Cl > Br > I [this_anchor] (pro): Better placed under the general trend anchor.",
+   "μ = q × d [this_anchor/teaches] (pro): General dipole moment formula belongs under its own specific formula anchor.",
+   "C-X bond: Inherently polar [this_anchor/teaches] (pro): General property of C-X bonds, better under a general polarization anchor.",
+   "r(F) < r(Cl) < r(Br) < r(I) [this_anchor/teaches] (pro): General group 17 size trend, not specific to CH3-Cl.",
+   "Bond is polar [this_anchor/teaches] (pro): General polarity concept fits better under a polarization anchor.",
+   "Order: Cl > F > Br > I [this_anchor/teaches] (pro): The general trend of dipole moments fits best under the dipole formula.",
+   "RI: most reactive halide [this_anchor/teaches] (pro): Reactivity order fits better under the specific reactivity order anchor.",
+   "CH₃–I: 1.636 D [this_anchor/teaches] (pro): Specific dipole value does not belong under a general formula anchor."
+  ],
+  "lint_examples": [
+   "C−F: 452 kJ/mol: ascii_subscript",
+   "C−I: 234 kJ/mol: ascii_subscript",
+   "Haloalkane BP > Alkane BP: ascii_subscript",
+   "High BP: Polarity + Mass: ascii_subscript",
+   "Branching ↑: BP ↓: ascii_subscript",
+   "Insoluble in water: label_tile",
+   "Dissolve in organic solvents: label_tile",
+   "Poly-Cl/Br/I: sink in water: ascii_minus",
+   "Bimolecular step: label_tile",
+   "Backside attack: label_tile",
+   "Pentaco­ordinate state: label_tile",
+   "Resonance stabilization: label_tile",
+   "Creates polarised light: label_tile",
+   "Vibration in one plane: label_tile",
+   "Measured by polarimeter: label_tile",
+   "Non-superim­posable on mirror: label_tile",
+   "Identical physical properties: label_tile",
+   "Rotate light oppositely: label_tile",
+   "Interact with chiral systems: label_tile",
+   "Rotation sign may change: label_tile",
+   "Covalent but highly polar: label_tile",
+   "Lifts resonance barrier: label_tile",
+   "Na in dry ether: label_tile",
+   "Aryl-X + Alkyl-X + Na: label_tile",
+   "Yellow crystalline solid: label_tile",
+   "Offensive hospital smell: label_tile",
+   "Linked to liver cancer: label_tile",
+   "Stable in lower atmosphere: label_tile",
+   "UV releases Cl radicals: label_tile",
+   "Highly fat-soluble: label_tile",
+   "Persistent organic pollutant: label_tile",
+   "Made via Swarts reaction: label_tile",
+   "Non-toxic and non-cor­rosive: label_tile",
+   "Kills malaria mosquitoes: label_tile",
+   "Rate = k[RX][Nu⁻]: ascii_subscript",
+   "Walden inversion occurs: label_tile",
+   "Pentaco­ordinate C in T.S.: label_tile, abbrev",
+   "2-chlorobu­tane → 3,4-dimethyl: ascii_minus",
+   "KCN → R-CN (Nitrile): ascii_subscript, ascii_minus",
+   "AgCN → R-NC (Isonitrile): ascii_subscript, ascii_minus",
+   "AgNO₂ → R-NO₂ (Nitro): ascii_minus",
+   "Non-leaving groups flatten: label_tile",
+   "Projects forward from plane: label_tile",
+   "Extends into the page: label_tile",
+   "Stabilized by resonance: label_tile",
+   "Favors polar protic solvents: label_tile",
+   "ANCHOR [α]_D = α/(l × c): underscore",
+   "Superim­posable on mirror: label_tile",
+   "Optically inactive: label_tile",
+   "Mirror image superim­posable: label_tile",
+   "Directly bonded to halogen: label_tile",
+   "Site for nucleophilic attack: label_tile",
+   "Reacts with esters: label_tile",
+   "Ortho and para directing: label_tile",
+   "Deactivates the ring: label_tile",
+   "Para isomer dominates: label_tile",
+   "CFCs release Cl radicals: label_tile",
+   "Isomer­ization pathway: label_tile",
+   "Easy removal via evaporation: label_tile",
+   "CHCl₃ → R-22: ascii_minus",
+   "Yellow crystalline solid: label_tile",
+   "Order: RI > RBr > RCl > RF: ascii_subscript",
+   "ρ = 1.336 g/(mL): ascii_subscript",
+   "ρ = 1.489 g/(mL): ascii_subscript",
+   "ρ = 1.595 g/(mL): ascii_subscript",
+   "Maximized mass per volume: label_tile",
+   "Branching lowers Tb: label_tile",
+   "Longer chain raises Tb: label_tile",
+   "1-C₃H₇Cl > iso-C₃H₇Cl: ascii_minus",
+   "Propene + HCl → 2-chloro­propane: ascii_minus",
+   "Value: 452 kJ/mol: ascii_subscript",
+   "EN: F > Cl > Br > I: ascii_subscript",
+   "Enthalpy: 293 kJ/mol: ascii_subscript",
+   "CH₃–Cl: 351 kJ/mol: ascii_subscript"
+  ],
+  "lint": {
+   "fact_ascii_subscript": 16,
+   "fact_label_tile": 51,
+   "fact_ascii_minus": 8,
+   "fixed_chem_subscript": 10,
+   "fact_abbrev": 1,
+   "anchor_underscore": 1
+  },
+  "reject": {
+   "quote_not_verbatim": 9,
+   "under_2_after_gates": 6,
+   "under_2_after_lint": 21,
+   "tile_fit": 5,
+   "no_source_card": 2,
+   "anchor_fit": 4,
+   "number_not_in_source": 1,
+   "verifier_this_anchor": 18,
+   "under_2_after_verify": 9,
+   "verifier_teaches": 8,
+   "verifier_entailed": 1,
+   "verifier_correct": 1,
+   "ambiguous_across_anchors": 8,
+   "under_2_after_ambiguity": 5
+  },
+  "trap_sources": {
+   "writer": 3,
+   "card": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-chem12-hah-v3-152",
+    "fact": "Limit: 900 ppm",
+    "quote": "Short-term exposure to a concentration of 900 ppm is sufficient to cause acute symptoms",
+    "why": "Misleading; 900 ppm is an acute toxicity threshold, not a safe limit.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 50,
+   "canon": 4
+  },
+  "facts_checked": 124,
+  "escalated": 124,
+  "escalate_why": {
+   "all_pro": 124
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 105,
+  "struct_sets": 0,
+  "writer_cards": 87,
+  "writer_skips": [
+   {
+    "card": "wc-chem12-hah-v3-146",
+    "why": "Redundant with c2 and c4"
+   },
+   {
+    "card": "wc-chem12-hah-v3-148",
+    "why": "Redundant: uses c2/c4 properties"
+   },
+   {
+    "card": "wc-chem12-hah-v3-151",
+    "why": "Fact coverage redundant with c7/c9/c10"
+   },
+   {
+    "card": "wc-chem12-hah-v3-168",
+    "why": "Fewer than two true facts found."
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem12-hah-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-001",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-050",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-056",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-056",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-063",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-064",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-070",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-070",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-074",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-074",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-081",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-091",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-091",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-094",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-094",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-094",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-095",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-100",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-100",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-101",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-101",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-101",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-104",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-104",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-112",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-112",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-118",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-118",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-118",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-120",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-120",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-127",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-127",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-139",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-139",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-139",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-141",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-141",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-141",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-145",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-145",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-147",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-147",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-149",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-149",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-150",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-150",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-152",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-152",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-152",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-153",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-153",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-153",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-156",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-156",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-157",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-157",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-157",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-158",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-158",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-158",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-173",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-173",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-174",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-174",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-174",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-177",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-177",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-185",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-185",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-185",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-190",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-190",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-190",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-193",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-193",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-193",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-194",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-194",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-196",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-196",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-196",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-197",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-197",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-197",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-198",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-198",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-199",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-199",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-201",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-201",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-201",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-202",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-202",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-202",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-202",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-203",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-203",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-203",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-204",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-204",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-204",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-205",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-hah-v3-205",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 7,
+  "live_cards": 192,
+  "pilot_cards": 0,
+  "eligible": 87,
+  "skipped": 6,
+  "skip_reasons": {
+   "history_trivia": 6
+  },
+  "drafted_sets": 51,
+  "traps_proposed": 7,
+  "reanchor": [
+   {
+    "from_anchor": "Geminal vs Vicinal",
+    "fact": "Count X = 2: dihalo",
+    "quote": "Two halogens result in dihalo compounds",
+    "source_card_id": "wc-chem12-hah-v3-001",
+    "level": 5,
+    "better": "Halogen classi­fication"
+   },
+   {
+    "from_anchor": "Paul Muller (DDT)",
+    "fact": "Synthesized in 1873",
+    "quote": "DDT (p,p’-Dichlorodiphenyltrichloroethane) was first synthesized in 1873",
+    "source_card_id": "wc-chem12-hah-v3-091",
+    "level": 60,
+    "better": "DDT"
+   },
+   {
+    "from_anchor": "Grignard Chain Extension",
+    "fact": "H₂O + RMgX → R−H",
+    "quote": "If water is present, the reagent will simply abstract a proton to form a smaller alkane",
+    "source_card_id": "wc-chem12-hah-v3-101",
+    "level": 65,
+    "better": "RMgX + Protons"
+   },
+   {
+    "from_anchor": "Solid wedge bond",
+    "fact": "SN2: Nu attacks from back",
+    "quote": "the incoming nucleophile must attack from the back and will eventually end up on a dashed bond",
+    "source_card_id": "wc-chem12-hah-v3-104",
+    "level": 55,
+    "better": "Walden inversion"
+   },
+   {
+    "from_anchor": "R−X + Mg → R−Mg−X",
+    "fact": "Forms C−C skeletons",
+    "quote": "transformed organic synthesis by allowing the creation of complex carbon skeletons",
+    "source_card_id": "wc-chem12-hah-v3-118",
+    "level": 40,
+    "better": "Grignard Chain Extension"
+   },
+   {
+    "from_anchor": "CCl₄ cardiac toxicity",
+    "fact": "Hazard: ozone depletion",
+    "quote": "it depletes the ozone layer when released into the atmosphere.",
+    "source_card_id": "wc-chem12-hah-v3-158",
+    "level": 25,
+    "better": "Ozone depletion"
+   },
+   {
+    "from_anchor": "Isopentane chlorination",
+    "fact": "Stability: 3° > 2° > 1°",
+    "quote": "radical stability (3° > 2° > 1°) influences product distribution",
+    "source_card_id": "wc-chem12-hah-v3-177",
+    "level": 40,
+    "better": "Free Radical Halo­genation"
+   },
+   {
+    "from_anchor": "CH₃−F bond enthalpy",
+    "fact": "Bond length: 139 pm",
+    "quote": "Stronger overlap at shorter distances (139 pm) requires more energy to dissociate the atoms.",
+    "source_card_id": "wc-chem12-hah-v3-185",
+    "level": 30,
+    "better": "C−F bond length"
+   },
+   {
+    "from_anchor": "CH₃−F bond enthalpy",
+    "fact": "Trend: F > Cl > Br > I",
+    "quote": "In the series CH₃-X, bond enthalpy decreases significantly as the halogen size increases (F > Cl > Br > I)",
+    "source_card_id": "wc-chem12-hah-v3-185",
+    "level": 40,
+    "better": "C–X Bond Enthalpy"
+   }
+  ],
+  "accepted_sets": 37,
+  "qa": 0,
+  "spent": 0.3372,
+  "ai_calls": 3,
+  "cached_ai": 9
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem12-hah-v3-001",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Geminal vs Vicinal",
+    "level": 15,
+    "why": "Differentiates dihaloalkane isomers based on carbon placement, affecting synthesis and reactivity."
+   },
+   "level": 15,
+   "level_reason": "Basics of identifying structural types in organic chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-001.f1",
+     "text": "Geminal: same carbon",
+     "peek": "In dihaloalkanes, if both halogens are on the same carbon, they are geminal halides",
+     "level": 15,
+     "level_reason": "Introductory structural isomer terminology for haloalkanes.",
+     "type": "condition",
+     "source_quote": "both halogens are on the same carbon, they are geminal halides",
+     "source_card_id": "wc-chem12-hah-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains geminal structure"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-001.f2",
+     "text": "Vicinal: adjacent carbons",
+     "peek": "If halogens are on adjacent carbons, they are vicinal halides",
+     "level": 15,
+     "level_reason": "Basics of di-substituted alkane nomenclature.",
+     "type": "condition",
+     "source_quote": "if on adjacent carbons, they are vicinal halides",
+     "source_card_id": "wc-chem12-hah-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains vicinal structure"
+     }
+    }
+   ],
+   "lookalike_key": "halide-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-001"
+   ],
+   "source_quotes": [
+    "both halogens are on the same carbon, they are geminal halides",
+    "if on adjacent carbons, they are vicinal halides"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Differentiates dihaloalkane isomers based on carbon placement, affecting synthesis and reactivity."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-032",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "R−X + R'COOAg",
+    "level": 50,
+    "why": "A standard laboratory method for ester synthesis using silver salts."
+   },
+   "level": 50,
+   "level_reason": "Common organic synthesis pathway.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-032.f1",
+     "text": "Product: ester R'COOR",
+     "peek": "Reaction produces esters (R'COOR) via nucleophilic substitution",
+     "level": 45,
+     "level_reason": "Specific functional group transformation.",
+     "type": "product",
+     "source_quote": "produce esters (R'COOR) via nucleophilic substitution",
+     "source_card_id": "wc-chem12-hah-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the product"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-032.f2",
+     "text": "Gives AgX precipitate",
+     "peek": "Silver ions facilitate the reaction by precipitating silver halide (AgX)",
+     "level": 50,
+     "level_reason": "Explains the driving force (Le Chatelier) of the reaction.",
+     "type": "consequence",
+     "source_quote": "precipitating the leaving group as an insoluble silver halide (AgX)",
+     "source_card_id": "wc-chem12-hah-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the driving force of the reaction"
+     }
+    }
+   ],
+   "lookalike_key": "substitution-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-032"
+   ],
+   "source_quotes": [
+    "produce esters (R'COOR) via nucleophilic substitution",
+    "precipitating the leaving group as an insoluble silver halide (AgX)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A standard laboratory method for ester synthesis using silver salts."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-034",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Rate = k[RX][Nu⁻]",
+    "level": 35,
+    "why": "The rate law defining Sₙ2 kinetics and bimolecular nature."
+   },
+   "level": 35,
+   "level_reason": "Core kinetic property of a fundamental reaction type.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-034.f1",
+     "text": "Order: second",
+     "peek": "Sₙ2 follows second-order kinetics",
+     "level": 30,
+     "level_reason": "Basic kinetic definition of Sₙ2.",
+     "type": "other",
+     "source_quote": "following second-order kinetics",
+     "source_card_id": "wc-chem12-hah-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the reaction order"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-034.f2",
+     "text": "Conc ↑: Rate ↑",
+     "peek": "Doubling concentration of either reactant doubles the rate",
+     "level": 40,
+     "level_reason": "Effect of concentration on second-order rates.",
+     "type": "consequence",
+     "source_quote": "Doubling the concentration of either reactant doubles the rate",
+     "source_card_id": "wc-chem12-hah-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains concentration dependence"
+     }
+    }
+   ],
+   "lookalike_key": "sn-kinetics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-034"
+   ],
+   "source_quotes": [
+    "following second-order kinetics",
+    "Doubling the concentration of either reactant doubles the rate"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The rate law defining Sₙ2 kinetics and bimolecular nature."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-048",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Optical Activity",
+    "level": 40,
+    "why": "Enables experimental detection of chirality via light rotation."
+   },
+   "level": 40,
+   "level_reason": "Core diagnostic property in stereoisomerism.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-048.f1",
+     "text": "Chiral: Rotates light",
+     "peek": "Chiral molecules possess the unique ability to interact with polarised light",
+     "level": 30,
+     "level_reason": "Link between symmetry and light.",
+     "type": "condition",
+     "source_quote": "substances are called optically active",
+     "source_card_id": "wc-chem12-hah-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates chirality to optical activity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-048.f2",
+     "text": "Achiral: inactive",
+     "peek": "Substance is optically inactive if it is achiral or racemic",
+     "level": 40,
+     "level_reason": "Condition for zero net rotation.",
+     "type": "condition",
+     "source_quote": "substance is optically inactive, usually because it is achiral",
+     "source_card_id": "wc-chem12-hah-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Relates achirality to inactivity"
+     }
+    }
+   ],
+   "lookalike_key": "chirality",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-048"
+   ],
+   "source_quotes": [
+    "substances are called optically active",
+    "substance is optically inactive, usually because it is achiral"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enables experimental detection of chirality via light rotation."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-050",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Chirality",
+    "level": 20,
+    "why": "Determines if a molecule is optically active and can exist as distinct mirror-image forms."
+   },
+   "level": 20,
+   "level_reason": "Basic concept in Class 12 stereochemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-050.f1",
+     "text": "No plane of symmetry",
+     "peek": "A chiral molecule lacks a plane of symmetry or a center of inversion",
+     "level": 25,
+     "level_reason": "Symmetry elements are key to identifying chirality.",
+     "type": "condition",
+     "source_quote": "chiral molecule lacks a plane of symmetry",
+     "source_card_id": "wc-chem12-hah-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines symmetry condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-050.f2",
+     "text": "Are always optically active",
+     "peek": "Molecules that are chiral are always optically active",
+     "level": 20,
+     "level_reason": "Direct observable consequence of chirality.",
+     "type": "consequence",
+     "source_quote": "molecules are always optically active",
+     "source_card_id": "wc-chem12-hah-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States physical property of chiral molecules"
+     }
+    }
+   ],
+   "lookalike_key": "stereochem-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-050"
+   ],
+   "source_quotes": [
+    "chiral molecule lacks a plane of symmetry",
+    "molecules are always optically active"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if a molecule is optically active and can exist as distinct mirror-image forms."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-054",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Retention",
+    "level": 40,
+    "why": "Preservation of 3D arrangement when bonds to a stereocenter are not broken."
+   },
+   "level": 40,
+   "level_reason": "Specific stereochemical outcome in reactions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-054.f1",
+     "text": "No chiral bond broken",
+     "peek": "Retention occurs if no bond directly linked to the stereocentre is broken",
+     "level": 35,
+     "level_reason": "Primary chemical condition for retention.",
+     "type": "condition",
+     "source_quote": "no bond directly linked to the stereocentre is broken",
+     "source_card_id": "wc-chem12-hah-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States condition for retention"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-054.f2",
+     "text": "Arrange­ment stays unchanged",
+     "peek": "Spatial arrangement of bonds to an asymmetric center remains unchanged",
+     "level": 30,
+     "level_reason": "Basic definition of retention.",
+     "type": "consequence",
+     "source_quote": "spatial arrangement of bonds to an asymmetric center remains unchanged",
+     "source_card_id": "wc-chem12-hah-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines retention outcome"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-054"
+   ],
+   "source_quotes": [
+    "no bond directly linked to the stereocentre is broken",
+    "spatial arrangement of bonds to an asymmetric center remains unchanged"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Preservation of 3D arrangement when bonds to a stereocenter are not broken."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-056",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "β-Elimi­nation",
+    "level": 30,
+    "why": "Key method to synthesize alkenes from haloalkanes using strong bases."
+   },
+   "level": 30,
+   "level_reason": "Standard competitive reaction pathway in organic chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-056.f1",
+     "text": "E2: Sec­ond-order",
+     "peek": "The reaction is second-order (E2) when the base and substrate interact in one step",
+     "level": 50,
+     "level_reason": "Kinetics of the elimination process.",
+     "type": "other",
+     "source_quote": "reaction is second-order (E2) when the base and substrate interact",
+     "source_card_id": "wc-chem12-hah-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies kinetic order and mechanism"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-056.f2",
+     "text": "Requires β-hydrogen",
+     "peek": "Occurs in haloalkanes containing a hydrogen atom on the β-carbon",
+     "level": 30,
+     "level_reason": "Structural requirement for the reaction.",
+     "type": "condition",
+     "source_quote": "containing a hydrogen atom on the β-carbon",
+     "source_card_id": "wc-chem12-hah-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States structural requirement"
+     }
+    }
+   ],
+   "lookalike_key": "elim-subst",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-056"
+   ],
+   "source_quotes": [
+    "reaction is second-order (E2) when the base and substrate interact",
+    "containing a hydrogen atom on the β-carbon"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Key method to synthesize alkenes from haloalkanes using strong bases."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-065",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Wurtz reaction",
+    "level": 25,
+    "why": "Couples alkyl halides using sodium to create symmetrical higher alkanes."
+   },
+   "level": 25,
+   "level_reason": "Standard name reaction for alkane synthesis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-065.f1",
+     "text": "Symmetrical alkanes only",
+     "peek": "Wurtz reaction is most effective for preparing symmetrical alkanes",
+     "level": 30,
+     "level_reason": "Scope of the reaction.",
+     "type": "condition",
+     "source_quote": "effective for preparing symmetrical alkanes with an even number",
+     "source_card_id": "wc-chem12-hah-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a limitation/feature of the reaction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-065.f2",
+     "text": "Doubles carbon count",
+     "peek": "Produces alkanes with double the original number of carbon atoms",
+     "level": 25,
+     "level_reason": "Predicting the product size.",
+     "type": "consequence",
+     "source_quote": "alkanes with double the original number of carbon atoms",
+     "source_card_id": "wc-chem12-hah-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the structural change"
+     }
+    }
+   ],
+   "lookalike_key": "sodium-coupling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-065"
+   ],
+   "source_quotes": [
+    "effective for preparing symmetrical alkanes with an even number",
+    "alkanes with double the original number of carbon atoms"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Couples alkyl halides using sodium to create symmetrical higher alkanes."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-068",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Phenyl cation",
+    "level": 60,
+    "why": "Unstable intermediate that prevents aryl halides from following SN1."
+   },
+   "level": 60,
+   "level_reason": "Advanced reasoning for aryl halide unreactivity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-068.f1",
+     "text": "No resonance stabilization",
+     "peek": "Positive charge cannot be stabilized by the π-system resonance in a phenyl cation",
+     "level": 60,
+     "level_reason": "Explaining the high instability.",
+     "type": "cause",
+     "source_quote": "positive charge cannot be stabilized by the π-system resonance",
+     "source_card_id": "wc-chem12-hah-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains instability cause"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-068.f2",
+     "text": "Charge on sp² carbon",
+     "peek": "The positive charge resides on an sp² hybridized carbon in the plane of the ring",
+     "level": 70,
+     "level_reason": "Specific orbital explanation.",
+     "type": "other",
+     "source_quote": "positive charge resides on an sp² hybridized carbon",
+     "source_card_id": "wc-chem12-hah-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the orbital hosting the charge"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-068"
+   ],
+   "source_quotes": [
+    "positive charge cannot be stabilized by the π-system resonance",
+    "positive charge resides on an sp² hybridized carbon"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Unstable intermediate that prevents aryl halides from following SN1."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-070",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "EWG in Haloarenes",
+    "level": 50,
+    "why": "Electron-withdrawing groups at o/p positions increase nucleophilic substitution rates."
+   },
+   "level": 50,
+   "level_reason": "Crucial reactivity trend for aromatic substitution.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-070.f1",
+     "text": "-NO₂: Increases reactivity",
+     "peek": "Electron-withdrawing groups like -NO₂ enhance haloarene reactivity toward substitution",
+     "level": 40,
+     "level_reason": "Primary effect of EWG.",
+     "type": "consequence",
+     "source_quote": "significantly enhance the reactivity of haloarenes toward nucleophilic substitution",
+     "source_card_id": "wc-chem12-hah-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the effect of the substituent"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-070.f2",
+     "text": "Effect at Ortho/Para only",
+     "peek": "Reaction fails to show enhanced rate if the EWG is at the meta position",
+     "level": 65,
+     "level_reason": "Positional selectivity is a common JEE trap.",
+     "type": "condition",
+     "source_quote": "fails to show this enhanced rate if the EWG is at the meta position",
+     "source_card_id": "wc-chem12-hah-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives regiochemical limitation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-070"
+   ],
+   "source_quotes": [
+    "significantly enhance the reactivity of haloarenes toward nucleophilic substitution",
+    "fails to show this enhanced rate if the EWG is at the meta position"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Electron-withdrawing groups at o/p positions increase nucleophilic substitution rates."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-074",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Wurtz-Fittig",
+    "level": 40,
+    "why": "Cross-coupling of aryl and alkyl halides to form alkylbenzenes."
+   },
+   "level": 40,
+   "level_reason": "Mixed coupling variant of the Wurtz family.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-074.f1",
+     "text": "Produces alkylarenes",
+     "peek": "The reaction attaches an alkyl group to a benzene ring",
+     "level": 35,
+     "level_reason": "Product class identification.",
+     "type": "product",
+     "source_quote": "produce an alkyl-substituted aromatic compound",
+     "source_card_id": "wc-chem12-hah-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the product class"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-hah-v3-065",
+      "correction": "Wurtz-Fittig joins alkyl and aryl groups; Wurtz only joins two alkyl groups."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-074.f2",
+     "text": "Ar-Ar, R-R are side products",
+     "peek": "Side products like biphenyl (Fittig) and alkanes (Wurtz) may also form",
+     "level": 60,
+     "level_reason": "Understanding mixture complexity in cross-coupling.",
+     "type": "consequence",
+     "source_quote": "Side products like biphenyl (Fittig) and alkanes (Wurtz) may form",
+     "source_card_id": "wc-chem12-hah-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies common side products"
+     }
+    }
+   ],
+   "lookalike_key": "sodium-coupling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-074"
+   ],
+   "source_quotes": [
+    "produce an alkyl-substituted aromatic compound",
+    "Side products like biphenyl (Fittig) and alkanes (Wurtz) may form"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Cross-coupling of aryl and alkyl halides to form alkylbenzenes."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-081",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "CCl₄ Health Hazards",
+    "level": 25,
+    "why": "Exposure to CCl₄ causes dizziness, nausea, and permanent nerve damage, and is linked to liver cancer in humans."
+   },
+   "level": 25,
+   "level_reason": "Basic health impact and properties of a common polyhalogen compound.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-081.f1",
+     "text": "Acts on central nervous system",
+     "peek": "Inhaled CCl₄ acts on the central nervous system, causing headaches, stupefaction, and vomiting.",
+     "level": 30,
+     "level_reason": "Specific physiological effect of inhalation.",
+     "type": "consequence",
+     "source_quote": "When inhaled, it acts on the central nervous system, causing immediate symptoms like headaches, stupefaction, and vomiting.",
+     "source_card_id": "wc-chem12-hah-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States primary physiological effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-081.f2",
+     "text": "Forms phosgene at high T",
+     "peek": "At high temperatures, CCl₄ can react to form phosgene, a deadly gas.",
+     "level": 55,
+     "level_reason": "Chemical transformation hazard under specific conditions.",
+     "type": "product",
+     "source_quote": "at high temperatures, it can react to form phosgene, a deadly gas.",
+     "source_card_id": "wc-chem12-hah-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a dangerous decomposition reaction"
+     }
+    }
+   ],
+   "lookalike_key": "ccl4-impact",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-081"
+   ],
+   "source_quotes": [
+    "When inhaled, it acts on the central nervous system, causing immediate symptoms like headaches, stupefaction, and vomiting.",
+    "at high temperatures, it can react to form phosgene, a deadly gas."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Exposure to CCl₄ causes dizziness, nausea, and permanent nerve damage, and is linked to liver cancer in humans."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-094",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "p-Di­chloroben­zene",
+    "level": 55,
+    "why": "The para isomer of dichlorobenzene has a significantly higher melting point than the ortho or meta isomers due to its symmetry."
+   },
+   "level": 55,
+   "level_reason": "Property-structure relationship in aromatic isomers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-094.f1",
+     "text": "High symmetry: better packing",
+     "peek": "The para isomer is highly symmetrical, allowing efficient packing into the crystal lattice.",
+     "level": 40,
+     "level_reason": "Structural reason for higher melting point.",
+     "type": "cause",
+     "source_quote": "Para-dichlorobenzene is a highly symmetrical molecule, which allows it to pack more closely and efficiently",
+     "source_card_id": "wc-chem12-hah-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains reason for high MP"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-hah-v3-202",
+      "correction": "Symmetry-based packing specifically explains the high M.P. of p-dichlorobenzene."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-094.f2",
+     "text": "M.P. 323 K > ortho/meta",
+     "peek": "The melting point of the para isomer (323 K) is significantly higher than ortho (256 K) or meta (249 K).",
+     "level": 60,
+     "level_reason": "Specific comparative data from NCERT.",
+     "type": "value",
+     "source_quote": "Para: M.P. = 323 K The para isomer's melting point is roughly 70 K higher than the meta isomer",
+     "source_card_id": "wc-chem12-hah-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives comparative MP data"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-094.f3",
+     "text": "Similar boiling points",
+     "peek": "Boiling points of dichlorobenzene isomers are similar due to comparable polarity.",
+     "level": 70,
+     "level_reason": "Contrasting fact often tested to catch students.",
+     "type": "value",
+     "source_quote": "boiling points of these isomers are often quite similar because molecular polarity and size are comparable",
+     "source_card_id": "wc-chem12-hah-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contrasts boiling points"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-094"
+   ],
+   "source_quotes": [
+    "Para-dichlorobenzene is a highly symmetrical molecule, which allows it to pack more closely and efficiently",
+    "Para: M.P. = 323 K The para isomer's melting point is roughly 70 K higher than the meta isomer",
+    "boiling points of these isomers are often quite similar because molecular polarity and size are comparable"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The para isomer of dichlorobenzene has a significantly higher melting point than the ortho or meta isomers due to its symmetry."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-095",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Wurtz Reaction",
+    "level": 45,
+    "why": "Two alkyl halide molecules couple using sodium in dry ether to form a higher alkane with a doubled carbon skeleton."
+   },
+   "level": 45,
+   "level_reason": "Fundamental carbon-carbon bond forming reaction in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-095.f1",
+     "text": "Reagent: Na in dry ether",
+     "peek": "The reaction uses sodium metal in anhydrous conditions to prevent side reactions.",
+     "level": 30,
+     "level_reason": "Standard reagents for the reaction.",
+     "type": "condition",
+     "source_quote": "reaction of alkyl halides with sodium metal in dry ether.",
+     "source_card_id": "wc-chem12-hah-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States reaction conditions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-095.f2",
+     "text": "Forms symmetrical alkanes",
+     "peek": "Wurtz reaction is most efficient for preparing alkanes with an even number of carbons.",
+     "level": 50,
+     "level_reason": "Synthetically important limitation/strength.",
+     "type": "product",
+     "source_quote": "The reaction is most efficient for preparing symmetrical alkanes.",
+     "source_card_id": "wc-chem12-hah-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States preferred product type"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-095"
+   ],
+   "source_quotes": [
+    "reaction of alkyl halides with sodium metal in dry ether.",
+    "The reaction is most efficient for preparing symmetrical alkanes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Two alkyl halide molecules couple using sodium in dry ether to form a higher alkane with a doubled carbon skeleton."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-100",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Nitrite Ambident Nucleophile",
+    "level": 55,
+    "why": "Alkyl halides react with silver nitrite (AgNO₂) to form nitroalkanes (R-NO₂) because the Ag-O bond is primarily covalent."
+   },
+   "level": 55,
+   "level_reason": "Commonly confused products based on reagent selection (KNO₂ vs AgNO₂).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-100.f1",
+     "text": "KNO₂ → R-ONO (Nitrite)",
+     "peek": "Ionic potassium nitrite leads to attack by the electronegative oxygen atom.",
+     "level": 50,
+     "level_reason": "Predicting product with alkali metal salt.",
+     "type": "product",
+     "source_quote": "KNO₂, which is ionic, the oxygen atom (being more electronegative) typically attacks to form alkyl nitrites.",
+     "source_card_id": "wc-chem12-hah-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contrasts with KNO2"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-100.f2",
+     "text": "Ag-O bond is covalent",
+     "peek": "In silver nitrite, the bond between silver and oxygen is covalent, directing attack via Nitrogen.",
+     "level": 65,
+     "level_reason": "Structural reason for nitroalkane formation.",
+     "type": "condition",
+     "source_quote": "form nitroalkanes (R-NO₂) because the Ag-O bond is primarily covalent.",
+     "source_card_id": "wc-chem12-hah-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains selectivity of AgNO2"
+     }
+    }
+   ],
+   "lookalike_key": "ambident-nu",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-100"
+   ],
+   "source_quotes": [
+    "KNO₂, which is ionic, the oxygen atom (being more electronegative) typically attacks to form alkyl nitrites.",
+    "form nitroalkanes (R-NO₂) because the Ag-O bond is primarily covalent."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Alkyl halides react with silver nitrite (AgNO₂) to form nitroalkanes (R-NO₂) because the Ag-O bond is primarily covalent."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-101",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Grignard Chain Extension",
+    "level": 60,
+    "why": "Alkyl halides react with organometallic reagents (R'- M+) to form higher alkanes by creating a new carbon-carbon bond."
+   },
+   "level": 60,
+   "level_reason": "Involves moisture sensitivity and nucleophilic attack on RX.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-101.f1",
+     "text": "R⁻ Group is nucleophilic",
+     "peek": "The R group in RMgX acts as a carbanion/nucleophile that attacks the alkyl halide.",
+     "level": 50,
+     "level_reason": "Mechanistic nature of the organometallic reagent.",
+     "type": "cause",
+     "source_quote": "The R' group in the organometallic reagent acts as a powerful nucleophile (carbanion character)",
+     "source_card_id": "wc-chem12-hah-v3-101",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the nucleophilic species"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-101.f2",
+     "text": "Needs dry, anhydrous ether",
+     "peek": "Moisture must be absent as organometallics react with water to form simple alkanes.",
+     "level": 40,
+     "level_reason": "Essential experimental condition.",
+     "type": "condition",
+     "source_quote": "The reaction must be carried out in dry, anhydrous conditions, typically in ether",
+     "source_card_id": "wc-chem12-hah-v3-101",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States necessary conditions"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-101"
+   ],
+   "source_quotes": [
+    "The R' group in the organometallic reagent acts as a powerful nucleophile (carbanion character)",
+    "The reaction must be carried out in dry, anhydrous conditions, typically in ether"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Alkyl halides react with organometallic reagents (R'- M+) to form higher alkanes by creating a new carbon-carbon bond."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-112",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Propan−2−ol",
+    "level": 25,
+    "why": "Standard example of an achiral molecule with two identical groups."
+   },
+   "level": 25,
+   "level_reason": "Common textbook example used to teach the 'four different groups' rule.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-112.f1",
+     "text": "Has 2 identical CH₃ groups",
+     "peek": "Propan-2-ol is achiral because it has two identical methyl groups attached to the central carbon",
+     "level": 20,
+     "level_reason": "Identifies the specific structural feature causing achirality.",
+     "type": "other",
+     "source_quote": "has two identical methyl groups attached to the central carbon",
+     "source_card_id": "wc-chem12-hah-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains reason for symmetry"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-112.f2",
+     "text": "No enantiomers exist",
+     "peek": "Propan-2-ol does not exist as enantiomers and is optically inactive",
+     "level": 30,
+     "level_reason": "Consequence of the molecule lacking a stereocenter.",
+     "type": "consequence",
+     "source_quote": "propan-2-ol does not exist as enantiomers and is optically inactive",
+     "source_card_id": "wc-chem12-hah-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States stereochemical consequence"
+     }
+    }
+   ],
+   "lookalike_key": "chirality_basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-112"
+   ],
+   "source_quotes": [
+    "has two identical methyl groups attached to the central carbon",
+    "propan-2-ol does not exist as enantiomers and is optically inactive"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard example of an achiral molecule with two identical groups."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-139",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Grignard reagent",
+    "level": 45,
+    "why": "Victor Grignard discovered RMgX while seeking a methylation catalyst, inspired by the use of zinc in diethyl ether for similar organic react"
+   },
+   "level": 45,
+   "level_reason": "Core synthetic tool in Organic Chemistry; requires specific solvent conditions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-139.f1",
+     "text": "Needs: anhydrous (dry) ether",
+     "peek": "Must be synthesized in anhydrous (dry) ether to prevent protonation",
+     "level": 50,
+     "level_reason": "Critical lab condition to prevent reagent destruction",
+     "type": "condition",
+     "source_quote": "reacting an alkyl halide with magnesium ribbon in anhydrous (dry) ether",
+     "source_card_id": "wc-chem12-hah-v3-139",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Critical condition for Grignard reagents."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-139.f2",
+     "text": "Carbon is nucleophilic",
+     "peek": "The carbon atom acts as a nucleophile (masked carbanion)",
+     "level": 40,
+     "level_reason": "Explains the fundamental reactivity of the reagent",
+     "type": "consequence",
+     "source_quote": "The carbon is nucleophilic because magnesium is far less electronegative",
+     "source_card_id": "wc-chem12-hah-v3-139",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the key reactivity feature of the reagent."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-139"
+   ],
+   "source_quotes": [
+    "reacting an alkyl halide with magnesium ribbon in anhydrous (dry) ether",
+    "The carbon is nucleophilic because magnesium is far less electronegative"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Victor Grignard discovered RMgX while seeking a methylation catalyst, inspired by the use of zinc in diethyl ether for similar organic react"
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-141",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Haloarene E⁺ substitution",
+    "level": 55,
+    "why": "Haloarenes undergo halogenation, nitration, sulphonation, and Friedel-Crafts reactions, with the halogen atom directing new groups to ortho "
+   },
+   "level": 55,
+   "level_reason": "Involves competing inductive and resonance effects in benzene derivatives.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-141.f1",
+     "text": "Halogen is o/p directing",
+     "peek": "Halogen atom directs incoming electrophiles to ortho and para positions",
+     "level": 30,
+     "level_reason": "Basic regioselectivity rule for haloarenes",
+     "type": "consequence",
+     "source_quote": "the halogen atom directing new groups to ortho and para positions",
+     "source_card_id": "wc-chem12-hah-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the orientation of substitution."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-141.f2",
+     "text": "Para is usually major",
+     "peek": "The para isomer is major due to less steric hindrance",
+     "level": 35,
+     "level_reason": "Steric explanation for product distribution",
+     "type": "consequence",
+     "source_quote": "the para isomer is usually the major product due to less steric hindrance",
+     "source_card_id": "wc-chem12-hah-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the major product isomer."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-141.f3",
+     "text": "Ring is deactivated",
+     "peek": "Halogen deactivates the ring via -I effect, slowing reactions",
+     "level": 60,
+     "level_reason": "Explains the electronic conflict (-I vs +R)",
+     "type": "condition",
+     "source_quote": "These reactions are slower than those of benzene because of the halogen's electron-withdrawing inductive effect",
+     "source_card_id": "wc-chem12-hah-v3-141",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the lower reactivity compared to benzene."
+     }
+    }
+   ],
+   "lookalike_key": "arene_directing",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-141"
+   ],
+   "source_quotes": [
+    "the halogen atom directing new groups to ortho and para positions",
+    "the para isomer is usually the major product due to less steric hindrance",
+    "These reactions are slower than those of benzene because of the halogen's electron-withdrawing inductive effect"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Haloarenes undergo halogenation, nitration, sulphonation, and Friedel-Crafts reactions, with the halogen atom directing new groups to ortho "
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-145",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "CH₂Cl₂",
+    "level": 25,
+    "why": "Dichloromethane, also known as methylene chloride, is a high-performance solvent used extensively for stripping paints and coatings."
+   },
+   "level": 25,
+   "level_reason": "Physical properties and industrial uses of polyhalogen compounds.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-145.f1",
+     "text": "Use: Paint removal",
+     "peek": "Primary industrial application is in paint removal formulations",
+     "level": 20,
+     "level_reason": "Standard industrial application",
+     "type": "example",
+     "source_quote": "industrial application is in paint removal formulations, where it swells and loosens the paint film",
+     "source_card_id": "wc-chem12-hah-v3-145",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the primary industrial application."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-145.f2",
+     "text": "Density: CH₂Cl₂ < CHCl₃",
+     "peek": "Dichloromethane is less dense than chloroform",
+     "level": 40,
+     "level_reason": "Comparative density trend of chloromethanes",
+     "type": "value",
+     "source_quote": "denser than water but less dense than chloroform",
+     "source_card_id": "wc-chem12-hah-v3-145",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Compares density correctly."
+     }
+    }
+   ],
+   "lookalike_key": "chloromethanes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-145"
+   ],
+   "source_quotes": [
+    "industrial application is in paint removal formulations, where it swells and loosens the paint film",
+    "denser than water but less dense than chloroform"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Dichloromethane, also known as methylene chloride, is a high-performance solvent used extensively for stripping paints and coatings."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-147",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Dichloro­methane",
+    "level": 30,
+    "why": "Dichloromethane is a vital solvent in the pharmaceutical industry for the synthesis and purification of various life-saving drugs."
+   },
+   "level": 30,
+   "level_reason": "Focuses on boiling point and pharmaceutical utility.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-147.f1",
+     "text": "Boiling Point ≈ 39.6 °C",
+     "peek": "The boiling point of CH₂Cl₂ is approximately 39.6 °C",
+     "level": 20,
+     "level_reason": "Basic physical constant",
+     "type": "value",
+     "source_quote": "Boiling Point ≈ 39.6^°C",
+     "source_card_id": "wc-chem12-hah-v3-147",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a specific physical property."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-147.f2",
+     "text": "Role: Process solvent",
+     "peek": "Used as a medium in drug synthesis, not a reactant",
+     "level": 35,
+     "level_reason": "Distinguishes solvent role from reactant role",
+     "type": "other",
+     "source_quote": "functioning primarily as a physical medium for the reaction",
+     "source_card_id": "wc-chem12-hah-v3-147",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes its primary function in pharmaceutical processes."
+     }
+    }
+   ],
+   "lookalike_key": "chloromethanes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-147"
+   ],
+   "source_quotes": [
+    "Boiling Point ≈ 39.6^°C",
+    "functioning primarily as a physical medium for the reaction"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Dichloromethane is a vital solvent in the pharmaceutical industry for the synthesis and purification of various life-saving drugs."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-149",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "CH₂Cl₂ toxicity",
+    "level": 35,
+    "why": "Dichloromethane (CH₂Cl₂) is a volatile solvent that harms the CNS, impairs hearing and vision at low levels, and causes skin/eye burns."
+   },
+   "level": 35,
+   "level_reason": "Connects organic solvents to specific CNS hazards.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-149.f1",
+     "text": "Affects: Central nervous system",
+     "peek": "Inhalation primarily affects the central nervous system (CNS)",
+     "level": 20,
+     "level_reason": "Primary target organ for toxicity",
+     "type": "consequence",
+     "source_quote": "Inhalation primarily affects the central nervous system (CNS)",
+     "source_card_id": "wc-chem12-hah-v3-149",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the main physiological target of toxicity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-149.f2",
+     "text": "Causes: Corneal burns",
+     "peek": "Direct eye contact can cause corneal burns",
+     "level": 30,
+     "level_reason": "Direct contact hazard",
+     "type": "consequence",
+     "source_quote": "can cause corneal burns upon eye contact",
+     "source_card_id": "wc-chem12-hah-v3-149",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lists a specific acute contact hazard."
+     }
+    }
+   ],
+   "lookalike_key": "solvent_safety",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-149"
+   ],
+   "source_quotes": [
+    "Inhalation primarily affects the central nervous system (CNS)",
+    "can cause corneal burns upon eye contact"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Dichloromethane (CH₂Cl₂) is a volatile solvent that harms the CNS, impairs hearing and vision at low levels, and causes skin/eye burns."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-150",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Chloroform",
+    "level": 40,
+    "why": "Chloroform's chief industrial application today is serving as a chemical feedstock for producing the refrigerant Chlorodifluoromethane (Freo"
+   },
+   "level": 40,
+   "level_reason": "Combines industrial synthesis with storage hazards.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-150.f1",
+     "text": "Forms COCl₂ in light/air",
+     "peek": "Oxidizes to lethal phosgene gas in the presence of light and air",
+     "level": 50,
+     "level_reason": "Critical storage hazard and reaction",
+     "type": "cause",
+     "source_quote": "ability to oxidize in light and air, forming the lethal gas phosgene",
+     "source_card_id": "wc-chem12-hah-v3-150",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Crucial chemical degradation risk of chloroform."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-hah-v3-081",
+      "correction": "Chloroform forms phosgene at room temp in air; CCl4 requires high temp to do so."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-150.f2",
+     "text": "Storage: Dark airtight bottles",
+     "peek": "Must be stored in dark bottles to prevent phosgene formation",
+     "level": 35,
+     "level_reason": "Practical lab safety protocol",
+     "type": "condition",
+     "source_quote": "Industrial storage requires dark, airtight containers to prevent this degradation",
+     "source_card_id": "wc-chem12-hah-v3-150",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard storage requirement to prevent phosgene formation."
+     }
+    }
+   ],
+   "lookalike_key": "chloromethanes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-150"
+   ],
+   "source_quotes": [
+    "ability to oxidize in light and air, forming the lethal gas phosgene",
+    "Industrial storage requires dark, airtight containers to prevent this degradation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Chloroform's chief industrial application today is serving as a chemical feedstock for producing the refrigerant Chlorodifluoromethane (Freo"
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-152",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "CHCl₃ exposure",
+    "level": 45,
+    "why": "Breathing 900 ppm of chloroform in air for a short duration triggers dizziness, fatigue, and intense headaches."
+   },
+   "level": 45,
+   "level_reason": "Numerical threshold for acute toxicity in industrial safety.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-152.f1",
+     "text": "Symptoms: Dizzi­ness/Fatigue",
+     "peek": "Acute symptoms include dizziness and physical exhaustion",
+     "level": 25,
+     "level_reason": "Standard physiological response",
+     "type": "consequence",
+     "source_quote": "These include dizziness, physical exhaustion, and debilitating headaches",
+     "source_card_id": "wc-chem12-hah-v3-152",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lists the primary acute symptoms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-152.f2",
+     "text": "Harms: Liver and kidneys",
+     "peek": "Chronic exposure leads to permanent liver and kidney damage",
+     "level": 45,
+     "level_reason": "Long-term metabolic target organs",
+     "type": "consequence",
+     "source_quote": "exposure, even at lower levels, can lead to permanent damage in the liver and kidneys",
+     "source_card_id": "wc-chem12-hah-v3-152",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the organs damaged by exposure."
+     }
+    }
+   ],
+   "lookalike_key": "solvent_safety",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-152"
+   ],
+   "source_quotes": [
+    "These include dizziness, physical exhaustion, and debilitating headaches",
+    "exposure, even at lower levels, can lead to permanent damage in the liver and kidneys"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Breathing 900 ppm of chloroform in air for a short duration triggers dizziness, fatigue, and intense headaches."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-153",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Phosgene formation",
+    "level": 65,
+    "why": "In the liver, chloroform is metabolised into phosgene (COCl₂), an extremely toxic gas responsible for organ damage."
+   },
+   "level": 65,
+   "level_reason": "Specific metabolic pathway leading to toxic byproducts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-153.f1",
+     "text": "Site: Liver",
+     "peek": "The liver is the primary site for metabolic conversion of CHCl₃",
+     "level": 30,
+     "level_reason": "Biological location of the reaction",
+     "type": "site",
+     "source_quote": "The liver serves as the primary site for the metabolism of foreign chemicals",
+     "source_card_id": "wc-chem12-hah-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies where the metabolism takes place."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-153.f2",
+     "text": "Causes: Cellular damage",
+     "peek": "Reactive phosgene causes severe liver and kidney damage",
+     "level": 60,
+     "level_reason": "Toxicological mechanism",
+     "type": "consequence",
+     "source_quote": "highly reactive and lethal gas that can cause severe cellular damage within the liver and kidneys",
+     "source_card_id": "wc-chem12-hah-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the harmful result of the formation."
+     }
+    }
+   ],
+   "lookalike_key": "chloromethanes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-153"
+   ],
+   "source_quotes": [
+    "The liver serves as the primary site for the metabolism of foreign chemicals",
+    "highly reactive and lethal gas that can cause severe cellular damage within the liver and kidneys"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In the liver, chloroform is metabolised into phosgene (COCl₂), an extremely toxic gas responsible for organ damage."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-157",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "CCl₄ historical uses",
+    "level": 25,
+    "why": "Explains why a toxic substance was once common in households before risks were known."
+   },
+   "level": 25,
+   "level_reason": "Covers practical and hazardous properties of a common polyhalogen compound.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-157.f1",
+     "text": "Solvent: dissolves grease",
+     "peek": "Carbon tetrachloride (CCl₄) is a versatile non-polar solvent that effectively dissolves grease and oils.",
+     "level": 15,
+     "level_reason": "Basic historical use as a cleaning agent.",
+     "type": "consequence",
+     "source_quote": "it effectively dissolves grease and oils without damaging fabrics.",
+     "source_card_id": "wc-chem12-hah-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes its past use as a degreaser."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-157.f2",
+     "text": "Fire: smothers flames",
+     "peek": "CCl₄ vapours displace oxygen to smother flames, making it a historical fire extinguisher component.",
+     "level": 20,
+     "level_reason": "Mechanism of historical fire extinguisher use.",
+     "type": "consequence",
+     "source_quote": "non-combustible vapours could smother flames by displacing oxygen.",
+     "source_card_id": "wc-chem12-hah-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes its mechanism as a fire extinguisher."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-157.f3",
+     "text": "Risk: phosgene production",
+     "peek": "CCl₄ reacts with moisture and heat to produce toxic phosgene gas during fire extinguishing.",
+     "level": 55,
+     "level_reason": "Specific chemical hazard explaining why its use was banned.",
+     "type": "cause",
+     "source_quote": "CCl₄ can also react with moisture and heat to produce phosgene",
+     "source_card_id": "wc-chem12-hah-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies a critical hazard of its past use."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-157"
+   ],
+   "source_quotes": [
+    "it effectively dissolves grease and oils without damaging fabrics.",
+    "non-combustible vapours could smother flames by displacing oxygen.",
+    "CCl₄ can also react with moisture and heat to produce phosgene"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why a toxic substance was once common in households before risks were known."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-158",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "CCl₄ cardiac toxicity",
+    "level": 40,
+    "why": "Highlights immediate life-threatening risks of acute carbon tetrachloride exposure."
+   },
+   "level": 40,
+   "level_reason": "Focuses on acute systemic toxicity and environmental impact.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-158.f1",
+     "text": "Sensitizes heart: adrenaline",
+     "peek": "High CCl₄ levels make the heart hypersensitive to adrenaline, leading to dangerous arrhythmias.",
+     "level": 45,
+     "level_reason": "Specific physiological mechanism of toxicity.",
+     "type": "cause",
+     "source_quote": "exposure to high concentrations can cause the heart to become hypersensitive to adrenaline",
+     "source_card_id": "wc-chem12-hah-v3-158",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the specific cardiovascular sensitizing effect."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-158.f2",
+     "text": "Effect: arrhythmia",
+     "peek": "Exposure to carbon tetrachloride causes irregular heartbeats (arrhythmias) that can be fatal.",
+     "level": 30,
+     "level_reason": "Key symptom of acute CCl₄ poisoning.",
+     "type": "consequence",
+     "source_quote": "leading to irregular heartbeats, known as arrhythmias.",
+     "source_card_id": "wc-chem12-hah-v3-158",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the consequence of the sensitization."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-158"
+   ],
+   "source_quotes": [
+    "exposure to high concentrations can cause the heart to become hypersensitive to adrenaline",
+    "leading to irregular heartbeats, known as arrhythmias."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Highlights immediate life-threatening risks of acute carbon tetrachloride exposure."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-173",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "SN1 reactivity",
+    "level": 60,
+    "why": "Explains how carbocation stability via resonance accelerates substitution reactions."
+   },
+   "level": 60,
+   "level_reason": "Critical concept for organic reaction mechanisms and stability.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-173.f1",
+     "text": "(C₆H₅)₃CBr is very reactive",
+     "peek": "Tertiary benzylic halides react rapidly in SN1 due to significant resonance stabilization.",
+     "level": 65,
+     "level_reason": "Specific high-level example of the resonance effect.",
+     "type": "example",
+     "source_quote": "compounds like (C₆H₅)₃CBr extremely reactive in SN₁.",
+     "source_card_id": "wc-chem12-hah-v3-173",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives an example of high reactivity due to resonance."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-173.f2",
+     "text": "Needs polar protic solvent",
+     "peek": "Resonance-stabilized SN1 reactions are favored in polar and protic solvents.",
+     "level": 55,
+     "level_reason": "Environmental requirement for the reaction mechanism.",
+     "type": "condition",
+     "source_quote": "This applies when the solvent is polar and protic.",
+     "source_card_id": "wc-chem12-hah-v3-173",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the favored solvent condition."
+     }
+    }
+   ],
+   "lookalike_key": "sn1-vs-sn2",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-173"
+   ],
+   "source_quotes": [
+    "compounds like (C₆H₅)₃CBr extremely reactive in SN₁.",
+    "This applies when the solvent is polar and protic."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains how carbocation stability via resonance accelerates substitution reactions."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-174",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Haloarene reactivity",
+    "level": 70,
+    "why": "Explains why nucleophilic substitution is difficult in aryl halides compared to alkyl halides."
+   },
+   "level": 70,
+   "level_reason": "Explains exceptions and barriers in standard nucleophilic substitution.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-174.f1",
+     "text": "Nu⁻ ↔ Ring π-cloud",
+     "peek": "The electron-rich pi-cloud of benzene repels incoming nucleophiles, hindering substitution.",
+     "level": 70,
+     "level_reason": "Electronic reason for low reactivity in haloarenes.",
+     "type": "cause",
+     "source_quote": "electron-rich pi-cloud of benzene repels incoming nucleophiles.",
+     "source_card_id": "wc-chem12-hah-v3-174",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the electronic repulsion preventing reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-174.f2",
+     "text": "Needs high T and P",
+     "peek": "Substitution in aryl halides requires drastic conditions like 623 K and 300 atm pressure.",
+     "level": 50,
+     "level_reason": "Practical requirements for industrial reactions.",
+     "type": "condition",
+     "source_quote": "This repulsion is overcome only under drastic conditions (high T, P).",
+     "source_card_id": "wc-chem12-hah-v3-174",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the conditions needed to overcome the barrier."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-174.f3",
+     "text": "C-X has double bond char",
+     "peek": "Partial double bond character in haloarenes makes the C-X bond harder to break.",
+     "level": 75,
+     "level_reason": "Structural reason for low haloarene reactivity.",
+     "type": "cause",
+     "source_quote": "factor, combined with C-Cl partial double bond character and sp2 hybridization",
+     "source_card_id": "wc-chem12-hah-v3-174",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Cites the partial double bond character reducing reactivity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-174"
+   ],
+   "source_quotes": [
+    "electron-rich pi-cloud of benzene repels incoming nucleophiles.",
+    "This repulsion is overcome only under drastic conditions (high T, P).",
+    "factor, combined with C-Cl partial double bond character and sp2 hybridization"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why nucleophilic substitution is difficult in aryl halides compared to alkyl halides."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-190",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "1-Bromopen­tane",
+    "level": 20,
+    "why": "CH₃CH₂CH₂CH₂CH₂Br is 1-Bromopentane, a primary (1°) alkyl halide with a straight five-carbon chain."
+   },
+   "level": 20,
+   "level_reason": "Basic nomenclature and classification of alkyl halides.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-190.f1",
+     "text": "Class: Primary (1°)",
+     "peek": "It is categorized as a primary (1°) alkyl bromide",
+     "level": 15,
+     "level_reason": "Direct classification based on carbon attachment.",
+     "type": "other",
+     "source_quote": "Therefore, it is categorized as a primary (1°) alkyl bromide.",
+     "source_card_id": "wc-chem12-hah-v3-190",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Classifies the specific molecule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-190.f2",
+     "text": "SN2 reactions: Ready",
+     "peek": "Primary halides typically undergo SN₂ reactions readily",
+     "level": 40,
+     "level_reason": "Linking classification to reaction mechanism mechanism.",
+     "type": "consequence",
+     "source_quote": "Primary halides typically undergo SN₂ reactions readily because the carbon centre is sterically accessible.",
+     "source_card_id": "wc-chem12-hah-v3-190",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States its reactivity based on its classification."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-190.f3",
+     "text": "Br is on C₁",
+     "peek": "Bromine is attached to the terminal carbon (C1)",
+     "level": 10,
+     "level_reason": "Positional identification in a straight chain.",
+     "type": "other",
+     "source_quote": "the bromine is attached to the terminal carbon (C1) of a pentane chain.",
+     "source_card_id": "wc-chem12-hah-v3-190",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the specific structure of the molecule."
+     }
+    }
+   ],
+   "lookalike_key": "halide-degree",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-190"
+   ],
+   "source_quotes": [
+    "Therefore, it is categorized as a primary (1°) alkyl bromide.",
+    "Primary halides typically undergo SN₂ reactions readily because the carbon centre is sterically accessible.",
+    "the bromine is attached to the terminal carbon (C1) of a pentane chain."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "CH₃CH₂CH₂CH₂CH₂Br is 1-Bromopentane, a primary (1°) alkyl halide with a straight five-carbon chain."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-193",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "CH₃−F dipole moment",
+    "level": 60,
+    "why": "The dipole moment of fluoromethane is 1.847 D, resulting from high fluorine electronegativity despite its very short C-F bond length."
+   },
+   "level": 60,
+   "level_reason": "Involves a non-periodic trend and the product relationship in dipole moments.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-193.f1",
+     "text": "Value: 1.847 D",
+     "peek": "The dipole moment of fluoromethane is 1.847 D",
+     "level": 50,
+     "level_reason": "Specific numerical property for comparison.",
+     "type": "value",
+     "source_quote": "The dipole moment of fluoromethane is 1.847 D",
+     "source_card_id": "wc-chem12-hah-v3-193",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides specific dipole moment value for the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-193.f2",
+     "text": "μ(CH₃Cl) > μ(CH₃F)",
+     "peek": "CH₃−Cl dipole moment (1.860 D) is higher than CH₃−F",
+     "level": 75,
+     "level_reason": "Essential exception to the electronegativity trend.",
+     "type": "consequence",
+     "source_quote": "making the C-Cl dipole moment (1.860 D) slightly higher than C-F.",
+     "source_card_id": "wc-chem12-hah-v3-193",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Crucial comparison explaining why CH3-F is not the highest."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-hah-v3-145",
+      "correction": "Distance in C-Cl (178 pm) outweighs F's charge in the μ = q × d product."
+     }
+    }
+   ],
+   "lookalike_key": "dipole-order",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-193"
+   ],
+   "source_quotes": [
+    "The dipole moment of fluoromethane is 1.847 D",
+    "making the C-Cl dipole moment (1.860 D) slightly higher than C-F."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The dipole moment of fluoromethane is 1.847 D, resulting from high fluorine electronegativity despite its very short C-F bond length."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-196",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "2-Bromopen­tane",
+    "level": 30,
+    "why": "2-Bromopentane is a secondary (2°) alkyl halide because the bromine-bearing carbon is directly bonded to two other carbons."
+   },
+   "level": 30,
+   "level_reason": "Secondary halide identification is a core prerequisite for mechanism prediction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-196.f1",
+     "text": "Class: Secondary (2°)",
+     "peek": "It is directly linked to exactly two other carbon atoms",
+     "level": 25,
+     "level_reason": "Standard definition of degree.",
+     "type": "other",
+     "source_quote": "Because it is directly linked to exactly two other carbon atoms, it is a secondary (2°) carbon.",
+     "source_card_id": "wc-chem12-hah-v3-196",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Classifies the specific molecule appropriately."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-196.f2",
+     "text": "C-X carbon has 1 H",
+     "peek": "Count the hydrogens on the C-X carbon: 1H = secondary",
+     "level": 35,
+     "level_reason": "Practical shortcut for student classification.",
+     "type": "condition",
+     "source_quote": "Count the hydrogens on the C-X carbon: 2H = primary, 1H = secondary, 0H = tertiary.",
+     "source_card_id": "wc-chem12-hah-v3-196",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the structural shortcut for identifying it as secondary."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-196.f3",
+     "text": "Mechanism: SN1 and SN2",
+     "peek": "2° halides can undergo both SN1 and SN2 reactions",
+     "level": 50,
+     "level_reason": "Application of classification to reactivity.",
+     "type": "consequence",
+     "source_quote": "This classification is crucial for predicting reaction mechanisms, as 2° halides can undergo both SN₁ and SN₂ reactions",
+     "source_card_id": "wc-chem12-hah-v3-196",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the mechanistic consequence of its 2° nature."
+     }
+    }
+   ],
+   "lookalike_key": "halide-degree",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-196"
+   ],
+   "source_quotes": [
+    "Because it is directly linked to exactly two other carbon atoms, it is a secondary (2°) carbon.",
+    "Count the hydrogens on the C-X carbon: 2H = primary, 1H = secondary, 0H = tertiary.",
+    "This classification is crucial for predicting reaction mechanisms, as 2° halides can undergo both SN₁ and SN₂ reactions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "2-Bromopentane is a secondary (2°) alkyl halide because the bromine-bearing carbon is directly bonded to two other carbons."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-198",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "CH₃−Br bond length",
+    "level": 40,
+    "why": "Methyl bromide has a C–Br bond length of 193 pm, which is longer than C–Cl due to the larger atomic size of Bromine."
+   },
+   "level": 40,
+   "level_reason": "Numerical trends in halomethanes are frequently tested in physical organic chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-198.f1",
+     "text": "Value: 193 pm",
+     "peek": "Carbon-bromine bond in methyl bromide (CH₃−Br) measures 193 pm",
+     "level": 35,
+     "level_reason": "Specific structural value for C-Br.",
+     "type": "value",
+     "source_quote": "The carbon-bromine bond in methyl bromide (CH₃-Br) measures 193 pm.",
+     "source_card_id": "wc-chem12-hah-v3-198",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specific bond length value for the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-198.f2",
+     "text": "Bond: Highly polarizable",
+     "peek": "Bond influences reactivity due to high polarizability",
+     "level": 65,
+     "level_reason": "Effect of larger, softer atoms on reaction speed.",
+     "type": "consequence",
+     "source_quote": "This bond is highly polarizable, influencing its reactivity in nucleophilic substitution reactions",
+     "source_card_id": "wc-chem12-hah-v3-198",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a key property of the C-Br bond compared to others."
+     }
+    }
+   ],
+   "lookalike_key": "bond-properties",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-198"
+   ],
+   "source_quotes": [
+    "The carbon-bromine bond in methyl bromide (CH₃-Br) measures 193 pm.",
+    "This bond is highly polarizable, influencing its reactivity in nucleophilic substitution reactions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Methyl bromide has a C–Br bond length of 193 pm, which is longer than C–Cl due to the larger atomic size of Bromine."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-201",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Halogen classi­fication",
+    "level": 15,
+    "why": "Halogenated hydrocarbons are categorized as mono, di, or polyhaloalkanes based on the total count of halogen atoms present."
+   },
+   "level": 15,
+   "level_reason": "Elementary terminology for haloalkane and haloarene chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-201.f1",
+     "text": "Mono: CₙH₂ₙ₊₁X",
+     "peek": "A single halogen atom makes it a monohaloalkane",
+     "level": 10,
+     "level_reason": "General formula for monohaloalkanes.",
+     "type": "symbol",
+     "source_quote": "A single halogen atom makes it a monohaloalkane (CₙH₂ₙ₊₁X).",
+     "source_card_id": "wc-chem12-hah-v3-201",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines mono classification."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-201.f2",
+     "text": "Di: CₙH₂ₙX₂",
+     "peek": "Two halogen atoms result in a dihaloalkane",
+     "level": 15,
+     "level_reason": "General formula for dihaloalkanes.",
+     "type": "symbol",
+     "source_quote": "Two halogen atoms result in a dihaloalkane (CₙH₂ₙX₂)",
+     "source_card_id": "wc-chem12-hah-v3-201",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines di classification."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-201.f3",
+     "text": "BP: Increases with X count",
+     "peek": "Boiling point generally increases with the number of halogens",
+     "level": 30,
+     "level_reason": "Effect of substitution count on physical properties.",
+     "type": "consequence",
+     "source_quote": "physical properties like boiling point, which generally increases with the number of halogens.",
+     "source_card_id": "wc-chem12-hah-v3-201",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the physical property trend associated with the classification."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-201"
+   ],
+   "source_quotes": [
+    "A single halogen atom makes it a monohaloalkane (CₙH₂ₙ₊₁X).",
+    "Two halogen atoms result in a dihaloalkane (CₙH₂ₙX₂)",
+    "physical properties like boiling point, which generally increases with the number of halogens."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Halogenated hydrocarbons are categorized as mono, di, or polyhaloalkanes based on the total count of halogen atoms present."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-202",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Disub­stituted benzenes",
+    "level": 20,
+    "why": "In common names, o-, m-, and p- denote 1,2, 1,3, and 1,4 positions; IUPAC uses numbers for dihalo-substituted benzenes."
+   },
+   "level": 20,
+   "level_reason": "Foundational nomenclature for aromatic isomerism.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-202.f1",
+     "text": "ortho (o⁻: 1,2-",
+     "peek": "ortho (o-) denotes 1,2-disubstitution pattern",
+     "level": 15,
+     "level_reason": "Definition of ortho position.",
+     "type": "other",
+     "source_quote": "ortho (o-), meta (m-), and para (p-) are utilized to indicate the 1,2-, 1,3-, and 1,4-disubstitution patterns",
+     "source_card_id": "wc-chem12-hah-v3-202",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines ortho position mapping."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-202.f2",
+     "text": "meta (m⁻: 1,3-",
+     "peek": "meta (m-) denotes 1,3-disubstitution pattern",
+     "level": 15,
+     "level_reason": "Definition of meta position.",
+     "type": "other",
+     "source_quote": "meta (m-), and para (p-) are utilized to indicate the 1,2-, 1,3-, and 1,4-disubstitution patterns",
+     "source_card_id": "wc-chem12-hah-v3-202",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines meta position mapping."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-202.f3",
+     "text": "para (p⁻: 1,4-",
+     "peek": "para (p-) denotes 1,4-disubstitution pattern",
+     "level": 15,
+     "level_reason": "Definition of para position.",
+     "type": "other",
+     "source_quote": "para (p-) are utilized to indicate the 1,2-, 1,3-, and 1,4-disubstitution patterns respectively.",
+     "source_card_id": "wc-chem12-hah-v3-202",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines para position mapping."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-202.f4",
+     "text": "3+ groups: Need numbers",
+     "peek": "o, m, p fails if there are more than two substituents",
+     "level": 45,
+     "level_reason": "Important constraint on common prefix usage.",
+     "type": "condition",
+     "source_quote": "The system fails if there are more than two substituents.",
+     "source_card_id": "wc-chem12-hah-v3-202",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches limitation of the o, m, p naming system."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-202"
+   ],
+   "source_quotes": [
+    "ortho (o-), meta (m-), and para (p-) are utilized to indicate the 1,2-, 1,3-, and 1,4-disubstitution patterns",
+    "meta (m-), and para (p-) are utilized to indicate the 1,2-, 1,3-, and 1,4-disubstitution patterns",
+    "para (p-) are utilized to indicate the 1,2-, 1,3-, and 1,4-disubstitution patterns respectively.",
+    "The system fails if there are more than two substituents."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In common names, o-, m-, and p- denote 1,2, 1,3, and 1,4 positions; IUPAC uses numbers for dihalo-substituted benzenes."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-203",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "C–X Bond Enthalpy",
+    "level": 20,
+    "why": "Determines the chemical reactivity and stability of alkyl halides in substitution reactions."
+   },
+   "level": 20,
+   "level_reason": "Fundamental trend in Class 12 Organic Chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-203.f1",
+     "text": "Order: F > Cl > Br > I",
+     "peek": "Bond enthalpy decreases down the group: CH₃–F > CH₃–Cl > CH₃–Br > CH₃–I",
+     "level": 25,
+     "level_reason": "Standard periodic trend for bond strengths",
+     "type": "consequence",
+     "source_quote": "the bond enthalpy decreases down the group: CH₃–F (452 kJ/mol) > CH₃–Cl (351 kJ/mol) > CH₃–Br (293 kJ/mol) > CH₃–I (234 kJ/mol)",
+     "source_card_id": "wc-chem12-hah-v3-203",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "General enthalpy order directly relates to the anchor concept."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-203.f2",
+     "text": "Size ↑: Bond Enthalpy ↓",
+     "peek": "As the atomic size of the halogen increases, the bond enthalpy decreases",
+     "level": 30,
+     "level_reason": "Relating physical size to bond energy",
+     "type": "cause",
+     "source_quote": "As we move from Fluorine to Iodine, the atomic size of the halogen increases significantly. This leads to an increase in C–X bond length",
+     "source_card_id": "wc-chem12-hah-v3-203",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the physical reason behind the bond enthalpy trend."
+     }
+    }
+   ],
+   "lookalike_key": "halide-trends",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-203"
+   ],
+   "source_quotes": [
+    "the bond enthalpy decreases down the group: CH₃–F (452 kJ/mol) > CH₃–Cl (351 kJ/mol) > CH₃–Br (293 kJ/mol) > CH₃–I (234 kJ/mol)",
+    "As we move from Fluorine to Iodine, the atomic size of the halogen increases significantly. This leads to an increase in C–X bond length"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the chemical reactivity and stability of alkyl halides in substitution reactions."
+  },
+  {
+   "set_id": "mf-wc-chem12-hah-v3-204",
+   "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "μ = q × d",
+    "level": 50,
+    "why": "Defines the polarity of molecules, which dictates boiling points and solubility."
+   },
+   "level": 50,
+   "level_reason": "Involves understanding the interplay of two variables (q and d)",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-204.f1",
+     "text": "Max μ: CH₃–Cl",
+     "peek": "CH₃–Cl has the maximum dipole moment (1.860 D) in the methyl halide series",
+     "level": 75,
+     "level_reason": "Subtle exception to the electronegativity trend",
+     "type": "consequence",
+     "source_quote": "For CH₃–Cl, the balance of high charge and moderate length gives the maximum value (1.860 D).",
+     "source_card_id": "wc-chem12-hah-v3-204",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches an important non-obvious extremum derived from the formula."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-hah-v3-193",
+      "correction": "CH₃–Cl is higher because the longer C–Cl bond (d) outweighs the higher charge (q) of Fluorine."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-hah-v3-204.f2",
+     "text": "Order: Cl > F > Br > I",
+     "peek": "Dipole moment order: CH₃–Cl > CH₃–F > CH₃–Br > CH₃–I",
+     "level": 80,
+     "level_reason": "Non-intuitive trend often tested in JEE",
+     "type": "consequence",
+     "source_quote": "Dipole moment order: CH₃Cl > CH₃F > CH₃Br > CH₃I. Note that Cl exceeds F because of the longer bond length.",
+     "source_card_id": "wc-chem12-hah-v3-204",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the resulting trend which relies on the interaction in the formula."
+     }
+    }
+   ],
+   "lookalike_key": "halide-trends",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-hah-v3-204"
+   ],
+   "source_quotes": [
+    "For CH₃–Cl, the balance of high charge and moderate length gives the maximum value (1.860 D).",
+    "Dipole moment order: CH₃Cl > CH₃F > CH₃Br > CH₃I. Note that Cl exceeds F because of the longer bond length."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the polarity of molecules, which dictates boiling points and solubility."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem12-hah-v3-092",
+   "title": "The 1973 United States Ban on DDT",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-hah-v3-102",
+   "title": "The Hughes-Ingold SN₂ Mechanism (1937)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-hah-v3-119",
+   "title": "Grignard's Doctoral Thesis of 1901",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-hah-v3-121",
+   "title": "The 1912 Nobel Prize in Chemistry",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-hah-v3-135",
+   "title": "Hughes and Ingold: Pioneers of SN₂ Mechanism",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-hah-v3-138",
+   "title": "Van’t Hoff: Inaugural Nobel in Chemistry (1901)",
+   "reason": "history_trivia"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem12-hah-v3-001",
+  "wc-chem12-hah-v3-008",
+  "wc-chem12-hah-v3-009",
+  "wc-chem12-hah-v3-019",
+  "wc-chem12-hah-v3-021",
+  "wc-chem12-hah-v3-022",
+  "wc-chem12-hah-v3-032",
+  "wc-chem12-hah-v3-034",
+  "wc-chem12-hah-v3-035",
+  "wc-chem12-hah-v3-044",
+  "wc-chem12-hah-v3-047",
+  "wc-chem12-hah-v3-048",
+  "wc-chem12-hah-v3-050",
+  "wc-chem12-hah-v3-052",
+  "wc-chem12-hah-v3-054",
+  "wc-chem12-hah-v3-056",
+  "wc-chem12-hah-v3-063",
+  "wc-chem12-hah-v3-064",
+  "wc-chem12-hah-v3-065",
+  "wc-chem12-hah-v3-068",
+  "wc-chem12-hah-v3-070",
+  "wc-chem12-hah-v3-073",
+  "wc-chem12-hah-v3-074",
+  "wc-chem12-hah-v3-079",
+  "wc-chem12-hah-v3-081",
+  "wc-chem12-hah-v3-082",
+  "wc-chem12-hah-v3-088",
+  "wc-chem12-hah-v3-089",
+  "wc-chem12-hah-v3-091",
+  "wc-chem12-hah-v3-093",
+  "wc-chem12-hah-v3-094",
+  "wc-chem12-hah-v3-095",
+  "wc-chem12-hah-v3-098",
+  "wc-chem12-hah-v3-100",
+  "wc-chem12-hah-v3-101",
+  "wc-chem12-hah-v3-103",
+  "wc-chem12-hah-v3-104",
+  "wc-chem12-hah-v3-105",
+  "wc-chem12-hah-v3-109",
+  "wc-chem12-hah-v3-110",
+  "wc-chem12-hah-v3-111",
+  "wc-chem12-hah-v3-112",
+  "wc-chem12-hah-v3-116",
+  "wc-chem12-hah-v3-118",
+  "wc-chem12-hah-v3-120",
+  "wc-chem12-hah-v3-126",
+  "wc-chem12-hah-v3-127",
+  "wc-chem12-hah-v3-130",
+  "wc-chem12-hah-v3-139",
+  "wc-chem12-hah-v3-141",
+  "wc-chem12-hah-v3-145",
+  "wc-chem12-hah-v3-146",
+  "wc-chem12-hah-v3-147",
+  "wc-chem12-hah-v3-148",
+  "wc-chem12-hah-v3-149",
+  "wc-chem12-hah-v3-150",
+  "wc-chem12-hah-v3-151",
+  "wc-chem12-hah-v3-152",
+  "wc-chem12-hah-v3-153",
+  "wc-chem12-hah-v3-156",
+  "wc-chem12-hah-v3-157",
+  "wc-chem12-hah-v3-158",
+  "wc-chem12-hah-v3-161",
+  "wc-chem12-hah-v3-168",
+  "wc-chem12-hah-v3-169",
+  "wc-chem12-hah-v3-170",
+  "wc-chem12-hah-v3-171",
+  "wc-chem12-hah-v3-173",
+  "wc-chem12-hah-v3-174",
+  "wc-chem12-hah-v3-175",
+  "wc-chem12-hah-v3-177",
+  "wc-chem12-hah-v3-178",
+  "wc-chem12-hah-v3-185",
+  "wc-chem12-hah-v3-190",
+  "wc-chem12-hah-v3-191",
+  "wc-chem12-hah-v3-193",
+  "wc-chem12-hah-v3-194",
+  "wc-chem12-hah-v3-195",
+  "wc-chem12-hah-v3-196",
+  "wc-chem12-hah-v3-197",
+  "wc-chem12-hah-v3-198",
+  "wc-chem12-hah-v3-199",
+  "wc-chem12-hah-v3-201",
+  "wc-chem12-hah-v3-202",
+  "wc-chem12-hah-v3-203",
+  "wc-chem12-hah-v3-204",
+  "wc-chem12-hah-v3-205"
+ ],
+ "import": {
+  "batch_id": "b-7e75c71d96c5",
+  "at": "2026-12-21T23:28:23.731225+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 37,
+  "imported": 32,
+  "rejected": [
+   {
+    "set_id": "mf-wc-chem12-hah-v3-065",
+    "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-hah-v3-131"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-hah-v3-095",
+    "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-hah-v3-131"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-hah-v3-139",
+    "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-hah-v3-062"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-hah-v3-150",
+    "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-hah-v3-075"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-hah-v3-204",
+    "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-hah-v3-010"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-12-haloalkanes-and-haloarenes",
+    "set_count": 133,
+    "content_ceiling": 85,
+    "content_hash": "sha256:b58ac3bf96089e1c07ba9296830644eaebc6b6138b4cd83ad93e6db567c70507"
+   }
+  ],
+  "status": "ok"
+ }
+}

@@ -1,0 +1,248 @@
+{
+"specs": {
+"The standard enthalpy of formation of dinitrogen tetroxide, N2O4(g), is 9.7 kJ mol–1.": {
+"family": "graph",
+"x": {
+"label": "Reaction Progress",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -5,
+"max": 15
+},
+"points": [
+{
+"x": 1,
+"y": 0,
+"label": "N2 + 2O2"
+},
+{
+"x": 2,
+"y": 9.7,
+"label": "N2O4"
+}
+],
+"caption": "Standard enthalpy of formation of N2O4"
+},
+"Standard enthalpy of reaction for NO(g) + 1/2 O2(g) → NO2(g) is –74 kJ mol–1.": {
+"family": "energy",
+"levels": [
+0,
+20,
+-74
+],
+"names": [
+"NO + 1/2 O2",
+"TS",
+"NO2"
+],
+"caption": "Enthalpy of reaction for NO oxidation"
+},
+"Enthalpy of dilution for HCl from 25 aq to 40 aq is –0.76 kJ/mol.": {
+"family": "graph",
+"x": {
+"label": "n (aq)",
+"min": 20,
+"max": 50
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -1,
+"max": 0.5
+},
+"points": [
+{
+"x": 25,
+"y": 0,
+"label": "25 aq"
+},
+{
+"x": 40,
+"y": -0.76,
+"label": "40 aq"
+}
+],
+"caption": "Enthalpy of dilution for HCl from 25 aq to 40 aq"
+},
+"Table 5.1 lists standard enthalpies of Fusion and Vaporisation with their respective Tf and Tb.": {
+"family": "heatcurve",
+"focus": "fusion",
+"caption": "Heating curve showing fusion plateau"
+},
+"Joule experimentally determined that q = 0 for the isothermal expansion of a gas into vacuum.": {
+"family": "pv",
+"states": [
+{
+"label": "A",
+"V": 1,
+"P": 4
+},
+{
+"label": "B",
+"V": 2,
+"P": 2
+}
+],
+"processes": [
+"isothermal"
+],
+"gamma": 1.4,
+"caption": "Isothermal expansion of an ideal gas into vacuum"
+},
+"Water has a large heat capacity, requiring significant energy to raise its temperature.": {
+"family": "graph",
+"x": {
+"label": "Q (J)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "ΔT (K)",
+"min": 0,
+"max": 25
+},
+"curves": [
+{
+"fn": "x/4.18",
+"label": "Water"
+}
+],
+"caption": "Temperature change vs heat added for water"
+},
+"For one mole of an ideal gas, the relationship between heat capacities is Cp – Cv = R.": {
+"family": "graph",
+"x": {
+"label": "State",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "C (J/mol K)",
+"min": 0,
+"max": 30
+},
+"bars": [
+{
+"x": 1,
+"y": 12.47,
+"label": "Cv"
+},
+{
+"x": 2,
+"y": 20.78,
+"label": "Cp"
+}
+],
+"caption": "Heat capacity at constant pressure vs constant volume"
+},
+"In mechanics, system state is specified by position and velocity of every mass point at once.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 30,
+"mag": 10,
+"label": "v",
+"components": false
+}
+],
+"resultant": null,
+"caption": "State of a mass point defined by velocity vector"
+},
+"Temperature change (ΔT) is calculated as the difference between final and initial states, TB – TA.": {
+"family": "graph",
+"x": {
+"label": "State",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "T (K)",
+"min": 290,
+"max": 320
+},
+"points": [
+{
+"x": 1,
+"y": 298,
+"label": "TA"
+},
+{
+"x": 2,
+"y": 310,
+"label": "TB"
+}
+],
+"caption": "Temperature difference between states A and B"
+},
+"In some physics books, work done on the system may follow an old negative sign convention.": {
+"family": "firstlaw",
+"q": 0,
+"w": -1000,
+"unit": "J",
+"caption": "Work done on system (negative convention)"
+}
+},
+"report": {
+"template_planned": 25,
+"spec_written": 25,
+"code_ok": 19,
+"judged_ok": 10,
+"ideas": 36,
+"template_coverage_after": 0.278
+},
+"why": {
+"The internal energy change (ΔU) for vaporizing water at 100°C is 37.904 kJ mol–1.": "Shows heating curve instead of internal energy change.",
+"The surroundings' state can never be fully specified, nor is it necessary for thermodynamic study.": "Shows system types instead of surroundings' unspecifiability.",
+"Mechanical work of 1 kJ by rotating paddles in water increases the temperature from TA to TB.": "Shows generic first law equation instead of rotating paddles.",
+"Electrical work of 1 kJ using an immersion rod produces the same temperature change as mechanical work.": "Shows generic first law equation instead of immersion rod.",
+"Thermally conducting walls permit heat transfer between system and surroundings without work being done.": "Shows generic system types instead of thermally conducting walls."
+},
+"figplan": {
+"The standard enthalpy of combustion for methane at 298 K is –890.3 kJ mol–1.": "concept",
+"The standard enthalpy of combustion for dihydrogen at 298 K is –285.8 kJ mol–1.": "graph",
+"The standard enthalpy of formation of dinitrogen tetroxide, N2O4(g), is 9.7 kJ mol–1.": "graph",
+"Standard enthalpy of reaction for 1/2 N2(g) + 1/2 O2(g) → NO(g) is 90 kJ mol–1.": "energy",
+"Standard enthalpy of reaction for NO(g) + 1/2 O2(g) → NO2(g) is –74 kJ mol–1.": "energy",
+"In Figure 5.11, gas A and gas B are represented by black and white dots respectively.": "concept",
+"Translational motion consists of molecules moving in a straight line in any spatial direction.": "concept",
+"The standard enthalpy of formation (ΔfH°) of liquid water (H2O) is –285.83 kJ mol–1.": "concept",
+"The calculated value for the standard enthalpy of formation (ΔfH°) of benzene is –48.51 kJ mol–1.": "concept",
+"The mean bond enthalpy for the oxygen-oxygen double bond (O=O) is 498 kJ mol–1.": "concept",
+"The mean bond enthalpy for the nitrogen-nitrogen triple bond (N≡N) is 946 kJ mol–1.": "concept",
+"The mean bond enthalpy for the carbon-nitrogen triple bond (C≡N) is 891 kJ mol–1.": "bondenth",
+"Bond enthalpies (kJ/mol): F–H is 569, F–F is 155, and F–C is 439.": "bondenth",
+"Bond enthalpies (kJ/mol): Cl–Cl is 243, while Cl–H is 431.": "concept",
+"At temperature T, ΔrH°(T) equals ΔrH°(0) plus the integral of ΔrCp° from 0 to T.": "concept",
+"Enthalpy of dilution for HCl from 25 aq to 40 aq is –0.76 kJ/mol.": "graph",
+"The reference state for sulphur is its rhombic form, denoted as Srhombic.": "photo:rhombic sulphur crystals",
+"Table 5.1 lists standard enthalpies of Fusion and Vaporisation with their respective Tf and Tb.": "heatcurve",
+"The standard enthalpy of formation for solid calcium oxide (CaO) is –635.1 kJ mol–1.": "concept",
+"The reaction Fe2O3(s) + 3H2(g) → 2Fe(s) + 3H2O(l) has ΔrH1° = –33.3 kJ mol–1.": "concept",
+"For ½Fe2O3(s) + 3/2H2(g) → Fe(s) + 3/2H2O(l), the enthalpy ΔrH2° scales to –16.6 kJ mol–1.": "concept",
+"In Problem 5.6, 1g graphite burns in excess oxygen at 298 K and 1 atm.": "photo:bomb calorimeter",
+"During graphite combustion in the calorimeter, the temperature rises specifically from 298 K to 299 K.": "photo:thermometer",
+"The heat capacity of the bomb calorimeter used in Problem 5.6 is 20.7 kJ/K.": "concept",
+"Joule experimentally determined that q = 0 for the isothermal expansion of a gas into vacuum.": "pv",
+"The term 'enthalpien' is a Greek word meaning 'to warm' or 'heat content'.": "concept",
+"The internal energy change (ΔU) for vaporizing water at 100°C is 37.904 kJ mol–1.": "concept",
+"Intensive properties do not depend on the total quantity or size of the matter present.": "concept",
+"Heat capacity (C) is defined as the coefficient in the energy equation q = C ΔT.": "graph",
+"Water has a large heat capacity, requiring significant energy to raise its temperature.": "graph",
+"Specific heat capacity (c) is heat required to raise unit mass temperature by 1°C or 1K.": "concept",
+"The relationship for heat (q) using specific heat (c) and mass (m) is q = cmΔT.": "concept",
+"For one mole of an ideal gas, the relationship between heat capacities is Cp – Cv = R.": "graph",
+"In mechanics, system state is specified by position and velocity of every mass point at once.": "vectors",
+"The surroundings' state can never be fully specified, nor is it necessary for thermodynamic study.": "concept",
+"Temperature change (ΔT) is calculated as the difference between final and initial states, TB – TA.": "graph",
+"J. P. Joule conducted key experiments between 1840–50 relating work to internal energy change.": "photo:Joule apparatus",
+"Mechanical work of 1 kJ by rotating paddles in water increases the temperature from TA to TB.": "concept",
+"Electrical work of 1 kJ using an immersion rod produces the same temperature change as mechanical work.": "concept",
+"Thermally conducting walls permit heat transfer between system and surroundings without work being done.": "concept",
+"Copper is an example of a material used to create thermally conducting (diathermic) walls.": "photo:copper container",
+"In some physics books, work done on the system may follow an old negative sign convention.": "firstlaw",
+"Absolute values can be determined for volume, but never for internal energy (U).": "concept",
+"Only changes in internal energy (ΔU) are measurable; absolute internal energy values cannot be found.": "statefn"
+}
+}

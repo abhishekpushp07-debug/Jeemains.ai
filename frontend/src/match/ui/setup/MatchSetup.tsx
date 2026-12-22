@@ -1,6 +1,15 @@
 // Phase 94a (REQ-9401..9413): Match setup: subject chips -> chapters by class -> level -> Play. Home's look (the opaque
 // luminous backdrop, glass tiles and cards), chapters from the app's cached syllabus, levels from src/match/state/levels.
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { SELECTED_KEY, usePortal } from "@/src/match/state/portal";
+import { RESTING_NOTE } from "@/src/match/ui/portal/PortalRings";
+import { ResumePrompt } from "@/src/match/ui/portal/ResumePrompt";
+import { flushEvents } from "@/src/match/state/events";
+import { HistoryCard } from "./History";
+import { DuelDock, DuelInbox } from "@/src/match/ui/duel/DuelEntries";
+import { GroupDock } from "@/src/match/ui/group/GroupEntries";
+import { ReviseEntry } from "./ReviseEntry";
+import { storage } from "@/src/utils/storage";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,8 +33,11 @@ export function MatchSetup() {
   return <WorldScreen testID="match-setup"><Setup /></WorldScreen>; // 94c: the exam's world, its palette for everything inside
 }
 
+const PREFIX: Record<string, string> = { "jee-phy-": "physics", "jee-chem-": "chemistry", "jee-math": "maths" };
+
 function Setup() {
-  const { subject } = useLocalSearchParams<{ subject?: string }>();
+  const { subject, chapter } = useLocalSearchParams<{ subject?: string; chapter?: string }>(); // REQ-9505: deep links preselect
+  const portal = usePortal(usePrefs().exam === "NEET" ? "NEET" : "JEE");
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -39,6 +51,7 @@ function Setup() {
   const [dockH, setDockH] = useState(220);
   const { levels, ready } = useLevels();
   const [cat, setCat] = useState<Record<string, CatalogChapter> | null>(null);
+  useEffect(() => { void flushEvents(); }, []); // REQ-9511: queued offline events go out when setup opens online
   useEffect(() => { let live = true; void loadCatalog().then((c) => { if (live) setCat(c); }); return () => { live = false; }; }, []);
 
   useEffect(() => { // the exam's syllabus; a stale reply never lands on another exam
@@ -48,10 +61,11 @@ function Setup() {
     return () => { live = false; };
   }, [exam]);
   useEffect(() => { // REQ-9402: ?subject= preselects; without it, the exam's first subject
-    const pre = parseSubjects(subject, exam);
+    const fromChapter = chapter ? (Object.entries(PREFIX).find(([k]) => chapter.startsWith(k))?.[1] ?? null) : null;
+    const pre = parseSubjects(subject ?? fromChapter ?? undefined, exam);
     setSubjects(pre.length ? pre : [EXAM_SUBJECTS[exam][0]]);
-    setPicked(new Set());
-  }, [subject, exam]);
+    setPicked(new Set(chapter ? [chapter] : [])); // an unknown / "Coming soon" chapter drops out of `chosen` by itself
+  }, [subject, chapter, exam]);
 
   const bySubject = useMemo(() => Object.fromEntries(ids.map((id) => [id, chaptersOf(syl ?? null, id)])) as Record<MatchSubjectId, ReturnType<typeof chaptersOf>>, [ids, syl]);
   const names = useMemo(() => Object.fromEntries(ids.flatMap((id) => bySubject[id].flatMap((c) => c.chapters.map((ch) => [ch.id, ch.name])))), [ids, bySubject]);
@@ -61,6 +75,7 @@ function Setup() {
   const chosen = useMemo(() => order.filter((id) => picked.has(id)), [order, picked]);
   const levelOf = useMemo(() => Object.fromEntries(Object.entries(levels).map(([k, v]) => [k, v.level])), [levels]);
   const key = chosen.join(",");
+  useEffect(() => { if (key) void storage.setItem(SELECTED_KEY, JSON.stringify(key.split(",").slice(0, 6))); }, [key]); // REQ-9509: Home prefetches these
   const def = useMemo(() => defaultLevel(key ? key.split(",") : [], levels, names), [key, levels, names]);
   useEffect(() => { if (ready && def) setLevel(def.level); }, [ready, def]); // REQ-9407/9408: a new selection, a new default
 
@@ -73,7 +88,7 @@ function Setup() {
     clearOf(id); // its chapters leave the selection too
     setSubjects(subjects.filter((x) => x !== id));
   }, [subjects, ids, clearOf]);
-  const play = () => router.push({ pathname: "/match/play", params: { exam, subjects: subjects.join(","), chapter_ids: chosen.join(","), level: String(level), names: JSON.stringify(Object.fromEntries(chosen.slice(0, 5).map((id) => [id, names[id]]))) } });
+  const play = (revise = false) => router.push({ pathname: "/match/play", params: { exam, subjects: subjects.join(","), chapter_ids: chosen.join(","), level: String(level), names: JSON.stringify(Object.fromEntries(chosen.slice(0, 5).map((id) => [id, names[id]]))), ...(revise ? { revise: "1" } : {}) } }); // 98b: revise
   const ceil = chosen.length && cat ? Math.max(...chosen.map((id) => cat[id]?.content_ceiling ?? 100)) : 100;
   const back = () => (router.canGoBack() ? router.back() : router.replace("/home"));
 
@@ -91,7 +106,10 @@ function Setup() {
           </View>
         </View>
         <T variant="callout" tone="secondary" style={styles.lead}>Join each formula with its facts. Pick your chapters, then a level.</T>
+        {portal.state === "resting" ? <GlassCard radius={22} style={styles.empty}><T testID="match-resting" variant="callout" tone="secondary">{`${RESTING_NOTE}. Chapters saved on this phone still play offline (Practice · not scored).`}</T></GlassCard> : null}
         <SubjectChips ids={ids} on={subjects} onToggle={toggleSubject} width={inner} />
+        <DuelInbox title={names[chosen[0]] ?? "Match duel"} />{/* phase 96b: duel invites + friends playing now */}
+        <HistoryCard chosen={chosen} names={names} />{/* REQ-9506 */}
         <View style={styles.bar}>
           <T testID="match-count" variant="label" style={{ flex: 1, color: colors.text }}>{`${chosen.length} of ${order.length} chapters`}</T>
           <TextPill testID="match-select-all" label="Select all" a11y="Select all chapters" onPress={() => setPicked((p) => new Set([...p, ...order]))} off={!order.length || chosen.length === order.length} />
@@ -105,7 +123,8 @@ function Setup() {
           <SubjectSection key={id} id={id} classes={bySubject[id]} picked={picked} levels={levelOf} soon={soon} onToggle={toggle} onAll={allOf} onClear={clearOf} />
         ))}
       </ScrollView>
-      <LevelDock level={level} onLevel={setLevel} count={chosen.length} onPlay={play} onHeight={setDockH}
+      <ResumePrompt where="setup" />
+      <LevelDock level={level} onLevel={setLevel} count={chosen.length} onPlay={() => play()} onHeight={setDockH} extra={<><ReviseEntry chosen={chosen} onStart={() => play(true)} /><DuelDock chosen={chosen} level={level} title={names[chosen[0]] ?? "Match duel"} /><GroupDock chosen={chosen} level={level} title={names[chosen[0]] ?? "Match"} /></>}
         note={level > ceil ? `Highest level for now: L ${ceil}. Above it you play L ${ceil} content at your level's pace.` : def?.note ?? "Each chapter remembers your level."} />
     </>
   );

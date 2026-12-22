@@ -1,0 +1,154 @@
+{
+"specs": {
+"Unreacted sulphuric acid in Kjeldahl's method is estimated by titrating it with standard alkali solution.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 2.5,
+"final": 27.3,
+"caption": "Titration of residual H2SO4 with standard NaOH"
+},
+"Kjeldahl method is not applicable to nitrogen present in the ring, such as pyridine.": {
+"family": "skeletal",
+"smiles": "c1ccncc1",
+"name": "pyridine",
+"caption": "Pyridine (ring nitrogen, Kjeldahl method not applicable)"
+},
+"The carbocation (CH3)3C+ is more stable than (CH3)2CH+, CH3CH2CH2+, and CH3CH+CH2CH3.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Stability order: 3° > 2° > 1° alkyl carbocations"
+},
+"The reaction CH3CH2I + KOH (aq) → CH3CH2OH + KI is classified as nucleophilic substitution.": {
+"family": "scheme",
+"reactants": [
+"CCI",
+"[OH-]"
+],
+"products": [
+"CCO",
+"[I-]"
+],
+"conditions": "SN2",
+"arrows": [
+[
+[
+1,
+0
+],
+[
+0,
+1
+]
+],
+[
+[
+0,
+1,
+2
+],
+[
+0,
+2
+]
+]
+],
+"caption": "Nucleophilic substitution: OH- attacking iodoethane"
+},
+"Excess sodium during fusion decomposes sodium thiocyanate into cyanide and sulphide ions.": {
+"family": "scheme",
+"reactants": [
+"[Na+].S=C=[N-]",
+"[Na]",
+"[Na]"
+],
+"products": [
+"[Na+].[C-]#N",
+"[Na+].[Na+].[S-2]"
+],
+"conditions": "Excess sodium",
+"arrows": [],
+"caption": "Decomposition of sodium thiocyanate by excess sodium"
+}
+},
+"report": {
+"template_planned": 17,
+"spec_written": 15,
+"code_ok": 14,
+"judged_ok": 5,
+"ideas": 53,
+"template_coverage_after": 0.094
+},
+"why": {
+"Kjeldahl method: The compound is heated with concentrated sulphuric acid to convert nitrogen to ammonium sulphate.": "Incorrect chemical reaction representation with multiple NH3 molecules on left.",
+"Kjeldahl method: The acid mixture is heated with excess sodium hydroxide to liberate ammonia gas.": "Incorrect chemical structures and products in the NaOH reaction.",
+"In oxygen estimation, 2 moles of carbon monoxide are produced per 1 mole of O2.": "Incorrect chemical structures for oxygen estimation and carbon monoxide.",
+"Each mole of oxygen liberated from the compound produces two moles of carbon dioxide.": "Corrupted and overlapping chemical formulas and symbols on the right.",
+"In carbon detection, carbon is oxidized to carbon dioxide, which turns lime-water turbid.": "Incorrect chemical formula and stoichiometry for calcium carbonate precipitation.",
+"Lassaigne’s test is used to detect nitrogen, sulphur, halogens, and phosphorus in organic compounds.": "Incorrect chemical equation with invalid CH4 formula.",
+"Nitrogen is detected when sodium fusion extract reacts with iron(II) sulphate and acid to form Prussian blue.": "Garbled formula structure in hexacyanoferrate(II) formation.",
+"If nitrogen and sulphur are both present, sodium thiocyanate (NaSCN) forms, giving blood-red Fe(SCN)2+.": "Incorrect formula and representation for Fe(SCN)2+ complex.",
+"Phosphorus is detected by heating with sodium peroxide to oxidize phosphorus to phosphate.": "Severe text overlapping and unreadable formula layout."
+},
+"figplan": {
+"In carbon and hydrogen estimation, U-tubes for water and CO2 absorption are connected in series.": "photo:U-tubes",
+"Percentage of carbon is calculated as (12 * m2 * 100) / (44 * m).": "concept",
+"Percentage of hydrogen is calculated as (2 * m1 * 100) / (18 * m).": "concept",
+"In the Dumas method, nitrogen is collected in the upper part of the graduated tube.": "photo:nitrometer",
+"Kjeldahl method: The compound is heated with concentrated sulphuric acid to convert nitrogen to ammonium sulphate.": "concept",
+"Kjeldahl method: The acid mixture is heated with excess sodium hydroxide to liberate ammonia gas.": "concept",
+"Unreacted sulphuric acid in Kjeldahl's method is estimated by titrating it with standard alkali solution.": "apparatus",
+"Percentage of nitrogen (Kjeldahl) is (1.4 * M * 2 * (V - V1/2)) / m.": "concept",
+"Kjeldahl method is not applicable to compounds containing nitrogen in nitro and azo groups.": "concept",
+"Kjeldahl method is not applicable to nitrogen present in the ring, such as pyridine.": "skeletal",
+"Nitro, azo, and ring nitrogen do not change to ammonium sulphate under Kjeldahl conditions.": "concept",
+"In Problem 8.24, 0.157 g of organic compound gave 0.4813 g of barium sulphate.": "concept",
+"The percentage of sulphur calculated in Problem 8.24 is 42.10%.": "concept",
+"Percentage of phosphorus using Mg2P2O7 is (62 * m1 * 100) / (222 * m).": "concept",
+"The molar mass of magnesium pyrophosphate (Mg2P2O7) is 222 u.": "concept",
+"The mass of two phosphorus atoms present in one mole of Mg2P2O7 is 62 g.": "concept",
+"In oxygen estimation, 2 moles of carbon monoxide are produced per 1 mole of O2.": "concept",
+"Each mole of oxygen liberated from the compound produces two moles of carbon dioxide.": "concept",
+"In the estimation of oxygen, 88 g of carbon dioxide is obtained from 32 g oxygen.": "concept",
+"Percentage of oxygen equals (32 * m1 * 100) / (88 * m).": "concept",
+"Modern estimation uses microquantities of substances and automatic experimental techniques.": "photo:elemental analyser",
+"C, H, and N in a compound are determined using a CHN elemental analyser.": "photo:elemental analyser",
+"The CHN elemental analyser requires only 1-3 mg of substance for analysis.": "concept",
+"The CHN analyser displays elemental percentage values on a screen within a short time.": "concept",
+"Organic reactions are broadly classified into substitution, addition, elimination, and rearrangement reactions.": "concept",
+"Purification, qualitative, and quantitative analysis are carried out to determine organic structures.": "concept",
+"Sublimation, distillation, and differential extraction are based on differences in one or more physical properties.": "concept",
+"Chromatography is a useful technique for separation, identification, and purification of compounds.": "photo:chromatography",
+"Lassaigne’s test is used for the detection of nitrogen, sulphur, halogens, and phosphorus.": "scheme",
+"A mixture of calcium sulphate and camphor can be separated by sublimation.": "photo:sublimation",
+"Potassium hydroxide solution is used to absorb carbon dioxide evolved during carbon estimation.": "photo:KOH bulbs",
+"Prussian blue color is obtained due to the formation of Fe4[Fe(CN)6]3.": "concept",
+"The carbocation (CH3)3C+ is more stable than (CH3)2CH+, CH3CH2CH2+, and CH3CH+CH2CH3.": "cstab",
+"Chromatography is the best and latest technique for isolation, purification and separation of organic compounds.": "photo:chromatography column",
+"The reaction CH3CH2I + KOH (aq) → CH3CH2OH + KI is classified as nucleophilic substitution.": "scheme",
+"In carbon detection, carbon is oxidized to carbon dioxide, which turns lime-water turbid.": "concept",
+"In hydrogen detection, hydrogen is oxidized to water, which turns anhydrous copper sulphate blue.": "photo:copper sulphate",
+"Anhydrous copper sulphate is white and turns blue (CuSO4.5H2O) in the presence of water.": "photo:blue crystals",
+"Lassaigne’s test is used to detect nitrogen, sulphur, halogens, and phosphorus in organic compounds.": "concept",
+"Nitrogen is detected when sodium fusion extract reacts with iron(II) sulphate and acid to form Prussian blue.": "concept",
+"The Prussian blue color is due to the formation of iron(III) hexacyanidoferrate(II).": "concept",
+"The chemical formula for Prussian blue is Fe4[Fe(CN)6]3.xH2O.": "concept",
+"If nitrogen and sulphur are both present, sodium thiocyanate (NaSCN) forms, giving blood-red Fe(SCN)2+.": "concept",
+"Excess sodium during fusion decomposes sodium thiocyanate into cyanide and sulphide ions.": "scheme",
+"Boiling extract with concentrated nitric acid decomposes cyanide or sulphide ions before silver nitrate testing.": "concept",
+"Phosphorus is detected by heating with sodium peroxide to oxidize phosphorus to phosphate.": "concept",
+"Organic compounds extracted from natural sources or synthesized in laboratories must be purified.": "concept",
+"The purity of a compound is ascertained by determining its melting or boiling point.": "photo:melting point apparatus",
+"Most pure compounds possess sharp melting points and boiling points.": "concept",
+"Modern methods for checking purity are based on chromatographic and spectroscopic techniques.": "photo:spectrometer",
+"Mother liquor is the filtrate obtained after pure compound crystallises out, containing impurities.": "photo:filtrate",
+"Impurity-imparted colour is removed by adsorbing over activated charcoal during crystallisation.": "photo:activated charcoal",
+"Repeated crystallisation is necessary for compounds containing impurities of comparable solubilities.": "concept",
+"Chloroform (b.p. 334 K) and aniline (b.p. 457 K) are easily separated by distillation.": "photo:distillation apparatus",
+"Fractional distillation is used to separate different fractions of crude oil in the petroleum industry.": "photo:fractionating column",
+"Glycerol is separated from spent-lye in the soap industry using distillation under reduced pressure.": "photo:vacuum distillation",
+"Hyperconjugation in propene is shown in the orbital diagram of Figure 8.4(b).": "concept",
+"The C-H bond possesses partial ionic character due to resonance in hyperconjugation.": "concept",
+"In Figure 8.5, the labelled parts include the adaptor and the conical flask.": "photo:distillation flask",
+"Continuous extraction is used if the organic compound is less soluble in the organic solvent.": "photo:Soxhlet extractor"
+}
+}

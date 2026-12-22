@@ -1,0 +1,267 @@
+{
+"specs": {
+"In translation, for a particle, momentum p and velocity v are always parallel.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 30,
+"mag": 5,
+"label": "v",
+"components": false
+},
+{
+"deg": 30,
+"mag": 10,
+"label": "p",
+"components": false
+}
+],
+"resultant": null,
+"caption": "Momentum p and velocity v are parallel"
+},
+"L_z equals I times ω in the k-hat direction.": {
+"family": "angmom",
+"spin": "ccw",
+"label": "L = I ω",
+"caption": "Angular momentum along the rotation axis"
+},
+"Displacement magnitude ds1 of the particle is given by ds1 = r1 dθ.": {
+"family": "torque",
+"angle": 45,
+"dir": "up",
+"r_label": "r1",
+"label": "ds1 = r1 dθ",
+"couple": false,
+"caption": "Linear displacement ds1 in terms of r1 and dθ"
+},
+"Example 6.12: A steady pull of 25 N is applied to the cord rim.": {
+"family": "torque",
+"angle": 0,
+"dir": "down",
+"r_label": "R = 0.20 m",
+"label": "F = 25 N",
+"couple": false,
+"caption": "Steady pull of 25 N applied to the flywheel rim"
+},
+"In Example 6.11, the applied force F is 25 N and radius R is 0.20m.": {
+"family": "torque",
+"angle": 0,
+"dir": "down",
+"r_label": "R = 0.20 m",
+"label": "F = 25 N",
+"couple": false,
+"caption": "Example 6.11: Applied force and radius of flywheel"
+},
+"The torque τ acting on the flywheel is 5.0 Nm.": {
+"family": "torque",
+"angle": 0,
+"dir": "down",
+"r_label": "0.20 m",
+"label": "τ = 5.0 Nm",
+"couple": false,
+"caption": "Torque acting on the flywheel"
+},
+"The moment of inertia I for the flywheel is 0.4 kg m^2.": {
+"family": "moi",
+"shape": "disc",
+"parallel_d": false,
+"caption": "Moment of inertia I = 0.4 kg m² for the flywheel"
+},
+"The value of ω^2 calculated for the flywheel is 250 (rad/s)^2.": {
+"family": "graph",
+"x": {
+"label": "θ (rad)",
+"min": 0,
+"max": 12
+},
+"y": {
+"label": "ω² (rad/s)²",
+"min": 0,
+"max": 300
+},
+"curves": [
+{
+"fn": "25*x",
+"label": "ω² = 2αθ"
+}
+],
+"points": [
+{
+"x": 10,
+"y": 250,
+"label": "ω² = 250"
+}
+],
+"caption": "Squared angular velocity vs displacement"
+},
+"Moment of inertia of a thin circular ring (radius R) about perpendicular center axis is MR².": {
+"family": "moi",
+"shape": "ring",
+"parallel_d": false,
+"caption": "MOI of thin circular ring about perpendicular axis"
+},
+"Moment of inertia of a thin rod (length L) about perpendicular midpoint axis is ML²/12.": {
+"family": "moi",
+"shape": "rod_centre",
+"parallel_d": false,
+"caption": "MOI of thin rod about perpendicular midpoint axis"
+},
+"Moment of inertia of a hollow cylinder (radius R) about its axis is MR².": {
+"family": "moi",
+"shape": "ring",
+"parallel_d": false,
+"caption": "MOI of a hollow cylinder about its axis"
+},
+"Moment of inertia of a solid sphere (radius R) about its diameter is 2MR²/5.": {
+"family": "moi",
+"shape": "sphere",
+"parallel_d": false,
+"caption": "MOI of a solid sphere about its diameter"
+},
+"In Figure 6.29, the axis of rotation is the z-axis.": {
+"family": "angmom",
+"spin": "ccw",
+"label": "L_z",
+"caption": "Angular momentum along the z-axis of rotation"
+},
+"In Figure 6.29, the plane of motion of the particle is the x-y plane.": {
+"family": "angmom",
+"spin": "ccw",
+"label": "xy-plane",
+"caption": "Particle motion in the x-y plane"
+},
+"Thin ring (radius R, mass M) rotating in its plane around centre has I = MR^2.": {
+"family": "moi",
+"shape": "ring",
+"parallel_d": false,
+"caption": "MOI of thin ring rotating in its plane about centre"
+},
+"For coplanar forces, only three conditions are needed for mechanical equilibrium.": {
+"family": "beam",
+"length": 4,
+"pivot": 2,
+"supports": [
+0,
+4
+],
+"forces": [
+{
+"x": 2,
+"F": -30,
+"label": "30 N"
+}
+],
+"caption": "Mechanical equilibrium conditions for coplanar forces"
+}
+},
+"report": {
+"template_planned": 24,
+"spec_written": 24,
+"code_ok": 24,
+"judged_ok": 16,
+"ideas": 45,
+"template_coverage_after": 0.356
+},
+"why": {
+"Angular displacement dθ of the particle is defined by the angle P1 C P1'.": "Incorrect diagram reused from torque instead of angular displacement dθ.",
+"Work dW1 equals F1(r1 dθ) sin α1, where α1 is the angle(F1, radius).": "Incorrect title text showing torque formula instead of work dW1.",
+"The sum of angle φ1 (F1-tangent) and α1 (F1-radius) is 90°.": "Missing angle φ1 and α1 labels in the diagram.",
+"Angular displacement θ is the length of unwound string divided by the wheel's radius.": "Shows torque definition instead of angular displacement formula.",
+"Fig 6.28 shows a light rod length l with masses rotating about its center.": "Formula should be I = Ml^2 / 2 for masses at ends.",
+"In Fig 6.28, the axis is through the centre of mass and perpendicular rod.": "Formula shows I = M L^2 / 12 incorrectly for point masses.",
+"For a pair of masses rotating about the perpendicular COM axis, I = Ml^2/4.": "Formula I = M L^2 / 12 is incorrect, should be Ml^2/4.",
+"For a rod about the perpendicular axis at its midpoint, k^2 = L^2/12.": "Formula text shows I instead of radius of gyration k^2."
+},
+"figplan": {
+"The electronic configuration of the Be2 molecule is σ1s² σ*1s² σ2s² σ*2s².": "concept",
+"A 2pz orbital can combine with another 2pz but not with 2px or 2py orbitals.": "mooverlap",
+"H2 forms through the linear combination of singly occupied 1s atomic orbitals from two atoms.": "mooverlap",
+"Square planar geometry is observed in coordination complexes like [Ni(CN)4]2– and [Pt(Cl)4]2–.": "concept",
+"H2 formation: Potential energy is minimized when attractive forces balance repulsion at 74 pm.": "graph",
+"The hydrogen molecule is formed by the overlap of 1s-orbitals of two hydrogen atoms.": "overlap",
+"Standard VSEPR examples for AB3, AB4, and AB5 are BF3, CH4, and PCl5 respectively.": "concept",
+"Hydrogen fluoride (HF) has a dipole moment of 1.78 D and linear geometry.": "concept",
+"Hydrogen chloride (HCl) has a dipole moment of 1.07 D and linear geometry.": "dipole",
+"Hydrogen bromide (HBr) has a dipole moment of 0.79 D and linear geometry.": "dipole",
+"Hydrogen iodide (HI) has a dipole moment of 0.38 D and linear geometry.": "dipole",
+"The hydrogen molecule (H2) has a dipole moment of 0 and linear geometry.": "dipole",
+"Hydrogen sulfide (H2S) possesses a dipole moment of 0.95 D and bent geometry.": "concept",
+"Carbon dioxide (CO2) has a dipole moment of 0 and linear geometry.": "dipole",
+"Methane (CH4) has a dipole moment of 0 and tetrahedral geometry.": "dipole",
+"Chloroform (CHCl3) has a dipole moment of 1.04 D and tetrahedral geometry.": "concept",
+"Carbon tetrachloride (CCl4) has a dipole moment of 0 and tetrahedral geometry.": "concept",
+"In AB2E molecules, lone pair repulsion reduces the bond angle from 120° to 119.5°.": "concept",
+"The average covalent bond length of a C–N single bond is 143 pm.": "graph",
+"The bond length of the hydrogen fluoride (H–F) molecule is 92 pm.": "graph",
+"The bond length of the hydrogen iodide (H–I) molecule is 160 pm.": "graph",
+"The net dipole moment of ammonia (NH3) is 4.90 × 10⁻³⁰ C m.": "dipole",
+"The net dipole moment of nitrogen trifluoride (NF3) is 0.8 × 10⁻³⁰ C m.": "dipole",
+"Initial configurations: Calcium is [Ar] 4s² and Fluorine is [He] 2s² 2p⁵.": "kossel",
+"Total valence electrons for the CO molecule are 4 (C) + 6 (O) = 10.": "concept",
+"Nitrite ion (NO2–) valence electrons: 5 (N) + 12 (O) + 1 (charge) = 18.": "concept",
+"In the ozone (O3) Lewis structure, the central oxygen atom has a formal charge +1.": "concept",
+"In ozone (O3), the terminal oxygen atom forming a single bond has formal charge –1.": "lewis",
+"NCERT Table 4.1 provides Lewis dot representations for H2, O2, O3, NF3, and C2H4.": "lewisdot",
+"Hybridisation effectively explains multiple bond formation in molecules like C2H2 and C2H4.": "sigmapi",
+"Position vector r of a particle equals OC + CP according to Figure 6.17(b).": "concept",
+"In translation, for a particle, momentum p and velocity v are always parallel.": "vectors",
+"L_z equals I times ω in the k-hat direction.": "angmom",
+"For rotation about a fixed axis, the angular momentum component perpendicular to the axis is constant.": "concept",
+"In linear motion, work done is given by the expression F dx.": "concept",
+"Displacement magnitude ds1 of the particle is given by ds1 = r1 dθ.": "torque",
+"Angular displacement dθ of the particle is defined by the angle P1 C P1'.": "concept",
+"Work dW1 equals F1(r1 dθ) sin α1, where α1 is the angle(F1, radius).": "concept",
+"The sum of angle φ1 (F1-tangent) and α1 (F1-radius) is 90°.": "concept",
+"Instantaneous power P in linear motion is the product Fv.": "concept",
+"Linear displacement x corresponds to angular displacement θ; linear velocity v corresponds to ω.": "concept",
+"Linear power P = Fv corresponds to rotational power P = τω.": "concept",
+"Example 6.12: The flywheel has a mass of 20 kg and radius of 20 cm.": "photo:flywheel",
+"Example 6.12: A steady pull of 25 N is applied to the cord rim.": "torque",
+"Example 6.12: The cord used in the analysis has negligible mass.": "concept",
+"Example 6.12: The flywheel is mounted on a horizontal axle with frictionless bearings.": "photo:flywheel axle",
+"Example 6.12: Analysis involves 2 m of cord unwound starting from rest.": "graph",
+"In Example 6.11, the applied force F is 25 N and radius R is 0.20m.": "torque",
+"The torque τ acting on the flywheel is 5.0 Nm.": "torque",
+"Moment of inertia (I) of a flywheel about its axis is (M R^2) / 2.": "moi",
+"The mass M of the flywheel in the calculation is 20.0 kg.": "concept",
+"The moment of inertia I for the flywheel is 0.4 kg m^2.": "moi",
+"Angular acceleration α equals 5.0 Nm / 0.4 kg m^2, which is 12.5 s^–2.": "concept",
+"The flywheel starts from rest, implying the initial angular velocity is zero.": "concept",
+"The rotational kinematic equation used is ω^2 = ω_0^2 + 2αθ.": "concept",
+"Angular displacement θ is the length of unwound string divided by the wheel's radius.": "concept",
+"For a 2m unwound string and 0.2m radius, angular displacement θ is 10 rad.": "concept",
+"The value of ω^2 calculated for the flywheel is 250 (rad/s)^2.": "graph",
+"In the system described in Fig. 6.31, there is no energy loss to friction.": "concept",
+"Moment of inertia of a thin circular ring (radius R) about perpendicular center axis is MR².": "moi",
+"Moment of inertia of a thin circular ring (radius R) about its diameter is MR²/2.": "moi",
+"Moment of inertia of a thin rod (length L) about perpendicular midpoint axis is ML²/12.": "moi",
+"Moment of inertia of a circular disc (radius R) about perpendicular center axis is MR²/2.": "moi",
+"Moment of inertia of a circular disc (radius R) about its diameter is MR²/4.": "moi",
+"Moment of inertia of a hollow cylinder (radius R) about its axis is MR².": "moi",
+"Moment of inertia of a solid cylinder (radius R) about its axis is MR²/2.": "moi",
+"Moment of inertia of a solid sphere (radius R) about its diameter is 2MR²/5.": "moi",
+"Angular displacement θ is measured from a fixed direction (x′-axis) in the motion plane.": "concept",
+"In Figure 6.29, the axis of rotation is the z-axis.": "angmom",
+"In Figure 6.29, the plane of motion of the particle is the x-y plane.": "angmom",
+"Kinematic equation for uniform angular acceleration: ω² = ω0² + 2α(θ – θ0).": "concept",
+"Equation 6.36 is obtained by integrating dω/dt = α for constant α.": "concept",
+"Angular speed in rad/s equals 2π multiplied by speed in revolutions per second.": "concept",
+"Angular speed in rad/s equals (2π/60) multiplied by speed in revolutions per minute.": "concept",
+"1200 rpm converts to 40π rad/s; 3120 rpm converts to 104π rad/s.": "concept",
+"In Example 6.11, the angular acceleration α is 4π rad/s².": "concept",
+"In Example 6.11, the total angular displacement θ over 16 seconds is 1152π rad.": "graph",
+"In Example 6.11, the number of revolutions made is 576.": "concept",
+"The parameter I is independent of the magnitude of the angular velocity ω.": "concept",
+"Kinetic energy of a body in linear motion is (1/2) m v^2.": "concept",
+"Thin ring (radius R, mass M) rotating in its plane around centre has I = MR^2.": "moi",
+"Fig 6.28 shows a light rod length l with masses rotating about its center.": "concept",
+"In Fig 6.28, the axis is through the centre of mass and perpendicular rod.": "concept",
+"For a pair of masses rotating about the perpendicular COM axis, I = Ml^2/4.": "concept",
+"For a rod about the perpendicular axis at its midpoint, k^2 = L^2/12.": "concept",
+"For a circular disc about its diameter, the radius of gyration k = R/2.": "moi",
+"SI units of moment of inertia are kg m^2.": "concept",
+"Mechanical equilibrium vector equations are equivalent to six independent scalar equations.": "concept",
+"Rotational equilibrium scalar equations: Στix = 0, Στiy = 0, and Στiz = 0.": "beam",
+"For coplanar forces, only three conditions are needed for mechanical equilibrium.": "beam"
+}
+}

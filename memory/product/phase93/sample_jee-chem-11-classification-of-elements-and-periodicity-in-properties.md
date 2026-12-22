@@ -29,7 +29,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | Increased e⁻-e⁻ repulsion | 15 | addition of electrons increases the total electron-electron repulsion within the valence shell without changing the nuclear charge | wc-chem11-coeapip-v3-042 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | F⁻ 133 pm > F 64 pm | 20 | Fluorine (F) atom has a radius of 64 pm. When it gains an electron to form the Fluoride ion (F⁻), the radius increases to 133 pm | wc-chem11-coeapip-v3-042 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Zeff per electron decreases | 30 | effective nuclear charge (Z-eff) felt by each electron decreases. This results in the valence electrons being held less tightly | wc-chem11-coeapip-v3-042 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Z(eff) per electron decreases | 30 | effective nuclear charge (Z-eff) felt by each electron decreases. This results in the valence electrons being held less tightly | wc-chem11-coeapip-v3-042 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 4. Amphoteric oxides  ·  L20 (concept)  ·  `mf-wc-chem11-coeapip-v3-080`
 - level reason: Fundamental classification of oxides in chemical periodicity.
@@ -103,7 +103,7 @@
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Size ↑: less negative | 25 | electron added to a larger atom is further from the nucleus and experiences a weaker net attraction. | wc-chem11-coeapip-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Cl (-349) > Br (-325) | 40 | Chlorine (Cl) is -349 kJ/mol, Bromine (Br) is -325 kJ/mol | wc-chem11-coeapip-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Cl (−349) > Br (−325) | 40 | Chlorine (Cl) is -349 kJ/mol, Bromine (Br) is -325 kJ/mol | wc-chem11-coeapip-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 11. Caesium  ·  L30 (structure)  ·  `mf-wc-chem11-coeapip-v3-159`
 - level reason: Covers physical properties and applications of heavy alkali metals.
@@ -146,7 +146,7 @@
 | 1 | Same Z: same attraction | 30 | possess the same number of protons (Z) and the same number of electrons in the same orbitals | wc-chem11-coeapip-v3-129 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | Neutron: no electronic effect | 40 | difference in the number of neutrons affects the nuclear mass but has no significant impact on the electronic energy levels | wc-chem11-coeapip-v3-129 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 15. Group 12 elements  ·  L40 (concept)  ·  `mf-wc-chem11-coeapip-v3-032`
+## 15. Zn, Cd, Hg  ·  L40 (concept)  ·  `mf-wc-chem11-coeapip-v3-032`
 - level reason: Important distinction for classification in inorganic chemistry.
 - why: Zn, Cd, Hg: d-block metals that lack typical transition properties.
 - lint/fit: clean · schema: ok · sources: wc-chem11-coeapip-v3-032

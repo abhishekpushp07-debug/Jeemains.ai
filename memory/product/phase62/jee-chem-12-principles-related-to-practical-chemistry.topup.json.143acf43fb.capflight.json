@@ -1,0 +1,109 @@
+{
+"specs": {
+"Ideal redox indicators have oxidation potentials between the solution and the titrant.": {
+"family": "graph",
+"x": {
+"label": "V (mL)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "E (V)",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "0.77 + 0.67 / (1 + exp(-10*(x-2.5)))",
+"label": "Titration Curve"
+}
+],
+"points": [
+{
+"x": 2.5,
+"y": 1.1,
+"label": "E_ind"
+}
+],
+"caption": "Redox indicator potential at equivalence point"
+},
+"Table 6.2 column 3: Initial (x) and Final (y) burette readings.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 21.4,
+"caption": "Burette readings for titration"
+}
+},
+"report": {
+"template_planned": 13,
+"spec_written": 13,
+"code_ok": 2,
+"judged_ok": 2,
+"ideas": 50,
+"template_coverage_after": 0.04
+},
+"why": {},
+"figplan": {
+"Reaction: 2I– (aq) + H2O2 (l) + 2H+ (aq) → I2(g) + 2H2O (l).": "concept",
+"Flask C: 10 mL 0.04 M sodium thiosulphate, 20 mL 0.1 M KI, 70 mL water.": "photo:conical flask",
+"Flask D: 10 mL 0.04 M sodium thiosulphate, 30 mL 0.1 M KI, 60 mL water.": "photo:conical flask",
+"Contact of hydrogen peroxide with combustible material may cause fire.": "photo:H2O2 bottle",
+"Use same measuring cylinders for different sets; clean them thoroughly between solutions.": "photo:measuring cylinder",
+"Adding ferric chloride to NaOH forms a negatively charged sol of hydrated ferric oxide.": "concept",
+"Hazard warning: Do not eat, drink, or smoke while conducting laboratory experiments.": "photo:safety sign",
+"Calorimeter constant (W) is the heat absorbed by the calorimeter, thermometer, and stirrer.": "photo:calorimeter",
+"ΔSol H varies with temperature and can be positive or negative depending on substance.": "concept",
+"Anions detected: CO3 2-, S2-, SO3 2-, SO4 2-, NO2-, NO3-, Cl-, Br-, I-, PO4 3-, C2O4 2-, CH3COO-.": "concept",
+"Step I test: Add 1-2 mL of dilute sulphuric acid to 0.1 g salt.": "photo:test tube",
+"Nitrite ion forms red colour with sulphanilic acid and 1-naphthylamine in acetic acid.": "photo:red solution",
+"Reaction: Na2CO3 + H2SO4 → Na2SO4 + H2O + CO2.": "concept",
+"Reaction: (CH3COO)2Pb + H2S → PbS + 2CH3COOH.": "concept",
+"Acidimetry uses standard solutions of acids to determine concentrations of bases.": "apparatus",
+"Alkalimetry uses standard solutions of bases to determine concentrations of acids.": "apparatus",
+"Ideal redox indicators have oxidation potentials between the solution and the titrant.": "graph",
+"Acidic KMnO4 reduction: MnO4- + 8H+ + 5e- → Mn2+ + 4H2O.": "concept",
+"Nitric acid is avoided in KMnO4 titrations because it is an oxidising agent.": "photo:nitric acid",
+"KMnO4 reacts with HCl: 2KMnO4 + 16 HCl → 2KCl + 2 MnCl2 + 5Cl2 + 8 H2O.": "concept",
+"Overall: 2KMnO4 + 3H2SO4 + 5H2C2O4 → K2SO4 + 2MnSO4 + 8H2O + 10 CO2.": "concept",
+"Net ionic: 2 MnO4- + 5C2O4(2-) + 16H+ → 2Mn2+ + 10CO2 + 8H2O.": "concept",
+"In oxalic acid titration, C2O4(2-) is oxidised to CO2 by the titrant.": "concept",
+"Carbon's oxidation number in oxalate (C2O4 2-) changes from +3 to +4.": "concept",
+"KMnO4 reduction half: 2 KMnO4 + 3H2SO4 → K2SO4 + 2 MnSO4 + 3H2O + 5 [O].": "concept",
+"Mohr's salt oxidation half: 2 FeSO4(NH4)2SO4.6H2O + H2SO4 + [O] → Fe2(SO4)3 + 2(NH4)2SO4 + 13 H2O.": "concept",
+"Overall equation involves 2KMnO4, 8H2SO4, and 10 moles of Mohr's salt.": "concept",
+"Overall ionic: MnO4– + 5Fe2+ + 8H+ → Mn2+ + 5Fe3+ + 4H2O.": "scheme",
+"The molar mass of Mohr's salt, FeSO4(NH4)2SO4.6H2O, is 392 g/mol.": "concept",
+"Weigh 4.9000 g of ferrous ammonium sulphate to prepare a 0.05 M solution.": "photo:analytical balance",
+"Standard solution preparation uses a 250 mL volumetric measuring flask.": "photo:volumetric flask",
+"The burette capacity used for these titrimetric experiments is 50 mL.": "photo:burette",
+"Release some solution to remove air bubbles from the burette tip before titration.": "photo:burette tip",
+"Titrate 10 mL 0.05 M Mohr's salt with ~5 mL 1.0 M H2SO4.": "photo:conical flask",
+"Titration is repeated until three concordant readings are obtained for consistency.": "concept",
+"Table 6.2 column 1: Serial Number (Sl. No.) for each titration.": "concept",
+"Table 6.2 column 2: Volume of ferrous ammonium sulphate solution used (mL).": "concept",
+"Table 6.2 column 3: Initial (x) and Final (y) burette readings.": "apparatus",
+"Volume (V) of KMnO4 used is calculated as V = (y–x) mL.": "concept",
+"Molarity calculation equation: a1M1V1 = a2M2V2.": "concept",
+"In the molarity equation for this KMnO4 titration, a1 equals 1.": "concept",
+"Acetanilide preparation requires a 100 mL round bottomed flask and 250 mL beaker.": "photo:glassware",
+"Use 5 mL aniline, 5 mL acetic anhydride, and 5 mL glacial acetic acid.": "photo:reagents",
+"Add pumice stones to the round bottom flask to prevent bumping during reflux.": "photo:pumice stones",
+"Reflux the aniline mixture gently for 10-15 minutes using an air condenser.": "photo:reflux setup",
+"Pour reaction mixture into 150-200 mL ice-cold water with constant stirring.": "photo:beaker with ice",
+"Recrystallise acetanilide from hot water with a few drops of methanol or ethanol.": "photo:crystals",
+"Distill pyridine before use because moisture prevents the acetylation reaction.": "photo:distillation setup",
+"Dispense pyridine in an efficient fume cupboard while wearing disposable glasses.": "photo:fume hood",
+"Alternative method: 1 mL aniline, 1 mL glacial acetic acid, 1 mL acetyl chloride.": "photo:boiling tube",
+"Add acetyl chloride in 0.3 mL lots to the aniline and acetic acid.": "photo:pipette",
+"Heat the alternative method mixture for five minutes in a boiling water bath.": "photo:water bath",
+"Distill aniline before the experiment if the sample is heavily coloured.": "photo:distillation",
+"Nitrate acetanilide using conc. HNO3 and conc. H2SO4 to prepare p-nitroacetanilide.": "concept",
+"The nitrating mixture of conc. HNO3 and H2SO4 releases nitronium ions (NO2+).": "concept",
+"Required: 2g acetanilide, 2 mL acetic acid, 5 mL H2SO4, 1.5 mL HNO3.": "photo:reagents",
+"Allow nitration mixture to stand 30 minutes at room temperature before pouring on ice.": "concept",
+"p-Nitroacetanilide is initially obtained as a pale yellow solid.": "photo:yellow solid",
+"Recrystallisation from alcohol yields colourless crystals of p-nitroacetanilide.": "photo:colorless crystals",
+"Hazard: Handling acetanilide requires care as it may cause cyanosis.": "concept"
+}
+}

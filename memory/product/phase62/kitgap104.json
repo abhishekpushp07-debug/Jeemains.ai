@@ -571,5 +571,136 @@
    }
   ],
   "spent": 0.008
+ },
+ "jee-phy-11-system-of-particles-and-rotational-motion": {
+  "chapter": "jee-phy-11-system-of-particles-and-rotational-motion",
+  "text_cards": 6,
+  "clusters": [
+   {
+    "idea": "Center of mass moves in a simple uniform trajectory (like a straight line) while individual components or binary stars move in complex or circular paths around it.",
+    "cards": [
+     "073",
+     "077",
+     "078"
+    ],
+    "existing": null,
+    "new": {
+     "name": "com_motion",
+     "draws": "A central simple trajectory (straight dashed line or parabola) representing the center of mass, with two particles moving in intertwined (sine/helical) or circular paths around it.",
+     "params": {
+      "cm_path": "Type of CM path ('straight' or 'parabola')",
+      "particle_path": "Type of particle motion ('orbit', 'wavy', 'explosion')",
+      "labels": "Array of labels for the CM and individual particles (e.g., ['CM', 'Star 1', 'Star 2'])"
+     }
+    }
+   }
+  ],
+  "spent": 0.014
+ },
+ "jee-chem-11-thermodynamics": {
+  "chapter": "jee-chem-11-thermodynamics",
+  "text_cards": 26,
+  "clusters": [
+   {
+    "idea": "Standard enthalpy definitions illustrated with a thermochemical equation, phase labels, and an energy arrow showing the transition.",
+    "cards": [
+     "024",
+     "026",
+     "027",
+     "028",
+     "039"
+    ],
+    "existing": null,
+    "new": {
+     "name": "enthalpy_def",
+     "draws": "A chemical or physical transition equation with an enthalpy arrow showing the energy absorbed or released, with conditions like 1 bar highlighted.",
+     "params": {
+      "reactant": "string (formula)",
+      "product": "string (formula)",
+      "enthalpy_symbol": "string (e.g., \u0394vapH\u00b0)",
+      "enthalpy_sign": "string (+ or -)",
+      "conditions": "string (e.g., 1 bar, boiling point)"
+     }
+    }
+   },
+   {
+    "idea": "Total entropy and spontaneity criteria, showing system, surroundings, and the universe, with equations for \u0394S total.",
+    "cards": [
+     "058",
+     "059",
+     "061"
+    ],
+    "existing": "stotal",
+    "new": null
+   },
+   {
+    "idea": "Relationship between reaction parameters (\u0394H, \u0394G) and the equilibrium constant K, using a free energy or enthalpy profile mapped to K ranges.",
+    "cards": [
+     "071",
+     "072",
+     "075"
+    ],
+    "existing": "profile",
+    "new": null
+   }
+  ],
+  "spent": 0.023
+ },
+ "jee-phy-12-moving-charges-and-magnetism": {
+  "chapter": "jee-phy-12-moving-charges-and-magnetism",
+  "text_cards": 8,
+  "clusters": [],
+  "spent": 0.0095
+ },
+ "jee-chem-11-equilibrium": {
+  "chapter": "jee-chem-11-equilibrium",
+  "text_cards": 20,
+  "clusters": [],
+  "spent": 0.005
+ },
+ "jee-phy-11-thermal-properties-of-matter": {
+  "chapter": "jee-phy-11-thermal-properties-of-matter",
+  "text_cards": 23,
+  "clusters": [],
+  "spent": 0.0045
+ },
+ "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits": {
+  "chapter": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+  "text_cards": 16,
+  "clusters": [
+   {
+    "idea": "Energy band diagrams showing conduction band, valence band, and dopant energy levels or barrier heights",
+    "cards": [
+     "019",
+     "029",
+     "036"
+    ],
+    "existing": "band",
+    "new": null
+   },
+   {
+    "idea": "p-n junction structure showing p and n regions, depletion layer, immobile ions, and potential profile",
+    "cards": [
+     "031",
+     "035",
+     "038"
+    ],
+    "existing": "pn",
+    "new": null
+   }
+  ],
+  "spent": 0.0136
+ },
+ "jee-phy-11-gravitation": {
+  "chapter": "jee-phy-11-gravitation",
+  "text_cards": 1,
+  "clusters": [],
+  "spent": 0.0042
+ },
+ "jee-phy-11-mechanical-properties-of-fluids": {
+  "chapter": "jee-phy-11-mechanical-properties-of-fluids",
+  "text_cards": 23,
+  "clusters": [],
+  "spent": 0.0045
  }
 }

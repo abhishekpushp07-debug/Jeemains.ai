@@ -2,23 +2,24 @@
 // pack (gzip; cached on the phone as its gzip bytes with its ETag, revalidated with If-None-Match), sessions start /
 // finish with the app's identity (Bearer token or X-Guest-Id), and the multi-chapter capability check (does the
 // server's StartIn accept chapter_ids yet?). Every call has a timeout; a failure is a null / thrown error the UI handles.
+import type { Reward } from "@/src/match/api/group";
 import { RULES_V2, type MoveLog, type RoundConfig, type RoundLog, type SessionConfig, type SetDef } from "@/src/match/engine";
 import { storage } from "@/src/utils/storage";
 import { fromB64, gunzip, toB64, utf8 } from "./gunzip";
 
 const ROOT = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api`;
-const V1 = `${ROOT}/match/v1`;
+export const V1 = `${ROOT}/match/v1`;
 export type Who = { token: string | null; guestId: string | null };
 export type CatalogChapter = { chapter_id: string; title: string; class: string; set_count: number; content_ceiling: number; content_hash: string };
 export type Pack = { chapter: string; version: string; content_ceiling: number; sets: SetDef[] };
 export type Started = { session_id: string; config: SessionConfig; dealt_set_ids: string[] };
 export type Verified = { score: number; moves: number; over: string | null; lives_used: number; sets_completed: string[]; traps: number; rescues: number };
 
-async function call(url: string, init: RequestInit = {}, ms = 8000): Promise<Response> {
+export async function call(url: string, init: RequestInit = {}, ms = 8000): Promise<Response> {
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), ms);
   try { return await fetch(url, { ...init, signal: ctrl.signal }); } finally { clearTimeout(timer); }
 }
-const who2h = (w: Who): Record<string, string> => ({ ...(w.token ? { Authorization: `Bearer ${w.token}` } : {}), ...(w.guestId ? { "X-Guest-Id": w.guestId } : {}) });
+export const who2h = (w: Who): Record<string, string> => ({ ...(w.token ? { Authorization: `Bearer ${w.token}` } : {}), ...(w.guestId ? { "X-Guest-Id": w.guestId } : {}) });
 
 let catalog: Record<string, CatalogChapter> | null = null;
 /** chapter_id -> its Match catalog row (all exams); the last good copy is kept for offline. */
@@ -78,21 +79,21 @@ export async function acceptsChapterIds(): Promise<boolean> {
   return multi;
 }
 
-export class ApiError extends Error { constructor(public status: number, public code: string) { super(code); } }
-async function post<T>(path: string, w: Who, body: object): Promise<T> {
+export class ApiError extends Error { constructor(public status: number, public code: string, public body: { reward?: Reward } | null = null) { super(code); } }
+export async function post<T>(path: string, w: Who, body: object): Promise<T> {
   const r = await call(`${V1}${path}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", ...who2h(w) }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => null);
-  if (!r.ok) throw new ApiError(r.status, j?.error?.code ?? "error");
+  if (!r.ok) throw new ApiError(r.status, j?.error?.code ?? "error", j); // phase 97: a 422 still carries reward.zero_reason
   return j as T;
 }
 export const startSession = (w: Who, chapterIds: string[], level: number, many: boolean) =>
   post<Started>("/sessions", w, many && chapterIds.length > 1 ? { chapter_ids: chapterIds, level } : { chapter_id: chapterIds[0], level });
 // Phase 94c: rules 2.0.0 timed rounds (the server picks the deck by rotation and returns its sets as the round content)
 export type Best = { score: number; stars: number; level: number } | null;
-export type Started2 = { session_id: string; config: RoundConfig; time_limit_s: number; deck_set_ids: string[]; round_no: number; best: Best; sets: SetDef[] };
-export type Finished2 = { verified: boolean; score: number; stars: number; cleared: boolean; next_level: number; best: Best; time_bonus: number; timeouts: number[]; elapsed_ms: number };
-export const startRound2 = (w: Who, chapterIds: string[], level: number, many: boolean) =>
-  post<Started2>("/sessions", w, { ...(many && chapterIds.length > 1 ? { chapter_ids: chapterIds } : { chapter_id: chapterIds[0] }), level, rules_version: RULES_V2 });
+export type Started2 = { session_id: string; config: RoundConfig; time_limit_s: number; deck_set_ids: string[]; round_no: number; best: Best; sets: SetDef[]; revise?: boolean; revise_set_ids?: string[] }; // 98: revise
+export type Finished2 = { verified: boolean; score: number; stars: number; cleared: boolean; next_level: number; best: Best; time_bonus: number; timeouts: number[]; elapsed_ms: number; reward?: Reward };
+export const startRound2 = (w: Who, chapterIds: string[], level: number, many: boolean, revise = false) => // 98 (REQ-9807): revise -> due sets first; 409 nothing_due
+  post<Started2>("/sessions", w, { ...(many && chapterIds.length > 1 ? { chapter_ids: chapterIds } : { chapter_id: chapterIds[0] }), level, rules_version: RULES_V2, ...(revise ? { revise: true } : {}) });
 export const finishRound2 = (w: Who, id: string, log: RoundLog) => post<Finished2>(`/sessions/${id}/finish`, w, { log });
 export const finishSession = (w: Who, id: string, log: MoveLog, summary: { score: number; moves: number; sets_completed: string[]; traps: number; lives_used: number }) =>
   post<{ status: string; flags: string[]; verified: Verified }>(`/sessions/${id}/finish`, w, { log, summary });

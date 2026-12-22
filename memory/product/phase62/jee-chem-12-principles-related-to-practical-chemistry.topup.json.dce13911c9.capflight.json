@@ -1,0 +1,170 @@
+{
+"specs": {
+"ΔSol H varies with temperature and is sign-dependent on the specific substance being dissolved.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 270,
+"max": 370
+},
+"y": {
+"label": "ΔsolH (kJ/mol)",
+"min": -50,
+"max": 50
+},
+"curves": [
+{
+"fn": "0.1*x - 30",
+"label": "Endothermic"
+},
+{
+"fn": "-0.05*x - 10",
+"label": "Exothermic"
+}
+],
+"caption": "Temperature dependence of enthalpy of solution"
+},
+"A phenolic –OH group is attached directly to the ring carbon of an aromatic ring.": {
+"family": "skeletal",
+"smiles": "Oc1ccccc1",
+"name": "phenol",
+"caption": "Phenolic -OH group attached to aromatic ring"
+},
+"The violet complex formed by phenol and FeCl₃ is [Fe(C₆H₅O)₆]³⁻.": {
+"family": "skeletal",
+"smiles": "c1ccc(cc1)O[Fe+3](Oc2ccccc2)(Oc3ccccc3)(Oc4ccccc4)(Oc5ccccc5)Oc6ccccc6",
+"name": "Iron-phenol complex",
+"caption": "Violet iron-phenol coordination complex"
+},
+"Phenols condense with phthalic anhydride in concentrated H₂SO₄ to form phthalein dyes.": {
+"family": "skeletal",
+"smiles": "O=C1OC(c2ccccc12)(c3ccc(O)cc3)c4ccc(O)cc4",
+"name": "phenolphthalein",
+"caption": "Structure of phenolphthalein dye"
+},
+"Carbonyl addition reactions do not occur effectively under strongly acidic or basic conditions.": {
+"family": "graph",
+"x": {
+"label": "pH",
+"min": 0,
+"max": 14
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "9 * exp(-(x-4.5)**2 / 8)",
+"label": "Addition rate"
+}
+],
+"caption": "Inhibition of carbonyl addition at extreme pH"
+},
+"Maintaining optimum pH is essential for successful carbonyl addition-elimination reactions.": {
+"family": "graph",
+"x": {
+"label": "pH",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "8 * exp(-(x-4)**2 / 2)",
+"label": "Rate"
+}
+],
+"points": [
+{
+"x": 4,
+"y": 8,
+"label": "Optimum"
+}
+],
+"caption": "Optimum pH for addition-elimination reactions"
+}
+},
+"report": {
+"template_planned": 12,
+"spec_written": 11,
+"code_ok": 11,
+"judged_ok": 6,
+"ideas": 48,
+"template_coverage_after": 0.125
+},
+"why": {
+"Commonly detected anions include CO₃²⁻, S²⁻, SO₃²⁻, SO₄²⁻, NO₂⁻, NO₃⁻, Cl⁻, Br⁻, I⁻, PO₄³⁻, C₂O₄²⁻, CH₃COO⁻.": "Shows carbonate test instead of general anion list.",
+"Titrate 10 mL of 0.05 M ferrous ammonium sulphate with ~5 mL 1.0 M H₂SO₄.": "Inaccurate titration volumes and burette reading labels.",
+"K₄[Fe(CN)₆] is a complex compound, whereas Mohr's salt (FeSO₄·(NH₄)₂SO₄·6H₂O) is a double salt.": "Incorrect dissociation products showing double salt components incorrectly.",
+"Phenols are weakly acidic and are soluble in sodium hydroxide solution.": "Inaccurate chemical structure representation for phenol neutralization.",
+"The formation of a yellow precipitate of AgBr confirms bromine in the compound.": "AgBr precipitate is pale yellow, not a molecular Br-Ag bond."
+},
+"figplan": {
+"Reaction: 2I– (aq) + H2O2 (l) + 2H+ (aq) → I2(g) + 2H2O (l) occurring in acidic medium.": "concept",
+"Adding ferric chloride to NaOH solution produces a negatively charged sol of hydrated ferric oxide.": "photo:ferric oxide sol",
+"Safety Warning: Do not eat, drink, or smoke during laboratory experiments to avoid chemical hazards.": "photo:safety sign",
+"The calorimeter constant represents the combined heat capacity of the calorimeter, thermometer, and stirrer.": "photo:calorimeter setup",
+"ΔSol H varies with temperature and is sign-dependent on the specific substance being dissolved.": "graph",
+"Commonly detected anions include CO₃²⁻, S²⁻, SO₃²⁻, SO₄²⁻, NO₂⁻, NO₃⁻, Cl⁻, Br⁻, I⁻, PO₄³⁻, C₂O₄²⁻, CH₃COO⁻.": "concept",
+"Carbonates react with dilute H₂SO₄ to evolve CO₂ gas: Na₂CO₃ + H₂SO₄ → Na₂SO₄ + H₂O + CO₂.": "photo:effervescence",
+"Hydrogen sulphide reacts with lead acetate to form black lead sulphide: (CH₃COO)₂Pb + H₂S → PbS + 2CH₃COOH.": "photo:black precipitate",
+"KMnO₄ reacts with HCl to produce Cl₂ gas: 2KMnO₄ + 16 HCl → 2KCl + 2 MnCl₂ + 5Cl₂ + 8 H₂O.": "photo:gas evolution",
+"Overall equation: 2KMnO₄ + 3H₂SO₄ + 5H₂C₂O₄ → K₂SO₄ + 2MnSO₄ + 8H₂O + 10 CO₂.": "concept",
+"Reduction half-reaction: 2 KMnO₄ + 3H₂SO₄ → K₂SO₄ + 2 MnSO₄ + 3H₂O + 5 [O].": "concept",
+"Oxidation half-reaction: 2 FeSO₄(NH₄)₂SO₄·6H₂O + H₂SO₄ + [O] → Fe₂(SO₄)₃ + 2(NH₄)₂SO₄ + 13 H₂O.": "concept",
+"The titration involving Mohr's salt uses 2 moles of KMnO₄ per 10 moles of the double salt.": "titration",
+"Titrate 10 mL of 0.05 M ferrous ammonium sulphate with ~5 mL 1.0 M H₂SO₄.": "concept",
+"After adding acetic acid for acetanilide preparation, let the mixture stand for 15 minutes with stirring.": "photo:stirring flask",
+"Add 0.5 mL dilute sulphuric acid during Mohr's salt preparation to prevent Fe²⁺ hydrolysis.": "photo:adding acid",
+"K₄[Fe(CN)₆] is a complex compound, whereas Mohr's salt (FeSO₄·(NH₄)₂SO₄·6H₂O) is a double salt.": "concept",
+"Discharging more than one drop of KMnO₄ colour indicates the presence of unsaturation in Baeyer’s test.": "photo:KMnO4 test",
+"A phenolic –OH group is attached directly to the ring carbon of an aromatic ring.": "skeletal",
+"Phenols are weakly acidic and are soluble in sodium hydroxide solution.": "concept",
+"Phenols are not sufficiently acidic to dissolve in a sodium hydrogencarbonate (NaHCO₃) solution.": "photo:test tube",
+"Phenols produce a coloured complex upon reaction with neutral ferric chloride solution.": "photo:coloured complex",
+"Phenol reacts with neutral ferric chloride to produce a characteristic violet colour complex.": "photo:violet complex",
+"The violet complex formed by phenol and FeCl₃ is [Fe(C₆H₅O)₆]³⁻.": "skeletal",
+"Resorcinol and o, m, p-cresols give violet or blue colouration with ferric chloride.": "photo:coloured solutions",
+"Catechol gives a green colour with ferric chloride that rapidly darkens upon standing.": "photo:green complex",
+"1-Naphthol and 2-Naphthol do not give characteristic coloured complexes with ferric chloride.": "photo:clear solution",
+"Phenols condense with phthalic anhydride in concentrated H₂SO₄ to form phthalein dyes.": "skeletal",
+"Phenol forms phenolphthalein with phthalic anhydride, which turns dark pink in NaOH.": "photo:pink solution",
+"In phthalein tests, o-Cresol yields a red colour and m-Cresol yields a bluish-purple colour.": "photo:dye test",
+"In the phthalein dye test, p-Cresol results in no colour formation.": "photo:test tube",
+"Catechol yields blue (slow); Resorcinol yields green fluorescent fluorescein in the phthalein test.": "photo:fluorescence",
+"2,4,6-trinitrophenol and 2,4-dinitrophenol are strong acids and dissolve in sodium hydrogencarbonate solution.": "photo:dissolving solid",
+"Phenol is toxic and corrosive; it must be handled with care in the lab.": "photo:hazard label",
+"Carbonyl addition reactions are catalysed by either an acid or a base.": "concept",
+"Carbonyl addition reactions do not occur effectively under strongly acidic or basic conditions.": "graph",
+"Maintaining optimum pH is essential for successful carbonyl addition-elimination reactions.": "graph",
+"Benedict’s reagent contains cupric ions complexed with citrate ions in an alkaline solution.": "photo:blue reagent",
+"Sodium is preferred over potassium for fusion because its reaction is more easily controlled.": "photo:sodium metal",
+"Lassaigne’s test requires approximately 100 mg of organic compound and 30 mL of distilled water.": "photo:lab equipment",
+"Sodium metal is highly reactive and must be stored under kerosene oil.": "photo:sodium jar",
+"The formula for purple sodium thionitroprusside is Na₄[Fe(CN)₅NOS].": "concept",
+"Boil sodium extract with conc. HNO₃ to remove N or S before testing for halogens.": "photo:boiling flask",
+"Chlorine is confirmed by a white AgCl precipitate that dissolves in ammonium hydroxide.": "photo:white AgCl",
+"Bromine is confirmed by a yellow AgBr precipitate partially soluble in ammonium hydroxide.": "photo:yellow AgBr",
+"Acidify the halide solution with 2M nitric acid after NH₄OH dissolution to avoid explosion.": "photo:acidification",
+"The reaction between silver ions and bromide ions forms silver bromide: Ag⁺ + Br⁻ → AgBr.": "concept",
+"Silver bromide (AgBr) is identified as a characteristic yellow precipitate.": "photo:yellow precipitate",
+"The formation of a yellow precipitate of AgBr confirms bromine in the compound.": "concept",
+"The reaction between silver ions and iodide ions forms silver iodide: Ag⁺ + I⁻ → AgI.": "concept",
+"Silver iodide (AgI) is identified as a characteristic dark yellow precipitate.": "photo:dark yellow precipitate",
+"The dark yellow AgI precipitate is completely insoluble in ammonium hydroxide solution.": "photo:insoluble solid",
+"The formation of an insoluble dark yellow AgI precipitate confirms iodine in the compound.": "scheme",
+"When N and S coexist, acidify 1 mL of sodium extract with concentrated nitric acid.": "photo:adding HNO3",
+"Boil the acidified sodium extract containing N and S for 1-2 minutes.": "photo:heating extract",
+"Sodium extract must be boiled for precisely 1-2 minutes after acidification for these tests.": "concept",
+"Add CCl₄ or CS₂ followed by excess chlorine water for the halogen layer test.": "photo:separating funnel",
+"Vigorous shaking is required after adding chlorine water to extract halogens into the organic layer.": "photo:shaking tube",
+"Bromine layer test reaction: 2Br⁻ + Cl₂ → 2Cl⁻ + Br₂.": "concept",
+"Iodine layer test reaction: 2I⁻ + Cl₂ → 2Cl⁻ + I₂.": "concept"
+}
+}

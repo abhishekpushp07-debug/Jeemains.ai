@@ -4370,11 +4370,10 @@
    "caption": "Strong Acid-Base Titration Curve"
   },
   "wc-chem12-prtpc-v3-041": {
-   "family": "flow",
-   "steps": [
-    "KMnO₄ Self-Indicator: Internal Color Change",
-    "KMnO₄ is a unique reagent"
-   ]
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 18.2
   },
   "wc-chem12-prtpc-v3-042": {
    "family": "cycle",
@@ -4392,10 +4391,22 @@
    "caption": "Oxalic acid: Needs heating for redox reaction"
   },
   "wc-chem12-prtpc-v3-044": {
-   "family": "flow",
-   "steps": [
-    "Autocatalysis: Reaction Speedup by Mn²⁺ Ions",
-    "increasing the rate over time"
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 60
+   },
+   "y": {
+    "label": "[Mn2+]",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10/(1+exp(-0.2*(x-30)))",
+     "label": "Sigmoidal rate"
+    }
    ]
   },
   "wc-chem12-prtpc-v3-045": {
@@ -4726,6 +4737,1336 @@
     "[S2O₃²⁻] < [I⁻]",
     "Freshly prepared starch is required"
    ]
+  },
+  "wc-chem12-prtpc-v3-114": {
+   "family": "graph",
+   "x": {
+    "label": "Time (min)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Temp (°C)",
+    "min": 55,
+    "max": 62
+   },
+   "curves": [
+    {
+     "fn": "60-2*x",
+     "label": "No Lid"
+    },
+    {
+     "fn": "60-0.2*x",
+     "label": "With Lid"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-116": {
+   "family": "graph",
+   "x": {
+    "label": "Time (min)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Temp (K)",
+    "min": 20,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "25-0.18*x",
+     "label": "Dissolution"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 25,
+     "label": "t1=25.0"
+    },
+    {
+     "x": 10,
+     "y": 23.2,
+     "label": "t2=23.2"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-117": {
+   "family": "graph",
+   "x": {
+    "label": "Time",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Temp (°C)",
+    "min": 24,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "25+1.6*x",
+     "label": "Exothermic"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 25,
+     "label": "t1=25.0"
+    },
+    {
+     "x": 2,
+     "y": 28.2,
+     "label": "t2=28.2"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-118": {
+   "family": "graph",
+   "x": {
+    "label": "ΔT (K)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "q (J)",
+    "min": 0,
+    "max": 2500
+   },
+   "curves": [
+    {
+     "fn": "(50+(100+5)*4.184)*x",
+     "label": "q = (W + mc)ΔT"
+    }
+   ],
+   "points": [
+    {
+     "x": 3,
+     "y": 1467.96,
+     "label": "q_tot"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-122": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "T (°C)",
+    "min": 24,
+    "max": 28
+   },
+   "curves": [
+    {
+     "fn": "25+1.5*(1-exp(-0.1*x))",
+     "label": "Dissolution"
+    }
+   ],
+   "points": [
+    {
+     "x": 80,
+     "y": 26.5,
+     "label": "T_max"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-145": {
+   "family": "graph",
+   "x": {
+    "label": "n (mol)",
+    "min": 0,
+    "max": 0.02
+   },
+   "y": {
+    "label": "q (J)",
+    "min": 0,
+    "max": 1000
+   },
+   "curves": [
+    {
+     "fn": "76280*x",
+     "label": "q = nΔH"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.0125,
+     "y": 953.5,
+     "label": "2g CuSO4"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-152": {
+   "family": "graph",
+   "x": {
+    "label": "CO2 passed",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Turbidity",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "4*x*(1-x/2)",
+     "from": 0,
+     "to": 2,
+     "label": "CaCO3 formation"
+    },
+    {
+     "fn": "0",
+     "from": 2,
+     "to": 5,
+     "label": "Ca(HCO3)2 (clear)"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-169": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 16.0
+  },
+  "wc-chem12-prtpc-v3-170": {
+   "family": "graph",
+   "x": {
+    "label": "e- (mol)",
+    "min": 0,
+    "max": 0.1
+   },
+   "y": {
+    "label": "MnO4- (mol)",
+    "min": 0,
+    "max": 0.02
+   },
+   "curves": [
+    {
+     "fn": "0.2*x",
+     "label": "ratio 1:5"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-177": {
+   "family": "graph",
+   "x": {
+    "label": "HCl (mol)",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "KMnO4 consumed (mol)",
+    "min": 0,
+    "max": 3
+   },
+   "curves": [
+    {
+     "fn": "x/8",
+     "label": "Side Reaction"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-185": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 18.5
+  },
+  "wc-chem12-prtpc-v3-188": {
+   "family": "graph",
+   "x": {
+    "label": "Trial No.",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Volume (mL)",
+    "min": 11,
+    "max": 13
+   },
+   "points": [
+    {
+     "x": 1,
+     "y": 12.4,
+     "label": "Rough"
+    },
+    {
+     "x": 2,
+     "y": 12.1,
+     "label": "C"
+    },
+    {
+     "x": 3,
+     "y": 12.1,
+     "label": "C"
+    },
+    {
+     "x": 4,
+     "y": 12.1,
+     "label": "C"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-189": {
+   "family": "graph",
+   "x": {
+    "label": "Trial No.",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Volume (mL)",
+    "min": 14,
+    "max": 16
+   },
+   "points": [
+    {
+     "x": 1,
+     "y": 15.5,
+     "label": "1"
+    },
+    {
+     "x": 2,
+     "y": 15.2,
+     "label": "2"
+    },
+    {
+     "x": 3,
+     "y": 15.1,
+     "label": "3"
+    },
+    {
+     "x": 4,
+     "y": 15.1,
+     "label": "4"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-191": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 18.5,
+   "final": 36.9
+  },
+  "wc-chem12-prtpc-v3-193": {
+   "family": "apparatus",
+   "kind": "titration",
+   "initial": 0.0,
+   "final": 10.0,
+   "analyte": "Mohr's Salt",
+   "titrant": "KMnO₄",
+   "note": "a₁M₁V₁=a₂M₂V₂"
+  },
+  "wc-chem12-prtpc-v3-199": {
+   "family": "scheme",
+   "reactants": [
+    "CC(=O)Nc1ccccc1"
+   ],
+   "products": [
+    "CC(=O)Nc1ccc([N+](=O)[O-])cc1"
+   ],
+   "conditions": "conc. H2SO4, conc. HNO3",
+   "arrows": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  "wc-chem12-prtpc-v3-230": {
+   "family": "scheme",
+   "reactants": [
+    "c1ccc(N=NNc2ccccc2)cc1"
+   ],
+   "products": [
+    "Nc1ccc(N=Nc2ccccc2)cc1"
+   ],
+   "conditions": "40-45°C / 1.5 g PhNH3Cl"
+  },
+  "wc-chem12-prtpc-v3-233": {
+   "family": "skeletal",
+   "smiles": "Nc1ccc(N=Nc2ccccc2)cc1",
+   "name": "Aniline Yellow (p-aminoazobenzene)"
+  },
+  "wc-chem12-prtpc-v3-235": {
+   "family": "scheme",
+   "reactants": [
+    "Nc1ccccc1",
+    "Cl"
+   ],
+   "products": [
+    "[NH3+]c1ccccc1.[Cl-]"
+   ],
+   "conditions": "4 mL 1.0 M HCl"
+  },
+  "wc-chem12-prtpc-v3-242": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 20.0,
+   "note": "KMnO4 vs Mohr Salt"
+  },
+  "wc-chem12-prtpc-v3-244": {
+   "family": "scheme",
+   "reactants": [
+    "c1ccc(cc1)N=NNc2ccccc2"
+   ],
+   "products": [
+    "Nc1ccc(cc1)N=Nc2ccccc2"
+   ],
+   "conditions": "Aniline HCl, 45°C, 30 min stand"
+  },
+  "wc-chem12-prtpc-v3-265": {
+   "family": "scheme",
+   "reactants": [
+    "Cc1ccccc1"
+   ],
+   "products": [
+    "Cc1ccccc1"
+   ],
+   "conditions": "Alkaline KMnO4 (No Reaction)",
+   "arrows": []
+  },
+  "wc-chem12-prtpc-v3-301": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0,
+   "final": 22.0
+  },
+  "wc-chem12-prtpc-v3-097": {
+   "family": "graph",
+   "x": {
+    "label": "Work (J)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "ΔT (°C)",
+    "min": 0,
+    "max": 0.2
+   },
+   "curves": [
+    {
+     "fn": "x/(200*4.18)",
+     "label": "frictional rise"
+    }
+   ],
+   "points": [
+    {
+     "x": 83.6,
+     "y": 0.1,
+     "label": "83.6 J"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-099": {
+   "family": "graph",
+   "x": {
+    "label": "ΔT (K)",
+    "min": 0,
+    "max": 6
+   },
+   "y": {
+    "label": "q (J)",
+    "min": 0,
+    "max": 2500
+   },
+   "curves": [
+    {
+     "fn": "100*4.184*x",
+     "label": "q = mCpΔT"
+    }
+   ],
+   "points": [
+    {
+     "x": 5,
+     "y": 2092,
+     "label": "2092 J"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-113": {
+   "family": "graph",
+   "x": {
+    "label": "ΔT (K)",
+    "min": 0,
+    "max": 0.2
+   },
+   "y": {
+    "label": "Q (J)",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "518.4*x",
+     "label": "Q = (mC + W)ΔT"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.15,
+     "y": 77.76,
+     "label": "2.0g CuSO4"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-123": {
+   "family": "graph",
+   "x": {
+    "label": "Stirring Work (J)",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "ΔT_obs (K)",
+    "min": 1.15,
+    "max": 1.25
+   },
+   "curves": [
+    {
+     "fn": "1.2 + x/(50 + 102*4.18)",
+     "label": "ΔT_obs = ΔT_rxn + ΔT_friction"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 1.2,
+     "label": "Gentle"
+    },
+    {
+     "x": 10,
+     "y": 1.221,
+     "label": "Rapid"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-124": {
+   "family": "graph",
+   "x": {
+    "label": "time (s)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Mass (g)",
+    "min": 2.4,
+    "max": 2.6
+   },
+   "curves": [
+    {
+     "fn": "2.495 + 0.005*x",
+     "label": "Measured Mass (m_total)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 2.495,
+     "label": "Initial Mass"
+    },
+    {
+     "x": 10,
+     "y": 2.545,
+     "label": "Final (absorbed 0.05g)"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-140": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 100
+   },
+   "y": {
+    "label": "T (°C)",
+    "min": 20,
+    "max": 35
+   },
+   "curves": [
+    {
+     "fn": "25+6.5*(x/100)",
+     "label": "Mixing T rise"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 25,
+     "label": "t₁"
+    },
+    {
+     "x": 100,
+     "y": 31.5,
+     "label": "t₂"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-142": {
+   "family": "graph",
+   "x": {
+    "label": "n (mol)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "q (kJ)",
+    "min": 0,
+    "max": 60
+   },
+   "curves": [
+    {
+     "fn": "57.3*x",
+     "label": "q = ΔH × n"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.1,
+     "y": 5.73,
+     "label": "0.1 mol expt"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-143": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "T (°C)",
+    "min": 20,
+    "max": 65
+   },
+   "curves": [
+    {
+     "fn": "25+15*(x/20)",
+     "label": "Cold water heating"
+    },
+    {
+     "fn": "60-20*(x/20)",
+     "label": "Hot water cooling"
+    }
+   ],
+   "points": [
+    {
+     "x": 20,
+     "y": 40,
+     "label": "t_m"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-151": {
+   "family": "graph",
+   "x": {
+    "label": "t (min)",
+    "min": 0,
+    "max": 12
+   },
+   "y": {
+    "label": "T (°C)",
+    "min": 20,
+    "max": 110
+   },
+   "curves": [
+    {
+     "fn": "100",
+     "from": 0,
+     "to": 10,
+     "label": "Steady Boil"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 100,
+     "label": "Start"
+    },
+    {
+     "x": 10,
+     "y": 100,
+     "label": "Filter"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-182": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 25.0,
+   "note": "Stoichiometry of KMnO₄ and Mohr's Salt",
+   "seed": 64
+  },
+  "wc-chem12-prtpc-v3-186": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 19.8
+  },
+  "wc-chem12-prtpc-v3-187": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 10.0,
+   "note": "Titration Procedure: Mohr's Salt vs KMnO₄",
+   "seed": 44
+  },
+  "wc-chem12-prtpc-v3-192": {
+   "family": "graph",
+   "x": {
+    "label": "V₂ (mL)",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "M₂ (M)",
+    "min": 0,
+    "max": 0.02
+   },
+   "curves": [
+    {
+     "fn": "0.5/(5*x)",
+     "label": "M₂ = 0.5/(5V₂)"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-201": {
+   "family": "graph",
+   "x": {
+    "label": "Reagent",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "mmol",
+    "min": 0,
+    "max": 30
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 14.8,
+     "label": "Acetanilide"
+    },
+    {
+     "x": 2,
+     "y": 23.6,
+     "label": "HNO₃ (1.6 eq)"
+    }
+   ]
+  },
+  "wc-chem12-prtpc-v3-228": {
+   "family": "scheme",
+   "reactants": [
+    "Nc1ccccc1",
+    "CC(=O)O"
+   ],
+   "products": [
+    "[NH3+]c1ccccc1.CC(=O)[O-]"
+   ],
+   "conditions": "Aniline Acetate Formation"
+  },
+  "wc-chem12-prtpc-v3-229": {
+   "family": "scheme",
+   "reactants": [
+    "c1ccc(N=NNc2ccccc2)cc1"
+   ],
+   "products": [
+    "Nc1ccc(N=Nc2ccccc2)cc1"
+   ],
+   "conditions": "H+, 40-45°C"
+  },
+  "wc-chem12-prtpc-v3-234": {
+   "family": "skeletal",
+   "smiles": "Nc1ccc(N=Nc2ccccc2)cc1",
+   "name": "p-aminoazobenzene (Aniline Yellow)"
+  },
+  "wc-chem12-prtpc-v3-243": {
+   "family": "apparatus",
+   "kind": "burette",
+   "initial": 0.0,
+   "final": 10.0,
+   "note": "10 mL 0.01 M KMnO4 vs 10 mL 0.05 M Mohr's salt"
+  },
+  "wc-chem12-prtpc-v3-268": {
+   "family": "scheme",
+   "reactants": [
+    "Cl[O-]",
+    "[I-]"
+   ],
+   "products": [
+    "I[O-]",
+    "[Cl-]"
+   ],
+   "conditions": "Alkaline pH",
+   "arrows": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ]
   }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-chem12-prtpc-v3-041",
+   "wc-chem12-prtpc-v3-114",
+   "wc-chem12-prtpc-v3-116",
+   "wc-chem12-prtpc-v3-117",
+   "wc-chem12-prtpc-v3-118",
+   "wc-chem12-prtpc-v3-122",
+   "wc-chem12-prtpc-v3-145",
+   "wc-chem12-prtpc-v3-152",
+   "wc-chem12-prtpc-v3-169",
+   "wc-chem12-prtpc-v3-170",
+   "wc-chem12-prtpc-v3-177",
+   "wc-chem12-prtpc-v3-185",
+   "wc-chem12-prtpc-v3-188",
+   "wc-chem12-prtpc-v3-189",
+   "wc-chem12-prtpc-v3-191",
+   "wc-chem12-prtpc-v3-193",
+   "wc-chem12-prtpc-v3-199",
+   "wc-chem12-prtpc-v3-230",
+   "wc-chem12-prtpc-v3-233",
+   "wc-chem12-prtpc-v3-235",
+   "wc-chem12-prtpc-v3-242",
+   "wc-chem12-prtpc-v3-244",
+   "wc-chem12-prtpc-v3-265",
+   "wc-chem12-prtpc-v3-301",
+   "wc-chem12-prtpc-v3-044",
+   "wc-chem12-prtpc-v3-097",
+   "wc-chem12-prtpc-v3-099",
+   "wc-chem12-prtpc-v3-113",
+   "wc-chem12-prtpc-v3-123",
+   "wc-chem12-prtpc-v3-124",
+   "wc-chem12-prtpc-v3-140",
+   "wc-chem12-prtpc-v3-142",
+   "wc-chem12-prtpc-v3-143",
+   "wc-chem12-prtpc-v3-151",
+   "wc-chem12-prtpc-v3-182",
+   "wc-chem12-prtpc-v3-186",
+   "wc-chem12-prtpc-v3-187",
+   "wc-chem12-prtpc-v3-192",
+   "wc-chem12-prtpc-v3-201",
+   "wc-chem12-prtpc-v3-228",
+   "wc-chem12-prtpc-v3-229",
+   "wc-chem12-prtpc-v3-234",
+   "wc-chem12-prtpc-v3-243",
+   "wc-chem12-prtpc-v3-268"
+  ],
+  "unresolved": {
+   "wc-chem12-prtpc-v3-001": [
+    "figure shows 700 ('700-800°C') - not in the card's text",
+    "figure shows 800 ('700-800°C') - not in the card's text"
+   ],
+   "wc-chem12-prtpc-v3-003": [
+    "judge: Incorrect chemical reaction representation and overlapping labels on Na and H2O."
+   ],
+   "wc-chem12-prtpc-v3-004": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-006": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-007": [
+    "judge: Labels overlap and collide with reaction arrow and chemical structures."
+   ],
+   "wc-chem12-prtpc-v3-014": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-028": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-039": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-042": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-049": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-050": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-053": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-058": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-059": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-060": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-061": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-062": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-063": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-064": [
+    "text family again"
+   ],
+   "wc-chem12-prtpc-v3-067": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-068": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-071": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-072": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-073": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-074": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-075": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-076": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-081": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-082": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-083": [
+    "judge: The diagram incorrectly labels 'Start (t=100s)' instead of t=0 at the half-transfer point."
+   ],
+   "wc-chem12-prtpc-v3-084": [
+    "judge: The diagram shows a titration burette instead of mixing flasks A and B as described."
+   ],
+   "wc-chem12-prtpc-v3-085": [
+    "curve '0.0033*x' uses 0.0033 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-086": [
+    "judge: Diagram shows electrolysis/electrochemistry, which mismatches the true solutions and NaCl dissolution card content."
+   ],
+   "wc-chem12-prtpc-v3-088": [
+    "judge: The diagram lacks numerical values for the colloidal size range (1 nm to 1000 nm)."
+   ],
+   "wc-chem12-prtpc-v3-089": [
+    "figure: apparatus: final = 12.3 is not the card's number"
+   ],
+   "wc-chem12-prtpc-v3-090": [
+    "judge: Diagram shows a burette and titration, but card is about starch and As2O3 sols."
+   ],
+   "wc-chem12-prtpc-v3-091": [
+    "judge: Diagram shows a burette/titration setup, completely unrelated to preparation of egg albumin sol."
+   ],
+   "wc-chem12-prtpc-v3-092": [
+    "curve 'min(100, 25 + 15*x)' uses 25 - not in the card's text (plot the card's own equation)",
+    "curve 'min(100, 25 + 15*x)' uses 15 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-093": [
+    "judge: Diagram shows electrolysis instead of lab safety and no-consumption rules for colloidal sol preparation."
+   ],
+   "wc-chem12-prtpc-v3-095": [
+    "figure: titration: Va = 25 is not the card's number"
+   ],
+   "wc-chem12-prtpc-v3-096": [
+    "bad curve 'x < 2 ? 25 : 31.8 - 6.8*exp(-(x-2))': bad function: x < 2 ? 25 : 31.8 - 6.8*exp(-(x-2))",
+    "curve 'x < 2 ? 25 : 31.8 - 6.8*exp(-(x-2))' cannot be evaluated"
+   ],
+   "wc-chem12-prtpc-v3-098": [
+    "bad curve '-0.5*log10(exp(-50000/(8.314*(x+273.15))) * 1.5e5)': unknown name log10",
+    "curve '-0.5*log10(exp(-50000/(8.314*(x+273.15))) * 1.5e5)' cannot be evaluated"
+   ],
+   "wc-chem12-prtpc-v3-100": [
+    "judge: Diagram shows blocks labeled Acid and Gold Plate, unrelated to the calorimeter thermochemistry card."
+   ],
+   "wc-chem12-prtpc-v3-101": [
+    "bad curve 'x<5?25:36': bad function: x<5?25:36",
+    "bad curve 'x<5?50:36': bad function: x<5?50:36"
+   ],
+   "wc-chem12-prtpc-v3-102": [
+    "judge: Graph does not correctly represent the calorimeter heat capacity calculation set-up."
+   ],
+   "wc-chem12-prtpc-v3-103": [
+    "figure shows 2092 ('2092 J') - not in the card's text"
+   ],
+   "wc-chem12-prtpc-v3-105": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-106": [
+    "curve '(100*4.18+114)*(x-298)' uses 298 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-107": [
+    "point (0.1, 0.00833) is not on its curve",
+    "point (0.2, 0.01667) is not on its curve"
+   ],
+   "wc-chem12-prtpc-v3-108": [
+    "curve '25 + 0.67*x' uses 0.67 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-112": [
+    "curve '418.4*x' uses 418.4 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-115": [
+    "curve '28 - 3*exp(-0.05*x)' uses 28 - not in the card's text (plot the card's own equation)",
+    "curve '28 - 3*exp(-0.05*x)' uses 3 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-119": [
+    "curve '(0.05/ (x-25.2))*100' uses 100 - not in the card's text (plot the card's own equation)",
+    "curve '(0.5 / (x-25.2))*100' uses 100 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-120": [
+    "point (60, 39) is not on its curve",
+    "curve '25 + 30*exp(-0.02*x)' uses 30 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-121": [
+    "curve '4.184 - 0.001*x**2' uses 0.001 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-126": [
+    "judge: The image is incomplete, clipped, and fails to show the required chemical analysis example."
+   ],
+   "wc-chem12-prtpc-v3-128": [
+    "curve '0.02*x' uses 0.02 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-129": [
+    "judge: The diagram is completely blank except for a title and a random arrow."
+   ],
+   "wc-chem12-prtpc-v3-130": [
+    "judge: The diagram is incomplete, showing only a partial title and a stray arrow."
+   ],
+   "wc-chem12-prtpc-v3-131": [
+    "judge: The diagram is incomplete, clipped, and shows only a stray title and arrow."
+   ],
+   "wc-chem12-prtpc-v3-132": [
+    "judge: The diagram is largely blank and fails to show the sodium carbonate extract procedure."
+   ],
+   "wc-chem12-prtpc-v3-133": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-135": [
+    "judge: The diagram is incomplete, missing the glassware setup and flasks completely."
+   ],
+   "wc-chem12-prtpc-v3-136": [
+    "judge: Diagram is nearly blank, showing only a title and a random stray arrow."
+   ],
+   "wc-chem12-prtpc-v3-137": [
+    "judge: The diagram is incomplete, showing only a stray arrow and text without the required lab setup."
+   ],
+   "wc-chem12-prtpc-v3-138": [
+    "label too long: Dropwise 10 mL FeCl₃…"
+   ],
+   "wc-chem12-prtpc-v3-141": [
+    "curve '25.2+6.6*(x/10)' uses 10 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-146": [
+    "judge: Diagram shows a titration burette instead of carbonate test apparatus with test tubes and delivery tube."
+   ],
+   "wc-chem12-prtpc-v3-147": [
+    "judge: The diagram only shows text and a stray arrow, lacking any actual test tube or chemical setup."
+   ],
+   "wc-chem12-prtpc-v3-148": [
+    "figure shows 3 ('1 g Salt + 3 g Na₂CO₃') - not in the card's text",
+    "figure shows 15 ('15 mL H₂O, Boil 10 min') - not in the card's text"
+   ],
+   "wc-chem12-prtpc-v3-149": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-150": [
+    "judge: Diagram shows a titration burette instead of carbonate gas evolution and lime water test."
+   ],
+   "wc-chem12-prtpc-v3-154": [
+    "judge: Diagram shows a titration burette, which is irrelevant to dissolving barium sulphite in HCl."
+   ],
+   "wc-chem12-prtpc-v3-155": [
+    "figure: molecule: the structure drawn is not ferric acetate (InChIKey IGOYAZZYBLDFSG vs PVFSDGKDKFSOTB)"
+   ],
+   "wc-chem12-prtpc-v3-156": [
+    "judge: Diagram shows a burette titration setup, completely unrelated to preparation of neutral FeCl3."
+   ],
+   "wc-chem12-prtpc-v3-157": [
+    "judge: Diagram shows a burette titration setup, completely unrelated to calcium bicarbonate solubility card."
+   ],
+   "wc-chem12-prtpc-v3-158": [
+    "judge: Diagram shows a burette titration, not the SO2 gas test with acidified K2Cr2O7 paper."
+   ],
+   "wc-chem12-prtpc-v3-159": [
+    "judge: Diagram shows a generic titration burette instead of the specific BaSO3 test and 2 mL KMnO4."
+   ],
+   "wc-chem12-prtpc-v3-161": [
+    "judge: Diagram shows a burette/titration setup instead of the lead acetate test for sulphide ions."
+   ],
+   "wc-chem12-prtpc-v3-163": [
+    "label (334.673828125, 277.94, 413.326171875, 294.06) overlaps label (365.1328125, 282.7, 460.0, 301.3)"
+   ],
+   "wc-chem12-prtpc-v3-165": [
+    "judge: The diagram shows a burette with random numbers instead of the conical flask containing the titrand."
+   ],
+   "wc-chem12-prtpc-v3-167": [
+    "judge: The text label 'quivalence 25 mL, pH 7.0' is clipped and misspelled."
+   ],
+   "wc-chem12-prtpc-v3-168": [
+    "point (10, 1.1) is not on its curve",
+    "curve '0.77 + 0.059 * log((x/10.0001)/(1-x/10.0001))' uses 0.77 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-171": [
+    "unknown family 'steps'"
+   ],
+   "wc-chem12-prtpc-v3-174": [
+    "unknown family 'steps'"
+   ],
+   "wc-chem12-prtpc-v3-175": [
+    "curve '8*x' uses 8 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-176": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-178": [
+    "figure shows 3 ('C in Oxalate (+3)') - not in the card's text"
+   ],
+   "wc-chem12-prtpc-v3-180": [
+    "figure shows 5 ('n=1 (Fe), n=5 (Mn)') - not in the card's text"
+   ],
+   "wc-chem12-prtpc-v3-181": [
+    "no spec"
+   ],
+   "wc-chem12-prtpc-v3-190": [
+    "judge: Pipette measures fixed aliquot, but diagram incorrectly shows a burette with initial/final readings."
+   ],
+   "wc-chem12-prtpc-v3-194": [
+    "judge: Diagram shows a burette titration instead of acetanilide synthesis apparatus (RBF and beaker)."
+   ],
+   "wc-chem12-prtpc-v3-197": [
+    "judge: Diagram shows a burette titration instead of precipitation of acetanilide in ice-cold water."
+   ],
+   "wc-chem12-prtpc-v3-198": [
+    "judge: Graph only shows one bar, lacking comparison with impure aniline yield."
+   ],
+   "wc-chem12-prtpc-v3-200": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-202": [
+    "judge: Diagram shows a titration burette, completely unrelated to nitration work-up and quenching."
+   ],
+   "wc-chem12-prtpc-v3-203": [
+    "judge: Diagram shows a titration burette instead of the pale yellow crude product precipitation card content."
+   ],
+   "wc-chem12-prtpc-v3-204": [
+    "judge: Diagram incorrectly shows a burette titration instead of recrystallisation of p-nitroacetanilide."
+   ],
+   "wc-chem12-prtpc-v3-206": [
+    "judge: Diagram shows a burette titration setup which does not match Flask C reaction mixture composition."
+   ],
+   "wc-chem12-prtpc-v3-207": [
+    "unknown family 'steps'"
+   ],
+   "wc-chem12-prtpc-v3-214": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-217": [
+    "judge: Diagram shows a burette titration, completely unrelated to recrystallisation of acetanilide."
+   ],
+   "wc-chem12-prtpc-v3-218": [
+    "figure shows 115 ('Anhydrous Pyridine (b.p. 115°C') - not in the card's text"
+   ],
+   "wc-chem12-prtpc-v3-219": [
+    "unknown family 'steps'"
+   ],
+   "wc-chem12-prtpc-v3-220": [
+    "judge: Diagram shows p-nitroacetanilide instead of acetanilide synthesis setup."
+   ],
+   "wc-chem12-prtpc-v3-221": [
+    "judge: Incorrectly uses a titration burette diagram for controlled reagent addition in organic synthesis."
+   ],
+   "wc-chem12-prtpc-v3-222": [
+    "label (281, 207, 469, 226) touches a line"
+   ],
+   "wc-chem12-prtpc-v3-223": [
+    "judge: Diagram shows an electrolysis cell instead of acetanilide toxicity and methaemoglobin formation."
+   ],
+   "wc-chem12-prtpc-v3-225": [
+    "label (347.67281249999996, 277.94, 425.40718749999996, 294.06) overlaps label (394.2265625, 282.7, 460.0, 301.3)"
+   ],
+   "wc-chem12-prtpc-v3-227": [
+    "judge: Diagram shows a burette and titre instead of the water bath temperature control setup."
+   ],
+   "wc-chem12-prtpc-v3-231": [
+    "judge: Diagram shows a titration burette instead of the aniline yellow temperature control setup."
+   ],
+   "wc-chem12-prtpc-v3-232": [
+    "judge: Diagram shows a titration burette, unrelated to washing crude p-aminoazobenzene with cold water."
+   ],
+   "wc-chem12-prtpc-v3-236": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-237": [
+    "judge: The text label overlaps the reaction arrow, making it hard to read."
+   ],
+   "wc-chem12-prtpc-v3-241": [
+    "figure: titration: Ca = 0.05 is not the card's number"
+   ],
+   "wc-chem12-prtpc-v3-246": [
+    "judge: Diagram shows a burette titration instead of filter paper folds drying method."
+   ],
+   "wc-chem12-prtpc-v3-247": [
+    "judge: Diagram shows a burette titration setup, completely unrelated to recrystallization of aniline yellow."
+   ],
+   "wc-chem12-prtpc-v3-248": [
+    "judge: Diagram incorrectly shows a generic titration burette instead of azo coupling slow addition details."
+   ],
+   "wc-chem12-prtpc-v3-253": [
+    "judge: The diagram displays chaotic and overlapping text, incorrect chemical formatting, and messy layout."
+   ],
+   "wc-chem12-prtpc-v3-256": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-258": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-260": [
+    "judge: Diagram shows a burette titration setup, completely unrelated to sample preparation in CCl4."
+   ],
+   "wc-chem12-prtpc-v3-262": [
+    "judge: Diagram shows a burette titration, incorrect for Baeyer's test requirements of 25 mg in 2 mL."
+   ],
+   "wc-chem12-prtpc-v3-266": [
+    "judge: Diagram shows a burette titration reading, completely unrelated to bromine and Baeyer's unsaturation tests."
+   ],
+   "wc-chem12-prtpc-v3-267": [
+    "curve 'exp(0.04*(x-25))' uses 0.04 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-chem12-prtpc-v3-273": [
+    "judge: The card describes a dropwise iodoform test, but the diagram shows a titration burette."
+   ],
+   "wc-chem12-prtpc-v3-274": [
+    "judge: Diagram shows a burette titration instead of iodoform heating conditions."
+   ],
+   "wc-chem12-prtpc-v3-277": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-279": [
+    "figure: molecule: the SMILES drawn is C6H5O-, but sodium phenoxide is C6H6NaO"
+   ],
+   "wc-chem12-prtpc-v3-280": [
+    "judge: Incorrect titration burette diagram shown for a qualitative test about no CO2 gas evolution."
+   ],
+   "wc-chem12-prtpc-v3-281": [
+    "judge: The card describes a qualitative test (colour change), not a titration burette measurement."
+   ],
+   "wc-chem12-prtpc-v3-282": [
+    "judge: Incorrect coordination complex structure, shows six separate phenoxide groups disconnectedly instead of coordinating to "
+   ],
+   "wc-chem12-prtpc-v3-283": [
+    "judge: Diagram shows a titration burette, completely unrelated to the ferric chloride test card."
+   ],
+   "wc-chem12-prtpc-v3-284": [
+    "judge: Diagram shows a titration burette, which is irrelevant to the catechol ferric chloride test."
+   ],
+   "wc-chem12-prtpc-v3-285": [
+    "judge: Diagram incorrectly shows a titration burette with a titre value instead of the FeCl3 test."
+   ],
+   "wc-chem12-prtpc-v3-288": [
+    "judge: Diagram shows a burette titration instead of phthalein dye test colors."
+   ],
+   "wc-chem12-prtpc-v3-289": [
+    "judge: Diagram shows a burette titration, completely unrelated to nitro-substituted phenols acidity or NaHCO3 reaction."
+   ],
+   "wc-chem12-prtpc-v3-291": [
+    "judge: Diagram shows a burette titration setup, completely unrelated to Benedict's reagent composition."
+   ],
+   "wc-chem12-prtpc-v3-292": [
+    "duplicate figure"
+   ],
+   "wc-chem12-prtpc-v3-293": [
+    "judge: Diagram shows a burette titration, completely unrelated to silver bromide precipitation."
+   ],
+   "wc-chem12-prtpc-v3-294": [
+    "judge: Diagram shows a burette titration setup, completely unrelated to AgBr precipitation test."
+   ],
+   "wc-chem12-prtpc-v3-295": [
+    "judge: Diagram shows a titration burette, which is irrelevant to qualitative analysis of AgI precipitation."
+   ],
+   "wc-chem12-prtpc-v3-296": [
+    "judge: The diagram incorrectly shows a burette titration setup instead of the insolubility test for AgI."
+   ],
+   "wc-chem12-prtpc-v3-297": [
+    "judge: Diagram shows a burette titration instead of sodium extract acidification."
+   ],
+   "wc-chem12-prtpc-v3-298": [
+    "judge: Diagram shows a burette titration setup, completely unrelated to boiling sodium extract for HCN/H2S."
+   ],
+   "wc-chem12-prtpc-v3-299": [
+    "judge: Diagram incorrectly shows a burette titration instead of boiling duration for halogen test."
+   ],
+   "wc-chem12-prtpc-v3-300": [
+    "judge: Diagram incorrectly shows a burette titration setup instead of halogen layer test layers."
+   ],
+   "wc-chem12-prtpc-v3-304": [
+    "judge: Diagram shows a burette titration, irrelevant to the phthalein dye test for p-cresol."
+   ],
+   "wc-chem12-prtpc-v3-305": [
+    "judge: Diagram incorrectly shows a burette titration setup instead of the catechol phthalein dye test."
+   ],
+   "wc-chem12-prtpc-v3-306": [
+    "judge: Incorrect formula printed at the bottom (says C6H6O instead of C6H5OH)."
+   ],
+   "wc-chem12-prtpc-v3-308": [
+    "judge: Diagram shows electrolysis instead of sodium metal submerged in kerosene oil."
+   ],
+   "wc-chem12-prtpc-v3-309": [
+    "figure shows 7 ('pH < 7 (HNO3)') - not in the card's text"
+   ],
+   "wc-chem12-prtpc-v3-310": [
+    "judge: Diagram shows electrolysis cell instead of forceps holding sodium cube."
+   ],
+   "wc-chem12-prtpc-v3-311": [
+    "judge: Diagram shows electrolysis instead of test tube halogen testing and distilled water rinsing."
+   ],
+   "wc-chem12-prtpc-v3-312": [
+    "judge: Diagram shows electrolysis cell instead of sodium metal ignition tube dryness setup."
+   ],
+   "wc-chem12-prtpc-v3-313": [
+    "judge: Diagram shows electrolysis instead of the halogen layer test displacement reaction."
+   ]
+  },
+  "stopped": null
  }
 }

@@ -1,239 +1,1072 @@
 {
  "plan": {
-  "t10_2": [
-   "Human perception of hotness is relative, unreliable, and insufficient for scientific temperature measurement.",
-   "Heat is energy in transit between systems or surroundings solely due to a temperature difference.",
-   "Heat transfer spontaneously proceeds from higher to lower temperature until thermal equilibrium is achieved.",
-   "Observable effects of heating an object include temperature rise, thermal expansion, or change of state."
+  "s09": [
+   "Continue temperature readings until water reaches approximately 5 °C above the surrounding temperature.",
+   "Example 10.8: A food pan cools from 94 °C to 86 °C in 2 minutes.",
+   "In Example 10.8, the average temperature of 90 °C is 70 °C above surroundings."
+  ],
+  "s08": [
+   "Wien’s constant $b$ is approximately $2.9 \\times 10^{-3} \\text{ m K}$ for blackbody radiation.",
+   "A tungsten lamp at 3000 K with 0.3 cm² area radiates 60 W power.",
+   "Absolute zero corresponds to the temperature state having the least possible molecular activity.",
+   "Heat conduction rate $H$ is calculated as $H = KA(T_C - T_D)/L$."
+  ],
+  "s07": [
+   "Skating on snow is enabled by water forming under skates, acting as a lubricant.",
+   "A liquid in equilibrium with its vapour maintains uniform pressure and temperature throughout."
+  ],
+  "s06": [
+   "Carbon has a specific heat capacity of $506.5 \\text{ J kg}^{-1} \\text{ K}^{-1}$.",
+   "In Example 10.3, the copper calorimeter used has a mass of 0.14 kg."
+  ],
+  "s05": [
+   "Hydrogen gas ($H_2$) molar heats: $C_p = 28.8 \\text{ J mol}^{-1}\\text{K}^{-1}$, $C_v = 20.4 \\text{ J mol}^{-1}\\text{K}^{-1}$.",
+   "Two phases in equilibrium are distinguished by differences in molar volume or density."
+  ],
+  "s04": [
+   "Universal gas constant $R$ has the value $8.31 \\text{ J mol}^{-1} \\text{ K}^{-1}$.",
+   "Iron has a linear expansion coefficient $\\alpha_l$ of $1.2 \\times 10^{-5} \\text{ K}^{-1}$.",
+   "At room temperature and constant pressure, gas $\\alpha_v$ is approximately $3300 \\times 10^{-6} \\text{ K}^{-1}$.",
+   "A steel rail for thermal stress calculations: length $5 \\text{ m}$, area $40 \\text{ cm}^2$.",
+   "Total area increase $\\Delta A$ is the sum of components $\\Delta A_1$, $\\Delta A_2$, and $\\Delta A_3$.",
+   "Wooden rim diameter at 27 °C is $5.243 \\text{ m}$ in Example 10.2.",
+   "The iron ring must be heated to 218 °C to fit the wooden rim."
+  ],
+  "s03": [
+   "Jacques Charles was the French scientist who discovered the constant-pressure volume-temperature gas relationship."
+  ],
+  "s02": [
+   "Absolute references for expansion do not exist as all substances change dimensions with temperature."
+  ],
+  "s01": [
+   "Coastal wind directions often reverse after sunset due to changes in heat transfer.",
+   "Objects with higher temperature compared to another are described as hotter.",
+   "Hot and cold are relative subjective terms, similar to descriptors like tall and short.",
+   "The SI unit used to quantify transferred heat energy is the joule (J).",
+   "Temperature is the physical quantity that provides a quantitative measure of hotness.",
+   "Newton’s Law of Cooling equation: $dQ/dt = - k (T_2 - T_1)$."
   ]
  },
  "batches": [
   {
-   "sub": "t10_2",
+   "sub": "s09",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s08",
    "ideas": 4,
    "cards": 4
+  },
+  {
+   "sub": "s07",
+   "ideas": 2,
+   "cards": 1
+  },
+  {
+   "sub": "s06",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s05",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s04",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 5
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "title": "The Joule: SI Unit of Transferred Heat",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Coastal Wind Reversal: Land and Sea Breezes",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "fact",
+     "message": "fact: Section 10.2 is wrong; breezes are an application of convection discussed in Section 10.9.2."
+    }
+   ]
+  },
+  {
+   "title": "Newton’s Law of Cooling: dQ/dt = -k(T₂ - T₁)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "fact",
+     "message": "fact: Section 10.2 is wrong; Newton's Law of Cooling is located in Section 10.10."
+    }
+   ]
+  }
+ ],
  "flags": 0,
  "rewrites": 0,
  "redrafted": 0,
  "field_fixes": 0,
  "lean": true,
  "failed_rules": [
-  "figure: conduction: T1 = 100 is not the card's number",
-  "figure: conduction: L1 = 0.2 is not the card's number"
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "figure shows 212 ('Steam: 212°F') - not in the card's text",
+  "figure shows 32 ('Ice: 32°F') - not in the card's text",
+  "figure: flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 60 chars each, wrapped to fit, no '…'), key quantities / steps only"
  ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
  "verify": {
-  "checked": 4,
-  "agreed": 4,
-  "disputed": 0,
-  "card_wrong": 0,
-  "verifier_wrong": 0,
-  "changed": 0,
-  "dropped": 0,
+  "checked": 26,
+  "agreed": 23,
+  "disputed": 3,
+  "card_wrong": 1,
+  "verifier_wrong": 2,
+  "changed": 1,
+  "dropped": 2,
   "unverified": 0,
-  "items": []
+  "items": [
+   {
+    "title": "Thermal Stress in Rigidly Fixed Rods",
+    "issues": [
+     "numeric: Y exponent '±¹' is erroneous; must be '¹¹' to yield stress 2.4×10⁷ N/m²",
+     "other: force value '9.6⃗10⁴' contains a vector arrow character instead of a multiplier"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Corrupted Y exponent and force multiplier characters; examiner's numeric issues are valid.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Coastal Wind Reversal: Land and Sea Breezes",
+    "issues": [
+     {
+      "i": 3,
+      "field": "other",
+      "reason": "other: land and sea breezes are examples of convection, which belongs to section 10.9 (Heat Transfer), not 10.2."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section reference for convection-driven breezes.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "fact",
+       "message": "fact: Section 10.2 is wrong; breezes are an application of convection discussed in Section 10.9.2."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Newton’s Law of Cooling: dQ/dt = -k(T₂ - T₁)",
+    "issues": [
+     {
+      "field": "other",
+      "issue": "other: NCERT section for Newton's Law of Cooling is 10.9.4, not 10.2."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section reference; should be 10.9.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "fact",
+       "message": "fact: Section 10.2 is wrong; Newton's Law of Cooling is located in Section 10.10."
+      }
+     ]
+    },
+    "dropped": true
+   }
+  ]
  },
  "quality": {
-  "sample": 1,
-  "sample_flagged_cards": 1,
-  "full_check": false,
-  "flags": 2
+  "sample": 4,
+  "sample_flagged_cards": 3,
+  "full_check": true,
+  "flags": 19
  },
- "dupes": [],
+ "dupes": [
+  "Rate of Heat Loss: Newton's Law of Cooling",
+  "Wien's Displacement Law: λₘT = b",
+  "Thermal Conduction: H = KA(T_C - T_D)/L",
+  "Calorimetry: Principle of Mixtures",
+  "Linear Expansion of Solids: Δl = αₑ l ΔT",
+  "Thermal Stress in Rigidly Fixed Rods",
+  "Coefficient of Area Expansion: αₐ = 2αₗ",
+  "Fitting Iron Rings by Thermal Expansion"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
  "vision": [
   {
-   "title": "Thermal perception: Subjective and unreliable",
-   "key": "kit/8c61f093d595de4e.webp",
-   "pass": true,
-   "why": "Clean comparison table correctly contrasts subjective thermal sensation with objective scientific measurement.",
-   "round": 1
-  },
-  {
-   "title": "Heat as energy in transit due to ΔT",
-   "key": "kit/5abe9badc93d859d.webp",
+   "title": "Cooling Curve and Thermal Equilibrium",
+   "key": "kit/c6e6bdd3d5aa3c38.webp",
    "pass": false,
-   "why": "Text cuts off awkwardly and introduces unmentioned concepts like path-dependent.",
+   "why": "Labels overlap and touch the plotted curve, violating clarity rules.",
    "round": 1
   },
   {
-   "title": "Spontaneous flow and thermal equilibrium",
-   "key": "kit/c0d0d3701cfc1f2f.webp",
-   "pass": false,
-   "why": "The diagram shows a cyclic process, which is incorrect for a one-way heat flow leading to equilibrium.",
-   "round": 1
-  },
-  {
-   "title": "Observable physical effects of heating",
-   "key": "kit/9827bbd1f54af609.webp",
+   "title": "Predicting Cooling Time Using Average Temperature",
+   "key": "kit/4060299a21611df6.webp",
    "pass": true,
-   "why": "Clean flowchart correctly summarizing the three primary physical effects of heating as stated in the card.",
+   "why": "Clear text-box flow correctly outlining the concept of using average temperature and constant K.",
+   "round": 1
+  },
+  {
+   "title": "Radiation Power: Stefan-Boltzmann Law",
+   "key": "kit/d790330755157643.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists the Stefan-Boltzmann law formula and title.",
+   "round": 1
+  },
+  {
+   "title": "Absolute Zero and Molecular Activity",
+   "key": "kit/0f88b3317d8a59f8.webp",
+   "pass": false,
+   "why": "Incomplete text flow, cuts off at 'As a substance is cooled'.",
+   "round": 1
+  },
+  {
+   "title": "Phase Equilibrium and the Triple Point",
+   "key": "kit/47c45c470440fb4e.webp",
+   "pass": false,
+   "why": "Incorrect P-T phase diagram curves missing; shows random disconnected points instead of phase boundary curves.",
+   "round": 1
+  },
+  {
+   "title": "Specific Heat of Carbon: 506.5 J kg⁻¹ K⁻¹",
+   "key": "kit/36cea965c13f1a26.webp",
+   "pass": false,
+   "why": "The diagram only shows a text title and lacks the actual specific heat capacity comparison chart.",
+   "round": 1
+  },
+  {
+   "title": "Molar Heat Capacities of Hydrogen Gas (H₂)",
+   "key": "kit/977f3fa4095ac3f3.webp",
+   "pass": false,
+   "why": "The image is incomplete, showing only a truncated title and missing all required diagrams and calculations.",
+   "round": 1
+  },
+  {
+   "title": "Specific Heat Capacity s = ΔQ / (m ΔT)",
+   "key": "kit/bd831ae5f3b5e4b0.webp",
+   "pass": false,
+   "why": "The image is cut off and incomplete, showing only a truncated title.",
+   "round": 1
+  },
+  {
+   "title": "The Universal Gas Constant: R = 8.31 J mol⁻¹ K⁻¹",
+   "key": "kit/0659677030c20aa0.webp",
+   "pass": false,
+   "why": "The diagram is completely empty except for axes; no graph curve is drawn.",
+   "round": 1
+  },
+  {
+   "title": "Volume Expansion of Gases: αᵥ = 1/T",
+   "key": "kit/289cb64720ece759.webp",
+   "pass": false,
+   "why": "The graph is empty and lacks the curve for alpha_v versus temperature.",
+   "round": 1
+  },
+  {
+   "title": "Fitting an Iron Ring: Thermal Expansion in Practice",
+   "key": "kit/a72a20b465fdb14f.webp",
+   "pass": false,
+   "why": "Diagram shows a generic rod instead of the iron ring and rim setup.",
+   "round": 1
+  },
+  {
+   "title": "Charles' Law: V/T = constant at Constant Pressure",
+   "key": "kit/2d2afac8876add5e.webp",
+   "pass": false,
+   "why": "The image is blank, no diagram was rendered.",
+   "round": 1
+  },
+  {
+   "title": "Absolute references for thermal expansion",
+   "key": "kit/6942db3d10fd7417.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists key card concepts.",
+   "round": 1
+  },
+  {
+   "title": "Hotness is a Relative Measure of Temperature",
+   "key": "kit/72c6d6d35704e5a5.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, showing only a text title instead of the three bodies and temperatures.",
+   "round": 1
+  },
+  {
+   "title": "Subjective Nature of Thermal Perception",
+   "key": "kit/6d14b5e9872e3aed.webp",
+   "pass": false,
+   "why": "Venn diagram lacks labels and text needed to explain thermal perception.",
+   "round": 1
+  },
+  {
+   "title": "Quantitative Hotness: Temperature Scales",
+   "key": "kit/4014cd6277b138e6.webp",
+   "pass": true,
+   "why": "Accurately compares temperature scales showing freezing, boiling, and the card's 37 C example.",
    "round": 1
   }
  ],
- "text_cap": {
-  "cap": 0.05,
-  "text_before": 2,
-  "sent_to_respec": 3
+ "first_pass": {
+  "cards": 16,
+  "template_planned": 3,
+  "first_pass_ok": 1,
+  "rate": 0.333,
+  "photo_planned": 3,
+  "concept_planned": 10
  },
- "figure_unresolved": [
-  "Heat as energy in transit due to ΔT",
-  "Spontaneous flow and thermal equilibrium",
-  "Thermal perception: Subjective and unreliable",
-  "Observable physical effects of heating"
+ "photos": [
+  [
+   "Cooling Curve and Thermal Equilibrium",
+   "Cooling curve: Cooling_curve.png",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Absolute Zero and Molecular Activity",
+   "Zero-point_energy_v.s._motion.jpg",
+   "Wikimedia Commons"
+  ],
+  [
+   "Volume Expansion of Gases: αᵥ = 1/T",
+   "Entropy. The gas expands at constant pressure as its tempera",
+   "OpenStax"
+  ]
  ],
- "concept_figures": 4,
+ "figure_unresolved": [],
+ "concept_figures": 12,
  "import": {
-  "checked": 4,
-  "imported": 4,
-  "added": 4,
+  "checked": 16,
+  "imported": 15,
+  "added": 15,
   "updated": 0,
-  "failures": []
+  "failures": [
+   {
+    "id": "wc-phy11-tpom-v3-196",
+    "reasons": [
+     "duplicate of existing card wc-phy11-tpom-v3-020"
+    ]
+   }
+  ]
  },
  "retired": 0,
  "cards": [
   {
-   "id": "wc-phy11-tpom-v3-065",
+   "id": "wc-phy11-tpom-v3-189",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-thermal-properties-of-matter",
-   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s01",
-   "title": "Thermal perception: Subjective and unreliable",
-   "gist": "Human senses are relative and lack the consistency or range needed for precise scientific temperature measurement.",
-   "core": "Our sense of touch allows us to perceive hotness and coldness, but it is fundamentally limited. It acts as a relative comparator rather than an absolute measuring device. For instance, if one hand is in hot water and the other in cold, and then both are moved to lukewarm water, they will report different sensations. This subjectivity makes human perception unsuitable for physics, which requires a rigorous, objective scale. Scientific measurement instead relies on physical properties that change predictably with temperature, such as volume or pressure. Human senses cannot distinguish small temperature intervals or withstand extreme thermal conditions. This limitation necessitates the use of calibrated instruments like thermometers.",
-   "example": "Suppose you touch a metal chair and a wooden table in a 20 °C room. The metal feels much colder than the wood because it conducts heat away from your hand faster, even though both are at 20 °C. Check: This confirms that touch measures the rate of heat transfer, not just the temperature itself.",
-   "shortcut": "Treat sensory reports as qualitative 'hot' or 'cold' indicators only; never use them for quantitative data in physics.",
-   "insight": "We feel the flow of energy into or out of our skin, which depends on the material's conductivity, rather than the object's actual thermal state.",
-   "trap": "Confusing the sensation of 'coldness' with the actual temperature; a better conductor at the same temperature feels colder.",
-   "ncert": "NCERT Physics XI, 10.2 Temperature and Heat",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s09",
+   "title": "Cooling Curve and Thermal Equilibrium",
+   "gist": "A hot body cools towards the surrounding temperature at a rate that slows down as its temperature approaches the ambient value.",
+   "core": "When a body is hotter than its environment, it loses heat through a combination of radiation, conduction, and convection. Newton's Law of Cooling states that this heat loss rate is proportional to the temperature difference between the body and its surroundings. Experimentally, as shown by cooling 300 mL of water, the temperature drop is initially rapid but becomes very gradual. The cooling process continues until the body reaches thermal equilibrium with the environment. For precise verification, the temperature T₂ is monitored until it is just a few degrees, typically about 5 °C, above the ambient temperature T₁. This law is a valid approximation only for small temperature differences.",
+   "formula": "T_2 = T_1 + C' e^{-Kt}",
+   "example": "A beaker of water at 80 °C is placed in a 25 °C room. After some time, it reaches 30 °C. The temperature difference is now ΔT = 30 - 25 = 5 °C. If the cooling constant K = 0.05 min⁻¹, the time taken to reach this state from an initial difference of 55 °C is t = -ln(5/55)/0.05 ≈ 48 minutes. Check: 48 min is a reasonable cooling time.",
+   "shortcut": "The cooling curve is an exponential decay towards the ambient temperature, never crossing it.",
+   "insight": "The driving force for heat flow is the temperature gradient; as the body cools, this gradient weakens, making the final approach to room temperature very slow.",
+   "trap": "Thinking the cooling rate is constant. The rate dT/dt decreases continuously as the body cools.",
+   "ncert": "NCERT Physics XI, 10.10 Newton’s Law of Cooling",
    "figure": {
-    "key": "kit/66a34da22f27d1c4.webp",
-    "kind": "kit",
-    "w": 960,
-    "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "key": "thermal-prop/29b21044233c72e1.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "w:User:mysid · Public domain",
+    "licence": "Public domain",
+    "author": "w:User:mysid",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cooling_curve.png",
+    "family": "photo",
+    "lane": "webimg"
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-tpom-v3-066",
+   "id": "wc-phy11-tpom-v3-190",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-thermal-properties-of-matter",
-   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s01",
-   "title": "Heat as energy in transit due to ΔT",
-   "gist": "Heat is energy transferred between systems or surroundings exclusively because of a difference in their temperatures.",
-   "core": "Heat is not something a body 'contains' at rest; it is energy specifically in the process of being transferred. This transfer occurs between two systems, or a system and its environment, driven solely by a temperature gradient. Once the energy has moved into a body, it becomes part of the internal energy of that body. The SI unit for this transferred energy is the Joule (J). Traditionally, heat was measured in calories, where 1 calorie is the energy required to raise the temperature of 1 g of water by 1 °C. In any thermal interaction, heat remains the 'work-like' transient form of energy. It is a path-dependent quantity and not a state function of the system.",
-   "example": "A cup of tea at 80 °C cools in a room at 25 °C until both reach 25 °C. If the tea loses 5000 J of energy, the heat transferred from the tea is 5000 J. Unit check: J, consistent with energy in transit.",
-   "shortcut": "Remember: Heat is energy 'on the move'. Use 'internal energy' to describe the energy stored within the substance itself.",
-   "insight": "Think of heat like rain and internal energy like a lake; the rain is the 'transit' that increases the lake's volume, but once in, it's just water.",
-   "trap": "Saying a body 'has 500 J of heat'. Bodies have internal energy; they transfer heat.",
-   "ncert": "NCERT Physics XI, 10.2 Temperature and Heat",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s09",
+   "title": "Predicting Cooling Time Using Average Temperature",
+   "gist": "To calculate cooling times for specific ranges, use the mean temperature of the body during that interval to approximate the cooling rate.",
+   "core": "When solving problems like Example 10.8, we approximate the continuously changing cooling rate by using the average temperature Tavg = (T(initial) + T(final))/2. This turns the differential equation into a linear algebraic one. If a body cools from Ta to Tb in time t₁, and we need the time t₂ to cool from Tc to Td, we use the constant K derived from the first interval. This method is standard for JEE/NEET competitive exams to avoid complex integration. It relies on the assumption that the cooling rate doesn't change drastically over the chosen temperature range.",
+   "example": "A pan cools from 94 °C to 86 °C in 2 min at Ts=20 °C (Rate=4 °C/min, ΔTavg=70 °C). To cool from 71 °C to 69 °C (ΔTavg=70-20=50 °C): Rate = K × 50. Since K = 4/70, new Rate = (4/70) × 50 = 20/7 °C/min. Time t = (71-69) / (20/7) = 14/20 = 0.7 min. Check: 0.7 min = 42 seconds.",
+   "shortcut": "Time taken is inversely proportional to the average temperature excess: t ∝ 1/(Tavg - Ts).",
+   "insight": "The 'Average Temperature' method is a linear approximation of an exponential decay, which is very accurate for small temperature drops.",
+   "trap": "Forgetting to subtract the surrounding temperature Ts from the average temperature.",
+   "ncert": "NCERT Physics XI, 10.10 Newton’s Law of Cooling",
    "figure": {
-    "key": "kit/5abe9badc93d859d.webp",
+    "key": "kit/4060299a21611df6.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
     "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Predicting Cooling Time Using Average Temperature",
+      "we use the constant K derived from the first interval"
+     ]
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-tpom-v3-067",
+   "id": "wc-phy11-tpom-v3-191",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-thermal-properties-of-matter",
-   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s01",
-   "title": "Spontaneous flow and thermal equilibrium",
-   "gist": "Heat flows naturally from higher to lower temperature until temperatures equalize, reaching a state called thermal equilibrium.",
-   "core": "The direction of spontaneous heat flow is always governed by the temperature difference. Energy migrates from the body at a higher temperature to the body at a lower temperature. This process continues until the temperature gradient disappears, meaning both systems reach the same temperature. At this point, net heat exchange becomes zero, and the systems are in thermal equilibrium. For example, ice-cold water in a room absorbs heat from the warmer surroundings, while hot tea releases heat to the cooler air. This is a macroscopic observation consistent with the laws of thermodynamics. This principle applies strictly to spontaneous processes without external work. Equilibrium is the final state where no further macroscopic change in thermal variables occurs.",
-   "formula": "T_1 = T_2 \\implies Q_{net} = 0",
-   "example": "1 kg of water at 90 °C is mixed with 1 kg of water at 10 °C in an isolated container. Heat flows from the hot water to the cold water. Eventually, the mixture reaches a steady temperature of (90+10)/2 = 50 °C. Check: Final T is between the initial T values, confirming equilibrium.",
-   "shortcut": "Heat flows from High T to Low T. If two bodies are in thermal equilibrium, their temperatures must be identical.",
-   "insight": "Imagine two connected tanks of water with different levels; the water flows from the high-pressure (hot) side to the low-pressure (cold) side until levels equalize.",
-   "trap": "Assuming heat flows from a body with 'more energy' to 'less energy'. A small spark has higher T but less energy than a cold ocean.",
-   "ncert": "NCERT Physics XI, 10.2 Temperature and Heat",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s08",
+   "title": "Radiation Power: Stefan-Boltzmann Law",
+   "gist": "A body radiates thermal energy at a rate proportional to the fourth power of its absolute temperature: H = AeσT⁴.",
+   "core": "Every object above absolute zero emits electromagnetic radiation. For a perfect blackbody (emissivity e = 1), the heat current H is σAT⁴. For real objects, we include emissivity e (a dimensionless fraction 0 < e < 1). This law shows that radiation becomes the dominant mode of heat transfer at high temperatures because of the T⁴ dependence. The Stefan-Boltzmann constant σ is 5.67 × 10⁻⁸ W m⁻² K⁻⁴. All objects also absorb radiation from their surroundings (Tₛ); the net rate of loss is Hnet = Aeσ(T⁴ − Tₛ⁴). This law is valid for all temperatures above 0 K.",
+   "example": "A tungsten lamp (e = 0.4) at 3000 K has surface area 0.3 cm² (3 × 10⁻⁵ m²). H = 0.4 × (5.67 × 10⁻⁸) × (3 × 10⁻⁵) × (3000)⁴ = 0.4 × 5.67 × 3 × 8.1 ≈ 55.1 W (approx 60 W). Check: Power is in Watts.",
+   "shortcut": "If T doubles, the radiated power increases by 2⁴ = 16 times.",
+   "insight": "Thermos bottles are silvered to keep e low, reflecting radiation back to the liquid rather than emitting it away.",
+   "trap": "Neglecting to convert surface area from cm² to m²; remember 1 cm² = 10⁻⁴ m².",
+   "ncert": "NCERT Physics XI, 10.9 Heat transfer",
    "figure": {
-    "key": "kit/6a622eb0ae5fe90e.webp",
+    "key": "kit/d790330755157643.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
     "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Radiation Power: Stefan-Boltzmann Law",
+      "H = AeσT⁴"
+     ]
+    }
    },
    "aliases": []
   },
   {
-   "id": "wc-phy11-tpom-v3-068",
+   "id": "wc-phy11-tpom-v3-192",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s08",
+   "title": "Absolute Zero and Molecular Activity",
+   "gist": "Absolute zero (0 K) is the theoretical temperature where molecular motion and internal energy reach their minimum possible state.",
+   "core": "Temperature is a measure of the average kinetic energy of the molecules in a system. As a substance is cooled, the random thermal motion of its constituent particles decreases. According to the ideal gas law, at absolute zero (approx -273.15 °C), the volume and pressure of an ideal gas would theoretically vanish. In modern physics, absolute zero corresponds to the state where the system has the least possible energy, though quantum mechanical zero-point motion remains. It is the lower limit of the Kelvin scale. No system can be cooled to exactly 0 K in a finite number of steps.",
+   "example": "A gas at 27 °C is cooled to 0 K. The initial temperature is 300 K. According to V ∝ T (at constant P), the volume would theoretically shrink to zero at 0 K. Check: 0 K is -273.15 °C.",
+   "shortcut": "Think of 0 K as the 'zero-velocity' limit for classical particle vibration or translation.",
+   "insight": "Absolute zero isn't just 'very cold'; it is a fundamental limit of nature where entropy reaches its minimum value.",
+   "trap": "Thinking that all motion stops completely at 0 K; quantum zero-point energy still exists.",
+   "ncert": "NCERT Physics XI, 10.9 Heat transfer",
+   "figure": {
+    "key": "thermal-prop/7889a6cdfdf1296d.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Greg L at English Wikipedia · CC BY-SA 3.0",
+    "licence": "CC BY-SA 3.0",
+    "author": "Greg L at English Wikipedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zero-point_energy_v.s._motion.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-193",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s07",
+   "title": "Phase Equilibrium and the Triple Point",
+   "gist": "During a change of state, multiple phases coexist in thermal equilibrium at a constant temperature and pressure.",
+   "core": "Matter transitions between solid, liquid, and gas phases through heat exchange. During these transitions, the temperature remains constant as the supplied heat (latent heat) is used to break intermolecular bonds rather than increasing kinetic energy. A P-T phase diagram maps these states. The fusion curve (solid-liquid), vaporisation curve (liquid-gas), and sublimation curve (solid-gas) represent conditions where two phases coexist. The unique point where all three curves intersect is the triple point, where solid, liquid, and vapour phases coexist in equilibrium. For water, this occurs at 273.16 K and 6.11 × 10⁻³ Pa. Above the critical point on the vaporisation curve, the distinction between liquid and gas disappears.",
+   "formula": "P_{triple}, T_{triple} = \\text{constant}",
+   "example": "At the triple point of water, the temperature is exactly 273.16 K (0.01 °C) and the pressure is 611.65 Pa. If the pressure is increased to 1 atm (1.01 × 10⁵ Pa), the melting point drops to 273.15 K and the boiling point rises to 373.15 K. Check: 273.16 K is the standard SI definition point.",
+   "shortcut": "On a P-T graph, the triple point is the only intersection of three phase boundaries. Temperature stays flat on a T-vs-Heat graph during any phase change.",
+   "insight": "Imagine a sealed flask containing ice, water, and steam all at once without any phase growing at the expense of others; that is the delicate balance of the triple point.",
+   "trap": "Assuming the triple point of water is 0 °C at 1 atm. It actually occurs at a much lower pressure and slightly higher temperature (0.01 °C).",
+   "ncert": "NCERT Physics XI, 10.8 Change of state",
+   "figure": {
+    "key": "kit/3c57ed67ebaa0384.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Phase Equilibrium and the Triple Point",
+      "Ptriple, Ttriple = constant",
+      "Above the critical point on the vaporisation curve"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-194",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s06",
+   "title": "Specific Heat of Carbon: 506.5 J kg⁻¹ K⁻¹",
+   "gist": "Carbon requires 506.5 Joules to raise the temperature of 1 kg of the material by 1 Kelvin.",
+   "core": "Specific heat capacity (s) is an intensive property defined as the heat required per unit mass to change temperature by one degree. For carbon, this value is 506.5 J kg⁻¹ K⁻¹. It reflects the internal energy storage capability of the material's atoms. According to the NCERT data, this is higher than metals like copper (386.4) or lead (127.7), but significantly lower than water (4186). In calorimetry, this constant is used to calculate heat exchange when carbon is part of the system. The value is specified at room temperature and standard atmospheric pressure because specific heat can vary with temperature.",
+   "formula": "Q = m s \\Delta T",
+   "example": "How much heat is needed to raise 2 kg of Carbon from 20 °C to 30 °C? Q = m s ΔT = 2 kg × 506.5 J kg⁻¹ K⁻¹ × (30 - 20) K = 2 × 506.5 × 10 = 10130 J. Check: Unit is Joules, which is correct for heat.",
+   "shortcut": "Specific heat measures 'thermal inertia'; materials with high 's' like water resist temperature changes more than those with low 's'.",
+   "insight": "Carbon's specific heat is moderate. Even though it is a solid, its atomic structure allows it to absorb more energy than most heavy metals before heating up.",
+   "trap": "Mixing up specific heat (per kg) with molar heat capacity (per mole), e.g. using s = 506.5 J kg⁻¹ K⁻¹ when the mass is given in moles, or vice versa.",
+   "ncert": "NCERT Physics XI, 10.7 Calorimetry",
+   "figure": {
+    "key": "kit/36cea965c13f1a26.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "elements": [
+      {
+       "label": "Lead",
+       "value": 127.7
+      },
+      {
+       "label": "Copper",
+       "value": 386.4
+      },
+      {
+       "label": "Carbon",
+       "value": 506.5
+      },
+      {
+       "label": "Water",
+       "value": 4186
+      }
+     ],
+     "caption": "Comparison of specific heat capacities in J/kg-K"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-195",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s05",
+   "title": "Molar Heat Capacities of Hydrogen Gas (H₂)",
+   "gist": "Molar heat capacities of H₂ at constant pressure and volume are Cₚ = 28.8 J mol⁻¹K⁻¹ and Cᵥ = 20.4 J mol⁻¹K⁻¹.",
+   "core": "Specific heat capacity is the heat needed to raise the temperature of a unit mass by one degree. For gases, this depends on the process conditions, primarily constant volume (Cᵥ) or constant pressure (Cₚ). Hydrogen, a diatomic gas, absorbs more heat at constant pressure than at constant volume because at constant pressure, it also does work (PΔV) while expanding. The difference Cₚ - Cᵥ for H₂ is approximately R (8.314 J mol⁻¹K⁻¹), consistent with Mayer's relation. These values are determined at standard atmospheric pressure and ordinary temperature. The ratio γ = Cₚ/Cᵥ for hydrogen is approximately 1.41, characteristic of diatomic molecules. Note that these values vary significantly at very low or very high temperatures due to quantum effects and vibrational modes.",
+   "formula": "C_p - C_v = R",
+   "example": "Calculate the heat required to raise 2 moles of H₂ from 27 °C to 37 °C at constant pressure. ΔT = 10 K. Q = μ Cₚ ΔT = 2 × 28.8 × 10 = 576 J. If done at constant volume, Q = μ Cᵥ ΔT = 2 × 20.4 × 10 = 408 J. Check: Qₚ > Qᵥ because work is done during expansion.",
+   "shortcut": "For diatomic gases like H₂ and N₂, Cₚ ≈ 7R/2 and Cᵥ ≈ 5R/2 at room temperature.",
+   "insight": "Cₚ is always greater than Cᵥ because in a constant pressure process, the heat supplied is used for both increasing internal energy and performing expansion work.",
+   "trap": "Using mass-based specific heat (s) in place of molar heat capacity (C) when the amount is given in moles.",
+   "ncert": "NCERT Physics XI, 10.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/977f3fa4095ac3f3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": {
+      "label": "Constant Volume (Cᵥ)",
+      "value": 20.4,
+      "unit": "J/mol·K"
+     },
+     "right": {
+      "label": "Constant Pressure (Cₚ)",
+      "value": 28.8,
+      "unit": "J/mol·K"
+     },
+     "caption": "Comparison of Molar Heat Capacities for Hydrogen"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-196",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s05",
+   "title": "Specific Heat Capacity s = ΔQ / (m ΔT)",
+   "gist": "Specific heat is the heat needed to change the temperature of a unit mass of a substance by one degree, reflecting its thermal inertia.",
+   "core": "Heat absorption by a body depends on three factors: its mass m, the temperature change ΔT, and the material's nature. Specific heat capacity (s) is a property of the substance that quantifies this thermal response. It is defined as the heat required to raise the temperature of 1 kg of a substance by 1 K. While heat capacity (S = ΔQ/ΔT) is an extensive property varying with the size of the sample, specific heat is intensive. For gases, molar specific heat capacities (Cₚ and Cᵥ) are used as they account for work done during expansion. Water has an exceptionally high specific heat, making it an excellent coolant and heat reservoir. This result applies only during temperature change without a phase transition.",
+   "formula": "s = \\frac{1}{m} \\frac{\\Delta Q}{\\Delta T}",
+   "example": "To heat 2 kg of water (s = 4186 J/kg K) from 30 °C to 80 °C, find the heat required. Here ΔT = 50 K and m = 2 kg. ΔQ = msΔT = 2 × 4186 × 50 = 4,18,600 J. Check: 4.186 × 10⁵ J is consistent with the high heat capacity of water.",
+   "shortcut": "Q = msΔT for mass and Q = nCΔT for moles. High 's' means the substance heats up and cools down slowly.",
+   "insight": "Water's high specific heat is why coastal areas have moderate climates; the sea acts as a massive thermal buffer, resisting rapid temperature swings compared to land.",
+   "trap": "Using specific heat during a phase change. During melting or boiling, ΔT = 0, and the formula becomes undefined; use latent heat instead.",
+   "ncert": "NCERT Physics XI, 10.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/bd831ae5f3b5e4b0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "left": {
+      "label": "Water",
+      "s": 4186
+     },
+     "right": {
+      "label": "Oil",
+      "s": 2000
+     },
+     "property": "s",
+     "caption": "Comparison of specific heat capacity: Water vs Oil"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-197",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s04",
+   "title": "The Universal Gas Constant: R = 8.31 J mol⁻¹ K⁻¹",
+   "gist": "R is the universal constant in the ideal gas law PV = μRT, representing work done per mole per kelvin. It is the same for all low-density gases.",
+   "core": "In the ideal gas equation PV = μRT, R acts as the proportionality constant that relates a gas's state variables. It is termed 'universal' because its value is independent of the chemical nature of the gas, provided the gas is at a sufficiently low density to behave ideally. Numerically, R is the product of Avogadro's number and the Boltzmann constant. It represents the energy per degree of temperature for one mole of substance. This value is strictly valid for ideal gases; real gases only approach this behavior at low pressures and high temperatures where intermolecular forces become negligible.",
+   "formula": "PV = \\mu RT",
+   "example": "For 2 moles of an ideal gas at a temperature of 300 K, the product of its pressure and volume is: PV = μRT = 2 × 8.31 × 300 = 4986 J. Check: PV has units of energy (N/m² × m³ = N m = J).",
+   "shortcut": "In calculations, if R is not given, use 8.31 J/(mol K). If using liters and atmospheres, R ≈ 0.0821 L atm/(mol K).",
+   "insight": "Think of R as the bridge between the microscopic world (moles and temperature) and the macroscopic world (pressure and volume).",
+   "trap": "Confusing R with the characteristic gas constant (r = R/M), which depends on the specific gas's molar mass.",
+   "ncert": "NCERT Physics XI, 10.5 Thermal expansion",
+   "figure": {
+    "key": "kit/5f34204ef79e71d6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Universal Gas Constant: R = 8.31 J mol⁻¹ K⁻¹",
+      "PV = μ RT"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-198",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s04",
+   "title": "Volume Expansion of Gases: αᵥ = 1/T",
+   "gist": "At constant pressure, a gas's volume expansion coefficient αᵥ is approximately 3300 × 10⁻⁶ K⁻¹ at room temperature, which is much larger than solids.",
+   "core": "Gases expand significantly more than solids or liquids when heated. For an ideal gas at constant pressure, the volume expansion coefficient αᵥ is defined as (ΔV/V)/ΔT. By differentiating the ideal gas law PV = μRT at constant P, we find P ΔV = μR ΔT. Substituting V = μRT/P, we get αᵥ = 1/T, where T is the absolute temperature in Kelvin. This means αᵥ for a gas is not a constant but decreases as temperature increases. At 0°C (273.15 K), αᵥ ≈ 3.7 × 10⁻³ K⁻¹. This relation holds only for ideal gases at constant pressure.",
+   "formula": "\\alpha_v = \\frac{1}{T}",
+   "example": "At room temperature T = 300 K, αᵥ = 1/300 ≈ 0.00333 K⁻¹. In scientific notation, this is 3333 × 10⁻⁶ K⁻¹. Check: Unit is K⁻¹.",
+   "shortcut": "Gas expansion coefficients are roughly 100 times larger than those of liquids and 1000 times larger than solids.",
+   "insight": "Unlike solids, where expansion depends on interatomic forces, gas expansion is a direct consequence of the kinetic energy-temperature link.",
+   "trap": "Using temperature in Celsius (°C) instead of Kelvin (K) in the formula αᵥ = 1/T.",
+   "ncert": "NCERT Physics XI, 10.5 Thermal expansion",
+   "figure": {
+    "key": "thermal-prop/4b53351a5a6944c1.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, University Physics Volume 2 · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, University Physics Volume 2",
+    "source_url": "https://github.com/openstax/osbooks-university-physics-bundle/blob/main/modules/m58407/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-199",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s04",
+   "title": "Fitting an Iron Ring: Thermal Expansion in Practice",
+   "gist": "To fit a smaller iron ring onto a larger wooden rim, the ring is heated until its diameter expands to match the rim's diameter.",
+   "core": "Thermal expansion is used to secure metallic tires on wheels. If a ring's initial diameter D₁ is smaller than the rim's diameter D₂, it cannot be fitted at room temperature. Heating the ring increases its diameter according to D₂ = D₁[1 + αₗ(T₂ - T₁)]. This is a linear expansion problem applied to the circumference (or diameter) of a circle. Once the heated ring is placed on the rim and cooled, it contracts, creating a high-pressure 'shrink fit' that holds the assembly together. This principle applies to all solids where the change in any linear dimension is proportional to the original dimension and the temperature rise. The formula assumes αₗ remains constant over the temperature range.",
+   "formula": "L_{T_2} = L_{T_1} [1 + \\alpha_l (T_2 - T_1)]",
+   "example": "An iron ring (αₗ = 1.2 × 10⁻⁵ K⁻¹) with diameter 5.231 m at 27 °C must fit a 5.243 m rim. ΔL = 0.012 m, so ΔT = 0.012 / (5.231 × 1.2 × 10⁻⁵) ≈ 191 °C. Final T ≈ 218 °C. Check: 5.231 × (1 + 1.2×10⁻⁵ × 191) ≈ 5.243 m.",
+   "shortcut": "To find the required temperature, use ΔT = (ΔL) / (L × αₗ). Always add the initial temperature to ΔT to get the final answer.",
+   "insight": "Even though the ring is a loop, the 'hole' expands exactly as if it were a solid disk of iron; atoms push each other apart, increasing the circumference.",
+   "trap": "Using the rim's diameter as the initial length L₁; always use the dimension of the object that is actually being heated (the ring).",
+   "ncert": "NCERT Physics XI, 10.5 Thermal expansion",
+   "figure": {
+    "key": "kit/afd29100c05cf6ab.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Fitting an Iron Ring: Thermal Expansion in Practice",
+      "LT₂ = LT₁ [1 + αₗ (T₂ - T₁)]"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-200",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s03",
+   "title": "Charles' Law: V/T = constant at Constant Pressure",
+   "gist": "For a fixed mass of gas at constant pressure, volume is directly proportional to its absolute temperature.",
+   "core": "Jacques Charles discovered that when pressure is kept constant, a gas expands linearly with temperature. This holds for all gases at low densities, which behave as 'ideal' gases. The temperature T in this relation must be the absolute temperature, measured in Kelvin (T = t + 273.15). As T increases, the kinetic energy of gas molecules rises; to keep pressure (rate of momentum transfer per unit area) constant, the gas must occupy a larger volume. This linear relationship predicts that volume would theoretically reach zero at absolute zero (-273.15 °C). The law fails at high pressures and low temperatures where intermolecular forces and molecular size become significant.",
+   "formula": "\\frac{V}{T}=\\text{constant}",
+   "example": "A gas occupies 3.0 L at 27 °C. Find its volume if it is heated to 127 °C at constant pressure. Step 1: T₁ = 27 + 273.15 = 300.15 K. Step 2: T₂ = 127 + 273.15 = 400.15 K. Step 3: V₂ = V₁(T₂/T₁) = 3.0 × (400.15/300.15) ≈ 4.0 L. Check: T increased, so V must increase; 4.0 > 3.0 L.",
+   "shortcut": "V₁/T₁ = V₂/T₂. Always convert Celsius to Kelvin first by adding 273.15. Direct ratio works only for T in Kelvin.",
+   "insight": "Think of a balloon in the sun; as the air inside heats up, the molecules hit the walls harder, pushing the rubber outward to increase volume and maintain balance with outside pressure.",
+   "trap": "Using temperature in Celsius (°C) in the V/T ratio. This leads to incorrect results because the Celsius scale is not absolute.",
+   "ncert": "NCERT Physics XI, 10.4 Ideal-gas Equation and Absolute Temperature",
+   "figure": {
+    "key": "kit/a75b49cc63fcb7bf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Charles' Law: V/T = constant at Constant Pressure",
+      "V/T=constant"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-201",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s02",
+   "title": "Absolute references for thermal expansion",
+   "gist": "No material serves as an absolute reference for expansion because every substance changes dimensions as its temperature varies.",
+   "core": "To measure temperature, we track changes in physical properties, most commonly the volume of liquids like mercury or alcohol. However, since all solids and liquids expand or contract when heated or cooled, we lack a perfectly rigid material to act as a zero-expansion benchmark. Consequently, we rely on reproducible physical phenomena rather than material dimensions. Two fixed points are chosen: the ice point (pure water freezing) and the steam point (boiling) at standard pressure. These define the intervals on scales like Celsius (100 units) and Fahrenheit (180 units). This method ensures consistency despite the universal nature of thermal expansion. These scales remain practical until extreme temperatures where substances change state or dissociate.",
+   "example": "A Celsius scale is defined by marking 0°C at the ice point and 100°C at the steam point of water. The distance between these marks is divided into 100 equal parts. Even though the glass of the thermometer also expands, the relative expansion of mercury against the glass allows for a consistent temperature reading. Check: 100 divisions.",
+   "shortcut": "Remember that temperature scales are defined by physical phase changes (like boiling/freezing), not by the fixed length of any metal rod.",
+   "insight": "Think of it like trying to measure the growth of a child using a ruler that also grows as the room gets warmer; you need a fixed event, like sunrise, to sync your data.",
+   "trap": "Assuming a metre rod keeps length 1.000 m at all temperatures; its length changes with temperature via its expansion coefficient.",
+   "ncert": "NCERT Physics XI, 10.3 Measurement of Temperature",
+   "figure": {
+    "key": "kit/6942db3d10fd7417.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Absolute references for thermal expansion",
+      "No material serves as an absolute reference for expansion"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-202",
    "exams": [
     "JEE",
     "NEET"
    ],
    "chapter_id": "jee-phy-11-thermal-properties-of-matter",
    "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s01",
-   "title": "Observable physical effects of heating",
-   "gist": "Adding heat to a substance can cause a rise in its temperature, a change in its physical dimensions, or a transition between states.",
-   "core": "When heat energy is absorbed by an object, it manifest as one of three primary physical changes. First, the average kinetic energy of the molecules may increase, leading to a rise in temperature. Second, the increased molecular vibration usually leads to thermal expansion, where the object's length, area, or volume increases. Third, if the substance is at its transition temperature, the heat may be used to break intermolecular bonds, causing a change of state (e.g., melting or boiling) without any temperature change. Generally, temperature rise and change of state do not happen simultaneously for a pure substance. These effects depend on the material's properties, such as specific heat and latent heat. Expansion happens in almost all materials, though some exhibit anomalous behavior.",
-   "formula": "Q = mc\\Delta T \\text{ or } Q = mL",
-   "example": "Heating 1 kg of ice at -10 °C: 1. Temp rises to 0 °C. 2. At 0 °C, it melts into water (state change). 3. The water expands/contracts slightly and its temp rises. If 334 kJ is added at 0 °C, all ice melts. Check: 334 kJ is the latent heat of fusion for 1 kg.",
-   "shortcut": "Heating can either change 'how fast' molecules move (T) or 'how they are arranged' (state), but usually not both at once.",
-   "insight": "Energy goes into either the 'kinetic' bin (temperature) or the 'potential' bin (state/bonds). Expansion is the outward 'push' of increased vibrations.",
-   "trap": "Assuming temperature must always rise when heat is added. During a phase change (like boiling), T remains constant despite heating.",
+   "title": "Hotness is a Relative Measure of Temperature",
+   "gist": "An object is defined as 'hotter' if its temperature is higher than that of another reference object.",
+   "core": "Temperature serves as a quantitative indicator of how hot or cold a body is. When comparing two objects, the one with the higher temperature is described as hotter. This is a relative comparison, much like describing heights. If a hot utensil is placed near an ice cube, the utensil is 'hotter' because its molecules possess higher average kinetic energy. Thermal energy (heat) naturally flows from the hotter object to the colder one. This flow continues until both reach the same temperature, achieving thermal equilibrium. Note that 'hot' does not refer to the total heat content but to the temperature level.",
+   "formula": "T_A > T_B \\Rightarrow \\text{A is hotter}",
+   "example": "Consider Object A at 80 °C and Object B at 20 °C. Since TA > TB, Object A is hotter than Object B. If Object C is at 100 °C, then Object C is hotter than A, proving 'hot' is relative to the observer's choice of reference. Check: Comparison requires same units.",
+   "shortcut": "Hotter means higher temperature. Heat flows from the higher T to lower T.",
+   "insight": "Your hand feels a metal chair as 'colder' than a wooden one at the same temperature because metal conducts heat away from your skin faster.",
+   "trap": "Confusing 'hotter' with 'having more heat energy'; a large cold lake has more internal energy than a small hot cup of tea.",
    "ncert": "NCERT Physics XI, 10.2 Temperature and Heat",
    "figure": {
-    "key": "kit/69ee9b42c1a157bd.webp",
+    "key": "kit/72c6d6d35704e5a5.webp",
     "kind": "kit",
     "w": 960,
     "h": 640,
-    "family": "flow",
-    "credit": "Drawn by Wit Cards from the card's figure spec"
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "caption": "Relative temperature of three bodies"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-203",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s01",
+   "title": "Subjective Nature of Thermal Perception",
+   "gist": "Human senses provide an unreliable and limited range for measuring temperature, requiring scientific instruments.",
+   "core": "The human sense of touch can perceive hotness or coldness, but it is subjective and often misleading. For instance, if one hand is placed in ice-cold water and the other in hot water, then both are moved to lukewarm water, the hands will register different sensations. This demonstrates that our thermal sense detects the rate of heat transfer rather than absolute temperature. Scientific purposes require an objective scale that does not depend on human perception. Thermometers provide this by using measurable physical properties that change with temperature. Our biological range is also too narrow for extreme industrial or astrophysical temperatures.",
+   "example": "A person touches a block of ice (0 °C) and a boiling pot (100 °C). While the sensations are distinct, the person cannot accurately state the temperature is exactly 0 °C or 100 °C without a calibrated device. Check: Senses are qualitative, not quantitative.",
+   "shortcut": "Touch measures heat flow rate, not temperature. Use thermometers for objective data.",
+   "insight": "We feel 'cold' not because cold enters us, but because our body is losing heat to the environment faster than we can produce it.",
+   "trap": "Relying on touch to judge if a body is at thermal equilibrium; different materials at the same temperature feel different.",
+   "ncert": "NCERT Physics XI, 10.2 Temperature and Heat",
+   "figure": {
+    "key": "kit/6d14b5e9872e3aed.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "venn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "venn",
+     "caption": "Subjective vs Objective temperature measurement"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-tpom-v3-204",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-thermal-properties-of-matter",
+   "subtopic_id": "jee-phy-11-thermal-properties-of-matter-s01",
+   "title": "Quantitative Hotness: Temperature Scales",
+   "gist": "Temperature is the physical quantity that quantifies hotness, measured in Kelvin (K) or Celsius (°C).",
+   "core": "To move beyond subjective 'hot' or 'cold', we define temperature as a quantitative measure. It is a state variable that determines the direction of heat flow. The SI unit is the Kelvin (K), which is an absolute scale. However, the degree Celsius (°C) is widely used in daily life. The two are related by a simple offset. A thermometer exploits the thermal expansion of substances (like mercury or alcohol) to provide a numeric value. At 0 °C, water freezes, and at 100 °C, it boils under standard pressure. Normal human body temperature is approximately 37 °C. The scale ensures that any two observers measuring the same system get the same value.",
+   "formula": "T(K) = t(^{\\circ}C) + 273.15",
+   "example": "A medical thermometer shows a healthy person's body temperature as 37 °C. To convert this to the Kelvin scale: T = 37 + 273.15 = 310.15 K. To Fahrenheit: F = (9/5)37 + 32 = 66.6 + 32 = 98.6 °F. Check: 37 °C is a standard biological reference point.",
+   "shortcut": "T(K) = T(°C) + 273. Difference in temperature is the same in K and °C: ΔT(K) = ΔT(°C).",
+   "insight": "Temperature is like the 'level' of a fluid; heat is like the 'volume' of fluid that flows. Flow only happens if levels differ.",
+   "trap": "Forgetting that 0 K is absolute zero, while 0 °C is just the freezing point of water.",
+   "ncert": "NCERT Physics XI, 10.2 Temperature and Heat",
+   "figure": {
+    "key": "kit/4014cd6277b138e6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "thermometer",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "thermometer",
+     "caption": "Body temperature on a thermometer scale",
+     "C": 37
+    }
    },
    "aliases": []
   }
  ],
  "specs": {
-  "wc-phy11-tpom-v3-065": {
+  "wc-phy11-tpom-v3-189": {
+   "family": "photo"
+  },
+  "wc-phy11-tpom-v3-190": {
    "family": "flow",
    "steps": [
-    "Thermal perception: Subjective and",
-    "limitation necessitates the use of",
-    "Check: This confirms that touch"
+    "Predicting Cooling Time Using Average Temperature",
+    "we use the constant K derived from the first interval"
    ]
   },
-  "wc-phy11-tpom-v3-066": {
+  "wc-phy11-tpom-v3-191": {
    "family": "flow",
    "steps": [
-    "Heat as energy in transit due to ΔT",
-    "is a path-dependent quantity and not a",
-    "Check: J, consistent with energy in"
+    "Radiation Power: Stefan-Boltzmann Law",
+    "H = AeσT⁴"
    ]
   },
-  "wc-phy11-tpom-v3-067": {
+  "wc-phy11-tpom-v3-192": {
+   "family": "photo"
+  },
+  "wc-phy11-tpom-v3-193": {
    "family": "flow",
    "steps": [
-    "Spontaneous flow and thermal",
-    "T₁ = T₂ ⇒ Qₙₑₜ = 0",
-    "Equilibrium is the final state where no",
-    "Check: Final T is between the initial T"
+    "Phase Equilibrium and the Triple Point",
+    "Ptriple, Ttriple = constant",
+    "Above the critical point on the vaporisation curve"
    ]
   },
-  "wc-phy11-tpom-v3-068": {
+  "wc-phy11-tpom-v3-194": {
+   "family": "compare",
+   "elements": [
+    {
+     "label": "Lead",
+     "value": 127.7
+    },
+    {
+     "label": "Copper",
+     "value": 386.4
+    },
+    {
+     "label": "Carbon",
+     "value": 506.5
+    },
+    {
+     "label": "Water",
+     "value": 4186
+    }
+   ],
+   "caption": "Comparison of specific heat capacities in J/kg-K"
+  },
+  "wc-phy11-tpom-v3-195": {
+   "family": "compare",
+   "left": {
+    "label": "Constant Volume (Cᵥ)",
+    "value": 20.4,
+    "unit": "J/mol·K"
+   },
+   "right": {
+    "label": "Constant Pressure (Cₚ)",
+    "value": 28.8,
+    "unit": "J/mol·K"
+   },
+   "caption": "Comparison of Molar Heat Capacities for Hydrogen"
+  },
+  "wc-phy11-tpom-v3-196": {
+   "family": "compare",
+   "left": {
+    "label": "Water",
+    "s": 4186
+   },
+   "right": {
+    "label": "Oil",
+    "s": 2000
+   },
+   "property": "s",
+   "caption": "Comparison of specific heat capacity: Water vs Oil"
+  },
+  "wc-phy11-tpom-v3-197": {
    "family": "flow",
    "steps": [
-    "Observable physical effects of",
-    "Q = mcΔ T or Q = mL",
-    "Expansion happens in almost all",
-    "Check: 334 kJ is the latent heat of"
+    "The Universal Gas Constant: R = 8.31 J mol⁻¹ K⁻¹",
+    "PV = μ RT"
    ]
+  },
+  "wc-phy11-tpom-v3-198": {
+   "family": "photo"
+  },
+  "wc-phy11-tpom-v3-199": {
+   "family": "flow",
+   "steps": [
+    "Fitting an Iron Ring: Thermal Expansion in Practice",
+    "LT₂ = LT₁ [1 + αₗ (T₂ - T₁)]"
+   ]
+  },
+  "wc-phy11-tpom-v3-200": {
+   "family": "flow",
+   "steps": [
+    "Charles' Law: V/T = constant at Constant Pressure",
+    "V/T=constant"
+   ]
+  },
+  "wc-phy11-tpom-v3-201": {
+   "family": "flow",
+   "steps": [
+    "Absolute references for thermal expansion",
+    "No material serves as an absolute reference for expansion"
+   ]
+  },
+  "wc-phy11-tpom-v3-202": {
+   "family": "compare",
+   "caption": "Relative temperature of three bodies"
+  },
+  "wc-phy11-tpom-v3-203": {
+   "family": "venn",
+   "caption": "Subjective vs Objective temperature measurement"
+  },
+  "wc-phy11-tpom-v3-204": {
+   "family": "thermometer",
+   "caption": "Body temperature on a thermometer scale",
+   "C": 37
   }
  }
 }

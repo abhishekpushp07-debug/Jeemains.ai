@@ -1,0 +1,93 @@
+{
+ "subject": "math",
+ "at": "2026-12-21T22:50:16.848339+00:00",
+ "chapters": [
+  "jee-math-11-sequences-and-series",
+  "jee-math-12-integrals",
+  "jee-math-11-straight-lines"
+ ],
+ "sampled": 29,
+ "agree": 22,
+ "agreement": 0.7586,
+ "threshold": 0.97,
+ "all_pro": true,
+ "disagreements": [
+  {
+   "set": "wc-math11-sas-v3-036",
+   "fact": "A, ar, ar², ..., arⁿ⁻¹",
+   "pro": {
+    "correct": true,
+    "entailed": true,
+    "this_anchor": false,
+    "teaches": false
+   },
+   "why": "General terms of a G.P., not specific to the product"
+  },
+  {
+   "set": "wc-math11-sas-v3-073",
+   "fact": "a is the first term",
+   "pro": {
+    "correct": true,
+    "entailed": true,
+    "this_anchor": true,
+    "teaches": false
+   },
+   "why": "Just a label for a standard variable."
+  },
+  {
+   "set": "wc-math12-i-v3-045",
+   "fact": "Represents area of semicircle",
+   "pro": {
+    "correct": false,
+    "entailed": true,
+    "this_anchor": true,
+    "teaches": true
+   },
+   "why": "Indefinite integral is an area function, not the area itself"
+  },
+  {
+   "set": "wc-math12-i-v3-073",
+   "fact": "Uses additive property P₂",
+   "pro": {
+    "correct": true,
+    "entailed": true,
+    "this_anchor": true,
+    "teaches": false
+   },
+   "why": "Method label / reference to a property name"
+  },
+  {
+   "set": "wc-math12-i-v3-076",
+   "fact": "Graph: rotational symmetry",
+   "pro": {
+    "correct": false,
+    "entailed": true,
+    "this_anchor": true,
+    "teaches": false
+   },
+   "why": "Missing 'about the origin' for rotational symmetry"
+  },
+  {
+   "set": "wc-math12-i-v3-175",
+   "fact": "Multiply by xⁿ⁻¹",
+   "pro": {
+    "correct": true,
+    "entailed": true,
+    "this_anchor": true,
+    "teaches": false
+   },
+   "why": "This is a procedural method tip."
+  },
+  {
+   "set": "wc-math11-sl-v3-014",
+   "fact": "The line falls from left to right",
+   "pro": {
+    "correct": false,
+    "entailed": true,
+    "this_anchor": true,
+    "teaches": true
+   },
+   "why": "Missing the necessary condition (slope < 0) to be generally true."
+  }
+ ]
+}

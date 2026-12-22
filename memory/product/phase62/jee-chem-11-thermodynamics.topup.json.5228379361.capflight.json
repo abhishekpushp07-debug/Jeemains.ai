@@ -1,0 +1,231 @@
+{
+"specs": {
+"For a reaction with log K = 2.38, the equilibrium constant K equals 2.4 × 10².": {
+"family": "graph",
+"x": {
+"label": "log K",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "K",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "10**x",
+"label": "K = 10^(log K)"
+}
+],
+"points": [
+{
+"x": 2.38,
+"y": 239.88,
+"label": "K = 2.4 × 10²"
+}
+],
+"caption": "Relationship between log K and K"
+},
+"Enthalpy changes for melting, vaporization, and sublimation phase transitions are always positive.": {
+"family": "heatcurve",
+"focus": "fusion",
+"caption": "Positive enthalpy for phase transitions (ΔH > 0)"
+},
+"In methane combustion, the enthalpy change ΔH° is less than the internal energy change ΔU°.": {
+"family": "dhdu",
+"dU_kJ": -885,
+"dn_g": -2,
+"T": 298,
+"caption": "ΔH vs ΔU for methane combustion"
+},
+"For N₂(g) + 3H₂(g) → 2NH₃(g), the standard reaction enthalpy ΔrH° is –92.4 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -120,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": 0,
+"label": "N₂ + 3H₂"
+},
+{
+"x": 1.5,
+"y": -92.4,
+"label": "2NH₃"
+}
+],
+"caption": "Reaction enthalpy for ammonia synthesis"
+},
+"The standard enthalpy of formation (ΔfH°) of H₂O(l) is –286 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -350,
+"max": 50
+},
+"bars": [
+{
+"x": 0.5,
+"y": 0,
+"label": "H₂ + ½O₂"
+},
+{
+"x": 1.5,
+"y": -286,
+"label": "H₂O(l)"
+}
+],
+"caption": "Enthalpy of formation of H₂O(l)"
+},
+"The enthalpy of atomisation (ΔaH°) of carbon C(g) is 715.0 kJ mol⁻¹.": {
+"family": "graph",
+"x": {
+"label": "",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "H (kJ/mol)",
+"min": -50,
+"max": 800
+},
+"bars": [
+{
+"x": 0.5,
+"y": 0,
+"label": "C(graphite)"
+},
+{
+"x": 1.5,
+"y": 715,
+"label": "C(g)"
+}
+],
+"caption": "Enthalpy of atomisation of carbon"
+},
+"In spontaneous exothermic reactions, released heat increases surrounding disorder, making total entropy positive.": {
+"family": "entropy",
+"change": "exothermic reaction",
+"caption": "Exothermic reaction effect on total entropy"
+},
+"The Third Law allows calculating absolute entropy of pure substances using thermal data alone.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 0,
+"max": 300
+},
+"y": {
+"label": "Cp/T (J/K²mol)",
+"min": 0,
+"max": 0.1
+},
+"curves": [
+{
+"fn": "0.0003*x",
+"label": "Cp/T"
+}
+],
+"shade": {
+"fn": "0.0003*x",
+"from": 0,
+"to": 298,
+"label": "S = ∫(Cp/T)dT"
+},
+"caption": "Third Law: Absolute entropy from Cp/T data"
+}
+},
+"report": {
+"template_planned": 17,
+"spec_written": 17,
+"code_ok": 17,
+"judged_ok": 8,
+"ideas": 41,
+"template_coverage_after": 0.195
+},
+"why": {
+"The standard free energy change (ΔrG°) for N₂O₄ dissociation at 333 K is –763.8 kJ mol⁻¹.": "Axis labels and visual representation for free energy change are incorrect.",
+"The standard enthalpy of combustion for graphite at 298 K is –393.5 kJ mol⁻¹.": "Enthalpy of combustion diagram shows incorrect bar representation.",
+"The standard enthalpy of formation (ΔfH°) of CO(g) is –110 kJ mol⁻¹.": "Enthalpy of formation diagram shows incorrect bar representation.",
+"Absolute entropy calculation involves summing q_rev/T increments from 0 K to 298 K.": "S vs T plot has incorrect flat region/curve.",
+"Standard entropy changes (ΔrS°) are calculated using standard entropies via Hess’s law type summation.": "Entropy change uses enthalpy values and units incorrectly.",
+"The standard enthalpy of formation (ΔfH°) of CO₂(g) is –393.5 kJ mol⁻¹.": "Enthalpy of formation value (-393.5 kJ/mol) does not match.",
+"For H₂(g) → 2H(g), the enthalpy of atomization (ΔaH°) is 435.0 kJ mol⁻¹.": "Atomization value for H2 is 435 kJ/mol, math wrong."
+},
+"figplan": {
+"For a reaction with log K = 2.38, the equilibrium constant K equals 2.4 × 10².": "graph",
+"At 60°C and 1 atm total pressure, dinitrogen tetroxide (N₂O₄) is 50 percent dissociated.": "concept",
+"At 50% N₂O₄ dissociation and 1 atm, the partial pressure of NO₂ is 1.0/1.5 atm.": "concept",
+"For N₂O₄(g) ⇌ 2NO₂(g) at 60°C and 50% dissociation, the equilibrium constant Kp is 1.33 atm.": "concept",
+"The standard free energy change (ΔrG°) for N₂O₄ dissociation at 333 K is –763.8 kJ mol⁻¹.": "concept",
+"At constant pressure, the enthalpy change ΔH of a system is equal to heat qp.": "concept",
+"Enthalpy changes for melting, vaporization, and sublimation phase transitions are always positive.": "heatcurve",
+"In methane combustion, the enthalpy change ΔH° is less than the internal energy change ΔU°.": "dhdu",
+"The standard enthalpy of combustion for methane at 298 K is –890.3 kJ mol⁻¹.": "graph",
+"The standard enthalpy of combustion for graphite at 298 K is –393.5 kJ mol⁻¹.": "concept",
+"The standard enthalpy of combustion for dihydrogen at 298 K is –285.8 kJ mol⁻¹.": "graph",
+"For the reaction of NH₂CN(s) with dioxygen at 298 K, ΔU is –742.7 kJ mol⁻¹.": "concept",
+"The molar heat capacity of aluminium (Al) is 24 J mol⁻¹ K⁻¹.": "photo:aluminum",
+"The molar heat capacity (Cp) of liquid water H₂O(l) is 75.3 J mol⁻¹ K⁻¹.": "photo:water",
+"The molar heat capacity (Cp) of solid ice H₂O(s) is 36.8 J mol⁻¹ K⁻¹.": "photo:ice",
+"The enthalpy of combustion of carbon to CO₂ is –393.5 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation (ΔfH°) of CO(g) is –110 kJ mol⁻¹.": "concept",
+"The standard enthalpy of formation (ΔfH°) of CO₂(g) is –393 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation (ΔfH°) of N₂O(g) is 81 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation (ΔfH°) of N₂O₄(g) is 9.7 kJ mol⁻¹.": "graph",
+"For N₂(g) + 3H₂(g) → 2NH₃(g), the standard reaction enthalpy ΔrH° is –92.4 kJ mol⁻¹.": "graph",
+"The standard enthalpy of combustion (ΔcH°) of graphite is –393 kJ mol⁻¹.": "graph",
+"The standard enthalpy of formation (ΔfH°) of H₂O(l) is –286 kJ mol⁻¹.": "graph",
+"The enthalpy of vaporization (ΔvapH°) of carbon tetrachloride (CCl₄) is 30.5 kJ mol⁻¹.": "concept",
+"The standard enthalpy of formation (ΔfH°) of CCl₄ is –135.5 kJ mol⁻¹.": "concept",
+"The enthalpy of atomisation (ΔaH°) of carbon C(g) is 715.0 kJ mol⁻¹.": "graph",
+"The enthalpy of atomisation (ΔaH°) of Cl₂ is 242 kJ mol⁻¹.": "bondenth",
+"For 1/2 N₂(g) + 1/2 O₂(g) → NO(g), the standard enthalpy ΔrH° is 90 kJ mol⁻¹.": "energy",
+"For NO(g) + 1/2 O₂(g) → NO₂(g), the standard enthalpy ΔrH° is –74 kJ mol⁻¹.": "energy",
+"Potential energy decreases when water flows downhill or a stone falls to the ground.": "photo:waterfall",
+"In diffusion diagrams, gas A is often black dots and gas B is white dots.": "concept",
+"Dimensionally, Gibbs energy change ΔG has units of energy, typically Joules.": "concept",
+"In thermal equilibrium between a system and surroundings, T_surr must equal T_sys.": "concept",
+"The entropy change of surroundings is calculated as ΔS_surr = -ΔH_sys / T.": "concept",
+"In spontaneous exothermic reactions, released heat increases surrounding disorder, making total entropy positive.": "entropy",
+"Translational motion involves molecules moving in a straight line in any direction.": "concept",
+"Vibrational motion involves the rhythmic stretching and compressing of chemical bonds in molecules.": "concept",
+"The entropy of solutions is not zero at 0 K.": "concept",
+"The entropy of super cooled liquids is not zero at 0 K.": "concept",
+"The Third Law allows calculating absolute entropy of pure substances using thermal data alone.": "graph",
+"Absolute entropy calculation involves summing q_rev/T increments from 0 K to 298 K.": "concept",
+"Standard entropy changes (ΔrS°) are calculated using standard entropies via Hess’s law type summation.": "concept",
+"NCERT Table 5.4 is titled 'Effect of Temperature on spontaneity of reactions'.": "concept",
+"The descriptors 'low temperature' and 'high temperature' for spontaneity criteria are relative terms.": "concept",
+"In thermodynamics, 'high temperature' for a specific reaction can refer to room temperature.": "concept",
+"Cooking gas (LPG) in cylinders contains butane (C₄H₁₀) as its primary component.": "photo:LPG cylinder",
+"Complete combustion of one mole of butane releases 2658 kJ of heat.": "concept",
+"Thermochemical equation for butane: C₄H₁₀(g) + 13/2 O₂(g) → 4CO₂(g) + 5H₂O(l).": "concept",
+"The standard enthalpy of combustion for butane (ΔcH°) is –2658.0 kJ mol⁻¹.": "graph",
+"Combustion of one mole of glucose (C₆H₁₂O₆) liberates 2802.0 kJ of heat energy.": "concept",
+"Overall glucose combustion: C₆H₁₂O₆(s) + 6O₂(g) → 6CO₂(g) + 6H₂O(l).": "concept",
+"The standard enthalpy of combustion for glucose (ΔcH°) is –2802.0 kJ mol⁻¹.": "graph",
+"The human body generates energy from food using the same overall combustion process.": "photo:human body",
+"Metabolic products are produced via complex biochemical reaction series involving specific enzymes.": "photo:enzyme",
+"Standard benzene combustion occurs at 298 K and 1 atm to produce CO₂(g) and H₂O(l).": "concept",
+"Combustion of one mole of benzene (C₆H₆) liberates 3267.0 kJ of heat.": "concept",
+"The standard enthalpy of formation (ΔfH°) of CO₂(g) is –393.5 kJ mol⁻¹.": "concept",
+"The standard enthalpy of formation (ΔfH°) of H₂O(l) is –285.83 kJ mol⁻¹.": "graph",
+"The calculated standard enthalpy of formation (ΔfH°) of benzene is –48.51 kJ mol⁻¹.": "hess",
+"For H₂(g) → 2H(g), the enthalpy of atomization (ΔaH°) is 435.0 kJ mol⁻¹.": "concept"
+}
+}

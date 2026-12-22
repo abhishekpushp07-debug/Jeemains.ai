@@ -1,4 +1,4 @@
-# Sample sheet · jee-chem-12-coordination-compounds · 20 of 75 factory sets (v2)
+# Sample sheet · jee-chem-12-coordination-compounds · 20 of 100 factory sets (v2)
 
 ## 1. Central Atom  ·  L15 (structure)  ·  `mf-wc-chem12-cc-v3-009`
 - level reason: Foundational component of a coordination entity.
@@ -11,48 +11,48 @@
 | 2 | Oxidation state: (Roman) | 20 | Its oxidation state is conventionally denoted by a Roman numeral in parentheses. | wc-chem12-cc-v3-009 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Found: Inside square brackets | 15 | Identify the metal inside the square brackets; it is always the central atom/ion. | wc-chem12-cc-v3-009 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 2. Chelation Therapy  ·  L20 (process)  ·  `mf-wc-chem12-cc-v3-059`
-- level reason: Basic medical application of coordination compounds.
-- why: Medical use of multidentate ligands to remove toxic heavy metals from the body.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-059
+## 2. [Ni(dmgH)₂]  ·  L20 (structure)  ·  `mf-wc-chem12-cc-v3-050`
+- level reason: Common qualitative analysis topic in JEE Chemistry.
+- why: Scarlet-red complex used for the qualitative detection of Nickel(II) ions.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-050
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Agent: EDTA | 15 | Treatment involves chelation therapy using EDTA (Ethylenediaminetetraacetic acid) | wc-chem12-cc-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Target: Lead (Pb²⁺) | 35 | stability constant for the Pb-EDTA complex is much higher than that for essential minerals | wc-chem12-cc-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Color: scarlet-red | 15 | This results in the formation of [Ni(dmgH)2], a bright scarlet-red complex. | wc-chem12-cc-v3-050 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Ligand: bidentate | 25 | two DMG molecules coordinate to the nickel center, acting as bidentate ligands. | wc-chem12-cc-v3-050 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Geometry: square planar | 55 | The complex is square planar and stabilized by O-H...O hydrogen bonds | wc-chem12-cc-v3-050 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 3. Coordi­nation entity charge  ·  L25 (value)  ·  `mf-wc-chem12-cc-v3-014`
-- level reason: Standard IUPAC convention for complex ions.
-- why: IUPAC convention for representing ionic charge vs oxidation state.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-014
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Notation: right superscript | 20 | notation is placed as a superscript on the right side of the closing square bracket | wc-chem12-cc-v3-014 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Charge: sum of metal + ligands | 30 | algebraic sum of the oxidation state of the central metal and the charges of the ligands | wc-chem12-cc-v3-014 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 4. Structural isomerism  ·  L30 (concept)  ·  `mf-wc-chem12-cc-v3-028`
-- level reason: Covers the three main structural isomer types in coordination chemistry.
-- why: Different bonding patterns for the same molecular formula.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-028
+## 3. Coordi­nation Complex  ·  L25 (concept)  ·  `mf-wc-chem12-cc-v3-008`
+- level reason: Key distinction for ionic behavior in solution.
+- why: Double salts dissociate completely into simple ions; complexes retain the central coordination entity.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-008
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Linkage: ambidentate ligands | 30 | Linkage isomerism occurs with ambidentate ligands (like NO₂- or SCN-) that can bind via two different atoms | wc-chem12-cc-v3-028 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Ionisation: counter ion swap | 40 | Ionisation isomerism arises when a counter ion displaces a ligand from the coordination sphere, resulting in different ions in solution | wc-chem12-cc-v3-028 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Entity stays whole in water | 25 | a coordination complex like K₄[Fe(CN)₆] retains its identity. | wc-chem12-cc-v3-008 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Formula: uses [ ] | 15 | Complexes = '[ ]' in formula, entity stays whole. | wc-chem12-cc-v3-008 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 5. Overall Stability Constant (βₙ)  ·  L30 (concept)  ·  `mf-wc-chem12-cc-v3-063`
-- level reason: from the card's own fields
-- why: The cumulative equilibrium constant for the formation of a complex MLₙ from a free metal ion and n ligands.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-063
+## 4. AgNO₃ Titration  ·  L30 (process)  ·  `mf-wc-chem12-cc-v3-001`
+- level reason: Standard application of Werner's theory in inorganic chemistry.
+- why: Determines the number of ionisable chloride ions outside the coordination sphere.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-001
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Βn is the product of K₁ to Kn | 35 | βn is the product of K1 to Kn | wc-chem12-cc-v3-063 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Βn = K₁ × K₂ × | 35 | Mathematically, it is the product of all the individual stepwise stability constants: βn = K1 × K2 ×  | wc-chem12-cc-v3-063 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Log βn = log K₁ + log K₂ + | 35 | On a logarithmic scale, this relationship becomes an addition: log βn = log K1 + log K2 +  | wc-chem12-cc-v3-063 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Reacts with: Counter ions | 35 | When AgNOₓ is added in excess, only the counter ions (primary valencies) react to form AgCl. | wc-chem12-cc-v3-001 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | n(AgCl) = n(ionisable Cl⁻) | 20 | total number of moles of AgCl produced per mole of complex reveals the number of ionisable groups | wc-chem12-cc-v3-001 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 6. Bio-coordi­nation complexes  ·  L30 (concept)  ·  `mf-wc-chem12-cc-v3-092`
+## 5. Photo­graphic Fixing  ·  L30 (process)  ·  `mf-wc-chem12-cc-v3-058`
+- level reason: Classical application of complex formation in general chemistry.
+- why: Process of removing unexposed silver bromide using Hypo to permanentize an image.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-058
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Reagent: Na₂S₂O₃ | 15 | Hypo (sodium thiosulphate) is used to wash the film. It reacts with the insoluble AgBr | wc-chem12-cc-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Goal: remove AgBr | 25 | removes unexposed silver bromide by forming a soluble [Ag(S₂O₃)₂]³⁻ complex. | wc-chem12-cc-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 6. Bio-Com­plexes  ·  L30 (concept)  ·  `mf-wc-chem12-cc-v3-092`
 - level reason: Associates specific metals with biological functions.
 - why: Essential metal-containing molecules that sustain life through coordination chemistry.
 - lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-092
@@ -83,71 +83,65 @@
 | 2 | Energy: ΔE = hν = hc/λ | 40 | The energy of the absorbed photon exactly matches the crystal field splitting energy Δo. | wc-chem12-cc-v3-133 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | d⁰ or d¹⁰: colorless | 45 | If there are no d-electrons (d⁰) or the d-shell is full (d¹⁰), no d-d transitions occur, and the complex is colorless. | wc-chem12-cc-v3-133 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 9. Hydrate isomerism  ·  L40 (concept)  ·  `mf-wc-chem12-cc-v3-029`
-- level reason: Specific sub-type of ionisation isomerism focused on solvent molecules.
-- why: Distinguishes between coordinated water and water of crystallization.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-029
+## 9. d¹, d², d³ Ions  ·  L40 (concept)  ·  `mf-wc-chem12-cc-v3-036`
+- level reason: Covers specific electronic configurations and their fixed geometries.
+- why: Metal ions with 1, 2, or 3 d-electrons always have two vacant d-orbitals available for inner orbital d²sp³ hybridization.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-036
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | H₂O: ligand vs lattice | 25 | These isomers differ in the number of water molecules directly bonded to the metal ion (within the coordination sphere) versus those present as 'water of crystallisation' | wc-chem12-cc-v3-029 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Verified by AgNO₃ reaction | 50 | This isomerism is verified by reacting the complex with silver nitrate to count free chloride ions. | wc-chem12-cc-v3-029 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Color change: violet to green | 40 | The color change from violet to green in chromium salts is often due to water molecules leaving the 'inner circle' of the metal. | wc-chem12-cc-v3-029 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Two 3d orbitals are vacant | 40 | This leaves the two eg orbitals (dx²-y², dz²) empty. | wc-chem12-cc-v3-036 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Ti³⁺: 3d¹ configuration | 30 | Ti³⁺ has 3d¹ configuration. Only 1 electron is in the 3d subshell. | wc-chem12-cc-v3-036 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 10. Mordant  ·  L40 (process)  ·  `mf-wc-chem12-cc-v3-071`
-- level reason: Application of coordination in industrial chemistry.
-- why: Mordants are substances (usually metal ions) that form coordination complexes between a fabric and a dye to fix the color permanently.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-071
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Action: Coordination bridge | 35 | The mordant works by forming a coordination bridge: it coordinates to the functional groups of the fabric and simultaneously to the donor atoms | wc-chem12-cc-v3-071 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Product: Insoluble 'lake' | 45 | This creates a large, insoluble coordination complex called a 'lake' trapped within the fibers. | wc-chem12-cc-v3-071 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Ions: Al³⁺, Cr³⁺, Fe³⁺ | 30 | typically a metal ion like Al³⁺, Cr³⁺, or Fe³⁺—is used. | wc-chem12-cc-v3-071 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 11. [Ti(H₂O)₆]³⁺  ·  L40 (structure)  ·  `mf-wc-chem12-cc-v3-121`
-- level reason: Basic d¹ transition example used to introduce color in complexes.
-- why: A single electron in Ti³⁺ absorbs blue-green light to jump from t₂g to eg, making the complex appear violet.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-121
+## 10. Ruby color  ·  L40 (concept)  ·  `mf-wc-chem12-cc-v3-083`
+- level reason: Application of CFT to gemology.
+- why: Explains why the specific combination of Cr(III) and alumina produces a red hue.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-083
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Electron: t₂g → eg | 30 | the electron absorbs a photon with energy equal to Δₒ and is promoted to the vacant eg level. | wc-chem12-cc-v3-121 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Absorbs: 498 nm | 40 | Specifically, it absorbs light in the blue-green region (approx 498 nm). | wc-chem12-cc-v3-121 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Colorless if Δ₀ = 0 | 50 | Without ligands, there is no splitting (Δₒ = 0), no d-d transition is possible, and the ion would be colorless. | wc-chem12-cc-v3-121 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | d−d transition of Cr³⁺ | 25 | The color of ruby is a classic application of Crystal Field Theory (CFT). In the Al₂O₃ lattice, the Cr3+ ion (a d3 system) is surrounded by six O₂- ions | wc-chem12-cc-v3-083 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Absorbs: green−yellow | 45 | electrons in the t2g level absorb specific wavelengths (mainly in the green-yellow region) to jump to the eg level. | wc-chem12-cc-v3-083 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 12. Ma­cArther-Forrest Process  ·  L45 (process)  ·  `mf-wc-chem12-cc-v3-052`
-- level reason: Core metallurgical process involving coordination chemistry.
-- why: The industrial gold extraction method using cyanide leaching and zinc displacement.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-052
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Agent: dilute NaCN | 20 | Gold is extracted by leaching ore with dilute NaCN, forming a soluble [Au(CN)₂]⁻ complex | wc-chem12-cc-v3-052 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Complex: [Au(CN)₂]⁻ | 30 | gold reacts with cyanide ions to form the dicyanoaurate(I) coordination entity. | wc-chem12-cc-v3-052 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Condition: O₂ needed | 50 | In the presence of oxygen and water, gold reacts with cyanide ions | wc-chem12-cc-v3-052 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 4 | Recovery: Zinc dust | 40 | gold is recovered by a displacement reaction (cementation) with zinc dust | wc-chem12-cc-v3-052 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 13. Inner orbital complexes  ·  L45 (concept)  ·  `mf-wc-chem12-cc-v3-113`
-- level reason: Covers d-orbital pairing and d²sp³ hybridisation logic for class 12.
-- why: Complexes like [Mn(CN)₆]³⁻ and [Co(NH₃)₆]³⁺ use inner (n-1)d orbitals for bonding, forming low-spin or spin-paired octahedral structures.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-113
+## 11. Bis, Tris prefixes  ·  L40 (process)  ·  `mf-wc-chem12-cc-v3-162`
+- level reason: Intermediate naming convention for complex ligands
+- why: Avoids ambiguity in naming ligands that already have numerical prefixes.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-162
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Uses (n−1)d orbitals | 25 | formed when the central metal ion uses its (n-1)d orbitals for hybridisation | wc-chem12-cc-v3-113 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Strong ligands: pairing | 40 | strong field ligands that force d-electrons to pair up, vacating two d-orbitals | wc-chem12-cc-v3-113 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | 3 en: tris(ethane-1,2-diamine) | 40 | three of them are called 'tris(ethane-1,2-diamine)' | wc-chem12-cc-v3-162 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Counter ion: no prefix used | 30 | counter ions never get numerical prefixes | wc-chem12-cc-v3-162 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 14. [Fe(CO)₅]  ·  L50 (structure)  ·  `mf-wc-chem12-cc-v3-068`
-- level reason: Expands on hybridization to include d-orbitals for 5-coordinate shapes.
-- why: Iron in zero oxidation state uses dsp³ hybridisation to form a trigonal bipyramidal structure that is diamagnetic.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-068
+## 12. [Ni(CO)₄]  ·  L45 (structure)  ·  `mf-wc-chem12-cc-v3-067`
+- level reason: Core VBT application to metal carbonyl structures.
+- why: Nickel in zero oxidation state undergoes sp³ hybridisation to form a tetrahedral, diamagnetic homoleptic carbonyl complex.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-067
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Shape: Trigonal bipyramid | 30 | The five hybrid orbitals are directed toward the corners of a trigonal bipyramid. | wc-chem12-cc-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Hybrid: dsp³ | 45 | This vacant 3d orbital (specifically dz²), along with the 4s and three 4p orbitals, undergoes dsp³ hybridisation. | wc-chem12-cc-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | State: Diamagnetic | 35 | The complex is diamagnetic as no unpaired electrons remain. | wc-chem12-cc-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Hybrid: sp³ | 35 | These four orbitals undergo sp³ hybridisation to accept four electron pairs | wc-chem12-cc-v3-067 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Ni configuration: 3d¹⁰ | 50 | CO is a very strong field ligand, forcing the 4s electrons to pair up into the 3d orbitals, resulting in a 3d¹⁰ configuration. | wc-chem12-cc-v3-067 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 13. Dual Valency  ·  L50 (concept)  ·  `mf-wc-chem12-cc-v3-004`
+- level reason: Advanced Werner theory concept regarding multi-functional ligands.
+- why: Explains why some anions within the sphere are non-ionisable.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-004
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Internal anions: Dual role | 55 | Anions inside brackets = satisfy primary and secondary; Anions outside brackets = satisfy primary only. | wc-chem12-cc-v3-004 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Satisfies: C.N. and Charge | 60 | ion acts as a ligand (satisfying secondary valency) and also balances the metal's oxidation state | wc-chem12-cc-v3-004 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 14. Δₒ factors  ·  L50 (concept)  ·  `mf-wc-chem12-cc-v3-095`
+- level reason: Essential factors for predicting high/low spin behavior.
+- why: Determines the splitting magnitude which controls color and magnetism.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-095
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Fe³⁺ Δₒ > Fe²⁺ Δₒ | 55 | higher oxidation states (e.g., Fe³⁺ vs Fe²⁺) pull ligands closer, increasing the field strength and thus Δ₀. | wc-chem12-cc-v3-095 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | 3d < 4d < 5d | 65 | Moving down the group (3d < 4d < 5d). | wc-chem12-cc-v3-095 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 15. Pi back-bond­ing  ·  L55 (process)  ·  `mf-wc-chem12-cc-v3-064`
 - level reason: Core concept of synergic bonding in transition metal chemistry.
@@ -173,16 +167,15 @@
 | 3 | eg: dx²−y² and dz² | 35 | The dx²-y² and dz² orbitals (the eg set) point directly at these axes | wc-chem12-cc-v3-115 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 4 | Total separation: Δ₀ | 30 | The total separation is Δ₀. | wc-chem12-cc-v3-115 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 17. Carbonic Anhydrase  ·  L60 (process)  ·  `mf-wc-chem12-cc-v3-056`
-- level reason: Advanced bio-inorganic topic focusing on enzymatic catalysis.
-- why: A Zinc-based metalloenzyme that catalyzes the rapid hydration of CO₂ in blood.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-056
+## 17. Δₜ < P  ·  L60 (concept)  ·  `mf-wc-chem12-cc-v3-045`
+- level reason: Explains the rarity of low-spin tetrahedral complexes based on Δt vs P.
+- why: Tetrahedral complexes are almost exclusively high spin because the small splitting energy (Δt) rarely exceeds the electron pairing energy (P
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-045
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Active site metal: Zn²⁺ | 25 | Carbonic anhydrase and Carboxypeptidase-A are two prominent examples that contain a Zinc(II) ion | wc-chem12-cc-v3-056 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Property: Lewis acidity | 75 | specific coordination geometry and the Lewis acidity of Zn²⁺ are the keys to its catalytic power. | wc-chem12-cc-v3-056 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Subshell: filled d¹⁰ | 85 | Zinc is chosen by nature because it is a strong Lewis acid but has a filled d¹⁰ shell | wc-chem12-cc-v3-056 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Rarely exceeds pairing energy | 55 | Tetrahedral complexes are almost exclusively high spin because the small splitting energy (Δt) rarely exceeds the electron pairing energy (P). | wc-chem12-cc-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | d⁷ Co²⁺: 3 unpaired e⁻ | 65 | For a d⁷ ion like Co²⁺ in a tetrahedral field, the configuration will be e⁴ t2³, resulting in three unpaired electrons regardless of ligand strength. | wc-chem12-cc-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 18. Spectro­chemical Series  ·  L60 (value)  ·  `mf-wc-chem12-cc-v3-116`
 - level reason: Connects absorption spectra to energy calculations in coordination chemistry.
@@ -207,12 +200,12 @@
 | 3 | Applicable for d⁴−d⁷ | 70 | In octahedral complexes with d⁴, d⁵, d⁶, or d⁷ metal ions, the electron configuration depends on the competition | wc-chem12-cc-v3-117 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 4 | d⁸−d¹⁰: one arrangement | 80 | For d⁸ to d¹⁰, only one arrangement is possible, so field strength affects stability less drastically. | wc-chem12-cc-v3-117 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 20. Nitrogen stereo­chemistry  ·  L70 (concept)  ·  `mf-wc-chem12-cc-v3-168`
-- level reason: Advanced historical context linking organic to inorganic isomerism.
-- why: Werner's 1890 doctoral thesis applied stereochemical principles to nitrogen, explaining isomerism in organic compounds.
-- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-168
+## 20. π-back­bonding  ·  L80 (process)  ·  `mf-wc-chem12-cc-v3-089`
+- level reason: Top-tier JEE Inorganic concept regarding advanced bonding.
+- why: Explains the exceptional strength of neutral ligands like CO in metal complexes.
+- lint/fit: clean · schema: ok · sources: wc-chem12-cc-v3-089
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | N-atoms: 3D arrangement | 65 | nitrogen atoms, like carbon, could have a specific spatial arrangement that leads to isomerism | wc-chem12-cc-v3-168 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Thesis Year: 1890 | 60 | In his 1890 doctoral thesis, he provided a landmark explanation | wc-chem12-cc-v3-168 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Theory: Molecular Orbital | 80 | For a complete description including sigma and pi bonding, Molecular Orbital Theory (MOT) is used. | wc-chem12-cc-v3-089 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Example: Metal carbonyls | 70 | Advanced theories explain why CO is a very strong ligand due to pi-backbonding | wc-chem12-cc-v3-089 | yes / yes / yes / yes | pro (all_pro) | clean |  |

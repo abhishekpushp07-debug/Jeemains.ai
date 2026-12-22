@@ -1,0 +1,5748 @@
+{
+ "at": "2026-12-22T02:42:55.590768+00:00",
+ "chapter": "jee-math-12-application-of-integrals",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-12-application-of-integrals",
+  "skipped_by_model": 5,
+  "traps": 1,
+  "traps_verified": 1,
+  "traps_unresolved": 1,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH A = ∫cᵈ g(y) dy",
+   "Symmetry: double result [this_anchor] (pro): Symmetry concepts belong to specific symmetry anchors.",
+   "Odd function: integral is 0 [this_anchor] (pro): General odd/even function rules belong to their specific anchor.",
+   "For ellipse: y = (b/a)√(a²−x²) [this_anchor] (pro): The ellipse equation fact belongs under its specific equation.",
+   "Represents height of arc [this_anchor] (pro): Describes the integrand function, not the integral itself.",
+   "Quadrant area: πr²/4 [this_anchor] (pro): Fact is about circle area, better placed under an area anchor.",
+   "Antide­rivative: m/(2x²) + cx [correct/entailed/teaches] (pro): m/(2x²) is algebraically incorrect; should be (m/2)x².",
+   "Roots: π/2, 3π/2 [teaches] (pro): Missing the needed interval condition [0, 2π].",
+   "Divides into 3 regions [teaches] (pro): Missing context: refers to integrating cos x over [0, 2π].",
+   "Prevents zero net area [teaches] (pro): Too vague without the context of the [0, 2π] interval.",
+   "Total Area: double upper [this_anchor] (pro): Symmetry area property fits better under the full parabola area.",
+   "Bounded by x = a [teaches] (pro): Missing condition: it refers specifically to latus rectum area.",
+   "Area = (8/3)a² [teaches] (pro): Missing condition: it refers specifically to latus rectum area.",
+   "Integrate 2√(ax) from 0 to a [teaches] (pro): Missing condition: specifies calculation for latus rectum area only.",
+   "f even: ∫ = 2 ∫₀^a f(x) dx [correct/teaches] (pro): Left side has isolated integral sign with no limits; algebraically meaningless.",
+   "f odd: Net integral = 0 [teaches] (pro): Missing condition: strictly requires integration over [-a, a].",
+   "Circle/El­lipse: 4 × Q1 [this_anchor] (pro): Circle/Ellipse quadrant symmetry fits better under conic symmetry.",
+   "y = √(a² − x²): upper semicircle [this_anchor] (pro): General property of the function, better placed on the function.",
+   "Antide­rivative: (2/3)x^(3/2) [this_anchor] (pro): General antiderivative calculation, better placed under power rule.",
+   "Left of y-axis: area is negative [correct/teaches] (pro): Geometric area is always positive; the integral evaluates to a negative.",
+   "Antide­rivative: ln|x| [this_anchor] (pro): Property of the general function, not specific to these limits.",
+   "First quadrant: (b/a)√(a² − x²) [this_anchor] (pro): This formula is the specific integrand for the ellipse.",
+   "Circle: Area = πr² [this_anchor] (pro): Formula for a specific curve, better under the circle area anchor.",
+   "Ellipse: Area = πab [this_anchor] (pro): Formula for a specific curve, better under the ellipse area anchor.",
+   "A = lim n→∞ Σ f(xᵢ) Δx [this_anchor] (pro): This is the modern limit definition of the definite integral.",
+   "Needs: function continuity [correct/teaches] (pro): Integrability does not strictly require continuity (Riemann integrable).",
+   "Interval [root, peak]: Area 1 [correct/teaches] (pro): Missing the necessary condition 'for sin(x) or cos(x)'.",
+   "lim Δx→0 Σ f(xᵢ) Δx = I [this_anchor] (pro): This is the mathematical definition of the definite integral itself."
+  ],
+  "lint_examples": [
+   "Continuous function condition: label_tile",
+   "Horizontal strip thickness dy: label_tile",
+   "Serve as vertical walls: label_tile",
+   "Perpen­dicular to x-axis: label_tile",
+   "Common in Quadrants III, IV: label_tile",
+   "dx positive, f(x) negative: label_tile",
+   "Take magnitude of integral: label_tile",
+   "Split integral at roots: label_tile",
+   "Avoids area cancellation: label_tile",
+   "Sum of component magnitudes: label_tile",
+   "Absolute value inside sign: label_tile",
+   "Strip area: dA = x dy: ascii_subscript",
+   "Splits the integral: label_tile",
+   "Indicates sign change: label_tile",
+   "Vertical slices y dx: label_tile",
+   "Verify with geometry: label_tile",
+   "Symmetric about x-axis: label_tile",
+   "Symmetric about x-axis: label_tile",
+   "Symmetric about y-axis: label_tile",
+   "ANCHOR A = 16/(3ab): worked_calc",
+   "Sum absolute values: label_tile",
+   "Mandatory for distance: label_tile",
+   "Sketch first: label_tile",
+   "Change limits to t-values: label_tile",
+   "t traces the boundary: label_tile",
+   "Split integrals at the roots: label_tile",
+   "Avoid net displace­ment: label_tile",
+   "Odd function property: label_tile",
+   "Inverse of derivative: label_tile",
+   "Sum of vertical strips: label_tile",
+   "dA = y dx: ascii_subscript",
+   "Sum strips from a to b: label_tile",
+   "dA = x dy: ascii_subscript",
+   "Negative if left of y-axis: label_tile",
+   "Split if crossing axis: label_tile",
+   "A = 4 × Area in 1st quad: tex_residue",
+   "Inverse operations: label_tile",
+   "Fails for discon­tinuities: label_tile",
+   "Uses ep­silon-delta rigor: label_tile",
+   "Inverse method of tangents: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 35,
+   "fact_ascii_subscript": 3,
+   "anchor_worked_calc": 1,
+   "fact_tex_residue": 1
+  },
+  "reject": {
+   "tile_fit": 2,
+   "under_2_after_lint": 12,
+   "anchor_glyph": 1,
+   "number_not_in_source": 1,
+   "quote_not_verbatim": 5,
+   "no_source_card": 1,
+   "under_2_after_gates": 3,
+   "verifier_this_anchor": 15,
+   "under_2_after_verify": 10,
+   "verifier_correct": 5,
+   "verifier_entailed": 1,
+   "verifier_teaches": 12,
+   "ambiguous_across_anchors": 1
+  },
+  "trap_sources": {
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-math12-aoi-v3-040",
+    "fact": "Antide­rivative: m/(2x²) + cx",
+    "quote": "the antiderivative (m/2)x² + cx, representing a parabolic area function.",
+    "why": "m/(2x²) is algebraically incorrect; should be (m/2)x².",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-aoi-v3-063",
+    "fact": "f even: ∫ = 2 ∫₀^a f(x) dx",
+    "quote": "If f(x) is even, ∫₋ₐ^a f(x) dx = 2 ∫₀^a f(x) dx",
+    "why": "Left side has isolated integral sign with no limits; algebraically meaningless.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-aoi-v3-072",
+    "fact": "Left of y-axis: area is negative",
+    "quote": "areas to the left of the y-axis are negative and must be absolute-valued",
+    "why": "Geometric area is always positive; the integral evaluates to a negative.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-aoi-v3-096",
+    "fact": "Needs: function continuity",
+    "quote": "proved that for a continuous function, the limit of the Riemann sum exists.",
+    "why": "Integrability does not strictly require continuity (Riemann integrable).",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-aoi-v3-097",
+    "fact": "Interval [root, peak]: Area 1",
+    "quote": "interval of length π/2 between a root and a peak always has an area of 1.",
+    "why": "Missing the necessary condition 'for sin(x) or cos(x)'.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 26,
+   "canon": 0
+  },
+  "facts_checked": 133,
+  "escalated": 133,
+  "escalate_why": {
+   "all_pro": 133
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 106,
+  "struct_sets": 0,
+  "writer_cards": 78,
+  "writer_skips": [
+   {
+    "card": "wc-math12-aoi-v3-024",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math12-aoi-v3-029",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math12-aoi-v3-043",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math12-aoi-v3-048",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math12-aoi-v3-049",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-math12-aoi-v3-055",
+    "why": "Redundant with cluster c0 and c2"
+   },
+   {
+    "card": "wc-math12-aoi-v3-083",
+    "why": "Mainly historical context without formulaic facts"
+   },
+   {
+    "card": "wc-math12-aoi-v3-084",
+    "why": "Descriptive history with no specific formulas"
+   },
+   {
+    "card": "wc-math12-aoi-v3-086",
+    "why": "Historical summary lacking distinct JEE facts"
+   },
+   {
+    "card": "wc-math12-aoi-v3-091",
+    "why": "Historical comparison without distinct mathematical facts"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math12-aoi-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-004",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-014",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-015",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-015",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-016",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-016",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-017",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-018",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-018",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-020",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-020",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-023",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-023",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-023",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-025",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-025",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-025",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-026",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-026",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-028",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-028",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-028",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-034",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-035",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-035",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-040",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-042",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-042",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-042",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-051",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-051",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-054",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-054",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-054",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-060",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-062",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-062",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-063",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-063",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-063",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-065",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-065",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-067",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-067",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-067",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-068",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-071",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-071",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-072",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-072",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-073",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-073",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-079",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-079",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-080",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-081",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-082",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-082",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-082",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-087",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-087",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-092",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-092",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-094",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-094",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-094",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-094",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-095",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-095",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-096",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-096",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-097",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-097",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-097",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-098",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-098",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-099",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-099",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-aoi-v3-099",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 5,
+  "live_cards": 87,
+  "pilot_cards": 0,
+  "eligible": 78,
+  "skipped": 9,
+  "skip_reasons": {
+   "worked_example": 7,
+   "procedure_only": 1,
+   "near_duplicate": 1
+  },
+  "drafted_sets": 51,
+  "traps_proposed": 5,
+  "reanchor": [
+   {
+    "from_anchor": "A = ∫aβ y dx",
+    "fact": "Symmetry: double result",
+    "quote": "If the curve is symmetric about an axis, integrate over half the region and double the result.",
+    "source_card_id": "wc-math12-aoi-v3-004",
+    "level": 50,
+    "better": "Even Function Area"
+   },
+   {
+    "from_anchor": "Conic Symmetry",
+    "fact": "Odd function: integral is 0",
+    "quote": "the plain integral gives 0 for odd functions.",
+    "source_card_id": "wc-math12-aoi-v3-014",
+    "level": 70,
+    "better": "Even Function Area"
+   },
+   {
+    "from_anchor": "∫ √(a² − x²) dx",
+    "fact": "For ellipse: y = (b/a)√(a²−x²)",
+    "quote": "For the ellipse, y = (b/a)√(a² - x²). Thus, both shapes lead to the same functional form of the integral.",
+    "source_card_id": "wc-math12-aoi-v3-016",
+    "level": 40,
+    "better": "y = (b/a)√(a² − x²)"
+   },
+   {
+    "from_anchor": "∫ √(a² − x²) dx",
+    "fact": "Represents height of arc",
+    "quote": "The square root of a difference of squares is the algebraic way of describing the height of a circular arc.",
+    "source_card_id": "wc-math12-aoi-v3-016",
+    "level": 20,
+    "better": "y = √(a² − x²)"
+   },
+   {
+    "from_anchor": "∫√(a² − x²) dx",
+    "fact": "Quadrant area: πr²/4",
+    "quote": "For a circle quadrant of radius r, area is always πr²/4.",
+    "source_card_id": "wc-math12-aoi-v3-035",
+    "level": 25,
+    "better": "A = π a²"
+   },
+   {
+    "from_anchor": "y = 2√(ax)",
+    "fact": "Total Area: double upper",
+    "quote": "calculate the upper area and double it due to symmetry.",
+    "source_card_id": "wc-math12-aoi-v3-051",
+    "level": 35,
+    "better": "Area of y² = 4ax"
+   },
+   {
+    "from_anchor": "Even Function Area",
+    "fact": "Circle/El­lipse: 4 × Q1",
+    "quote": "For a circle or ellipse, which have both axial and origin symmetry, we calculate the area in the first quadrant (x > 0, y > 0) and multiply by 4",
+    "source_card_id": "wc-math12-aoi-v3-063",
+    "level": 45,
+    "better": "Conic Symmetry"
+   },
+   {
+    "from_anchor": "∫√(a² − x²) dx from 0 to a/2",
+    "fact": "y = √(a² − x²): upper semicircle",
+    "quote": "y = √(a² - x²) represents the upper semi-circle of radius a",
+    "source_card_id": "wc-math12-aoi-v3-065",
+    "level": 20,
+    "better": "y = √(a² − x²)"
+   },
+   {
+    "from_anchor": "∫√x dx from 0 to 4",
+    "fact": "Antide­rivative: (2/3)x^(3/2)",
+    "quote": "For n=1/2, the antiderivative is (2/3)x^(3/2)",
+    "source_card_id": "wc-math12-aoi-v3-067",
+    "level": 10,
+    "better": "Integration Power Rule"
+   },
+   {
+    "from_anchor": "∫ 1/x dx from 1 to e",
+    "fact": "Antide­rivative: ln|x|",
+    "quote": "Its antiderivative is the natural logarithm, ln|x|",
+    "source_card_id": "wc-math12-aoi-v3-073",
+    "level": 15,
+    "better": "Antide­rivative"
+   },
+   {
+    "from_anchor": "Area of Ellipse πab",
+    "fact": "First quadrant: (b/a)√(a² − x²)",
+    "quote": "isolating y, we get y = (b/a)√(a² - x²)",
+    "source_card_id": "wc-math12-aoi-v3-079",
+    "level": 35,
+    "better": "y = (b/a)√(a² − x²)"
+   },
+   {
+    "from_anchor": "Area of Curves",
+    "fact": "Circle: Area = πr²",
+    "quote": "For a circle x² + y² = r², total area is πr²",
+    "source_card_id": "wc-math12-aoi-v3-092",
+    "level": 10,
+    "better": "A = π a²"
+   },
+   {
+    "from_anchor": "Area of Curves",
+    "fact": "Ellipse: Area = πab",
+    "quote": "For an ellipse x²/a² + y²/b² = 1, total area is πab",
+    "source_card_id": "wc-math12-aoi-v3-092",
+    "level": 35,
+    "better": "Area of Ellipse πab"
+   },
+   {
+    "from_anchor": "Method of exhaustion",
+    "fact": "A = lim n→∞ Σ f(xᵢ) Δx",
+    "quote": "A = limn → ∞ Σᵢ₌₁ⁿ f(xᵢ) Δ x",
+    "source_card_id": "wc-math12-aoi-v3-094",
+    "level": 30,
+    "better": "Definite Integral"
+   },
+   {
+    "from_anchor": "Integrable function",
+    "fact": "lim Δx→0 Σ f(xᵢ) Δx = I",
+    "quote": "limΔ x → 0 Σ f(xᵢ) Δ x = I",
+    "source_card_id": "wc-math12-aoi-v3-099",
+    "level": 45,
+    "better": "Definite Integral"
+   }
+  ],
+  "qa": 0,
+  "accepted_sets": 41,
+  "spent": 0.5152,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math12-aoi-v3-001",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = ∫aβ f(x) dx",
+    "level": 30,
+    "why": "Fundamental formula for finding the geometric area under a continuous curve using integration."
+   },
+   "level": 30,
+   "level_reason": "Introduction to application of integrals in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-001.f1",
+     "text": "Interval: [a, b]",
+     "peek": "The method assumes the function is defined and integrable over the interval [a, b]",
+     "level": 15,
+     "level_reason": "Basic requirement for the definite integral to exist.",
+     "type": "condition",
+     "source_quote": "The method assumes the function is defined and integrable over the interval [a, b].",
+     "source_card_id": "wc-math12-aoi-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the condition for the integration limits."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-001.f2",
+     "text": "Limits: ordinates x=a, x=b",
+     "peek": "Area is bounded by y = f(x), the x-axis, and two specific vertical lines called ordinates (x = a and x = b)",
+     "level": 10,
+     "level_reason": "Definition of integration boundaries.",
+     "type": "condition",
+     "source_quote": "area of a region bounded by a continuous curve y = f(x), the x-axis, and two specific vertical lines called ordinates",
+     "source_card_id": "wc-math12-aoi-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the limits."
+     }
+    }
+   ],
+   "lookalike_key": "area-integral",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-001"
+   ],
+   "source_quotes": [
+    "The method assumes the function is defined and integrable over the interval [a, b].",
+    "area of a region bounded by a continuous curve y = f(x), the x-axis, and two specific vertical lines called ordinates"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental formula for finding the geometric area under a continuous curve using integration."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-003",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "dA = y dx",
+    "level": 25,
+    "why": "Represents the infinitesimal building block (strip) used to calculate total area."
+   },
+   "level": 25,
+   "level_reason": "Foundational differential geometry for calculus students.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-003.f1",
+     "text": "Strip is a rectangle",
+     "peek": "Since the strip is extremely narrow (width dx), its top edge can be considered flat, making it a rectangle",
+     "level": 20,
+     "level_reason": "Conceptual basis for the differential area formula.",
+     "type": "other",
+     "source_quote": "Since the strip is extremely narrow (width dx), its top edge can be considered flat, making it a rectangle.",
+     "source_card_id": "wc-math12-aoi-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric approximation of the strip."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-003.f2",
+     "text": "Height: y = f(x)",
+     "peek": "The base is dx and the height is the value of the function y at that x-coordinate",
+     "level": 15,
+     "level_reason": "Identifies the components of the differential area.",
+     "type": "symbol",
+     "source_quote": "the base is dx and the height is the value of the function y at that x-coordinate.",
+     "source_card_id": "wc-math12-aoi-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the height component of the differential area."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-003.f3",
+     "text": "Needs: unique height y for x",
+     "peek": "This logic fails if the height y is not unique for a given x",
+     "level": 55,
+     "level_reason": "Important limit on the applicability of vertical strips.",
+     "type": "condition",
+     "source_quote": "This logic fails if the height y is not unique for a given x.",
+     "source_card_id": "wc-math12-aoi-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a necessary condition for the formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-003"
+   ],
+   "source_quotes": [
+    "Since the strip is extremely narrow (width dx), its top edge can be considered flat, making it a rectangle.",
+    "the base is dx and the height is the value of the function y at that x-coordinate.",
+    "This logic fails if the height y is not unique for a given x."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represents the infinitesimal building block (strip) used to calculate total area."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-005",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Physical Area",
+    "level": 40,
+    "why": "Clarifies that area is a magnitude, distinct from the algebraic value of an integral."
+   },
+   "level": 40,
+   "level_reason": "Conceptual hurdle: area vs. definite integral.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-005.f1",
+     "text": "f(x) must be non-neg­ative",
+     "peek": "For the integral to yield the 'physical area', f(x) must be non-negative on [a, b]",
+     "level": 30,
+     "level_reason": "Differentiates between signed integral and area.",
+     "type": "condition",
+     "source_quote": "For the integral to yield the 'physical area', f(x) must be non-negative on [a, b].",
+     "source_card_id": "wc-math12-aoi-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a necessary condition for physical area."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-005.f2",
+     "text": "Neg: area is |∫ y dx|",
+     "peek": "If the curve is below the x-axis, the area is the absolute value of the integral",
+     "level": 45,
+     "level_reason": "Teaches handling of negative function values.",
+     "type": "consequence",
+     "source_quote": "if the curve is below the x-axis, the area is |∫ y dx|.",
+     "source_card_id": "wc-math12-aoi-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how to handle negative regions for physical area."
+     }
+    }
+   ],
+   "lookalike_key": "signed-area",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-005"
+   ],
+   "source_quotes": [
+    "For the integral to yield the 'physical area', f(x) must be non-negative on [a, b].",
+    "if the curve is below the x-axis, the area is |∫ y dx|."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Clarifies that area is a magnitude, distinct from the algebraic value of an integral."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-007",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "dA = x dy",
+    "level": 45,
+    "why": "Alternative strip orientation used for regions bounded by the y-axis."
+   },
+   "level": 45,
+   "level_reason": "Secondary method of integration along the other axis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-007.f1",
+     "text": "Integrand must be in y",
+     "peek": "If you see 'dy' in the integral, the function inside must be in terms of y",
+     "level": 40,
+     "level_reason": "Operational rule for horizontal integration.",
+     "type": "condition",
+     "source_quote": "If you see 'dy' in the integral, the function inside must be in terms of y.",
+     "source_card_id": "wc-math12-aoi-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a critical rule for evaluating the integral."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-007.f2",
+     "text": "Length: x = g(y)",
+     "peek": "The length of this strip is the distance from the y-axis to the curve, which is the value of x",
+     "level": 25,
+     "level_reason": "Geometric definition of the strip length.",
+     "type": "symbol",
+     "source_quote": "The length of this strip is the distance from the y-axis to the curve, which is the value of x",
+     "source_card_id": "wc-math12-aoi-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the length component of the differential area."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-007"
+   ],
+   "source_quotes": [
+    "If you see 'dy' in the integral, the function inside must be in terms of y.",
+    "The length of this strip is the distance from the y-axis to the curve, which is the value of x"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Alternative strip orientation used for regions bounded by the y-axis."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-014",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Conic Symmetry",
+    "level": 55,
+    "why": "Exploiting standard geometry to simplify calculus calculations."
+   },
+   "level": 55,
+   "level_reason": "Applying symmetry to solve standard JEE conic problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-014.f1",
+     "text": "Standard forms: center origin",
+     "peek": "This logic holds only for standard forms centered at the origin",
+     "level": 45,
+     "level_reason": "Essential constraint for using the multiplier method.",
+     "type": "condition",
+     "source_quote": "This logic holds only for standard forms centered at the origin.",
+     "source_card_id": "wc-math12-aoi-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the applicability condition for this symmetry."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-014.f2",
+     "text": "Circle: 4 × ∫ in Quadrant I",
+     "peek": "Calculate area in the first quadrant and multiply by four for circles and ellipses",
+     "level": 40,
+     "level_reason": "Standard efficiency technique for conic area.",
+     "type": "other",
+     "source_quote": "calculate the area in the first quadrant (where x and y are positive) and multiply by four.",
+     "source_card_id": "wc-math12-aoi-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the method for applying symmetry to circles."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-014"
+   ],
+   "source_quotes": [
+    "This logic holds only for standard forms centered at the origin.",
+    "calculate the area in the first quadrant (where x and y are positive) and multiply by four."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Exploiting standard geometry to simplify calculus calculations."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-015",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "y = √(a² − x²)",
+    "level": 20,
+    "why": "Defines the upper semi-circle function used for area integration in the first quadrant."
+   },
+   "level": 20,
+   "level_reason": "Introductory step for area under circular curves in NCERT.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-015.f1",
+     "text": "Defines upper semi-circle",
+     "peek": "The positive sign in y = ±√(a² - x²) represents the upper semi-circle.",
+     "level": 15,
+     "level_reason": "Basics of splitting a circle equation into functions for integration.",
+     "type": "consequence",
+     "source_quote": "The positive sign represents the upper semi-circle, while the negative sign represents the lower semi-circle.",
+     "source_card_id": "wc-math12-aoi-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the positive root."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-015.f2",
+     "text": "Valid for y ≥ 0",
+     "peek": "In the first quadrant where y ≥ 0, the positive branch must be used.",
+     "level": 25,
+     "level_reason": "Relates the algebraic sign to the geometric quadrant.",
+     "type": "condition",
+     "source_quote": "When we restrict our calculation to the first quadrant (where y ≥ 0), we must explicitly use the positive branch.",
+     "source_card_id": "wc-math12-aoi-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the condition under which the positive branch is used."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-015.f3",
+     "text": "Continuous on [0, a]",
+     "peek": "The function f(x) = √(a² - x²) is continuous and non-negative between x = 0 and x = a.",
+     "level": 30,
+     "level_reason": "Interval properties for definite integration.",
+     "type": "condition",
+     "source_quote": "This function f(x) = √(a² - x²) is continuous and non-negative between x = 0 and x = a.",
+     "source_card_id": "wc-math12-aoi-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the mathematical properties of the function."
+     }
+    }
+   ],
+   "lookalike_key": "circle-branch",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-015"
+   ],
+   "source_quotes": [
+    "The positive sign represents the upper semi-circle, while the negative sign represents the lower semi-circle.",
+    "When we restrict our calculation to the first quadrant (where y ≥ 0), we must explicitly use the positive branch.",
+    "This function f(x) = √(a² - x²) is continuous and non-negative between x = 0 and x = a."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the upper semi-circle function used for area integration in the first quadrant."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-017",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "∫√(a²−x²)dx Formula",
+    "level": 40,
+    "why": "Direct antiderivative used to evaluate the area of circular and elliptical segments."
+   },
+   "level": 40,
+   "level_reason": "Requires memorization and application of a complex antiderivative.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-017.f1",
+     "text": "Term 2: (a²/2) sin⁻¹(x/a)",
+     "peek": "The second term of the integral represents the area of the circular sector.",
+     "level": 40,
+     "level_reason": "Component analysis of the standard formula.",
+     "type": "other",
+     "source_quote": "the second term, (a²/2)arcsin(x/a), represents the area of the circular sector itself.",
+     "source_card_id": "wc-math12-aoi-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a specific term in the resulting formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-017.f2",
+     "text": "Angles must be in radians",
+     "peek": "The arcsin(x/a) term must use the principal branch, meaning the output angle is in radians.",
+     "level": 45,
+     "level_reason": "Critical unit constraint in calculus to avoid traps.",
+     "type": "condition",
+     "source_quote": "the arcsin(x/a) term must use the principal branch, meaning the output angle is in radians.",
+     "source_card_id": "wc-math12-aoi-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a necessary unit requirement for the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-017.f3",
+     "text": "At x = a, first term is 0",
+     "peek": "At the upper limit x = a, (x/2)√(a² - x²) becomes zero as the radical vanishes.",
+     "level": 30,
+     "level_reason": "Helpful shortcut for evaluating definite integrals of conics.",
+     "type": "value",
+     "source_quote": "At the upper limit x = a, the first term always becomes zero since √(a² - a²) = 0.",
+     "source_card_id": "wc-math12-aoi-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches an evaluation property of the formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-017"
+   ],
+   "source_quotes": [
+    "the second term, (a²/2)arcsin(x/a), represents the area of the circular sector itself.",
+    "the arcsin(x/a) term must use the principal branch, meaning the output angle is in radians.",
+    "At the upper limit x = a, the first term always becomes zero since √(a² - a²) = 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Direct antiderivative used to evaluate the area of circular and elliptical segments."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-018",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Circular Limits: 0 to a",
+    "level": 20,
+    "why": "Defines the integration interval for calculating the first-quadrant area of a circle."
+   },
+   "level": 20,
+   "level_reason": "Fundamental setup for definite integration in AOI.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-018.f1",
+     "text": "x is 0 on y-axis",
+     "peek": "The leftmost point in the first quadrant for a circle at origin is x = 0.",
+     "level": 10,
+     "level_reason": "Basic coordinate boundary identification.",
+     "type": "condition",
+     "source_quote": "the leftmost point in the first quadrant is on the y-axis, where x = 0.",
+     "source_card_id": "wc-math12-aoi-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the lower limit geometrically."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-018.f2",
+     "text": "x is a on x-axis",
+     "peek": "The rightmost point in the first quadrant for a circle of radius 'a' is x = a.",
+     "level": 10,
+     "level_reason": "Basic coordinate boundary identification.",
+     "type": "condition",
+     "source_quote": "The rightmost point is on the x-axis, where x = a.",
+     "source_card_id": "wc-math12-aoi-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the upper limit geometrically."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-018"
+   ],
+   "source_quotes": [
+    "the leftmost point in the first quadrant is on the y-axis, where x = 0.",
+    "The rightmost point is on the x-axis, where x = a."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the integration interval for calculating the first-quadrant area of a circle."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-020",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = π a²",
+    "level": 15,
+    "why": "The total area of a circle x² + y² = a² derived by integrating and using symmetry."
+   },
+   "level": 15,
+   "level_reason": "Standard result taught early in AOI.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-020.f1",
+     "text": "Total = 4 × Quadrant Area",
+     "peek": "The complete area is found by multiplying the first-quadrant integral by 4.",
+     "level": 15,
+     "level_reason": "Utilizing symmetry to simplify integration.",
+     "type": "consequence",
+     "source_quote": "The complete area of a circle x² + y² = a² is four times the first-quadrant area",
+     "source_card_id": "wc-math12-aoi-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the relationship to the integrated quadrant area."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-020.f2",
+     "text": "Units are square units",
+     "peek": "The result of ∫y dx will be in square units, consistent with area dimensions.",
+     "level": 10,
+     "level_reason": "Basic dimension check.",
+     "type": "unit",
+     "source_quote": "the units of the result will be square units, consistent with the product of the two linear dimensions",
+     "source_card_id": "wc-math12-aoi-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the dimensional units of the area formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-020.f3",
+     "text": "For x² + y² = 16, a = 4",
+     "peek": "If the equation is x² + y² = 16, the radius 'a' is 4, not 16.",
+     "level": 25,
+     "level_reason": "Common trap involving R² in the standard equation.",
+     "type": "example",
+     "source_quote": "if given x² + y² = 16, the radius is 4, not 16.",
+     "source_card_id": "wc-math12-aoi-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how to correctly extract the radius from the equation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-020"
+   ],
+   "source_quotes": [
+    "The complete area of a circle x² + y² = a² is four times the first-quadrant area",
+    "the units of the result will be square units, consistent with the product of the two linear dimensions",
+    "if given x² + y² = 16, the radius is 4, not 16."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The total area of a circle x² + y² = a² derived by integrating and using symmetry."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-021",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "A = 4 ∫₀^a √(a² − y²) dy",
+    "level": 35,
+    "why": "Calculation of circular area using horizontal strips instead of vertical ones."
+   },
+   "level": 35,
+   "level_reason": "Alternative integration method for the same geometric shape.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-021.f1",
+     "text": "x = √(a² − y²)",
+     "peek": "To integrate along the y-axis for a circle, solve for x in terms of y.",
+     "level": 25,
+     "level_reason": "Algebraic rearrangement for y-axis integration.",
+     "type": "symbol",
+     "source_quote": "For a circle x² + y² = a², we solve for x in terms of y: x = √(a² - y²).",
+     "source_card_id": "wc-math12-aoi-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how to express x in terms of y."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-021.f2",
+     "text": "Limits must be y-values",
+     "peek": "When integrating with respect to dy, the limits must correspond to the y-axis boundaries.",
+     "level": 40,
+     "level_reason": "Common procedural trap in calculus.",
+     "type": "condition",
+     "source_quote": "Using x-axis limits (a, b) while integrating with respect to dy; limits must match the variable",
+     "source_card_id": "wc-math12-aoi-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a necessary rule for limits in dy integration."
+     }
+    }
+   ],
+   "lookalike_key": "strip-method",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-021"
+   ],
+   "source_quotes": [
+    "For a circle x² + y² = a², we solve for x in terms of y: x = √(a² - y²).",
+    "Using x-axis limits (a, b) while integrating with respect to dy; limits must match the variable"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculation of circular area using horizontal strips instead of vertical ones."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-023",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "y = (b/a)√(a² − x²)",
+    "level": 35,
+    "why": "Expresses the upper boundary of an ellipse for vertical strip integration."
+   },
+   "level": 35,
+   "level_reason": "Necessary algebraic step for ellipse area problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-023.f1",
+     "text": "From x²/a² + y²/b² = 1",
+     "peek": "This explicit form is derived by rearranging the standard implicit ellipse equation.",
+     "level": 30,
+     "level_reason": "Derivation of the function from the conic equation.",
+     "type": "cause",
+     "source_quote": "The standard equation x²/a² + y²/b² = 1 implicitly defines two functions for y.",
+     "source_card_id": "wc-math12-aoi-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the origin of the rearranged equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-023.f2",
+     "text": "b/a is vertical scale",
+     "peek": "The factor (b/a) scales a circle of radius 'a' into an ellipse of height 'b'.",
+     "level": 45,
+     "level_reason": "Geometric insight into transformations.",
+     "type": "other",
+     "source_quote": "The factor (b/a) acts as a vertical scaling factor that transforms a circle of radius 'a' into an ellipse",
+     "source_card_id": "wc-math12-aoi-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric meaning of the b/a factor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-023.f3",
+     "text": "x must be in [−a, a]",
+     "peek": "The value inside the square root is non-negative only within the interval from -a to a.",
+     "level": 35,
+     "level_reason": "Domain of the elliptical function.",
+     "type": "condition",
+     "source_quote": "value inside the square root must be non-negative, which is guaranteed within the interval x in [-a, a].",
+     "source_card_id": "wc-math12-aoi-v3-023",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the domain validity for the expression."
+     }
+    }
+   ],
+   "lookalike_key": "ellipse-y",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-023"
+   ],
+   "source_quotes": [
+    "The standard equation x²/a² + y²/b² = 1 implicitly defines two functions for y.",
+    "The factor (b/a) acts as a vertical scaling factor that transforms a circle of radius 'a' into an ellipse",
+    "value inside the square root must be non-negative, which is guaranteed within the interval x in [-a, a]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Expresses the upper boundary of an ellipse for vertical strip integration."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-025",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Area = π a b",
+    "level": 20,
+    "why": "The total area enclosed by a standard ellipse with semi-axes a and b."
+   },
+   "level": 20,
+   "level_reason": "Crucial standard result for JEE Mathematics and Physics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-025.f1",
+     "text": "a, b are semi-axes",
+     "peek": "In the formula πab, 'a' and 'b' represent the semi-major and semi-minor axes, not full lengths.",
+     "level": 15,
+     "level_reason": "Fundamental definition of ellipse parameters.",
+     "type": "symbol",
+     "source_quote": "where 'a' is the semi-major axis and 'b' is the semi-minor axis.",
+     "source_card_id": "wc-math12-aoi-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the variables in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-025.f2",
+     "text": "Dimensions: [Length]²",
+     "peek": "The area result has dimensions of length squared, consistent with area units.",
+     "level": 10,
+     "level_reason": "Basic physical consistency check.",
+     "type": "dimension",
+     "source_quote": "The dimensions of the result are [Length]², consistent with the units of area.",
+     "source_card_id": "wc-math12-aoi-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Confirms the dimensional consistency of the result."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-025.f3",
+     "text": "Quadrant area is πab/4",
+     "peek": "If only the first quadrant area is required, the total πab is divided by 4.",
+     "level": 25,
+     "level_reason": "Application of symmetry to the final result.",
+     "type": "value",
+     "source_quote": "If the question asks for the area in the first quadrant only, it is (6π)/4 = 1.5π.",
+     "source_card_id": "wc-math12-aoi-v3-025",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the area for a single quadrant."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-025"
+   ],
+   "source_quotes": [
+    "where 'a' is the semi-major axis and 'b' is the semi-minor axis.",
+    "The dimensions of the result are [Length]², consistent with the units of area.",
+    "If the question asks for the area in the first quadrant only, it is (6π)/4 = 1.5π."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The total area enclosed by a standard ellipse with semi-axes a and b."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-026",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = π a² (when a = b)",
+    "level": 30,
+    "why": "A circle is a special case of an ellipse where the semi-axes are equal."
+   },
+   "level": 30,
+   "level_reason": "Conceptual link between different conic areas.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-026.f1",
+     "text": "Eccentricity is zero",
+     "peek": "A circle is an ellipse with zero eccentricity and equal semi-axes.",
+     "level": 40,
+     "level_reason": "Connects AOI with coordinate geometry concepts.",
+     "type": "condition",
+     "source_quote": "A circle is a special case of an ellipse where the eccentricity is zero and the semi-axes are equal",
+     "source_card_id": "wc-math12-aoi-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the geometric property of this special case."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math12-aoi-v3-025",
+      "correction": "Eccentricity becomes zero only when an ellipse transforms into a circle (a=b)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-026.f2",
+     "text": "b/a ratio is 1",
+     "peek": "For a circle, the scaling ratio b/a used in ellipse integration becomes exactly 1.",
+     "level": 30,
+     "level_reason": "Validates integration constants.",
+     "type": "value",
+     "source_quote": "integration steps for a circle follow the same logic as the ellipse but with a constant b/a ratio of 1.",
+     "source_card_id": "wc-math12-aoi-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the effect on the scaling factor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-026.f3",
+     "text": "Substitute a = r, b = r",
+     "peek": "Substituting r for both a and b in the ellipse formula πab yields the circle area πr².",
+     "level": 20,
+     "level_reason": "Consistency check between general and specific formulas.",
+     "type": "other",
+     "source_quote": "If we substitute a = r and b = r into the ellipse area formula πab, we get π(r)(r) = πr².",
+     "source_card_id": "wc-math12-aoi-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the substitution to derive the circle formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-026"
+   ],
+   "source_quotes": [
+    "A circle is a special case of an ellipse where the eccentricity is zero and the semi-axes are equal",
+    "integration steps for a circle follow the same logic as the ellipse but with a constant b/a ratio of 1.",
+    "If we substitute a = r and b = r into the ellipse area formula πab, we get π(r)(r) = πr²."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A circle is a special case of an ellipse where the semi-axes are equal."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-028",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "A = 4 ∫₀^b x dy",
+    "level": 40,
+    "why": "Determining ellipse area by integrating horizontal strips along the y-axis."
+   },
+   "level": 40,
+   "level_reason": "Advanced alternative method for finding areas of bounded regions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-028.f1",
+     "text": "x = (a/b)√(b² − y²)",
+     "peek": "For horizontal strips, x must be expressed as a function of y.",
+     "level": 35,
+     "level_reason": "Algebraic requirement for horizontal integration.",
+     "type": "symbol",
+     "source_quote": "In this case, we express x as a function of y: x = (a/b)√(b² - y²).",
+     "source_card_id": "wc-math12-aoi-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the function form for horizontal integration."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-028.f2",
+     "text": "Limits: y = 0 to y = b",
+     "peek": "Integrating horizontal strips in the first quadrant requires y-limits from 0 to b.",
+     "level": 30,
+     "level_reason": "Interval identification for the y-variable.",
+     "type": "condition",
+     "source_quote": "Integrating from y = 0 to y = b gives the first quadrant area.",
+     "source_card_id": "wc-math12-aoi-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the correct limits for the integral."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-028.f3",
+     "text": "Yields same πab",
+     "peek": "Due to symmetry, the horizontal strip method gives the same total area as vertical strips.",
+     "level": 25,
+     "level_reason": "Verification of result consistency.",
+     "type": "consequence",
+     "source_quote": "the horizontal strip method yields the exact same total area (πab) as the vertical strip method.",
+     "source_card_id": "wc-math12-aoi-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Confirms the result matches vertical integration."
+     }
+    }
+   ],
+   "lookalike_key": "strip-method",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-028"
+   ],
+   "source_quotes": [
+    "In this case, we express x as a function of y: x = (a/b)√(b² - y²).",
+    "Integrating from y = 0 to y = b gives the first quadrant area.",
+    "the horizontal strip method yields the exact same total area (πab) as the vertical strip method."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determining ellipse area by integrating horizontal strips along the y-axis."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-031",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = ∫ x dy",
+    "level": 30,
+    "why": "Calculates area relative to the y-axis, ideal for horizontal parabolas."
+   },
+   "level": 30,
+   "level_reason": "Introduces area calculation using y-axis integration, a standard JEE technique.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-031.f1",
+     "text": "x is horizontal strip height",
+     "peek": "The horizontal strip height x is identified by rewriting the equation as x = f(y)",
+     "level": 25,
+     "level_reason": "Basic concept of changing the variable of integration for areas.",
+     "type": "consequence",
+     "source_quote": "This identifies x as the 'height' of a horizontal strip relative to the y-axis.",
+     "source_card_id": "wc-math12-aoi-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric role of x in this integral."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-031.f2",
+     "text": "Check x > 0 or x < 0",
+     "peek": "Check if the region lies to the right (x > 0) or left (x < 0) to ensure the area is positive",
+     "level": 40,
+     "level_reason": "Condition to ensure the calculated area is geometrically positive.",
+     "type": "condition",
+     "source_quote": "Always check if the region lies to the right (x > 0) or left (x < 0) of the y-axis",
+     "source_card_id": "wc-math12-aoi-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a necessary check for proper sign computation."
+     }
+    }
+   ],
+   "lookalike_key": "area-integration",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-031"
+   ],
+   "source_quotes": [
+    "This identifies x as the 'height' of a horizontal strip relative to the y-axis.",
+    "Always check if the region lies to the right (x > 0) or left (x < 0) of the y-axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates area relative to the y-axis, ideal for horizontal parabolas."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-034",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Area = πab",
+    "level": 20,
+    "why": "Quickly finds the total area of an ellipse without complex integration."
+   },
+   "level": 20,
+   "level_reason": "Essential shortcut for JEE ellipse problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-034.f1",
+     "text": "Valid for a > b or b > a",
+     "peek": "The formula Area = πab remains valid regardless of whether the ellipse is horizontal or vertical",
+     "level": 20,
+     "level_reason": "General applicability of the ellipse area formula.",
+     "type": "condition",
+     "source_quote": "The formula πab works regardless of whether a > b or b > a.",
+     "source_card_id": "wc-math12-aoi-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the formula's validity independent of orientation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-034.f2",
+     "text": "Area depends linearly on a, b",
+     "peek": "The area depends linearly on both semi-axes; doubling one axis doubles the total area",
+     "level": 35,
+     "level_reason": "Conceptual understanding of scaling in elliptical geometry.",
+     "type": "consequence",
+     "source_quote": "The area depends linearly on both semi-axes; doubling one axis doubles the area.",
+     "source_card_id": "wc-math12-aoi-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the linear dependency on the semi-axes."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-034"
+   ],
+   "source_quotes": [
+    "The formula πab works regardless of whether a > b or b > a.",
+    "The area depends linearly on both semi-axes; doubling one axis doubles the area."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quickly finds the total area of an ellipse without complex integration."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-035",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "∫√(a² − x²) dx",
+    "level": 40,
+    "why": "Standard integral for circular areas and first quadrant sectors."
+   },
+   "level": 40,
+   "level_reason": "Focuses on the integration technique required for bounded circular regions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-035.f1",
+     "text": "Term 2 has a²/2 factor",
+     "peek": "The sine-inverse term in the expansion contains the coefficient (a²/2)",
+     "level": 45,
+     "level_reason": "Common error in applying the standard trigonometric integral.",
+     "type": "condition",
+     "source_quote": "Forgetting the (a²/2) factor in the sine-inverse term of the integration formula.",
+     "source_card_id": "wc-math12-aoi-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a specific term in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-035.f2",
+     "text": "Needs y > 0 for semicircle",
+     "peek": "The positive root y = √(a² - x²) applies strictly to the upper semicircle",
+     "level": 40,
+     "level_reason": "Understanding sign restrictions when solving for y from a circle equation.",
+     "type": "condition",
+     "source_quote": "It applies strictly to the positive root for the upper semicircle.",
+     "source_card_id": "wc-math12-aoi-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the geometric assumption of the integrand."
+     }
+    }
+   ],
+   "lookalike_key": "area-integration",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-035"
+   ],
+   "source_quotes": [
+    "Forgetting the (a²/2) factor in the sine-inverse term of the integration formula.",
+    "It applies strictly to the positive root for the upper semicircle."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard integral for circular areas and first quadrant sectors."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-046",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "1-Unit Rule",
+    "level": 50,
+    "why": "Symmetry shortcut: each π/2 quadrant of sin/cos has area exactly 1."
+   },
+   "level": 50,
+   "level_reason": "Powerful symmetry-based shortcut for JEE trigonometry problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-046.f1",
+     "text": "∫ cos x dx [0,π/2] = 1",
+     "peek": "Integrating cos x from 0 to π/2 results in exactly 1 square unit of area",
+     "level": 40,
+     "level_reason": "Standard result for trigonometric quadrants.",
+     "type": "value",
+     "source_quote": "Evaluating this from 0 to π/2 gives sin(π/2) - sin(0) = 1 - 0 = 1.",
+     "source_card_id": "wc-math12-aoi-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a concrete example of the rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-046.f2",
+     "text": "For A sin(Bx): Area = A/B",
+     "peek": "One quadrant of a scaled trig function A sin(Bx) has area A/B units",
+     "level": 75,
+     "level_reason": "Advanced shortcut for scaled and shifted waves in JEE.",
+     "type": "consequence",
+     "source_quote": "If the function is y = A sin(Bx), the area of one such quadrant scales to A/B units.",
+     "source_card_id": "wc-math12-aoi-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the scaling property of the 1-Unit Rule."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-046"
+   ],
+   "source_quotes": [
+    "Evaluating this from 0 to π/2 gives sin(π/2) - sin(0) = 1 - 0 = 1.",
+    "If the function is y = A sin(Bx), the area of one such quadrant scales to A/B units."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Symmetry shortcut: each π/2 quadrant of sin/cos has area exactly 1."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-052",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f(x, y) = f(x, −y)",
+    "level": 25,
+    "why": "A curve is symmetric about the x-axis if its equation remains unchanged when y is replaced by -y, like y² = 4ax."
+   },
+   "level": 25,
+   "level_reason": "Basics of symmetry-based area reduction in calculus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-052.f1",
+     "text": "Applies to y² = 4ax",
+     "peek": "For a parabola y² = 4ax, replacing y with (−y) simplifies back to the original equation.",
+     "level": 25,
+     "level_reason": "Application to the standard horizontal parabola.",
+     "type": "example",
+     "source_quote": "For a parabola y² = 4ax, replacing y with (-y) results in (-y)² = 4ax, which simplifies back to the original equation",
+     "source_card_id": "wc-math12-aoi-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a standard curve example."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-052.f2",
+     "text": "Total Area = 2 × Upper Area",
+     "peek": "The total area is exactly twice the area of the region above the x-axis.",
+     "level": 30,
+     "level_reason": "Calculation shortcut using symmetry.",
+     "type": "consequence",
+     "source_quote": "the total area bounded by the curve and a vertical line is exactly twice the area of the region above the x-axis",
+     "source_card_id": "wc-math12-aoi-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how to apply the symmetry to area problems."
+     }
+    }
+   ],
+   "lookalike_key": "parabola-symmetry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-052"
+   ],
+   "source_quotes": [
+    "For a parabola y² = 4ax, replacing y with (-y) results in (-y)² = 4ax, which simplifies back to the original equation",
+    "the total area bounded by the curve and a vertical line is exactly twice the area of the region above the x-axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A curve is symmetric about the x-axis if its equation remains unchanged when y is replaced by -y, like y² = 4ax."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-053",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f(x, y) = f(−x, y)",
+    "level": 25,
+    "why": "Standard vertical parabolas x² = 4ay are symmetric about the y-axis because replacing x with -x leaves the equation unchanged."
+   },
+   "level": 25,
+   "level_reason": "Basics of symmetry-based area reduction for vertical curves.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-053.f1",
+     "text": "True for x² = 4ay",
+     "peek": "Vertical parabolas x² = 4ay are symmetric about the y-axis because −x squared equals x².",
+     "level": 25,
+     "level_reason": "Application to standard vertical parabolas.",
+     "type": "example",
+     "source_quote": "For the parabola x² = 4ay, the left side (-x)² equals x², so the curve is identical on both sides of the y-axis",
+     "source_card_id": "wc-math12-aoi-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a standard curve example."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-053.f2",
+     "text": "Charac­teristic of f(x)=f(−x)",
+     "peek": "This symmetry is a characteristic of all even functions where f(x) = f(−x).",
+     "level": 35,
+     "level_reason": "Relating geometric symmetry to algebraic function properties.",
+     "type": "condition",
+     "source_quote": "This symmetry is a characteristic of all 'even functions' where f(x) = f(-x)",
+     "source_card_id": "wc-math12-aoi-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects the algebraic symmetry to the even function concept."
+     }
+    }
+   ],
+   "lookalike_key": "parabola-symmetry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-053"
+   ],
+   "source_quotes": [
+    "For the parabola x² = 4ay, the left side (-x)² equals x², so the curve is identical on both sides of the y-axis",
+    "This symmetry is a characteristic of all 'even functions' where f(x) = f(-x)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard vertical parabolas x² = 4ay are symmetric about the y-axis because replacing x with -x leaves the equation unchanged."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-058",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Trig Area Symmetry",
+    "level": 55,
+    "why": "Exploit the periodic nature of sine and cosine to simplify complex integration intervals into multiples of fundamental segments."
+   },
+   "level": 55,
+   "level_reason": "Advanced use of periodicity to simplify definite integrals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-058.f1",
+     "text": "One hump area = 2",
+     "peek": "One full hump of y = sin x or y = cos x (width π) has area 2 square units.",
+     "level": 40,
+     "level_reason": "Fundamental area value for trig functions.",
+     "type": "value",
+     "source_quote": "One full hump of y = sin x or y = cos x (width π) has area 2 square units",
+     "source_card_id": "wc-math12-aoi-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the area value of a single fundamental period segment."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-058.f2",
+     "text": "Area of [0, nπ] = n × 2",
+     "peek": "To calculate total area over [0, nπ], integrate over one half-period and multiply by n.",
+     "level": 60,
+     "level_reason": "Shortcut for multi-period intervals.",
+     "type": "consequence",
+     "source_quote": "When calculating the total area over a large interval [0, nπ], one can simply integrate over one half-period and multiply by n",
+     "source_card_id": "wc-math12-aoi-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a shortcut for multiple periods."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-058.f3",
+     "text": "Full period integral = 0",
+     "peek": "Integrating over a full period [0, 2π] directly results in zero because regions cancel out.",
+     "level": 50,
+     "level_reason": "Classic trap: area vs. signed integral.",
+     "type": "other",
+     "source_quote": "Integrating over a full period [0, 2π] directly for area, which results in zero because positive and negative regions cancel out",
+     "source_card_id": "wc-math12-aoi-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Warns about evaluating directly across positive/negative regions."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-058"
+   ],
+   "source_quotes": [
+    "One full hump of y = sin x or y = cos x (width π) has area 2 square units",
+    "When calculating the total area over a large interval [0, nπ], one can simply integrate over one half-period and multiply by n",
+    "Integrating over a full period [0, 2π] directly for area, which results in zero because positive and negative regions cancel out"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Exploit the periodic nature of sine and cosine to simplify complex integration intervals into multiples of fundamental segments."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-060",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "∫ y dx",
+    "level": 15,
+    "why": "Area under a curve is the limit of the sum of areas of infinitely thin rectangular strips as their width approaches zero."
+   },
+   "level": 15,
+   "level_reason": "First principles definition of integration.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-060.f1",
+     "text": "Limit of Σ f(x)Δx",
+     "peek": "Area is the limit of the sum of areas of infinitely thin rectangular strips as width approaches zero.",
+     "level": 15,
+     "level_reason": "Relating summation to integration.",
+     "type": "other",
+     "source_quote": "sum of these elementary areas Σ f(x)Δx converges to the definite integral ∫ y dx",
+     "source_card_id": "wc-math12-aoi-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the definition of definite integral."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-060.f2",
+     "text": "Assumes f is continuous",
+     "peek": "The integration process assumes the function is continuous on the closed interval [a, b].",
+     "level": 30,
+     "level_reason": "Necessary condition for Riemann integration.",
+     "type": "condition",
+     "source_quote": "The process assumes the function is continuous on the closed interval [a, b]",
+     "source_card_id": "wc-math12-aoi-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a necessary condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-060.f3",
+     "text": "y: height, dx: width",
+     "peek": "Think of 'dx' as the width and 'y' as the height of a tiny rectangle; integration adds them up.",
+     "level": 10,
+     "level_reason": "Geometric interpretation of the symbols.",
+     "type": "other",
+     "source_quote": "Think of 'dx' as the width and 'y' as the height of a tiny rectangle; integration 'adds' them up",
+     "source_card_id": "wc-math12-aoi-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the geometric meaning of the components."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-060"
+   ],
+   "source_quotes": [
+    "sum of these elementary areas Σ f(x)Δx converges to the definite integral ∫ y dx",
+    "The process assumes the function is continuous on the closed interval [a, b]",
+    "Think of 'dx' as the width and 'y' as the height of a tiny rectangle; integration 'adds' them up"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Area under a curve is the limit of the sum of areas of infinitely thin rectangular strips as their width approaches zero."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-062",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "y dx vs x dy",
+    "level": 50,
+    "why": "Select the axis of integration (dx or dy) based on which variable is easier to express as a function and which results in fewer region split"
+   },
+   "level": 50,
+   "level_reason": "Efficiency decision based on curve orientation and boundary changes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-062.f1",
+     "text": "Vertical strips: y dx",
+     "peek": "Vertical strips are preferred when boundaries are easily expressed as y = f(x).",
+     "level": 40,
+     "level_reason": "Standard orientation for functions of x.",
+     "type": "other",
+     "source_quote": "Vertical strips are preferred when the boundaries are easily expressed as y = f(x)",
+     "source_card_id": "wc-math12-aoi-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies which integral corresponds to vertical strips."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-062.f2",
+     "text": "Horizontal strips: x dy",
+     "peek": "Use x dy if the boundary is naturally x = g(y) or to avoid splitting the area.",
+     "level": 50,
+     "level_reason": "Alternative orientation for functions of y.",
+     "type": "other",
+     "source_quote": "If the boundary is naturally x = g(y), or if vertical strips would require splitting the area into multiple integrals",
+     "source_card_id": "wc-math12-aoi-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies which integral corresponds to horizontal strips."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-062.f3",
+     "text": "Choice is for ease",
+     "peek": "The choice between horizontal and vertical strips is purely for computational ease; results are identical.",
+     "level": 45,
+     "level_reason": "Clarifying that both methods are valid.",
+     "type": "other",
+     "source_quote": "The choice is purely for computational ease; the result is identical",
+     "source_card_id": "wc-math12-aoi-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches that orientation does not change the result."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-062"
+   ],
+   "source_quotes": [
+    "Vertical strips are preferred when the boundaries are easily expressed as y = f(x)",
+    "If the boundary is naturally x = g(y), or if vertical strips would require splitting the area into multiple integrals",
+    "The choice is purely for computational ease; the result is identical"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Select the axis of integration (dx or dy) based on which variable is easier to express as a function and which results in fewer region split"
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-065",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "∫√(a² − x²) dx from 0 to a/2",
+    "level": 45,
+    "why": "The integral of √(a²-x²) from 0 to a/2 represents the sum of a 30-degree circular sector and a right triangle."
+   },
+   "level": 45,
+   "level_reason": "Covers geometric interpretation of substitution-intensive integrals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-065.f1",
+     "text": "x = a/2: θ with y-axis is 30°",
+     "peek": "At x = a/2, the angle θ with the y-axis satisfies sin θ = (a/2)/a = 1/2, giving θ = 30°.",
+     "level": 40,
+     "level_reason": "Trigonometric mapping of integration limits.",
+     "type": "condition",
+     "source_quote": "At x = a/2, the angle θ with the y-axis satisfies sin θ = (a/2)/a = 1/2, giving θ = 30°",
+     "source_card_id": "wc-math12-aoi-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the angle calculation for this specific limit."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-065.f2",
+     "text": "Sum: circular sector + triangle",
+     "peek": "Integrating from x = 0 to x = a/2 divides the region into two distinct parts: a circular sector and a triangle.",
+     "level": 45,
+     "level_reason": "Higher-level geometric intuition to avoid calculation.",
+     "type": "consequence",
+     "source_quote": "is actually the sum of a circular sector and a triangle",
+     "source_card_id": "wc-math12-aoi-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the geometric decomposition of the specific integral."
+     }
+    }
+   ],
+   "lookalike_key": "sq-root-integral",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-065"
+   ],
+   "source_quotes": [
+    "At x = a/2, the angle θ with the y-axis satisfies sin θ = (a/2)/a = 1/2, giving θ = 30°",
+    "is actually the sum of a circular sector and a triangle"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The integral of √(a²-x²) from 0 to a/2 represents the sum of a 30-degree circular sector and a right triangle."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-067",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "∫√x dx from 0 to 4",
+    "level": 15,
+    "why": "Applying the power rule of integration to find the area under a basic square root function."
+   },
+   "level": 15,
+   "level_reason": "Standard power rule application (n=1/2).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-067.f1",
+     "text": "Area = 16/3",
+     "peek": "The area calculated by plugging in the upper limit 4 and lower limit 0 is 16/3.",
+     "level": 15,
+     "level_reason": "Specific numerical result for a staple problem.",
+     "type": "value",
+     "source_quote": "Plugging in the upper limit 4 gives (2/3)(4^(3/2)) = 16/3",
+     "source_card_id": "wc-math12-aoi-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the exact value of the specific definite integral."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-067.f2",
+     "text": "Area is 2/3 of 4×2 rectangle",
+     "peek": "The area under y=√x from 0 to 4 is exactly 2/3 of the circumscribing 4×2 rectangle.",
+     "level": 25,
+     "level_reason": "Geometric relationship shortcut.",
+     "type": "consequence",
+     "source_quote": "area under y=√x from 0 to 4 is exactly 2/3 of the circumscribing 4×2 rectangle",
+     "source_card_id": "wc-math12-aoi-v3-067",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a geometric shortcut property of the bounding box."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-067"
+   ],
+   "source_quotes": [
+    "Plugging in the upper limit 4 gives (2/3)(4^(3/2)) = 16/3",
+    "area under y=√x from 0 to 4 is exactly 2/3 of the circumscribing 4×2 rectangle"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Applying the power rule of integration to find the area under a basic square root function."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-068",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Invariance of Area",
+    "level": 50,
+    "why": "Translating the coordinate axes by (h, k) does not change the magnitude of the area enclosed by a curve."
+   },
+   "level": 50,
+   "level_reason": "Advanced conceptual property used for problem simplification.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-068.f1",
+     "text": "Shift (h, k): X = x−h, Y = y−k",
+     "peek": "When the origin is shifted to a new point (h, k), the new coordinates are X = x - h and Y = y - k.",
+     "level": 30,
+     "level_reason": "Basic definition of coordinate translation.",
+     "type": "condition",
+     "source_quote": "the new coordinates are X = x - h and Y = y - k",
+     "source_card_id": "wc-math12-aoi-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the variable substitution for shifting."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-068.f2",
+     "text": "Area is intrinsic property",
+     "peek": "Area is an intrinsic geometric property of a shape and does not depend on its position in the coordinate plane.",
+     "level": 20,
+     "level_reason": "Conceptual definition of area magnitude.",
+     "type": "symbol",
+     "source_quote": "Area is an intrinsic geometric property of a shape and does not depend on its position",
+     "source_card_id": "wc-math12-aoi-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the core invariant principle."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-068.f3",
+     "text": "Limits shift to a−h and b−h",
+     "peek": "Shifting the origin requires transforming the integral limits from a, b to a-h, b-h.",
+     "level": 55,
+     "level_reason": "Crucial handling of boundaries during transformation.",
+     "type": "condition",
+     "source_quote": "the transformed limits yields the same numerical value as ∫ y dx over the original limits",
+     "source_card_id": "wc-math12-aoi-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the integration boundaries transform."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-068"
+   ],
+   "source_quotes": [
+    "the new coordinates are X = x - h and Y = y - k",
+    "Area is an intrinsic geometric property of a shape and does not depend on its position",
+    "the transformed limits yields the same numerical value as ∫ y dx over the original limits"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Translating the coordinate axes by (h, k) does not change the magnitude of the area enclosed by a curve."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-069",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Area Scaling",
+    "level": 55,
+    "why": "If the x-dimensions of a region are scaled by factor k, the total area is also multiplied by k."
+   },
+   "level": 55,
+   "level_reason": "Conceptual property vital for proving the ellipse area formula.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-069.f1",
+     "text": "Scaling factor k: Area' = |k|A",
+     "peek": "If the x-dimensions of a region are scaled by factor k, the total area is also multiplied by k.",
+     "level": 40,
+     "level_reason": "Mathematical statement of linear scaling.",
+     "type": "consequence",
+     "source_quote": "the total area scales linearly with the horizontal stretch factor",
+     "source_card_id": "wc-math12-aoi-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the scaling formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-069.f2",
+     "text": "Scaling x → ku: dx = k du",
+     "peek": "If we transform the variable such that x = ku, the width of each elementary strip dx becomes k du.",
+     "level": 45,
+     "level_reason": "The differential reason for area scaling.",
+     "type": "symbol",
+     "source_quote": "transform the variable such that x = ku, the width of each elementary strip dx becomes k du",
+     "source_card_id": "wc-math12-aoi-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the calculus mechanism behind the scaling."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-069.f3",
+     "text": "Both axes by k: area scales k²",
+     "peek": "Area scales by k² only if both x and y axes are scaled by k simultaneously.",
+     "level": 60,
+     "level_reason": "Clarifies common confusion with 2D scaling.",
+     "type": "condition",
+     "source_quote": "only happens if both x and y axes are scaled by k",
+     "source_card_id": "wc-math12-aoi-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies what happens if scaling in 2D."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-069"
+   ],
+   "source_quotes": [
+    "the total area scales linearly with the horizontal stretch factor",
+    "transform the variable such that x = ku, the width of each elementary strip dx becomes k du",
+    "only happens if both x and y axes are scaled by k"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "If the x-dimensions of a region are scaled by factor k, the total area is also multiplied by k."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-071",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "∫ f(x) dx from a to a",
+    "level": 10,
+    "why": "The area of a region bounded by a curve is the sum of thin strips; a single line has zero width (dx=0), hence zero area."
+   },
+   "level": 10,
+   "level_reason": "Basic property of the definite integral.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-071.f1",
+     "text": "Integral with identical limits = 0",
+     "peek": "An integral with identical upper and lower limits is always zero.",
+     "level": 10,
+     "level_reason": "Fundamental result of FTC.",
+     "type": "value",
+     "source_quote": "An integral with identical upper and lower limits is always zero",
+     "source_card_id": "wc-math12-aoi-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the core rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-071.f2",
+     "text": "Line on x=k has dx = 0",
+     "peek": "For any vertical line x = k, the 'width' is a single point, meaning dx = 0.",
+     "level": 25,
+     "level_reason": "Geometrical explanation for zero area.",
+     "type": "condition",
+     "source_quote": "vertical line x = k, the 'width' is a single point, meaning dx = 0",
+     "source_card_id": "wc-math12-aoi-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the geometric reasoning for zero area."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-071.f3",
+     "text": "Area: same for open intervals",
+     "peek": "The area between x = a and x = b remains the same whether we include the endpoints or not.",
+     "level": 60,
+     "level_reason": "Higher level conceptual implication of measure zero.",
+     "type": "other",
+     "source_quote": "area between x = a and x = b remains the same whether we include the endpoints or not",
+     "source_card_id": "wc-math12-aoi-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches an important consequence for area continuity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-071"
+   ],
+   "source_quotes": [
+    "An integral with identical upper and lower limits is always zero",
+    "vertical line x = k, the 'width' is a single point, meaning dx = 0",
+    "area between x = a and x = b remains the same whether we include the endpoints or not"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The area of a region bounded by a curve is the sum of thin strips; a single line has zero width (dx=0), hence zero area."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-072",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "A = ∫ g(y) dy from c to d",
+    "level": 35,
+    "why": "When a curve is defined as x in terms of y, integrate with respect to y using horizontal strips x dy between y=c and y=d."
+   },
+   "level": 35,
+   "level_reason": "Introduction of horizontal integration as an alternative coordinate view.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-072.f1",
+     "text": "Strip: width dy, length x",
+     "peek": "We consider a small horizontal strip of width dy and length x; the elementary area is dA = x dy.",
+     "level": 25,
+     "level_reason": "Basic definition of the horizontal area element.",
+     "type": "symbol",
+     "source_quote": "horizontal strip of width dy and length x. The elementary area is dA = x dy",
+     "source_card_id": "wc-math12-aoi-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the components of the horizontal strip."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-072.f2",
+     "text": "Use if y = const boundaries",
+     "peek": "Use horizontal strips if the boundary lines are given as y = constant.",
+     "level": 30,
+     "level_reason": "Heuristic for choosing integration direction.",
+     "type": "condition",
+     "source_quote": "Use horizontal strips if the boundary lines are given as y = constant",
+     "source_card_id": "wc-math12-aoi-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the condition for when to use horizontal strips."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-072"
+   ],
+   "source_quotes": [
+    "horizontal strip of width dy and length x. The elementary area is dA = x dy",
+    "Use horizontal strips if the boundary lines are given as y = constant"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "When a curve is defined as x in terms of y, integrate with respect to y using horizontal strips x dy between y=c and y=d."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-075",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "∫ c dx from a to b",
+    "level": 5,
+    "why": "Integrating a constant function y = c from x = a to x = b results in a rectangular area of magnitude c × (b - a)."
+   },
+   "level": 5,
+   "level_reason": "Simplest geometric application of integration.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-075.f1",
+     "text": "Area: c(b − a)",
+     "peek": "Integrating a constant function y = c results in a rectangular area of magnitude c × (b - a).",
+     "level": 5,
+     "level_reason": "Result of integrating a constant.",
+     "type": "value",
+     "source_quote": "results in a rectangular area of magnitude c × (b - a)",
+     "source_card_id": "wc-math12-aoi-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the resulting area formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-075.f2",
+     "text": "Region is a rectangle",
+     "peek": "The region bounded by this line, the x-axis, and the vertical lines x = a and x = b is a rectangle.",
+     "level": 5,
+     "level_reason": "Geometric visualization.",
+     "type": "other",
+     "source_quote": "lines x = a and x = b is a rectangle. The height of the rectangle is c",
+     "source_card_id": "wc-math12-aoi-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the geometric shape formed."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-075"
+   ],
+   "source_quotes": [
+    "results in a rectangular area of magnitude c × (b - a)",
+    "lines x = a and x = b is a rectangle. The height of the rectangle is c"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Integrating a constant function y = c from x = a to x = b results in a rectangular area of magnitude c × (b - a)."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-076",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "∫ 0 dx from a to b",
+    "level": 10,
+    "why": "The area between a curve y = 0 and the x-axis is zero over any interval, since the strip height is zero."
+   },
+   "level": 10,
+   "level_reason": "Trivial yet important edge case for area theory.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-076.f1",
+     "text": "Area = 0",
+     "peek": "The area between a curve y = 0 and the x-axis is zero over any interval, since the strip height is zero.",
+     "level": 10,
+     "level_reason": "The result is always zero.",
+     "type": "value",
+     "source_quote": "area between a curve y = 0 and the x-axis is zero over any interval",
+     "source_card_id": "wc-math12-aoi-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the definite integral value."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-076.f2",
+     "text": "Height y = 0 at every point",
+     "peek": "When we calculate the area for y = 0, the height of every elementary strip (y) is 0.",
+     "level": 15,
+     "level_reason": "Explaining the result via the integral definition.",
+     "type": "condition",
+     "source_quote": "height of every elementary strip (y) is 0. Consequently, the integrand is 0",
+     "source_card_id": "wc-math12-aoi-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains geometrically why the area is zero."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-076"
+   ],
+   "source_quotes": [
+    "area between a curve y = 0 and the x-axis is zero over any interval",
+    "height of every elementary strip (y) is 0. Consequently, the integrand is 0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The area between a curve y = 0 and the x-axis is zero over any interval, since the strip height is zero."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-079",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Area of Ellipse πab",
+    "level": 40,
+    "why": "The total area of an ellipse is πab, found by integrating y = (b/a)√(a²-x²) from 0 to a and quadrupling the result due to symmetry."
+   },
+   "level": 40,
+   "level_reason": "Common JEE formula derived from circle area scaling.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-079.f1",
+     "text": "a, b: semi-axes",
+     "peek": "The result assumes a and b are the semi-major and semi-minor axes.",
+     "level": 20,
+     "level_reason": "Definition of variables.",
+     "type": "condition",
+     "source_quote": "result assumes a and b are the semi-major and semi-minor axes",
+     "source_card_id": "wc-math12-aoi-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the parameters of the ellipse area formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-079.f2",
+     "text": "Multiply by 4 for total area",
+     "peek": "Multiplying the result by 4 accounts for symmetry across both axes.",
+     "level": 25,
+     "level_reason": "Symmetry handling in area problems.",
+     "type": "other",
+     "source_quote": "Multiplying the result by 4 accounts for symmetry across both axes",
+     "source_card_id": "wc-math12-aoi-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the symmetry step needed to find the total area."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-079"
+   ],
+   "source_quotes": [
+    "result assumes a and b are the semi-major and semi-minor axes",
+    "Multiplying the result by 4 accounts for symmetry across both axes"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The total area of an ellipse is πab, found by integrating y = (b/a)√(a²-x²) from 0 to a and quadrupling the result due to symmetry."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-080",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "A = ∫ |f(x)| dx",
+    "level": 45,
+    "why": "Total area is the sum of absolute values of integrals for regions above and below the x-axis to prevent cancellation of values."
+   },
+   "level": 45,
+   "level_reason": "Key concept for physical area vs. net integral value.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-080.f1",
+     "text": "Below x-axis: integral is < 0",
+     "peek": "When a curve y = f(x) lies below the x-axis, the definite integral results in a negative value.",
+     "level": 30,
+     "level_reason": "Observation of signed integral values.",
+     "type": "consequence",
+     "source_quote": "curve y = f(x) lies below the x-axis, the definite integral results in a negative value",
+     "source_card_id": "wc-math12-aoi-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why absolute value is needed."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-080.f2",
+     "text": "A = |A₁| + A₂ + |A₃|...",
+     "peek": "The total area A is given by |A₁| + A₂ + |A₃|... where each Aᵢ represents the integral over a sub-interval.",
+     "level": 50,
+     "level_reason": "Mathematical expression of the total area rule.",
+     "type": "other",
+     "source_quote": "total area A is given by |A₁| + A₂ + |A₃|... where each Aᵢ represents the integral",
+     "source_card_id": "wc-math12-aoi-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows how the integral of the absolute value is calculated."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-080"
+   ],
+   "source_quotes": [
+    "curve y = f(x) lies below the x-axis, the definite integral results in a negative value",
+    "total area A is given by |A₁| + A₂ + |A₃|... where each Aᵢ represents the integral"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Total area is the sum of absolute values of integrals for regions above and below the x-axis to prevent cancellation of values."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-081",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Splitting Intervals",
+    "level": 30,
+    "why": "Necessary to find the total geometric area when a function crosses the x-axis."
+   },
+   "level": 30,
+   "level_reason": "Foundational technique for calculating geometric area in calculus",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-081.f1",
+     "text": "Find x-intercept: y = 0",
+     "peek": "To find the area bounded by the x-axis, we first find the x-intercept by setting y = 0",
+     "level": 15,
+     "level_reason": "Basic procedural step for definite integrals in area problems",
+     "type": "condition",
+     "source_quote": "find the x-intercept by setting y = 0",
+     "source_card_id": "wc-math12-aoi-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the first step in splitting the interval."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-081.f2",
+     "text": "A = |∫ y dx| + ∫ y dx",
+     "peek": "The total area is the sum of the absolute value of the integral where y < 0 and the integral where y > 0",
+     "level": 40,
+     "level_reason": "Requires understanding of sign changes and piecewise integration",
+     "type": "other",
+     "source_quote": "total area is the sum of the absolute value of the integral",
+     "source_card_id": "wc-math12-aoi-v3-081",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows how the split integrals are combined using absolute values."
+     }
+    }
+   ],
+   "lookalike_key": "area-integration",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-081"
+   ],
+   "source_quotes": [
+    "find the x-intercept by setting y = 0",
+    "total area is the sum of the absolute value of the integral"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Necessary to find the total geometric area when a function crosses the x-axis."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-082",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "y = x|x|",
+    "level": 25,
+    "why": "A standard example of a signed parabola used to teach piecewise integration and symmetry."
+   },
+   "level": 25,
+   "level_reason": "Introduced when learning to integrate functions with absolute values",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-082.f1",
+     "text": "y = x² for x ≥ 0",
+     "peek": "The function y = x|x| is piecewise defined: for x ≥ 0, y = x²",
+     "level": 20,
+     "level_reason": "Basic piecewise definition of the absolute value function",
+     "type": "condition",
+     "source_quote": "For x ≥ 0, y = x²",
+     "source_card_id": "wc-math12-aoi-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the piecewise definition for positive x."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-082.f2",
+     "text": "y = −x² for x < 0",
+     "peek": "The function y = x|x| is piecewise defined: for x < 0, y = -x²",
+     "level": 20,
+     "level_reason": "Basic piecewise definition of the absolute value function",
+     "type": "condition",
+     "source_quote": "and for x < 0, y = -x²",
+     "source_card_id": "wc-math12-aoi-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the piecewise definition for negative x."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-082.f3",
+     "text": "Area on [−1, 1] = 2/3",
+     "peek": "The total geometric area between x = -1 and x = 1 for y = x|x| is 2/3",
+     "level": 30,
+     "level_reason": "Standard result for a common JEE function",
+     "type": "value",
+     "source_quote": "total geometric area is 1/3 + 1/3 = 2/3",
+     "source_card_id": "wc-math12-aoi-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Evaluates the specific area over the standard symmetric interval."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-082"
+   ],
+   "source_quotes": [
+    "For x ≥ 0, y = x²",
+    "and for x < 0, y = -x²",
+    "total geometric area is 1/3 + 1/3 = 2/3"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A standard example of a signed parabola used to teach piecewise integration and symmetry."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-087",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Antide­rivative",
+    "level": 15,
+    "why": "The fundamental concept that links rates of change back to original functions for area calculation."
+   },
+   "level": 15,
+   "level_reason": "Introduced at the very start of integral calculus",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-087.f1",
+     "text": "∫ f(x) dx = F(x) + C",
+     "peek": "The antiderivative or indefinite integral is defined as a function F(x) such that F'(x) = f(x), plus a constant C",
+     "level": 10,
+     "level_reason": "Basic definition of an indefinite integral",
+     "type": "other",
+     "source_quote": "result is always defined up to an arbitrary constant C",
+     "source_card_id": "wc-math12-aoi-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the general form of the antiderivative."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-087.f2",
+     "text": "C cancels in area",
+     "peek": "The constant of integration C cancels out when calculating definite integrals for area",
+     "level": 25,
+     "level_reason": "Important distinction between definite and indefinite integrals",
+     "type": "consequence",
+     "source_quote": "it cancels out in definite area calculations",
+     "source_card_id": "wc-math12-aoi-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains what happens to the constant in definite integrals."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-087"
+   ],
+   "source_quotes": [
+    "result is always defined up to an arbitrary constant C",
+    "it cancels out in definite area calculations"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The fundamental concept that links rates of change back to original functions for area calculation."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-094",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Method of exhaustion",
+    "level": 25,
+    "why": "It provided the geometric intuition for the definite integral as a limit process."
+   },
+   "level": 25,
+   "level_reason": "Introduces the geometric limit concept essential for definite integrals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-094.f1",
+     "text": "Used by: Archimedes (300 B.C.)",
+     "peek": "The seeds of differential and integral calculus were planted by Archimedes around 300 B.C.",
+     "level": 10,
+     "level_reason": "Basic historical context for the origins of integration.",
+     "type": "other",
+     "source_quote": "seeds of differential and integral calculus were planted by Archimedes around 300 B.C.",
+     "source_card_id": "wc-math12-aoi-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides historical context for the method."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-094.f2",
+     "text": "Logic: Inscribing polygons",
+     "peek": "Archimedes used the 'method of exhaustion' by inscribing polygons with an increasing number of sides.",
+     "level": 20,
+     "level_reason": "Geometric basis for early limits.",
+     "type": "other",
+     "source_quote": "inscribing polygons with an increasing number of sides.",
+     "source_card_id": "wc-math12-aoi-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the core logic of the method of exhaustion."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-094.f3",
+     "text": "Needs parti­tionable shapes",
+     "peek": "The approach holds as long as the figure can be partitioned into measurable sub-shapes.",
+     "level": 40,
+     "level_reason": "Understanding the required condition for geometric summability.",
+     "type": "condition",
+     "source_quote": "holds as long as the figure can be partitioned into measurable sub-shapes.",
+     "source_card_id": "wc-math12-aoi-v3-094",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a necessary condition for the method to work."
+     }
+    }
+   ],
+   "lookalike_key": "area-roots",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-094"
+   ],
+   "source_quotes": [
+    "seeds of differential and integral calculus were planted by Archimedes around 300 B.C.",
+    "inscribing polygons with an increasing number of sides.",
+    "holds as long as the figure can be partitioned into measurable sub-shapes."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It provided the geometric intuition for the definite integral as a limit process."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-095",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Integration Power Rule",
+    "level": 20,
+    "why": "Essential shortcut for integrating polynomial terms and power functions."
+   },
+   "level": 20,
+   "level_reason": "Foundational formula for all application of integrals problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-095.f1",
+     "text": "∫ xⁿ dx = xⁿ⁺¹/(n+1) + C",
+     "peek": "The integral of x to the power n is x to the power (n+1) divided by (n+1), plus a constant.",
+     "level": 15,
+     "level_reason": "Basic integration rule introduced early in Class 12.",
+     "type": "other",
+     "source_quote": "∫ xⁿ dx = (xⁿ⁺¹)/(n+1) + C",
+     "source_card_id": "wc-math12-aoi-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the formula for the integration power rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-095.f2",
+     "text": "Condition: n ≠ −1",
+     "peek": "The power rule for integration formula is valid for any exponent n not equal to -1.",
+     "level": 25,
+     "level_reason": "Critical domain restriction for the basic power rule.",
+     "type": "condition",
+     "source_quote": "power rule for integration as established by Wallis for any n ≠ -1.",
+     "source_card_id": "wc-math12-aoi-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the crucial condition for the power rule to be valid."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-095.f3",
+     "text": "Formalized by: John Wallis",
+     "peek": "John Wallis introduced the infinity symbol and formalised the treatment of sequences and power rules.",
+     "level": 20,
+     "level_reason": "Historical attribution for mathematical formalization.",
+     "type": "other",
+     "source_quote": "John Wallis introduced the infinity symbol and formalised the treatment of sequences.",
+     "source_card_id": "wc-math12-aoi-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides historical attribution for the formalization."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-095"
+   ],
+   "source_quotes": [
+    "∫ xⁿ dx = (xⁿ⁺¹)/(n+1) + C",
+    "power rule for integration as established by Wallis for any n ≠ -1.",
+    "John Wallis introduced the infinity symbol and formalised the treatment of sequences."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Essential shortcut for integrating polynomial terms and power functions."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-097",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Area to x-axis",
+    "level": 50,
+    "why": "Ensures negative regions below the axis are counted as positive physical area."
+   },
+   "level": 50,
+   "level_reason": "Covers partitioning and absolute value application in definite integrals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-097.f1",
+     "text": "Split at: zeros of function",
+     "peek": "To find the area between a trigonometric curve and the x-axis, one must partition the region at the zeros.",
+     "level": 40,
+     "level_reason": "Necessary technique for accurate physical area calculation.",
+     "type": "other",
+     "source_quote": "must partition the region at the zeros of the function.",
+     "source_card_id": "wc-math12-aoi-v3-097",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches where to split the integrals."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-097.f2",
+     "text": "Area below: use |∫ f(x) dx|",
+     "peek": "The area below the axis must be treated with a negative sign (or absolute value) to yield a positive value.",
+     "level": 45,
+     "level_reason": "Key logic to avoid area cancellation in trigonometric curves.",
+     "type": "other",
+     "source_quote": "area below the axis must be treated with a negative sign in the integral",
+     "source_card_id": "wc-math12-aoi-v3-097",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how to handle the area lying below the x-axis."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-097"
+   ],
+   "source_quotes": [
+    "must partition the region at the zeros of the function.",
+    "area below the axis must be treated with a negative sign in the integral"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures negative regions below the axis are counted as positive physical area."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-098",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Antide­rivative",
+    "level": 35,
+    "why": "The vital link that lets us solve area problems using differentiation rules."
+   },
+   "level": 35,
+   "level_reason": "Explains why we use integration rules to calculate geometric areas.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-098.f1",
+     "text": "Symbol: ∫ (Summa)",
+     "peek": "Leibnitz developed the symbol '∫' to represent the summation (Summa) of infinitely thin strips.",
+     "level": 15,
+     "level_reason": "Definition of standard notation used in Class 12.",
+     "type": "symbol",
+     "source_quote": "using the symbol '∫' to represent the summation of infinitely thin strips.",
+     "source_card_id": "wc-math12-aoi-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the historical origin and meaning of the integral symbol."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-098.f2",
+     "text": "Is: Inverse of slope finding",
+     "peek": "Integration is the exact inverse of finding the slope (differentiation).",
+     "level": 30,
+     "level_reason": "Core conceptual link between the two branches of calculus.",
+     "type": "other",
+     "source_quote": "finding the area (integration) is the exact inverse of finding the slope (differentiation).",
+     "source_card_id": "wc-math12-aoi-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the core conceptual relationship to differentiation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-098"
+   ],
+   "source_quotes": [
+    "using the symbol '∫' to represent the summation of infinitely thin strips.",
+    "finding the area (integration) is the exact inverse of finding the slope (differentiation)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The vital link that lets us solve area problems using differentiation rules."
+  },
+  {
+   "set_id": "mf-wc-math12-aoi-v3-099",
+   "chapter_id": "jee-math-12-application-of-integrals",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Integrable function",
+    "level": 60,
+    "why": "Ensures the area under a curve is a mathematically sound, finite value."
+   },
+   "level": 60,
+   "level_reason": "Deepens the concept of why integrals work for complex functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-099.f1",
+     "text": "Needs: limit is finite",
+     "peek": "If the limit of Σ f(xᵢ)Δx exists and is finite, the function is 'integrable'.",
+     "level": 55,
+     "level_reason": "Formal condition for integrability in analysis.",
+     "type": "condition",
+     "source_quote": "If this limit exists and is finite, the function is 'integrable'.",
+     "source_card_id": "wc-math12-aoi-v3-099",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the condition for a function to be integrable."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-aoi-v3-099.f2",
+     "text": "Handles: discon­tinuities",
+     "peek": "This rigor allows us to handle holes or discontinuities in curves for area calculations.",
+     "level": 70,
+     "level_reason": "Application of limits to non-smooth functions in advanced calculus.",
+     "type": "consequence",
+     "source_quote": "allows us to handle holes or discontinuities in curves,",
+     "source_card_id": "wc-math12-aoi-v3-099",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights the utility of limits handling discontinuities."
+     }
+    }
+   ],
+   "lookalike_key": "integral-limit",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-aoi-v3-099"
+   ],
+   "source_quotes": [
+    "If this limit exists and is finite, the function is 'integrable'.",
+    "allows us to handle holes or discontinuities in curves,"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures the area under a curve is a mathematically sound, finite value."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-math12-aoi-v3-019",
+   "title": "Evaluating the Arcsin Term",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-aoi-v3-027",
+   "title": "Integration via Vertical Strips (Example 2)",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-aoi-v3-032",
+   "title": "Evaluating the Parabolic Area: 9/4 Square Units",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-aoi-v3-041",
+   "title": "Summing Triangular Areas: Example 3 Final Result",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-aoi-v3-044",
+   "title": "Evaluating Region 1: Cos x from 0 to π/2",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-aoi-v3-047",
+   "title": "Total area of y = cos x from 0 to 2π",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-aoi-v3-057",
+   "title": "Area Under y = x² from 0 to 1",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math12-aoi-v3-085",
+   "title": "Method of Exhaustion: Forerunner to Integration",
+   "reason": "procedure_only"
+  },
+  {
+   "card": "wc-math12-aoi-v3-050",
+   "title": "Vertical Strip Integration: y = f(x)",
+   "reason": "near_duplicate",
+   "of": "wc-math12-aoi-v3-092"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math12-aoi-v3-001",
+  "wc-math12-aoi-v3-003",
+  "wc-math12-aoi-v3-004",
+  "wc-math12-aoi-v3-005",
+  "wc-math12-aoi-v3-007",
+  "wc-math12-aoi-v3-008",
+  "wc-math12-aoi-v3-009",
+  "wc-math12-aoi-v3-010",
+  "wc-math12-aoi-v3-011",
+  "wc-math12-aoi-v3-012",
+  "wc-math12-aoi-v3-013",
+  "wc-math12-aoi-v3-014",
+  "wc-math12-aoi-v3-015",
+  "wc-math12-aoi-v3-016",
+  "wc-math12-aoi-v3-017",
+  "wc-math12-aoi-v3-018",
+  "wc-math12-aoi-v3-020",
+  "wc-math12-aoi-v3-021",
+  "wc-math12-aoi-v3-023",
+  "wc-math12-aoi-v3-024",
+  "wc-math12-aoi-v3-025",
+  "wc-math12-aoi-v3-026",
+  "wc-math12-aoi-v3-028",
+  "wc-math12-aoi-v3-029",
+  "wc-math12-aoi-v3-031",
+  "wc-math12-aoi-v3-034",
+  "wc-math12-aoi-v3-035",
+  "wc-math12-aoi-v3-036",
+  "wc-math12-aoi-v3-039",
+  "wc-math12-aoi-v3-040",
+  "wc-math12-aoi-v3-042",
+  "wc-math12-aoi-v3-043",
+  "wc-math12-aoi-v3-046",
+  "wc-math12-aoi-v3-048",
+  "wc-math12-aoi-v3-049",
+  "wc-math12-aoi-v3-051",
+  "wc-math12-aoi-v3-052",
+  "wc-math12-aoi-v3-053",
+  "wc-math12-aoi-v3-054",
+  "wc-math12-aoi-v3-055",
+  "wc-math12-aoi-v3-056",
+  "wc-math12-aoi-v3-058",
+  "wc-math12-aoi-v3-059",
+  "wc-math12-aoi-v3-060",
+  "wc-math12-aoi-v3-061",
+  "wc-math12-aoi-v3-062",
+  "wc-math12-aoi-v3-063",
+  "wc-math12-aoi-v3-064",
+  "wc-math12-aoi-v3-065",
+  "wc-math12-aoi-v3-066",
+  "wc-math12-aoi-v3-067",
+  "wc-math12-aoi-v3-068",
+  "wc-math12-aoi-v3-069",
+  "wc-math12-aoi-v3-071",
+  "wc-math12-aoi-v3-072",
+  "wc-math12-aoi-v3-073",
+  "wc-math12-aoi-v3-075",
+  "wc-math12-aoi-v3-076",
+  "wc-math12-aoi-v3-079",
+  "wc-math12-aoi-v3-080",
+  "wc-math12-aoi-v3-081",
+  "wc-math12-aoi-v3-082",
+  "wc-math12-aoi-v3-083",
+  "wc-math12-aoi-v3-084",
+  "wc-math12-aoi-v3-086",
+  "wc-math12-aoi-v3-087",
+  "wc-math12-aoi-v3-088",
+  "wc-math12-aoi-v3-089",
+  "wc-math12-aoi-v3-090",
+  "wc-math12-aoi-v3-091",
+  "wc-math12-aoi-v3-092",
+  "wc-math12-aoi-v3-093",
+  "wc-math12-aoi-v3-094",
+  "wc-math12-aoi-v3-095",
+  "wc-math12-aoi-v3-096",
+  "wc-math12-aoi-v3-097",
+  "wc-math12-aoi-v3-098",
+  "wc-math12-aoi-v3-099"
+ ],
+ "import": {
+  "batch_id": "b-659a5b0cc4ca",
+  "at": "2026-12-22T02:42:55.571110+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 41,
+  "imported": 39,
+  "rejected": [
+   {
+    "set_id": "mf-wc-math12-aoi-v3-034",
+    "chapter_id": "jee-math-12-application-of-integrals",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-aoi-v3-025"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math12-aoi-v3-098",
+    "chapter_id": "jee-math-12-application-of-integrals",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math12-aoi-v3-087"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-12-application-of-integrals",
+    "set_count": 39,
+    "content_ceiling": 70,
+    "content_hash": "sha256:b10184e70395cc00b8ac60f7512ff1a8b13e8c4466b278f92bdad8f3995780e6"
+   }
+  ],
+  "status": "ok",
+  "retired_stale": 0
+ }
+}

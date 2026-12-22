@@ -1,0 +1,736 @@
+{
+ "at": "2026-12-21T23:57:43.308922+00:00",
+ "chapter": "jee-chem-12-alcohols-phenols-and-ethers",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-12-alcohols-phenols-and-ethers",
+  "skipped_by_model": 3,
+  "traps": 0,
+  "traps_verified": 0,
+  "traps_unresolved": 0,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 1,
+  "verifier_why": [],
+  "lint_examples": [
+   "Highly reactive in Sn: label_tile",
+   "Concerted single-step: label_tile",
+   "Syn addition: label_tile",
+   "Yields Mg(OH)X: label_tile",
+   "↑ Carbons: ↑ BP: ascii_subscript",
+   "Anhydrous solvent needed: label_tile",
+   "Aryl ether: Phenol + RX: ascii_subscript",
+   "Alcohol reacts further: label_tile",
+   "Directs to ortho and para: label_tile",
+   "Highly activating toward EAS: label_tile",
+   "Highly flammable: label_tile",
+   "Reagents: R−X + Na−OR: ascii_subscript",
+   "Lower alkyl group yields RI: label_tile",
+   "Eth­oxyethane: 7.5 g/100 mL: ascii_subscript",
+   "Reagent: (BH₃)₂ then H₂O₂/OH⁻: ascii_subscript",
+   "Slowest step of mechanism: label_tile",
+   "EthOH + MeOH + Pyridine: label_tile",
+   "Competitive inhibition: label_tile",
+   "Higher affinity for Ethanol: label_tile",
+   "Blocks conversion to Methanal: label_tile",
+   "Slowly oxidize to Quinones: label_tile",
+   "Store in dark airtight bottles: label_tile",
+   "dO−H = 96 pm: ascii_subscript",
+   "dC−O = 142 pm: ascii_subscript",
+   "dC−O ≈ 141 pm: ascii_subscript",
+   "Coordinate covalent bond: label_tile",
+   "Active electrophile: label_tile",
+   "Solvent for paints: label_tile",
+   "Antifreeze for radiators: label_tile",
+   "Denatured with additives: label_tile",
+   "Lone pair repulsion: label_tile",
+   "Tertiary alcohol: label_tile",
+   "Partial double bond: label_tile",
+   "Branching lowers BP: label_tile",
+   "Retain 'e' in benzene: label_tile",
+   "High acidity vs ROH: label_tile",
+   "CNS depressant: label_tile",
+   "Denatured with MeOH: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 30,
+   "fact_ascii_subscript": 8,
+   "fixed_chem_subscript": 6
+  },
+  "reject": {
+   "quote_not_verbatim": 8,
+   "under_2_after_gates": 12,
+   "no_source_card": 1,
+   "tile_fit": 8,
+   "under_2_after_lint": 10,
+   "number_not_in_source": 4,
+   "anchor_fit": 1,
+   "unverified_budget": 42
+  },
+  "trap_sources": {},
+  "card_review": [],
+  "notation": {
+   "changed": 38,
+   "canon": 3
+  },
+  "facts_checked": 104,
+  "escalated": 104,
+  "escalate_why": {
+   "all_pro": 104
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 1,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 0,
+  "struct_sets": 0,
+  "writer_cards": 68,
+  "writer_skips": [
+   {
+    "card": "wc-chem12-apae-v3-072",
+    "why": "Redundant facts already covered in c2,c3,c4"
+   },
+   {
+    "card": "wc-chem12-apae-v3-141",
+    "why": "Redundant with fermentation and yeast clusters."
+   },
+   {
+    "card": "wc-chem12-apae-v3-184",
+    "why": "Redundant: duplicate of Resorcinol in c3"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem12-apae-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-004",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-045",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-064",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-066",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-068",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-070",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-070",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-070",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-071",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-071",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-076",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-077",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-081",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-081",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-086",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-086",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-086",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-086",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-090",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-apae-v3-090",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 1,
+  "circle_misfit": 6,
+  "live_cards": 172,
+  "pilot_cards": 0,
+  "eligible": 68,
+  "skipped": 5,
+  "skip_reasons": {
+   "worked_example": 1,
+   "history_trivia": 2,
+   "near_duplicate": 2
+  },
+  "drafted_sets": 42,
+  "traps_proposed": 6,
+  "accepted_sets": 0,
+  "qa": 0,
+  "spent": 0.241,
+  "ai_calls": 8,
+  "cached_ai": 0
+ },
+ "sets": [],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem12-apae-v3-075",
+   "title": "Ether Formation from 2° and 3° Alcohols",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-apae-v3-112",
+   "title": "1. (7.4) Nobel Prize for Boron Organic Compounds",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-apae-v3-134",
+   "title": "Methanol: The Historic Wood Spirit",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-apae-v3-005",
+   "title": "Vinylic Alcohols (Enols)",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-apae-v3-002"
+  },
+  {
+   "card": "wc-chem12-apae-v3-176",
+   "title": "Williamson Ether Synthesis: 2-Ethoxy-3-methylpentane",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-apae-v3-056"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem12-apae-v3-004",
+  "wc-chem12-apae-v3-021",
+  "wc-chem12-apae-v3-022",
+  "wc-chem12-apae-v3-029",
+  "wc-chem12-apae-v3-030",
+  "wc-chem12-apae-v3-031",
+  "wc-chem12-apae-v3-034",
+  "wc-chem12-apae-v3-045",
+  "wc-chem12-apae-v3-048",
+  "wc-chem12-apae-v3-060",
+  "wc-chem12-apae-v3-064",
+  "wc-chem12-apae-v3-065",
+  "wc-chem12-apae-v3-066",
+  "wc-chem12-apae-v3-067",
+  "wc-chem12-apae-v3-068",
+  "wc-chem12-apae-v3-070",
+  "wc-chem12-apae-v3-071",
+  "wc-chem12-apae-v3-072",
+  "wc-chem12-apae-v3-076",
+  "wc-chem12-apae-v3-077",
+  "wc-chem12-apae-v3-078",
+  "wc-chem12-apae-v3-080",
+  "wc-chem12-apae-v3-081",
+  "wc-chem12-apae-v3-085",
+  "wc-chem12-apae-v3-086",
+  "wc-chem12-apae-v3-090",
+  "wc-chem12-apae-v3-092",
+  "wc-chem12-apae-v3-094",
+  "wc-chem12-apae-v3-096",
+  "wc-chem12-apae-v3-100",
+  "wc-chem12-apae-v3-101",
+  "wc-chem12-apae-v3-104",
+  "wc-chem12-apae-v3-106",
+  "wc-chem12-apae-v3-107",
+  "wc-chem12-apae-v3-111",
+  "wc-chem12-apae-v3-114",
+  "wc-chem12-apae-v3-118",
+  "wc-chem12-apae-v3-119",
+  "wc-chem12-apae-v3-125",
+  "wc-chem12-apae-v3-127",
+  "wc-chem12-apae-v3-128",
+  "wc-chem12-apae-v3-131",
+  "wc-chem12-apae-v3-132",
+  "wc-chem12-apae-v3-137",
+  "wc-chem12-apae-v3-140",
+  "wc-chem12-apae-v3-141",
+  "wc-chem12-apae-v3-145",
+  "wc-chem12-apae-v3-147",
+  "wc-chem12-apae-v3-149",
+  "wc-chem12-apae-v3-150",
+  "wc-chem12-apae-v3-151",
+  "wc-chem12-apae-v3-152",
+  "wc-chem12-apae-v3-153",
+  "wc-chem12-apae-v3-154",
+  "wc-chem12-apae-v3-155",
+  "wc-chem12-apae-v3-158",
+  "wc-chem12-apae-v3-159",
+  "wc-chem12-apae-v3-162",
+  "wc-chem12-apae-v3-164",
+  "wc-chem12-apae-v3-168",
+  "wc-chem12-apae-v3-169",
+  "wc-chem12-apae-v3-171",
+  "wc-chem12-apae-v3-180",
+  "wc-chem12-apae-v3-182",
+  "wc-chem12-apae-v3-184",
+  "wc-chem12-apae-v3-189",
+  "wc-chem12-apae-v3-192",
+  "wc-chem12-apae-v3-193"
+ ],
+ "import": {
+  "status": "empty"
+ }
+}

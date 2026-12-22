@@ -1,0 +1,5491 @@
+{
+ "at": "2026-12-22T01:35:50.732051+00:00",
+ "chapter": "jee-math-11-probability",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-11-probability",
+  "skipped_by_model": 8,
+  "traps": 3,
+  "traps_verified": 3,
+  "traps_unresolved": 2,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "If this ratio is a [correct/teaches] (pro): Incomplete text fragment",
+   "B, then P(E) = a / (a + b) [correct/teaches] (pro): Incomplete text fragment",
+   "A ∩ B = φ [this_anchor] (pro): Set definition belongs under ME anchor",
+   "P(A ∩ B) = 0 [teaches] (pro): Pure restatement of the anchor",
+   "If A happens, B cannot [correct/this_anchor] (pro): Missing condition (only true if ME)",
+   "P(A ∩ B) = P(A)P(B) [correct/teaches] (pro): Missing condition (only true for independent events)",
+   "'At least k' means ≥ k [this_anchor] (pro): Belongs under the specific 'At least' anchor",
+   "Note that HH is excluded [correct/teaches] (pro): Meaningless without the specific problem context",
+   "n tosses: n(S) = 2ⁿ [correct/teaches] (pro): Missing condition (only true for coins)",
+   "P(S) equals 1 [teaches] (pro): Pure restatement of the anchor",
+   "P(S) = 1 [this_anchor] (pro): Better placed under its specific probability anchor",
+   "P(A) = 1 − P(A') [this_anchor] (pro): Formula belongs under the complementary probability anchor",
+   "A' is S − A [teaches] (pro): Pure restatement of the anchor",
+   "P(A or B) = P(A) + P(B) [correct/teaches] (pro): Missing condition (requires mutually exclusive)",
+   "Prevents other's occurrence [correct/teaches] (pro): Incomplete sentence fragment",
+   "Sum of P(Eᵢ) = 1 [correct/teaches] (pro): Missing mutually exclusive condition",
+   "Flip the sign: ∪ to ∩ [teaches] (pro): Method tip, not a mathematical fact",
+   "Event: any subset of S [this_anchor] (pro): Definition belongs under Event anchor",
+   "(A ∪ B) − (A ∩ B) [this_anchor] (pro): Formula naturally belongs under its mathematical name",
+   "(A − B) ∪ (B − A) [this_anchor] (pro): Formula naturally belongs under its mathematical name",
+   "Is the symmetric difference [correct] (pro): Formula is probability of symmetric difference, not the set itself.",
+   "P(S) = 1 for sure event S [this_anchor] (pro): Better placed under the specific P(S) = 1 anchor.",
+   "A ∩ B: the smallest set [correct/teaches] (pro): Vague and context-dependent; it is the largest common subset.",
+   "nCk = n! / [k!(n−k)!] [this_anchor] (pro): Better placed under the explicit combination formula anchor.",
+   "nC2 = n(n−1)/2 [this_anchor] (pro): Better placed under the explicit combination formula anchor.",
+   "Aces are non-face cards [this_anchor] (pro): Better placed under the face cards anchor.",
+   "P(A∩B∩C'): A, B but not C [teaches] (pro): Pure set notation translation of the anchor.",
+   "P(A∪B) can never exceed 1 [this_anchor] (pro): Better placed under the probability bounds anchor.",
+   "P(A) + P(A') = 1 [this_anchor] (pro): Better placed under the complement rule anchor.",
+   "P(not A) = 1 − P(A) [teaches] (pro): Pure algebraic rearrangement of the anchor",
+   "B = (A ∩ B) ∪ (B − A) [this_anchor] (pro): Belongs under its own specific anchor",
+   "4C2 = 6 [teaches] (pro): Just a specific numerical calculation example",
+   "Events sum to 1 [this_anchor] (pro): General property of exhaustive events",
+   "n(A) = 2C2 = 1 [correct/teaches] (pro): Specific numerical calculation dependent on the card example",
+   "n(S) = 12 pairs [correct/teaches] (pro): Only true for a coin and die, missing context generally",
+   "Each outcome P = 1/12 [correct/teaches] (pro): Only true for a coin and die",
+   "P(sum=3) = 1/12 [correct/teaches] (pro): Specific calculation example",
+   "Total sum is denominator [teaches] (pro): Method tip rather than a mathematical fact",
+   "P(W) = 6/10 = 0.6 [correct/teaches] (pro): Specific calculation example",
+   "n(Vowel) = 6 [correct/teaches] (pro): Specific to the word ASSASSINATION",
+   "Total letters = 13 [correct/teaches] (pro): Specific to the word ASSASSINATION",
+   "Values in [0, 1] [this_anchor] (pro): Belongs under general bounds of probability",
+   "P(A ∩ B) = 0 for disjoint [this_anchor] (pro): Belongs under the specific mutually exclusive anchor",
+   "Convert % to decimals [teaches] (pro): Method tip for calculations",
+   "P(A ∩ B) = 0.10 [correct/teaches] (pro): Specific numerical calculation",
+   "P(neither) = 11/30 [correct/teaches] (pro): Specific numerical calculation",
+   "n(S) = total outcomes [this_anchor] (pro): Belongs under the basic probability definition anchor",
+   "4! = 24 sequences [correct/teaches] (pro): Specific calculation for 4 cities",
+   "P(A before B) = 1/2 [this_anchor] (pro): General rule for relative ordering",
+   "P(A first, B last) = 1/12 [correct/teaches] (pro): Specific calculation example",
+   "n(S) = total permu­tations [correct/teaches] (pro): n(S) is not always total permutations generally",
+   "Prob: r! / ⁿ·Pr for subset [correct/teaches] (pro): Specific formula lacking required context conditions",
+   "P(S) = 1 [this_anchor] (pro): Belongs under the axiom of certain event",
+   "Total ways = ⁿCᵣ [correct/teaches] (pro): Missing context that partition is into two specific groups",
+   "No repeats: n(S) = ⁿPᵣ [correct/teaches] (pro): Misuses n and r (should be kPn, not nPr)",
+   "P(2 Men) = 1/6 [correct/teaches] (pro): Missing condition (2 men out of 4 total)",
+   "n(A) = ²C₂ = 1 [correct/teaches] (pro): Missing condition (choosing 2 from 2)",
+   "n(S) = ⁴C₂ = 6 [correct/teaches] (pro): Missing condition (choosing 2 from 4)",
+   "P(both) = 0.55 [correct/teaches] (pro): Specific example missing its context",
+   "P(E) ≥ 0 [this_anchor] (pro): Matches a specific other anchor",
+   "P(outcome) = freq / total [correct/teaches] (pro): Missing condition of equally likely outcomes",
+   "Prob = 1/k! [correct/teaches] (pro): Missing condition (random permutation of elements)",
+   "n(S) = 4! = 24 [correct/teaches] (pro): Specific example missing context",
+   "P(A before B before C) = 1/6 [correct/teaches] (pro): Missing condition (random permutation)",
+   "Draw 5 of 60: n(S) = 60C5 [this_anchor] (pro): Better suited under combinations anchor",
+   "P(A') = 1 − P(A) [this_anchor] (pro): Matches the complement rule anchor",
+   "Total events: 2ⁿ [this_anchor] (pro): Has its own exact anchor",
+   "Impossible event: φ [this_anchor] (pro): Matches another specific anchor",
+   "Sure event: S [this_anchor] (pro): Matches another specific anchor"
+  ],
+  "lint_examples": [
+   "Coin toss: S = {H, T}: tex_residue",
+   "Eᵢ: singleton set {ωᵢ}: tex_residue",
+   "Union of simple events: label_tile",
+   "Occurs if both happen: label_tile",
+   "A occurs, B fails: label_tile",
+   "Exactly one event occurs: label_tile",
+   "Exclusive and exhaustive: label_tile",
+   "Used in Bayes Theorem: label_tile",
+   "Neither A nor B occurs: label_tile",
+   "A occurs guarantees B: label_tile",
+   "Includes empty set ∅: label_tile",
+   "Includes both occurring: label_tile",
+   "Subtract P(A ∩ B): label_tile",
+   "Excludes the overlap: label_tile",
+   "Normal­ization condition: label_tile",
+   "Extends to finite disjoint sets: label_tile",
+   "ANCHOR P(ωᵢ) = 1/n: worked_calc",
+   "Restricted to finite outcomes: label_tile",
+   "Avoids double-count­ing: label_tile",
+   "Subtract the overlap once: label_tile",
+   "ANCHOR P(A') = 1 − P(A): worked_calc",
+   "Excludes the intersection: label_tile",
+   "(A ∩ B) ⊆ A ⊆ (A ∪ B): label_tile",
+   "nCk = nC(n−k): ascii_subscript",
+   "Counts overlap multiple times: label_tile",
+   "Independent of dependency: label_tile",
+   "Proportional to area: label_tile",
+   "Uniform selection process: label_tile",
+   "Used in meeting problems: label_tile",
+   "Kings, Queens, and Jacks: label_tile",
+   "Sample space size constant: label_tile",
+   "Product rule for ind. fails: label_tile",
+   "Subtract triple intersection: label_tile",
+   "Common to all three events: label_tile",
+   "Central region of overlap: label_tile",
+   "Excludes triple outcomes: label_tile",
+   "Identical to A ∩ B ∩ C: label_tile",
+   "Multiply, don't add: label_tile",
+   "Order matters in sequence: label_tile",
+   "Counts overlap exactly once: label_tile",
+   "Counts unique groups: label_tile",
+   "Favorable over total ways: label_tile",
+   "Every member equally likely: label_tile",
+   "Consistency test: label_tile",
+   "Subtract to avoid double counting: label_tile",
+   "'or' signifies union (∪): label_tile",
+   "'and' signifies intersection: label_tile",
+   "Outcomes equally likely: label_tile",
+   "Sums biased outcomes: label_tile",
+   "ANCHOR P(A') = 1 − P(A): worked_calc",
+   "Uses axiomatic approach: label_tile",
+   "Solved by Pascal and Fermat: label_tile",
+   "Sum of favorable paths: label_tile",
+   "Uses Arithmetic Triangle: label_tile",
+   "Excludes shared middle: label_tile",
+   "P = (ᵐCᵣ × ʷCₖ) / (ⁿCᵣ₊ₖ): unsafe_glyph",
+   "Uses counting principle: label_tile",
+   "Avoids double counting: label_tile",
+   "nCr = nC(n − r): ascii_subscript",
+   "Uses disjoint events: label_tile",
+   "(A ∩ B) ∪ (A ∩ C): label_tile",
+   "Simulates algebraic x(y + z): label_tile",
+   "ANCHOR P(A') = 1 − P(A): worked_calc",
+   "P(A∪B∪C) = ΣP(A)-ΣP(A∩B)+P(A∩B∩C): ascii_minus",
+   "Add back the triple overlap: label_tile",
+   "Trials without replacement: label_tile",
+   "Subtract the intersection: label_tile",
+   "ANCHOR P(A') = 1 − P(A): worked_calc",
+   "ANCHOR S = {ω₁, ω₂, ..., ωₙ}: tex_residue"
+  ],
+  "lint": {
+   "fact_tex_residue": 2,
+   "fact_label_tile": 57,
+   "anchor_worked_calc": 5,
+   "fact_ascii_subscript": 2,
+   "fact_unsafe_glyph": 1,
+   "fact_ascii_minus": 1,
+   "anchor_tex_residue": 1
+  },
+  "reject": {
+   "under_2_after_lint": 21,
+   "quote_not_verbatim": 5,
+   "under_2_after_gates": 3,
+   "tile_fit": 1,
+   "no_source_card": 1,
+   "verifier_correct": 34,
+   "verifier_teaches": 41,
+   "under_2_after_verify": 35,
+   "verifier_this_anchor": 27,
+   "ambiguous_across_anchors": 2,
+   "under_2_after_ambiguity": 2
+  },
+  "trap_sources": {
+   "writer": 2,
+   "rf": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-math11-p-v3-045",
+    "fact": "If this ratio is a",
+    "quote": "If this ratio is a : b, then P(E) = a / (a + b)",
+    "why": "Incomplete text fragment",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-045",
+    "fact": "B, then P(E) = a / (a + b)",
+    "quote": "If this ratio is a : b, then P(E) = a / (a + b)",
+    "why": "Incomplete text fragment",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-054",
+    "fact": "If A happens, B cannot",
+    "quote": "If A happens, B cannot",
+    "why": "Missing condition (only true if ME)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-054",
+    "fact": "P(A ∩ B) = P(A)P(B)",
+    "quote": "Independent events are defined by the product rule: P(A ∩ B) = P(A)P(B)",
+    "why": "Missing condition (only true for independent events)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-124",
+    "fact": "Note that HH is excluded",
+    "quote": "Note that HH is excluded",
+    "why": "Meaningless without the specific problem context",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-001",
+    "fact": "n tosses: n(S) = 2ⁿ",
+    "quote": "For n tosses, the size of S is 2ⁿ.",
+    "why": "Missing condition (only true for coins)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-015",
+    "fact": "P(A or B) = P(A) + P(B)",
+    "quote": "If A and B are mutually exclusive, the probability of 'A or B' is simply P(A) + P(B).",
+    "why": "Missing condition (requires mutually exclusive)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-015",
+    "fact": "Prevents other's occurrence",
+    "quote": "Events are mutually exclusive if the occurrence of one prevents the occurrence of the other.",
+    "why": "Incomplete sentence fragment",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-017",
+    "fact": "Sum of P(Eᵢ) = 1",
+    "quote": "sum of probabilities of a set of mutually exclusive and exhaustive events must equal 1.",
+    "why": "Missing mutually exclusive condition",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-041",
+    "fact": "Is the symmetric difference",
+    "quote": "In set notation, this is (A - B) ∪ (B - A), also known as the symmetric difference.",
+    "why": "Formula is probability of symmetric difference, not the set itself.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-048",
+    "fact": "A ∩ B: the smallest set",
+    "quote": "intersection A ∩ B contains only outcomes common to both, so it is the 'smallest' set",
+    "why": "Vague and context-dependent; it is the largest common subset.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-078",
+    "fact": "n(A) = 2C2 = 1",
+    "quote": "Event A (no man) means 2 women are chosen. n(A) = 2C2 = 1.",
+    "why": "Specific numerical calculation dependent on the card example",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-079",
+    "fact": "n(S) = 12 pairs",
+    "quote": "The sample space S is the Cartesian product, containing 2 × 6 = 12 pairs.",
+    "why": "Only true for a coin and die, missing context generally",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-079",
+    "fact": "Each outcome P = 1/12",
+    "quote": "Since both are 'fair', each outcome like (1, 2) or (6, 5) has a probability of 1/12.",
+    "why": "Only true for a coin and die",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-079",
+    "fact": "P(sum=3) = 1/12",
+    "quote": "To get sum = 3, only (1,2) works. P(3) = 1/12.",
+    "why": "Specific calculation example",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-080",
+    "fact": "P(W) = 6/10 = 0.6",
+    "quote": "council: 4 men, 6 women. Total members n(S) = 4 + 6 = 10. Probability of selecting a woman P(W) = 6/10 = 3/5 = 0.6.",
+    "why": "Specific calculation example",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-081",
+    "fact": "n(Vowel) = 6",
+    "quote": "Vowels: {A, A, A, I, I, O} → n(V) = 6.",
+    "why": "Specific to the word ASSASSINATION",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-081",
+    "fact": "Total letters = 13",
+    "quote": "The total number of letters is 13.",
+    "why": "Specific to the word ASSASSINATION",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-086",
+    "fact": "P(A ∩ B) = 0.10",
+    "quote": "P(M ∩ B) = 0.40 + 0.30 − 0.60 = 0.10.",
+    "why": "Specific numerical calculation",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-087",
+    "fact": "P(neither) = 11/30",
+    "quote": "P(neither) = 1 − 19/30 = 11/30.",
+    "why": "Specific numerical calculation",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-088",
+    "fact": "4! = 24 sequences",
+    "quote": "Since there are 4 cities, the total number of permutations is 4! = 24. This forms our sample space S",
+    "why": "Specific calculation for 4 cities",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-088",
+    "fact": "P(A first, B last) = 1/12",
+    "quote": "A _ _ B. Middle two cities (C,D) can be in 2! = 2 ways. So P(E) = 2/24 = 1/12.",
+    "why": "Specific calculation example",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-092",
+    "fact": "n(S) = total permu­tations",
+    "quote": "For n participants and r positions, n(S) is nPr.",
+    "why": "n(S) is not always total permutations generally",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-092",
+    "fact": "Prob: r! / ⁿ·Pr for subset",
+    "quote": "Probability = (r!) / (nPr). For n=5, r=3, it is 6/60 = 1/10.",
+    "why": "Specific formula lacking required context conditions",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-095",
+    "fact": "Total ways = ⁿCᵣ",
+    "quote": "total number of ways to form these sections is given by nCr.",
+    "why": "Missing context that partition is into two specific groups",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-096",
+    "fact": "No repeats: n(S) = ⁿPᵣ",
+    "quote": "if the lock opens with 'no repeats,' the number of valid sequences is a permutation nPr",
+    "why": "Misuses n and r (should be kPn, not nPr)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-105",
+    "fact": "P(2 Men) = 1/6",
+    "quote": "P(2 Men) = 1/6. This demonstrates how probability decreases as the constraints on the committee become stricter.",
+    "why": "Missing condition (2 men out of 4 total)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-105",
+    "fact": "n(A) = ²C₂ = 1",
+    "quote": "the number of favourable ways is 2C2 = 1.",
+    "why": "Missing condition (choosing 2 from 2)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-105",
+    "fact": "n(S) = ⁴C₂ = 6",
+    "quote": "total ways to pick 2 is 4C2 = 6.",
+    "why": "Missing condition (choosing 2 from 4)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-107",
+    "fact": "P(both) = 0.55",
+    "quote": "Then P(both) = 0.8 + 0.7 - 0.95 = 1.5 - 0.95 = 0.55.",
+    "why": "Specific example missing its context",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-111",
+    "fact": "P(outcome) = freq / total",
+    "quote": "its probability is (number of faces)/(total faces), assuming each face is equally likely to land.",
+    "why": "Missing condition of equally likely outcomes",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-118",
+    "fact": "Prob = 1/k!",
+    "quote": "Out of n! total arrangements, the probability that k specific elements appear in one particular relative order is always 1/k!.",
+    "why": "Missing condition (random permutation of elements)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-118",
+    "fact": "n(S) = 4! = 24",
+    "quote": "When visiting four cities A, B, C, and D, there are 4! = 24 possible permutations.",
+    "why": "Specific example missing context",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-p-v3-118",
+    "fact": "P(A before B before C) = 1/6",
+    "quote": "Probability P(F) = 4/24 = 1/6.",
+    "why": "Missing condition (random permutation)",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 18,
+   "canon": 0
+  },
+  "facts_checked": 167,
+  "escalated": 167,
+  "escalate_why": {
+   "all_pro": 167
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 98,
+  "struct_sets": 3,
+  "writer_cards": 103,
+  "writer_skips": [
+   {
+    "card": "wc-math11-p-v3-033",
+    "why": "Redundant formula and facts with cluster c2"
+   },
+   {
+    "card": "wc-math11-p-v3-034",
+    "why": "Redundant facts with clusters c1 and c2"
+   },
+   {
+    "card": "wc-math11-p-v3-043",
+    "why": "Redundant with addition theorem and complements"
+   },
+   {
+    "card": "wc-math11-p-v3-090",
+    "why": "Redundant with c2 same anchor."
+   },
+   {
+    "card": "wc-math11-p-v3-100",
+    "why": "Redundant with c4 same anchor."
+   },
+   {
+    "card": "wc-math11-p-v3-113",
+    "why": "Redundant with c6 and c8"
+   },
+   {
+    "card": "wc-math11-p-v3-114",
+    "why": "Historical narrative, lacks technical facts"
+   },
+   {
+    "card": "wc-math11-p-v3-117",
+    "why": "Redundant with cluster c2"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math11-p-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-045",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-045",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-054",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-054",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-054",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-054",
+    "i": 4,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-124",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-124",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-124",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-001",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-004",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-004",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-005",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-009",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-009",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-009",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-010",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-015",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-015",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-016",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-017",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-019",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-022",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-025",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-025",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-041",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-044",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-044",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-044",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-048",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-050",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-051",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-051",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-051",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-057",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-059",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-062",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-063",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-063",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-064",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-064",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-065",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-065",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-068",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-072",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-076",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-078",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-078",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-079",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-079",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-079",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-080",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-080",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-081",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-081",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-081",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-083",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-083",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-084",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-084",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-085",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-085",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-086",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-086",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-087",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-087",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-088",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-088",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-088",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-091",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-091",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-091",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-091",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-092",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-092",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-093",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-093",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-095",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-096",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-096",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-096",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-103",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-103",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-105",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-105",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-105",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-106",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-106",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-107",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-107",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-108",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-108",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-109",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-111",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-111",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-111",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-118",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-118",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-118",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-120",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-120",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-123",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-123",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-123",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-125",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-125",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-125",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-p-v3-125",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 16,
+  "live_cards": 114,
+  "pilot_cards": 0,
+  "eligible": 106,
+  "skipped": 8,
+  "skip_reasons": {
+   "long_derivation": 1,
+   "worked_example": 3,
+   "history_trivia": 2,
+   "near_duplicate": 2
+  },
+  "drafted_sets": 68,
+  "traps_proposed": 6,
+  "reanchor": [
+   {
+    "from_anchor": "P(A ∩ B) = 0 (for ME events)",
+    "fact": "A ∩ B = φ",
+    "quote": "Mutually Exclusive (ME) events are disjoint sets: A ∩ B = φ, so P(A ∩ B) = 0",
+    "source_card_id": "wc-math11-p-v3-054",
+    "level": 25,
+    "better": "Mutually Exclusive Events"
+   },
+   {
+    "from_anchor": "Events",
+    "fact": "'At least k' means ≥ k",
+    "quote": "'At least k' means ≥ k",
+    "source_card_id": "wc-math11-p-v3-124",
+    "level": 25,
+    "better": "At least k"
+   },
+   {
+    "from_anchor": "E = φ or E = S",
+    "fact": "P(S) = 1",
+    "quote": "the probability of S is 1",
+    "source_card_id": "wc-math11-p-v3-005",
+    "level": 15,
+    "better": "P(S) = 1"
+   },
+   {
+    "from_anchor": "A' (Not A)",
+    "fact": "P(A) = 1 − P(A')",
+    "quote": "calculate P(A) by evaluating 1 - P(A') when A' is easier to count.",
+    "source_card_id": "wc-math11-p-v3-009",
+    "level": 40,
+    "better": "P(A) + P(A') = 1"
+   },
+   {
+    "from_anchor": "Total Events = 2ⁿ",
+    "fact": "Event: any subset of S",
+    "quote": "An event E is formally defined as any subset of S.",
+    "source_card_id": "wc-math11-p-v3-022",
+    "level": 10,
+    "better": "Event"
+   },
+   {
+    "from_anchor": "Exactly One of A or B",
+    "fact": "(A ∪ B) − (A ∩ B)",
+    "quote": "the set of outcomes in A or B but not in their intersection.",
+    "source_card_id": "wc-math11-p-v3-025",
+    "level": 25,
+    "better": "Symmetric Difference"
+   },
+   {
+    "from_anchor": "Exactly One of A or B",
+    "fact": "(A − B) ∪ (B − A)",
+    "quote": "the symmetric difference, denoted as (A - B) ∪ (B - A).",
+    "source_card_id": "wc-math11-p-v3-025",
+    "level": 35,
+    "better": "Symmetric Difference"
+   },
+   {
+    "from_anchor": "0 ≤ P(E) ≤ 1",
+    "fact": "P(S) = 1 for sure event S",
+    "quote": "Axiom (ii) states P(S) = 1, where S is the sure event",
+    "source_card_id": "wc-math11-p-v3-044",
+    "level": 12,
+    "better": "P(S) = 1"
+   },
+   {
+    "from_anchor": "n(S) = nCk",
+    "fact": "nCk = n! / [k!(n−k)!]",
+    "quote": "n(S) = n! / [k!(n-k)!]",
+    "source_card_id": "wc-math11-p-v3-051",
+    "level": 15,
+    "better": "ⁿCᵣ = n! / (r!(n − r)!)"
+   },
+   {
+    "from_anchor": "n(S) = nCk",
+    "fact": "nC2 = n(n−1)/2",
+    "quote": "Quickly compute nC2 as n(n-1)/2",
+    "source_card_id": "wc-math11-p-v3-051",
+    "level": 20,
+    "better": "ⁿCᵣ = n! / (r!(n − r)!)"
+   },
+   {
+    "from_anchor": "Deck: n(S) = 52",
+    "fact": "Aces are non-face cards",
+    "quote": "Ace is usually considered a non-face card in NCERT/JEE",
+    "source_card_id": "wc-math11-p-v3-057",
+    "level": 25,
+    "better": "n(Face) = 12"
+   },
+   {
+    "from_anchor": "Bonferroni's Inequality",
+    "fact": "P(A∪B) can never exceed 1",
+    "quote": "Since Axiom (ii) states P(S) = 1, the probability of the union P(A ∪ B) can never exceed 1.",
+    "source_card_id": "wc-math11-p-v3-063",
+    "level": 20,
+    "better": "0 ≤ P(E) ≤ 1"
+   },
+   {
+    "from_anchor": "P(A) = n(A) / n(S)",
+    "fact": "P(A) + P(A') = 1",
+    "quote": "For mutually exclusive and exhaustive events A and A', the sum of their probabilities P(A) + P(A') equals 1.",
+    "source_card_id": "wc-math11-p-v3-065",
+    "level": 15,
+    "better": "P(A) + P(A') = 1"
+   },
+   {
+    "from_anchor": "P(A ∪ B) = P(A) + P(B − A)",
+    "fact": "B = (A ∩ B) ∪ (B − A)",
+    "quote": "B = (A ∩ B) ∪ (B – A) and those parts are disjoint",
+    "source_card_id": "wc-math11-p-v3-076",
+    "level": 40,
+    "better": "B = (A ∩ B) ∪ (B − A)"
+   },
+   {
+    "from_anchor": "Hyperge­ometric Probability",
+    "fact": "Events sum to 1",
+    "quote": "mutually exclusive and exhaustive events for a 2-person committee from this group, their probabilities must sum to 1.",
+    "source_card_id": "wc-math11-p-v3-078",
+    "level": 35,
+    "better": "Σ P(ωᵢ) = 1"
+   },
+   {
+    "from_anchor": "P(A ∩ B) ≤ P(A)",
+    "fact": "Values in [0, 1]",
+    "quote": "Probability values must also stay within the interval [0, 1].",
+    "source_card_id": "wc-math11-p-v3-083",
+    "level": 15,
+    "better": "0 ≤ P(E) ≤ 1"
+   },
+   {
+    "from_anchor": "Addition Rule",
+    "fact": "P(A ∩ B) = 0 for disjoint",
+    "quote": "If events are mutually exclusive, the intersection is the empty set with probability zero, and the formula simplifies",
+    "source_card_id": "wc-math11-p-v3-084",
+    "level": 40,
+    "better": "P(A ∩ B) = 0 (for ME events)"
+   },
+   {
+    "from_anchor": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
+    "fact": "n(S) = total outcomes",
+    "quote": "If every student has an equal chance of being picked, the outcomes are 'equally likely'.",
+    "source_card_id": "wc-math11-p-v3-087",
+    "level": 15,
+    "better": "P(E) = n(E) / n(S)"
+   },
+   {
+    "from_anchor": "Permutation Sample Space",
+    "fact": "P(A before B) = 1/2",
+    "quote": "For 'A before B' in any random permutation of n items, the probability is always 1/2 due to symmetry.",
+    "source_card_id": "wc-math11-p-v3-088",
+    "level": 55,
+    "better": "Relative Order Prob"
+   },
+   {
+    "from_anchor": "P(A) = Σ P(ωᵢ)",
+    "fact": "P(S) = 1",
+    "quote": "The sum of probabilities of all distinct values must satisfy the axiom P(S) = 1.",
+    "source_card_id": "wc-math11-p-v3-093",
+    "level": 15,
+    "better": "P(S) = 1"
+   },
+   {
+    "from_anchor": "Σ P(ωᵢ) = 1",
+    "fact": "P(E) ≥ 0",
+    "quote": "Three axioms must hold: P(E) ≥ 0, P(S) = 1, and for disjoint events, P(E ∪ F) = P(E) + P(F).",
+    "source_card_id": "wc-math11-p-v3-111",
+    "level": 25,
+    "better": "P(E) ≥ 0"
+   },
+   {
+    "from_anchor": "P(E) = n(E)/n(S)",
+    "fact": "Draw 5 of 60: n(S) = 60C5",
+    "quote": "the sample space S consists of 60C5 combinations.",
+    "source_card_id": "wc-math11-p-v3-120",
+    "level": 15,
+    "better": "nCr Combi­nations"
+   },
+   {
+    "from_anchor": "P(E) = n(E)/n(S)",
+    "fact": "P(A') = 1 − P(A)",
+    "quote": "at least one green', it is simpler to use the complement: 1 minus the probability that 'none are green'.",
+    "source_card_id": "wc-math11-p-v3-120",
+    "level": 20,
+    "better": "P(A) + P(A') = 1"
+   },
+   {
+    "from_anchor": "Event",
+    "fact": "Total events: 2ⁿ",
+    "quote": "The number of possible events for a sample space with n outcomes is 2ⁿ,",
+    "source_card_id": "wc-math11-p-v3-123",
+    "level": 30,
+    "better": "Total Events = 2ⁿ"
+   },
+   {
+    "from_anchor": "Simple and Compound Events",
+    "fact": "Impossible event: φ",
+    "quote": "the 'Impossible Event' φ (the empty set), which cannot happen",
+    "source_card_id": "wc-math11-p-v3-125",
+    "level": 15,
+    "better": "E = φ or E = S"
+   },
+   {
+    "from_anchor": "Simple and Compound Events",
+    "fact": "Sure event: S",
+    "quote": "the 'Sure Event' S, which must happen (e.g., sum ≤ 12).",
+    "source_card_id": "wc-math11-p-v3-125",
+    "level": 15,
+    "better": "E = φ or E = S"
+   }
+  ],
+  "qa": 1,
+  "accepted_sets": 31,
+  "spent": 0.6766,
+  "ai_calls": 14,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math11-p-v3-002",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Occurrence of Event E",
+    "level": 20,
+    "why": "Determines if a specific outcome satisfies the condition defined by an event."
+   },
+   "level": 20,
+   "level_reason": "Logical basis for evaluating event outcomes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-002.f1",
+     "text": "E occurs if ω ∈ E",
+     "peek": "An event E is said to occur if and only if the actual outcome ω is an element of set E.",
+     "level": 20,
+     "level_reason": "Formal mathematical condition for the occurrence of an event.",
+     "type": "condition",
+     "source_quote": "An event E is said to occur if and only if the actual outcome ω of the experiment is an element of set E.",
+     "source_card_id": "wc-math11-p-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct definition of occurrence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-002.f2",
+     "text": "Only one ω per trial",
+     "peek": "After the experiment is performed, we observe a specific outcome, denoted by ω.",
+     "level": 25,
+     "level_reason": "Clarifies that only a single outcome occurs in one experiment instance.",
+     "type": "consequence",
+     "source_quote": "After rolling a die or tossing a coin, we observe a specific outcome, denoted by ω.",
+     "source_card_id": "wc-math11-p-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important clarification about outcomes"
+     }
+    }
+   ],
+   "lookalike_key": "event-occurrence",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-002"
+   ],
+   "source_quotes": [
+    "An event E is said to occur if and only if the actual outcome ω of the experiment is an element of set E.",
+    "After rolling a die or tossing a coin, we observe a specific outcome, denoted by ω."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if a specific outcome satisfies the condition defined by an event."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-003",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Non-occur­rence",
+    "level": 20,
+    "why": "Represents the failure of an outcome to satisfy a defined event condition."
+   },
+   "level": 20,
+   "level_reason": "Essential binary logic in probability trials.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-003.f1",
+     "text": "E fails if ω ∉ E",
+     "peek": "If the outcome ω is not an element of the event set E (ω ∉ E), then event E did not happen.",
+     "level": 20,
+     "level_reason": "Definition of non-occurrence using set membership.",
+     "type": "condition",
+     "source_quote": "If the outcome ω of a random experiment is not an element of the event set E (ω ∉ E), then event E did not happen.",
+     "source_card_id": "wc-math11-p-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines non-occurrence appropriately"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-003.f2",
+     "text": "Same as E' occurred",
+     "peek": "The non-occurrence of event E is equivalent to saying the complementary event E' has occurred.",
+     "level": 30,
+     "level_reason": "Links non-occurrence to the concept of complementation.",
+     "type": "consequence",
+     "source_quote": "This is equivalent to saying the complementary event E' (or 'not E') has occurred.",
+     "source_card_id": "wc-math11-p-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links non-occurrence to complement"
+     }
+    }
+   ],
+   "lookalike_key": "event-occurrence",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-003"
+   ],
+   "source_quotes": [
+    "If the outcome ω of a random experiment is not an element of the event set E (ω ∉ E), then event E did not happen.",
+    "This is equivalent to saying the complementary event E' (or 'not E') has occurred."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represents the failure of an outcome to satisfy a defined event condition."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-004",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P(S) = 1",
+    "level": 15,
+    "why": "The probability of a sure event is always maximum because it covers all outcomes."
+   },
+   "level": 15,
+   "level_reason": "Core axiom encountered early in probability studies.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-004.f1",
+     "text": "S is a Sure Event",
+     "peek": "The entire sample space S is termed a 'sure event' because its occurrence is certain.",
+     "level": 10,
+     "level_reason": "Fundamental definition of a sure event.",
+     "type": "other",
+     "source_quote": "S is termed a 'sure event' because its occurrence is certain.",
+     "source_card_id": "wc-math11-p-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies S as sure event"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-004.f2",
+     "text": "S is a subset of S",
+     "peek": "The set S itself is a subset of S, representing every possible outcome.",
+     "level": 20,
+     "level_reason": "Mathematical justification based on set theory.",
+     "type": "condition",
+     "source_quote": "The set S itself is a subset of S, representing every possible outcome.",
+     "source_card_id": "wc-math11-p-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Valid set theory property applied to S"
+     }
+    }
+   ],
+   "lookalike_key": "special-events",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-004"
+   ],
+   "source_quotes": [
+    "S is termed a 'sure event' because its occurrence is certain.",
+    "The set S itself is a subset of S, representing every possible outcome."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The probability of a sure event is always maximum because it covers all outcomes."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-005",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "E = φ or E = S",
+    "level": 15,
+    "why": "Defines the theoretical boundaries of impossible and certain events."
+   },
+   "level": 15,
+   "level_reason": "Sets the limits for the probability scale [0, 1].",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-005.f1",
+     "text": "φ: Impossible Event",
+     "peek": "The empty set φ represents an 'Impossible Event' because it contains no outcomes.",
+     "level": 15,
+     "level_reason": "Formal definition of an impossible event using set theory.",
+     "type": "other",
+     "source_quote": "The empty set φ is a subset of every set and represents an 'Impossible Event' because it contains no outcomes",
+     "source_card_id": "wc-math11-p-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly names impossible event"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-005.f2",
+     "text": "P(φ) = 0",
+     "peek": "In finite sample spaces, the probability of the impossible event φ is always 0.",
+     "level": 15,
+     "level_reason": "Axiomatic value for an empty subset.",
+     "type": "value",
+     "source_quote": "the probability of φ is 0",
+     "source_card_id": "wc-math11-p-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Probability of empty set is zero"
+     }
+    }
+   ],
+   "lookalike_key": "special-events",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-005"
+   ],
+   "source_quotes": [
+    "The empty set φ is a subset of every set and represents an 'Impossible Event' because it contains no outcomes",
+    "the probability of φ is 0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the theoretical boundaries of impossible and certain events."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-009",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "A' (Not A)",
+    "level": 30,
+    "why": "Calculates the probability of an event failing, often easier than finding success."
+   },
+   "level": 30,
+   "level_reason": "Critical tool for simplifying complex probability calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-009.f1",
+     "text": "A ∪ A' = S",
+     "peek": "The union of an event A and its complement A' always yields the entire sample space S.",
+     "level": 30,
+     "level_reason": "Exhaustive property of complementary events.",
+     "type": "consequence",
+     "source_quote": "The union of an event and its complement always yields the entire sample space (A ∪ A' = S)",
+     "source_card_id": "wc-math11-p-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Fundamental property of complement"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-009.f2",
+     "text": "A ∩ A' = ∅",
+     "peek": "An event and its complement are always mutually exclusive, with an empty intersection.",
+     "level": 30,
+     "level_reason": "Mutually exclusive property of complements.",
+     "type": "consequence",
+     "source_quote": "their intersection is always empty (A ∩ A' = ∅).",
+     "source_card_id": "wc-math11-p-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Disjoint nature of complements"
+     }
+    }
+   ],
+   "lookalike_key": "set-complements",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-009"
+   ],
+   "source_quotes": [
+    "The union of an event and its complement always yields the entire sample space (A ∪ A' = S)",
+    "their intersection is always empty (A ∩ A' = ∅)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the probability of an event failing, often easier than finding success."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-014",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A − B = A ∩ B'",
+    "level": 40,
+    "why": "Fundamental set identity used to decompose complex compound events."
+   },
+   "level": 40,
+   "level_reason": "Advanced set operation used for problem simplification.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-014.f1",
+     "text": "A ∩ B' is 'A and not B'",
+     "peek": "The identity A - B = A ∩ B' represents the logical condition 'A AND NOT B'.",
+     "level": 35,
+     "level_reason": "Translation of set operations into logical conditions.",
+     "type": "other",
+     "source_quote": "It represents the logical condition 'A AND NOT B'.",
+     "source_card_id": "wc-math11-p-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the logical meaning"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-014.f2",
+     "text": "n(A−B) = n(A) − n(A∩B)",
+     "peek": "To find the count of A - B, subtract the intersection n(A ∩ B) from n(A).",
+     "level": 45,
+     "level_reason": "Core calculation step for JEE probability questions.",
+     "type": "other",
+     "source_quote": "To find A - B, simply subtract the intersection (A ∩ B) from the set A.",
+     "source_card_id": "wc-math11-p-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Useful cardinality formula"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-p-v3-040",
+      "correction": "This uses cardinal numbers (n), but the anchor is for probability (P)."
+     }
+    }
+   ],
+   "lookalike_key": "set-difference-logic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-014"
+   ],
+   "source_quotes": [
+    "It represents the logical condition 'A AND NOT B'.",
+    "To find A - B, simply subtract the intersection (A ∩ B) from the set A."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental set identity used to decompose complex compound events."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-016",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Disjoint Sets",
+    "level": 20,
+    "why": "Visual and algebraic representation of events with zero overlap."
+   },
+   "level": 20,
+   "level_reason": "Connecting set theory visuals to probability values.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-016.f1",
+     "text": "Prob: P(A ∩ B) = 0",
+     "peek": "In competitive exams, this is often tested by asking if P(A ∩ B) = 0",
+     "level": 20,
+     "level_reason": "Common algebraic test for disjointness in exams.",
+     "type": "condition",
+     "source_quote": "competitive exams, this is often tested by asking if P(A ∩ B) = 0.",
+     "source_card_id": "wc-math11-p-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Probabilistic implication of disjoint sets"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-016.f2",
+     "text": "Zero overlap in Venn",
+     "peek": "Mutually exclusive events are represented by disjoint sets in a Venn diagram, showing zero overlap between them",
+     "level": 10,
+     "level_reason": "Visual intuition for set relationships.",
+     "type": "example",
+     "source_quote": "represented by disjoint sets in a Venn diagram, showing zero overlap between them.",
+     "source_card_id": "wc-math11-p-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Visual interpretation of disjoint sets"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-016.f3",
+     "text": "Singletons are disjoint",
+     "peek": "Simple events (singletons) are always pairwise disjoint",
+     "level": 40,
+     "level_reason": "Identifies the fundamental property of simple outcomes.",
+     "type": "other",
+     "source_quote": "Simple events (singletons) are always pairwise disjoint.",
+     "source_card_id": "wc-math11-p-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Useful property of singletons"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-016"
+   ],
+   "source_quotes": [
+    "competitive exams, this is often tested by asking if P(A ∩ B) = 0.",
+    "represented by disjoint sets in a Venn diagram, showing zero overlap between them.",
+    "Simple events (singletons) are always pairwise disjoint."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visual and algebraic representation of events with zero overlap."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-017",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Exhaustive Events",
+    "level": 15,
+    "why": "Ensures a collection of events covers all possible outcomes in a sample space."
+   },
+   "level": 15,
+   "level_reason": "Standard concept for defining complete systems of events.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-017.f1",
+     "text": "Union Eᵢ = S",
+     "peek": "the union of these subsets equals the entire sample space S",
+     "level": 15,
+     "level_reason": "Primary definition using set notation.",
+     "type": "condition",
+     "source_quote": "the union of these subsets equals the entire sample space S.",
+     "source_card_id": "wc-math11-p-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Set notation for exhaustive events"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-017.f2",
+     "text": "At least one must occur",
+     "peek": "at least one of them must occur whenever the experiment is performed",
+     "level": 10,
+     "level_reason": "Qualitative meaning of exhaustive events.",
+     "type": "other",
+     "source_quote": "at least one of them must occur whenever the experiment is performed.",
+     "source_card_id": "wc-math11-p-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Plain meaning of exhaustive"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-017"
+   ],
+   "source_quotes": [
+    "the union of these subsets equals the entire sample space S.",
+    "at least one of them must occur whenever the experiment is performed."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures a collection of events covers all possible outcomes in a sample space."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-027",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P(E) ≥ 0",
+    "level": 10,
+    "why": "Ensures probability is a non-negative measure of an event's chance."
+   },
+   "level": 10,
+   "level_reason": "The most basic axiom of valid probability.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-027.f1",
+     "text": "Axiom 1: Non-nega­tivity",
+     "peek": "the first rule is that the probability assigned to any event E cannot be a negative number",
+     "level": 10,
+     "level_reason": "Fundamental constraint in measure theory/probability.",
+     "type": "other",
+     "source_quote": "the probability assigned to any event E cannot be a negative number.",
+     "source_card_id": "wc-math11-p-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Formal name of the axiom"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-027.f2",
+     "text": "P(E) = 0 for impos­sibility",
+     "peek": "a lower bound of zero (representing impossibility)",
+     "level": 15,
+     "level_reason": "Interpretation of the lower bound.",
+     "type": "value",
+     "source_quote": "a natural lower bound of zero (representing impossibility).",
+     "source_card_id": "wc-math11-p-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lower bound conceptually linked to impossibility"
+     }
+    }
+   ],
+   "lookalike_key": "axioms",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-027"
+   ],
+   "source_quotes": [
+    "the probability assigned to any event E cannot be a negative number.",
+    "a natural lower bound of zero (representing impossibility)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures probability is a non-negative measure of an event's chance."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-029",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P(E ∪ F) = P(E) + P(F)",
+    "level": 15,
+    "why": "Fundamental addition axiom for the probability of mutually exclusive events."
+   },
+   "level": 15,
+   "level_reason": "Introduction to the third axiom of probability.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-029.f1",
+     "text": "Condition: E ∩ F = φ",
+     "peek": "This axiom applies only when events E and F are disjoint, meaning they cannot happen at the same time (E ∩ F = φ).",
+     "level": 15,
+     "level_reason": "Basic axiom of probability for disjoint sets.",
+     "type": "condition",
+     "source_quote": "This axiom applies only when events E and F are disjoint, meaning they cannot happen at the same time (E ∩ F = φ).",
+     "source_card_id": "wc-math11-p-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the required condition for the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-029.f2",
+     "text": "Fails if not mutually exclusive",
+     "peek": "If the events are not mutually exclusive, this simple addition fails because the intersection would be counted twice.",
+     "level": 30,
+     "level_reason": "Warning on the limitation of this specific addition rule.",
+     "type": "consequence",
+     "source_quote": "If the events are not mutually exclusive, this simple addition fails because the intersection would be counted twice.",
+     "source_card_id": "wc-math11-p-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the limitation of the addition rule."
+     }
+    }
+   ],
+   "lookalike_key": "prob-addition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-029"
+   ],
+   "source_quotes": [
+    "This axiom applies only when events E and F are disjoint, meaning they cannot happen at the same time (E ∩ F = φ).",
+    "If the events are not mutually exclusive, this simple addition fails because the intersection would be counted twice."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental addition axiom for the probability of mutually exclusive events."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-031",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "0 ≤ P(ωᵢ) ≤ 1",
+    "level": 10,
+    "why": "Defines the valid numerical range for the probability of any single outcome."
+   },
+   "level": 10,
+   "level_reason": "Basic property of probability measures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-031.f1",
+     "text": "Each P(ωᵢ) is at least 0",
+     "peek": "Every single outcome must have a probability that is at least 0.",
+     "level": 10,
+     "level_reason": "Elementary non-negativity constraint.",
+     "type": "condition",
+     "source_quote": "every single outcome must have a probability that is at least 0",
+     "source_card_id": "wc-math11-p-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the lower bound condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-031.f2",
+     "text": "Maximum value is 1",
+     "peek": "Every single outcome must have a probability that is at most 1.",
+     "level": 10,
+     "level_reason": "Elementary upper bound constraint.",
+     "type": "condition",
+     "source_quote": "every single outcome must have a probability that is at least 0 and at most 1.",
+     "source_card_id": "wc-math11-p-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the upper bound condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-031.f3",
+     "text": "P > 1 or P < 0 is invalid",
+     "peek": "If an assignment provides a probability greater than 1 or less than 0 for a single outcome, it is invalid.",
+     "level": 20,
+     "level_reason": "Criterion for rejecting probability assignments.",
+     "type": "consequence",
+     "source_quote": "If an assignment provides a probability greater than 1 or less than 0 for a single outcome, it is invalid.",
+     "source_card_id": "wc-math11-p-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the consequence of violating bounds."
+     }
+    }
+   ],
+   "lookalike_key": "prob-validity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-031"
+   ],
+   "source_quotes": [
+    "every single outcome must have a probability that is at least 0",
+    "every single outcome must have a probability that is at least 0 and at most 1.",
+    "If an assignment provides a probability greater than 1 or less than 0 for a single outcome, it is invalid."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the valid numerical range for the probability of any single outcome."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-032",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Σ P(ωᵢ) = 1",
+    "level": 15,
+    "why": "Normalization condition ensuring the total probability space is exactly one."
+   },
+   "level": 15,
+   "level_reason": "Standard requirement for a valid probability distribution.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-032.f1",
+     "text": "Holds for discrete experiments",
+     "peek": "This holds for any discrete random experiment.",
+     "level": 20,
+     "level_reason": "Scope of the discrete normalization rule.",
+     "type": "condition",
+     "source_quote": "This holds for any discrete random experiment.",
+     "source_card_id": "wc-math11-p-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the scope of application."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-032.f2",
+     "text": "ΣP ≠ 1 is invalid",
+     "peek": "If the sum is less than 1, some probability is 'missing'; if greater than 1, the outcomes are not properly defined.",
+     "level": 25,
+     "level_reason": "Diagnostics for invalid sample spaces.",
+     "type": "consequence",
+     "source_quote": "If the sum is less than 1, some probability is 'missing'; if greater than 1, the outcomes are not properly defined",
+     "source_card_id": "wc-math11-p-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains consequence of invalid total probability."
+     }
+    }
+   ],
+   "lookalike_key": "prob-validity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-032"
+   ],
+   "source_quotes": [
+    "This holds for any discrete random experiment.",
+    "If the sum is less than 1, some probability is 'missing'; if greater than 1, the outcomes are not properly defined"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Normalization condition ensuring the total probability space is exactly one."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-040",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P(A − B) = P(A) − P(A ∩ B)",
+    "level": 40,
+    "why": "Probability of occurrence of event A exclusively without event B."
+   },
+   "level": 40,
+   "level_reason": "Application of set differences to probability calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-040.f1",
+     "text": "Means A occurs without B",
+     "peek": "The event 'A but not B' is denoted by the set difference (A - B) or (A ∩ B').",
+     "level": 30,
+     "level_reason": "Definitions of set difference in probability.",
+     "type": "other",
+     "source_quote": "The event 'A but not B' is denoted by the set difference (A - B) or (A ∩ B').",
+     "source_card_id": "wc-math11-p-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the conceptual meaning of the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-040.f2",
+     "text": "Only A = Total A − Both",
+     "peek": "'Only A' = Total A - Both. It is NOT P(A) - P(B).",
+     "level": 45,
+     "level_reason": "Critical trap prevention for students.",
+     "type": "consequence",
+     "source_quote": "'Only A' = Total A - Both. It is NOT P(A) - P(B).",
+     "source_card_id": "wc-math11-p-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an intuitive translation of the formula."
+     }
+    }
+   ],
+   "lookalike_key": "prob-difference",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-040"
+   ],
+   "source_quotes": [
+    "The event 'A but not B' is denoted by the set difference (A - B) or (A ∩ B').",
+    "'Only A' = Total A - Both. It is NOT P(A) - P(B)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Probability of occurrence of event A exclusively without event B."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-049",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "P(Sum = k)",
+    "level": 30,
+    "why": "Calculate the probability of the sum of two dice by counting favorable pairs (i, j) where i+j = k out of 36 possible outcomes."
+   },
+   "level": 30,
+   "level_reason": "Standard multi-step sample space problem for Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-049.f1",
+     "text": "Sample space n(S) = 36",
+     "peek": "When two fair six-sided dice are rolled, the sample space S contains 6 × 6 = 36 equally likely elementary events.",
+     "level": 10,
+     "level_reason": "Basic counting for two dice.",
+     "type": "value",
+     "source_quote": "sample space S contains 6 × 6 = 36 equally likely elementary events",
+     "source_card_id": "wc-math11-p-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the denominator for two dice sums."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-049.f2",
+     "text": "Outcomes: k−1 for k ≤ 7",
+     "peek": "For sum k, the number of outcomes is (k-1) for k ≤ 7.",
+     "level": 35,
+     "level_reason": "Shortcut for counting favorable pairs.",
+     "type": "value",
+     "source_quote": "number of outcomes is (k-1) for k ≤ 7",
+     "source_card_id": "wc-math11-p-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives a shortcut to count outcomes for sums."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-049"
+   ],
+   "source_quotes": [
+    "sample space S contains 6 × 6 = 36 equally likely elementary events",
+    "number of outcomes is (k-1) for k ≤ 7"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculate the probability of the sum of two dice by counting favorable pairs (i, j) where i+j = k out of 36 possible outcomes."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-050",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P(k Heads) = P(k Tails)",
+    "level": 40,
+    "why": "In n tosses of a fair coin, the chance of getting k heads is identical to the chance of getting k tails due to the equal probability of H an"
+   },
+   "level": 40,
+   "level_reason": "Requires understanding of binomial symmetry and fair coin conditions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-050.f1",
+     "text": "Fair coin: P(H) = P(T) = ½",
+     "peek": "For a fair coin, P(H) = P(T) = ½.",
+     "level": 10,
+     "level_reason": "The necessary condition for symmetry.",
+     "type": "condition",
+     "source_quote": "For a fair coin, P(H) = P(T) = ½",
+     "source_card_id": "wc-math11-p-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the requirement for symmetry."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-050.f2",
+     "text": "P(≤ k H) = P(≥ n−k H)",
+     "peek": "For a fair coin, the probability of 'at most k heads' equals the probability of 'at least n-k heads'.",
+     "level": 45,
+     "level_reason": "Advanced application of symmetry in inequalities.",
+     "type": "consequence",
+     "source_quote": "probability of 'at most k heads' equals the probability of 'at least n-k heads'",
+     "source_card_id": "wc-math11-p-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Extends symmetry to cumulative probabilities."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-050"
+   ],
+   "source_quotes": [
+    "For a fair coin, P(H) = P(T) = ½",
+    "probability of 'at most k heads' equals the probability of 'at least n-k heads'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In n tosses of a fair coin, the chance of getting k heads is identical to the chance of getting k tails due to the equal probability of H an"
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-055",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P(E) = Length(E)/Length(S)",
+    "level": 35,
+    "why": "The probability of a point falling in a sub-interval is the ratio of the sub-interval's length to the total interval's length."
+   },
+   "level": 35,
+   "level_reason": "Extension of classical probability to continuous intervals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-055.f1",
+     "text": "S is an interval [a, b]",
+     "peek": "The sample space S is an interval [a, b] of length (b - a).",
+     "level": 20,
+     "level_reason": "Definition of the continuous sample space.",
+     "type": "condition",
+     "source_quote": "sample space S is an interval [a, b] of length (b - a)",
+     "source_card_id": "wc-math11-p-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the sample space geometrically."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-055.f2",
+     "text": "Needs uniform distribution",
+     "peek": "Assuming all points are equally likely (uniform distribution), the probability P(E) is the length of E divided by the le",
+     "level": 40,
+     "level_reason": "Critical assumption for geometric probability.",
+     "type": "condition",
+     "source_quote": "Assuming all points are equally likely (uniform distribution)",
+     "source_card_id": "wc-math11-p-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary condition for geometric probability."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-055.f3",
+     "text": "E is sub-interval of S",
+     "peek": "An event E is a sub-interval [c, d] within S.",
+     "level": 25,
+     "level_reason": "Definition of the event region.",
+     "type": "condition",
+     "source_quote": "event E is a sub-interval [c, d] within S",
+     "source_card_id": "wc-math11-p-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the event geometrically."
+     }
+    }
+   ],
+   "lookalike_key": "geo-prob",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-055"
+   ],
+   "source_quotes": [
+    "sample space S is an interval [a, b] of length (b - a)",
+    "Assuming all points are equally likely (uniform distribution)",
+    "event E is a sub-interval [c, d] within S"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The probability of a point falling in a sub-interval is the ratio of the sub-interval's length to the total interval's length."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-058",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "n(Face) = 12",
+    "level": 15,
+    "why": "Face cards are Kings, Queens, and Jacks"
+   },
+   "level": 15,
+   "level_reason": "Specific subset identification for counting problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-058.f1",
+     "text": "3 face cards per suit",
+     "peek": "There are 12 face cards in a deck (3 per suit).",
+     "level": 12,
+     "level_reason": "Distribution of face cards.",
+     "type": "value",
+     "source_quote": "There are 12 face cards in a deck (3 per suit)",
+     "source_card_id": "wc-math11-p-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the 12 face cards are distributed."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-058.f2",
+     "text": "Non-face cards = 40",
+     "peek": "Non-face cards = 40. Keep these numbers memorized to save time.",
+     "level": 18,
+     "level_reason": "Complementary count for probability calculation.",
+     "type": "value",
+     "source_quote": "Non-face cards = 40",
+     "source_card_id": "wc-math11-p-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a useful complement number."
+     }
+    }
+   ],
+   "lookalike_key": "deck-details",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-058"
+   ],
+   "source_quotes": [
+    "There are 12 face cards in a deck (3 per suit)",
+    "Non-face cards = 40"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Face cards are Kings, Queens, and Jacks"
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-059",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "n(S) = N^k",
+    "level": 30,
+    "why": "In sampling with replacement, every draw is independent because the item is returned, keeping the sample space size constant."
+   },
+   "level": 30,
+   "level_reason": "Introduces independence in multi-stage experiments.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-059.f1",
+     "text": "Every draw is independent",
+     "peek": "In sampling with replacement, every draw is independent because the item is returned.",
+     "level": 25,
+     "level_reason": "Crucial property of sampling with replacement.",
+     "type": "consequence",
+     "source_quote": "every draw is independent because the item is returned",
+     "source_card_id": "wc-math11-p-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the statistical nature of sampling with replacement."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-059.f2",
+     "text": "P(type) remains identical",
+     "peek": "Consequently, the probability of picking a specific type of item remains identical for every draw.",
+     "level": 20,
+     "level_reason": "Outcome of the replacement action.",
+     "type": "consequence",
+     "source_quote": "probability of picking a specific type of item remains identical",
+     "source_card_id": "wc-math11-p-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the consequence of replacement on probability."
+     }
+    }
+   ],
+   "lookalike_key": "sampling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-059"
+   ],
+   "source_quotes": [
+    "every draw is independent because the item is returned",
+    "probability of picking a specific type of item remains identical"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In sampling with replacement, every draw is independent because the item is returned, keeping the sample space size constant."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-060",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "P(A∩B) = P(A)P(B|A)",
+    "level": 40,
+    "why": "In dependent draws, the total outcomes n(S) decrease by one after each selection, altering subsequent probabilities."
+   },
+   "level": 40,
+   "level_reason": "Requires conditional probability understanding and updated sample spaces.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-060.f1",
+     "text": "n(S) decreases by one",
+     "peek": "In dependent draws, the total outcomes n(S) decrease by one after each selection.",
+     "level": 20,
+     "level_reason": "Primary effect of not replacing an item.",
+     "type": "consequence",
+     "source_quote": "total outcomes n(S) decrease by one after each selection",
+     "source_card_id": "wc-math11-p-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the sample space changes without replacement."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-060.f2",
+     "text": "Events are dependent",
+     "peek": "When an item is drawn from a set and not put back, it is called sampling without replacement. This makes events dependen",
+     "level": 30,
+     "level_reason": "Statistical categorization of the process.",
+     "type": "other",
+     "source_quote": "sampling without replacement. This makes events dependent",
+     "source_card_id": "wc-math11-p-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the statistical nature of sampling without replacement."
+     }
+    }
+   ],
+   "lookalike_key": "sampling",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-060"
+   ],
+   "source_quotes": [
+    "total outcomes n(S) decrease by one after each selection",
+    "sampling without replacement. This makes events dependent"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In dependent draws, the total outcomes n(S) decrease by one after each selection, altering subsequent probabilities."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-063",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Bonferroni's Inequality",
+    "level": 45,
+    "why": "The minimum possible probability for the intersection of two events is Max(0, P(A) + P(B) - 1)."
+   },
+   "level": 45,
+   "level_reason": "Advanced inequality derived from the addition rule and probability axioms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-063.f1",
+     "text": "P(A∩B) ≥ P(A) + P(B) − 1",
+     "peek": "The minimum possible probability for the intersection of two events is Max(0, P(A) + P(B) - 1).",
+     "level": 45,
+     "level_reason": "Core inequality formula for forced overlap.",
+     "type": "value",
+     "source_quote": "P(A ∩ B) ≥ max(0, P(A) + P(B) - 1)",
+     "source_card_id": "wc-math11-p-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formula for the inequality."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-p-v3-091",
+      "correction": "Bonferroni inequality: P(A∩B)≥P(A)+P(B)−1 (since P(A∪B)≤1)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-063.f2",
+     "text": "P(A∩B) must be ≥ 0",
+     "peek": "Because probability must be non-negative (Axiom i), the lower bound is the larger of 0 or this value.",
+     "level": 15,
+     "level_reason": "Application of the non-negativity axiom.",
+     "type": "condition",
+     "source_quote": "Because probability must be non-negative (Axiom i), the lower bound is the larger of 0 or this value.",
+     "source_card_id": "wc-math11-p-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the zero bound in the full max formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-063"
+   ],
+   "source_quotes": [
+    "P(A ∩ B) ≥ max(0, P(A) + P(B) - 1)",
+    "Because probability must be non-negative (Axiom i), the lower bound is the larger of 0 or this value."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The minimum possible probability for the intersection of two events is Max(0, P(A) + P(B) - 1)."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-064",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "3 Coin Tosses: ≥ 2 Heads",
+    "level": 20,
+    "why": "The probability of getting 2 or 3 heads in 3 tosses of a fair coin is 0.5."
+   },
+   "level": 20,
+   "level_reason": "Fundamental example for counting favorable outcomes in a small sample space.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-064.f1",
+     "text": "n(S) = 8 outcomes",
+     "peek": "When tossing a coin 3 times, the sample space S has 2³ = 8 equally likely outcomes.",
+     "level": 10,
+     "level_reason": "Calculating sample space size for 3 trials.",
+     "type": "value",
+     "source_quote": "the sample space S has 2³ = 8 equally likely outcomes: HHH, HHT, HTH, THH, HTT, THT, TTH, TTT.",
+     "source_card_id": "wc-math11-p-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the denominator for the specific anchor case."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-064.f2",
+     "text": "Includes 2 or 3 heads",
+     "peek": "The event E 'at least two heads' includes outcomes with exactly 2 heads or exactly 3 heads.",
+     "level": 15,
+     "level_reason": "Defining the 'at least' condition.",
+     "type": "condition",
+     "source_quote": "The event E 'at least two heads' includes outcomes with exactly 2 heads or exactly 3 heads.",
+     "source_card_id": "wc-math11-p-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the favorable outcomes."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-064.f3",
+     "text": "P(E) = 4/8 = 0.5",
+     "peek": "Summing the probabilities of these 4 favorable points results in 4/8 = 0.5.",
+     "level": 20,
+     "level_reason": "Final probability result for this case.",
+     "type": "value",
+     "source_quote": "P(E) = n(E)/n(S) = 4/8 = 0.5",
+     "source_card_id": "wc-math11-p-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the final probability for the anchor."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-064"
+   ],
+   "source_quotes": [
+    "the sample space S has 2³ = 8 equally likely outcomes: HHH, HHT, HTH, THH, HTT, THT, TTH, TTT.",
+    "The event E 'at least two heads' includes outcomes with exactly 2 heads or exactly 3 heads.",
+    "P(E) = n(E)/n(S) = 4/8 = 0.5"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The probability of getting 2 or 3 heads in 3 tosses of a fair coin is 0.5."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-065",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P(A) = n(A) / n(S)",
+    "level": 10,
+    "why": "The probability of an event with equally likely outcomes is the number of favorable outcomes divided by the total number of outcomes."
+   },
+   "level": 10,
+   "level_reason": "The most basic and essential definition of probability for beginners.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-065.f1",
+     "text": "Outcomes are equally likely",
+     "peek": "In an experiment with equally likely outcomes, the probability of an event A is given by P(A) = n(A) / n(S).",
+     "level": 10,
+     "level_reason": "Requirement for using the classical definition.",
+     "type": "condition",
+     "source_quote": "In an experiment with equally likely outcomes, the probability of an event A is given by P(A) = n(A) / n(S)",
+     "source_card_id": "wc-math11-p-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the required condition for the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-065.f2",
+     "text": "Each outcome prob: 1/n",
+     "peek": "If a sample space contains n outcomes that are all equally likely to occur, then the probability of each outcome is 1/n.",
+     "level": 10,
+     "level_reason": "Probability of an individual elementary event.",
+     "type": "value",
+     "source_quote": "the probability of each outcome is 1/n.",
+     "source_card_id": "wc-math11-p-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects the formula to elementary outcome probabilities."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-065"
+   ],
+   "source_quotes": [
+    "In an experiment with equally likely outcomes, the probability of an event A is given by P(A) = n(A) / n(S)",
+    "the probability of each outcome is 1/n."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The probability of an event with equally likely outcomes is the number of favorable outcomes divided by the total number of outcomes."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-068",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P(No success in n trials)",
+    "level": 35,
+    "why": "The probability of a specific outcome not occurring in n independent trials is the product of the probabilities of failure for each trial."
+   },
+   "level": 35,
+   "level_reason": "Involves exponentiation and the multiplication rule for independence.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-068.f1",
+     "text": "P(E')ⁿ = (1 − P(E))ⁿ",
+     "peek": "The probability of failing to get a 6 in every single roll is the product of their individual probabilities.",
+     "level": 35,
+     "level_reason": "Formula for n failures in n trials.",
+     "type": "value",
+     "source_quote": "P(E')^n = (1 - P(E))^n",
+     "source_card_id": "wc-math11-p-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the formula for the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-068.f2",
+     "text": "Requires independent trials",
+     "peek": "The probability of a specific outcome not occurring in n independent trials is the product of the probabilities of failu",
+     "level": 25,
+     "level_reason": "Critical condition for using the power formula.",
+     "type": "condition",
+     "source_quote": "The probability of a specific outcome not occurring in n independent trials is the product of the probabilities of failure",
+     "source_card_id": "wc-math11-p-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a crucial condition for the multiplication rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-068.f3",
+     "text": "Prob decreases expo­nentially",
+     "peek": "As n increases, the probability of never seeing a 6 decreases exponentially toward zero.",
+     "level": 40,
+     "level_reason": "Observation on the behavior of failure probability over time.",
+     "type": "consequence",
+     "source_quote": "As n increases, the probability of never seeing a 6 decreases exponentially toward zero.",
+     "source_card_id": "wc-math11-p-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the behavior of the probability as trials increase."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-068"
+   ],
+   "source_quotes": [
+    "P(E')^n = (1 - P(E))^n",
+    "The probability of a specific outcome not occurring in n independent trials is the product of the probabilities of failure",
+    "As n increases, the probability of never seeing a 6 decreases exponentially toward zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The probability of a specific outcome not occurring in n independent trials is the product of the probabilities of failure for each trial."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-075",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "B = (A ∩ B) ∪ (B − A)",
+    "level": 30,
+    "why": "Any set B can be expressed as the union of its intersection with A and its part outside A: B = (A ∩ B) ∪ (B – A)."
+   },
+   "level": 30,
+   "level_reason": "Foundational set-theoretic decomposition for probability axioms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-075.f1",
+     "text": "Parts are disjoint",
+     "peek": "The set (A ∩ B) and (B - A) have no common elements; they are disjoint (mutually exclusive).",
+     "level": 25,
+     "level_reason": "Explains why their probabilities can be added.",
+     "type": "condition",
+     "source_quote": "Because these two sets have no common elements, they are disjoint (mutually exclusive).",
+     "source_card_id": "wc-math11-p-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches that the decomposed parts are disjoint"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-075.f2",
+     "text": "B − A = B ∩ A'",
+     "peek": "The set (B – A), also written as B ∩ A′, represents outcomes that are in B but not in A.",
+     "level": 20,
+     "level_reason": "Equivalence between set difference and intersection with complement.",
+     "type": "symbol",
+     "source_quote": "The set (B – A), also written as B ∩ A′, represents outcomes that are in B but not in A.",
+     "source_card_id": "wc-math11-p-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an important set identity for B - A"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-075"
+   ],
+   "source_quotes": [
+    "Because these two sets have no common elements, they are disjoint (mutually exclusive).",
+    "The set (B – A), also written as B ∩ A′, represents outcomes that are in B but not in A."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Any set B can be expressed as the union of its intersection with A and its part outside A: B = (A ∩ B) ∪ (B – A)."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-091",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ⁿPᵣ",
+    "level": 12,
+    "why": "Counts the number of ways to arrange a subset where order matters."
+   },
+   "level": 12,
+   "level_reason": "Core permutation formula for competitive exams.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-091.f1",
+     "text": "ⁿPᵣ = n!/(n − r)!",
+     "peek": "The number of permutations of n items taken r at a time: n! / (n − r)!.",
+     "level": 10,
+     "level_reason": "Standard definition of permutations.",
+     "type": "value",
+     "source_quote": "the number of ways to arrange r of them in a sequence is given by the formula nPr",
+     "source_card_id": "wc-math11-p-v3-091",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard formula for permutations"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-091.f2",
+     "text": "Items are not replaced",
+     "peek": "Permutation calculation assumes that items are not replaced once chosen.",
+     "level": 25,
+     "level_reason": "Clarifies non-replacement condition.",
+     "type": "condition",
+     "source_quote": "This calculation assumes that items are not replaced once chosen.",
+     "source_card_id": "wc-math11-p-v3-091",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the non-replacement condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-091.f3",
+     "text": "r = n: Result is n!",
+     "peek": "If the number of items to arrange equals the total items, the result simplifies to n factorial.",
+     "level": 15,
+     "level_reason": "Common specific case for total arrangement.",
+     "type": "consequence",
+     "source_quote": "If r equals n, it simplifies to n factorial.",
+     "source_card_id": "wc-math11-p-v3-091",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the special case r=n"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-091.f4",
+     "text": "Result is positive integer",
+     "peek": "The permutation result is always a positive integer value.",
+     "level": 20,
+     "level_reason": "Basic property of counting outcomes.",
+     "type": "value",
+     "source_quote": "The result is always a positive integer.",
+     "source_card_id": "wc-math11-p-v3-091",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the domain of the result"
+     }
+    }
+   ],
+   "lookalike_key": "pnc_formulas",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-091"
+   ],
+   "source_quotes": [
+    "the number of ways to arrange r of them in a sequence is given by the formula nPr",
+    "This calculation assumes that items are not replaced once chosen.",
+    "If r equals n, it simplifies to n factorial.",
+    "The result is always a positive integer."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Counts the number of ways to arrange a subset where order matters."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-096",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Multi-Wheel Lock",
+    "level": 30,
+    "why": "Models probabilities in security sequences with or without repetition."
+   },
+   "level": 30,
+   "level_reason": "Covers both repeating and non-repeating sequence models.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-096.f1",
+     "text": "Repeats: n(S) = kⁿ",
+     "peek": "For n wheels each with k digits where digits can repeat, total outcomes are k^n.",
+     "level": 25,
+     "level_reason": "Fundamental principle for repetitions.",
+     "type": "condition",
+     "source_quote": "If there are n wheels and each has k digits, the total outcomes are k multiplied by itself n times (k^n).",
+     "source_card_id": "wc-math11-p-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Formula for total outcomes with repetition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-096.f2",
+     "text": "P(Guess) = 1/n(S)",
+     "peek": "Assuming only one code is correct, probability of guessing it is 1 / total outcomes.",
+     "level": 20,
+     "level_reason": "Basic probability for a single correct outcome.",
+     "type": "value",
+     "source_quote": "probability of guessing the correct sequence is 1 divided by the total number of possible sequences.",
+     "source_card_id": "wc-math11-p-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "General principle for guessing one specific sequence"
+     }
+    }
+   ],
+   "lookalike_key": "pnc_locks",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-096"
+   ],
+   "source_quotes": [
+    "If there are n wheels and each has k digits, the total outcomes are k multiplied by itself n times (k^n).",
+    "probability of guessing the correct sequence is 1 divided by the total number of possible sequences."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Models probabilities in security sequences with or without repetition."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-103",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Symmetric Difference",
+    "level": 50,
+    "why": "Calculates the probability that exactly one of two events happens."
+   },
+   "level": 50,
+   "level_reason": "Common JEE problem type for exclusive events.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-103.f1",
+     "text": "P is P(E)+P(F) − 2P(E ∩ F)",
+     "peek": "Probability that exactly one occurs: add individual probabilities and subtract intersection twice.",
+     "level": 45,
+     "level_reason": "Standard formula for 'exactly one'.",
+     "type": "value",
+     "source_quote": "The probability that exactly one of two events occurs is P(E) + P(F) − 2P(E ∩ F).",
+     "source_card_id": "wc-math11-p-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Formula for probability of exact symmetric difference"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-103.f2",
+     "text": "Event: (E−F) ∪ (F−E)",
+     "peek": "The event 'only one' represents the union of outcomes in E but not F and outcomes in F but not E.",
+     "level": 55,
+     "level_reason": "Set theoretic definition of exclusive events.",
+     "type": "symbol",
+     "source_quote": "the event 'only one' is (E − F) ∪ (F − E). In set theory, this is the symmetric difference.",
+     "source_card_id": "wc-math11-p-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines symmetric difference set theoretically"
+     }
+    }
+   ],
+   "lookalike_key": "probability_laws",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-103"
+   ],
+   "source_quotes": [
+    "The probability that exactly one of two events occurs is P(E) + P(F) − 2P(E ∩ F).",
+    "the event 'only one' is (E − F) ∪ (F − E). In set theory, this is the symmetric difference."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the probability that exactly one of two events happens."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-108",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "nCr Combi­nations",
+    "level": 20,
+    "why": "Calculates ways to select items when the order of selection does not matter."
+   },
+   "level": 20,
+   "level_reason": "Foundational tool for probability in discrete sample spaces.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-108.f1",
+     "text": "n! / [r!(n − r)!]",
+     "peek": "The formula for nCr involves factorials of the total, the chosen, and the remaining.",
+     "level": 20,
+     "level_reason": "Standard formula for combinations.",
+     "type": "symbol",
+     "source_quote": "nCr = n! / [r!(n-r)!], where order does not matter.",
+     "source_card_id": "wc-math11-p-v3-108",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct formula for combinations"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-108.f2",
+     "text": "Order does not matter",
+     "peek": "Combinations are used when the sequence of selection is irrelevant.",
+     "level": 15,
+     "level_reason": "Key conceptual distinction from permutations.",
+     "type": "condition",
+     "source_quote": "In probability problems involving card games, we often select a subset of cards where the order of selection is irrelevant.",
+     "source_card_id": "wc-math11-p-v3-108",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key property of combinations"
+     }
+    }
+   ],
+   "lookalike_key": "counting-methods",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-108"
+   ],
+   "source_quotes": [
+    "nCr = n! / [r!(n-r)!], where order does not matter.",
+    "In probability problems involving card games, we often select a subset of cards where the order of selection is irrelevant."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates ways to select items when the order of selection does not matter."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-109",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "At least k",
+    "level": 45,
+    "why": "Solves complex events by summing the probabilities of exhaustive mutually exclusive outcomes."
+   },
+   "level": 45,
+   "level_reason": "Requires managing multiple counting cases and understanding disjoint sets.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-109.f1",
+     "text": "Σ P(exactly i) for i ≥ k",
+     "peek": "Probability of at least k is the sum of probabilities for exactly k, k+1, ..., n.",
+     "level": 45,
+     "level_reason": "Decomposition of complex events into disjoint cases.",
+     "type": "symbol",
+     "source_quote": "The probability of 'at least k' successes is the sum of probabilities of exactly k, k+1, ..., n successes.",
+     "source_card_id": "wc-math11-p-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct definition of at least k"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-109.f2",
+     "text": "1 − P(less than k)",
+     "peek": "Alternative shortcut for 'at least' using the complement rule.",
+     "level": 50,
+     "level_reason": "Common strategy for efficiency in exams.",
+     "type": "other",
+     "source_quote": "If 'at least k' has many cases, it may be faster to use 1 - P(less than k).",
+     "source_card_id": "wc-math11-p-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct complement rule application"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-p-v3-009",
+      "correction": "This specifically handles cumulative probabilities, not just a single complement A'."
+     }
+    }
+   ],
+   "lookalike_key": "prob-strategies",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-109"
+   ],
+   "source_quotes": [
+    "The probability of 'at least k' successes is the sum of probabilities of exactly k, k+1, ..., n successes.",
+    "If 'at least k' has many cases, it may be faster to use 1 - P(less than k)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Solves complex events by summing the probabilities of exhaustive mutually exclusive outcomes."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-123",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Event",
+    "level": 10,
+    "why": "Formal definition of an event in probability theory."
+   },
+   "level": 10,
+   "level_reason": "Basic conceptual definition in probability.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-123.f1",
+     "text": "Event is a subset of S",
+     "peek": "An event is formally defined as any subset of the sample space S.",
+     "level": 10,
+     "level_reason": "Foundational set-theoretic definition of an event.",
+     "type": "other",
+     "source_quote": "An event is formally defined as any subset of S.",
+     "source_card_id": "wc-math11-p-v3-123",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard definition of an event"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-123.f2",
+     "text": "Occurs if outcome is in subset",
+     "peek": "An event occurs if the actual outcome of the experiment is an element of that subset.",
+     "level": 15,
+     "level_reason": "Explains the logic of event occurrence.",
+     "type": "condition",
+     "source_quote": "An event occurs if the actual outcome of the experiment is an element of that subset.",
+     "source_card_id": "wc-math11-p-v3-123",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct condition for occurrence"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-123"
+   ],
+   "source_quotes": [
+    "An event is formally defined as any subset of S.",
+    "An event occurs if the actual outcome of the experiment is an element of that subset."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formal definition of an event in probability theory."
+  },
+  {
+   "set_id": "mf-wc-math11-p-v3-125",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Simple and Compound Events",
+    "level": 15,
+    "why": "Classification of events based on the number of sample points."
+   },
+   "level": 15,
+   "level_reason": "Essential terminology for higher-level probability problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-p-v3-125.f1",
+     "text": "Simple: exactly 1 point",
+     "peek": "A 'Simple Event' contains exactly one sample point.",
+     "level": 10,
+     "level_reason": "Definition of elementary/simple event.",
+     "type": "other",
+     "source_quote": "A 'Simple Event' contains exactly one sample point,",
+     "source_card_id": "wc-math11-p-v3-125",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines simple event"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-p-v3-125.f2",
+     "text": "Compound: > 1 point",
+     "peek": "A 'Compound Event' contains more than one sample point.",
+     "level": 10,
+     "level_reason": "Definition of compound event.",
+     "type": "other",
+     "source_quote": "A 'Compound Event' contains more than one point.",
+     "source_card_id": "wc-math11-p-v3-125",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines compound event"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-p-v3-125"
+   ],
+   "source_quotes": [
+    "A 'Simple Event' contains exactly one sample point,",
+    "A 'Compound Event' contains more than one point."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Classification of events based on the number of sample points."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-efc55d02-726d-",
+   "chapter_id": "jee-math-11-probability",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Two dice rolled. P(sum ≤ 3)?",
+    "level": 25,
+    "why": "Sums ≤ 3: (1,1),(1,2),(2,1) → 3 outcomes out of 36, P = 1/12."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-efc55d02-726d-.a",
+     "text": "3/36 = 1/12",
+     "peek": "Two dice rolled. P(sum ≤ 3)?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "3/36 = 1/12",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "efc55d02-726d-45a0-b8dd-1c00d50e7bf3"
+   ],
+   "source_quotes": [
+    "Two dice rolled. P(sum ≤ 3)?",
+    "3/36 = 1/12"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Sums ≤ 3: (1,1),(1,2),(2,1) → 3 outcomes out of 36, P = 1/12."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-math11-p-v3-030",
+   "title": "Proof of P(φ) = 0: Probability of the Impossible Event",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math11-p-v3-046",
+   "title": "Calculating Probability from Odds: P(E) = a/(a+b)",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-p-v3-052",
+   "title": "Birthdays Problem: P(at least two share) = 1 - P(unique)",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-p-v3-082",
+   "title": "The Lottery Logic: Choosing 6 from 20",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-p-v3-097",
+   "title": "Jerome Cardan (1501–1576) and the Games of Chance",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-p-v3-099",
+   "title": "A.N. Kolmogorov's Axiomatic Probability (1933)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-p-v3-112",
+   "title": "The Subset Concept: Events in a Sample Space",
+   "reason": "near_duplicate",
+   "of": "wc-math11-p-v3-022"
+  },
+  {
+   "card": "wc-math11-p-v3-020",
+   "title": "De Morgan's Law II: (A ∩ B)' = A' ∪ B'",
+   "reason": "near_duplicate",
+   "of": "wc-math11-p-v3-019"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math11-p-v3-001",
+  "wc-math11-p-v3-002",
+  "wc-math11-p-v3-003",
+  "wc-math11-p-v3-004",
+  "wc-math11-p-v3-005",
+  "wc-math11-p-v3-007",
+  "wc-math11-p-v3-008",
+  "wc-math11-p-v3-009",
+  "wc-math11-p-v3-010",
+  "wc-math11-p-v3-012",
+  "wc-math11-p-v3-013",
+  "wc-math11-p-v3-014",
+  "wc-math11-p-v3-015",
+  "wc-math11-p-v3-016",
+  "wc-math11-p-v3-017",
+  "wc-math11-p-v3-018",
+  "wc-math11-p-v3-019",
+  "wc-math11-p-v3-021",
+  "wc-math11-p-v3-022",
+  "wc-math11-p-v3-024",
+  "wc-math11-p-v3-025",
+  "wc-math11-p-v3-026",
+  "wc-math11-p-v3-027",
+  "wc-math11-p-v3-028",
+  "wc-math11-p-v3-029",
+  "wc-math11-p-v3-031",
+  "wc-math11-p-v3-032",
+  "wc-math11-p-v3-033",
+  "wc-math11-p-v3-034",
+  "wc-math11-p-v3-035",
+  "wc-math11-p-v3-036",
+  "wc-math11-p-v3-037",
+  "wc-math11-p-v3-039",
+  "wc-math11-p-v3-040",
+  "wc-math11-p-v3-041",
+  "wc-math11-p-v3-043",
+  "wc-math11-p-v3-044",
+  "wc-math11-p-v3-045",
+  "wc-math11-p-v3-048",
+  "wc-math11-p-v3-049",
+  "wc-math11-p-v3-050",
+  "wc-math11-p-v3-051",
+  "wc-math11-p-v3-053",
+  "wc-math11-p-v3-054",
+  "wc-math11-p-v3-055",
+  "wc-math11-p-v3-056",
+  "wc-math11-p-v3-057",
+  "wc-math11-p-v3-058",
+  "wc-math11-p-v3-059",
+  "wc-math11-p-v3-060",
+  "wc-math11-p-v3-062",
+  "wc-math11-p-v3-063",
+  "wc-math11-p-v3-064",
+  "wc-math11-p-v3-065",
+  "wc-math11-p-v3-068",
+  "wc-math11-p-v3-069",
+  "wc-math11-p-v3-070",
+  "wc-math11-p-v3-071",
+  "wc-math11-p-v3-072",
+  "wc-math11-p-v3-073",
+  "wc-math11-p-v3-074",
+  "wc-math11-p-v3-075",
+  "wc-math11-p-v3-076",
+  "wc-math11-p-v3-077",
+  "wc-math11-p-v3-078",
+  "wc-math11-p-v3-079",
+  "wc-math11-p-v3-080",
+  "wc-math11-p-v3-081",
+  "wc-math11-p-v3-083",
+  "wc-math11-p-v3-084",
+  "wc-math11-p-v3-085",
+  "wc-math11-p-v3-086",
+  "wc-math11-p-v3-087",
+  "wc-math11-p-v3-088",
+  "wc-math11-p-v3-089",
+  "wc-math11-p-v3-090",
+  "wc-math11-p-v3-091",
+  "wc-math11-p-v3-092",
+  "wc-math11-p-v3-093",
+  "wc-math11-p-v3-094",
+  "wc-math11-p-v3-095",
+  "wc-math11-p-v3-096",
+  "wc-math11-p-v3-098",
+  "wc-math11-p-v3-100",
+  "wc-math11-p-v3-103",
+  "wc-math11-p-v3-104",
+  "wc-math11-p-v3-105",
+  "wc-math11-p-v3-106",
+  "wc-math11-p-v3-107",
+  "wc-math11-p-v3-108",
+  "wc-math11-p-v3-109",
+  "wc-math11-p-v3-110",
+  "wc-math11-p-v3-111",
+  "wc-math11-p-v3-113",
+  "wc-math11-p-v3-114",
+  "wc-math11-p-v3-115",
+  "wc-math11-p-v3-117",
+  "wc-math11-p-v3-118",
+  "wc-math11-p-v3-119",
+  "wc-math11-p-v3-120",
+  "wc-math11-p-v3-121",
+  "wc-math11-p-v3-122",
+  "wc-math11-p-v3-123",
+  "wc-math11-p-v3-124",
+  "wc-math11-p-v3-125",
+  "wc-math11-p-v3-126"
+ ],
+ "import": {
+  "batch_id": "b-f32ae9e356de",
+  "at": "2026-12-22T01:35:50.705361+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 31,
+  "imported": 31,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-11-probability",
+    "set_count": 31,
+    "content_ceiling": 60,
+    "content_hash": "sha256:fec0a1231b7a86b8637af6309659f13af9c4ad24e6ccbd0ba3f9c11a4c9d8a0e"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-34e4d0f266ba",
+   "at": "2026-12-22T01:35:50.724209+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 1,
+   "imported": 1,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-math-11-probability",
+     "set_count": 32,
+     "content_ceiling": 60,
+     "content_hash": "sha256:357a8c37ab0cfa6bbcc3f82c56b081a38a99f7ee606b0fb3b5601d9a22acdad5"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

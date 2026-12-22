@@ -1,0 +1,5763 @@
+{
+ "at": "2026-12-22T01:43:50.680162+00:00",
+ "chapter": "jee-math-11-relations-and-functions",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-11-relations-and-functions",
+  "skipped_by_model": 4,
+  "traps": 2,
+  "traps_verified": 4,
+  "traps_unresolved": 8,
+  "traps_dropped_by_verifier": 5,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH f(x) = Σ aᵢ xⁱ",
+   "Source of arrows = Domain [this_anchor] (pro): Belongs under Arrow diagram",
+   "Tip of arrows = Range [this_anchor] (pro): Belongs under Arrow diagram",
+   "Entire target loop = Codomain [this_anchor] (pro): Belongs under Arrow diagram",
+   "Multiplying by zero in sets [correct/teaches] (pro): Not a rigorous mathematical fact",
+   "N(P × Q) = n(P) × n(Q) [this_anchor] (pro): Belongs under cardinality formula anchor",
+   "n(A × B) = p × q [correct/teaches] (pro): Variables p and q are undefined",
+   "Grid analogy: p rows, q cols [correct/teaches] (pro): Informal analogy, not a math fact",
+   "(a, b) = (c, d) ⇔ a=c, b=d [this_anchor] (pro): Belongs under pair equality anchor",
+   "Empty set: A × B = B × A [correct] (pro): Shorthand; missing 'If' condition",
+   "A = B: A × B = B × A [correct] (pro): Shorthand; missing 'If' condition",
+   "Defines volume of space [correct/teaches] (pro): Vague and non-standard phrasing",
+   "(a, b) = (c, d) ⇔ a=c, b=d [teaches] (pro): Pure restatement of anchor",
+   "y is the image of x [this_anchor] (pro): Better placed under Image anchor",
+   "N = 2^(n(A) × n(B)) [correct/teaches] (pro): N is undefined without specific context",
+   "R ⊆ (A × B) [this_anchor] (pro): Better under relation definition anchor",
+   "Total relations: 2^(n²) [correct/teaches] (pro): Variable n is undefined",
+   "Empty relation: ∅ [this_anchor] (pro): Belongs under Empty relation anchor",
+   "R is a subset of A × B [this_anchor] (pro): Better under relation definition anchor",
+   "No x in A is left hanging [correct/teaches] (pro): Informal, non-standard terminology",
+   "No repeated x-values [correct/teaches] (pro): Informal phrasing",
+   "Polynomial of degree zero [correct/teaches] (pro): False for c=0 (degree is undefined)",
+   "Domain: R (−∞, ∞) [this_anchor] (pro): Belongs under the pure function anchor rather than one with a prefix.",
+   "Range: Z (integers) [this_anchor] (pro): Belongs under the pure function anchor rather than one with a prefix.",
+   "[π] = 3 [this_anchor] (pro): Belongs under the pure function anchor rather than one with a prefix.",
+   "[−e] = −3 [this_anchor] (pro): Belongs under the pure function anchor rather than one with a prefix.",
+   "Range: [0, ∞) [this_anchor] (pro): The range is a property of the function, better placed there.",
+   "|x| = x if x ≥ 0 [this_anchor] (pro): The piecewise definition is best placed under the function.",
+   "Not differ­entiable at x = 0 [this_anchor] (pro): Differentiability is a property of the function itself.",
+   "tan(bx) period: π/b [correct] (pro): Missing absolute value on b; period must be strictly positive.",
+   "sgn(x) = 1 for x > 0 [this_anchor] (pro): Defines the function rule, not its range specifically.",
+   "Domain: R [correct] (pro): Domain is only R because of the specific example given.",
+   "Total relations: 2^(pq) [this_anchor] (pro): Better placed under the specific formula for the number of relations.",
+   "y is the image of x [this_anchor] (pro): Better suited for the anchor defining image terminology.",
+   "n(A) = ∞ or n(B) = ∞ [correct] (pro): Fails if the other set is empty; requires a non-empty condition.",
+   "If A = ϕ, A × B = ϕ [this_anchor] (pro): Belongs under the anchor specifically covering products with empty sets.",
+   "Domain: Natural numbers N [correct] (pro): The domain is only N for this specific card's example.",
+   "R = Z × Z [correct] (pro): Universal relation is A x A generally, not just Z x Z.",
+   "Domain is Z, Range is Z [correct] (pro): Domain and Range are Z only for this specific example.",
+   "(a − b) is always an integer [teaches] (pro): This is a property of integers, it doesn't teach universal relations.",
+   "One and only one image [this_anchor] (pro): A general property of functions, better placed under general definition.",
+   "(f + g)(x): f(x) + g(x) [teaches] (pro): Pure restatement of the anchor equation.",
+   "R: subset of P × Q [teaches] (pro): Literal restatement of the anchor.",
+   "y is the image of x [this_anchor] (pro): Terminological definition better placed under Image anchor.",
+   "Needs non-empty sets [correct] (pro): False mathematically; the empty relation exists on empty sets."
+  ],
+  "lint_examples": [
+   "Valid for finite sets: label_tile",
+   "R × R = {(x, y) : x, y ∈ R}: tex_residue",
+   "R³ = {(x, y, z) : x,y,z ∈ R}: tex_residue",
+   "R = { (x, y) : xRy }: tex_residue",
+   "Some x in A may lack partner: label_tile",
+   "Image ∈ Codomain: label_tile",
+   "Dom(R) ⊆ A: label_tile",
+   "Set of unique first coords: label_tile",
+   "Fixed by relation definition: label_tile",
+   "Codomain ⊇ Range: label_tile",
+   "Every image y ∈ B: label_tile",
+   "Range elements ⊆ B: label_tile",
+   "R = {(x₁, y₁), (x₂, y₂), …}: tex_residue",
+   "Best for finite relations: label_tile",
+   "Order of pairs doesn't matter: label_tile",
+   "R = {(x, y) : P(x, y)}: tex_residue",
+   "Essential for infinite sets: label_tile",
+   "Includes empty relation ∅: label_tile",
+   "Intersects curve at most once: label_tile",
+   "Range ⊆ R: label_tile",
+   "Line passes through origin: label_tile",
+   "Range: {c}: tex_residue",
+   "Defined for every real x: label_tile",
+   "Strictly increasing in R: label_tile",
+   "Preserves input sign: label_tile",
+   "Involves asymptotes: label_tile",
+   "ANCHOR f(x) = 1/x: worked_calc",
+   "Df = ℝ − {0}: tex_residue",
+   "Rf = ℝ − {0}: tex_residue",
+   "V-shaped: label_tile",
+   "Symmetric about y-axis: label_tile",
+   "Jumps at integer values: label_tile",
+   "Jump at every integer: label_tile",
+   "Closed left, open right: label_tile",
+   "Domain: (Df ∩ Dg) − {x: g(x)=0}: tex_residue",
+   "Rf = {y : y = f(x)}: tex_residue",
+   "Solve for x in terms of y: label_tile",
+   "Range ⊆ Codomain: label_tile",
+   "Inner first, outer second: label_tile",
+   "m = 0: Range {c}: tex_residue",
+   "ANCHOR {x} = x − [x]: tex_residue",
+   "Check boundary for continuity: label_tile",
+   "Range: {−1, 0, 1}: tex_residue",
+   "One image per input: label_tile",
+   "Range: {2, 4, 6, ...}: tex_residue",
+   "Qualifies as a function: label_tile",
+   "Range: {−1, 0, 1}: tex_residue",
+   "Named the 'function': label_tile",
+   "Non-ana­lytical sense: label_tile",
+   "Domain ⊆ set A: label_tile",
+   "Range ⊆ Codomain: label_tile",
+   "ANCHOR R = {(x, y) : 3x − y = 0}: tex_residue",
+   "Lists every valid pair: label_tile",
+   "R = {(1, 6), (2, 7), (3, 8)}: tex_residue",
+   "ANCHOR R = {(x, x³)}: tex_residue",
+   "Range: {2, 4, 6, ...}: tex_residue",
+   "Strictly increasing on R: label_tile",
+   "Symmetric about the origin: label_tile",
+   "Preserves sign of input: label_tile",
+   "ANCHOR f(x) = 1/x: worked_calc",
+   "A = {x : (x, y) ∈ A × B}: tex_residue",
+   "B = {y : (x, y) ∈ A × B}: tex_residue",
+   "Ignore duplicate values: label_tile",
+   "a ∈ A ⇒ a ∈ B: label_tile",
+   "Shrinking sets shrinks product: label_tile",
+   "Check x, y ∈ A: label_tile",
+   "A = {1, 2, ..., 14}: tex_residue",
+   "Domain: {1, 2, 3, 4}: tex_residue",
+   "Range: {3, 6, 9, 12}: tex_residue"
+  ],
+  "lint": {
+   "fact_label_tile": 43,
+   "fact_tex_residue": 21,
+   "anchor_worked_calc": 2,
+   "anchor_tex_residue": 3
+  },
+  "reject": {
+   "under_2_after_lint": 27,
+   "anchor_glyph": 1,
+   "number_not_in_source": 2,
+   "quote_not_verbatim": 4,
+   "under_2_after_gates": 1,
+   "verifier_this_anchor": 22,
+   "under_2_after_verify": 18,
+   "verifier_correct": 18,
+   "verifier_teaches": 13,
+   "ambiguous_across_anchors": 5,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "writer": 2
+  },
+  "card_review": [
+   {
+    "card": "wc-math11-raf-v3-093",
+    "fact": "Multiplying by zero in sets",
+    "quote": "Multiplying by zero in sets: A × ∅ is always ∅",
+    "why": "Not a rigorous mathematical fact",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-001",
+    "fact": "n(A × B) = p × q",
+    "quote": "total count of these pairs is the product p multiplied by q",
+    "why": "Variables p and q are undefined",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-001",
+    "fact": "Grid analogy: p rows, q cols",
+    "quote": "we can think of this as a grid or matrix with p rows and q columns",
+    "why": "Informal analogy, not a math fact",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-003",
+    "fact": "Empty set: A × B = B × A",
+    "quote": "If either set is the empty set (null set), the product is empty in both directions",
+    "why": "Shorthand; missing 'If' condition",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-003",
+    "fact": "A = B: A × B = B × A",
+    "quote": "Unless set A is exactly the same as set B, the set of pairs starting with elements from A will be different",
+    "why": "Shorthand; missing 'If' condition",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-006",
+    "fact": "Defines volume of space",
+    "quote": "It defines the entire volume of space, provided each coordinate can be any real number",
+    "why": "Vague and non-standard phrasing",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-019",
+    "fact": "N = 2^(n(A) × n(B))",
+    "quote": "The number of possible relations from set A to set B is 2 raised to the power of the product of their cardinalities.",
+    "why": "N is undefined without specific context",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-020",
+    "fact": "Total relations: 2^(n²)",
+    "quote": "the total number of possible relations on A is 2 to the power of n squared.",
+    "why": "Variable n is undefined",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-023",
+    "fact": "No x in A is left hanging",
+    "quote": "If an element in A is 'left hanging' without an arrow in a mapping diagram, the relation is not a function.",
+    "why": "Informal, non-standard terminology",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-024",
+    "fact": "No repeated x-values",
+    "quote": "no two distinct pairs in the set f can have the same first element.",
+    "why": "Informal phrasing",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-030",
+    "fact": "Polynomial of degree zero",
+    "quote": "It is a polynomial of degree zero.",
+    "why": "False for c=0 (degree is undefined)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-058",
+    "fact": "tan(bx) period: π/b",
+    "quote": "For tan(bx), the period is π/b",
+    "why": "Missing absolute value on b; period must be strictly positive.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-069",
+    "fact": "Domain: R",
+    "quote": "domain of the sum is also R",
+    "why": "Domain is only R because of the specific example given.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-084",
+    "fact": "n(A) = ∞ or n(B) = ∞",
+    "quote": "If either A or B is an infinite set",
+    "why": "Fails if the other set is empty; requires a non-empty condition.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-087",
+    "fact": "Domain: Natural numbers N",
+    "quote": "the domain is the entire set of natural numbers.",
+    "why": "The domain is only N for this specific card's example.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-091",
+    "fact": "R = Z × Z",
+    "quote": "every possible ordered pair (a, b) from Z × Z satisfies the condition.",
+    "why": "Universal relation is A x A generally, not just Z x Z.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-091",
+    "fact": "Domain is Z, Range is Z",
+    "quote": "the domain is Z, the range is Z, and the relation is called a universal relation on Z.",
+    "why": "Domain and Range are Z only for this specific example.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-raf-v3-105",
+    "fact": "Needs non-empty sets",
+    "quote": "A relation cannot exist if one of the sets is empty.",
+    "why": "False mathematically; the empty relation exists on empty sets.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 15,
+   "canon": 0
+  },
+  "facts_checked": 143,
+  "escalated": 143,
+  "escalate_why": {
+   "all_pro": 143
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 99,
+  "struct_sets": 2,
+  "writer_cards": 90,
+  "writer_skips": [
+   {
+    "card": "wc-math11-raf-v3-075",
+    "why": "Fewer than two distinct grounded facts"
+   },
+   {
+    "card": "wc-math11-raf-v3-092",
+    "why": "No recognisable anchor or specific facts."
+   },
+   {
+    "card": "wc-math11-raf-v3-097",
+    "why": "Duplicate of cluster c2."
+   },
+   {
+    "card": "wc-math11-raf-v3-100",
+    "why": "No recognisable anchor or specific facts."
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math11-raf-v3-080",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-080",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-080",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-093",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-093",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-093",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-001",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-001",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-003",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-003",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-003",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-006",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-008",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-008",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-011",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-011",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-018",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-018",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-018",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-019",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-019",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-020",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-020",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-021",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-021",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-022",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-023",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-023",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-024",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-024",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-026",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-026",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-030",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-030",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-043",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-043",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-043",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-043",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-047",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-048",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-050",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-050",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-056",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-056",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-056",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-057",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-057",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-058",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-062",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-062",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-063",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-064",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-064",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-065",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-066",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-068",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-068",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-068",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-069",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-070",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-070",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-070",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-070",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-077",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-084",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-084",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-086",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-086",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-086",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-087",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-087",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-091",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-091",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-091",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-101",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-101",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-101",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-104",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-104",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-105",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-105",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-105",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-107",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-107",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-107",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-110",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-110",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-raf-v3-110",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 1,
+  "circle_misfit": 2,
+  "live_cards": 98,
+  "pilot_cards": 0,
+  "eligible": 92,
+  "skipped": 6,
+  "skip_reasons": {
+   "history_trivia": 3,
+   "near_duplicate": 3
+  },
+  "drafted_sets": 54,
+  "traps_proposed": 7,
+  "reanchor": [
+   {
+    "from_anchor": "Visualizing Relations",
+    "fact": "Source of arrows = Domain",
+    "quote": "In an arrow diagram: Source of arrows = Domain",
+    "source_card_id": "wc-math11-raf-v3-080",
+    "level": 25,
+    "better": "Arrow diagram"
+   },
+   {
+    "from_anchor": "Visualizing Relations",
+    "fact": "Tip of arrows = Range",
+    "quote": "Tip of arrows = Range",
+    "source_card_id": "wc-math11-raf-v3-080",
+    "level": 25,
+    "better": "Arrow diagram"
+   },
+   {
+    "from_anchor": "Visualizing Relations",
+    "fact": "Entire target loop = Codomain",
+    "quote": "Entire target loop = Codomain",
+    "source_card_id": "wc-math11-raf-v3-080",
+    "level": 25,
+    "better": "Arrow diagram"
+   },
+   {
+    "from_anchor": "P × φ = φ",
+    "fact": "N(P × Q) = n(P) × n(Q)",
+    "quote": "Mathematically, the size of the product is the product of the sizes: n(P × Q) = n(P) × n(Q)",
+    "source_card_id": "wc-math11-raf-v3-093",
+    "level": 25,
+    "better": "n(A × B) = n(A) × n(B)"
+   },
+   {
+    "from_anchor": "A × B ≠ B × A",
+    "fact": "(a, b) = (c, d) ⇔ a=c, b=d",
+    "quote": "two ordered pairs are equal only if their corresponding first elements are identical and their second elements are identical",
+    "source_card_id": "wc-math11-raf-v3-003",
+    "level": 25,
+    "better": "(a, b) = (c, d)"
+   },
+   {
+    "from_anchor": "Arrow diagram",
+    "fact": "y is the image of x",
+    "quote": "y is termed the 'image' of x, and x is the 'pre-image' of y.",
+    "source_card_id": "wc-math11-raf-v3-018",
+    "level": 15,
+    "better": "Image"
+   },
+   {
+    "from_anchor": "N = 2^(pq)",
+    "fact": "R ⊆ (A × B)",
+    "quote": "A relation from set A to set B is formally defined as any subset of the Cartesian product A × B.",
+    "source_card_id": "wc-math11-raf-v3-019",
+    "level": 25,
+    "better": "Relation R ⊆ P×Q"
+   },
+   {
+    "from_anchor": "Universal relation",
+    "fact": "R is a subset of A × B",
+    "quote": "A relation R from set A to B is any subset of A × B.",
+    "source_card_id": "wc-math11-raf-v3-021",
+    "level": 15,
+    "better": "Relation R ⊆ P×Q"
+   },
+   {
+    "from_anchor": "GIF: f(x) = [x]",
+    "fact": "Domain: R (−∞, ∞)",
+    "quote": "the domain is the set R (-∞, ∞)",
+    "source_card_id": "wc-math11-raf-v3-043",
+    "level": 15,
+    "better": "f(x) = [x]"
+   },
+   {
+    "from_anchor": "GIF: f(x) = [x]",
+    "fact": "Range: Z (integers)",
+    "quote": "the range consists of the set of all integers Z",
+    "source_card_id": "wc-math11-raf-v3-043",
+    "level": 25,
+    "better": "f(x) = [x]"
+   },
+   {
+    "from_anchor": "GIF: f(x) = [x]",
+    "fact": "[π] = 3",
+    "quote": "Input x = π ≈ 3.14159, output f(π) = 3",
+    "source_card_id": "wc-math11-raf-v3-043",
+    "level": 10,
+    "better": "f(x) = [x]"
+   },
+   {
+    "from_anchor": "GIF: f(x) = [x]",
+    "fact": "[−e] = −3",
+    "quote": "Input x = -e ≈ -2.718, output f(-e) = -3",
+    "source_card_id": "wc-math11-raf-v3-043",
+    "level": 35,
+    "better": "f(x) = [x]"
+   },
+   {
+    "from_anchor": "|x| = √(x²)",
+    "fact": "Range: [0, ∞)",
+    "quote": "the range is limited to [0, ∞)",
+    "source_card_id": "wc-math11-raf-v3-056",
+    "level": 15,
+    "better": "f(x) = |x|"
+   },
+   {
+    "from_anchor": "|x| = √(x²)",
+    "fact": "|x| = x if x ≥ 0",
+    "quote": "returns x if x ≥ 0 and -x if x < 0",
+    "source_card_id": "wc-math11-raf-v3-056",
+    "level": 20,
+    "better": "f(x) = |x|"
+   },
+   {
+    "from_anchor": "|x| = √(x²)",
+    "fact": "Not differ­entiable at x = 0",
+    "quote": "continuous everywhere but not differentiable at x = 0",
+    "source_card_id": "wc-math11-raf-v3-056",
+    "level": 45,
+    "better": "f(x) = |x|"
+   },
+   {
+    "from_anchor": "Range of sgn(x)",
+    "fact": "sgn(x) = 1 for x > 0",
+    "quote": "sgn(x) is 1 for x > 0, 0 for x = 0",
+    "source_card_id": "wc-math11-raf-v3-063",
+    "level": 15,
+    "better": "f(x) = sgn(x)"
+   },
+   {
+    "from_anchor": "Relation R ⊆ P×Q",
+    "fact": "Total relations: 2^(pq)",
+    "quote": "total number of possible relations is 2^(pq)",
+    "source_card_id": "wc-math11-raf-v3-077",
+    "level": 45,
+    "better": "N = 2^(pq)"
+   },
+   {
+    "from_anchor": "Relation R ⊆ P×Q",
+    "fact": "y is the image of x",
+    "quote": "In the ordered pair (x, y), y is termed the image of x",
+    "source_card_id": "wc-math11-raf-v3-077",
+    "level": 15,
+    "better": "Image and Preimage"
+   },
+   {
+    "from_anchor": "n(A × B) = ∞",
+    "fact": "If A = ϕ, A × B = ϕ",
+    "quote": "If either set is ϕ, the product is always ϕ",
+    "source_card_id": "wc-math11-raf-v3-084",
+    "level": 50,
+    "better": "P × φ = φ"
+   },
+   {
+    "from_anchor": "f(x) = 2x + 1",
+    "fact": "One and only one image",
+    "quote": "every element in the domain A corresponds to exactly one image in the codomain B.",
+    "source_card_id": "wc-math11-raf-v3-101",
+    "level": 20,
+    "better": "f: A → B"
+   },
+   {
+    "from_anchor": "Relation R ⊂ P × Q",
+    "fact": "y is the image of x",
+    "quote": "The second element y in the ordered pair (x, y) is termed the image of the first element x.",
+    "source_card_id": "wc-math11-raf-v3-105",
+    "level": 15,
+    "better": "Image and Preimage"
+   }
+  ],
+  "qa": 6,
+  "accepted_sets": 35,
+  "spent": 0.5804,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math11-raf-v3-005",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "R × R",
+    "level": 20,
+    "why": "Defines the 2D Cartesian plane as a set of all ordered pairs of real numbers."
+   },
+   "level": 20,
+   "level_reason": "Introduction to the algebraic representation of geometric planes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-005.f1",
+     "text": "Maps to a 2D Euclidean plane",
+     "peek": "This mapping creates a one-to-one correspondence between R² and the Euclidean plane",
+     "level": 30,
+     "level_reason": "Linking algebraic products to geometric space.",
+     "type": "consequence",
+     "source_quote": "This mapping creates a one-to-one correspondence between R² and the Euclidean plane",
+     "source_card_id": "wc-math11-raf-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches geometric representation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-005.f2",
+     "text": "(x, y): unique point in 2D",
+     "peek": "Each unique pair (x, y) corresponds to exactly one point in a two-dimensional space",
+     "level": 20,
+     "level_reason": "Fundamental principle of coordinate geometry.",
+     "type": "consequence",
+     "source_quote": "Each unique pair corresponds to exactly one point in a two-dimensional space",
+     "source_card_id": "wc-math11-raf-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches geometric meaning"
+     }
+    }
+   ],
+   "lookalike_key": "cartesian-space",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-005"
+   ],
+   "source_quotes": [
+    "This mapping creates a one-to-one correspondence between R² and the Euclidean plane",
+    "Each unique pair corresponds to exactly one point in a two-dimensional space"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the 2D Cartesian plane as a set of all ordered pairs of real numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-008",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "(a, b) = (c, d)",
+    "level": 10,
+    "why": "Defines the condition under which two ordered pairs are considered identical."
+   },
+   "level": 10,
+   "level_reason": "Basic algebraic rule for solving pair equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-008.f1",
+     "text": "(1, 2) ≠ (2, 1)",
+     "peek": "Unlike sets where {1, 2} equals {2, 1}, in ordered pairs, the sequence of elements matters",
+     "level": 15,
+     "level_reason": "Contrasting pairs with sets to emphasize ordering.",
+     "type": "example",
+     "source_quote": "in ordered pairs, (1, 2) is distinct from (2, 1)",
+     "source_card_id": "wc-math11-raf-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a teaching example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-008.f2",
+     "text": "(a, b) = (b, a) only if a = b",
+     "peek": "The property (a, b) = (b, a) only holds if the two elements are equal",
+     "level": 30,
+     "level_reason": "Identifying the only case where a pair is commutative.",
+     "type": "condition",
+     "source_quote": "thinking that (a, b) = (b, a) always holds; it only holds if a = b",
+     "source_card_id": "wc-math11-raf-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches condition for commutativity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-008"
+   ],
+   "source_quotes": [
+    "in ordered pairs, (1, 2) is distinct from (2, 1)",
+    "thinking that (a, b) = (b, a) always holds; it only holds if a = b"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the condition under which two ordered pairs are considered identical."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-011",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Image",
+    "level": 20,
+    "why": "Identifies the second element in an ordered pair within a relation."
+   },
+   "level": 20,
+   "level_reason": "Essential vocabulary for mapping and function theory.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-011.f1",
+     "text": "y = image of x if (x, y) ∈ R",
+     "peek": "In an ordered pair (x, y) belonging to relation R, the second element y is called the image of x",
+     "level": 15,
+     "level_reason": "Basic definition of terminology in relations.",
+     "type": "symbol",
+     "source_quote": "y = image of x ⇔ (x, y) ∈ R",
+     "source_card_id": "wc-math11-raf-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines image"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-011.f2",
+     "text": "x can have multiple images",
+     "peek": "In a general relation, a single element from set A can have multiple images in set B",
+     "level": 35,
+     "level_reason": "Distinguishing relations from functions.",
+     "type": "condition",
+     "source_quote": "An element in set A can have multiple images in set B within a general relation",
+     "source_card_id": "wc-math11-raf-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches property of general relations"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-raf-v3-022",
+      "correction": "For a function f: A → B, each x must have exactly one unique image, not multiple."
+     }
+    }
+   ],
+   "lookalike_key": "relation-terminology",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-011"
+   ],
+   "source_quotes": [
+    "y = image of x ⇔ (x, y) ∈ R",
+    "An element in set A can have multiple images in set B within a general relation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the second element in an ordered pair within a relation."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-018",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Arrow diagram",
+    "level": 15,
+    "why": "A graphical representation using two ovals where arrows link elements of set A to their images in set B."
+   },
+   "level": 15,
+   "level_reason": "Introductory visual tool for mapping relations between sets.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-018.f1",
+     "text": "Arrow: x in A to y in B",
+     "peek": "A directed arrow is drawn from an element x in A to an element y in B if the pair (x, y) belongs to the relation R.",
+     "level": 10,
+     "level_reason": "Basic definition of the diagram's construction.",
+     "type": "condition",
+     "source_quote": "A directed arrow is drawn from an element x in A to an element y in B if the pair (x, y) belongs to the relation R.",
+     "source_card_id": "wc-math11-raf-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains diagram mechanics"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-018.f2",
+     "text": "Domain: out-going arrows",
+     "peek": "Domain elements are those with 'out-going' arrows; Range elements are those with 'in-coming' arrows.",
+     "level": 25,
+     "level_reason": "Identifying set properties from the visual representation.",
+     "type": "consequence",
+     "source_quote": "Domain elements are those with 'out-going' arrows; Range elements are those with 'in-coming' arrows.",
+     "source_card_id": "wc-math11-raf-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches diagram interpretation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-018"
+   ],
+   "source_quotes": [
+    "A directed arrow is drawn from an element x in A to an element y in B if the pair (x, y) belongs to the relation R.",
+    "Domain elements are those with 'out-going' arrows; Range elements are those with 'in-coming' arrows."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A graphical representation using two ovals where arrows link elements of set A to their images in set B."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-020",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Relation on set A",
+    "level": 35,
+    "why": "A relation R from A to A is a subset of A × A, where both the domain and codomain are the same set A."
+   },
+   "level": 35,
+   "level_reason": "Builds foundation for reflexivity and transitivity in higher algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-020.f1",
+     "text": "R ⊆ (A × A)",
+     "peek": "A relation R on a set A is formally defined as a subset of the Cartesian product A × A.",
+     "level": 25,
+     "level_reason": "Basic definition of a relation on a single set.",
+     "type": "condition",
+     "source_quote": "A relation R on a set A is formally defined as a subset of the Cartesian product A × A.",
+     "source_card_id": "wc-math11-raf-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines relation on a set"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-020.f2",
+     "text": "Codomain is A itself",
+     "peek": "The set of all possible second elements is the codomain, which is A itself.",
+     "level": 30,
+     "level_reason": "Identifies the target set for single-set relations.",
+     "type": "consequence",
+     "source_quote": "The set of all possible second elements is the codomain, which is A itself.",
+     "source_card_id": "wc-math11-raf-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches codomain property"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-020"
+   ],
+   "source_quotes": [
+    "A relation R on a set A is formally defined as a subset of the Cartesian product A × A.",
+    "The set of all possible second elements is the codomain, which is A itself."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A relation R from A to A is a subset of A × A, where both the domain and codomain are the same set A."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-022",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f: A → B",
+    "level": 20,
+    "why": "A function f: A → B is a relation where every element of set A is paired with exactly one element of set B."
+   },
+   "level": 20,
+   "level_reason": "Core concept for all subsequent calculus and algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-022.f1",
+     "text": "A is the domain",
+     "peek": "A relation f from a non-empty set A to B is a function... The set A is the domain.",
+     "level": 15,
+     "level_reason": "Terminology for input and target sets.",
+     "type": "symbol",
+     "source_quote": "The set A is the domain, while the set of all potential outputs in B is the codomain.",
+     "source_card_id": "wc-math11-raf-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches domain of function"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-022.f2",
+     "text": "Every x has a unique image",
+     "peek": "A relation f from a non-empty set A to B is a function if every x in A has a unique image y in B.",
+     "level": 25,
+     "level_reason": "The defining property of a function.",
+     "type": "condition",
+     "source_quote": "a relation f from a non-empty set A to B is a function if every x in A has a unique image y in B.",
+     "source_card_id": "wc-math11-raf-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches uniqueness condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-022.f3",
+     "text": "Range is the set of images",
+     "peek": "The actual set of images is the range.",
+     "level": 20,
+     "level_reason": "Distinguishes between potential (codomain) and actual outputs.",
+     "type": "symbol",
+     "source_quote": "The actual set of images is the range.",
+     "source_card_id": "wc-math11-raf-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines range"
+     }
+    }
+   ],
+   "lookalike_key": "function-def",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-022"
+   ],
+   "source_quotes": [
+    "The set A is the domain, while the set of all potential outputs in B is the codomain.",
+    "a relation f from a non-empty set A to B is a function if every x in A has a unique image y in B.",
+    "The actual set of images is the range."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A function f: A → B is a relation where every element of set A is paired with exactly one element of set B."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-026",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "y = f(x)",
+    "level": 15,
+    "why": "In a function f: A → B, the output y = f(x) is the image of x, and the input x is the pre-image of the output y."
+   },
+   "level": 15,
+   "level_reason": "Foundation of mathematical notation in algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-026.f1",
+     "text": "y is the image of x",
+     "peek": "If an ordered pair (x, y) belongs to the function f, we express it as y = f(x). Here, y is called the image of x.",
+     "level": 10,
+     "level_reason": "Basic definition of function output.",
+     "type": "symbol",
+     "source_quote": "y is called the image of x under f, representing the result of applying the rule.",
+     "source_card_id": "wc-math11-raf-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines image"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-026.f2",
+     "text": "x is the pre-image of y",
+     "peek": "Conversely, x is known as the pre-image of y. This notation allows us to treat the function as a machine.",
+     "level": 15,
+     "level_reason": "Definition of function input relative to output.",
+     "type": "symbol",
+     "source_quote": "Conversely, x is known as the pre-image of y.",
+     "source_card_id": "wc-math11-raf-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines pre-image"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-026.f3",
+     "text": "Different x can have same y",
+     "peek": "However, different pre-images can have the same image.",
+     "level": 25,
+     "level_reason": "Clarifies that functions can map multiple inputs to one output.",
+     "type": "condition",
+     "source_quote": "However, different pre-images can have the same image.",
+     "source_card_id": "wc-math11-raf-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches many-to-one validity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-026"
+   ],
+   "source_quotes": [
+    "y is called the image of x under f, representing the result of applying the rule.",
+    "Conversely, x is known as the pre-image of y.",
+    "However, different pre-images can have the same image."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In a function f: A → B, the output y = f(x) is the image of x, and the input x is the pre-image of the output y."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-029",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "f(x) = x",
+    "level": 20,
+    "why": "The identity function maps every real number to itself"
+   },
+   "level": 20,
+   "level_reason": "Fundamental reference function in coordinate geometry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-029.f1",
+     "text": "Domain: R, Range: R",
+     "peek": "The domain is the set of all real numbers R, and the range is also R.",
+     "level": 15,
+     "level_reason": "Specifies the sets for the real identity function.",
+     "type": "condition",
+     "source_quote": "The domain is the set of all real numbers R, and the range is also R.",
+     "source_card_id": "wc-math11-raf-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives domain and range"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-029.f2",
+     "text": "Slope is 1, intercept is 0",
+     "peek": "Slope is 1 and intercept is 0. If input is 'a', output is always 'a'.",
+     "level": 30,
+     "level_reason": "Linear parameters of the identity function.",
+     "type": "value",
+     "source_quote": "Slope is 1 and intercept is 0.",
+     "source_card_id": "wc-math11-raf-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives geometric properties"
+     }
+    }
+   ],
+   "lookalike_key": "special-functions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-029"
+   ],
+   "source_quotes": [
+    "The domain is the set of all real numbers R, and the range is also R.",
+    "Slope is 1 and intercept is 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The identity function maps every real number to itself"
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-030",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "f(x) = c",
+    "level": 20,
+    "why": "A function that assigns the same fixed value to every input"
+   },
+   "level": 20,
+   "level_reason": "Basic building block for polynomials and calculus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-030.f1",
+     "text": "Graph: horizontal line",
+     "peek": "Geometrically, it represents a line parallel to the x-axis at a distance 'c' from it.",
+     "level": 15,
+     "level_reason": "Visual characterization of constant functions.",
+     "type": "consequence",
+     "source_quote": "Geometrically, it represents a line parallel to the x-axis at a distance 'c' from it.",
+     "source_card_id": "wc-math11-raf-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives geometric property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-030.f2",
+     "text": "Slope is zero everywhere",
+     "peek": "The slope of this function is zero everywhere.",
+     "level": 25,
+     "level_reason": "Calculus property of constant functions.",
+     "type": "value",
+     "source_quote": "The slope of this function is zero everywhere.",
+     "source_card_id": "wc-math11-raf-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches calculus property"
+     }
+    }
+   ],
+   "lookalike_key": "special-functions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-030"
+   ],
+   "source_quotes": [
+    "Geometrically, it represents a line parallel to the x-axis at a distance 'c' from it.",
+    "The slope of this function is zero everywhere."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A function that assigns the same fixed value to every input"
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-034",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "f(x) = x²",
+    "level": 10,
+    "why": "The basic quadratic function, a key building block for graphs."
+   },
+   "level": 10,
+   "level_reason": "Standard power function from secondary school.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-034.f1",
+     "text": "Graph: U-shaped parabola",
+     "peek": "The graph is a U-shaped parabola, never dipping below the x-axis.",
+     "level": 10,
+     "level_reason": "Primary geometric recognition of the square function.",
+     "type": "other",
+     "source_quote": "The graph is a U-shaped parabola. Squaring always turns negatives into positives.",
+     "source_card_id": "wc-math11-raf-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives graph shape"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-034.f2",
+     "text": "f(x) ≥ 0 for all x",
+     "peek": "Because the square of any real number is non-negative, the graph never dips below the x-axis.",
+     "level": 20,
+     "level_reason": "Crucial property for understanding positivity and ranges.",
+     "type": "consequence",
+     "source_quote": "the square of any real number is non-negative, the graph never dips below the x-axis.",
+     "source_card_id": "wc-math11-raf-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches non-negativity"
+     }
+    }
+   ],
+   "lookalike_key": "power-functions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-034"
+   ],
+   "source_quotes": [
+    "The graph is a U-shaped parabola. Squaring always turns negatives into positives.",
+    "the square of any real number is non-negative, the graph never dips below the x-axis."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The basic quadratic function, a key building block for graphs."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-035",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Range of x²",
+    "level": 15,
+    "why": "Highlights the restriction of the square function's output."
+   },
+   "level": 15,
+   "level_reason": "Often used to teach non-negativity in functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-035.f1",
+     "text": "Range = [0, ∞)",
+     "peek": "In interval notation, the range is [0, ∞) because x² is always non-negative.",
+     "level": 15,
+     "level_reason": "Key range result for common quadratic inputs.",
+     "type": "value",
+     "source_quote": "In interval notation, the range is [0, ∞). This is a crucial example",
+     "source_card_id": "wc-math11-raf-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the range of the square function."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-035.f2",
+     "text": "x² ≥ 0 for all real x",
+     "peek": "The square of zero is zero, and the square of any non-zero real number is always strictly positive.",
+     "level": 10,
+     "level_reason": "Underlying inequality factor for the range.",
+     "type": "condition",
+     "source_quote": "Remember, x² ≥ 0 for all real x.",
+     "source_card_id": "wc-math11-raf-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the non-negativity property of squares."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-035"
+   ],
+   "source_quotes": [
+    "In interval notation, the range is [0, ∞). This is a crucial example",
+    "Remember, x² ≥ 0 for all real x."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Highlights the restriction of the square function's output."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-040",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f(x) = |x|",
+    "level": 20,
+    "why": "The modulus function, critical for distance and absolute values."
+   },
+   "level": 20,
+   "level_reason": "Essential for JEE calculus and inequalities.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-040.f1",
+     "text": "f(x) = x for x ≥ 0",
+     "peek": "For every non-negative input, the output is the number itself.",
+     "level": 15,
+     "level_reason": "Basic piecewise definition for positive values.",
+     "type": "other",
+     "source_quote": "For every non-negative input, the output is the number itself. However, for negative",
+     "source_card_id": "wc-math11-raf-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the piecewise definition for non-negative inputs."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-040.f2",
+     "text": "f(x) = −x for x < 0",
+     "peek": "For negative inputs, the function outputs the negative of that input, making it positive.",
+     "level": 25,
+     "level_reason": "Crucial part of definition that students often mistake for 'negative output'.",
+     "type": "other",
+     "source_quote": "for negative inputs, the function outputs the negative of that input, effectively making it positive.",
+     "source_card_id": "wc-math11-raf-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the piecewise definition for negative inputs."
+     }
+    }
+   ],
+   "lookalike_key": "modulus-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-040"
+   ],
+   "source_quotes": [
+    "For every non-negative input, the output is the number itself. However, for negative",
+    "for negative inputs, the function outputs the negative of that input, effectively making it positive."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The modulus function, critical for distance and absolute values."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-042",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "f(x) = [x]",
+    "level": 45,
+    "why": "Greatest Integer Function (Floor), used in integer-part problems."
+   },
+   "level": 45,
+   "level_reason": "Significant jump in complexity compared to simple polynomials.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-042.f1",
+     "text": "n ≤ x < n + 1 ⇒ [x] = n",
+     "peek": "For any real number x, [x] is the unique integer n such that n ≤ x < n + 1.",
+     "level": 45,
+     "level_reason": "Rigorous algebraic definition of the floor function.",
+     "type": "condition",
+     "source_quote": "For any real number x, [x] is the unique integer n such that n ≤ x < n + 1.",
+     "source_card_id": "wc-math11-raf-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the defining inequality for GIF."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-042.f2",
+     "text": "[−2.3] = −3",
+     "peek": "For negative numbers, [-2.3] = -3, the largest integer less than or equal to -2.3.",
+     "level": 55,
+     "level_reason": "Classic trap for students; requires moving left on the number line.",
+     "type": "example",
+     "source_quote": "For negative numbers, one must be careful: [-2.3] = -3, not -2",
+     "source_card_id": "wc-math11-raf-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly evaluates GIF for a negative non-integer."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-raf-v3-040",
+      "correction": "[−2.3] is the greatest integer ≤ −2.3, which is −3; absolute value |−2.3| would be 2.3."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-042"
+   ],
+   "source_quotes": [
+    "For any real number x, [x] is the unique integer n such that n ≤ x < n + 1.",
+    "For negative numbers, one must be careful: [-2.3] = -3, not -2"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Greatest Integer Function (Floor), used in integer-part problems."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-045",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(f + g)(x)",
+    "level": 25,
+    "why": "Fundamental operation for combining functions in algebra and calculus."
+   },
+   "level": 25,
+   "level_reason": "Standard algebraic operation with a domain constraint.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-045.f1",
+     "text": "Value: f(x) + g(x)",
+     "peek": "The value of the new function is simply the numerical sum of f(x) and g(x) for any x in both domains.",
+     "level": 10,
+     "level_reason": "Definition of function addition.",
+     "type": "value",
+     "source_quote": "the value of the new function is simply the numerical sum of f(x) and g(x)",
+     "source_card_id": "wc-math11-raf-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the evaluation of the sum function."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-045.f2",
+     "text": "Domain: Df ∩ Dg",
+     "peek": "The domain of (f + g) is always the intersection of their individual domains: Df ∩ Dg.",
+     "level": 45,
+     "level_reason": "Crucial requirement for JEE domain problems.",
+     "type": "condition",
+     "source_quote": "The domain of (f + g) is always the intersection: Df ∩ Dg",
+     "source_card_id": "wc-math11-raf-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the domain of the sum function."
+     }
+    }
+   ],
+   "lookalike_key": "function-arithmetic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-045"
+   ],
+   "source_quotes": [
+    "the value of the new function is simply the numerical sum of f(x) and g(x)",
+    "The domain of (f + g) is always the intersection: Df ∩ Dg"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental operation for combining functions in algebra and calculus."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-046",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(f − g)(x)",
+    "level": 25,
+    "why": "Determines the vertical gap between two function curves."
+   },
+   "level": 25,
+   "level_reason": "Standard algebraic operation with non-commutative property.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-046.f1",
+     "text": "Value: f(x) − g(x)",
+     "peek": "Subtraction involves taking the output of the second function from the first for every input x.",
+     "level": 10,
+     "level_reason": "Definition of function subtraction.",
+     "type": "value",
+     "source_quote": "taking the output of the second function from the first for every input x",
+     "source_card_id": "wc-math11-raf-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the evaluation of the difference function."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-046.f2",
+     "text": "Not commu­tative",
+     "peek": "Subtraction is not commutative; (f - g)(x) is generally not the same as (g - f)(x).",
+     "level": 20,
+     "level_reason": "Basic property of the subtraction operation.",
+     "type": "consequence",
+     "source_quote": "subtraction is not commutative; (f - g)(x) is generally not the same as (g - f)(x)",
+     "source_card_id": "wc-math11-raf-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly notes that function subtraction is not commutative."
+     }
+    }
+   ],
+   "lookalike_key": "function-arithmetic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-046"
+   ],
+   "source_quotes": [
+    "taking the output of the second function from the first for every input x",
+    "subtraction is not commutative; (f - g)(x) is generally not the same as (g - f)(x)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the vertical gap between two function curves."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-047",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(αf)(x)",
+    "level": 30,
+    "why": "Describes vertical scaling and reflection of graphs."
+   },
+   "level": 30,
+   "level_reason": "Introduction to vertical transformations of functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-047.f1",
+     "text": "Value: α · f(x)",
+     "peek": "The rule for this function is (αf)(x) = α · f(x) for all x in the domain X.",
+     "level": 15,
+     "level_reason": "Definition of scalar multiplication.",
+     "type": "value",
+     "source_quote": "The rule for this function is (αf)(x) = α · f(x) for all x in the domain X",
+     "source_card_id": "wc-math11-raf-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the evaluation of scalar multiplication."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-047.f2",
+     "text": "Domain: Same as f",
+     "peek": "The domain of the resulting function remains exactly the same as the original domain of f.",
+     "level": 30,
+     "level_reason": "Contrasts with addition/subtraction where domains intersect.",
+     "type": "condition",
+     "source_quote": "domain of the resulting function remains exactly the same as the original domain of f",
+     "source_card_id": "wc-math11-raf-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states that scalar multiplication does not change domain."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-047.f3",
+     "text": "|α| > 1: Stretch ↑",
+     "peek": "Graphically, this results in a vertical stretch if |α| > 1 or a vertical compression if |α| < 1.",
+     "level": 45,
+     "level_reason": "Geometric interpretation of scaling.",
+     "type": "consequence",
+     "source_quote": "results in a vertical stretch if |α| > 1 or a vertical compression if |α| < 1",
+     "source_card_id": "wc-math11-raf-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the geometric effect of scalar multiplication."
+     }
+    }
+   ],
+   "lookalike_key": "function-arithmetic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-047"
+   ],
+   "source_quotes": [
+    "The rule for this function is (αf)(x) = α · f(x) for all x in the domain X",
+    "domain of the resulting function remains exactly the same as the original domain of f",
+    "results in a vertical stretch if |α| > 1 or a vertical compression if |α| < 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes vertical scaling and reflection of graphs."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-048",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(fg)(x)",
+    "level": 30,
+    "why": "Combines functions through pointwise multiplication."
+   },
+   "level": 30,
+   "level_reason": "Standard function arithmetic involving products.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-048.f1",
+     "text": "Value: f(x) · g(x)",
+     "peek": "The product function (fg) is defined such that its value at any x is the product of the values f(x) and g(x).",
+     "level": 15,
+     "level_reason": "Pointwise multiplication definition.",
+     "type": "value",
+     "source_quote": "its value at any x is the product of the values f(x) and g(x)",
+     "source_card_id": "wc-math11-raf-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the evaluation of the product function."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-048.f2",
+     "text": "Zero if f=0 or g=0",
+     "peek": "The product is zero wherever either f(x) = 0 or g(x) = 0.",
+     "level": 25,
+     "level_reason": "Useful property for finding roots of combined functions.",
+     "type": "consequence",
+     "source_quote": "The product is zero wherever either f(x) = 0 or g(x) = 0",
+     "source_card_id": "wc-math11-raf-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies when the product function is zero."
+     }
+    }
+   ],
+   "lookalike_key": "function-arithmetic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-048"
+   ],
+   "source_quotes": [
+    "its value at any x is the product of the values f(x) and g(x)",
+    "The product is zero wherever either f(x) = 0 or g(x) = 0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Combines functions through pointwise multiplication."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-049",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(f/g)(x)",
+    "level": 40,
+    "why": "Forms rational functions and introduces vertical asymptotes."
+   },
+   "level": 40,
+   "level_reason": "Complexity increases due to the non-zero denominator constraint.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-049.f1",
+     "text": "Value: f(x)/g(x)",
+     "peek": "It computes the value by dividing f(x) by g(x) at every point x.",
+     "level": 15,
+     "level_reason": "Basic quotient definition.",
+     "type": "value",
+     "source_quote": "computes the value by dividing f(x) by g(x) at every point x",
+     "source_card_id": "wc-math11-raf-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the evaluation of the quotient function."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-049.f2",
+     "text": "Condition: g(x) ≠ 0",
+     "peek": "The resulting function is defined only where g(x) is not zero to avoid division by infinity.",
+     "level": 50,
+     "level_reason": "Critical restriction for well-defined functions.",
+     "type": "condition",
+     "source_quote": "where g(x) is not zero to avoid division by infinity",
+     "source_card_id": "wc-math11-raf-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the critical non-zero denominator condition."
+     }
+    }
+   ],
+   "lookalike_key": "function-arithmetic",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-049"
+   ],
+   "source_quotes": [
+    "computes the value by dividing f(x) by g(x) at every point x",
+    "where g(x) is not zero to avoid division by infinity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Forms rational functions and introduces vertical asymptotes."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-050",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f(x) = √(g(x))",
+    "level": 40,
+    "why": "Standard JEE domain problem type involving non-negative radicands."
+   },
+   "level": 40,
+   "level_reason": "Common JEE domain topic requiring inequality solving.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-050.f1",
+     "text": "Domain: g(x) ≥ 0",
+     "peek": "For any function f(x) = √(P(x)), the domain is found by solving the inequality P(x) ≥ 0.",
+     "level": 45,
+     "level_reason": "Core rule for square roots in R.",
+     "type": "condition",
+     "source_quote": "the domain is found by solving the inequality P(x) ≥ 0",
+     "source_card_id": "wc-math11-raf-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly specifies the condition for the domain."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-050.f2",
+     "text": "Real outputs only",
+     "peek": "This ensures the output remains within the real number system; square root of negative is not defined.",
+     "level": 35,
+     "level_reason": "Reason for the domain restriction.",
+     "type": "consequence",
+     "source_quote": "ensures the output remains within the real number system",
+     "source_card_id": "wc-math11-raf-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains that the restriction ensures outputs remain real."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-050.f3",
+     "text": "Odd roots: Domain R",
+     "peek": "This rule applies to any even root, while odd roots like cube roots are defined for all real numbers.",
+     "level": 55,
+     "level_reason": "Important distinction between even and odd roots.",
+     "type": "condition",
+     "source_quote": "odd roots like cube roots are defined for all real numbers",
+     "source_card_id": "wc-math11-raf-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly distinguishes domain behavior for odd roots."
+     }
+    }
+   ],
+   "lookalike_key": "radical-domains",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-050"
+   ],
+   "source_quotes": [
+    "the domain is found by solving the inequality P(x) ≥ 0",
+    "ensures the output remains within the real number system",
+    "odd roots like cube roots are defined for all real numbers"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard JEE domain problem type involving non-negative radicands."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-052",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "f(g(x))",
+    "level": 55,
+    "why": "Nesting functions; essential for chain rule and advanced algebra."
+   },
+   "level": 55,
+   "level_reason": "Introduces functional dependency and domain restrictions in composition.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-052.f1",
+     "text": "Value: (f ∘ g)(x)",
+     "peek": "Composition is the process of nesting functions where one function acts as the input for another.",
+     "level": 20,
+     "level_reason": "Definition of composition.",
+     "type": "value",
+     "source_quote": "nesting functions where one function acts as the input for another",
+     "source_card_id": "wc-math11-raf-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the alternate standard notation for composition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-052.f2",
+     "text": "Condition: Rg ⊆ Df",
+     "peek": "For the composite function to be defined, the value g(x) must be a valid input for f.",
+     "level": 75,
+     "level_reason": "Deep requirement for composition to be well-defined.",
+     "type": "condition",
+     "source_quote": "value g(x) must be a valid input for f",
+     "source_card_id": "wc-math11-raf-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the domain-range condition for composition."
+     }
+    }
+   ],
+   "lookalike_key": "function-composition",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-052"
+   ],
+   "source_quotes": [
+    "nesting functions where one function acts as the input for another",
+    "value g(x) must be a valid input for f"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Nesting functions; essential for chain rule and advanced algebra."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-053",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "f(x) = mx + c",
+    "level": 20,
+    "why": "Simplest algebraic relationship; foundations of coordinate geometry."
+   },
+   "level": 20,
+   "level_reason": "Basic linear algebra and coordinate geometry concepts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-053.f1",
+     "text": "Slope: m",
+     "peek": "The constant m represents the slope or the rate of change of y with respect to x.",
+     "level": 10,
+     "level_reason": "Basic definition of slope.",
+     "type": "symbol",
+     "source_quote": "The constant m represents the slope or the rate of change of y",
+     "source_card_id": "wc-math11-raf-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the parameter m as the slope."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-053.f2",
+     "text": "y-intercept: c",
+     "peek": "The constant c is the value of f(x) when x is zero, representing the y-intercept.",
+     "level": 15,
+     "level_reason": "Basic definition of intercept.",
+     "type": "symbol",
+     "source_quote": "c is the value of f(x) when x is zero",
+     "source_card_id": "wc-math11-raf-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the parameter c as the y-intercept."
+     }
+    }
+   ],
+   "lookalike_key": "line-equations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-053"
+   ],
+   "source_quotes": [
+    "The constant m represents the slope or the rate of change of y",
+    "c is the value of f(x) when x is zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplest algebraic relationship; foundations of coordinate geometry."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-055",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f(−x) = f(x)",
+    "level": 30,
+    "why": "Defines algebraic and geometric symmetry for even functions."
+   },
+   "level": 30,
+   "level_reason": "Key symmetry concept for simplifying integration and solving equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-055.f1",
+     "text": "Symmetry: y-axis",
+     "peek": "This algebraic property results in a specific geometric symmetry: the graph is symmetric with respect to the y-axis.",
+     "level": 30,
+     "level_reason": "Geometric interpretation of even symmetry.",
+     "type": "consequence",
+     "source_quote": "graph is symmetric with respect to the y-axis",
+     "source_card_id": "wc-math11-raf-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the geometric symmetry property of even functions."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-055.f2",
+     "text": "Point: (x, y) & (−x, y)",
+     "peek": "If the point (x, y) is on the graph, the point (-x, y) must also be on the graph for an even function.",
+     "level": 45,
+     "level_reason": "Point-based definition of symmetry.",
+     "type": "other",
+     "source_quote": "if the point (x, y) is on the graph, the point (-x, y) must also be on the graph",
+     "source_card_id": "wc-math11-raf-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains what the symmetry means for coordinate points."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-055.f3",
+     "text": "Example: f(x) = cos(x)",
+     "peek": "Common examples of even functions include f(x) = x², f(x) = |x|, and f(x) = cos(x).",
+     "level": 40,
+     "level_reason": "Trigonometric example of symmetry.",
+     "type": "example",
+     "source_quote": "Common examples include f(x) = x², f(x) = |x|, and f(x) = cos(x)",
+     "source_card_id": "wc-math11-raf-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a standard example of an even function."
+     }
+    }
+   ],
+   "lookalike_key": "function-symmetry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-055"
+   ],
+   "source_quotes": [
+    "graph is symmetric with respect to the y-axis",
+    "if the point (x, y) is on the graph, the point (-x, y) must also be on the graph",
+    "Common examples include f(x) = x², f(x) = |x|, and f(x) = cos(x)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines algebraic and geometric symmetry for even functions."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-057",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "log(x) domain",
+    "level": 25,
+    "why": "Logarithmic functions are only defined for strictly positive real numbers"
+   },
+   "level": 25,
+   "level_reason": "Standard domain restriction for transcendental functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-057.f1",
+     "text": "Domain: (0, ∞)",
+     "peek": "The logarithmic function is only defined for strictly positive real numbers.",
+     "level": 20,
+     "level_reason": "Fundamental domain definition.",
+     "type": "condition",
+     "source_quote": "Therefore, the domain of log(x) is (0, ∞)",
+     "source_card_id": "wc-math11-raf-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the domain of a logarithmic function."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-057.f2",
+     "text": "Base: a > 0 and a ≠ 1",
+     "peek": "For a logarithm to be defined, the base must be positive and not equal to one.",
+     "level": 35,
+     "level_reason": "Often missed condition in log equations.",
+     "type": "condition",
+     "source_quote": "The base must also be positive and not equal to 1",
+     "source_card_id": "wc-math11-raf-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the conditions on the logarithmic base."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-057"
+   ],
+   "source_quotes": [
+    "Therefore, the domain of log(x) is (0, ∞)",
+    "The base must also be positive and not equal to 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Logarithmic functions are only defined for strictly positive real numbers"
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-058",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f(x + T) = f(x)",
+    "level": 30,
+    "why": "A function is periodic if its values repeat at regular intervals"
+   },
+   "level": 30,
+   "level_reason": "Introduction to periodicity in trigonometry and general functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-058.f1",
+     "text": "sin(ax) period: 2π/|a|",
+     "peek": "The period of a transformed sine function sin(ax) is the base period divided by the coefficient's magnitude.",
+     "level": 45,
+     "level_reason": "Transformation of periods is a core JEE skill.",
+     "type": "value",
+     "source_quote": "f(ax) has a period of T/|a|",
+     "source_card_id": "wc-math11-raf-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly provides the period of sin(ax)."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-058.f2",
+     "text": "Sum period: ratio is rational",
+     "peek": "The sum of two periodic functions is periodic only if their periods have a rational ratio.",
+     "level": 75,
+     "level_reason": "Higher-level logic for combined periodic functions.",
+     "type": "condition",
+     "source_quote": "periodic if the ratio of their periods is rational",
+     "source_card_id": "wc-math11-raf-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the condition for the sum to be periodic."
+     }
+    }
+   ],
+   "lookalike_key": "periodicity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-058"
+   ],
+   "source_quotes": [
+    "f(ax) has a period of T/|a|",
+    "periodic if the ratio of their periods is rational"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A function is periodic if its values repeat at regular intervals"
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-062",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Odd-degree polynomial",
+    "level": 40,
+    "why": "Polynomial functions with an odd highest power (like x³, x⁵) always have a range covering all real numbers R."
+   },
+   "level": 40,
+   "level_reason": "Important for range calculation and understanding polynomial end-behavior.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-062.f1",
+     "text": "Range: R",
+     "peek": "The range of any odd-degree polynomial is the set of all real numbers.",
+     "level": 30,
+     "level_reason": "Basic range fact for odd powers.",
+     "type": "value",
+     "source_quote": "spanning the entire set of real numbers R",
+     "source_card_id": "wc-math11-raf-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the range of an odd-degree polynomial."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-062.f2",
+     "text": "Has at least one real root",
+     "peek": "Due to their range spanning negative to positive infinity, odd-degree polynomials must cross zero.",
+     "level": 55,
+     "level_reason": "Consequence of the Intermediate Value Theorem.",
+     "type": "consequence",
+     "source_quote": "always possess at least one real root",
+     "source_card_id": "wc-math11-raf-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states a major consequence for roots."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-062.f3",
+     "text": "Even degree: restricted range",
+     "peek": "Unlike odd degrees, even-degree polynomials have global minima or maxima.",
+     "level": 35,
+     "level_reason": "Contrast between odd and even polynomial types.",
+     "type": "other",
+     "source_quote": "even-degree polynomials (like x²) always have a global minimum or maximum",
+     "source_card_id": "wc-math11-raf-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a useful contrast with even-degree polynomials."
+     }
+    }
+   ],
+   "lookalike_key": "poly-range",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-062"
+   ],
+   "source_quotes": [
+    "spanning the entire set of real numbers R",
+    "always possess at least one real root",
+    "even-degree polynomials (like x²) always have a global minimum or maximum"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Polynomial functions with an odd highest power (like x³, x⁵) always have a range covering all real numbers R."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-064",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f: A → B",
+    "level": 10,
+    "why": "The notation f: A → B identifies f as a rule mapping elements from domain A to codomain B."
+   },
+   "level": 10,
+   "level_reason": "Introductory notation for functions in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-064.f1",
+     "text": "B is the codomain",
+     "peek": "B is the set containing all potential outputs, within which the range lies.",
+     "level": 15,
+     "level_reason": "Distinguishes codomain from the actual range.",
+     "type": "symbol",
+     "source_quote": "B is the codomain, which is the set containing all potential outputs",
+     "source_card_id": "wc-math11-raf-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the second component of the mapping notation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-064.f2",
+     "text": "Range is a subset of B",
+     "peek": "The actual set of images produced by f must lie within the codomain B.",
+     "level": 25,
+     "level_reason": "Relational logic between range and codomain.",
+     "type": "consequence",
+     "source_quote": "range, which is always a subset of B",
+     "source_card_id": "wc-math11-raf-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies the relation between range and codomain in this context."
+     }
+    }
+   ],
+   "lookalike_key": "function-sets",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-064"
+   ],
+   "source_quotes": [
+    "B is the codomain, which is the set containing all potential outputs",
+    "range, which is always a subset of B"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The notation f: A → B identifies f as a rule mapping elements from domain A to codomain B."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-065",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Function equality",
+    "level": 35,
+    "why": "Two functions are equal if they share the same domain, codomain, and mapping rule for all x."
+   },
+   "level": 35,
+   "level_reason": "Key conceptual point regarding domain restrictions in seemingly identical expressions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-065.f1",
+     "text": "Dom(f) = Dom(g)",
+     "peek": "Two functions must have the exact same domain to be considered equal.",
+     "level": 30,
+     "level_reason": "Most commonly violated condition for equality.",
+     "type": "condition",
+     "source_quote": "the domain of f must equal the domain of g",
+     "source_card_id": "wc-math11-raf-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "First crucial condition for function equality."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-065.f2",
+     "text": "x and x²/x are NOT equal",
+     "peek": "Because x²/x is undefined at zero while x is defined, the functions differ.",
+     "level": 50,
+     "level_reason": "Classic JEE trap involving removable singularities.",
+     "type": "example",
+     "source_quote": "g(x) = x²/x are not equal because g(x) is undefined at x = 0",
+     "source_card_id": "wc-math11-raf-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Great counterexample illustrating domain importance in equality."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-065.f3",
+     "text": "Codomains must be the same",
+     "peek": "Even with identical rules and domains, the target sets must match for equality.",
+     "level": 40,
+     "level_reason": "Advanced formal requirement for function identity.",
+     "type": "condition",
+     "source_quote": "their codomains must be the same",
+     "source_card_id": "wc-math11-raf-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Second crucial condition for function equality."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-065"
+   ],
+   "source_quotes": [
+    "the domain of f must equal the domain of g",
+    "g(x) = x²/x are not equal because g(x) is undefined at x = 0",
+    "their codomains must be the same"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Two functions are equal if they share the same domain, codomain, and mapping rule for all x."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-066",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Image and Preimage",
+    "level": 15,
+    "why": "In a function f from A to B, if (a, b) belongs to f, then b is the image of a, and a is the preimage of b."
+   },
+   "level": 15,
+   "level_reason": "Basic vocabulary for relations and functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-066.f1",
+     "text": "b = f(a) ⇒ b is image",
+     "peek": "The output value b resulting from input a is called the image of a.",
+     "level": 10,
+     "level_reason": "Definition of functional output term.",
+     "type": "other",
+     "source_quote": "the output b is called the image of the input a",
+     "source_card_id": "wc-math11-raf-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines image in relation to the mapping."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-066.f2",
+     "text": "a is preimage of b",
+     "peek": "The original input a that maps to output b is termed the preimage.",
+     "level": 15,
+     "level_reason": "Definition of functional input term.",
+     "type": "other",
+     "source_quote": "input a is termed the preimage of b under the rule f",
+     "source_card_id": "wc-math11-raf-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines preimage in relation to the mapping."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-066"
+   ],
+   "source_quotes": [
+    "the output b is called the image of the input a",
+    "input a is termed the preimage of b under the rule f"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In a function f from A to B, if (a, b) belongs to f, then b is the image of a, and a is the preimage of b."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-068",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "f(x) = sgn(x)",
+    "level": 20,
+    "why": "It extracts the sign of a number, essential for piecewise modeling and limits."
+   },
+   "level": 20,
+   "level_reason": "Standard piecewise function introduced in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-068.f1",
+     "text": "x > 0 ⇒ sgn(x) = 1",
+     "peek": "The signum function f(x) = 1 if x > 0.",
+     "level": 15,
+     "level_reason": "Basic definition of the signum function.",
+     "type": "value",
+     "source_quote": "f(x) = 1 if x > 0",
+     "source_card_id": "wc-math11-raf-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines part of the piecewise rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-068.f2",
+     "text": "x < 0 ⇒ sgn(x) = −1",
+     "peek": "The signum function f(x) = -1 if x < 0.",
+     "level": 15,
+     "level_reason": "Basic definition of the signum function.",
+     "type": "value",
+     "source_quote": "f(x) = -1 if x < 0",
+     "source_card_id": "wc-math11-raf-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines another part of the piecewise rule."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-068.f3",
+     "text": "sgn(x) = |x|/x for x ≠ 0",
+     "peek": "Another way to write it for non-zero x is f(x) = |x|/x.",
+     "level": 25,
+     "level_reason": "Alternate algebraic form for non-zero inputs.",
+     "type": "other",
+     "source_quote": "Another way to write it for non-zero x is f(x) = |x|/x",
+     "source_card_id": "wc-math11-raf-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Alternative algebraic definition for non-zero inputs."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-068.f4",
+     "text": "Discon­tinuous at x = 0",
+     "peek": "The function is 'discontinuous' at x = 0 because the value jumps from -1 to 0 to 1 instantly.",
+     "level": 45,
+     "level_reason": "Identifying the jump discontinuity characteristic.",
+     "type": "consequence",
+     "source_quote": "function is 'discontinuous' at x = 0",
+     "source_card_id": "wc-math11-raf-v3-068",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes an important analytical property of the function."
+     }
+    }
+   ],
+   "lookalike_key": "sgn-func",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-068"
+   ],
+   "source_quotes": [
+    "f(x) = 1 if x > 0",
+    "f(x) = -1 if x < 0",
+    "Another way to write it for non-zero x is f(x) = |x|/x",
+    "function is 'discontinuous' at x = 0"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It extracts the sign of a number, essential for piecewise modeling and limits."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-069",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(f + g)(x)",
+    "level": 15,
+    "why": "Defines how to combine distinct algebraic functions into a single new expression."
+   },
+   "level": 15,
+   "level_reason": "Introductory algebra of functions in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-069.f1",
+     "text": "Follows pointwise addition",
+     "peek": "When adding a polynomial... we follow the pointwise addition rule.",
+     "level": 10,
+     "level_reason": "Fundamental rule for sum of functions.",
+     "type": "other",
+     "source_quote": "we follow the pointwise addition rule",
+     "source_card_id": "wc-math11-raf-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the mechanism of function addition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-069.f2",
+     "text": "(f+g)(3) = f(3) + g(3)",
+     "peek": "Find (f + g)(3). f(3) = 3² = 9. g(3) = 2(3) + 1 = 7. (f + g)(3) = 9 + 7 = 16.",
+     "level": 20,
+     "level_reason": "Specific evaluation example for understanding.",
+     "type": "example",
+     "source_quote": "(f + g)(3) = 9 + 7 = 16",
+     "source_card_id": "wc-math11-raf-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates pointwise evaluation of a sum function."
+     }
+    }
+   ],
+   "lookalike_key": "func-algebra",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-069"
+   ],
+   "source_quotes": [
+    "we follow the pointwise addition rule",
+    "(f + g)(3) = 9 + 7 = 16"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how to combine distinct algebraic functions into a single new expression."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-070",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "f(x) = x + 10",
+    "level": 15,
+    "why": "Basic linear function used to illustrate slopes, intercepts, and shifts."
+   },
+   "level": 15,
+   "level_reason": "Basic linear modeling in real functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-070.f1",
+     "text": "Slope m = 1",
+     "peek": "The function f(x) = x + 10 is a specific case of a real-valued linear function where the slope m = 1.",
+     "level": 10,
+     "level_reason": "Identifying parameters of a linear equation.",
+     "type": "symbol",
+     "source_quote": "slope m = 1",
+     "source_card_id": "wc-math11-raf-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Extracts the slope from the linear equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-070.f2",
+     "text": "y-intercept: (0, 10)",
+     "peek": "The y-intercept c = 10. At x = 0, f(0) = 0 + 10 = 10.",
+     "level": 15,
+     "level_reason": "Identifying the y-intercept.",
+     "type": "value",
+     "source_quote": "y-intercept c = 10",
+     "source_card_id": "wc-math11-raf-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the y-intercept correctly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-070.f3",
+     "text": "x-intercept: (−10, 0)",
+     "peek": "At x = -10, the output becomes zero, representing the x-intercept of the graph.",
+     "level": 20,
+     "level_reason": "Finding the zero of the function.",
+     "type": "value",
+     "source_quote": "At x = -10, the output becomes zero, representing the x-intercept",
+     "source_card_id": "wc-math11-raf-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the x-intercept correctly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-070.f4",
+     "text": "Graph tilted at 45°",
+     "peek": "The graph is a straight line tilted at 45 degrees to the x-axis.",
+     "level": 25,
+     "level_reason": "Geometric interpretation of slope m=1.",
+     "type": "consequence",
+     "source_quote": "graph is a straight line tilted at 45 degrees to the x-axis",
+     "source_card_id": "wc-math11-raf-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the geometric interpretation of a slope of 1."
+     }
+    }
+   ],
+   "lookalike_key": "linear-func",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-070"
+   ],
+   "source_quotes": [
+    "slope m = 1",
+    "y-intercept c = 10",
+    "At x = -10, the output becomes zero, representing the x-intercept",
+    "graph is a straight line tilted at 45 degrees to the x-axis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Basic linear function used to illustrate slopes, intercepts, and shifts."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-086",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A × (B ∩ C)",
+    "level": 20,
+    "why": "Defines how Cartesian products distribute over the intersection of sets."
+   },
+   "level": 20,
+   "level_reason": "Standard set identity covered early in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-086.f1",
+     "text": "A × (B ∩ C) = (A × B) ∩ (A × C)",
+     "peek": "The Cartesian product of A with the intersection of B and C equals the intersection of (A × B) and (A × C).",
+     "level": 15,
+     "level_reason": "Fundamental identity of Cartesian products.",
+     "type": "consequence",
+     "source_quote": "The set of pairs from A and (B ∩ C) equals the intersection of products (A × B) and (A × C).",
+     "source_card_id": "wc-math11-raf-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the distributive law explicitly."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-086.f2",
+     "text": "Pairs: (a, x) s.t. x ∈ B ∩ C",
+     "peek": "The resulting set contains ordered pairs (a, x) where 'a' is from A and 'x' is common to both B and C.",
+     "level": 20,
+     "level_reason": "Explains the element-wise definition.",
+     "type": "condition",
+     "source_quote": "the resulting set contains ordered pairs (a, x) where 'a' is from A and 'x' is common to both B and C.",
+     "source_card_id": "wc-math11-raf-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the condition for pairs belonging to the product."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-086.f3",
+     "text": "B ∩ C = ∅ ⇒ product is ∅",
+     "peek": "If B and C are disjoint, then B ∩ C is empty, making the entire product an empty set.",
+     "level": 35,
+     "level_reason": "Handles the null set edge case.",
+     "type": "condition",
+     "source_quote": "If B and C are disjoint, then B ∩ C is empty, making the entire product an empty set.",
+     "source_card_id": "wc-math11-raf-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights the outcome when sets are disjoint."
+     }
+    }
+   ],
+   "lookalike_key": "cartesian_distributive",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-086"
+   ],
+   "source_quotes": [
+    "The set of pairs from A and (B ∩ C) equals the intersection of products (A × B) and (A × C).",
+    "the resulting set contains ordered pairs (a, x) where 'a' is from A and 'x' is common to both B and C.",
+    "If B and C are disjoint, then B ∩ C is empty, making the entire product an empty set."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines how Cartesian products distribute over the intersection of sets."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-101",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "f(x) = 2x + 1",
+    "level": 15,
+    "why": "A basic linear function used to demonstrate the mapping rule."
+   },
+   "level": 15,
+   "level_reason": "Fundamental introduction to functions as rules.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-101.f1",
+     "text": "f(1) = 3",
+     "peek": "Applying the rule f(x) = 2x + 1 to the input x = 1 gives f(1) = 3.",
+     "level": 10,
+     "level_reason": "Basic calculation of a function value.",
+     "type": "example",
+     "source_quote": "For an input x = 1, f(1) = 2(1) + 1 = 3.",
+     "source_card_id": "wc-math11-raf-v3-101",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates evaluating the specific function."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-101.f2",
+     "text": "f(7) = 15",
+     "peek": "Applying the rule f(x) = 2x + 1 to the input x = 7 gives f(7) = 15.",
+     "level": 10,
+     "level_reason": "Basic calculation of a function value.",
+     "type": "example",
+     "source_quote": "For x = 7, f(7) = 2(7) + 1 = 15.",
+     "source_card_id": "wc-math11-raf-v3-101",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates evaluating the specific function."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-101"
+   ],
+   "source_quotes": [
+    "For an input x = 1, f(1) = 2(1) + 1 = 3.",
+    "For x = 7, f(7) = 2(7) + 1 = 15."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A basic linear function used to demonstrate the mapping rule."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-107",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "x is square of y",
+    "level": 30,
+    "why": "Classic mathematical relation used to teach domain and range properties."
+   },
+   "level": 30,
+   "level_reason": "Analytical application of domain and range concepts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-107.f1",
+     "text": "x = y² where x ∈ P, y ∈ Q",
+     "peek": "Rule: x is the square of y, where x is from set P and y is from set Q.",
+     "level": 10,
+     "level_reason": "Symbolic representation of the square relation.",
+     "type": "symbol",
+     "source_quote": "If the rule is 'x is the square of y', then the domain will only include elements in P",
+     "source_card_id": "wc-math11-raf-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Translates the verbal rule into an algebraic condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-107.f2",
+     "text": "Domain: squares in P",
+     "peek": "The domain consists of elements in the first set that are squares of some integers in the second set.",
+     "level": 45,
+     "level_reason": "Requires verifying both square and existence of root in target set.",
+     "type": "other",
+     "source_quote": "the domain will only include elements in P that are perfect squares whose roots exist in Q.",
+     "source_card_id": "wc-math11-raf-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the domain precisely for this relation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-107.f3",
+     "text": "One x can have multiple y",
+     "peek": "One element in the domain can be related to multiple elements in the range (e.g., 9 is the square of both 3 and -3).",
+     "level": 50,
+     "level_reason": "Distinguishes relations from functions.",
+     "type": "consequence",
+     "source_quote": "one element in the domain can be related to multiple elements in the range",
+     "source_card_id": "wc-math11-raf-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that multiple preimages map to a single square."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-107"
+   ],
+   "source_quotes": [
+    "If the rule is 'x is the square of y', then the domain will only include elements in P",
+    "the domain will only include elements in P that are perfect squares whose roots exist in Q.",
+    "one element in the domain can be related to multiple elements in the range"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Classic mathematical relation used to teach domain and range properties."
+  },
+  {
+   "set_id": "mf-wc-math11-raf-v3-110",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "P × Q ≠ Q × P",
+    "level": 25,
+    "why": "Order dependency in Cartesian products, critical for defining directions."
+   },
+   "level": 25,
+   "level_reason": "Focuses on set properties and counter-intuitive results.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-raf-v3-110.f1",
+     "text": "Order in pair is fixed",
+     "peek": "The Cartesian product is not commutative because the order within each pair is fixed by the order of the sets.",
+     "level": 20,
+     "level_reason": "Explains why commutativity fails.",
+     "type": "cause",
+     "source_quote": "The Cartesian product is not commutative because the order within each pair is fixed by the order of the sets.",
+     "source_card_id": "wc-math11-raf-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why Cartesian products lack commutativity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-110.f2",
+     "text": "n(P × Q) = n(Q × P)",
+     "peek": "Even though the number of elements n(P × Q) equals n(Q × P), the sets themselves are distinct.",
+     "level": 30,
+     "level_reason": "Equality of size vs equality of sets.",
+     "type": "value",
+     "source_quote": "the number of elements n(P × Q) equals n(Q × P)",
+     "source_card_id": "wc-math11-raf-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a crucial contrast: sets are unequal but sizes match."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-raf-v3-110.f3",
+     "text": "Equals if P = Q",
+     "peek": "Unless P = Q or one of the sets is empty, the resulting sets of ordered pairs will contain different elements.",
+     "level": 45,
+     "level_reason": "Identifies the only case where product commutativity holds.",
+     "type": "condition",
+     "source_quote": "Unless P = Q or one of the sets is empty, the resulting sets of ordered pairs will contain different elements.",
+     "source_card_id": "wc-math11-raf-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a sufficient condition for the sets to be equal."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-raf-v3-110"
+   ],
+   "source_quotes": [
+    "The Cartesian product is not commutative because the order within each pair is fixed by the order of the sets.",
+    "the number of elements n(P × Q) equals n(Q × P)",
+    "Unless P = Q or one of the sets is empty, the resulting sets of ordered pairs will contain different elements."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Order dependency in Cartesian products, critical for defining directions."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-10de8e52-6a13-",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of 7^(log₇ 9 − log₇ 3)?",
+    "level": 25,
+    "why": "The difference is log₇(9/3) = log₇3, so the value is 3."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-10de8e52-6a13-.a",
+     "text": "3",
+     "peek": "Value of 7^(log₇ 9 − log₇ 3)?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "3",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "10de8e52-6a13-4dc7-862c-a2a558f6270f"
+   ],
+   "source_quotes": [
+    "Value of 7^(log₇ 9 − log₇ 3)?",
+    "3"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "The difference is log₇(9/3) = log₇3, so the value is 3."
+  },
+  {
+   "set_id": "mq-1112852b-e385-",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of 9^(log₃ 5)?",
+    "level": 25,
+    "why": "9^(log₃ 5) = 3^(2·log₃ 5) = 5² = 25."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-1112852b-e385-.a",
+     "text": "25",
+     "peek": "Value of 9^(log₃ 5)?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "25",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "1112852b-e385-44f6-b3b2-f18499827585"
+   ],
+   "source_quotes": [
+    "Value of 9^(log₃ 5)?",
+    "25"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "9^(log₃ 5) = 3^(2·log₃ 5) = 5² = 25."
+  },
+  {
+   "set_id": "mq-14f7ef2f-6f32-",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "F(x) = log|x| has domain?",
+    "level": 25,
+    "why": "|x| > 0 for all x ≠ 0, so domain is ℝ − {0}."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-14f7ef2f-6f32-.a",
+     "text": "ℝ−{0}",
+     "peek": "f(x) = log|x| has domain?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "ℝ−{0}",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "14f7ef2f-6f32-4de7-911e-136a27555882"
+   ],
+   "source_quotes": [
+    "F(x) = log|x| has domain?",
+    "ℝ−{0}"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "|x| > 0 for all x ≠ 0, so domain is ℝ − {0}."
+  },
+  {
+   "set_id": "mq-168e0e57-b3a7-",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Domain of f(x) = log{x}(2 − x)?",
+    "level": 25,
+    "why": "Base x > 0, x ≠ 1 and argument 2 − x > 0 give 0 < x < 2, x ≠ 1."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-168e0e57-b3a7-.a",
+     "text": "0 < x < 2, x ≠ 1",
+     "peek": "Domain of f(x) = log_{x}(2 − x)?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "0 < x < 2, x ≠ 1",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "168e0e57-b3a7-4080-8921-3e1632b16567"
+   ],
+   "source_quotes": [
+    "Domain of f(x) = log_{x}(2 − x)?",
+    "0 < x < 2, x ≠ 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Base x > 0, x ≠ 1 and argument 2 − x > 0 give 0 < x < 2, x ≠ 1."
+  },
+  {
+   "set_id": "mq-19d65e88-dd24-",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Domain of f(x) = logx 5?",
+    "level": 25,
+    "why": "Variable base needs x > 0 and x ≠ 1; the argument 5 > 0 always."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-19d65e88-dd24-.a",
+     "text": "x > 0, x ≠ 1",
+     "peek": "Domain of f(x) = log_x 5?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "x > 0, x ≠ 1",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "19d65e88-dd24-4e88-a62e-adf048300258"
+   ],
+   "source_quotes": [
+    "Domain of f(x) = log_x 5?",
+    "x > 0, x ≠ 1"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Variable base needs x > 0 and x ≠ 1; the argument 5 > 0 always."
+  },
+  {
+   "set_id": "mq-3632169c-c778-",
+   "chapter_id": "jee-math-11-relations-and-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of 4^(log₂ 3)?",
+    "level": 25,
+    "why": "4^(log₂3) = 2^(2 log₂3) = 2^(log₂9) = 9."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-3632169c-c778-.a",
+     "text": "9",
+     "peek": "Value of 4^(log₂ 3)?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "9",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "3632169c-c778-44e7-af3e-fd555916f044"
+   ],
+   "source_quotes": [
+    "Value of 4^(log₂ 3)?",
+    "9"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "4^(log₂3) = 2^(2 log₂3) = 2^(log₂9) = 9."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-math11-raf-v3-074",
+   "title": "Bernoulli and the Analytical Function (1698)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-raf-v3-076",
+   "title": "The Term 'Function' in English (1779)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-raf-v3-090",
+   "title": "The origin of 'Function': Leibniz's 1673 Manuscript",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-raf-v3-028",
+   "title": "Real Function: Both Input and Output in R",
+   "reason": "near_duplicate",
+   "of": "wc-math11-raf-v3-027"
+  },
+  {
+   "card": "wc-math11-raf-v3-009",
+   "title": "Relation R: Subset of Cartesian Product A × B",
+   "reason": "near_duplicate",
+   "of": "wc-math11-raf-v3-105"
+  },
+  {
+   "card": "wc-math11-raf-v3-013",
+   "title": "Range: The Set of All Participating Second Elements",
+   "reason": "near_duplicate",
+   "of": "wc-math11-raf-v3-012"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math11-raf-v3-001",
+  "wc-math11-raf-v3-003",
+  "wc-math11-raf-v3-005",
+  "wc-math11-raf-v3-006",
+  "wc-math11-raf-v3-008",
+  "wc-math11-raf-v3-010",
+  "wc-math11-raf-v3-011",
+  "wc-math11-raf-v3-012",
+  "wc-math11-raf-v3-014",
+  "wc-math11-raf-v3-015",
+  "wc-math11-raf-v3-016",
+  "wc-math11-raf-v3-017",
+  "wc-math11-raf-v3-018",
+  "wc-math11-raf-v3-019",
+  "wc-math11-raf-v3-020",
+  "wc-math11-raf-v3-021",
+  "wc-math11-raf-v3-022",
+  "wc-math11-raf-v3-023",
+  "wc-math11-raf-v3-024",
+  "wc-math11-raf-v3-025",
+  "wc-math11-raf-v3-026",
+  "wc-math11-raf-v3-027",
+  "wc-math11-raf-v3-029",
+  "wc-math11-raf-v3-030",
+  "wc-math11-raf-v3-031",
+  "wc-math11-raf-v3-032",
+  "wc-math11-raf-v3-033",
+  "wc-math11-raf-v3-034",
+  "wc-math11-raf-v3-035",
+  "wc-math11-raf-v3-036",
+  "wc-math11-raf-v3-037",
+  "wc-math11-raf-v3-038",
+  "wc-math11-raf-v3-039",
+  "wc-math11-raf-v3-040",
+  "wc-math11-raf-v3-041",
+  "wc-math11-raf-v3-042",
+  "wc-math11-raf-v3-043",
+  "wc-math11-raf-v3-044",
+  "wc-math11-raf-v3-045",
+  "wc-math11-raf-v3-046",
+  "wc-math11-raf-v3-047",
+  "wc-math11-raf-v3-048",
+  "wc-math11-raf-v3-049",
+  "wc-math11-raf-v3-050",
+  "wc-math11-raf-v3-051",
+  "wc-math11-raf-v3-052",
+  "wc-math11-raf-v3-053",
+  "wc-math11-raf-v3-055",
+  "wc-math11-raf-v3-056",
+  "wc-math11-raf-v3-057",
+  "wc-math11-raf-v3-058",
+  "wc-math11-raf-v3-059",
+  "wc-math11-raf-v3-060",
+  "wc-math11-raf-v3-061",
+  "wc-math11-raf-v3-062",
+  "wc-math11-raf-v3-063",
+  "wc-math11-raf-v3-064",
+  "wc-math11-raf-v3-065",
+  "wc-math11-raf-v3-066",
+  "wc-math11-raf-v3-067",
+  "wc-math11-raf-v3-068",
+  "wc-math11-raf-v3-069",
+  "wc-math11-raf-v3-070",
+  "wc-math11-raf-v3-072",
+  "wc-math11-raf-v3-073",
+  "wc-math11-raf-v3-075",
+  "wc-math11-raf-v3-077",
+  "wc-math11-raf-v3-079",
+  "wc-math11-raf-v3-080",
+  "wc-math11-raf-v3-081",
+  "wc-math11-raf-v3-082",
+  "wc-math11-raf-v3-083",
+  "wc-math11-raf-v3-084",
+  "wc-math11-raf-v3-086",
+  "wc-math11-raf-v3-087",
+  "wc-math11-raf-v3-088",
+  "wc-math11-raf-v3-089",
+  "wc-math11-raf-v3-091",
+  "wc-math11-raf-v3-092",
+  "wc-math11-raf-v3-093",
+  "wc-math11-raf-v3-095",
+  "wc-math11-raf-v3-096",
+  "wc-math11-raf-v3-097",
+  "wc-math11-raf-v3-099",
+  "wc-math11-raf-v3-100",
+  "wc-math11-raf-v3-101",
+  "wc-math11-raf-v3-104",
+  "wc-math11-raf-v3-105",
+  "wc-math11-raf-v3-106",
+  "wc-math11-raf-v3-107",
+  "wc-math11-raf-v3-110",
+  "wc-math11-raf-v3-112"
+ ],
+ "import": {
+  "batch_id": "b-c01257d55bb4",
+  "at": "2026-12-22T01:43:50.648712+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 35,
+  "imported": 33,
+  "rejected": [
+   {
+    "set_id": "mf-wc-math11-raf-v3-064",
+    "chapter_id": "jee-math-11-relations-and-functions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math11-raf-v3-022"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math11-raf-v3-069",
+    "chapter_id": "jee-math-11-relations-and-functions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math11-raf-v3-045"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-11-relations-and-functions",
+    "set_count": 33,
+    "content_ceiling": 60,
+    "content_hash": "sha256:798c42d270a702bb89115dd0ff9d651fd2e1a038eb7857d78e9ef2e955d3681d"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-00088fb14275",
+   "at": "2026-12-22T01:43:50.671386+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 6,
+   "imported": 4,
+   "rejected": [
+    {
+     "set_id": "mq-14f7ef2f-6f32-",
+     "chapter_id": "jee-math-11-relations-and-functions",
+     "reasons": [
+      "lint: ['tex_residue']"
+     ]
+    },
+    {
+     "set_id": "mq-168e0e57-b3a7-",
+     "chapter_id": "jee-math-11-relations-and-functions",
+     "reasons": [
+      "lint: ['tex_residue']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-math-11-relations-and-functions",
+     "set_count": 37,
+     "content_ceiling": 60,
+     "content_hash": "sha256:5230a0a2416c871a4aa182517ae43e08dc1e82e3e9d7f1b87f7450012cd44cb1"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

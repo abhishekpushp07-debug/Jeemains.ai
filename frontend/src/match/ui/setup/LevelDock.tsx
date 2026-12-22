@@ -14,8 +14,8 @@ import { T } from "@/src/type/Text";
 import { LevelSlider } from "./LevelSlider";
 import { tierOf } from "./subjects";
 
-export function LevelDock({ level, onLevel, note, count, onPlay, onHeight }: {
-  level: number; onLevel: (v: number) => void; note: string; count: number; onPlay: () => void; onHeight: (h: number) => void;
+export function LevelDock({ level, onLevel, note, count, onPlay, onHeight, extra }: {
+  level: number; onLevel: (v: number) => void; note: string; count: number; onPlay: () => void; onHeight: (h: number) => void; extra?: React.ReactNode; // phase 96b: the duel entries, below Play
 }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -40,6 +40,7 @@ export function LevelDock({ level, onLevel, note, count, onPlay, onHeight }: {
         <T testID="match-level-note" variant="caption" numberOfLines={2} style={{ color: colors.textSecondary, minHeight: 16 }}>{note}</T>
         <GlossyCTA testID="match-play" icon="bolt" disabled={!count} onPress={onPlay}
           label={count ? `Play ${count} chapter${count === 1 ? "" : "s"}` : "Pick a chapter to play"} />
+        {extra}
       </GlassSurface>
     </View>
   );

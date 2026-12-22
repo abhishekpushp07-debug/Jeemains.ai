@@ -1,0 +1,185 @@
+{
+"specs": {
+"Carbocation stability follows the order: (CH3)3C+ > (CH3)2CH+ > CH3CH2CH2+ and CH3CH+CH2CH3": {
+"family": "cstab",
+"kind": "carbocation"
+},
+"Heterolysis yields one fragment with a positive charge/sextet and another with a negative charge/octet": {
+"family": "cleave",
+"A": "C",
+"B": "Cl"
+},
+"Common nucleophiles include species like HS-, C2H5O-, (CH3)3N:, and the amide ion H2N:-": {
+"family": "skeletal",
+"smiles": "CN(C)C",
+"name": "trimethylamine (nucleophile)"
+},
+"Benzene exhibits a uniform C-C bond distance of 139 pm throughout the ring": {
+"family": "skeletal",
+"smiles": "c1ccccc1",
+"name": "Benzene: Uniform 139 pm Bond Length"
+},
+"The 139 pm benzene bond is intermediate between single (154 pm) and double (134 pm)": {
+"family": "skeletal",
+"smiles": "c1ccccc1",
+"name": "Bond Length (139 pm) vs Single (154) & Double (134)"
+},
+"Nitromethane (CH3NO2) is represented as a hybrid of two equivalent Lewis resonance structures": {
+"family": "skeletal",
+"resonance": [
+"C[N+](=O)[O-]",
+"C[N+]([O-])=O"
+],
+"name": "Nitromethane Resonance Hybrid"
+},
+"Experimental evidence shows both N–O bonds in nitromethane possess exactly the same length": {
+"family": "skeletal",
+"smiles": "C[N+](=O)[O-]",
+"name": "Nitromethane: Equivalent N-O Bonds"
+},
+"The actual nitromethane structure is a resonance hybrid of canonical forms I and II": {
+"family": "skeletal",
+"resonance": [
+"C[N+](=O)[O-]",
+"C[N+]([O-])=O"
+],
+"name": "Nitromethane Canonical Forms"
+},
+"Resonance structures containing a greater number of covalent bonds are generally more stable": {
+"family": "skeletal",
+"resonance": [
+"C=CC=C",
+"[CH2+]C=C[CH2-]"
+],
+"name": "Stability and Covalent Bond Count"
+},
+"Resonance structures are more stable when there is less separation between opposite charges": {
+"family": "skeletal",
+"resonance": [
+"C=C[N+](=O)[O-]",
+"[CH2+]C=[N+]([O-])[O-]"
+],
+"name": "Stability vs Charge Separation"
+},
+"A negative charge residing on a more electronegative atom enhances the stability of a structure": {
+"family": "skeletal",
+"resonance": [
+"[CH2+]C=O",
+"C=C[O-]"
+],
+"name": "Stability: Charge on Electronegative Oxygen"
+},
+"Greater dispersal of charge results in a more stable resonance structure relative to others": {
+"family": "skeletal",
+"resonance": [
+"[O-]C(=O)[O-]",
+"O=C([O-])[O-]"
+],
+"name": "Stability via Charge Dispersal in Carbonate"
+},
+"In CH3COOCH3, Structure I is most stable: it has maximum covalent bonds and no charges": {
+"family": "skeletal",
+"smiles": "CC(=O)OC",
+"name": "Methyl Acetate: Stable Structure I (Neutral)"
+},
+"In CH3COOCH3, Structure III is least stable: oxygen is positive while carbon is negative": {
+"family": "skeletal",
+"smiles": "C[C-]([O+])OC",
+"name": "Methyl Acetate: Unstable Structure III (O+, C-)"
+},
+"The resonance effect is a permanent effect that is transmitted through a conjugated chain": {
+"family": "skeletal",
+"smiles": "C=CC=O",
+"name": "Resonance in Conjugated Chain (Acrolein)"
+},
+"Nitrobenzene is a standard example of a molecule that exhibits the -R (negative resonance) effect": {
+"family": "skeletal",
+"resonance": [
+"c1ccccc1[N+](=O)[O-]",
+"[C+]1C=CC(=[N+]([O-])[O-])C=C1"
+],
+"name": "Nitrobenzene: -R (Negative Resonance) Effect"
+}
+},
+"report": {
+"template_planned": 29,
+"spec_written": 26,
+"code_ok": 25,
+"judged_ok": 16,
+"ideas": 53,
+"template_coverage_after": 0.302
+},
+"why": {
+"The reaction CH3CH2I + KOH (aq) → CH3CH2OH + KI is a nucleophilic substitution": "Incorrect curved arrow mechanism and product representation.",
+"In CH2=CH2 + Br2 → BrCH2-CH2Br, ethene acts as the substrate and bromine as reagent": "Electrophilic addition incorrectly labeled and arrow mechanics wrong.",
+"In alkyl halides, carbon gains a partial positive charge due to C-X bond polarity": "Inductive effect charges are incorrectly labeled delta delta delta+.",
+"The starred carbons in CH3*CHO, CH3*CN, and CH3*I are electrophilic centers due to polarity": "Diagram is incomplete, showing only a line and label.",
+"In chloroethane, Carbon-1 carries a partial positive charge while chlorine carries a partial negative charge": "Text cuts off at the bottom of the card.",
+"An arrow pointing from the delta + to delta - end represents electron density shift": "Text cuts off at the bottom of the card.",
+"Due to electronegativity differences, the C-O bond is more polar than C-N or C-S": "Text cuts off at the bottom of the card.",
+"Resonance stabilization energy is the difference between the hybrid and the lowest-energy canonical form": "Energy bar chart shows hybrid higher energy than canonical form.",
+"Resonance energy increases as the number of significant contributing structures for a molecule increases": "Stability should increase as energy decreases, not a simple line."
+},
+"figplan": {
+"Calculate carbon percentage using the formula: %C = (12 * m2 * 100) / (44 * m)": "concept",
+"Calculate hydrogen percentage using the formula: %H = (2 * m1 * 100) / (18 * m)": "concept",
+"In the Dumas method, nitrogen gas collects in the upper part of the graduated tube": "photo:Dumas nitrometer",
+"Kjeldahl nitrogen percentage is calculated as: %N = (1.4 * M * 2 * (V - V1/2)) / m": "concept",
+"In Problem 8.24, 0.157 g of organic compound yields 0.4813 g of barium sulphate precipitate": "concept",
+"The percentage of sulphur determined in Problem 8.24 is exactly 42.10%": "concept",
+"Phosphorus percentage using Mg2P2O7 is calculated as: %P = (62 * m1 * 100) / (222 * m)": "concept",
+"A CHN elemental analyser simultaneously determines carbon, hydrogen, and nitrogen in a compound": "photo:CHN elemental analyser",
+"The CHN analyser provides rapid results, displaying elemental values on a screen shortly after analysis": "photo:CHN analyser screen",
+"Organic reactions are broadly classified into substitution, addition, elimination, and rearrangement reactions": "concept",
+"Purification, qualitative, and quantitative analyses are essential steps for determining the structures of organic compounds": "concept",
+"Carbocation stability follows the order: (CH3)3C+ > (CH3)2CH+ > CH3CH2CH2+ and CH3CH+CH2CH3": "cstab",
+"The reaction CH3CH2I + KOH (aq) → CH3CH2OH + KI is a nucleophilic substitution": "concept",
+"Phosphorus is detected by heating the compound with sodium peroxide to oxidize it to phosphate": "concept",
+"Fractional distillation separates different fractions of crude oil in the petroleum industry": "photo:fractionating column",
+"Distillation under reduced pressure separates glycerol from spent-lye in the soap industry": "photo:vacuum distillation",
+"Hyperconjugation in propene is represented by the orbital diagram showing overlap with the pi system": "concept",
+"The C-H bond possesses partial ionic character due to resonance stabilization in hyperconjugation": "concept",
+"In simple distillation, the apparatus includes a labeled adaptor and a conical flask receiver": "photo:distillation apparatus",
+"Continuous extraction is preferred if the organic compound has low solubility in the organic solvent": "photo:Soxhlet extractor",
+"In continuous extraction, the same solvent is recycled and used repeatedly to extract the compound": "photo:Soxhlet extractor",
+"The term chromatography is derived from the Greek word 'chroma', meaning colour": "concept",
+"Chromatography was originally developed to separate coloured substances extracted from plants": "photo:paper chromatogram",
+"In TLC, an adsorbent layer approximately 0.2 mm thick is spread over a glass plate": "photo:TLC plate",
+"The glass plate coated with adsorbent for TLC is commonly called a chromaplate": "photo:TLC plate",
+"Compounds on a TLC plate that adsorb iodine appear as distinct brown spots": "photo:iodine chamber",
+"Amino acids on a TLC plate are detected by spraying with a ninhydrin solution": "photo:ninhydrin spray",
+"Heterolysis yields one fragment with a positive charge/sextet and another with a negative charge/octet": "cleave",
+"The term 'carbocation' was formerly referred to as a carbonium ion in organic chemistry": "concept",
+"Organic reactions involving heterolytic bond cleavage are termed ionic, heteropolar, or polar reactions": "concept",
+"Reactions involving homolytic fission are classified as free radical, homopolar, or nonpolar reactions": "concept",
+"In CH2=CH2 + Br2 → BrCH2-CH2Br, ethene acts as the substrate and bromine as reagent": "concept",
+"In alkyl halides, carbon gains a partial positive charge due to C-X bond polarity": "concept",
+"Common nucleophiles include species like HS-, C2H5O-, (CH3)3N:, and the amide ion H2N:-": "skeletal",
+"The starred carbons in CH3*CHO, CH3*CN, and CH3*I are electrophilic centers due to polarity": "concept",
+"In chloroethane, Carbon-1 carries a partial positive charge while chlorine carries a partial negative charge": "concept",
+"An arrow pointing from the delta + to delta - end represents electron density shift": "concept",
+"Inductive effect is sigma-bond polarization caused by the polarization of an adjacent sigma-bond": "inductive",
+"Due to electronegativity differences, the C-O bond is more polar than C-N or C-S": "concept",
+"Benzene exhibits a uniform C-C bond distance of 139 pm throughout the ring": "skeletal",
+"The 139 pm benzene bond is intermediate between single (154 pm) and double (134 pm)": "skeletal",
+"Nitromethane (CH3NO2) is represented as a hybrid of two equivalent Lewis resonance structures": "skeletal",
+"Experimental evidence shows both N–O bonds in nitromethane possess exactly the same length": "skeletal",
+"Nitromethane's N–O bond length is intermediate between a standard single and double bond": "skeletal",
+"The actual nitromethane structure is a resonance hybrid of canonical forms I and II": "skeletal",
+"Resonance stabilization energy is the difference between the hybrid and the lowest-energy canonical form": "concept",
+"Resonance energy is synonymous with resonance stabilization energy in organic chemistry": "concept",
+"Resonance energy increases as the number of significant contributing structures for a molecule increases": "concept",
+"Resonance is most significant when the contributing structures possess equivalent energy levels": "concept",
+"Resonance structures containing a greater number of covalent bonds are generally more stable": "skeletal",
+"Stable resonance structures feature octets for all atoms, except for hydrogen's duet": "concept",
+"Resonance structures are more stable when there is less separation between opposite charges": "skeletal",
+"A negative charge residing on a more electronegative atom enhances the stability of a structure": "skeletal",
+"A positive charge residing on a more electropositive atom increases the resonance structure's stability": "skeletal",
+"Greater dispersal of charge results in a more stable resonance structure relative to others": "skeletal",
+"In CH3COOCH3, Structure I is most stable: it has maximum covalent bonds and no charges": "skeletal",
+"In CH3COOCH3, Structure III is least stable: oxygen is positive while carbon is negative": "skeletal",
+"The resonance effect is a permanent effect that is transmitted through a conjugated chain": "skeletal",
+"The resonance effect is also known and designated as the mesomeric (R or M) effect": "concept",
+"Nitrobenzene is a standard example of a molecule that exhibits the -R (negative resonance) effect": "skeletal"
+}
+}

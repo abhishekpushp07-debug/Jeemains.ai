@@ -56,12 +56,14 @@ E_UNKNOWN = {404: {"description": "Unknown chapter", "content": {"application/js
 
 # ---------------------------------------------------------------------------------------------------------------- content
 @router.get("/catalog", summary="Exams -> subjects -> chapters with Match set counts and content ceilings",
-            responses={200: {"content": {"application/json": {"example": {"rules_version": "1.0.1", "exams": [{"exam": "JEE", "set_count": 76, "subjects": [
+            responses={200: {"content": {"application/json": {"example": {"rules_version": "1.0.1", "features": {"multi_chapter": True, "portal": {"JEE": False, "NEET": False}}, "exams": [{"exam": "JEE", "set_count": 76, "subjects": [
                 {"subject": "Physics", "set_count": 29, "chapters": [{"chapter_id": "jee-phy-11-laws-of-motion", "title": "Laws of Motion", "class": "Class 11",
                  "set_count": 29, "question_sets": 3, "content_ceiling": 70, "content_hash": "sha256:…"}]}, {"subject": "Mathematics", "set_count": 0, "chapters": []}]}]}}}}})
 async def catalog(request: Request):
     rows = await get_db()[CHAPTERS].find({"set_count": {"$gt": 0}}, {"_id": 0, "updated_at": 0}).sort([("order", 1), ("chapter_id", 1)]).to_list(2000)
-    tag = _etag("catalog", RULES_VERSION, *[r["content_hash"] for r in rows])
+    from features.match.portal import portal_flags
+    flags = await portal_flags(get_db())  # phase 95 (REQ-9501/9502): server-driven Home portals, default off; flipping it changes the ETag
+    tag = _etag("catalog", RULES_VERSION, json.dumps(flags, sort_keys=True), *[r["content_hash"] for r in rows])
     if (nm := _not_modified(request, tag)):
         return nm
     syl = syllabus_chapters()
@@ -73,7 +75,7 @@ async def catalog(request: Request):
             {k: r.get(k) for k in ("chapter_id", "title", "class", "set_count", "question_sets", "content_ceiling", "content_hash")})
     exams = [{"exam": e, "set_count": sum(c["set_count"] for ch in subs.values() for c in ch),
               "subjects": [{"subject": s, "set_count": sum(c["set_count"] for c in ch), "chapters": ch} for s, ch in subs.items()]} for e, subs in subjects.items()]
-    return JSONResponse({"rules_version": RULES_VERSION, "features": {"multi_chapter": True}, "exams": exams}, headers={"ETag": tag})
+    return JSONResponse({"rules_version": RULES_VERSION, "features": {"multi_chapter": True, "portal": flags}, "exams": exams}, headers={"ETag": tag})
 
 
 def _cursor(level: int, set_id: str) -> str:
@@ -162,6 +164,7 @@ class StartIn(BaseModel):
                                              "the config carries the sorted chapter_ids, the combined content_hash and excluded_set_ids)")
     level: int = Field(ge=1, le=100)
     rules_version: Optional[str] = Field(None, description='"2.0.0" = a timed round (deck, clock, undo / hint, stars); default the 1.0.x session')
+    revise: Optional[bool] = Field(None, description='phase 98a, 2.0.0 only: a Revise round - due sets first (oldest due first), topped up from the normal window; pinned as config.revise')
 
 
 class ClientSummary(BaseModel):
@@ -218,7 +221,9 @@ async def start_session(body: StartIn, authorization: Optional[str] = Header(Non
         cfg = make_config(secrets.randbits(32), level, ids[0], content_hash=multi.combined_hash(packs, excluded), chapter_ids=ids, excluded_set_ids=excluded)
         content = multi.merged(packs, excluded)
     if body.rules_version == "2.0.0":
-        return await rounds.start(who, ids, chs, cfg, content, level)
+        return await rounds.start(who, ids, chs, cfg, content, level, revise=bool(body.revise))
+    if body.revise:
+        return err(422, "revise_needs_v2", 'revise rounds are rules 2.0.0 timed rounds (rules_version "2.0.0")')
     if body.rules_version not in (None, RULES_VERSION):
         return err(409, "rules_version_mismatch", f"sessions play rules {RULES_VERSION} or 2.0.0")
     s, _ = await asyncio.to_thread(start, cfg, content)
@@ -248,7 +253,7 @@ def _verify(log: dict, content: list) -> dict:
                               "description": "already_finished or rules_version_mismatch"},
                         410: {"content": {"application/json": {"example": ERR("expired", "sessions must be finished within 24 h")}}},
                         422: {"content": {"application/json": {"example": ERR("config_mismatch", "the log's config is not this session's")}},
-                              "description": "config_mismatch, bad_moves or bad_log"}})
+                              "description": "config_mismatch, bad_moves, bad_log, bad_timer or (2.0.0) log_too_long: more entries than time limit + extensions ÷ 80 ms"}})
 async def finish_session(session_id: str, body: FinishIn, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     who = await _who(authorization, x_guest_id)
     if not who:

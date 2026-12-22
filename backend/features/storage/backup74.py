@@ -40,6 +40,9 @@ def env_prefix() -> str:
         return e
     if os.environ.get("preview_endpoint") or _preview_container():
         return "preview"
+    from features.colleges import mode  # R1: the deployed app is told apart by its managed (non-localhost) MongoDB, no secret needed
+    if mode.production():
+        return "production"
     return "unknown-env"
 
 

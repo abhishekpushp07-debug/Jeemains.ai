@@ -1,0 +1,5502 @@
+{
+ "at": "2026-12-22T00:37:58.817741+00:00",
+ "chapter": "jee-math-11-binomial-theorem",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-11-binomial-theorem",
+  "skipped_by_model": 3,
+  "traps": 7,
+  "traps_verified": 9,
+  "traps_unresolved": 1,
+  "traps_dropped_by_verifier": 0,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ANCHOR-GLYPH Σⁿₖ₌₀ ⁿCₖ aⁿ⁻ᵏ bᵏ",
+   "ANCHOR-GLYPH Tₖ₊₁ = ⁿCₖ aⁿ⁻ᵏ bᵏ",
+   "ANCHOR-GLYPH a · (a + b)ᵏ",
+   "ANCHOR-GLYPH ᵏCᵣ + ᵏCᵣ₋₁ = ⁽ᵏ⁺¹⁾Cᵣ",
+   "ANCHOR-GLYPH (a+b)ⁿ = Σ ⁿCₖ aⁿ⁻ᵏ bᵏ",
+   "(n/2)+1 for '+', (n/2) for '-' [correct/teaches] (pro): Missing condition 'Even n' makes it false in general",
+   "(n+1)/2 for both [correct/teaches] (pro): Missing condition 'Odd n' makes it false in general",
+   "If n is even, (n+1) is odd [teaches] (pro): Pure arithmetic restatement, does not teach the anchor concept",
+   "If n is odd, (n+1) is even [teaches] (pro): Pure arithmetic restatement, does not teach the anchor concept",
+   "Thus, aⁿ = k(a [correct/entailed/teaches] (pro): Cut off and incomplete text",
+   "Rearranging gives aⁿ [correct/entailed/teaches] (pro): Cut off and incomplete text",
+   "Bⁿ = k(a [correct/entailed/teaches] (pro): Cut off and incomplete text",
+   "1st term equals last term [correct/entailed/teaches] (pro): The coefficients are equal, not the terms themselves",
+   "¹²C₆ = 924 [teaches] (pro): Just a random calculation, does not teach about the triangle",
+   "First term always aⁿ [this_anchor] (pro): Describes the expansion's term, not the coefficient itself",
+   "Last term in (a+b)ⁿ is bⁿ [this_anchor] (pro): Describes the expansion's term, not the coefficient itself",
+   "Example row 3: 1, 3, 3, 1 [teaches] (pro): Merely lists numbers, failing to teach combination notation",
+   "Total terms: n + 1 [this_anchor] (pro): Better placed under general expansion properties",
+   "Coeff: ⁿCn/₂ is largest [this_anchor] (pro): Better placed under the maximum coefficient anchor",
+   "ⁿCᵣ = ⁿCₙ₋ᵣ [this_anchor] (pro): Belongs under the specific symmetry identity anchor",
+   "Tr(end) of (a+b)ⁿ = Tr(start) [correct/entailed/teaches] (pro): Missing 'of (b+a)ⁿ' makes the statement incorrect",
+   "(1.01)ⁿ > 1 + 0.01n [this_anchor] (pro): Belongs under the strict inequality anchor",
+   "Sum of Cᵣ = 2ⁿ [this_anchor] (pro): Better placed under the sum identity anchor",
+   "C₀ + C₂ + ... = 2ⁿ⁻¹ [this_anchor] (pro): Better placed under the sum identity anchor",
+   "r · ⁿCᵣ = n · ⁿ⁻¹Cᵣ₋₁ [teaches] (pro): Pure algebraic rearrangement of the anchor formula",
+   "Symmetry: ⁿCᵣ = ⁿC(n−r) [this_anchor] (pro): States a general symmetry identity better placed elsewhere",
+   "Max at r = n±1/2 [correct] (pro): Missing parentheses; n±1/2 means n±0.5, which is mathematically incorrect.",
+   "Expansion has n + 1 terms [this_anchor] (pro): A general property of expansions, not specific to divisibility.",
+   "Sum of exponents = n [this_anchor] (pro): Belongs under the general binomial formula anchor.",
+   "ⁿC₀ = 1 and ⁿCₙ = 1 [this_anchor] (pro): Has its own dedicated anchor.",
+   "ⁿCᵣ = ⁿCₙ₋ᵣ: Symmetry [this_anchor] (pro): Belongs under the symmetry anchor.",
+   "3rd term needs r = 2 [this_anchor] (pro): Exemplifies the position-index rule.",
+   "Split 98 as (100 − 2) [this_anchor] (pro): Exemplifies base splitting technique.",
+   "(a + b)⁰ = 1 [correct] (pro): Fails if a+b = 0 (0^0 is undefined).",
+   "n + 1 total terms [this_anchor] (pro): General property of binomial expansions.",
+   "Sum of row n is 2ⁿ [this_anchor] (pro): Belongs under the sum of coefficients anchor.",
+   "(a + b)¹ = a + b [this_anchor] (pro): Has its own dedicated anchor."
+  ],
+  "lint_examples": [
+   "Symmetry: ⁿ·Cr = ⁿCn-r: ascii_minus",
+   "Valid for every term: label_tile",
+   "ANCHOR ⁿC₀ = ⁿCₙ = 1: worked_calc",
+   "Sums interior Pascal numbers: label_tile",
+   "Perfect vertical symmetry: label_tile",
+   "Coeffs multiplied by powers: label_tile",
+   "r power of second term: label_tile",
+   "ANCHOR So_dd = Se_ven = 2ⁿ⁻¹: underscore",
+   "Largest binomial coefficient: label_tile, tex_residue",
+   "Unimodal distribution: label_tile",
+   "Peaks at row center: label_tile",
+   "Reverses powers and coeffs: label_tile",
+   "Estimates large powers: label_tile",
+   "m is fractional: T_[m]+1: underscore",
+   "Double even-placed terms: label_tile",
+   "Valid for integral n: label_tile",
+   "Valid for negative integers: label_tile",
+   "Valid for all real a, b: label_tile",
+   "Sum of diagonal entries: label_tile",
+   "Mirrors (a+b)ⁿ multipli­cation: label_tile",
+   "Raise entire term to power: label_tile",
+   "Constant total degree n: label_tile",
+   "Total subset choices: label_tile",
+   "Sum row n of Pascal: label_tile",
+   "Works for fractions: label_tile",
+   "Pingala: 200 B.C.: abbrev",
+   "Used for poetic meters: label_tile",
+   "Values ⁿCᵣ in expansion: label_tile",
+   "Sum of two numbers above: label_tile"
+  ],
+  "lint": {
+   "fact_ascii_minus": 1,
+   "fact_label_tile": 24,
+   "anchor_worked_calc": 1,
+   "anchor_underscore": 1,
+   "fact_tex_residue": 1,
+   "fact_underscore": 1,
+   "fact_abbrev": 1
+  },
+  "reject": {
+   "quote_not_verbatim": 19,
+   "under_2_after_gates": 9,
+   "under_2_after_lint": 5,
+   "anchor_glyph": 5,
+   "no_source_card": 2,
+   "anchor_fit": 1,
+   "number_not_in_source": 1,
+   "verifier_correct": 9,
+   "verifier_teaches": 12,
+   "under_2_after_verify": 11,
+   "verifier_entailed": 5,
+   "verifier_this_anchor": 18,
+   "ambiguous_across_anchors": 1,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "card": 1,
+   "writer": 6
+  },
+  "card_review": [
+   {
+    "card": "wc-math11-bt-v3-051",
+    "fact": "(n/2)+1 for '+', (n/2) for '-'",
+    "quote": "Even n: (n/2)+1 for '+', (n/2) for '-'",
+    "why": "Missing condition 'Even n' makes it false in general",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-051",
+    "fact": "(n+1)/2 for both",
+    "quote": "Odd n: (n+1)/2 for both",
+    "why": "Missing condition 'Odd n' makes it false in general",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-075",
+    "fact": "Thus, aⁿ = k(a",
+    "quote": "Thus, aⁿ = k(a – b) + bⁿ, where k is an integer representing the sum of all terms containing (a – b)",
+    "why": "Cut off and incomplete text",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-075",
+    "fact": "Rearranging gives aⁿ",
+    "quote": "Rearranging gives aⁿ – bⁿ = k(a – b), proving divisibility",
+    "why": "Cut off and incomplete text",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-075",
+    "fact": "Bⁿ = k(a",
+    "quote": "Rearranging gives aⁿ – bⁿ = k(a – b), proving divisibility",
+    "why": "Cut off and incomplete text",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-014",
+    "fact": "1st term equals last term",
+    "quote": "the coefficient of the first term is equal to the last",
+    "why": "The coefficients are equal, not the terms themselves",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-044",
+    "fact": "Tr(end) of (a+b)ⁿ = Tr(start)",
+    "quote": "expand (b + a)ⁿ and find the r-th term from the beginning.",
+    "why": "Missing 'of (b+a)ⁿ' makes the statement incorrect",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-059",
+    "fact": "Max at r = n±1/2",
+    "quote": "Specifically, nCᵣ reaches its maximum when r = (n-1)/2 and r = (n+1)/2.",
+    "why": "Missing parentheses; n±1/2 means n±0.5, which is mathematically incorrect.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-bt-v3-079",
+    "fact": "(a + b)⁰ = 1",
+    "quote": "When the index is 0, the result is 1, provided a + b is not zero.",
+    "why": "Fails if a+b = 0 (0^0 is undefined).",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 12,
+   "canon": 0
+  },
+  "facts_checked": 132,
+  "escalated": 132,
+  "escalate_why": {
+   "all_pro": 132
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 100,
+  "struct_sets": 2,
+  "writer_cards": 74,
+  "writer_skips": [
+   {
+    "card": "wc-math11-bt-v3-001",
+    "why": "No recognisable formula or specific anchor"
+   },
+   {
+    "card": "wc-math11-bt-v3-028",
+    "why": "No recognisable anchor or facts"
+   },
+   {
+    "card": "wc-math11-bt-v3-030",
+    "why": "Fewer than 2 grounded facts"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math11-bt-v3-051",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-051",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-051",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-051",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-075",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-075",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-075",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-002",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-002",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-011",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-011",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-013",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-014",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-014",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-015",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-015",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-017",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-018",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-018",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-019",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-019",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-020",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-020",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-020",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-021",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-022",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-024",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-024",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-024",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-036",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-036",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-036",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-038",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-038",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-041",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-041",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-041",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-043",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-043",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-044",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-048",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-048",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-048",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-054",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-056",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-056",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-056",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-057",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-057",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-058",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-059",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-059",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-061",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-061",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-062",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-064",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-069",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-069",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-069",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-070",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-070",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-070",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-071",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-071",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-074",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-074",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-077",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-079",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-079",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-083",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-083",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-084",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-084",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-084",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-086",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-086",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-086",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-bt-v3-086",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 1,
+  "circle_misfit": 9,
+  "live_cards": 84,
+  "pilot_cards": 0,
+  "eligible": 76,
+  "skipped": 8,
+  "skip_reasons": {
+   "long_derivation": 4,
+   "worked_example": 2,
+   "history_trivia": 2
+  },
+  "drafted_sets": 51,
+  "traps_proposed": 8,
+  "reanchor": [
+   {
+    "from_anchor": "ⁿC₀ = 1",
+    "fact": "First term always aⁿ",
+    "quote": "The first term of a binomial expansion is always aⁿ",
+    "source_card_id": "wc-math11-bt-v3-019",
+    "level": 10,
+    "better": "(a+b)ⁿ expansion"
+   },
+   {
+    "from_anchor": "ⁿCₙ = 1",
+    "fact": "Last term in (a+b)ⁿ is bⁿ",
+    "quote": "The last term in the expansion of (a+b)ⁿ is bⁿ",
+    "source_card_id": "wc-math11-bt-v3-020",
+    "level": 10,
+    "better": "(a+b)ⁿ expansion"
+   },
+   {
+    "from_anchor": "r = Position − 1",
+    "fact": "Total terms: n + 1",
+    "quote": "an expansion with index n actually contains (n + 1) terms.",
+    "source_card_id": "wc-math11-bt-v3-036",
+    "level": 25,
+    "better": "(a+b)ⁿ expansion"
+   },
+   {
+    "from_anchor": "Middle Term (Even n)",
+    "fact": "Coeff: ⁿCn/₂ is largest",
+    "quote": "The coefficient ⁿCₙ/₂ is the largest coefficient in the entire expansion for that n.",
+    "source_card_id": "wc-math11-bt-v3-041",
+    "level": 35,
+    "better": "Max ⁿCᵣ (n is even)"
+   },
+   {
+    "from_anchor": "ⁿCᵣ Symmetry",
+    "fact": "ⁿCᵣ = ⁿCₙ₋ᵣ",
+    "quote": "This symmetry arises because ⁿCᵣ = ⁿCₙ₋ᵣ.",
+    "source_card_id": "wc-math11-bt-v3-043",
+    "level": 10,
+    "better": "ⁿCᵣ = ⁿCₙ₋ᵣ"
+   },
+   {
+    "from_anchor": "(1+x)ⁿ ≈ 1 + nx",
+    "fact": "(1.01)ⁿ > 1 + 0.01n",
+    "quote": "The Binomial Theorem allows us to write (1 + x)ⁿ = 1 + nx + [n(n-1)x²]/2! + ...",
+    "source_card_id": "wc-math11-bt-v3-054",
+    "level": 40,
+    "better": "(1 + x)ⁿ > 1 + nx"
+   },
+   {
+    "from_anchor": "Cᵣ notation",
+    "fact": "Sum of Cᵣ = 2ⁿ",
+    "quote": "Using this, the sum of coefficients is expressed as C₀ + C₁ + ... + Cₙ = 2ⁿ.",
+    "source_card_id": "wc-math11-bt-v3-056",
+    "level": 25,
+    "better": "ΣⁿCᵣ = 2ⁿ"
+   },
+   {
+    "from_anchor": "Cᵣ notation",
+    "fact": "C₀ + C₂ + ... = 2ⁿ⁻¹",
+    "quote": "Sum of odd-indexed Cᵣ = Sum of even-indexed Cᵣ = 2ⁿ⁻¹.",
+    "source_card_id": "wc-math11-bt-v3-056",
+    "level": 35,
+    "better": "ΣⁿCᵣ = 2ⁿ"
+   },
+   {
+    "from_anchor": "Max ⁿCᵣ (n is even)",
+    "fact": "Symmetry: ⁿCᵣ = ⁿC(n−r)",
+    "quote": "binomial coefficients nCr increase until the middle and then decrease due to the symmetry nCr = nC(n-r).",
+    "source_card_id": "wc-math11-bt-v3-058",
+    "level": 20,
+    "better": "ⁿCᵣ = ⁿCₙ₋ᵣ"
+   },
+   {
+    "from_anchor": "(a + b)ⁿ = aⁿ + k · b",
+    "fact": "Expansion has n + 1 terms",
+    "quote": "The binomial theorem expands (a + b)ⁿ into (n + 1) terms.",
+    "source_card_id": "wc-math11-bt-v3-062",
+    "level": 15,
+    "better": "(a + b)ⁿ"
+   },
+   {
+    "from_anchor": "Positive integral index n",
+    "fact": "Sum of exponents = n",
+    "quote": "In every term, the sum of the exponents of 'a' and 'b' must exactly equal the index 'n'.",
+    "source_card_id": "wc-math11-bt-v3-064",
+    "level": 15,
+    "better": "(a + b)ⁿ"
+   },
+   {
+    "from_anchor": "ⁿCᵣ = n! / [r!(n−r)!]",
+    "fact": "ⁿC₀ = 1 and ⁿCₙ = 1",
+    "quote": "Remember nC0 = 1 and nCn = 1.",
+    "source_card_id": "wc-math11-bt-v3-069",
+    "level": 10,
+    "better": "ⁿC₀ = 1"
+   },
+   {
+    "from_anchor": "ⁿCᵣ = n! / [r!(n−r)!]",
+    "fact": "ⁿCᵣ = ⁿCₙ₋ᵣ: Symmetry",
+    "quote": "choosing r objects is the same as leaving n-r objects behind.",
+    "source_card_id": "wc-math11-bt-v3-069",
+    "level": 35,
+    "better": "ⁿCᵣ Symmetry"
+   },
+   {
+    "from_anchor": "ⁿCᵣ = n! / [r!(n−r)!]",
+    "fact": "3rd term needs r = 2",
+    "quote": "Since r starts at 0, the 3rd term actually uses r=2.",
+    "source_card_id": "wc-math11-bt-v3-069",
+    "level": 40,
+    "better": "r = Position − 1"
+   },
+   {
+    "from_anchor": "(a + b)ⁿ",
+    "fact": "Split 98 as (100 − 2)",
+    "quote": "For numerical computations like (98)⁵, we split 98 into (100 - 2).",
+    "source_card_id": "wc-math11-bt-v3-074",
+    "level": 35,
+    "better": "Base split: (10k ± a)ⁿ"
+   },
+   {
+    "from_anchor": "(a + b)⁰ and (a + b)¹",
+    "fact": "n + 1 total terms",
+    "quote": "the number of terms in these simple cases is exactly index + 1.",
+    "source_card_id": "wc-math11-bt-v3-079",
+    "level": 10,
+    "better": "(a + b)ⁿ"
+   },
+   {
+    "from_anchor": "⁷C₃ = 35",
+    "fact": "Sum of row n is 2ⁿ",
+    "quote": "Sum of coefficients in row n is 2ⁿ.",
+    "source_card_id": "wc-math11-bt-v3-083",
+    "level": 25,
+    "better": "ΣⁿCᵣ = 2ⁿ"
+   },
+   {
+    "from_anchor": "(a + b)¹",
+    "fact": "(a + b)¹ = a + b",
+    "quote": "When we consider the simplest non-zero integer power, n = 1, the expression (a + b)¹ is simply the sum of the two terms a and b.",
+    "source_card_id": "wc-math11-bt-v3-084",
+    "level": 5,
+    "better": "(a + b)¹ = a + b"
+   }
+  ],
+  "qa": 0,
+  "accepted_sets": 39,
+  "spent": 0.527,
+  "ai_calls": 11,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math11-bt-v3-002",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Binomial Theorem",
+    "level": 20,
+    "why": "Provides a systematic shortcut to expand (a + b)ⁿ for any positive integer n without manual multiplication."
+   },
+   "level": 20,
+   "level_reason": "Foundation of algebraic expansions in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-002.f1",
+     "text": "Total terms = n + 1",
+     "peek": "The expansion consists of n + 1 terms.",
+     "level": 15,
+     "level_reason": "Fundamental counting property for binomial expansions.",
+     "type": "consequence",
+     "source_quote": "The expansion consists of n + 1 terms where the coefficients follow the pattern",
+     "source_card_id": "wc-math11-bt-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the number of terms"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-002.f2",
+     "text": "General term: ⁿCᵣ a^(n−r) b^r",
+     "peek": "The general term is given by ⁿCᵣ a^(n-r) b^r.",
+     "level": 25,
+     "level_reason": "Core algebraic structure of the theorem.",
+     "type": "symbol",
+     "source_quote": "The general term is given by nCr a^(n-r) b^r.",
+     "source_card_id": "wc-math11-bt-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly provides the general term formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-002.f3",
+     "text": "Sum of powers = n",
+     "peek": "The sum of powers of a and b in every term always equals the total index n.",
+     "level": 20,
+     "level_reason": "Essential dimensional check for every term.",
+     "type": "condition",
+     "source_quote": "The sum of powers of a and b in every term always equals the total index n.",
+     "source_card_id": "wc-math11-bt-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the property of exponents in each term"
+     }
+    }
+   ],
+   "lookalike_key": "binomial-exp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-002"
+   ],
+   "source_quotes": [
+    "The expansion consists of n + 1 terms where the coefficients follow the pattern",
+    "The general term is given by nCr a^(n-r) b^r.",
+    "The sum of powers of a and b in every term always equals the total index n."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Provides a systematic shortcut to expand (a + b)ⁿ for any positive integer n without manual multiplication."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-003",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "(a + b)⁰ = 1",
+    "level": 15,
+    "why": "Defines the base case of binomial expansions and Pascal's Triangle."
+   },
+   "level": 15,
+   "level_reason": "Basic exponential identity applied to binomials.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-003.f1",
+     "text": "Requires a + b ≠ 0",
+     "peek": "The base (a + b) must not be zero, as 0⁰ is an indeterminate form.",
+     "level": 45,
+     "level_reason": "Subtle restriction involving indeterminate forms.",
+     "type": "condition",
+     "source_quote": "It is important to note that the base (a + b) must not be zero",
+     "source_card_id": "wc-math11-bt-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the necessary condition for the identity"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-bt-v3-037",
+      "correction": "0⁰ is an indeterminate form in mathematics."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-003.f2",
+     "text": "Pascal Row 0: 1",
+     "peek": "This corresponds to the very top of Pascal's Triangle (Row 0), which contains only the number 1.",
+     "level": 10,
+     "level_reason": "Identity element of the expansion hierarchy.",
+     "type": "value",
+     "source_quote": "This corresponds to the very top of Pascal's Triangle (Row 0), which contains only the number 1.",
+     "source_card_id": "wc-math11-bt-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly links the identity to Pascal's Triangle"
+     }
+    }
+   ],
+   "lookalike_key": "binomial-exp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-003"
+   ],
+   "source_quotes": [
+    "It is important to note that the base (a + b) must not be zero",
+    "This corresponds to the very top of Pascal's Triangle (Row 0), which contains only the number 1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the base case of binomial expansions and Pascal's Triangle."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-005",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(a + b)²",
+    "level": 5,
+    "why": "Standard quadratic expansion for simplifying expressions and completing the square."
+   },
+   "level": 5,
+   "level_reason": "Standard identity learned early in algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-005.f1",
+     "text": "Coeffi­cients: 1, 2, 1",
+     "peek": "The coefficients are derived from Row 2 of Pascal's Triangle: 1, 2, 1.",
+     "level": 5,
+     "level_reason": "Basic algebraic identity coefficient pattern.",
+     "type": "value",
+     "source_quote": "The coefficients are derived from Row 2 of Pascal's Triangle: 1, 2, 1.",
+     "source_card_id": "wc-math11-bt-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly lists the coefficients"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-005.f2",
+     "text": "Total terms = 3",
+     "peek": "The index n is 2, leading to 2 + 1 = 3 terms.",
+     "level": 10,
+     "level_reason": "Direct application of the n+1 terms rule.",
+     "type": "consequence",
+     "source_quote": "Here, the index n is 2, leading to 2 + 1 = 3 terms.",
+     "source_card_id": "wc-math11-bt-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the number of terms"
+     }
+    }
+   ],
+   "lookalike_key": "binomial-exp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-005"
+   ],
+   "source_quotes": [
+    "The coefficients are derived from Row 2 of Pascal's Triangle: 1, 2, 1.",
+    "Here, the index n is 2, leading to 2 + 1 = 3 terms."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard quadratic expansion for simplifying expressions and completing the square."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-006",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(a + b)³",
+    "level": 15,
+    "why": "Cubic expansion identity used for volumes and solving equations."
+   },
+   "level": 15,
+   "level_reason": "Standard Class 11 algebraic identity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-006.f1",
+     "text": "Total terms = 4",
+     "peek": "With an index of 3, the total number of terms is 4.",
+     "level": 15,
+     "level_reason": "Direct application of the n+1 terms rule for cubics.",
+     "type": "consequence",
+     "source_quote": "With an index of 3, the total number of terms is 4.",
+     "source_card_id": "wc-math11-bt-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the number of terms"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-006.f2",
+     "text": "Index sum in each term = 3",
+     "peek": "The sum of indices in every term (3+0, 2+1, 1+2, 0+3) is always 3.",
+     "level": 20,
+     "level_reason": "Verifies expansion correctness via exponent totals.",
+     "type": "condition",
+     "source_quote": "The sum of indices in every term (3+0, 2+1, 1+2, 0+3) is always 3.",
+     "source_card_id": "wc-math11-bt-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the sum of indices property"
+     }
+    }
+   ],
+   "lookalike_key": "binomial-exp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-006"
+   ],
+   "source_quotes": [
+    "With an index of 3, the total number of terms is 4.",
+    "The sum of indices in every term (3+0, 2+1, 1+2, 0+3) is always 3."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Cubic expansion identity used for volumes and solving equations."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-011",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Pascal's Triangle",
+    "level": 20,
+    "why": "Geometric array for finding binomial coefficients without explicit combinations."
+   },
+   "level": 20,
+   "level_reason": "Visual tool for coefficients in early chapters.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-011.f1",
+     "text": "Row n has n + 1 terms",
+     "peek": "The n-th row gives the numerical factors for each term in the expansion.",
+     "level": 20,
+     "level_reason": "Links triangle geometry to algebraic term count.",
+     "type": "consequence",
+     "source_quote": "The n-th row gives the numerical factors for each term in the expansion.",
+     "source_card_id": "wc-math11-bt-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the number of terms in a row"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-011.f2",
+     "text": "Ancient name: Meru Prastara",
+     "peek": "Pascal's Triangle, known in ancient India as Meru Prastara.",
+     "level": 5,
+     "level_reason": "Historical context often mentioned in textbooks.",
+     "type": "other",
+     "source_quote": "Pascal's Triangle, known in ancient India as Meru Prastara, provides a visual method",
+     "source_card_id": "wc-math11-bt-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides valid historical context"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-011"
+   ],
+   "source_quotes": [
+    "The n-th row gives the numerical factors for each term in the expansion.",
+    "Pascal's Triangle, known in ancient India as Meru Prastara, provides a visual method"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Geometric array for finding binomial coefficients without explicit combinations."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-013",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ",
+    "level": 15,
+    "why": "This recursive property allows the construction of Pascal's Triangle by adding adjacent coefficients."
+   },
+   "level": 15,
+   "level_reason": "Core recursive identity of combinations used in Pascal's triangle",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-013.f1",
+     "text": "n+1 row: sum adjacent row n",
+     "peek": "To find a coefficient in row n+1, you look at row n and add the adjacent entries",
+     "level": 15,
+     "level_reason": "Fundamental recursive property of binomial coefficients",
+     "type": "consequence",
+     "source_quote": "To find a coefficient in row n+1, you look at row n and add the adjacent entries",
+     "source_card_id": "wc-math11-bt-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly explains the addition rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-013.f2",
+     "text": "Example: 1 + 2 = 3 in row 3",
+     "peek": "To find the second entry in row 3, you add the first and second entries of row 2 (1 + 2 = 3)",
+     "level": 12,
+     "level_reason": "Simple numeric verification of the identity",
+     "type": "example",
+     "source_quote": "To find the second entry in row 3, you add the first and second entries of row 2 (1 + 2 = 3)",
+     "source_card_id": "wc-math11-bt-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a clear, correct example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-013"
+   ],
+   "source_quotes": [
+    "To find a coefficient in row n+1, you look at row n and add the adjacent entries",
+    "To find the second entry in row 3, you add the first and second entries of row 2 (1 + 2 = 3)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "This recursive property allows the construction of Pascal's Triangle by adding adjacent coefficients."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-014",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ⁿCᵣ = ⁿCₙ₋ᵣ",
+    "level": 12,
+    "why": "Explains the vertical symmetry of Pascal's Triangle and simplifies coefficient calculations."
+   },
+   "level": 12,
+   "level_reason": "Symmetry is a foundational shortcut for calculating coefficients",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-014.f1",
+     "text": "Valid: positive integers n",
+     "peek": "It holds for all positive integral indices n",
+     "level": 20,
+     "level_reason": "Specifies domain for standard binomial coefficients",
+     "type": "condition",
+     "source_quote": "It holds for all positive integral indices n",
+     "source_card_id": "wc-math11-bt-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the domain of validity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-014.f2",
+     "text": "Example: ⁴C₁ = ⁴C₃ = 4",
+     "peek": "The 2nd coefficient (⁴C₁) is 4, which equals the 4th coefficient (⁴C₃)",
+     "level": 15,
+     "level_reason": "Concrete example for n=4",
+     "type": "example",
+     "source_quote": "The 2nd coefficient (⁴C₁) is 4, which equals the 4th coefficient (⁴C₃)",
+     "source_card_id": "wc-math11-bt-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a correct illustrative example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-014"
+   ],
+   "source_quotes": [
+    "It holds for all positive integral indices n",
+    "The 2nd coefficient (⁴C₁) is 4, which equals the 4th coefficient (⁴C₃)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains the vertical symmetry of Pascal's Triangle and simplifies coefficient calculations."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-015",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "(a+b)⁵ coefficients",
+    "level": 20,
+    "why": "Standard coefficients for n=5 used frequently in school and entrance exams."
+   },
+   "level": 20,
+   "level_reason": "Standard expansion row used in binomial applications",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-015.f1",
+     "text": "Values: 1, 5, 10, 10, 5, 1",
+     "peek": "The coefficients for the expansion of (a+b)⁵ are 1, 5, 10, 10, 5, 1",
+     "level": 15,
+     "level_reason": "Specific values for a common binomial power",
+     "type": "value",
+     "source_quote": "The coefficients for the expansion of (a+b)⁵ are 1, 5, 10, 10, 5, 1",
+     "source_card_id": "wc-math11-bt-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly lists the coefficients for n=5"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-015.f2",
+     "text": "Expansion has 6 terms",
+     "peek": "When n = 5, we have 6 terms",
+     "level": 10,
+     "level_reason": "Understanding the n+1 terms rule",
+     "type": "consequence",
+     "source_quote": "When n = 5, we have 6 terms",
+     "source_card_id": "wc-math11-bt-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the number of terms"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-015.f3",
+     "text": "Sum of coefficients = 2⁵",
+     "peek": "The sum of coefficients in any row 'n' of Pascal's triangle is always 2ⁿ. For n=5, sum = 32",
+     "level": 25,
+     "level_reason": "Useful identity for coefficient sums",
+     "type": "value",
+     "source_quote": "The sum of coefficients in any row 'n' of Pascal's triangle is always 2ⁿ",
+     "source_card_id": "wc-math11-bt-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the sum of coefficients property"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-015"
+   ],
+   "source_quotes": [
+    "The coefficients for the expansion of (a+b)⁵ are 1, 5, 10, 10, 5, 1",
+    "When n = 5, we have 6 terms",
+    "The sum of coefficients in any row 'n' of Pascal's triangle is always 2ⁿ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard coefficients for n=5 used frequently in school and entrance exams."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-016",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(a+b)ⁿ expansion",
+    "level": 25,
+    "why": "General method for expanding binomials with non-unity constants."
+   },
+   "level": 25,
+   "level_reason": "General procedure for expanding arbitrary binomials",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-016.f1",
+     "text": "Total exponent sum is n",
+     "peek": "The total sum of exponents in every term must remain exactly 5",
+     "level": 20,
+     "level_reason": "Verification rule for expansion terms",
+     "type": "condition",
+     "source_quote": "The total sum of exponents in every term must remain exactly 5",
+     "source_card_id": "wc-math11-bt-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the exponent sum property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-016.f2",
+     "text": "a power ↓, b power ↑",
+     "peek": "the power of (2x) decreases from 5 to 0, while the power of (3y) increases from 0 to 5",
+     "level": 15,
+     "level_reason": "The pattern of term powers in binomial expansion",
+     "type": "other",
+     "source_quote": "the power of (2x) decreases from 5 to 0, while the power of (3y) increases from 0 to 5",
+     "source_card_id": "wc-math11-bt-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly describes the progression of powers"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-016"
+   ],
+   "source_quotes": [
+    "The total sum of exponents in every term must remain exactly 5",
+    "the power of (2x) decreases from 5 to 0, while the power of (3y) increases from 0 to 5"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "General method for expanding binomials with non-unity constants."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-017",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Pascal's Triangle",
+    "level": 15,
+    "why": "Visual tool for small binomial expansions and understanding recursion."
+   },
+   "level": 15,
+   "level_reason": "Introduces the visual array and its limitations",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-017.f1",
+     "text": "Row n has n+1 entries",
+     "peek": "For large indices, the number of entries grows linearly (row n has n+1 entries)",
+     "level": 10,
+     "level_reason": "Basic structural property of the triangle",
+     "type": "condition",
+     "source_quote": "For large indices, the number of entries grows linearly (row n has n+1 entries)",
+     "source_card_id": "wc-math11-bt-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the number of entries per row"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-017.f2",
+     "text": "Top '1' is 0-th row",
+     "peek": "remember the top '1' is the 0-th row",
+     "level": 20,
+     "level_reason": "Critical indexing convention",
+     "type": "condition",
+     "source_quote": "remember the top '1' is the 0-th row",
+     "source_card_id": "wc-math11-bt-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the starting index of the triangle"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-017"
+   ],
+   "source_quotes": [
+    "For large indices, the number of entries grows linearly (row n has n+1 entries)",
+    "remember the top '1' is the 0-th row"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Visual tool for small binomial expansions and understanding recursion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-018",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ⁿCᵣ formula",
+    "level": 20,
+    "why": "Computes specific binomial coefficients without needing the whole triangle."
+   },
+   "level": 20,
+   "level_reason": "Fundamental calculation tool for binomial theorem",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-018.f1",
+     "text": "ⁿCᵣ = n! / [r!(n−r)!]",
+     "peek": "This formula is defined as n! divided by the product of r! and (n-r)!",
+     "level": 15,
+     "level_reason": "Basic combination formula definition",
+     "type": "symbol",
+     "source_quote": "This formula is defined as n! divided by the product of r! and (n-r)!",
+     "source_card_id": "wc-math11-bt-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly provides the combination formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-018.f2",
+     "text": "Example: ⁵C₂ = 10",
+     "peek": "For ⁵C₂, it is (5 × 4) / (2 × 1) = 10",
+     "level": 20,
+     "level_reason": "Arithmetic application of the formula",
+     "type": "example",
+     "source_quote": "For ⁵C₂, it is (5 × 4) / (2 × 1) = 10",
+     "source_card_id": "wc-math11-bt-v3-018",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a correct illustrative example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-018"
+   ],
+   "source_quotes": [
+    "This formula is defined as n! divided by the product of r! and (n-r)!",
+    "For ⁵C₂, it is (5 × 4) / (2 × 1) = 10"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Computes specific binomial coefficients without needing the whole triangle."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-019",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ⁿC₀ = 1",
+    "level": 10,
+    "why": "Determines the coefficient of the first term in any binomial expansion."
+   },
+   "level": 10,
+   "level_reason": "Simplest coefficient property",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-019.f1",
+     "text": "0! is defined as 1",
+     "peek": "Since 0! is defined as 1, this simplifies to n! / n!, which equals 1",
+     "level": 15,
+     "level_reason": "Key factorial convention",
+     "type": "condition",
+     "source_quote": "Since 0! is defined as 1, this simplifies to n! / n!, which equals 1",
+     "source_card_id": "wc-math11-bt-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a mathematical step essential for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-019.f2",
+     "text": "One way: choose only 'a'",
+     "peek": "this represents the single unique way to choose the term 'a' from every one of the 'n' factors",
+     "level": 30,
+     "level_reason": "Combinatorial interpretation of the result",
+     "type": "other",
+     "source_quote": "this represents the single unique way to choose the term 'a' from every one of the 'n' factors",
+     "source_card_id": "wc-math11-bt-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides combinatorial intuition for the formula"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-019"
+   ],
+   "source_quotes": [
+    "Since 0! is defined as 1, this simplifies to n! / n!, which equals 1",
+    "this represents the single unique way to choose the term 'a' from every one of the 'n' factors"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the coefficient of the first term in any binomial expansion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-020",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ⁿCₙ = 1",
+    "level": 10,
+    "why": "Determines the coefficient of the final term in any binomial expansion."
+   },
+   "level": 10,
+   "level_reason": "Boundary case of binomial coefficients",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-020.f1",
+     "text": "nC0 = nCn = 1",
+     "peek": "the first and last coefficients are equal (nC0 = nCn = 1)",
+     "level": 15,
+     "level_reason": "Symmetry at the boundaries",
+     "type": "consequence",
+     "source_quote": "the first and last coefficients are equal (nC0 = nCn = 1)",
+     "source_card_id": "wc-math11-bt-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the symmetry of the outer coefficients"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-020.f2",
+     "text": "Example: ⁴C₄ = 1",
+     "peek": "For n=4, ⁴C₄ = 4! / (4!0!) = 1. The expansion of (x+y)⁴ ends with 1y⁴",
+     "level": 12,
+     "level_reason": "Specific numeric case",
+     "type": "example",
+     "source_quote": "For n=4, ⁴C₄ = 4! / (4!0!) = 1. The expansion of (x+y)⁴ ends with 1y⁴",
+     "source_card_id": "wc-math11-bt-v3-020",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a correct illustrative example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-020"
+   ],
+   "source_quotes": [
+    "the first and last coefficients are equal (nC0 = nCn = 1)",
+    "For n=4, ⁴C₄ = 4! / (4!0!) = 1. The expansion of (x+y)⁴ ends with 1y⁴"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the coefficient of the final term in any binomial expansion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-021",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Pascal's via Combi­nations",
+    "level": 25,
+    "why": "Bridges the visual triangle with formal algebraic combination notation."
+   },
+   "level": 25,
+   "level_reason": "Connects visual patterns with rigorous mathematics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-021.f1",
+     "text": "Top vertex is ⁰C₀",
+     "peek": "The top vertex is ⁰C₀",
+     "level": 15,
+     "level_reason": "Starting point for notation-based triangle",
+     "type": "site",
+     "source_quote": "The top vertex is ⁰C₀",
+     "source_card_id": "wc-math11-bt-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the apex in combination notation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-021.f2",
+     "text": "First element always nC0",
+     "peek": "the first element of every row is always nC0 (r=0)",
+     "level": 25,
+     "level_reason": "Clarifies indexing in combination arrays",
+     "type": "condition",
+     "source_quote": "the first element of every row is always nC0 (r=0)",
+     "source_card_id": "wc-math11-bt-v3-021",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the starting element of each row"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-021"
+   ],
+   "source_quotes": [
+    "The top vertex is ⁰C₀",
+    "the first element of every row is always nC0 (r=0)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Bridges the visual triangle with formal algebraic combination notation."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-022",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "(a+b)⁷ coefficients",
+    "level": 20,
+    "why": "Illustrates symmetry and term counting for higher odd-indexed powers."
+   },
+   "level": 20,
+   "level_reason": "Intermediate example of binomial properties",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-022.f1",
+     "text": "8 terms in expansion",
+     "peek": "the Binomial Theorem states there will be 7 + 1 = 8 terms",
+     "level": 10,
+     "level_reason": "Number of terms for n=7",
+     "type": "consequence",
+     "source_quote": "the Binomial Theorem states there will be 7 + 1 = 8 terms",
+     "source_card_id": "wc-math11-bt-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the number of terms"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-022.f2",
+     "text": "Central peak: 35, 35",
+     "peek": "the central coefficients 35 and 35 are the peak",
+     "level": 25,
+     "level_reason": "Identifies the highest coefficients in the row",
+     "type": "value",
+     "source_quote": "the central coefficients 35 and 35 are the peak",
+     "source_card_id": "wc-math11-bt-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly identifies the maximum central coefficients"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-022.f3",
+     "text": "⁷C₂ = 21",
+     "peek": "Calculate ⁷C₂: (7 × 6) / (2 × 1) = 21",
+     "level": 20,
+     "level_reason": "Calculated value for a specific term",
+     "type": "value",
+     "source_quote": "Calculate ⁷C₂: (7 × 6) / (2 × 1) = 21",
+     "source_card_id": "wc-math11-bt-v3-022",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a correct illustrative example"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-022"
+   ],
+   "source_quotes": [
+    "the Binomial Theorem states there will be 7 + 1 = 8 terms",
+    "the central coefficients 35 and 35 are the peak",
+    "Calculate ⁷C₂: (7 × 6) / (2 × 1) = 21"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Illustrates symmetry and term counting for higher odd-indexed powers."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-024",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Summation Index Bounds",
+    "level": 30,
+    "why": "Ensures no terms are missed when using sigma notation for expansions."
+   },
+   "level": 30,
+   "level_reason": "Nuances of sigma notation boundaries",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-024.f1",
+     "text": "k = 0 gives aⁿ",
+     "peek": "the lower limit k=0 is crucial because it corresponds to the term... aⁿ",
+     "level": 25,
+     "level_reason": "Identifies the significance of the lower bound",
+     "type": "consequence",
+     "source_quote": "the lower limit k=0 is crucial because it corresponds to the term where the second variable 'b' has a power of zero",
+     "source_card_id": "wc-math11-bt-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly maps the lower bound to the first term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-024.f2",
+     "text": "k = n gives bⁿ",
+     "peek": "The process stops at the upper limit k=n, which gives the term... bⁿ",
+     "level": 25,
+     "level_reason": "Identifies the significance of the upper bound",
+     "type": "consequence",
+     "source_quote": "The process stops at the upper limit k=n, which gives the term nCn a⁰ bⁿ, simplifying to bⁿ",
+     "source_card_id": "wc-math11-bt-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly maps the upper bound to the last term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-024.f3",
+     "text": "n + 1 distinct k values",
+     "peek": "There are (n + 1) distinct values for k (0, 1, 2, ..., n)",
+     "level": 20,
+     "level_reason": "Confirms term count matches index range",
+     "type": "value",
+     "source_quote": "There are (n + 1) distinct values for k (0, 1, 2, ..., n)",
+     "source_card_id": "wc-math11-bt-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the total number of terms generated"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-024"
+   ],
+   "source_quotes": [
+    "the lower limit k=0 is crucial because it corresponds to the term where the second variable 'b' has a power of zero",
+    "The process stops at the upper limit k=n, which gives the term nCn a⁰ bⁿ, simplifying to bⁿ",
+    "There are (n + 1) distinct values for k (0, 1, 2, ..., n)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures no terms are missed when using sigma notation for expansions."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-027",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(a + b)¹ = a + b",
+    "level": 30,
+    "why": "The starting step of the induction proof verifies the formula for the simplest power, n = 1."
+   },
+   "level": 30,
+   "level_reason": "Part of formal mathematical induction proof required for class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-027.f1",
+     "text": "n = 1: coefficients are 1",
+     "peek": "Calculating the coefficients for n = 1 gives 1C0 = 1 and 1C1 = 1",
+     "level": 10,
+     "level_reason": "Verification of simplest case coefficients.",
+     "type": "value",
+     "source_quote": "Calculating the coefficients, 1C0 = 1 and 1C1 = 1.",
+     "source_card_id": "wc-math11-bt-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the coefficients for the basis case"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-027.f2",
+     "text": "n = 1 gives 2 terms",
+     "peek": "For n=1, there are 1+1=2 terms in the expansion",
+     "level": 15,
+     "level_reason": "Basic property of the number of terms (n+1).",
+     "type": "consequence",
+     "source_quote": "For n=1, there are 1+1=2 terms, and both coefficients are 1.",
+     "source_card_id": "wc-math11-bt-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the number of terms at the induction start"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-027"
+   ],
+   "source_quotes": [
+    "Calculating the coefficients, 1C0 = 1 and 1C1 = 1.",
+    "For n=1, there are 1+1=2 terms, and both coefficients are 1."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The starting step of the induction proof verifies the formula for the simplest power, n = 1."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-032",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ⁿC₀ = 1",
+    "level": 15,
+    "why": "The leading coefficient is always 1, allowing the induction to substitute kC0 with (k+1)C0."
+   },
+   "level": 15,
+   "level_reason": "Simplest boundary cases in combinations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-032.f1",
+     "text": "ⁿC₀ = 1 for any n",
+     "peek": "The leading coefficient is always 1, regardless of the index n",
+     "level": 10,
+     "level_reason": "Fundamental boundary value in binomials.",
+     "type": "value",
+     "source_quote": "it is always 1 regardless of the index.",
+     "source_card_id": "wc-math11-bt-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Emphasizes it holds for any index n"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-032.f2",
+     "text": "Coefficient of aⁿ is 1",
+     "peek": "Every binomial expansion starts with a^n with a coefficient of 1",
+     "level": 15,
+     "level_reason": "Mapping the coefficient value to the term structure.",
+     "type": "consequence",
+     "source_quote": "Every binomial expansion starts with a^n.",
+     "source_card_id": "wc-math11-bt-v3-032",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links the abstract combination to the algebraic coefficient"
+     }
+    }
+   ],
+   "lookalike_key": "boundary-coeffs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-032"
+   ],
+   "source_quotes": [
+    "it is always 1 regardless of the index.",
+    "Every binomial expansion starts with a^n."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The leading coefficient is always 1, allowing the induction to substitute kC0 with (k+1)C0."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-033",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ⁿCₙ = 1",
+    "level": 15,
+    "why": "The trailing coefficient remains 1, matching the (k+1) row's final combination value."
+   },
+   "level": 15,
+   "level_reason": "Symmetric boundary case for combinations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-033.f1",
+     "text": "Last term coefficient is 1",
+     "peek": "The last term of any binomial expansion always has a coefficient of 1",
+     "level": 10,
+     "level_reason": "Fundamental boundary value for symmetry.",
+     "type": "value",
+     "source_quote": "The last term of any binomial expansion always has a coefficient of 1.",
+     "source_card_id": "wc-math11-bt-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the position in the expansion"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-033.f2",
+     "text": "Coefficient of bⁿ is 1",
+     "peek": "The final term of the (a + b)^n expansion is b^n with coefficient 1",
+     "level": 15,
+     "level_reason": "Mapping boundary value to specific expansion terms.",
+     "type": "consequence",
+     "source_quote": "The final term of the (a + b)^(k+1) expansion is b^(k+1)",
+     "source_card_id": "wc-math11-bt-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects the combination value to the variable term"
+     }
+    }
+   ],
+   "lookalike_key": "boundary-coeffs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-033"
+   ],
+   "source_quotes": [
+    "The last term of any binomial expansion always has a coefficient of 1.",
+    "The final term of the (a + b)^(k+1) expansion is b^(k+1)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The trailing coefficient remains 1, matching the (k+1) row's final combination value."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-036",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "r = Position − 1",
+    "level": 30,
+    "why": "In the expansion (a + b)ⁿ, the index r of the binomial coefficient ⁿCᵣ is always one less than the term's ordinal position."
+   },
+   "level": 30,
+   "level_reason": "Critical counting rule to avoid common JEE calculation errors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-036.f1",
+     "text": "r starts at 0",
+     "peek": "The binomial index 'r' starts at 0 while term number starts at 1",
+     "level": 20,
+     "level_reason": "Explaining the source of the -1 offset.",
+     "type": "condition",
+     "source_quote": "Term number starts at 1, but the binomial index 'r' starts at 0.",
+     "source_card_id": "wc-math11-bt-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important starting condition for the index"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-036.f2",
+     "text": "r is the power of b",
+     "peek": "In T(r+1), r is the power of the second variable 'b'",
+     "level": 30,
+     "level_reason": "Identifies the specific exponent r represents.",
+     "type": "symbol",
+     "source_quote": "r is the power of the second variable 'b', not 'a'.",
+     "source_card_id": "wc-math11-bt-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies the meaning of r in the term formula"
+     }
+    }
+   ],
+   "lookalike_key": "general-term-index",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-036"
+   ],
+   "source_quotes": [
+    "Term number starts at 1, but the binomial index 'r' starts at 0.",
+    "r is the power of the second variable 'b', not 'a'."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In the expansion (a + b)ⁿ, the index r of the binomial coefficient ⁿCᵣ is always one less than the term's ordinal position."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-037",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(1 + x)ⁿ",
+    "level": 30,
+    "why": "(1 + x)ⁿ = ⁿC₀ + ⁿC₁x + ⁿC₂x² + .."
+   },
+   "level": 30,
+   "level_reason": "Standard form for power series in calculus and algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-037.f1",
+     "text": "Power of x equals r",
+     "peek": "The power of x in any term is exactly equal to the 'r' value of nCr",
+     "level": 20,
+     "level_reason": "Simplified relationship between index and variable power.",
+     "type": "consequence",
+     "source_quote": "the power of x in any term is exactly equal to the 'r' value",
+     "source_card_id": "wc-math11-bt-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the variable power aligns with the index"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-037.f2",
+     "text": "Starts with ⁿC₀ = 1",
+     "peek": "Expansion includes the first term ⁿC₀ (which is 1)",
+     "level": 25,
+     "level_reason": "Common error: missing the constant term in polynomial expansion.",
+     "type": "condition",
+     "source_quote": "Forgetting the first term ⁿC₀ (which is 1); students often start",
+     "source_card_id": "wc-math11-bt-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Warns of a common omission"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-037"
+   ],
+   "source_quotes": [
+    "the power of x in any term is exactly equal to the 'r' value",
+    "Forgetting the first term ⁿC₀ (which is 1); students often start"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "(1 + x)ⁿ = ⁿC₀ + ⁿC₁x + ⁿC₂x² + .."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-038",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ΣⁿCᵣ = 2ⁿ",
+    "level": 45,
+    "why": "To find the sum of all binomial coefficients in (a + b)ⁿ, substitute 1 for all variables."
+   },
+   "level": 45,
+   "level_reason": "Core property of binomial coefficients used in series problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-038.f1",
+     "text": "Set variables to 1",
+     "peek": "The sum of all coefficients is found by setting every variable to 1",
+     "level": 40,
+     "level_reason": "Operational technique for finding coefficient sums.",
+     "type": "condition",
+     "source_quote": "The sum of all coefficients in a polynomial expansion is found by setting every variable to 1.",
+     "source_card_id": "wc-math11-bt-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the method to calculate the sum"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-038.f2",
+     "text": "Sum of (ax + by)ⁿ is (a + b)ⁿ",
+     "peek": "Just sum the internal constants and raise to power n",
+     "level": 50,
+     "level_reason": "Generalized shortcut for multinomial coefficient sums.",
+     "type": "other",
+     "source_quote": "Sum of coefficients of (ax + by)ⁿ is (a + b)ⁿ.",
+     "source_card_id": "wc-math11-bt-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Generalizes the rule to scaled variables"
+     }
+    }
+   ],
+   "lookalike_key": "sum-coeffs",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-038"
+   ],
+   "source_quotes": [
+    "The sum of all coefficients in a polynomial expansion is found by setting every variable to 1.",
+    "Sum of coefficients of (ax + by)ⁿ is (a + b)ⁿ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "To find the sum of all binomial coefficients in (a + b)ⁿ, substitute 1 for all variables."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-041",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Middle Term (Even n)",
+    "level": 20,
+    "why": "Calculates the unique central term when the index n is an even integer."
+   },
+   "level": 20,
+   "level_reason": "Core calculation skill for CBSE Class 11/JEE binomial theorem.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-041.f1",
+     "text": "Position: (n/2) + 1",
+     "peek": "For even n, the middle term is at the position (n/2 + 1).",
+     "level": 15,
+     "level_reason": "Standard formula for even-indexed middle terms.",
+     "type": "consequence",
+     "source_quote": "For even n, the middle term is at the position (n/2 + 1).",
+     "source_card_id": "wc-math11-bt-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the exact position formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-041.f2",
+     "text": "Index r = n/2",
+     "peek": "For even n, index r for the middle term is simply half of n.",
+     "level": 20,
+     "level_reason": "Clarifies the difference between term position and index r.",
+     "type": "other",
+     "source_quote": "For even n, index r for the middle term is simply half of n.",
+     "source_card_id": "wc-math11-bt-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the r value directly"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-041.f3",
+     "text": "Powers of a and b are equal",
+     "peek": "In this term, the power of 'a' and 'b' are equal, both being n/2.",
+     "level": 40,
+     "level_reason": "Specific structural property of the even middle term.",
+     "type": "consequence",
+     "source_quote": "In this term, the power of 'a' and 'b' are equal, both being n/2.",
+     "source_card_id": "wc-math11-bt-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the balance of powers in this term"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-bt-v3-042",
+      "correction": "Powers of a and b are only equal when n is even; if n is odd, the powers differ by 1."
+     }
+    }
+   ],
+   "lookalike_key": "middle-terms",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-041"
+   ],
+   "source_quotes": [
+    "For even n, the middle term is at the position (n/2 + 1).",
+    "For even n, index r for the middle term is simply half of n.",
+    "In this term, the power of 'a' and 'b' are equal, both being n/2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the unique central term when the index n is an even integer."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-042",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Middle Terms (Odd n)",
+    "level": 20,
+    "why": "Identifies the two equal central terms when the index n is an odd integer."
+   },
+   "level": 20,
+   "level_reason": "Core calculation skill for CBSE Class 11/JEE binomial theorem.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-042.f1",
+     "text": "Term 1: (n+1)/2",
+     "peek": "If n is odd, there are two middle terms: the ((n+1)/2)-th and ((n+3)/2)-th terms.",
+     "level": 15,
+     "level_reason": "Standard formula for first middle term of odd index.",
+     "type": "consequence",
+     "source_quote": "If n is odd, there are two middle terms: the ((n+1)/2)-th and ((n+3)/2)-th terms.",
+     "source_card_id": "wc-math11-bt-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the position of the first middle term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-042.f2",
+     "text": "Term 2: (n+3)/2",
+     "peek": "The two central terms correspond to the positions (n + 1)/2 and (n + 3)/2.",
+     "level": 20,
+     "level_reason": "Standard formula for second middle term of odd index.",
+     "type": "consequence",
+     "source_quote": "These correspond to the positions (n + 1)/2 and (n + 3)/2.",
+     "source_card_id": "wc-math11-bt-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the position of the second middle term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-042.f3",
+     "text": "Indices r: (n−1)/2, (n+1)/2",
+     "peek": "For odd n, the indices r for the two middle terms are (n-1)/2 and (n+1)/2.",
+     "level": 45,
+     "level_reason": "Explicit index values used in the ⁿCr formula.",
+     "type": "other",
+     "source_quote": "For odd n, the indices r for the two middle terms are (n-1)/2 and (n+1)/2.",
+     "source_card_id": "wc-math11-bt-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the r values directly"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-bt-v3-041",
+      "correction": "These r values give two middle terms (odd n); even n has one middle term at r = n/2."
+     }
+    }
+   ],
+   "lookalike_key": "middle-terms",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-042"
+   ],
+   "source_quotes": [
+    "If n is odd, there are two middle terms: the ((n+1)/2)-th and ((n+3)/2)-th terms.",
+    "These correspond to the positions (n + 1)/2 and (n + 3)/2.",
+    "For odd n, the indices r for the two middle terms are (n-1)/2 and (n+1)/2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the two equal central terms when the index n is an odd integer."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-047",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(1 + x)ⁿ > 1 + nx",
+    "level": 45,
+    "why": "Estimates the magnitude of large powers using the first two terms of the expansion."
+   },
+   "level": 45,
+   "level_reason": "Application of binomial theorem for value comparison, common in competitive exams.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-047.f1",
+     "text": "x > 0, n > 1",
+     "peek": "Since all terms in this expansion are positive for positive x, we can say (1 + x)ⁿ > ⁿC₀ + ⁿC₁x.",
+     "level": 40,
+     "level_reason": "Essential condition for the inequality to hold.",
+     "type": "condition",
+     "source_quote": "Since all terms in this expansion are positive for positive x, we can say (1 + x)ⁿ > ⁿC₀ + ⁿC₁x.",
+     "source_card_id": "wc-math11-bt-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary conditions for the inequality"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-047.f2",
+     "text": "Expansion terms are positive",
+     "peek": "Since all terms in this expansion are positive for positive x... the total sum must be larger.",
+     "level": 50,
+     "level_reason": "Mathematical justification for the inequality.",
+     "type": "cause",
+     "source_quote": "Since all terms in this expansion are positive for positive x, we can say (1 + x)ⁿ > ⁿC₀ + ⁿC₁x.",
+     "source_card_id": "wc-math11-bt-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the inequality holds"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-047"
+   ],
+   "source_quotes": [
+    "Since all terms in this expansion are positive for positive x, we can say (1 + x)ⁿ > ⁿC₀ + ⁿC₁x.",
+    "Since all terms in this expansion are positive for positive x, we can say (1 + x)ⁿ > ⁿC₀ + ⁿC₁x."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Estimates the magnitude of large powers using the first two terms of the expansion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-048",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "NGT",
+    "level": 65,
+    "why": "Identifies the term with the largest absolute value in a binomial expansion."
+   },
+   "level": 65,
+   "level_reason": "Advanced JEE topic involving inequalities and absolute values.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-048.f1",
+     "text": "|Tᵣ₊₁ / Tᵣ| ≥ 1",
+     "peek": "The NGT is the term with the largest absolute value, found by solving the inequality |Tᵣ₊₁ / Tᵣ| ≥ 1.",
+     "level": 40,
+     "level_reason": "Definition and starting point for NGT calculation.",
+     "type": "condition",
+     "source_quote": "The NGT is the term with the largest absolute value, found by solving the inequality |Tᵣ₊₁ / Tᵣ| ≥ 1.",
+     "source_card_id": "wc-math11-bt-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the condition for the greatest term"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-bt-v3-054",
+      "correction": "This ratio test defines the Greatest Term, not the Linear Approximation formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-048.f2",
+     "text": "r ≤ (n+1)|b| / (|a|+|b|)",
+     "peek": "To find it, we solve |(n-r+1)/r * (b/a)| ≥ 1 for r. This gives r ≤ (n+1)|b| / (|a|+|b|).",
+     "level": 60,
+     "level_reason": "The derived working formula for finding the NGT index.",
+     "type": "other",
+     "source_quote": "This gives r ≤ (n+1)|b| / (|a|+|b|). Let the RHS be m.",
+     "source_card_id": "wc-math11-bt-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the solved inequality for r"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-048.f3",
+     "text": "m is integer: Tₘ, Tₘ₊₁ equal",
+     "peek": "If m is an integer, both Tₘ and Tₘ₊₁ are equal and greatest.",
+     "level": 75,
+     "level_reason": "Specific case where two terms share the maximum value.",
+     "type": "consequence",
+     "source_quote": "If m is an integer, both Tₘ and Tₘ₊₁ are equal and greatest.",
+     "source_card_id": "wc-math11-bt-v3-048",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the edge case of an integer bound"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-048"
+   ],
+   "source_quotes": [
+    "The NGT is the term with the largest absolute value, found by solving the inequality |Tᵣ₊₁ / Tᵣ| ≥ 1.",
+    "This gives r ≤ (n+1)|b| / (|a|+|b|). Let the RHS be m.",
+    "If m is an integer, both Tₘ and Tₘ₊₁ are equal and greatest."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the term with the largest absolute value in a binomial expansion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-053",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "(a + b + c)ⁿ",
+    "level": 60,
+    "why": "Methods and properties for expanding a trinomial using binomial logic."
+   },
+   "level": 60,
+   "level_reason": "Expansion technique bridging binomial and multinomial theorems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-053.f1",
+     "text": "Terms: (n+1)(n+2)/2",
+     "peek": "The total number of terms in the final simplified trinomial expansion is (n+1)(n+2)/2.",
+     "level": 65,
+     "level_reason": "Critical JEE formula for multinomial term counting.",
+     "type": "other",
+     "source_quote": "The total number of terms in the final simplified trinomial expansion is (n+1)(n+2)/2.",
+     "source_card_id": "wc-math11-bt-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the total number of terms"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-bt-v3-016",
+      "correction": "Trinomials (a+b+c)ⁿ have (n+1)(n+2)/2 terms, whereas binomials (a+b)ⁿ have n+1 terms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-053.f2",
+     "text": "Apply Binomial Theorem twice",
+     "peek": "Expand (a+b+c)ⁿ by treating two terms as a single unit, then applying the Binomial Theorem twice.",
+     "level": 45,
+     "level_reason": "Core procedural logic.",
+     "type": "other",
+     "source_quote": "treating two terms as a single unit, then applying the Binomial Theorem twice.",
+     "source_card_id": "wc-math11-bt-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the method of grouping"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-053"
+   ],
+   "source_quotes": [
+    "The total number of terms in the final simplified trinomial expansion is (n+1)(n+2)/2.",
+    "treating two terms as a single unit, then applying the Binomial Theorem twice."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Methods and properties for expanding a trinomial using binomial logic."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-054",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(1+x)ⁿ ≈ 1 + nx",
+    "level": 20,
+    "why": "Used to estimate high powers of decimals or prove inequalities when x is small."
+   },
+   "level": 20,
+   "level_reason": "Foundational approximation used across Physics and Math.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-054.f1",
+     "text": "Condition: x << 1",
+     "peek": "When x is very small (x << 1), higher-order terms like x² and x³ become progressively negligible.",
+     "level": 15,
+     "level_reason": "Basic first-order approximation for small values.",
+     "type": "condition",
+     "source_quote": "When x is very small (x << 1), higher-order terms like x², x³, etc., become progressively negligible.",
+     "source_card_id": "wc-math11-bt-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the condition for the approximation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-054.f2",
+     "text": "Accuracy: more terms help",
+     "peek": "The accuracy of the approximation increases as more terms of the binomial expansion are included.",
+     "level": 25,
+     "level_reason": "Understanding convergence and error in series approximations.",
+     "type": "consequence",
+     "source_quote": "The accuracy increases as more terms are included, provided the series converges.",
+     "source_card_id": "wc-math11-bt-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how to improve precision"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-054"
+   ],
+   "source_quotes": [
+    "When x is very small (x << 1), higher-order terms like x², x³, etc., become progressively negligible.",
+    "The accuracy increases as more terms are included, provided the series converges."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Used to estimate high powers of decimals or prove inequalities when x is small."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-055",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Base split: (10k ± a)ⁿ",
+    "level": 50,
+    "why": "Isolates trailing digits by making most terms multiples of 10, 100, or 1000."
+   },
+   "level": 50,
+   "level_reason": "Requires applying binomial theorem to number theory problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-055.f1",
+     "text": "Last 2 digits: mod 100",
+     "peek": "To find the last two digits, we rewrite the base as (10k ± a) and expand.",
+     "level": 45,
+     "level_reason": "Standard competitive math technique for number properties.",
+     "type": "other",
+     "source_quote": "To find the last few digits of a large power without full calculation. We rewrite the base as (10k ± a).",
+     "source_card_id": "wc-math11-bt-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a direct application example"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-055.f2",
+     "text": "Ignore high powers of 10",
+     "peek": "Terms containing high powers of 10 do not affect the last few digits of the expansion.",
+     "level": 40,
+     "level_reason": "Logic behind term elimination in modular arithmetic.",
+     "type": "consequence",
+     "source_quote": "In the expansion, terms containing high powers of 10 do not affect the last few digits.",
+     "source_card_id": "wc-math11-bt-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the underlying principle"
+     }
+    }
+   ],
+   "lookalike_key": "digit-finding",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-055"
+   ],
+   "source_quotes": [
+    "To find the last few digits of a large power without full calculation. We rewrite the base as (10k ± a).",
+    "In the expansion, terms containing high powers of 10 do not affect the last few digits."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Isolates trailing digits by making most terms multiples of 10, 100, or 1000."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-057",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ⁿCᵣ = n/r · ⁿ⁻¹Cᵣ₋₁",
+    "level": 45,
+    "why": "Reduces the order of a binomial coefficient to simplify summations."
+   },
+   "level": 45,
+   "level_reason": "Key algebraic manipulation for series and calculus integration.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-057.f1",
+     "text": "Condition: r ≥ 1",
+     "peek": "The reduction rule holds for all positive integers n and r where r is at least 1.",
+     "level": 35,
+     "level_reason": "Defines domain to avoid division by zero.",
+     "type": "condition",
+     "source_quote": "It holds for all positive integers n and r where r is at least 1.",
+     "source_card_id": "wc-math11-bt-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the domain condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-057.f2",
+     "text": "Fails if r = 0",
+     "peek": "The reduction formula is undefined for r = 0 because it involves division by r.",
+     "level": 40,
+     "level_reason": "Identifies the common trap in application.",
+     "type": "condition",
+     "source_quote": "The result fails if r is zero as division by zero is undefined.",
+     "source_card_id": "wc-math11-bt-v3-057",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Points out the undefined edge case"
+     }
+    }
+   ],
+   "lookalike_key": "ncr-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-057"
+   ],
+   "source_quotes": [
+    "It holds for all positive integers n and r where r is at least 1.",
+    "The result fails if r is zero as division by zero is undefined."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Reduces the order of a binomial coefficient to simplify summations."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-058",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Max ⁿCᵣ (n is even)",
+    "level": 30,
+    "why": "Identifies the single greatest binomial coefficient in an even expansion."
+   },
+   "level": 30,
+   "level_reason": "Basic property of the binomial expansion structure.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-058.f1",
+     "text": "Max occurs at r = n/2",
+     "peek": "For an even index n, the maximum value of nCr occurs exactly at the center, r = n/2.",
+     "level": 30,
+     "level_reason": "Basic property of central coefficients.",
+     "type": "value",
+     "source_quote": "The maximum value is 6, which occurs at r = 4/2 = 2.",
+     "source_card_id": "wc-math11-bt-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the exact r value for the maximum"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-058.f2",
+     "text": "It is the (n/2 + 1)th term",
+     "peek": "The term with the greatest coefficient is the (n/2 + 1)th term of the expansion.",
+     "level": 35,
+     "level_reason": "Distinguishes index r from term position T.",
+     "type": "site",
+     "source_quote": "This term is the (n/2 + 1)th term of the expansion.",
+     "source_card_id": "wc-math11-bt-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links r to the term position"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-bt-v3-059",
+      "correction": "The single (n/2 + 1)th term is only the maximum when n is even."
+     }
+    }
+   ],
+   "lookalike_key": "max-ncr",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-058"
+   ],
+   "source_quotes": [
+    "The maximum value is 6, which occurs at r = 4/2 = 2.",
+    "This term is the (n/2 + 1)th term of the expansion."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the single greatest binomial coefficient in an even expansion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-059",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Max ⁿCᵣ (n is odd)",
+    "level": 30,
+    "why": "Identifies the two equal greatest coefficients in an odd expansion."
+   },
+   "level": 30,
+   "level_reason": "Complements the even-index case for completeness.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-059.f1",
+     "text": "Two central terms exist",
+     "peek": "For an odd index n, there is no single middle term; instead, there are two central terms.",
+     "level": 30,
+     "level_reason": "Differentiates odd-indexed rows from even ones.",
+     "type": "condition",
+     "source_quote": "This means there is no single middle term; instead, there are two central terms with equal coefficients.",
+     "source_card_id": "wc-math11-bt-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the two central terms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-059.f2",
+     "text": "Values are identical",
+     "peek": "Because of symmetry, the two central coefficients are mathematically identical.",
+     "level": 25,
+     "level_reason": "Reinforces the symmetry property.",
+     "type": "consequence",
+     "source_quote": "Because of the symmetry nCr = nC(n-r), these two values are mathematically identical.",
+     "source_card_id": "wc-math11-bt-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies that the values are equal."
+     }
+    }
+   ],
+   "lookalike_key": "max-ncr",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-059"
+   ],
+   "source_quotes": [
+    "This means there is no single middle term; instead, there are two central terms with equal coefficients.",
+    "Because of the symmetry nCr = nC(n-r), these two values are mathematically identical."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies the two equal greatest coefficients in an odd expansion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-060",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "r! | Product of r integers",
+    "level": 40,
+    "why": "Ensures binomial coefficients are always whole numbers."
+   },
+   "level": 40,
+   "level_reason": "Number theory property linked to binomial coefficients.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-060.f1",
+     "text": "nCr is an integer",
+     "peek": "Since nCr counts ways to pick objects, the result must always be a whole number.",
+     "level": 35,
+     "level_reason": "Logical basis for divisibility in combinations.",
+     "type": "consequence",
+     "source_quote": "Since nCr = [n(n-1)...(n-r+1)] / r! must be an integer (as it counts the number of ways to pick objects)",
+     "source_card_id": "wc-math11-bt-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the connection to combinations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-060.f2",
+     "text": "Requires positive integral r",
+     "peek": "This fundamental divisibility property fails if r is not a positive integer.",
+     "level": 40,
+     "level_reason": "Domain restriction for the factorial.",
+     "type": "condition",
+     "source_quote": "It fails if r is not a positive integer.",
+     "source_card_id": "wc-math11-bt-v3-060",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a necessary condition."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-060"
+   ],
+   "source_quotes": [
+    "Since nCr = [n(n-1)...(n-r+1)] / r! must be an integer (as it counts the number of ways to pick objects)",
+    "It fails if r is not a positive integer."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures binomial coefficients are always whole numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-061",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Remainder of aⁿ mod k",
+    "level": 50,
+    "why": "Standard method to find remainders of large powers using Binomial expansion."
+   },
+   "level": 50,
+   "level_reason": "Application of binomial theorem to competitive number theory.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-061.f1",
+     "text": "Rewrite a as (kd ± 1)",
+     "peek": "Express the base as a multiple of the divisor plus or minus 1 for easiest calculation.",
+     "level": 45,
+     "level_reason": "Strategic base selection for remainder problems.",
+     "type": "other",
+     "source_quote": "This is most effective when a = 1 or -1, as 1^n is simply 1.",
+     "source_card_id": "wc-math11-bt-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates the base rewrite technique."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-061.f2",
+     "text": "Remainder of aⁿ is rⁿ mod k",
+     "peek": "The remainder of x^n divided by d is the same as the remainder of a^n divided by d.",
+     "level": 50,
+     "level_reason": "Core theorem for modular arithmetic via binomials.",
+     "type": "consequence",
+     "source_quote": "the remainder of x^n is the same as the remainder of a^n divided by d.",
+     "source_card_id": "wc-math11-bt-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the core remainder property."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-061.f3",
+     "text": "Correction: −1 mod 13 = 12",
+     "peek": "If you calculate a negative remainder like -1, add the divisor to get the positive equivalent.",
+     "level": 55,
+     "level_reason": "Practical fix for a common computational trap.",
+     "type": "other",
+     "source_quote": "In mathematics, if you get -1 mod 13, the actual remainder is 13 - 1 = 12.",
+     "source_card_id": "wc-math11-bt-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Corrects a common remainder mistake."
+     }
+    }
+   ],
+   "lookalike_key": "digit-finding",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-061"
+   ],
+   "source_quotes": [
+    "This is most effective when a = 1 or -1, as 1^n is simply 1.",
+    "the remainder of x^n is the same as the remainder of a^n divided by d.",
+    "In mathematics, if you get -1 mod 13, the actual remainder is 13 - 1 = 12."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard method to find remainders of large powers using Binomial expansion."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-070",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "(a + b)ⁿ",
+    "level": 15,
+    "why": "General expansion for positive integer powers showing systematic power shifts."
+   },
+   "level": 15,
+   "level_reason": "Fundamental mechanics of the binomial theorem.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-070.f1",
+     "text": "Index of a drops by 1",
+     "peek": "Index of the first quantity a decreases by exactly one unit per term",
+     "level": 15,
+     "level_reason": "Basic rule for the first variable's exponent.",
+     "type": "other",
+     "source_quote": "index of the first quantity 'a' decreases by exactly one unit, beginning at n",
+     "source_card_id": "wc-math11-bt-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the index progression."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-070.f2",
+     "text": "Index of b grows by 1",
+     "peek": "Index of the second quantity b increases by one unit per term",
+     "level": 15,
+     "level_reason": "Basic rule for the second variable's exponent.",
+     "type": "other",
+     "source_quote": "index of the second quantity 'b' increases by one unit, starting from zero",
+     "source_card_id": "wc-math11-bt-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the index progression."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-070.f3",
+     "text": "Sum of indices equals n",
+     "peek": "The sum of the indices of a and b in any given term always equals the total index n",
+     "level": 25,
+     "level_reason": "Essential verification check for term expansion.",
+     "type": "condition",
+     "source_quote": "sum of the indices of a and b in any given term always equals the total index n.",
+     "source_card_id": "wc-math11-bt-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core property of homogeneous powers."
+     }
+    }
+   ],
+   "lookalike_key": "binomial_expansion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-070"
+   ],
+   "source_quotes": [
+    "index of the first quantity 'a' decreases by exactly one unit, beginning at n",
+    "index of the second quantity 'b' increases by one unit, starting from zero",
+    "sum of the indices of a and b in any given term always equals the total index n."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "General expansion for positive integer powers showing systematic power shifts."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-071",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "(x − y)ⁿ",
+    "level": 25,
+    "why": "Expansion involving a difference of terms leads to alternating signs."
+   },
+   "level": 25,
+   "level_reason": "Handling signs in polynomials is a key 11th grade skill.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-071.f1",
+     "text": "Odd k gives negative sign",
+     "peek": "If the power k of the second term y is odd, the term is negative",
+     "level": 20,
+     "level_reason": "Explains the parity rule for signs.",
+     "type": "consequence",
+     "source_quote": "if k is odd, (-y)^k is negative.",
+     "source_card_id": "wc-math11-bt-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the source of the minus signs."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-071.f2",
+     "text": "1st term is always positive",
+     "peek": "The first term corresponds to k=0, which is even, so it is always positive",
+     "level": 25,
+     "level_reason": "Prevents starting errors in alternating expansions.",
+     "type": "condition",
+     "source_quote": "The first term is always positive because it contains (-y)⁰.",
+     "source_card_id": "wc-math11-bt-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights the starting sign."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-071.f3",
+     "text": "Treat as [x + (−y)]ⁿ",
+     "peek": "Handle subtraction by treating the second term as a negative unit",
+     "level": 30,
+     "level_reason": "Rigorous algebraic handling of subtraction.",
+     "type": "other",
+     "source_quote": "we treat it as [x + (-y)]ⁿ.",
+     "source_card_id": "wc-math11-bt-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the algebraic method."
+     }
+    }
+   ],
+   "lookalike_key": "binomial_expansion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-071"
+   ],
+   "source_quotes": [
+    "if k is odd, (-y)^k is negative.",
+    "The first term is always positive because it contains (-y)⁰.",
+    "we treat it as [x + (-y)]ⁿ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Expansion involving a difference of terms leads to alternating signs."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-077",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "(a + b)¹⁰",
+    "level": 30,
+    "why": "Oughtred's 1631 expansion table provided coefficients up to the 10th power."
+   },
+   "level": 30,
+   "level_reason": "Numerical application of the theorem for higher indices.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-077.f1",
+     "text": "Sum of coeffs: 1024",
+     "peek": "The sum of the coefficients for the n = 10 expansion is exactly 2¹⁰ = 1024",
+     "level": 30,
+     "level_reason": "Specific numerical property for n=10.",
+     "type": "value",
+     "source_quote": "The sum of coefficients for the n=10 row is exactly 2¹⁰ = 1024.",
+     "source_card_id": "wc-math11-bt-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the sum of row 10 coefficients."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-077.f2",
+     "text": "Middle coeff: 252",
+     "peek": "The central coefficient for n = 10 is 10C5 = 252",
+     "level": 40,
+     "level_reason": "Specific example from 17th-century tables.",
+     "type": "value",
+     "source_quote": "Find the middle coefficient for n=10. Using the formula ¹⁰C₅ = 10! / (5!5!) = 252.",
+     "source_card_id": "wc-math11-bt-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the central binomial coefficient for n=10."
+     }
+    }
+   ],
+   "lookalike_key": "binomial_expansion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-077"
+   ],
+   "source_quotes": [
+    "The sum of coefficients for the n=10 row is exactly 2¹⁰ = 1024.",
+    "Find the middle coefficient for n=10. Using the formula ¹⁰C₅ = 10! / (5!5!) = 252."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Oughtred's 1631 expansion table provided coefficients up to the 10th power."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-084",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(a + b)¹",
+    "level": 5,
+    "why": "It is the simplest case of the binomial expansion representing a linear factor."
+   },
+   "level": 5,
+   "level_reason": "Basics of the binomial theorem and linear expressions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-084.f1",
+     "text": "Number of terms: 2",
+     "peek": "The number of terms in the expansion is n + 1, which equals 2 in this case.",
+     "level": 10,
+     "level_reason": "Fundamental rule for the count of terms in an expansion.",
+     "type": "consequence",
+     "source_quote": "the number of terms is always n + 1, which equals 2 in this case",
+     "source_card_id": "wc-math11-bt-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the number of terms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-084.f2",
+     "text": "Coeffi­cients: ¹C₀ and ¹C₁",
+     "peek": "The coefficients are derived from the first row of Pascal's triangle, which are ¹C₀ and ¹C₁.",
+     "level": 15,
+     "level_reason": "Application of binomial coefficients to the simplest power.",
+     "type": "value",
+     "source_quote": "The coefficients are derived from the first row of Pascal's triangle (excluding the apex), which are ¹C₀ and ¹C₁.",
+     "source_card_id": "wc-math11-bt-v3-084",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the coefficients."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-084"
+   ],
+   "source_quotes": [
+    "the number of terms is always n + 1, which equals 2 in this case",
+    "The coefficients are derived from the first row of Pascal's triangle (excluding the apex), which are ¹C₀ and ¹C₁."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It is the simplest case of the binomial expansion representing a linear factor."
+  },
+  {
+   "set_id": "mf-wc-math11-bt-v3-086",
+   "chapter_id": "jee-math-11-binomial-theorem",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(x − y)ⁿ",
+    "level": 25,
+    "why": "Describes binomial expansions with alternating signs due to a negative second term."
+   },
+   "level": 25,
+   "level_reason": "Standard expansion variation involving parity of powers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-bt-v3-086.f1",
+     "text": "Signs: +, −, +, −, ...",
+     "peek": "The expansion creates a characteristic alternating sequence of signs: +, -, +, -, and so on.",
+     "level": 20,
+     "level_reason": "Direct consequence of the negative sign in the binomial.",
+     "type": "consequence",
+     "source_quote": "This creates a characteristic alternating sequence of signs: +, -, +, -, and so on.",
+     "source_card_id": "wc-math11-bt-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the sign pattern."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-086.f2",
+     "text": "Negative if y power is odd",
+     "peek": "Terms involving odd powers of y (like y¹, y³, y⁵) become negative.",
+     "level": 30,
+     "level_reason": "Explains the logic behind the sign alternation.",
+     "type": "condition",
+     "source_quote": "terms involving odd powers of y (like y¹, y³, y⁵) become negative",
+     "source_card_id": "wc-math11-bt-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the condition for negative terms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-086.f3",
+     "text": "Positive if y power is even",
+     "peek": "Terms involving even powers of y (like y⁰, y², y⁴) maintain a positive sign.",
+     "level": 30,
+     "level_reason": "Explains the logic behind the positive terms.",
+     "type": "condition",
+     "source_quote": "Terms involving even powers of y (like y⁰, y², y⁴) maintain a positive sign",
+     "source_card_id": "wc-math11-bt-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the condition for positive terms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-bt-v3-086.f4",
+     "text": "Even positions are negative",
+     "peek": "In (x - y)ⁿ, terms at even positions (2nd, 4th, 6th...) are negative.",
+     "level": 40,
+     "level_reason": "Shortcut for identifying negative terms in an expansion.",
+     "type": "other",
+     "source_quote": "In (x - y)ⁿ, terms at odd positions (1st, 3rd, 5th...) are positive, and terms at even positions (2nd, 4th...) are negative.",
+     "source_card_id": "wc-math11-bt-v3-086",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Translates powers to term positions."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-bt-v3-070",
+      "correction": "Alternating signs occur only in (x - y)ⁿ expansions, not in (a + b)ⁿ."
+     }
+    }
+   ],
+   "lookalike_key": "binomial-exp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-bt-v3-086"
+   ],
+   "source_quotes": [
+    "This creates a characteristic alternating sequence of signs: +, -, +, -, and so on.",
+    "terms involving odd powers of y (like y¹, y³, y⁵) become negative",
+    "Terms involving even powers of y (like y⁰, y², y⁴) maintain a positive sign",
+    "In (x - y)ⁿ, terms at odd positions (1st, 3rd, 5th...) are positive, and terms at even positions (2nd, 4th...) are negative."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes binomial expansions with alternating signs due to a negative second term."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-math11-bt-v3-026",
+   "title": "Proof by Mathematical Induction",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math11-bt-v3-034",
+   "title": "Completion of the Induction Proof",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math11-bt-v3-035",
+   "title": "Expansion Example: Calculating (x + 2)^6",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-bt-v3-046",
+   "title": "Proving 2³ⁿ - 7n - 1 is Divisible by 49",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math11-bt-v3-066",
+   "title": "Blaise Pascal and the History of the Triangle",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-bt-v3-072",
+   "title": "Case Study: Expanding (x – 2y)⁵",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-bt-v3-078",
+   "title": "The Definitive Pascal's Triangle (1665)",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-math11-bt-v3-081",
+   "title": "Divisibility Proofs using Binomial Theorem",
+   "reason": "long_derivation"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math11-bt-v3-001",
+  "wc-math11-bt-v3-002",
+  "wc-math11-bt-v3-003",
+  "wc-math11-bt-v3-004",
+  "wc-math11-bt-v3-005",
+  "wc-math11-bt-v3-006",
+  "wc-math11-bt-v3-007",
+  "wc-math11-bt-v3-008",
+  "wc-math11-bt-v3-009",
+  "wc-math11-bt-v3-010",
+  "wc-math11-bt-v3-011",
+  "wc-math11-bt-v3-012",
+  "wc-math11-bt-v3-013",
+  "wc-math11-bt-v3-014",
+  "wc-math11-bt-v3-015",
+  "wc-math11-bt-v3-016",
+  "wc-math11-bt-v3-017",
+  "wc-math11-bt-v3-018",
+  "wc-math11-bt-v3-019",
+  "wc-math11-bt-v3-020",
+  "wc-math11-bt-v3-021",
+  "wc-math11-bt-v3-022",
+  "wc-math11-bt-v3-023",
+  "wc-math11-bt-v3-024",
+  "wc-math11-bt-v3-025",
+  "wc-math11-bt-v3-027",
+  "wc-math11-bt-v3-028",
+  "wc-math11-bt-v3-029",
+  "wc-math11-bt-v3-030",
+  "wc-math11-bt-v3-031",
+  "wc-math11-bt-v3-032",
+  "wc-math11-bt-v3-033",
+  "wc-math11-bt-v3-036",
+  "wc-math11-bt-v3-037",
+  "wc-math11-bt-v3-038",
+  "wc-math11-bt-v3-039",
+  "wc-math11-bt-v3-040",
+  "wc-math11-bt-v3-041",
+  "wc-math11-bt-v3-042",
+  "wc-math11-bt-v3-043",
+  "wc-math11-bt-v3-044",
+  "wc-math11-bt-v3-045",
+  "wc-math11-bt-v3-047",
+  "wc-math11-bt-v3-048",
+  "wc-math11-bt-v3-049",
+  "wc-math11-bt-v3-050",
+  "wc-math11-bt-v3-051",
+  "wc-math11-bt-v3-052",
+  "wc-math11-bt-v3-053",
+  "wc-math11-bt-v3-054",
+  "wc-math11-bt-v3-055",
+  "wc-math11-bt-v3-056",
+  "wc-math11-bt-v3-057",
+  "wc-math11-bt-v3-058",
+  "wc-math11-bt-v3-059",
+  "wc-math11-bt-v3-060",
+  "wc-math11-bt-v3-061",
+  "wc-math11-bt-v3-062",
+  "wc-math11-bt-v3-063",
+  "wc-math11-bt-v3-064",
+  "wc-math11-bt-v3-065",
+  "wc-math11-bt-v3-067",
+  "wc-math11-bt-v3-068",
+  "wc-math11-bt-v3-069",
+  "wc-math11-bt-v3-070",
+  "wc-math11-bt-v3-071",
+  "wc-math11-bt-v3-073",
+  "wc-math11-bt-v3-074",
+  "wc-math11-bt-v3-075",
+  "wc-math11-bt-v3-076",
+  "wc-math11-bt-v3-077",
+  "wc-math11-bt-v3-079",
+  "wc-math11-bt-v3-082",
+  "wc-math11-bt-v3-083",
+  "wc-math11-bt-v3-084",
+  "wc-math11-bt-v3-086"
+ ],
+ "import": {
+  "batch_id": "b-ead6a6a40978",
+  "at": "2026-12-22T00:37:58.797182+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 39,
+  "imported": 35,
+  "rejected": [
+   {
+    "set_id": "mf-wc-math11-bt-v3-017",
+    "chapter_id": "jee-math-11-binomial-theorem",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math11-bt-v3-011"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math11-bt-v3-032",
+    "chapter_id": "jee-math-11-binomial-theorem",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math11-bt-v3-019"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math11-bt-v3-033",
+    "chapter_id": "jee-math-11-binomial-theorem",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math11-bt-v3-020"
+    ]
+   },
+   {
+    "set_id": "mf-wc-math11-bt-v3-086",
+    "chapter_id": "jee-math-11-binomial-theorem",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-math11-bt-v3-071"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-11-binomial-theorem",
+    "set_count": 35,
+    "content_ceiling": 65,
+    "content_hash": "sha256:ff0862438bbdd5013ebd23ca5cd0bf4e1aceb2505f3fa018bb721f129cb40f45"
+   }
+  ],
+  "status": "ok",
+  "retired_stale": 0
+ }
+}

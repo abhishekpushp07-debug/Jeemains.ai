@@ -1,0 +1,1685 @@
+{
+ "plan": {
+  "s06": [
+   "Capacitor input filters are the most common choice for smoothing output in power supplies."
+  ],
+  "s05": [
+   "Measure forward bias current with a milliammeter and reverse bias current with a microammeter.",
+   "A diode under reverse bias conducts a very small saturation current (~mA).",
+   "Example 14.4 determines Silicon diode resistance at ID = 15 mA and VD = –10 V.",
+   "The Silicon diode characteristic curve shows V = 0.7 V at I = 10 mA.",
+   "Forward resistance rfb is calculated using the ratio 0.1 V / 10 mA.",
+   "The calculated reverse resistance rrb for this Silicon diode is 1.0 × 10^7 Ω.",
+   "In an ideal Gallium Arsenide (GaAs) sample, the Ga:As ratio is exactly 1:1."
+  ],
+  "s03": [
+   "Dopants for Si or Ge are chosen from the neighboring third or fifth periodic groups.",
+   "In n-type semiconductors, pentavalent dopant atoms occupy positions within the Silicon crystal lattice.",
+   "The concentration of free electrons generated thermally by Si atoms increases weakly with temperature.",
+   "At room temperature, only about 10^12 atoms of Silicon are ionised in n-type semiconductors.",
+   "With minimal energy supply, a hole from level EA sinks into the valence band.",
+   "The intrinsic carrier concentration (ni) for the specified Silicon example is 1.5 × 10^16 m–3.",
+   "In the Arsenic-doped Silicon example, the hole concentration (nh) is approximately 4.5 × 10^9 m–3.",
+   "In metallic materials, the energy band gap Eg is approximately equal to zero.",
+   "Elemental n-type or p-type semiconductors are created by introducing specific dopant defects."
+  ],
+  "s02": [
+   "A free electron in a semiconductor carries a charge of -q.",
+   "Carbon (C) atoms in a diamond-like structure have a lattice spacing of 3.56 Å."
+  ],
+  "s01": [
+   "Electronic circuit building blocks are devices providing a controlled flow of electrons.",
+   "The transistor, a major breakthrough in solid-state electronics, was discovered in 1948.",
+   "A vacuum triode contains three essential electrodes: the cathode, plate, and grid.",
+   "Vacuum tubes with four electrodes are called tetrodes, while those with five are pentodes.",
+   "Modern solid-state semiconductor electronics began its developmental journey in the 1930s.",
+   "Solid-state electronics allow LCD monitors to replace bulky Cathode Ray Tube (CRT) displays.",
+   "Naturally occurring galena (Lead sulphide) crystals were early detectors for radio waves.",
+   "The bipolar junction transistor is a semiconductor device featuring three distinct electrodes.",
+   "Anthracene and doped pthalocyanines serve as examples of organic compound semiconductors.",
+   "Polypyrrole, polyaniline, and polythiophene are classified as organic polymer semiconductors.",
+   "Post-1990 development of organic semiconductor devices birthed polymer-electronics and molecular-electronics.",
+   "In metallic conductors, the conduction band overlaps with the valence band.",
+   "The outermost electrons of a Silicon (Si) atom reside in the third orbit (n = 3).",
+   "Silicon and Germanium have four outermost valence electrons, specifically 2s and 2p electrons.",
+   "Metals feature partially filled conduction bands or overlapping valence and conduction bands.",
+   "In semiconductors, the energy band gap Eg typically ranges between 0.2 eV and 3 eV.",
+   "Energy bands like EC or EV are space delocalised throughout the solid crystal.",
+   "Compound semiconductor properties are modifiable by changing their relative stoichiometric ratios.",
+   "Gallium-rich Gallium Arsenide (GaAs) can be represented by the stoichiometry Ga1.1 As0.9."
+  ],
+  "s04": [
+   "In n-type semiconductors, the electron concentration ne significantly exceeds the hole concentration nh.",
+   "The p-n junction serves as the fundamental building block for all semiconductor devices.",
+   "The presence of lattice defects controls semiconductor properties in several critical ways."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s06",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s05",
+   "ideas": 7,
+   "cards": 6
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 1
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Diode V-I Measurement: Milliammeter vs Microammeter",
+   "why": [
+    "figure: circuit: unknown element 'diode'",
+    "circuit: unknown element 'diode'"
+   ]
+  },
+  {
+   "title": "Energy Band Structure of Metals",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "kind": "fact",
+     "field": "section",
+     "explanation": "Metals belong in section 14.2, not 14.4 (Extrinsic Semiconductor)."
+    }
+   ]
+  },
+  {
+   "title": "Semiconductor electronics: Controlling electron flow",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "kind": "fact",
+     "field": "section",
+     "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; vacuum tubes belong in 14.1."
+    }
+   ]
+  },
+  {
+   "title": "The 1948 Transistor: The Solid-State Revolution",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "kind": "fact",
+     "field": "section",
+     "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; history belongs in 14.1."
+    }
+   ]
+  },
+  {
+   "title": "The Vacuum Triode: Cathode, Plate, and Grid",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "kind": "fact",
+     "field": "section",
+     "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; triodes belong in 14.1."
+    }
+   ]
+  },
+  {
+   "title": "The Bipolar Junction Transistor (BJT) Electrodes",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "kind": "fact",
+     "field": "section",
+     "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; BJT is not in 14.2."
+    }
+   ]
+  },
+  {
+   "title": "Birth of Polymer and Molecular Electronics",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "kind": "fact",
+     "field": "section",
+     "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; polymers belong in 14.1."
+    }
+   ]
+  },
+  {
+   "title": "Energy Bands in Metals: Overlapping Bands",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "kind": "fact",
+     "field": "section",
+     "explanation": "Section 14.2 title is 'Classification of Metals, Semiconductors and Insulators'."
+    }
+   ]
+  },
+  {
+   "title": "Thermal Generation of Carriers in Silicon",
+   "why": [
+    "after verify: ",
+    "core 133 words",
+    "core 133 words (90-120)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: circuit: unknown element 'diode'",
+  "circuit: unknown element 'diode'",
+  "curve '0.01*x**1.1' uses 0.01 - not in the card's text (plot the card's own equation)",
+  "curve '0.01*x**1.1' uses 0.01 - not in the card's text (plot the card's own equation)",
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 3 ('3') - not in the card's text",
+  "figure shows 6 ('6') - not in the card's text",
+  "figure shows 7 ('7') - not in the card's text",
+  "figure shows 1930 ('1930s') - not in the card's text",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "formula is not an equation"
+ ],
+ "aligned_examples": {
+  "fixed": 0,
+  "checked": 0
+ },
+ "verify": {
+  "checked": 34,
+  "agreed": 25,
+  "disputed": 9,
+  "card_wrong": 6,
+  "verifier_wrong": 3,
+  "changed": 2,
+  "dropped": 7,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Thermal Generation of Carriers in Silicon",
+    "issues": [
+     "physics: n_i depends exponentially on temperature; describing it as rising 'weakly' is incorrect."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "n_i depends exponentially on temperature, not weakly; examiner is right.",
+    "changed": [
+     "core",
+     "gist"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Energy Band Structure of Metals",
+    "issues": [
+     {
+      "field": "other",
+      "reason": "other: section 14.4 covers extrinsic semiconductors; energy band classification of metals belongs to 14.2"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Section reference is wrong; classification belongs to 14.2, examiner is right.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "kind": "fact",
+       "field": "section",
+       "explanation": "Metals belong in section 14.2, not 14.4 (Extrinsic Semiconductor)."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Semiconductor electronics: Controlling electron flow",
+    "issues": [
+     {
+      "field": "other",
+      "reason": "other: section 14.2 covers classification; the history and control of electron flow belongs to 14.1"
+     },
+     {
+      "field": "fact",
+      "reason": "fact: section 14.2 is 'Classification of Metals, Semiconductors and Insulators', not 'Conductors'"
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Section 14.2 is titled 'Classification of Metals, Semiconductors and Insulators'; the title is misquoted.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "kind": "fact",
+       "field": "section",
+       "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; vacuum tubes belong in 14.1."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The 1948 Transistor: The Solid-State Revolution",
+    "issues": [
+     "other: section 14.2 covers classification; history belongs in section 14.1",
+     "physics: 2,000,000 is the consumption ratio, not the ratio of power saved"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Section reference is wrong: history of transistor is in 14.1, not 14.2; the example's wording misstates the ratio.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "kind": "fact",
+       "field": "section",
+       "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; history belongs in 14.1."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Vacuum Triode: Cathode, Plate, and Grid",
+    "issues": [
+     "other: section 14.2 covers classification; triodes belong in 14.1",
+     "fact: amplification factor μ is not in NCERT Physics XII"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section is wrong (triodes are in 14.1) and μ is outside the NCERT syllabus.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "kind": "fact",
+       "field": "section",
+       "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; triodes belong in 14.1."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Bipolar Junction Transistor (BJT) Electrodes",
+    "issues": [
+     "fact: BJT device does not belong in NCERT section 14.2 (Classification of Metals, Conductors and Semiconductors)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "BJT content is not in section 14.2 (Classification); it belongs to 14.1 or the device section.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "kind": "fact",
+       "field": "section",
+       "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; BJT is not in 14.2."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Birth of Polymer and Molecular Electronics",
+    "issues": [
+     "physics: 2.1 eV corresponds to yellow-orange light (~590 nm), not green light (495-570 nm)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example photon energy 2.1 eV does not match green light.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "kind": "fact",
+       "field": "section",
+       "explanation": "Section 14.2 is 'Classification of Metals, Semiconductors and Insulators'; polymers belong in 14.1."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Energy Bands in Metals: Overlapping Bands",
+    "issues": [
+     "physics: Magnesium has 2 valence electrons per atom, so N atoms provide 2N electrons, not 4N."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Magnesium has 2N valence electrons, not 4N.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "kind": "fact",
+       "field": "section",
+       "explanation": "Section 14.2 title is 'Classification of Metals, Semiconductors and Insulators'."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Valence Configuration of Si and Ge: 2s and 2p",
+    "issues": [
+     "fact: Title '2s and 2p' contradicts example; Si uses 3s/3p and Ge uses 4s/4p."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Title gives 2s and 2p, but Si and Ge valence states are ns and np.",
+    "changed": [
+     "title"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 4,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 2
+ },
+ "dupes": [
+  "Dynamic Resistance: r_d = ΔV / ΔI"
+ ],
+ "retagged": [],
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "Capacitor Filter: Smoothing Rectified DC",
+   "key": "kit/6d1463fbfe4a0875.webp",
+   "pass": false,
+   "why": "Diagram shows basic rectifier waveforms, missing the capacitor filter smoothing effect and time constant curves.",
+   "round": 1
+  },
+  {
+   "title": "Reverse Saturation Current in Diodes",
+   "key": "kit/b653bd3babcb5098.webp",
+   "pass": false,
+   "why": "Incomplete text box flow misses key quantities and steps of the reverse saturation current concept.",
+   "round": 1
+  },
+  {
+   "title": "Diode Resistance Calculation (Ex 14.4)",
+   "key": "kit/962c5026c5962513.webp",
+   "pass": true,
+   "why": "Accurately shows the diode V-I curve with the specific 0.75V, 15mA operating point.",
+   "round": 1
+  },
+  {
+   "title": "Silicon Diode Characteristic and Knee Voltage",
+   "key": "kit/b3547994294edb40.webp",
+   "pass": true,
+   "why": "Accurately depicts silicon diode forward characteristic curve with knee voltage at 0.7 V.",
+   "round": 1
+  },
+  {
+   "title": "High Reverse Resistance of Silicon Diodes",
+   "key": "kit/baaa504fb874cca1.webp",
+   "pass": false,
+   "why": "The last text box contains incorrect physics regarding reverse resistance.",
+   "round": 1
+  },
+  {
+   "title": "Stoichiometry in Compound Semiconductors",
+   "key": "kit/4fa57033928f3780.webp",
+   "pass": false,
+   "why": "Diagram shows silicon lattice and thermal breakdown, not Gallium Arsenic 1:1 stoichiometry.",
+   "round": 1
+  },
+  {
+   "title": "Choosing Dopants for Silicon and Germanium",
+   "key": "kit/464ec5c850822339.webp",
+   "pass": false,
+   "why": "The card is about choosing dopants matching Si/Ge size; the diagram shows intrinsic thermal generation.",
+   "round": 1
+  },
+  {
+   "title": "n-type Semiconductors: Electrons as Majority Carriers",
+   "key": "kit/b04834ac258cf676.webp",
+   "pass": true,
+   "why": "Accurately depicts n-type silicon lattice with a phosphorus dopant and free electron.",
+   "round": 1
+  },
+  {
+   "title": "Acceptor Level Eᴀ and Hole Generation",
+   "key": "kit/db969e5cda3b60eb.webp",
+   "pass": false,
+   "why": "Acceptor level E_A is missing from the band diagram.",
+   "round": 1
+  },
+  {
+   "title": "Intrinsic Carrier Concentration in Silicon",
+   "key": "kit/b19fbff8c5884905.webp",
+   "pass": false,
+   "why": "The text in the bottom box overlaps with the border and mentions outside concepts.",
+   "round": 1
+  },
+  {
+   "title": "Mass Action Law and Minority Carriers",
+   "key": "kit/ffca57540cf680c6.webp",
+   "pass": false,
+   "why": "The text-box flow diagram is incomplete and cuts off the main formula and example.",
+   "round": 1
+  },
+  {
+   "title": "Extrinsic Semiconductors: n-type and p-type Doping",
+   "key": "kit/5957245a78f6fa94.webp",
+   "pass": true,
+   "why": "Accurately depicts p-type semiconductor lattice with fixed acceptor ions and free majority holes.",
+   "round": 1
+  },
+  {
+   "title": "Charge carriers in semiconductors: electrons and holes",
+   "key": "kit/f82d40f402516ac8.webp",
+   "pass": true,
+   "why": "Accurately shows thermal generation of an electron-hole pair in a silicon lattice.",
+   "round": 1
+  },
+  {
+   "title": "Lattice spacing and band gap in group IV elements",
+   "key": "kit/f87bd390ef41a70a.webp",
+   "pass": true,
+   "why": "Clean text-flow chart accurately summarizing group IV lattice spacing and band gap concepts.",
+   "round": 1
+  },
+  {
+   "title": "Multi-electrode Tubes: Tetrodes and Pentodes",
+   "key": "kit/deca38dcbb0e6a95.webp",
+   "pass": false,
+   "why": "The diagram is blank and missing the requested multi-electrode tube structure details.",
+   "round": 1
+  },
+  {
+   "title": "Origins of Modern Solid-State Electronics",
+   "key": "kit/8f398e93127a8b5d.webp",
+   "pass": false,
+   "why": "The image contains only text instead of a proper diagram or flowchart for the card.",
+   "round": 1
+  },
+  {
+   "title": "LCD vs. CRT: The Impact of Solid-State Technology",
+   "key": "kit/ff104845cadc1e9b.webp",
+   "pass": false,
+   "why": "The image shows only simple text instead of a proper comparative diagram of CRT and LCD.",
+   "round": 1
+  },
+  {
+   "title": "Galena Crystals: Early Radio Wave Detectors",
+   "key": "kit/f4e5d612313c4930.webp",
+   "pass": false,
+   "why": "Diagram shows Silicon crystal lattice instead of Galena PbS crystal detector setup.",
+   "round": 1
+  },
+  {
+   "title": "Organic Compound Semiconductors: Anthracene",
+   "key": "kit/3b50ed4aeeae100e.webp",
+   "pass": true,
+   "why": "Clean text boxes displaying correct organic semiconductor information and concepts.",
+   "round": 1
+  },
+  {
+   "title": "Organic Polymer Semiconductors: Polypyrrole",
+   "key": "kit/3f9990e297733fe9.webp",
+   "pass": true,
+   "why": "Valid text-box flow correctly representing organic polymer semiconductors and doping concept.",
+   "round": 1
+  },
+  {
+   "title": "Outer Electron Orbit of Silicon (n = 3)",
+   "key": "kit/397830fb219dc553.webp",
+   "pass": true,
+   "why": "Clean text-flow diagram accurately representing Silicon's electronic configuration and outer orbit.",
+   "round": 1
+  },
+  {
+   "title": "Valence Configuration of Si and Ge: ns and np",
+   "key": "kit/7b30b0f92e41b36d.webp",
+   "pass": true,
+   "why": "Clean flowchart correctly summarizing the valence configuration and band filling concepts for Si and Ge.",
+   "round": 1
+  },
+  {
+   "title": "Energy Band Structure in Metals",
+   "key": "kit/f5cc8d4783e47af4.webp",
+   "pass": true,
+   "why": "Accurately shows overlapping energy bands in a metal with zero band gap.",
+   "round": 1
+  },
+  {
+   "title": "Semiconductor Band Gap: 0.2 eV < Eg < 3 eV",
+   "key": "kit/54a7033be4946036.webp",
+   "pass": true,
+   "why": "Accurately shows semiconductor energy bands with correct band gap for Silicon.",
+   "round": 1
+  },
+  {
+   "title": "Classification of Solids by Conductivity and Energy Bands",
+   "key": "kit/fe233223ddecb704.webp",
+   "pass": true,
+   "why": "Accurately represents the semiconductor energy band structure and Si band gap from the card.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 25,
+  "template_planned": 7,
+  "first_pass_ok": 5,
+  "rate": 0.714,
+  "photo_planned": 3,
+  "concept_planned": 15
+ },
+ "photos": [
+  [
+   "Intrinsic Carrier Concentration in Silicon",
+   "MIT_6.777J_-_2.372J_Design_and_Fabrication_of_Microelectrome",
+   "Wikimedia Commons"
+  ],
+  [
+   "Multi-electrode Tubes: Tetrodes and Pentodes",
+   "Vacuum_tube_Philips_EF9_pentode_IMG_7890.jpg",
+   "Wikimedia Commons"
+  ],
+  [
+   "LCD vs. CRT: The Impact of Solid-State Technology",
+   "Cathode ray tube: Cathode_ray_tube_diagram-en.svg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Galena Crystals: Early Radio Wave Detectors",
+   "Galena: Galena_-_Huallanca,_Bologesi,_Ancash,_Peru.jpg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Organic Compound Semiconductors: Anthracene",
+   "Organic semiconductor: SegStackEdgeOnHMTFCQ.jpg",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Organic Polymer Semiconductors: Polypyrrole",
+   "Conductive polymer: ConductivePoly.png",
+   "Wikipedia (en) · Commons"
+  ],
+  [
+   "Valence Configuration of Si and Ge: ns and np",
+   "Types of Molecular Bonds. Oxygen has four valence electrons.",
+   "OpenStax"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 13,
+ "import": {
+  "checked": 25,
+  "imported": 24,
+  "added": 24,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-phy12-semdasc-v3-104",
+    "reasons": [
+     "duplicate of existing card wc-phy12-semdasc-v3-074"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy12-semdasc-v3-093",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Capacitor Filter: Smoothing Rectified DC",
+   "gist": "A large capacitor connected in parallel with the load filters out AC ripples by charging to the peak voltage and discharging slowly through the load.",
+   "core": "The output of a rectifier is unidirectional but pulsating. To obtain steady DC, a filter is needed. A capacitor input filter, the most common type, utilizes a capacitor (C) in parallel with the load (RL). During the rising part of the rectified pulse, the capacitor charges to the peak voltage Vp. As the pulse drops, the capacitor discharges through RL. If the time constant τ = RL C is significantly larger than the period of the AC input, the voltage drop is minimal. This results in a smoothed output voltage that remains close to the peak value. The filter's effectiveness depends on the discharge rate being slower than the frequency of the input pulses.",
+   "formula": "\\tau = R_L C",
+   "example": "A full-wave rectifier operates at 50 Hz (period T = 10 ms). To smooth the output, a 1000 μF capacitor is used with a 1 kΩ load. The time constant τ = (1000 Ω) × (1000 × 10⁻⁶ F) = 1.0 s. Since τ (1000 ms) >> T (10 ms), the ripple is very small. Check: 1.0 is in units of seconds (Ω·F = s).",
+   "shortcut": "For effective filtering, ensure RL C >> T, where T is the time period of the rectified pulses. The output DC voltage will then stay near V(peak).",
+   "insight": "Think of the capacitor as a water tank. The rectifier 'pumps' water in bursts, but the tank's large capacity allows it to supply a steady stream to the load.",
+   "trap": "Connecting the filter capacitor in series with the load resistor. It must be in parallel to maintain voltage; in series, it would block DC.",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/ed6f36d899f1b9e2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Capacitor Filter: Smoothing Rectified DC",
+      "τ = RL C"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-094",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Reverse Saturation Current in Diodes",
+   "gist": "Reverse bias current is small (~μA) and remains nearly constant with voltage because it is limited by minority carrier concentration, not the applied field.",
+   "core": "When a diode is reverse biased, the p-side is negative and the n-side is positive. The applied field aligns with the built-in barrier field, widening the depletion region. This almost entirely stops the diffusion of majority carriers. However, minority carriers (electrons in p-side, holes in n-side) that wander near the junction are swept across by the field, creating a drift current. This current is called the reverse saturation current. It is very small because minority carrier density is low in doped semiconductors. Crucially, even a small reverse voltage is enough to sweep all available minority carriers, so increasing voltage further doesn't significantly increase current until breakdown occurs.",
+   "example": "A Silicon diode at room temperature shows a reverse current of 1 μA at -2 V. If the voltage is increased to -5 V, the current remains approximately 1 μA. It only rises sharply if the voltage exceeds the breakdown limit, say -50 V.\nCheck: Current is independent of V before breakdown.",
+   "shortcut": "Reverse current is limited by 'minority carrier concentration', not by the magnitude of the applied reverse voltage.",
+   "insight": "Imagine a vacuum cleaner (the field) sucking up dust (minority carriers). Once all the dust near the nozzle is gone, increasing the suction power doesn't get more dust.",
+   "trap": "Thinking reverse current increases linearly with voltage like a resistor; it actually stays flat (saturated) until breakdown.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/b653bd3babcb5098.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Reverse Saturation Current in Diodes",
+      "not the applied field"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-095",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Diode Resistance Calculation (Ex 14.4)",
+   "gist": "Diode resistance is not a single value; it is calculated as the ratio of voltage to current at a specific point on the V-I characteristic curve.",
+   "core": "Unlike a linear resistor where V/I is constant, a semiconductor diode is a non-ohmic device. Its resistance depends on the operating point. For a specific DC voltage and current, the static resistance is simply R = V/I. In Example 14.4, we examine a Silicon diode. At a forward current of 15 mA, the curve provides a specific voltage (typically ~0.75 V), and we calculate the resistance. In reverse bias, such as -10 V, the current is extremely low (e.g., 1 μA), leading to a very high resistance. This drastic change from low forward resistance to high reverse resistance defines the diode's utility as a rectifier. Resistance is always positive regardless of bias polarity.",
+   "formula": "R = \\frac{V}{I}",
+   "example": "At forward bias ID = 15 mA, VD = 0.75 V, then R = 0.75/(15 × 10⁻³) = 50 Ω. At reverse bias VD = -10 V, ID = -1 μA, then R = |-10 / (-10⁻⁶)| = 10⁷ Ω.\nCheck: Reverse R (10 MΩ) >> Forward R (50 Ω).",
+   "shortcut": "In forward bias, R is small (~tens of ohms); in reverse bias, R is huge (~megohms).",
+   "insight": "The diode acts like a door that is easy to push open (forward) but locked shut (reverse).",
+   "trap": "Using the same resistance value for both forward and reverse bias calculations.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/789e69593b6b5bc3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Diode Resistance Calculation (Ex 14.4)",
+      "R = V/I",
+      "Resistance is always positive regardless of bias polarity"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-096",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Silicon Diode Characteristic and Knee Voltage",
+   "gist": "Silicon diodes show negligible current until the forward voltage reaches a threshold or 'knee' voltage of approximately 0.7 V.",
+   "core": "The V-I characteristic of a Silicon diode is non-linear. Initially, as the forward voltage increases, the current remains very low because the applied voltage is still less than the barrier potential V₀. The depletion layer is being thinned, but the barrier still blocks most carriers. Once the applied voltage approaches the 'knee' or threshold voltage (≈ 0.7 V for Si, 0.2 V for Ge), the barrier height becomes small enough for significant carrier injection. Beyond this point, the current increases exponentially with even small increases in voltage. This threshold voltage is a critical parameter for circuit design, as the diode effectively 'turns on' only after this value is crossed.",
+   "formula": "V_{threshold} \\approx 0.7\\text{ V (Si)}",
+   "example": "A Silicon diode is in a circuit. At V = 0.4 V, I ≈ 0 mA. At V = 0.6 V, I = 1 mA. At V = 0.7 V, I = 10 mA. At V = 0.8 V, I = 20 mA. The rapid rise occurs after 0.7 V.\nCheck: Current increases from 1 to 10 mA with only 0.1 V change.",
+   "shortcut": "For Silicon, assume the diode starts conducting significantly at 0.7 V. Below this, treat it as an open circuit.",
+   "insight": "The knee voltage is like the minimum pressure needed to push open a spring-loaded valve.",
+   "trap": "Assuming the diode conducts perfectly starting from 0 V. It needs to overcome the barrier first.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/b3547994294edb40.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "V (V)",
+      "min": 0,
+      "max": 1
+     },
+     "y": {
+      "label": "I (mA)",
+      "min": 0,
+      "max": 15
+     },
+     "curves": [
+      {
+       "fn": "10*exp(10*(x-0.7))",
+       "label": "Si characteristic"
+      }
+     ],
+     "points": [
+      {
+       "x": 0.7,
+       "y": 10,
+       "label": "V=0.7V, I=10mA"
+      }
+     ],
+     "caption": "Forward V-I characteristic of Silicon diode"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-097",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "High Reverse Resistance of Silicon Diodes",
+   "gist": "In reverse bias, a Silicon diode behaves almost like an open circuit with resistance reaching the range of 10⁷ Ω (10 MΩ).",
+   "core": "When a p-n junction is reverse biased, the depletion layer width increases, creating a formidable barrier for majority carriers. The only current flowing is the reverse saturation current (Iₛ) due to minority carriers. Since Iₛ is extremely small (in microamperes or nanoamperes for Silicon), the ratio V/I becomes very large. For instance, at a reverse voltage of 10 V and a leakage current of 1 μA, the resistance is 10 million ohms. This high resistance is what prevents current flow in the reverse direction. However, if the voltage exceeds the breakdown voltage (Vbr), the resistance drops abruptly as current surges, which can destroy a general-purpose diode via overheating.",
+   "formula": "r_{rb} = \\frac{V_{reverse}}{I_{reverse}}",
+   "example": "For a Silicon diode, at V = -10 V, the measured current is -1 μA. The reverse resistance is rrb = |-10 / (-1 × 10⁻⁶)| = 10,000,000 Ω = 1.0 × 10⁷ Ω.\nCheck: 10 / 10⁻⁶ = 10⁷. Units are Ohms (Ω).",
+   "shortcut": "In reverse bias (before breakdown), the diode resistance is effectively infinite for most low-frequency circuit approximations.",
+   "insight": "The reverse-biased diode is like a dam. It holds back the flow completely until the water pressure (voltage) becomes high enough to break the dam.",
+   "trap": "Forgetting to convert μA to Amperes when calculating resistance in Ohms.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/baaa504fb874cca1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "High Reverse Resistance of Silicon Diodes",
+      "rrb = Vreverse/Ireverse",
+      "the resistance drops abruptly as current surges"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-098",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Stoichiometry in Compound Semiconductors",
+   "gist": "In an ideal Gallium Arsenide (GaAs) crystal, the atomic ratio of Gallium to Arsenic must be precisely 1:1 to maintain its semiconductor properties.",
+   "core": "Gallium Arsenide is a compound semiconductor formed from elements of Group III (Ga) and Group V (As). In a perfect crystal lattice, each Gallium atom is bonded to four Arsenic atoms in a tetrahedral structure, and vice versa. This requires the number of Ga atoms to exactly equal the number of As atoms, maintaining a 1:1 stoichiometry. Deviations from this ratio create intrinsic defects, such as vacancies or antisites (where a Ga atom sits on an As site), which act as unwanted donors or acceptors. Such imbalances significantly alter the electrical and optical properties of the material. Controlled doping is then added to create n-type or p-type regions for devices like LEDs and high-speed transistors.",
+   "formula": "\\text{Ratio (Ga:As)} = 1:1",
+   "example": "A sample of GaAs contains 10²² atoms of Gallium. For it to be a stoichiometric compound semiconductor, it must also contain exactly 10²² atoms of Arsenic.\nCheck: 10²²/10²² = 1.",
+   "shortcut": "Compound semiconductors like GaAs, InP, or CdS require exact chemical proportions to function correctly as base materials.",
+   "insight": "Think of it like a dance where every person needs exactly one partner. If there are extra men or women, the 'purity' of the dance formation is broken.",
+   "trap": "Confusing stoichiometry with doping; stoichiometry is the base 1:1 ratio, while doping is the deliberate addition of tiny amounts of other elements.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/bb565183f50a59e5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Stoichiometry in Compound Semiconductors",
+      "Ratio (Ga:As) = 1:1"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-099",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Choosing Dopants for Silicon and Germanium",
+   "gist": "Dopants are selected from periodic groups III or V to match the size of tetravalent Si or Ge atoms, ensuring the crystal lattice remains undistorted.",
+   "core": "The electrical conductivity of pure (intrinsic) semiconductors like Silicon or Germanium is too low for practical electronic devices at room temperature. To enhance it, we deliberately add specific impurity atoms in a process called doping. These dopants must fit into the original semiconductor lattice sites without causing significant structural distortion. Therefore, a critical requirement is that the dopant atom size must be nearly identical to the host atom. For tetravalent Si (Group 14), we use pentavalent elements (Group 15) like Phosphorus (P) or Arsenic (As) for n-type, and trivalent elements (Group 13) like Boron (B) or Aluminium (Al) for p-type. Higher doping levels drastically increase the majority carrier concentration.",
+   "example": "A Silicon crystal contains 5 × 10²⁸ atoms per m³. If it is doped with Arsenic at a concentration of 1 ppm (part per million), the number of donor atoms ND added is (1/10⁶) × 5 × 10²⁸ = 5 × 10²² atoms per m³. Since each Arsenic atom provides one free electron, the conductivity increases by many orders of magnitude. Check: Unit is m⁻³.",
+   "shortcut": "Rule of Thumb: Choose neighbors of Group 14 in the periodic table (Group 13 or 15) to maintain the lattice constant and avoid crystal strain.",
+   "insight": "Think of it like replacing a brick in a wall. If the new brick is too big or too small, the whole wall becomes unstable. Size matching preserves the crystal's integrity.",
+   "trap": "Assuming any impurity increases conductivity; only specific 'dopant' atoms with matching sizes and specific valencies work effectively.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/5391f497ca6fb9f0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Choosing Dopants for Silicon and Germanium",
+      "ensuring the crystal lattice remains undistorted"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-100",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "n-type Semiconductors: Electrons as Majority Carriers",
+   "gist": "Doping Silicon with pentavalent atoms (P, As, Sb) creates free conduction electrons, making them the majority charge carriers (nₑ >> nh).",
+   "core": "When a pentavalent atom like Phosphorus (P) replaces a Silicon atom, four of its valence electrons form covalent bonds with neighbors. The fifth electron is weakly bound to the donor core, requiring very little energy (~0.05 eV for Si) to enter the conduction band. At room temperature, almost all such donor atoms are ionized. These 'donor' impurities provide a large number of electrons (nₑ) independent of temperature. While intrinsic holes (nh) still exist, their concentration drops because the excess electrons increase the rate of recombination. Thus, in n-type materials, electrons are majority carriers and holes are minority carriers. The crystal remains electrically neutral as the positive ion cores balance the free electrons.",
+   "formula": "n_e n_h = n_i^2",
+   "example": "In Si, ni = 1.5 × 10¹⁶ m⁻³. If doped with P such that ne ≈ ND = 5 × 10²² m⁻³, the hole concentration nh = ni² / ne = (1.5 × 10¹⁶)² / (5 × 10²²) = 2.25 × 10³² / (5 × 10²²) = 4.5 × 10⁹ m⁻³. Here, ne is about 10¹³ times larger than nh. Check: nh is much smaller than ni, as expected.",
+   "shortcut": "In n-type: ne ≈ ND (Donor concentration) and ne >> nh. The mass action law ne nh = ni² always holds at thermal equilibrium.",
+   "insight": "The 'n' in n-type stands for negative, referring to the charge of the majority carriers (electrons), even though the bulk material itself is neutral.",
+   "trap": "Thinking an n-type semiconductor has a net negative charge. It is electrically neutral; the free electrons are balanced by the positive donor ions.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/b04834ac258cf676.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "n",
+     "dopant": "P",
+     "caption": "n-type Si lattice with Pentavalent Phosphorus dopant"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-101",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Acceptor Level Eᴀ and Hole Generation",
+   "gist": "Trivalent impurities create an acceptor level Eᴀ just above the valence band, allowing electrons to jump up and leave holes behind.",
+   "core": "In a p-type semiconductor, trivalent dopants (like Boron or Aluminium) have one fewer valence electron than Silicon. This creates a vacancy or hole in one of the four covalent bonds. On an energy band diagram, this appears as an acceptor energy level Eᴀ located slightly above the top of the valence band Eᴠ. With a very small thermal energy supply, an electron from the valence band can easily jump to fill this level, becoming trapped at the acceptor site. This leaves a mobile hole in the valence band for conduction. Alternatively, we say the hole from Eᴀ 'sinks' into the valence band. This process happens at room temperature for almost all dopants.",
+   "formula": "E_A - E_V \\approx 0.01\\text{ to }0.05\\text{ eV}",
+   "example": "In Silicon, the acceptor level Eᴀ is about 0.05 eV above Eᴠ. If thermal energy kBT is 0.026 eV at 300 K, many electrons can jump the 0.05 eV gap. This is much easier than crossing the 1.1 eV intrinsic gap. Check: 0.05 eV << 1.1 eV.",
+   "shortcut": "Electrons rise up to gain energy; holes 'fall' down into the valence band to represent the same energy gain process.",
+   "insight": "The trivalent atom becomes a fixed negative ion once it accepts an electron, while the hole it creates is free to move through the lattice.",
+   "trap": "Thinking the hole itself jumps up to the acceptor level; actually an electron from the valence band moves up to Eᴀ, and the vacancy it leaves behind is the hole in the valence",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/47132e5f4f8435f1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Acceptor Level Eᴀ and Hole Generation",
+      "EA - EV ≈ 0.01 to 0.05 eV"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-102",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Intrinsic Carrier Concentration in Silicon",
+   "gist": "Pure silicon at 300 K has an intrinsic carrier density nᵢ = 1.5 × 10¹⁶ m⁻³, where the number of electrons equals the number of holes.",
+   "core": "In an intrinsic (pure) semiconductor, charge carriers are generated solely by thermal excitation across the energy gap Eɢ. Every electron that jumps from the valence band to the conduction band leaves behind exactly one hole. Thus, the concentration of free electrons nₑ and holes nₕ are equal, defined as nᵢ. For Silicon at room temperature, nᵢ is approximately 1.5 × 10¹⁶ per cubic metre. While this sounds large, it is tiny compared to the ~5 × 10²⁸ atoms/m³ in the crystal. This low concentration limits the practical use of pure semiconductors in devices, necessitating doping to increase conductivity. The value of nᵢ increases exponentially with temperature.",
+   "formula": "n_e = n_h = n_i",
+   "example": "In a pure Silicon crystal with 5 × 10²⁸ atoms/m³, only one in every 3.3 × 10¹² atoms is ionized at room temperature (1.5 × 10¹⁶ / 5 × 10²⁸). This results in very high resistivity. Check: nᵢ² = 2.25 × 10³² m⁻⁶.",
+   "shortcut": "Remember nᵢ for Silicon is ~10¹⁶ m⁻³ at room temperature; for Germanium, it is significantly higher (~10¹⁹ m⁻³).",
+   "insight": "Intrinsic conduction is like a crowded room where a person can only move if someone else leaves a seat; nᵢ counts these rare empty seats/moving people.",
+   "trap": "Assuming nᵢ is constant; it actually depends strongly on the specific material's band gap and the absolute temperature.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "semiconducto/1b68886938e1a53f.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "mitopencourseware · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "mitopencourseware",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MIT_6.777J_-_2.372J_Design_and_Fabrication_of_Microelectromechanical_Devices%2C_Spring_2007_-_Intrinsic_Carrier_Concentration_-_3362497677.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-103",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Mass Action Law and Minority Carriers",
+   "gist": "In doped semiconductors, the product of electron and hole concentrations is constant: nₑnₕ = nᵢ². Doping increases one and suppresses the other.",
+   "core": "When a semiconductor is doped, the concentration of one carrier type (majority) increases drastically. According to the Law of Mass Action, the product nₑnₕ remains equal to nᵢ² at a given temperature. In n-type material, the large number of electrons (nₑ ≈ ND) increases the probability of recombination with holes. This causes the hole concentration nₕ to drop significantly below its intrinsic value. Consequently, holes become minority carriers. The same logic applies to p-type materials where holes are majority and electrons are minority. This equilibrium holds because the rate of generation (thermal) must balance the rate of recombination.",
+   "example": "Pure Si has nᵢ = 1.5 × 10¹⁶ m⁻³. Doped with 1 ppm Arsenic (ND = 5 × 10²² m⁻³). Then nₑ ≈ 5 × 10²² m⁻³. Hole density nₕ = nᵢ²/nₑ = (1.5 × 10¹⁶)² / (5 × 10²²) = 2.25 × 10³² / 5 × 10²² = 4.5 × 10⁹ m⁻³. Check: 4.5 × 10⁹ m⁻³ unit is correct.",
+   "shortcut": "For donor doping ND, majority nₑ ≈ ND and minority nₕ = nᵢ²/ND. The majority carrier density is essentially the dopant density.",
+   "insight": "Doping doesn't just add one type of carrier; it actively 'cleans out' the other type through increased recombination.",
+   "trap": "Using nₑ = ND + nᵢ; since ND (~10²²) >> nᵢ (~10¹⁶), we just use nₑ ≈ ND. Don't waste time adding the tiny nᵢ.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/ffca57540cf680c6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Mass Action Law and Minority Carriers",
+      "In doped semiconductors"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-104",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Extrinsic Semiconductors: n-type and p-type Doping",
+   "gist": "Adding ppm levels of pentavalent or trivalent impurities to Si/Ge vastly boosts conductivity by creating majority carriers.",
+   "core": "Intrinsic semiconductors have low conductivity at room temperature, necessitating doping. In n-type semiconductors, pentavalent dopants (P, As, Sb) provide extra electrons. Four electrons form covalent bonds with Si, while the fifth is loosely bound (ionization energy ~0.01 eV for Ge, ~0.05 eV for Si). Electrons are majority carriers (ne ≫ nh). In p-type, trivalent dopants (B, Al, In) create vacancies or holes. A nearby Si electron fills the hole, leaving a new hole behind. Holes are majority carriers (nh ≫ ne). In both, ne nh = ni² holds at thermal equilibrium, and the overall crystal remains electrically neutral. High doping reduces minority carrier concentration via increased recombination.",
+   "formula": "n_e n_h = n_i^2",
+   "example": "A Si crystal (5 × 10²⁸ atoms/m³) is doped with 1 ppm As. Donor concentration ND = 5 × 10²⁸ × 10⁻⁶ = 5 × 10²² m⁻³. Since ND ≫ ni (1.5 × 10¹⁶), ne ≈ 5 × 10²² m⁻³. Then nh = ni² / ne = (2.25 × 10³²) / (5 × 10²²) = 4.5 × 10⁹ m⁻³. Check: ne is m⁻³.",
+   "shortcut": "Doping with Group V gives n-type (Negative/electron rich); Group III gives p-type (Positive/hole rich). Use ne ≈ ND for n-type and nh ≈ NA for p-type.",
+   "insight": "Doping doesn't just add one type of carrier; it actively suppresses the other type through recombination, making the majority carrier dominate by several orders of magnitude.",
+   "trap": "Thinking an n-type or p-type semiconductor is electrically charged. The number of protons and electrons in the total crystal remains exactly equal; it is neutral.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/5957245a78f6fa94.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "p_schematic",
+     "caption": "Schematic representation of p-type semiconductor"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-105",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Charge carriers in semiconductors: electrons and holes",
+   "gist": "A free electron carries -q charge, while a vacant bond (hole) acts as a +q charge carrier. Total current is the sum of both carrier currents.",
+   "core": "In a semiconductor lattice like Si or Ge, thermal energy can break a covalent bond, ejecting an electron into the conduction band. This free electron carries a charge -q. The vacancy left in the valence bond is called a hole, possessing an effective charge of +q. While the free electron moves independently through the crystal, holes move when a bound electron from a neighboring covalent bond jumps into the vacancy. This apparent motion of the hole is towards the negative potential, contributing to a hole current Iₕ. Since both move, the total current I equals the sum of the electron current Iₑ and the hole current Iₕ. In intrinsic semiconductors, the number of free electrons nₑ equals the number of holes nₕ.",
+   "formula": "I = I_e + I_h",
+   "example": "In a sample, the electron current is measured as 2.5 μA and the hole current as 1.2 μA. The total current flowing through the semiconductor is I = Iₑ + Iₕ = 2.5 + 1.2 = 3.7 μA. Check: Total current must be greater than any individual carrier current.",
+   "shortcut": "Remember that while electrons and holes move in opposite directions, their currents add up because they have opposite charges.",
+   "insight": "Think of a hole as a seat in a crowded theater. If someone moves to an empty seat, the person moves one way, but the 'empty seat' effectively moves the other way.",
+   "trap": "Mistakenly subtracting Iₕ from Iₑ because they move in opposite directions. Both contribute to the same net current direction.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/7d00c9c6fdac3642.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Charge carriers in semiconductors: electrons and holes",
+      "I = Iₑ + Iₕ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-106",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Lattice spacing and band gap in group IV elements",
+   "gist": "Carbon, Silicon, and Germanium share a diamond-like structure. Carbon's small 3.56 Å spacing and tight bonding make it an insulator.",
+   "core": "Carbon, Silicon, and Germanium all crystallize in a diamond-like lattice where each atom is tetrahedrally bonded to four neighbors. The lattice spacing 'a' reflects the atomic size and bond strength: it is 3.56 Å for C, 5.43 Å for Si, and 5.66 Å for Ge. In Carbon, the valence electrons are in the second orbit, very close to the nucleus, resulting in a very high ionization energy and a large energy gap (Eg). Consequently, at room temperature, almost no electrons can jump to the conduction band, making C an insulator. In Si and Ge, the larger orbits and spacing lead to smaller Eg, allowing significant thermal excitation into the conduction band, thus behaving as semiconductors.",
+   "example": "The lattice spacing for Carbon is 3.56 Å, for Silicon 5.43 Å, and for Germanium 5.66 Å. Since Carbon has the smallest spacing and smallest atomic radius (n=2 shell), its electrons are most tightly bound, leading to a large energy gap > 5 eV. Check: 3.56 Å is the smallest value among the three.",
+   "shortcut": "Smaller lattice spacing and lower principal quantum number 'n' generally imply a larger energy band gap.",
+   "insight": "The diamond-like structure is a signature of group IV elements, but the physical property (insulator vs semiconductor) is decided by the 'grip' the nucleus has on valence electrons.",
+   "trap": "Assuming all diamond-structured materials are semiconductors. Carbon (diamond) is a classic insulator due to its large band gap.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/f87bd390ef41a70a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Lattice spacing and band gap in group IV elements",
+      "the larger orbits and spacing lead to smaller Eg"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-107",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Multi-electrode Tubes: Tetrodes and Pentodes",
+   "gist": "Vacuum tubes with four electrodes are known as tetrodes, while those with five electrodes are called pentodes, used to improve performance.",
+   "core": "To overcome limitations of the triode, such as inter-electrode capacitance, additional grids were added. A tetrode contains four electrodes: cathode, plate, control grid, and a screen grid. A pentode adds a fifth electrode, the suppressor grid, to prevent secondary emission of electrons from the plate. These extra electrodes allow the device to operate at higher frequencies and provide higher amplification. Despite their sophistication, they share the same drawbacks as all vacuum tubes: bulkiness, high power consumption for heating, and lower reliability compared to modern semiconductor equivalents. They are still used in some high-power radio transmitters.",
+   "example": "A pentode has 5 electrodes. If a circuit uses 10 pentodes, the total number of electrodes involved is 10 × 5 = 50. Each requires precise voltage biasing. Check: Electrode count is a simple integer.",
+   "shortcut": "Di- (2), Tri- (3), Tetr- (4), Pent- (5). The suffix '-ode' denotes the electrode count.",
+   "insight": "Adding grids is like adding more filters or gates in a tunnel to better manage the traffic flow and prevent back-pressure.",
+   "trap": "Confusing the number of grids with the total electrodes. A pentode has 3 grids + 1 cathode + 1 plate = 5 electrodes.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "semiconducto/f75ad901b396014a.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Alex P. Kok · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Alex P. Kok",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vacuum_tube_Philips_EF9_pentode_IMG_7890.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-108",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Origins of Modern Solid-State Electronics",
+   "gist": "The developmental journey of modern solid-state semiconductor electronics began in the 1930s, focusing on crystalline materials.",
+   "core": "While the transistor was a 1948 milestone, the theoretical and experimental groundwork began in the 1930s. Scientists started investigating how certain crystals could conduct electricity differently than metals. This 'solid-state' approach was revolutionary because it relied on the internal physics of the crystal lattice rather than moving electrons through a vacuum. Researchers found that by introducing impurities or creating junctions between different types of semiconductors, they could mimic the 'gate' action of vacuum tubes. This era saw the first deep understanding of energy bands and the realization that charge carriers could be holes as well as electrons.",
+   "example": "If research began in 1930 and the transistor was patented in 1948, the foundational period lasted 1948 - 1930 = 18 years of intense solid-state investigation. Check: Time interval in years.",
+   "shortcut": "1930s = Foundation; 1948 = Realization. Most physics we study now comes from this timeline.",
+   "insight": "Before we built the house (transistor), we had to spend decades understanding the chemistry of the bricks (semiconductor crystals).",
+   "trap": "Assuming solid-state electronics started only after the transistor; the research was active for nearly two decades prior.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/8f398e93127a8b5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "compare",
+     "type": "venn",
+     "left": "Vacuum Tech",
+     "right": "Solid State Tech",
+     "caption": "Transition in electronic hardware focus"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-109",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "LCD vs. CRT: The Impact of Solid-State Technology",
+   "gist": "Solid-state electronics enabled the replacement of bulky, high-voltage Cathode Ray Tube (CRT) displays with slim, efficient LCD monitors.",
+   "core": "A Cathode Ray Tube (CRT) works by accelerating electrons through a vacuum onto a phosphor screen, requiring high voltage (kV range) and significant depth for the electron gun. Solid-state technology replaced this with Liquid Crystal Displays (LCD). In LCDs, semiconductor thin-film transistors (TFTs) control individual pixels. Since there is no need for a vacuum or a long acceleration path, the displays can be flat. This shift reduced power consumption from hundreds of watts to just a few watts and eliminated the x-ray hazards associated with high-voltage CRTs. This is a primary example of how semiconductor electronics changed daily life.",
+   "example": "A 21-inch CRT might have a depth of 50 cm. A 21-inch LCD has a depth of about 5 cm. The reduction in space is (50-5)/50 = 90%. Check: Dimensions are in centimeters (cm).",
+   "shortcut": "CRT = Vacuum + High Voltage + Bulky. LCD = Solid State + Low Voltage + Thin.",
+   "insight": "A CRT is like a projector that needs distance to work; an LCD is like a painting where every spot produces its own effect.",
+   "trap": "Attributing LCDs to vacuum technology; they are entirely dependent on solid-state semiconductor control.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "semiconducto/0f6ad6dfa2781604.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Vector: Interiot , Raster: Theresa Knott · CC BY-SA 3.0",
+    "licence": "CC BY-SA 3.0",
+    "author": "Vector: Interiot , Raster: Theresa Knott",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cathode_ray_tube_diagram-en.svg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-110",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Galena Crystals: Early Radio Wave Detectors",
+   "gist": "Naturally occurring galena (Lead sulphide) crystals served as early solid-state detectors for radio waves before modern diodes existed.",
+   "core": "Long before high-purity silicon was available, 'crystal radio' sets used galena (PbS) to rectify radio signals. A fine wire called a 'cat's whisker' was pressed against the crystal surface. This formed a crude point-contact diode that allowed current to flow in one direction but not the other, extracting audio from the radio carrier wave. This proved that solids could provide the same 'one-way' valve action as vacuum diodes. While erratic and sensitive to mechanical vibration, these were the first widespread applications of semiconductor properties in electronics. Modern semiconductor science grew from trying to understand why these crystals worked.",
+   "example": "A radio signal at 1 MHz oscillates 1,000,000 times per second. The crystal rectifies it by passing current mainly in one direction, so each cycle yields a pulsed signal that is then smoothed to recover audio. Check: frequency is in Hertz (Hz).",
+   "shortcut": "Galena = Natural Semiconductor. 'Cat's whisker' = Early point-contact diode.",
+   "insight": "Early radio was like 'prospecting'; you had to probe the crystal with a wire to find a 'sensitive spot' that worked.",
+   "trap": "Thinking galena is a metal; it is a semiconductor compound (Lead Sulphide) which is why it can rectify.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "semiconducto/abdb08da493bc517.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Ivar Leidus · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Ivar Leidus",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Galena_-_Huallanca%2C_Bologesi%2C_Ancash%2C_Peru.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-111",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Organic Compound Semiconductors: Anthracene",
+   "gist": "Anthracene and doped pthalocyanines are examples of inorganic-free organic compound semiconductors.",
+   "core": "Semiconductors are not limited to elements like Silicon. Compound semiconductors can be inorganic, like Gallium Arsenide (GaAs), or organic. Anthracene is a small-molecule organic semiconductor, while doped pthalocyanines represent another class of organic compounds used in electronic applications. These materials differ from traditional semiconductors in their molecular bonding, which is usually van der Waals or hydrogen bonding rather than covalent lattices. They provide a pathway for flexible and lightweight electronics. However, most commercial devices today still rely on inorganic Si or Ge due to their superior stability and carrier mobility.",
+   "example": "A researcher compares the band gap of an organic crystal. Anthracene has a wide energy gap of approximately 3.7 eV in its pure crystalline form, putting it near the insulator-semiconductor boundary. Check: eV is a unit of energy.",
+   "shortcut": "Remember: Anthracene = Organic; Doped Pthalocyanines = Organic.",
+   "insight": "Organic semiconductors allow for 'printable' electronics, where circuits can be printed onto plastic sheets like newspaper.",
+   "trap": "Assuming all semiconductors must contain a metal or a metalloid like Silicon. Organic ones are carbon-based.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "semiconducto/2dd92aa3b631a70f.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Smokefoot · CC BY-SA 4.0",
+    "licence": "CC BY-SA 4.0",
+    "author": "Smokefoot",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SegStackEdgeOnHMTFCQ.jpg",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-112",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Organic Polymer Semiconductors: Polypyrrole",
+   "gist": "Polypyrrole, polyaniline, and polythiophene are semiconducting polymers used in molecular electronics.",
+   "core": "Conducting and semiconducting polymers are long-chain carbon molecules that exhibit electronic properties typically found in solids. Polypyrrole, polyaniline, and polythiophene are prominent examples where the conjugation of double bonds along the polymer backbone allows for charge transport. By 'doping' these polymers with specific ions, their conductivity can be tuned over several orders of magnitude. These materials are the basis for polymer electronics, offering advantages like flexibility, low-cost processing, and biocompatibility. Their performance is generally lower than crystalline silicon but is sufficient for displays and sensors.",
+   "example": "Consider a thin film of polyaniline. By changing its oxidation state (doping), its conductivity can be varied from 10⁻⁹ S/m to over 100 S/m. Check: S/m is the unit for conductivity σ.",
+   "shortcut": "Poly-prefix usually indicates a polymer semiconductor: Polypyrrole, Polyaniline, Polythiophene.",
+   "insight": "These polymers combine the mechanical properties of plastics with the electrical properties of semiconductors.",
+   "trap": "Confusing organic polymers with simple organic compounds like anthracene; polymers are long-chain molecules.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "semiconducto/7907a13ceafb2aaa.webp",
+    "kind": "free",
+    "source": "Wikipedia (en) · Commons",
+    "credit": "Smokefoot · Public domain",
+    "licence": "Public domain",
+    "author": "Smokefoot",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ConductivePoly.png",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-113",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Outer Electron Orbit of Silicon (n = 3)",
+   "gist": "The valence electrons of a Silicon atom (atomic number 14) are located in the third principal orbit (n = 3).",
+   "core": "Silicon (Si) is an elemental semiconductor with an atomic number of 14. Its electronic configuration is 1s² 2s² 2p⁶ 3s² 3p². The outermost shell, which determines its chemical and electrical properties, is the third orbit (n = 3). In a crystal lattice, these n = 3 electrons participate in covalent bonding with four neighboring Si atoms. Because these valence electrons are in the third shell, they are relatively closer to the nucleus compared to Germanium, resulting in a larger band gap (1.1 eV for Si vs 0.7 eV for Ge). This makes Si devices more stable at higher temperatures.",
+   "example": "Silicon has 14 protons. 2 electrons in n=1, 8 in n=2, and 4 in n=3. Total = 2+8+4 = 14. Check: Outer shell is indeed n=3.",
+   "shortcut": "Si is 3rd period (n=3), Ge is 4th period (n=4).",
+   "insight": "The shell number defines the physical size of the atom and the energy spacing between bands in the solid.",
+   "trap": "Confusing the number of valence electrons (4) with the principal quantum number of the valence shell (3).",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/397830fb219dc553.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Outer Electron Orbit of Silicon (n = 3)",
+      "Its electronic configuration is 1s² 2s² 2p⁶ 3s² 3p²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-114",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Valence Configuration of Si and Ge: ns and np",
+   "gist": "Silicon and Germanium both possess four valence electrons, specifically two in the s-subshell and two in the p-subshell.",
+   "core": "Both Silicon (Si) and Germanium (Ge) belong to Group 14 of the periodic table. They have four electrons in their outermost shell. Specifically, for an isolated atom, these four electrons occupy the ns² np² states (n=3 for Si, n=4 for Ge). In a solid crystal of N atoms, these 4N valence electrons are distributed among 8N available energy states (2N in s and 6N in p subshells). When the atoms come close to form a lattice, these levels split into the valence band and conduction band, each containing 4N states. At 0 K, the 4N electrons completely fill the valence band.",
+   "example": "For Si (Z=14), the configuration is [Ne] 3s² 3p². Total valence electrons = 2 (from 3s) + 2 (from 3p) = 4. Check: 4 electrons total.",
+   "shortcut": "Group 14 = 4 valence electrons. Tetravalent bonding structure.",
+   "insight": "The hybridisation of these s and p states in the crystal leads to the tetrahedral covalent structure.",
+   "trap": "Mistakenly thinking Si has 2 valence electrons because of the p-subshell; you must count both s and p.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "semiconducto/61ed722908e14a21.webp",
+    "kind": "free",
+    "source": "OpenStax",
+    "credit": "OpenStax, University Physics Volume 3 · CC BY 4.0",
+    "licence": "CC BY 4.0",
+    "author": "OpenStax, University Physics Volume 3",
+    "source_url": "https://github.com/openstax/osbooks-university-physics-bundle/blob/main/modules/m58592/index.cnxml",
+    "family": "photo",
+    "lane": "webimg"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-115",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Energy Band Structure in Metals",
+   "gist": "Metals are defined by either a partially filled conduction band or an overlap between valence and conduction bands.",
+   "core": "Electrical conduction in solids depends on the availability of empty energy states near occupied ones. In metals, two scenarios occur: 1) The highest energy band is only partially filled with electrons, so they can easily move to empty higher levels within the same band. 2) The filled valence band overlaps with an empty conduction band. In both cases, there is no 'Energy Gap' (Eg = 0). This allows for a massive concentration of free charge carriers even at absolute zero temperature. Consequently, metals show high conductivity that typically decreases as temperature increases due to increased lattice vibrations (phonons) scattering the electrons.",
+   "example": "A Copper wire has a resistivity ρ ≈ 1.7 × 10⁻⁸ Ω·m. Its conductivity σ = 1/ρ = 1 / (1.7 × 10⁻⁸) ≈ 5.8 × 10⁷ S/m. Check: S/m is the inverse of Ω·m.",
+   "shortcut": "Metals: Eg = 0. Conduction and Valence bands touch or overlap.",
+   "insight": "In metals, the 'sea of electrons' is always ready to flow because there is no energy barrier to jump.",
+   "trap": "Assuming metals always have a full valence band; in many metals, the valence band itself is the partially filled conduction band.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/f5cc8d4783e47af4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "band",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "band",
+     "kind": "conductor",
+     "Eg": 0,
+     "caption": "Energy bands in a metal with zero band gap"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-116",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Semiconductor Band Gap: 0.2 eV < Eg < 3 eV",
+   "gist": "Semiconductors possess a small energy gap (Eg < 3 eV), allowing some thermal excitation of electrons at room temperature.",
+   "core": "Unlike insulators, which have a large energy gap (Eg > 3 eV), semiconductors have a small, finite gap. At 0 K, a semiconductor behaves like an insulator with a full valence band and empty conduction band. As temperature rises, some electrons gain enough thermal energy to jump across Eg into the conduction band, leaving behind 'holes' in the valence band. Both the free electrons and the holes contribute to current. For Silicon, Eg ≈ 1.1 eV, and for Germanium, Eg ≈ 0.7 eV. If the gap is too large, thermal energy at room temperature (kB T ≈ 0.026 eV) is insufficient to cause conduction.",
+   "formula": "E_g < 3 \\text{ eV}",
+   "example": "Silicon has Eg = 1.1 eV. At T = 300 K, thermal energy is enough to excite a small fraction of electrons. If Eg were 6 eV (like Diamond), the material would be an insulator. Check: 1.1 < 3 eV, so Si is a semiconductor.",
+   "shortcut": "Eg > 3 eV: Insulator; Eg < 3 eV: Semiconductor; Eg = 0: Metal.",
+   "insight": "The small gap is what makes semiconductors 'tunable' via temperature or doping.",
+   "trap": "Thinking that Eg is zero for semiconductors at room temperature. The gap exists; only a few electrons cross it.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/54a7033be4946036.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "band",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "band",
+     "kind": "semiconductor",
+     "Eg": 1.1,
+     "caption": "Semiconductor energy band gap (Eg = 1.1 eV)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-117",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Classification of Solids by Conductivity and Energy Bands",
+   "gist": "Solids are classified into metals, semiconductors, and insulators based on resistivity (ρ) and the magnitude of the energy band gap (Eg).",
+   "core": "Electrical properties of solids depend on their resistivity values and energy band structure. Metals have very low resistivity (10⁻² to 10⁻⁸ Ωm), semiconductors have intermediate values (10⁻⁵ to 10⁶ Ωm), and insulators have very high resistivity (10¹¹ to 10¹⁹ Ωm). In the band model, valence electrons occupy the valence band (VB), while the conduction band (CB) is usually empty. Metals have overlapping bands or a partially filled CB. Insulators have a large gap (Eg > 3 eV). Semiconductors have a small gap (Eg < 3 eV), allowing thermal excitation of electrons from VB to CB at room temperature. Inorganic elemental semiconductors include Si and Ge, while compounds like GaAs and organic polymers like polyaniline also exist. Most modern devices rely on inorganic Si or Ge.",
+   "formula": "\\sigma = \\frac{1}{\\rho}",
+   "example": "At 300 K, pure Silicon has a band gap Eg ≈ 1.1 eV, while Diamond has Eg ≈ 5.5 eV. Because 1.1 eV < 3 eV, Si acts as a semiconductor. Since 5.5 eV > 3 eV, Diamond is an insulator. Transition of an electron in Si requires energy ΔE ≥ 1.1 eV. \nCheck: units of resistivity are Ωm.",
+   "shortcut": "Eg < 3 eV: Semiconductor. Eg > 3 eV: Insulator. Overlap: Metal. Lower resistivity (ρ) means higher conductivity (σ).",
+   "insight": "The band gap is like a hurdle; in metals, there is no hurdle (overlap), in semiconductors it is a small jump, and in insulators, the wall is too high to hop.",
+   "trap": "Confusing the units: Conductivity (σ) is measured in S m⁻¹ (Siemens per metre), while Resistivity (ρ) is in Ω m.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/9bb27a2bb129571b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Classification of Solids by Conductivity and Energy Bands",
+      "σ = 1/ρ",
+      "Most modern devices rely on inorganic Si or Ge"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy12-semdasc-v3-093": {
+   "family": "flow",
+   "steps": [
+    "Capacitor Filter: Smoothing Rectified DC",
+    "τ = RL C"
+   ]
+  },
+  "wc-phy12-semdasc-v3-094": {
+   "family": "flow",
+   "steps": [
+    "Reverse Saturation Current in Diodes",
+    "not the applied field"
+   ]
+  },
+  "wc-phy12-semdasc-v3-095": {
+   "family": "flow",
+   "steps": [
+    "Diode Resistance Calculation (Ex 14.4)",
+    "R = V/I",
+    "Resistance is always positive regardless of bias polarity"
+   ]
+  },
+  "wc-phy12-semdasc-v3-096": {
+   "family": "graph",
+   "x": {
+    "label": "V (V)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "I (mA)",
+    "min": 0,
+    "max": 15
+   },
+   "curves": [
+    {
+     "fn": "10*exp(10*(x-0.7))",
+     "label": "Si characteristic"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.7,
+     "y": 10,
+     "label": "V=0.7V, I=10mA"
+    }
+   ],
+   "caption": "Forward V-I characteristic of Silicon diode"
+  },
+  "wc-phy12-semdasc-v3-097": {
+   "family": "flow",
+   "steps": [
+    "High Reverse Resistance of Silicon Diodes",
+    "rrb = Vreverse/Ireverse",
+    "the resistance drops abruptly as current surges"
+   ]
+  },
+  "wc-phy12-semdasc-v3-098": {
+   "family": "flow",
+   "steps": [
+    "Stoichiometry in Compound Semiconductors",
+    "Ratio (Ga:As) = 1:1"
+   ]
+  },
+  "wc-phy12-semdasc-v3-099": {
+   "family": "flow",
+   "steps": [
+    "Choosing Dopants for Silicon and Germanium",
+    "ensuring the crystal lattice remains undistorted"
+   ]
+  },
+  "wc-phy12-semdasc-v3-100": {
+   "family": "lattice2d",
+   "kind": "n",
+   "dopant": "P",
+   "caption": "n-type Si lattice with Pentavalent Phosphorus dopant"
+  },
+  "wc-phy12-semdasc-v3-101": {
+   "family": "flow",
+   "steps": [
+    "Acceptor Level Eᴀ and Hole Generation",
+    "EA - EV ≈ 0.01 to 0.05 eV"
+   ]
+  },
+  "wc-phy12-semdasc-v3-102": {
+   "family": "photo"
+  },
+  "wc-phy12-semdasc-v3-103": {
+   "family": "flow",
+   "steps": [
+    "Mass Action Law and Minority Carriers",
+    "In doped semiconductors"
+   ]
+  },
+  "wc-phy12-semdasc-v3-104": {
+   "family": "lattice2d",
+   "kind": "p_schematic",
+   "caption": "Schematic representation of p-type semiconductor"
+  },
+  "wc-phy12-semdasc-v3-105": {
+   "family": "flow",
+   "steps": [
+    "Charge carriers in semiconductors: electrons and holes",
+    "I = Iₑ + Iₕ"
+   ]
+  },
+  "wc-phy12-semdasc-v3-106": {
+   "family": "flow",
+   "steps": [
+    "Lattice spacing and band gap in group IV elements",
+    "the larger orbits and spacing lead to smaller Eg"
+   ]
+  },
+  "wc-phy12-semdasc-v3-107": {
+   "family": "photo"
+  },
+  "wc-phy12-semdasc-v3-108": {
+   "family": "compare",
+   "type": "venn",
+   "left": "Vacuum Tech",
+   "right": "Solid State Tech",
+   "caption": "Transition in electronic hardware focus"
+  },
+  "wc-phy12-semdasc-v3-109": {
+   "family": "photo"
+  },
+  "wc-phy12-semdasc-v3-110": {
+   "family": "photo"
+  },
+  "wc-phy12-semdasc-v3-111": {
+   "family": "photo"
+  },
+  "wc-phy12-semdasc-v3-112": {
+   "family": "photo"
+  },
+  "wc-phy12-semdasc-v3-113": {
+   "family": "flow",
+   "steps": [
+    "Outer Electron Orbit of Silicon (n = 3)",
+    "Its electronic configuration is 1s² 2s² 2p⁶ 3s² 3p²"
+   ]
+  },
+  "wc-phy12-semdasc-v3-114": {
+   "family": "photo"
+  },
+  "wc-phy12-semdasc-v3-115": {
+   "family": "band",
+   "kind": "conductor",
+   "Eg": 0,
+   "caption": "Energy bands in a metal with zero band gap"
+  },
+  "wc-phy12-semdasc-v3-116": {
+   "family": "band",
+   "kind": "semiconductor",
+   "Eg": 1.1,
+   "caption": "Semiconductor energy band gap (Eg = 1.1 eV)"
+  },
+  "wc-phy12-semdasc-v3-117": {
+   "family": "flow",
+   "steps": [
+    "Classification of Solids by Conductivity and Energy Bands",
+    "σ = 1/ρ",
+    "Most modern devices rely on inorganic Si or Ge"
+   ]
+  }
+ }
+}

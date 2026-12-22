@@ -14,11 +14,15 @@ import { fonts, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { Heart } from "./Hud5";
 import { Star } from "./HudV5";
-import { GlassButton, LearnedStrip } from "./Overlays";
+import { RewardLine } from "@/src/match/ui/reward/RewardLine";
+import { GlassButton, LearnedList } from "./Overlays";
+import { type ReportTile, RowActions, type RowCards } from "./Learning";
 import type { Learned, Result } from "./useMatchGame";
 
-export function Results({ r, byId, learned, names, onOpen, onNext, onAgain, onSetup, reduce }: {
-  r: Result; byId: Map<string, SetDef>; learned: Learned[]; names: Record<string, string>; onOpen: (i: number) => void; onNext: () => void; onAgain: () => void; onSetup: () => void; reduce: boolean;
+/** 98b: per-set row helpers (source cards, Important star, open, report) from the play screen. */
+export type RowKit = { rc: (set: string) => RowCards; starred: (set: string) => boolean; open: (set: string) => void; star: (set: string) => void; report: (t: ReportTile) => void };
+export function Results({ r, byId, learned, names, onOpen, hasCard, onCard, onNext, onAgain, onSetup, reduce, kit }: {
+  r: Result; byId: Map<string, SetDef>; learned: Learned[]; names: Record<string, string>; onOpen: (i: number) => void; hasCard: (i: number) => boolean; onCard: (i: number) => void; onNext: () => void; onAgain: () => void; onSetup: () => void; reduce: boolean; kit: RowKit;
 }) {
   const { colors } = useTheme(), w = useWorld();
   const sum = r.summary, ro = r.round; // 94c: the server-verified round (the phone's own values when practice / unverified)
@@ -29,6 +33,7 @@ export function Results({ r, byId, learned, names, onOpen, onNext, onAgain, onSe
     <View testID="match-results" style={styles.wrap}>
       <GlassCard radius={28} style={styles.card}>
         {cleared && !reduce ? <Burst /> : null}
+        {r.revise ? <View testID="match-results-revise-tag" style={[styles.tag, { borderColor: w.deep }]}><T variant="caption" style={{ color: w.deep, fontFamily: fonts.bold }}>Revise round</T></View> : null}
         <T variant="eyebrow" style={{ color: w.accentText, letterSpacing: 1.6 }}>{cleared ? "ROUND CLEARED" : ro.livesLost >= 5 ? "OUT OF LIVES" : "ROUND OVER"}</T>
         {cleared ? <View testID="match-results-stars" accessible accessibilityLabel={`${ro.stars ?? 0} of 3 stars`} style={styles.stars}>
           {[1, 2, 3].map((n) => <PopStar key={n} on={(ro.stars ?? 0) >= n} i={n} reduce={reduce} />)}
@@ -39,6 +44,7 @@ export function Results({ r, byId, learned, names, onOpen, onNext, onAgain, onSe
         <T testID="match-results-verified" variant="caption" tone="secondary">
           {r.practice ? "Practice · not scored" : ro.verified ? (same ? "Verified by the server: equal to your game" : `Verified by the server (your phone said ${ro.client.score}, ${ro.client.stars}★)`) : r.error ?? "Not verified"}
         </T>
+        {!r.practice ? <RewardLine reward={r.reward} /> : null}{/* phase 97 REQ-9709: the server's payout or zero reason */}
         <View style={styles.row}>
           <Kv k="Sets learned" v={String(sum.completed.length)} />
           <Kv k="Lives used" v={String(ro.livesLost)} testID="match-results-lives" />
@@ -51,17 +57,24 @@ export function Results({ r, byId, learned, names, onOpen, onNext, onAgain, onSe
       </GlassCard>
       {cleared ? <><GlossyCTA testID="match-next" label="Next level" icon="bolt" onPress={onNext} /><GlassButton testID="match-again" label="Replay" onPress={onAgain} /></>
         : <GlossyCTA testID="match-again" label="Try again" icon="bolt" onPress={onAgain} />}
-      <Section title="LEARNED"><LearnedStrip items={learned} onOpen={onOpen} /></Section>
+      <Section title="LEARNED"><LearnedList items={learned} onOpen={onOpen} hasCard={hasCard} onCard={onCard} isChapter={(i) => !!kit.rc(learned[i].set).chapter}
+        actions={(i) => { const l = learned[i]; return <RowActions id={`match-learned-row-${i}`} rc={kit.rc(l.set)} starred={kit.starred(l.set)} onStar={() => kit.star(l.set)} onReport={() => kit.report({ title: l.anchor, set: l.set })} />; }} /></Section>
       {sum.unfinished.length && !cleared ? <Section title="NOT FINISHED">
-        {sum.unfinished.map((u) => <T key={u.set} testID={`match-unfinished-${u.set}`} variant="callout" style={{ color: colors.text }}>{`${u.anchor}: ${u.absorbed.length} of ${u.absorbed.length + u.missing.length} joined`}</T>)}
+        {sum.unfinished.map((u, i) => <View key={u.set} style={styles.rrow}>
+          <T testID={`match-unfinished-${u.set}`} variant="callout" style={{ color: colors.text }}>{`${u.anchor}: ${u.absorbed.length} of ${u.absorbed.length + u.missing.length} joined`}</T>
+          <RowActions id={`match-unfinished-row-${i}`} rc={kit.rc(u.set)} starred={kit.starred(u.set)} onOpen={() => kit.open(u.set)} onStar={() => kit.star(u.set)} onReport={() => kit.report({ title: u.anchor, set: u.set })} />
+        </View>)}
       </Section> : null}
       {sum.traps.length ? <Section title="TRAPS">
         {sum.traps.map((t, i) => <View key={i} testID={`match-trap-${i}`} style={{ gap: 2 }}>
           <T variant="label" style={{ color: colors.text }}>{`"${fact(t.fact)}" isn't ${byId.get(t.hit)?.anchor.text ?? ""}`}</T>
           <T variant="caption" tone="secondary">{t.correction}</T>
+          {r.traps[i] ? <RowActions id={`match-trap-row-${i}`} rc={kit.rc(r.traps[i].set)} starred={kit.starred(r.traps[i].set)} onOpen={() => kit.open(r.traps[i].set)} onStar={() => kit.star(r.traps[i].set)}
+            onReport={() => kit.report({ title: fact(r.traps[i].factId), set: r.traps[i].set, fact: r.traps[i].factId })} /> : null}{/* 98b: the card of the set the fact belongs to */}
         </View>)}
       </Section> : null}
       <GlassButton testID="match-back-setup" label="Back to chapters" onPress={onSetup} />
+      <T testID="match-results-attribution" variant="caption" tone="secondary" style={styles.attr}>Built from your Wit Cards and Rapid Fire questions.</T>
     </View>
   );
 }
@@ -100,6 +113,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 const styles = StyleSheet.create({
   wrap: { gap: 14 },
+  tag: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2 },
+  rrow: { gap: 6 },
+  attr: { textAlign: "center", marginTop: -2 }, // phase 95 REQ-9512
   card: { padding: 20, gap: 10, alignItems: "center" },
   sec: { padding: 18, gap: 10 },
   stars: { flexDirection: "row", gap: 10, marginVertical: 4 },

@@ -1,0 +1,6711 @@
+{
+ "at": "2026-12-21T22:22:08.913006+00:00",
+ "chapter": "jee-math-11-sequences-and-series",
+ "subject": "math",
+ "mode": "canary",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-11-sequences-and-series",
+  "skipped_by_model": 12,
+  "traps": 2,
+  "traps_verified": 4,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 3,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Have n terms [correct/teaches] (pro): Meaningless sentence fragment without context",
+   "A, ar, ar², ..., arⁿ⁻¹ [this_anchor/teaches] (flash+calib): General terms of a G.P., not specific to the product",
+   "Let the last term be b = arⁿ⁻¹ [this_anchor] (pro): Defines the nth term, not the product",
+   "The product P is a · (ar) · (ar²) [correct/teaches] (pro): Incomplete expression for the product of n terms",
+   "After 2 periods, it is P(1+i)² [teaches] (pro): Just a specific calculation for n=2",
+   "Is never less than the G.M [correct/teaches] (pro): Meaningless sentence fragment",
+   "= (x + 1/x)/2 and G.M [correct/teaches] (pro): Incomplete mathematical fragment",
+   "= √(x · 1/x) = 1 [correct/teaches] (pro): Incomplete equation without context",
+   "Substitute n = 1, 2, 3... [teaches] (pro): Method instruction rather than a mathematical fact",
+   "n=1 gives first term [teaches] (pro): Trivial consequence of the definition",
+   "Σ is compact notation [this_anchor/teaches] (pro): General property of sigma, not specific to Sₙ",
+   "Series ≠ Sum [this_anchor] (pro): Conceptual distinction that belongs under Series",
+   "r < 0: signs alternate [this_anchor] (pro): Specific behavior better placed under Alternating G.P.",
+   "Sn − r·Sn = a − arⁿ [teaches] (pro): Intermediate algebraic step in the derivation",
+   "a cancels out [teaches] (pro): Describes an algebraic cancellation step",
+   "Term n: (10ⁿ − 1) [correct/teaches] (pro): Missing the k/9 factor; term n is not just 10^n-1.",
+   "Ratio: G/a = b/G [teaches] (pro): Pure algebraic restatement of the anchor equation.",
+   "Product = (G.M.)ⁿ [this_anchor] (pro): Fact is the core subject of another existing anchor.",
+   "Equality: a = b [this_anchor] (pro): Fact has its own specific anchor for the equality condition.",
+   "A − G = (√a − √b)² / 2 [this_anchor] (pro): Matches the specific anchor for the difference expression.",
+   "r = (b/a)^(1/(n+1)) [this_anchor] (pro): Matches perfectly with the explicit ratio anchor.",
+   "a is the first term [teaches] (flash+calib): Just a label for a standard variable.",
+   "r is the common ratio [teaches] (pro): Just a label for a standard variable.",
+   "Exponent is n − 1 [teaches] (pro): Merely reads part of the anchor formula out loud.",
+   "G² = ab [teaches] (pro): Pure algebraic restatement of the anchor.",
+   "Used for n² and n³ sums [teaches] (pro): Merely states usage without mathematical substance.",
+   "Converges if n → ∞ [correct/entailed/teaches] (pro): Missing condition: only converges if |r| < 1.",
+   "Sₙ = a(rⁿ − 1)/(r − 1) [this_anchor] (pro): Standard formula better placed under its own anchor.",
+   "Domain: natural numbers [this_anchor] (pro): Property belongs to the general sequence definition.",
+   "n starts from 1 [this_anchor] (pro): General property of sequences.",
+   "Series: sum of terms [this_anchor] (pro): Defines series, better placed under Series anchor.",
+   "n must be positive integer [this_anchor] (pro): Domain property applies to all sequences.",
+   "Numerator factor gives 0 [correct/teaches] (pro): Vague statement missing conditions for when it equals 0.",
+   "aₙ = aₙ₋₁ + aₙ₋₂ [this_anchor] (pro): Standard relation that has its own anchor.",
+   "Roots of x² − 2Ax + G² = 0 [this_anchor] (pro): Better placed under the specific quadratic equation anchor.",
+   "Finite: fixed number of terms [this_anchor] (pro): Defines finite sequences/series, better under Finite series.",
+   "Infinite: continues forever [this_anchor] (pro): Defines infinite sequences, better under Infinite sequence.",
+   "Ratio r is constant [this_anchor] (pro): General property of G.P., better under Common Ratio.",
+   "|r| < 1: terms decrease [this_anchor] (pro): Behavior derived from r, better under Common Ratio.",
+   "r < 0: alternating signs [this_anchor] (pro): Describes alternating sequence, better under Alternating G.P.",
+   "r < 1: terms decrease [this_anchor] (pro): General property of G.P., better under Common Ratio.",
+   "r = (b/a)^(1/(n+1)) [this_anchor] (pro): Specific formula better under its own anchor.",
+   "Sₙ = a(rⁿ − 1)/(r − 1) [this_anchor] (pro): The formula has its own specific anchor.",
+   "Domain: natural numbers [this_anchor] (pro): Formal definition property, better under Sequence f(n).",
+   "Diverges as n → ∞ [correct/this_anchor/teaches] (pro): Alternating GPs converge if |r| < 1; lacks condition",
+   "5ⁿ⁺¹: exponential growth [this_anchor/teaches] (pro): Specific to the card's example, not general",
+   "n² term dominates [correct/teaches] (pro): Card has an error; n³ dominates a cubic sequence",
+   "a₂ = 3a₁ + 2 [this_anchor/teaches] (pro): Specific to an example recurrence relation"
+  ],
+  "lint_examples": [
+   "Rule for any position n: label_tile",
+   "Denoted by ellipsis ...: label_tile",
+   "Even natural numbers: label_tile",
+   "Sum of two preceding terms: label_tile",
+   "Exactly two factors: label_tile",
+   "Finite or infinite: label_tile",
+   "Shorthand for sum: label_tile",
+   "Ends with ellipses (...): label_tile",
+   "b² = ac for a, b, c in G.P.: abbrev",
+   "Fails if infinite sum: label_tile",
+   "d = 0 for AP as well: ascii_subscript",
+   "Subtract n in Sₙ: label_tile",
+   "Valid for outer terms: label_tile",
+   "Sums do NOT form G.P.: abbrev",
+   "ANCHOR Sₙ/(S₂ₙ−Sₙ) = 1/rⁿ: worked_calc",
+   "Linear shifts fail: label_tile",
+   "For positive real a, b: label_tile",
+   "Specific to positive real: label_tile",
+   "n = 0 gives A.M.: abbrev",
+   "n = −1 gives H.M.: abbrev",
+   "New ratio is Rᵈ: unsafe_glyph",
+   "Equality holds for G.P.: abbrev",
+   "A.M. ≥ G.M.: abbrev",
+   "Forms an A.P.: abbrev",
+   "Domain: {1, 2, ..., k}: tex_residue",
+   "Ends at term ak: label_tile",
+   "a, G, b forms a G.P.: abbrev",
+   "Calculates areas and moments: label_tile",
+   "Sum uses n terms: label_tile",
+   "Uses exponential equation: label_tile",
+   "Divide target by a first: label_tile",
+   "Isolate the term rⁿ: label_tile",
+   "G.M. ≤ A.M.: abbrev",
+   "an = An + B is an AP: ascii_subscript",
+   "Second differences constant: label_tile",
+   "Substitute n in both parts: label_tile",
+   "A.M. ≥ G.M.: abbrev",
+   "Mixed AP and GP: label_tile",
+   "Depre­ciation forms a G.P.: abbrev",
+   "Linear an is an A.P.: abbrev",
+   "Linear n: forms an A.P.: abbrev",
+   "Not simple A.P. or G.P.: abbrev",
+   "Grows linearly at large n: label_tile",
+   "Step-by-step calculation: label_tile",
+   "Order matters: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 26,
+   "fact_abbrev": 14,
+   "fact_ascii_subscript": 2,
+   "anchor_worked_calc": 1,
+   "fact_unsafe_glyph": 1,
+   "fact_tex_residue": 1
+  },
+  "reject": {
+   "number_not_in_source": 7,
+   "under_2_after_gates": 7,
+   "quote_not_verbatim": 6,
+   "under_2_after_lint": 9,
+   "tile_fit": 1,
+   "no_source_card": 1,
+   "verifier_correct": 10,
+   "verifier_teaches": 25,
+   "verifier_this_anchor": 28,
+   "under_2_after_verify": 23,
+   "verifier_entailed": 1,
+   "ambiguous_across_anchors": 3,
+   "under_2_after_ambiguity": 2
+  },
+  "trap_sources": {
+   "writer": 1,
+   "card": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-math11-sas-v3-036",
+    "fact": "Have n terms",
+    "quote": "have n terms: a, ar, ar², ..., arⁿ⁻¹",
+    "why": "Meaningless sentence fragment without context",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-036",
+    "fact": "The product P is a · (ar) · (ar²)",
+    "quote": "The product P is a · (ar) · (ar²) ",
+    "why": "Incomplete expression for the product of n terms",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-061",
+    "fact": "Is never less than the G.M",
+    "quote": "is never less than the G.M",
+    "why": "Meaningless sentence fragment",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-061",
+    "fact": "= (x + 1/x)/2 and G.M",
+    "quote": "= (x + 1/x)/2 and G.M",
+    "why": "Incomplete mathematical fragment",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-061",
+    "fact": "= √(x · 1/x) = 1",
+    "quote": "= √(x · 1/x) = 1",
+    "why": "Incomplete equation without context",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-031",
+    "fact": "Term n: (10ⁿ − 1)",
+    "quote": "Each term can now be written as (10ⁿ - 1)",
+    "why": "Missing the k/9 factor; term n is not just 10^n-1.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-082",
+    "fact": "Converges if n → ∞",
+    "quote": "the sum would converge to a/(1-r).",
+    "why": "Missing condition: only converges if |r| < 1.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-092",
+    "fact": "Numerator factor gives 0",
+    "quote": "Check for factors in the numerator that might make specific terms zero",
+    "why": "Vague statement missing conditions for when it equals 0.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-108",
+    "fact": "Diverges as n → ∞",
+    "quote": "Such terms never reach a finite non-zero limit as n goes to infinity",
+    "why": "Alternating GPs converge if |r| < 1; lacks condition",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math11-sas-v3-109",
+    "fact": "n² term dominates",
+    "quote": "as n increases, the n² term dominates the behavior",
+    "why": "Card has an error; n³ dominates a cubic sequence",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 22,
+   "canon": 0
+  },
+  "facts_checked": 184,
+  "escalated": 156,
+  "escalate_why": {
+   "number": 83,
+   "ratio": 33,
+   "identity": 64,
+   "flash_no": 48,
+   "order": 23,
+   "sign": 45,
+   "condition_domain": 25,
+   "trap": 9,
+   "limit_special": 5
+  },
+  "calib_sampled": 4,
+  "calib_evaluated": 4,
+  "calib_agree": 2,
+  "calib_disagree": [
+   {
+    "set": "wc-math11-sas-v3-036",
+    "fact": "A, ar, ar², ..., arⁿ⁻¹",
+    "pro": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    },
+    "why": "General terms of a G.P., not specific to the product"
+   },
+   {
+    "set": "wc-math11-sas-v3-073",
+    "fact": "a is the first term",
+    "pro": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    },
+    "why": "Just a label for a standard variable."
+   }
+  ],
+  "pro_calls": 4,
+  "accepted_by_flash": 26,
+  "accepted_by_pro": 110,
+  "struct_sets": 3,
+  "writer_cards": 98,
+  "writer_skips": [
+   {
+    "card": "wc-math11-sas-v3-012",
+    "why": "Redundant with c0, c2, c6."
+   },
+   {
+    "card": "wc-math11-sas-v3-030",
+    "why": "Redundant with cluster c0 anchor/facts"
+   },
+   {
+    "card": "wc-math11-sas-v3-035",
+    "why": "Redundant with cluster c5 anchor/facts"
+   },
+   {
+    "card": "wc-math11-sas-v3-047",
+    "why": "Redundant with c2: identical core facts."
+   },
+   {
+    "card": "wc-math11-sas-v3-056",
+    "why": "Redundant with c4: identical ratio result."
+   },
+   {
+    "card": "wc-math11-sas-v3-075",
+    "why": "Historical facts lack formulaic anchors."
+   },
+   {
+    "card": "wc-math11-sas-v3-076",
+    "why": "Historical accounts lack mathematical fact tiles."
+   },
+   {
+    "card": "wc-math11-sas-v3-078",
+    "why": "Historical text title; not a concept."
+   },
+   {
+    "card": "wc-math11-sas-v3-080",
+    "why": "No single recognizable anchor or formula."
+   },
+   {
+    "card": "wc-math11-sas-v3-088",
+    "why": "Redundant with c0 general substitution facts"
+   },
+   {
+    "card": "wc-math11-sas-v3-091",
+    "why": "Redundant: simple linear substitution examples"
+   },
+   {
+    "card": "wc-math11-sas-v3-096",
+    "why": "Redundant with c5 (Rational aₙ)"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math11-sas-v3-036",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-036",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-036",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-036",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-036",
+    "i": 4,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-036",
+    "i": 5,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-038",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-038",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-038",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-061",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-061",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-061",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-001",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-002",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-002",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-006",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-006",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-007",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-007",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-009",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-009",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-010",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-011",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-015",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-015",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-016",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-016",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-019",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-019",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-021",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-024",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-024",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-024",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-026",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-026",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-028",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-028",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-029",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-031",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-032",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-033",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-041",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-041",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-043",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-043",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-044",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-044",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-045",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-058",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-059",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-059",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-059",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-060",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-062",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-062",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-066",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-066",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-070",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-071",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-073",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-073",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-073",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-074",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-074",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-082",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-082",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-084",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-084",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-087",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-087",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-089",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-090",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-092",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-093",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-093",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-093",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-094",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-094",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-095",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-098",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-098",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-099",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-099",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-100",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-100",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-100",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-101",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-101",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-101",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-103",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-103",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-103",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-104",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-104",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-104",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-104",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-106",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-106",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-107",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-107",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-108",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-108",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-108",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-109",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-111",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-111",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-113",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-113",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-114",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-114",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-114",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-115",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-115",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-115",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math11-sas-v3-115",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 5,
+  "live_cards": 107,
+  "pilot_cards": 0,
+  "eligible": 101,
+  "skipped": 6,
+  "skip_reasons": {
+   "worked_example": 2,
+   "long_derivation": 2,
+   "near_duplicate": 2
+  },
+  "drafted_sets": 72,
+  "traps_proposed": 8,
+  "qa": 2,
+  "accepted_sets": 47,
+  "spent": 0.7797,
+  "ai_calls": 20,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math11-sas-v3-036",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Product of n terms of a G.P.",
+    "level": 20,
+    "why": "The product P of the first n terms of a G.P"
+   },
+   "level": 20,
+   "level_reason": "from the card's own fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-036.f1",
+     "text": "P = (ab)^(n/2)",
+     "peek": "The product is the geometric mean of the first and last terms raised to the power n: P = (ab)^(n/2)",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "The product is the geometric mean of the first and last terms raised to the power n: P = (ab)^(n/2)",
+     "source_card_id": "wc-math11-sas-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "identity"
+      ],
+      "why": "Provides the explicit alternative formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-036.f2",
+     "text": "P = aⁿ · r^(n(n−1)/2)",
+     "peek": "So P = aⁿ · r^(n(n-1)/2)",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "So P = aⁿ · r^(n(n-1)/2)",
+     "source_card_id": "wc-math11-sas-v3-036",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "identity"
+      ],
+      "why": "Gives the explicit algebraic formula for the product"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-036"
+   ],
+   "source_quotes": [
+    "The product is the geometric mean of the first and last terms raised to the power n: P = (ab)^(n/2)",
+    "So P = aⁿ · r^(n(n-1)/2)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The product P of the first n terms of a G.P"
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-038",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = P(1 + i)ⁿ",
+    "level": 20,
+    "why": "Successive amounts in compound interest form a G.P"
+   },
+   "level": 20,
+   "level_reason": "from the card's own fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-038.f1",
+     "text": "P, P(1+i), P(1+i)², ..., P(1+i)ⁿ",
+     "peek": "This forms a G.P.: P, P(1+i), P(1+i)², ..., P(1+i)ⁿ",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "This forms a G.P.: P, P(1+i), P(1+i)², ..., P(1+i)ⁿ",
+     "source_card_id": "wc-math11-sas-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number"
+      ],
+      "why": "Shows the full sequence of compound amounts"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-038.f2",
+     "text": "The common ratio r is (1+i)",
+     "peek": "The common ratio r is (1+i)",
+     "level": 25,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "The common ratio r is (1+i)",
+     "source_card_id": "wc-math11-sas-v3-038",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio"
+      ],
+      "why": "Identifies the specific common ratio for this model"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-038"
+   ],
+   "source_quotes": [
+    "This forms a G.P.: P, P(1+i), P(1+i)², ..., P(1+i)ⁿ",
+    "The common ratio r is (1+i)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Successive amounts in compound interest form a G.P"
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-001",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sequence",
+    "level": 10,
+    "why": "Fundamental building block for modeling growth, patterns, and progressions in mathematics."
+   },
+   "level": 10,
+   "level_reason": "Foundational concept for Chapter 9 (Sequences and Series).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-001.f1",
+     "text": "Order is funda­mental",
+     "peek": "A sequence is a list where order is fundamental, unlike a random set.",
+     "level": 10,
+     "level_reason": "Basic definition of a sequence vs a set.",
+     "type": "condition",
+     "source_quote": "it is a list where order is fundamental. Unlike a random set, every member occupies a specific rank.",
+     "source_card_id": "wc-math11-sas-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "order"
+      ],
+      "why": "States a fundamental defining property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-001.f2",
+     "text": "Domain: Natural numbers n",
+     "peek": "A sequence is a mapping where each natural number n corresponds to a specific value.",
+     "level": 15,
+     "level_reason": "Introduces the functional nature of sequences.",
+     "type": "condition",
+     "source_quote": "visualize this as a mapping where each natural number n corresponds to a specific value.",
+     "source_card_id": "wc-math11-sas-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "condition_domain"
+      ],
+      "why": "Specifies the mathematical domain of a sequence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-001.f3",
+     "text": "Pattern: Progression",
+     "peek": "A sequence following a strict mathematical pattern is termed a progression.",
+     "level": 12,
+     "level_reason": "Terminology for structured sequences.",
+     "type": "other",
+     "source_quote": "A sequence that follows a strict mathematical pattern is specifically termed a progression.",
+     "source_card_id": "wc-math11-sas-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Defines the term 'progression' within the sequence context."
+     }
+    }
+   ],
+   "lookalike_key": "seq-set",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-001"
+   ],
+   "source_quotes": [
+    "it is a list where order is fundamental. Unlike a random set, every member occupies a specific rank.",
+    "visualize this as a mapping where each natural number n corresponds to a specific value.",
+    "A sequence that follows a strict mathematical pattern is specifically termed a progression."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fundamental building block for modeling growth, patterns, and progressions in mathematics."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-002",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Terms: a₁, a₂, ..., aₙ",
+    "level": 10,
+    "why": "Standard notation to identify and manipulate specific elements within a progression."
+   },
+   "level": 10,
+   "level_reason": "Introduces basic notation used throughout calculus and algebra.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-002.f1",
+     "text": "aₙ: nth position term",
+     "peek": "aₙ represents the term at the nth position in the sequence.",
+     "level": 10,
+     "level_reason": "Standard subscript notation for sequence terms.",
+     "type": "symbol",
+     "source_quote": "aₙ the term at the nth position. These subscripts are always natural numbers",
+     "source_card_id": "wc-math11-sas-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Explains the standard notation aₙ."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-002.f2",
+     "text": "Index must be n > 0",
+     "peek": "The index (subscript) must be a positive integer (natural number).",
+     "level": 15,
+     "level_reason": "Constraint on indices in sequence notation.",
+     "type": "condition",
+     "source_quote": "The index must be a positive integer.",
+     "source_card_id": "wc-math11-sas-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "order"
+      ],
+      "why": "Specifies valid values for indices"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-002.f3",
+     "text": "Subscripts denote order",
+     "peek": "Subscripts are always natural numbers (1, 2, 3...) because they denote order.",
+     "level": 10,
+     "level_reason": "Clarifies the meaning of the subscript index.",
+     "type": "other",
+     "source_quote": "These subscripts are always natural numbers (1, 2, 3...) because they denote order.",
+     "source_card_id": "wc-math11-sas-v3-002",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "order"
+      ],
+      "why": "Explains the mathematical meaning of the subscript"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-002"
+   ],
+   "source_quotes": [
+    "aₙ the term at the nth position. These subscripts are always natural numbers",
+    "The index must be a positive integer.",
+    "These subscripts are always natural numbers (1, 2, 3...) because they denote order."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard notation to identify and manipulate specific elements within a progression."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-003",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "General term aₙ",
+    "level": 15,
+    "why": "Algebraic rule used to find any term in a sequence without listing precursors."
+   },
+   "level": 15,
+   "level_reason": "Essential for solving most progression problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-003.f1",
+     "text": "n is a natural number",
+     "peek": "In a general term formula like aₙ = 2n, n must be a natural number.",
+     "level": 20,
+     "level_reason": "Constraint on the domain variable.",
+     "type": "condition",
+     "source_quote": "sequence of even natural numbers can be written as aₙ = 2n, where n is a natural number.",
+     "source_card_id": "wc-math11-sas-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Defines the variable type for the index n."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-003.f2",
+     "text": "a₀ is usually undefined",
+     "peek": "In NCERT sequences start at n = 1, so a₀ is typically not used.",
+     "level": 25,
+     "level_reason": "Common trap for students used to zero-indexing.",
+     "type": "condition",
+     "source_quote": "Sequences in NCERT start at n = 1, so a₀ is usually undefined.",
+     "source_card_id": "wc-math11-sas-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Clarifies common NCERT convention regarding starting index."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-003"
+   ],
+   "source_quotes": [
+    "sequence of even natural numbers can be written as aₙ = 2n, where n is a natural number.",
+    "Sequences in NCERT start at n = 1, so a₀ is usually undefined."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Algebraic rule used to find any term in a sequence without listing precursors."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-005",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Infinite sequence",
+    "level": 20,
+    "why": "Sequences that continue indefinitely, crucial for limits and calculus."
+   },
+   "level": 20,
+   "level_reason": "Foundation for convergence and infinite series.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-005.f1",
+     "text": "Has no last term",
+     "peek": "In an infinite sequence, there is no 'last term'.",
+     "level": 20,
+     "level_reason": "Defines the non-terminating nature of the sequence.",
+     "type": "consequence",
+     "source_quote": "In an infinite sequence, the domain is the entire set of natural numbers ℕ. There is no 'last term'.",
+     "source_card_id": "wc-math11-sas-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Key defining characteristic of an infinite sequence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-005.f2",
+     "text": "Term aₙ₊₁ always exists",
+     "peek": "For every term aₙ, there is always a succeeding term aₙ₊₁.",
+     "level": 25,
+     "level_reason": "Formal requirement for being infinite.",
+     "type": "condition",
+     "source_quote": "infinite sequence never ends; for every term aₙ, there is always a succeeding term aₙ₊₁.",
+     "source_card_id": "wc-math11-sas-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "condition_domain"
+      ],
+      "why": "Formally defines the property of being infinite"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-005"
+   ],
+   "source_quotes": [
+    "In an infinite sequence, the domain is the entire set of natural numbers ℕ. There is no 'last term'.",
+    "infinite sequence never ends; for every term aₙ, there is always a succeeding term aₙ₊₁."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Sequences that continue indefinitely, crucial for limits and calculus."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-007",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "aₙ = 2n",
+    "level": 10,
+    "why": "Standard formula for the sequence of even natural numbers."
+   },
+   "level": 10,
+   "level_reason": "Basic example of a linear general term.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-007.f1",
+     "text": "0 is not included",
+     "peek": "0 is not a natural number in the NCERT sequence context.",
+     "level": 25,
+     "level_reason": "Clears a common confusion regarding natural numbers.",
+     "type": "condition",
+     "source_quote": "While 0 is an even integer, it is not a 'natural number' in the NCERT sequence context.",
+     "source_card_id": "wc-math11-sas-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number"
+      ],
+      "why": "Clarifies the domain boundaries for natural numbers"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-007.f2",
+     "text": "Constant difference is 2",
+     "peek": "Starting from 2, each subsequent term increases by 2.",
+     "level": 15,
+     "level_reason": "Basic property of the even number AP.",
+     "type": "consequence",
+     "source_quote": "Starting from 2, each subsequent term increases by 2.",
+     "source_card_id": "wc-math11-sas-v3-007",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number"
+      ],
+      "why": "Identifies the common difference"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-007"
+   ],
+   "source_quotes": [
+    "While 0 is an even integer, it is not a 'natural number' in the NCERT sequence context.",
+    "Starting from 2, each subsequent term increases by 2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard formula for the sequence of even natural numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-009",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Recurrence relation",
+    "level": 40,
+    "why": "Defines terms based on previous values, common in modeling and advanced sequences."
+   },
+   "level": 40,
+   "level_reason": "Intermediate concept bridging basic sequences and functional equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-009.f1",
+     "text": "Depends on previous terms",
+     "peek": "A rule where the next term is calculated using one or more previous terms.",
+     "level": 35,
+     "level_reason": "Intro to recursive logic.",
+     "type": "other",
+     "source_quote": "rule where the next term in a sequence is calculated using one or more previous terms",
+     "source_card_id": "wc-math11-sas-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Defines the fundamental nature of recurrence relations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-009.f2",
+     "text": "Needs initial condition",
+     "peek": "To define a sequence this way, you must provide at least the first term.",
+     "level": 40,
+     "level_reason": "Highlights the necessity of a starting value.",
+     "type": "condition",
+     "source_quote": "you must provide at least the first term (initial condition) and a formula",
+     "source_card_id": "wc-math11-sas-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "condition_domain"
+      ],
+      "why": "States a necessary condition for recursive definitions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-009.f3",
+     "text": "aₙ = f(aₙ₋₁, aₙ₋₂, ... )",
+     "peek": "The general form of a recurrence relation defining terms by precursors.",
+     "level": 45,
+     "level_reason": "Mathematical representation of recurrence.",
+     "type": "symbol",
+     "source_quote": "aₙ = f(aₙ₋₁, aₙ₋₂, ... )",
+     "source_card_id": "wc-math11-sas-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "identity"
+      ],
+      "why": "Provides the general mathematical form"
+     }
+    }
+   ],
+   "lookalike_key": "rec-rel",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-009"
+   ],
+   "source_quotes": [
+    "rule where the next term in a sequence is calculated using one or more previous terms",
+    "you must provide at least the first term (initial condition) and a formula",
+    "aₙ = f(aₙ₋₁, aₙ₋₂, ... )"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines terms based on previous values, common in modeling and advanced sequences."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-010",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "aₙ = aₙ₋₁ + aₙ₋₂",
+    "level": 35,
+    "why": "The Fibonacci sequence, a classic example of a second-order recurrence."
+   },
+   "level": 35,
+   "level_reason": "Most famous recursive sequence in competitive math.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-010.f1",
+     "text": "a₁ = 1, a₂ = 1",
+     "peek": "The Fibonacci sequence starts with two ones: a₁ = 1 and a₂ = 1.",
+     "level": 30,
+     "level_reason": "Standard NCERT initial conditions.",
+     "type": "condition",
+     "source_quote": "The Fibonacci sequence starts with two ones: a₁ = 1 and a₂ = 1.",
+     "source_card_id": "wc-math11-sas-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "identity"
+      ],
+      "why": "Gives the required initial conditions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-010.f2",
+     "text": "Valid for n > 2",
+     "peek": "The recurrence rule aₙ = aₙ₋₁ + aₙ₋₂ applies for terms after the first two.",
+     "level": 40,
+     "level_reason": "Important range constraint for the formula.",
+     "type": "condition",
+     "source_quote": "aₙ = aₙ₋₁ + aₙ₋₂, n > 2",
+     "source_card_id": "wc-math11-sas-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "order",
+       "trap"
+      ],
+      "why": "Defines the valid domain for the recurrence"
+     }
+    }
+   ],
+   "lookalike_key": "rec-rel",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-010"
+   ],
+   "source_quotes": [
+    "The Fibonacci sequence starts with two ones: a₁ = 1 and a₂ = 1.",
+    "aₙ = aₙ₋₁ + aₙ₋₂, n > 2"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Fibonacci sequence, a classic example of a second-order recurrence."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-011",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Prime sequence",
+    "level": 30,
+    "why": "Example of a sequence with a logical rule but no simple algebraic formula."
+   },
+   "level": 30,
+   "level_reason": "Contrasts algebraic rules with logical properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-011.f1",
+     "text": "No simple formula aₙ",
+     "peek": "There is no known simple polynomial formula that generates all primes.",
+     "level": 50,
+     "level_reason": "Advanced insight on the limits of algebraic expressions.",
+     "type": "other",
+     "source_quote": "no known simple polynomial formula that generates only and all prime numbers",
+     "source_card_id": "wc-math11-sas-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "States the lack of an algebraic general term."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-011.f2",
+     "text": "a₁=2, a₂=3, a₃=5",
+     "peek": "The sequence of prime numbers starts 2, 3, 5, 7, 11...",
+     "level": 15,
+     "level_reason": "Basic numerical values of the sequence.",
+     "type": "example",
+     "source_quote": "The sequence of primes is 2, 3, 5, 7, 11, 13, ...",
+     "source_card_id": "wc-math11-sas-v3-011",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "identity"
+      ],
+      "why": "Lists the initial terms explicitly"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-011"
+   ],
+   "source_quotes": [
+    "no known simple polynomial formula that generates only and all prime numbers",
+    "The sequence of primes is 2, 3, 5, 7, 11, 13, ..."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Example of a sequence with a logical rule but no simple algebraic formula."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-014",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Series",
+    "level": 20,
+    "why": "The indicated sum of sequence terms, used for expansions and totals."
+   },
+   "level": 20,
+   "level_reason": "Key transition from lists to summations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-014.f1",
+     "text": "a₁ + a₂ + a₃ + ...",
+     "peek": "A series is the expression formed by adding the terms of a sequence.",
+     "level": 15,
+     "level_reason": "Basic symbolic representation of a series.",
+     "type": "symbol",
+     "source_quote": "corresponding series is a₁ + a₂ + a₃ + ...",
+     "source_card_id": "wc-math11-sas-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "sign"
+      ],
+      "why": "Shows the mathematical representation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-014.f2",
+     "text": "Not a numerical value",
+     "peek": "Distinguish between the 'series' (the expression) and the 'sum' (the value).",
+     "level": 40,
+     "level_reason": "Sophisticated conceptual distinction often missed.",
+     "type": "other",
+     "source_quote": "distinguish between the 'series' (the expression) and the 'sum' (the numerical value).",
+     "source_card_id": "wc-math11-sas-v3-014",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash+calib",
+      "why": "Distinguishes the algebraic expression from its value"
+     }
+    }
+   ],
+   "lookalike_key": "seq-ser",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-014"
+   ],
+   "source_quotes": [
+    "corresponding series is a₁ + a₂ + a₃ + ...",
+    "distinguish between the 'series' (the expression) and the 'sum' (the numerical value)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The indicated sum of sequence terms, used for expansions and totals."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-015",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sigma notation Σ",
+    "level": 30,
+    "why": "Compact way to represent a series using a general term and index limits."
+   },
+   "level": 30,
+   "level_reason": "Vital tool for managing large or infinite sums in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-015.f1",
+     "text": "Count: upper − lower + 1",
+     "peek": "The number of terms in a finite sigma expression is (upper limit - lower limit + 1).",
+     "level": 55,
+     "level_reason": "Crucial formula for calculating total terms in a sum.",
+     "type": "consequence",
+     "source_quote": "number of terms in a finite sigma expression is (upper limit - lower limit + 1).",
+     "source_card_id": "wc-math11-sas-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "order"
+      ],
+      "why": "Provides the explicit term count formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-015.f2",
+     "text": "Index increments by 1",
+     "peek": "The index variable increments by 1 for each subsequent term.",
+     "level": 35,
+     "level_reason": "Operational rule for sigma expansion.",
+     "type": "condition",
+     "source_quote": "It assumes the index increments by 1 for each subsequent term.",
+     "source_card_id": "wc-math11-sas-v3-015",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number"
+      ],
+      "why": "States the implicit index step size"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-015"
+   ],
+   "source_quotes": [
+    "number of terms in a finite sigma expression is (upper limit - lower limit + 1).",
+    "It assumes the index increments by 1 for each subsequent term."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Compact way to represent a series using a general term and index limits."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-016",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Finite series",
+    "level": 10,
+    "why": "It defines a well-defined numerical sum for a sequence with a fixed number of terms."
+   },
+   "level": 10,
+   "level_reason": "Basics of series notation and terminal terms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-016.f1",
+     "text": "Sₙ = a₁ + a₂ + … + aₙ",
+     "peek": "The sum of the first n terms is denoted as Sₙ = a₁ + a₂ + … + aₙ",
+     "level": 10,
+     "level_reason": "Standard notation for partial sums.",
+     "type": "symbol",
+     "source_quote": "we denote the sum of the first n terms as Sₙ",
+     "source_card_id": "wc-math11-sas-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "sign",
+       "identity"
+      ],
+      "why": "Gives the standard expansion of the series"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-016.f2",
+     "text": "Sum is well-defined",
+     "peek": "A finite series always results in a well-defined, finite numerical sum.",
+     "level": 15,
+     "level_reason": "Core property of finiteness in series.",
+     "type": "consequence",
+     "source_quote": "a finite series always results in a well-defined, finite numerical sum",
+     "source_card_id": "wc-math11-sas-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "condition_domain"
+      ],
+      "why": "States a core property of finite sums"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-016.f3",
+     "text": "n must be a natural number",
+     "peek": "A formula for Sₙ exists for any sequence where n is a natural number.",
+     "level": 20,
+     "level_reason": "Requirement for the number of terms n.",
+     "type": "condition",
+     "source_quote": "It exists for any sequence where n is a natural number.",
+     "source_card_id": "wc-math11-sas-v3-016",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "States the domain constraint for the number of terms."
+     }
+    }
+   ],
+   "lookalike_key": "series-type",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-016"
+   ],
+   "source_quotes": [
+    "we denote the sum of the first n terms as Sₙ",
+    "a finite series always results in a well-defined, finite numerical sum",
+    "It exists for any sequence where n is a natural number."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines a well-defined numerical sum for a sequence with a fixed number of terms."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-024",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Alternating G.P.",
+    "level": 45,
+    "why": "Describes sequences that oscillate across zero, common in physics models."
+   },
+   "level": 45,
+   "level_reason": "Advanced sign analysis and parity logic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-024.f1",
+     "text": "r < 0",
+     "peek": "When the common ratio 'r' is negative, the terms of the G.P. alternate signs.",
+     "level": 30,
+     "level_reason": "Defining condition for oscillation.",
+     "type": "condition",
+     "source_quote": "When the common ratio 'r' is negative, the terms of the G.P. alternate between positive and negative values.",
+     "source_card_id": "wc-math11-sas-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "sign",
+       "order"
+      ],
+      "why": "States the mathematical condition required"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-024.f2",
+     "text": "n−1 parity sets sign",
+     "peek": "The sign of the n-th term depends on the parity of (n-1) if 'r' is negative.",
+     "level": 55,
+     "level_reason": "Explaining the mechanism of alternating signs.",
+     "type": "consequence",
+     "source_quote": "The sign of the n-th term in a G.P. depends on the parity of (n-1) if 'r' is negative.",
+     "source_card_id": "wc-math11-sas-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign"
+      ],
+      "why": "Explains how the sign of a term is determined"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-024.f3",
+     "text": "r = −1: flips a and −a",
+     "peek": "If r = -1, the sequence simply flips between 'a' and '-a'.",
+     "level": 35,
+     "level_reason": "Specific case for unit ratio.",
+     "type": "value",
+     "source_quote": "if r = -1, the sequence simply flips between 'a' and '-a'.",
+     "source_card_id": "wc-math11-sas-v3-024",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "identity"
+      ],
+      "why": "Gives the specific alternating behavior for r = -1"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-024"
+   ],
+   "source_quotes": [
+    "When the common ratio 'r' is negative, the terms of the G.P. alternate between positive and negative values.",
+    "The sign of the n-th term in a G.P. depends on the parity of (n-1) if 'r' is negative.",
+    "if r = -1, the sequence simply flips between 'a' and '-a'."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes sequences that oscillate across zero, common in physics models."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-026",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Sₙ = a(1−rⁿ)/(1−r)",
+    "level": 40,
+    "why": "Calculates the sum of a finite G.P., optimized to keep denominators positive when |r| < 1."
+   },
+   "level": 40,
+   "level_reason": "Core formula for G.P. sums in typical JEE problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-026.f1",
+     "text": "r ≠ 1",
+     "peek": "The formula applies to any finite G.P. provided the ratio is not exactly one.",
+     "level": 30,
+     "level_reason": "Domain restriction.",
+     "type": "condition",
+     "source_quote": "applies to any finite G.P. provided the ratio is not exactly one.",
+     "source_card_id": "wc-math11-sas-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "condition_domain"
+      ],
+      "why": "States the essential condition for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-026.f2",
+     "text": "Best for |r| < 1",
+     "peek": "This version is convenient for calculations when |r| < 1 because it keeps the denominator positive.",
+     "level": 35,
+     "level_reason": "Numerical calculation tip.",
+     "type": "other",
+     "source_quote": "particularly convenient for calculations when |r| < 1 because it keeps the denominator positive",
+     "source_card_id": "wc-math11-sas-v3-026",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "order",
+       "condition_domain",
+       "trap"
+      ],
+      "why": "Provides the practical use-case condition"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-sas-v3-027",
+      "correction": "This form avoids negative results in the numerator/denominator when the ratio is less than 1."
+     }
+    }
+   ],
+   "lookalike_key": "gp-sum",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-026"
+   ],
+   "source_quotes": [
+    "applies to any finite G.P. provided the ratio is not exactly one.",
+    "particularly convenient for calculations when |r| < 1 because it keeps the denominator positive"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the sum of a finite G.P., optimized to keep denominators positive when |r| < 1."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-027",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Sₙ = a(rⁿ−1)/(r−1)",
+    "level": 40,
+    "why": "Alternative sum formula form that simplifies calculations when the ratio r > 1."
+   },
+   "level": 40,
+   "level_reason": "Equivalent form to avoid negative sign errors.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-027.f1",
+     "text": "Preferred when r > 1",
+     "peek": "In competitive exams like JEE, this version is preferred when r > 1 to reduce sign errors.",
+     "level": 35,
+     "level_reason": "Strategic formula choice.",
+     "type": "other",
+     "source_quote": "this version is preferred when r > 1 because the terms (rⁿ - 1) and (r - 1) are both positive",
+     "source_card_id": "wc-math11-sas-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "order",
+       "condition_domain"
+      ],
+      "why": "States the practical condition for using this variant"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-027.f2",
+     "text": "rⁿ − 1 ≠ (r − 1)ⁿ",
+     "peek": "Trap: the power only applies to the ratio r, not the difference.",
+     "level": 45,
+     "level_reason": "Common algebraic trap.",
+     "type": "other",
+     "source_quote": "the power only applies to the ratio r, not the difference.",
+     "source_card_id": "wc-math11-sas-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "condition_domain",
+       "trap"
+      ],
+      "why": "Clarifies a common algebraic misconception"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math11-sas-v3-111",
+      "correction": "n is the exponent of r only; subtracting 1 happens after the power is applied."
+     }
+    }
+   ],
+   "lookalike_key": "gp-sum",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-027"
+   ],
+   "source_quotes": [
+    "this version is preferred when r > 1 because the terms (rⁿ - 1) and (r - 1) are both positive",
+    "the power only applies to the ratio r, not the difference."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Alternative sum formula form that simplifies calculations when the ratio r > 1."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-029",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "3 G.P. terms: a/r, a, ar",
+    "level": 25,
+    "why": "Simplifies product problems by eliminating the common ratio."
+   },
+   "level": 25,
+   "level_reason": "Standard technique for JEE G.P. word problems",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-029.f1",
+     "text": "Product is a³",
+     "peek": "Product of terms (a/r), a, and (ar) is exactly a³",
+     "level": 15,
+     "level_reason": "Basic algebraic substitution for G.P. symmetry",
+     "type": "consequence",
+     "source_quote": "their product is (a/r) × a × (ar) = a³",
+     "source_card_id": "wc-math11-sas-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Teaches the result of the optimal G.P. term selection."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-029.f2",
+     "text": "Assumes r ≠ 0",
+     "peek": "The common ratio r must be non-zero for the sequence to be defined",
+     "level": 30,
+     "level_reason": "Critical domain constraint for divisions",
+     "type": "condition",
+     "source_quote": "This technique is standard for problems involving products. It assumes r ≠ 0.",
+     "source_card_id": "wc-math11-sas-v3-029",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "condition_domain"
+      ],
+      "why": "States a necessary mathematical condition"
+     }
+    }
+   ],
+   "lookalike_key": "gp-selection",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-029"
+   ],
+   "source_quotes": [
+    "their product is (a/r) × a × (ar) = a³",
+    "This technique is standard for problems involving products. It assumes r ≠ 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies product problems by eliminating the common ratio."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-033",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "r = (b/a)^(1/(n+1))",
+    "level": 45,
+    "why": "Calculates the common ratio needed to insert n geometric means."
+   },
+   "level": 45,
+   "level_reason": "Specific application of G.P. general term formula",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-033.f1",
+     "text": "Total terms: n + 2",
+     "peek": "Inserting n means between a and b creates a G.P. with n+2 total terms",
+     "level": 25,
+     "level_reason": "Counting boundaries for G.P. insertion",
+     "type": "condition",
+     "source_quote": "we create a G.P. with (n+2) terms. Let the first term be a and the (n+2)-th term be b",
+     "source_card_id": "wc-math11-sas-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign"
+      ],
+      "why": "Specifies total sequence length when inserting n means."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-033.f2",
+     "text": "Gn = arⁿ",
+     "peek": "The n-th inserted geometric mean is given by a times r to the power n",
+     "level": 20,
+     "level_reason": "General term of the inserted sequence",
+     "type": "other",
+     "source_quote": "the inserted means are G₁ = ar, G₂ = ar², ..., Gₙ = arⁿ",
+     "source_card_id": "wc-math11-sas-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "identity"
+      ],
+      "why": "Clarifies the general term formula for the inserted means."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-033.f3",
+     "text": "a, b must be non-zero",
+     "peek": "Geometric means require non-zero endpoints to maintain the ratio",
+     "level": 35,
+     "level_reason": "Constraint for valid ratio calculation",
+     "type": "condition",
+     "source_quote": "The method requires a and b to be non-zero.",
+     "source_card_id": "wc-math11-sas-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "States the non-zero requirement for the geometric transition."
+     }
+    }
+   ],
+   "lookalike_key": "insert-means",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-033"
+   ],
+   "source_quotes": [
+    "we create a G.P. with (n+2) terms. Let the first term be a and the (n+2)-th term be b",
+    "the inserted means are G₁ = ar, G₂ = ar², ..., Gₙ = arⁿ",
+    "The method requires a and b to be non-zero."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the common ratio needed to insert n geometric means."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-040",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A = (a + b)/2",
+    "level": 10,
+    "why": "Defines the arithmetic mean as the central average between two numbers."
+   },
+   "level": 10,
+   "level_reason": "Introductory definition for Arithmetic Progression",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-040.f1",
+     "text": "Gap: A − a = b − A",
+     "peek": "In an A.P., the distance between the mean and each endpoint is equal",
+     "level": 15,
+     "level_reason": "Algebraic definition of A.M.",
+     "type": "cause",
+     "source_quote": "if we insert A between them such that a, A, b form an A.P., then A - a = b - A",
+     "source_card_id": "wc-math11-sas-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "sign",
+       "identity"
+      ],
+      "why": "Explains the equal difference property of an arithmetic mean."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-040.f2",
+     "text": "Sum remains constant",
+     "peek": "Replacing a and b with their A.M. preserves the total sum of the set",
+     "level": 35,
+     "level_reason": "Statistical interpretation of A.M.",
+     "type": "consequence",
+     "source_quote": "the A.M. is the value that would result in the same sum if all terms were equal",
+     "source_card_id": "wc-math11-sas-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Teaches the mean's role in preserving the total sum."
+     }
+    }
+   ],
+   "lookalike_key": "means-relation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-040"
+   ],
+   "source_quotes": [
+    "if we insert A between them such that a, A, b form an A.P., then A - a = b - A",
+    "the A.M. is the value that would result in the same sum if all terms were equal"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the arithmetic mean as the central average between two numbers."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-041",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "A.M. ≥ G.M.",
+    "level": 45,
+    "why": "Key algebraic inequality used for finding extrema in sums and products."
+   },
+   "level": 45,
+   "level_reason": "Foundational inequality for JEE algebra problems",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-041.f1",
+     "text": "(a+b)/2 ≥ √(ab)",
+     "peek": "Arithmetic mean of positive a, b is at least their geometric mean",
+     "level": 25,
+     "level_reason": "Standard expression of the inequality",
+     "type": "other",
+     "source_quote": "This means (a + b) / 2 ≥ √(ab).",
+     "source_card_id": "wc-math11-sas-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "ratio",
+       "order"
+      ],
+      "why": "Expands the acronyms to their full algebraic forms."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-041.f2",
+     "text": "Finds min sum x + 1/x",
+     "peek": "Used to find minimum values for reciprocals when x > 0",
+     "level": 55,
+     "level_reason": "Common application in calculus and algebra",
+     "type": "example",
+     "source_quote": "use A.M. ≥ G.M. to find the minimum value of expressions like x + 1/x",
+     "source_card_id": "wc-math11-sas-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "sign",
+       "trap"
+      ],
+      "why": "Shows an important application of the theorem."
+     }
+    }
+   ],
+   "lookalike_key": "am-gm-diff",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-041"
+   ],
+   "source_quotes": [
+    "This means (a + b) / 2 ≥ √(ab).",
+    "use A.M. ≥ G.M. to find the minimum value of expressions like x + 1/x"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Key algebraic inequality used for finding extrema in sums and products."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-043",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "A − G = (√a − √b)²/2",
+    "level": 55,
+    "why": "Provides a proof and quantitative measure of the A.M.-G.M. gap."
+   },
+   "level": 55,
+   "level_reason": "Analytical derivation of the AM-GM inequality",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-043.f1",
+     "text": "Always non-neg­ative",
+     "peek": "Since the numerator is a square, the difference A - G cannot be negative",
+     "level": 35,
+     "level_reason": "Proof of the AM-GM inequality",
+     "type": "consequence",
+     "source_quote": "proving the gap is always non-negative.",
+     "source_card_id": "wc-math11-sas-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "sign"
+      ],
+      "why": "States the non-negativity consequence of the squared expression."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-043.f2",
+     "text": "Gap depends on (√a − √b)²",
+     "peek": "The difference increases as the values of a and b move further apart",
+     "level": 50,
+     "level_reason": "Sensitivity analysis of the inequality",
+     "type": "consequence",
+     "source_quote": "difference depends on how far apart the square roots of the numbers are",
+     "source_card_id": "wc-math11-sas-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no"
+      ],
+      "why": "Explains what determines the size of the gap."
+     }
+    }
+   ],
+   "lookalike_key": "am-gm-diff",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-043"
+   ],
+   "source_quotes": [
+    "proving the gap is always non-negative.",
+    "difference depends on how far apart the square roots of the numbers are"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Provides a proof and quantitative measure of the A.M.-G.M. gap."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-045",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "x² − 2Ax + G² = 0",
+    "level": 35,
+    "why": "Constructs the two original numbers a and b given their A.M. (A) and G.M. (G)."
+   },
+   "level": 35,
+   "level_reason": "Application of quadratic equations to means, standard for JEE prep.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-045.f1",
+     "text": "a + b = 2A",
+     "peek": "The sum of the numbers is twice their arithmetic mean.",
+     "level": 20,
+     "level_reason": "Relates roots of a quadratic to the arithmetic mean.",
+     "type": "symbol",
+     "source_quote": "We know a + b = 2A and ab = G².",
+     "source_card_id": "wc-math11-sas-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "sign",
+       "identity"
+      ],
+      "why": "Shows the sum relation forming the linear coefficient."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-045.f2",
+     "text": "ab = G²",
+     "peek": "The product of the two numbers equals the square of their geometric mean.",
+     "level": 20,
+     "level_reason": "Relates roots of a quadratic to the geometric mean.",
+     "type": "symbol",
+     "source_quote": "We know a + b = 2A and ab = G².",
+     "source_card_id": "wc-math11-sas-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "identity"
+      ],
+      "why": "Shows the product relation forming the constant term."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-045.f3",
+     "text": "A ≥ G gives real roots",
+     "peek": "The condition A ≥ G ensures the discriminant is non-negative, yielding real roots.",
+     "level": 45,
+     "level_reason": "Links quadratic discriminant theory to A.M.-G.M. property.",
+     "type": "condition",
+     "source_quote": "The condition A ≥ G ensures the discriminant is non-negative, yielding real roots.",
+     "source_card_id": "wc-math11-sas-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "order"
+      ],
+      "why": "Connects the AM-GM inequality to the reality of roots."
+     }
+    }
+   ],
+   "lookalike_key": "construct-numbers",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-045"
+   ],
+   "source_quotes": [
+    "We know a + b = 2A and ab = G².",
+    "We know a + b = 2A and ab = G².",
+    "The condition A ≥ G ensures the discriminant is non-negative, yielding real roots."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Constructs the two original numbers a and b given their A.M. (A) and G.M. (G)."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-046",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "x = A ± √(A² − G²)",
+    "level": 40,
+    "why": "Direct formula to solve for two numbers when their A.M. and G.M. are known."
+   },
+   "level": 40,
+   "level_reason": "Standard formula derived from quadratic roots for A.M. and G.M.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-046.f1",
+     "text": "A² − G² ≥ 0",
+     "peek": "Since A ≥ G, the term A² - G² is always ≥ 0, ensuring the numbers a and b are always real.",
+     "level": 30,
+     "level_reason": "Ensures real numbers exist under standard mean conditions.",
+     "type": "condition",
+     "source_quote": "Since A ≥ G, the term A² - G² is always ≥ 0, ensuring the numbers a and b are always real.",
+     "source_card_id": "wc-math11-sas-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "order"
+      ],
+      "why": "Confirms the term under the root is valid."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-046.f2",
+     "text": "Plus sign is larger number",
+     "peek": "One value (with the plus sign) represents the larger number, and the other represents the smaller.",
+     "level": 25,
+     "level_reason": "Interpretation of the two roots generated by the formula.",
+     "type": "consequence",
+     "source_quote": "One value (with the plus sign) represents the larger number",
+     "source_card_id": "wc-math11-sas-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "sign",
+       "order"
+      ],
+      "why": "Clarifies which root corresponds to which variable."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-046.f3",
+     "text": "Deviation: √(A² − G²)",
+     "peek": "The term √(A² - G²) represents the distance of each number from their average A.M.",
+     "level": 50,
+     "level_reason": "Conceptual insight into the geometric meaning of the discriminant.",
+     "type": "other",
+     "source_quote": "The term √(A² - G²) represents the distance of each number from their average A.M.",
+     "source_card_id": "wc-math11-sas-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "sign"
+      ],
+      "why": "Provides intuition for the square root term."
+     }
+    }
+   ],
+   "lookalike_key": "construct-numbers",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-046"
+   ],
+   "source_quotes": [
+    "Since A ≥ G, the term A² - G² is always ≥ 0, ensuring the numbers a and b are always real.",
+    "One value (with the plus sign) represents the larger number",
+    "The term √(A² - G²) represents the distance of each number from their average A.M."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Direct formula to solve for two numbers when their A.M. and G.M. are known."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-049",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "a/b = (m+n)/(m−n)",
+    "level": 55,
+    "why": "Efficiently finds the ratio of two numbers using Componendo and Dividendo."
+   },
+   "level": 55,
+   "level_reason": "Involves complex algebraic manipulation typical of JEE level tasks.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-049.f1",
+     "text": "(a−b)² = (a+b)² − 4ab",
+     "peek": "Identity used to find the difference of two numbers from their sum and product.",
+     "level": 30,
+     "level_reason": "Prerequisite algebraic identity for solving ratio problems.",
+     "type": "other",
+     "source_quote": "we first find a - b using (a - b)² = (a + b)² - 4ab.",
+     "source_card_id": "wc-math11-sas-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "sign",
+       "identity"
+      ],
+      "why": "Provides a useful identity for related problems."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-049.f2",
+     "text": "a+b = k√(ab) ⇒ a/b formula",
+     "peek": "If (a+b)/√(ab) = k, the ratio a/b is [k + √(k²-4)] / [k - √(k²-4)].",
+     "level": 60,
+     "level_reason": "Advanced shortcut for competitive exam mean-ratio problems.",
+     "type": "consequence",
+     "source_quote": "If (a+b)/√(ab) = k, the ratio a/b is [k + √(k²-4)] / [k - √(k²-4)].",
+     "source_card_id": "wc-math11-sas-v3-049",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "ratio",
+       "identity"
+      ],
+      "why": "Shows an advanced result derived from the technique."
+     }
+    }
+   ],
+   "lookalike_key": "cd-mean-ratios",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-049"
+   ],
+   "source_quotes": [
+    "we first find a - b using (a - b)² = (a + b)² - 4ab.",
+    "If (a+b)/√(ab) = k, the ratio a/b is [k + √(k²-4)] / [k - √(k²-4)]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Efficiently finds the ratio of two numbers using Componendo and Dividendo."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-052",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "f(x+y) = f(x)f(y)",
+    "level": 65,
+    "why": "This functional equation defines a sequence that behaves like a Geometric Progression."
+   },
+   "level": 65,
+   "level_reason": "Functional equations are a higher-level JEE topic combining functions and series.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-052.f1",
+     "text": "f(n) = [f(1)]ⁿ",
+     "peek": "For natural numbers, the output for any n is the first term raised to the power n.",
+     "level": 40,
+     "level_reason": "General result linking functional equations to powers.",
+     "type": "consequence",
+     "source_quote": "In general, f(n) = [f(1)]ⁿ.",
+     "source_card_id": "wc-math11-sas-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "identity"
+      ],
+      "why": "States the general n-th term result of the equation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-052.f2",
+     "text": "First term a = f(1)",
+     "peek": "The first term of the resulting Geometric Progression is f(1).",
+     "level": 30,
+     "level_reason": "Identifying parameters for G.P. calculation.",
+     "type": "symbol",
+     "source_quote": "the first term is f(1) and the common ratio is also f(1).",
+     "source_card_id": "wc-math11-sas-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "identity"
+      ],
+      "why": "Identifies the first term of the resulting sequence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-052.f3",
+     "text": "Common ratio r = f(1)",
+     "peek": "The common ratio of the resulting Geometric Progression is also f(1).",
+     "level": 30,
+     "level_reason": "Key identifying characteristic of this specific G.P.",
+     "type": "symbol",
+     "source_quote": "the first term is f(1) and the common ratio is also f(1).",
+     "source_card_id": "wc-math11-sas-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "identity"
+      ],
+      "why": "Identifies the common ratio of the resulting sequence."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-052"
+   ],
+   "source_quotes": [
+    "In general, f(n) = [f(1)]ⁿ.",
+    "the first term is f(1) and the common ratio is also f(1).",
+    "the first term is f(1) and the common ratio is also f(1)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "This functional equation defines a sequence that behaves like a Geometric Progression."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-053",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "S(next n) = Sₙ · rⁿ",
+    "level": 50,
+    "why": "Relates the sum of one block of terms in a G.P. to the sum of the preceding block."
+   },
+   "level": 50,
+   "level_reason": "Advanced manipulation of G.P. partial sums for ratio problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-053.f1",
+     "text": "S(n+1) → 2n = S₂ₙ − Sₙ",
+     "peek": "The sum of the next n terms is found by subtracting the first n from the first 2n terms.",
+     "level": 35,
+     "level_reason": "Basic sum subtraction principle for sequences.",
+     "type": "consequence",
+     "source_quote": "We subtract the sum of the first n terms (Sₙ) from the total sum of the first 2n terms (S₂ₙ).",
+     "source_card_id": "wc-math11-sas-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "identity",
+       "limit_special"
+      ],
+      "why": "Explains how the sum is conceptually split."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-053.f2",
+     "text": "First term is Tn₊₁ = arⁿ",
+     "peek": "Treating the (n+1)th term as the start of a new G.P. for block calculation.",
+     "level": 45,
+     "level_reason": "Shift of perspective useful for block-sum proofs.",
+     "type": "site",
+     "source_quote": "we can treat the (n+1)th term, Tₙ₊₁ = arⁿ, as the 'first term' of a new G.P.",
+     "source_card_id": "wc-math11-sas-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "identity"
+      ],
+      "why": "Shows how to treat the block as a new series."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-053.f3",
+     "text": "Scale factor is rⁿ",
+     "peek": "In a G.P., every block of n terms is the previous block scaled by r raised to n.",
+     "level": 55,
+     "level_reason": "Insight into the proportional nature of G.P. blocks.",
+     "type": "consequence",
+     "source_quote": "every block of n terms is just the previous block of n terms scaled by rⁿ.",
+     "source_card_id": "wc-math11-sas-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "States the multiplicative relationship between consecutive blocks."
+     }
+    }
+   ],
+   "lookalike_key": "gp-block-sums",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-053"
+   ],
+   "source_quotes": [
+    "We subtract the sum of the first n terms (Sₙ) from the total sum of the first 2n terms (S₂ₙ).",
+    "we can treat the (n+1)th term, Tₙ₊₁ = arⁿ, as the 'first term' of a new G.P.",
+    "every block of n terms is just the previous block of n terms scaled by rⁿ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the sum of one block of terms in a G.P. to the sum of the preceding block."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-054",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "aq² = ap · ar",
+    "level": 60,
+    "why": "States that terms at indices forming an A.P. themselves form a G.P."
+   },
+   "level": 60,
+   "level_reason": "Connects A.P. properties to G.P. terms, common in property-based JEE questions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-054.f1",
+     "text": "Requires 2q = p + r",
+     "peek": "The indices p, q, and r must form an Arithmetic Progression.",
+     "level": 30,
+     "level_reason": "Necessary index condition for the result to hold.",
+     "type": "condition",
+     "source_quote": "indices p, q, r of a G.P. form an A.P.",
+     "source_card_id": "wc-math11-sas-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "identity"
+      ],
+      "why": "States the A.P. index condition algebraically."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-054.f2",
+     "text": "d = q − p = r − q",
+     "peek": "The common difference d of the A.P. indices determine the new terms' ratios.",
+     "level": 25,
+     "level_reason": "Defining the difference in terms of original indices.",
+     "type": "symbol",
+     "source_quote": "Let the indices p, q, and r be in Arithmetic Progression such that q - p = r - q = d.",
+     "source_card_id": "wc-math11-sas-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "sign",
+       "identity"
+      ],
+      "why": "Defines the common difference for the indices."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-054"
+   ],
+   "source_quotes": [
+    "indices p, q, r of a G.P. form an A.P.",
+    "Let the indices p, q, and r be in Arithmetic Progression such that q - p = r - q = d."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "States that terms at indices forming an A.P. themselves form a G.P."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-055",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "P² = (S/R)ⁿ",
+    "level": 70,
+    "why": "Relates the product, sum, and sum of reciprocals for n terms of a G.P."
+   },
+   "level": 70,
+   "level_reason": "High-level identity involving multiple G.P. properties and algebraic powers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-055.f1",
+     "text": "S/R = a × l",
+     "peek": "The ratio of the sum to the sum of reciprocals equals the product of first and last terms.",
+     "level": 50,
+     "level_reason": "Simplified intermediate identity for calculations.",
+     "type": "consequence",
+     "source_quote": "The ratio S/R always equals the product of the first and last terms (a × l).",
+     "source_card_id": "wc-math11-sas-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "ratio",
+       "identity",
+       "trap"
+      ],
+      "why": "Provides a useful identity linking the sum ratios."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-055.f2",
+     "text": "Non-zero terms only",
+     "peek": "This property holds for all finite G.P.s with non-zero terms.",
+     "level": 20,
+     "level_reason": "Condition to avoid division by zero in R.",
+     "type": "condition",
+     "source_quote": "This holds for all finite G.P.s with non-zero terms.",
+     "source_card_id": "wc-math11-sas-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "condition_domain"
+      ],
+      "why": "States an important constraint for the formula to hold."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-055"
+   ],
+   "source_quotes": [
+    "The ratio S/R always equals the product of the first and last terms (a × l).",
+    "This holds for all finite G.P.s with non-zero terms."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the product, sum, and sum of reciprocals for n terms of a G.P."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-058",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Stotal = (1+r) Sodd",
+    "level": 55,
+    "why": "Determines the common ratio by comparing the total sum to the sum of odd-placed terms."
+   },
+   "level": 55,
+   "level_reason": "Advanced property used for ratio-based sequence identification in JEE.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-058.f1",
+     "text": "S(even) = r · Sodd",
+     "peek": "The sum of even-positioned terms is the common ratio times the sum of odd terms.",
+     "level": 40,
+     "level_reason": "Direct relationship between subsets of G.P. terms.",
+     "type": "consequence",
+     "source_quote": "If Sodd is the sum of odd terms and S(even) is the sum of even terms, then S(even) = r · Sodd.",
+     "source_card_id": "wc-math11-sas-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "identity"
+      ],
+      "why": "Links the even sum to the odd sum via ratio r."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-058.f2",
+     "text": "Sub-se­quence ratio is r²",
+     "peek": "Both even and odd terms form new G.P.s with a common ratio of r².",
+     "level": 50,
+     "level_reason": "Crucial detail often missed in calculations.",
+     "type": "value",
+     "source_quote": "The odd-positioned terms (1st, 3rd, ...) form a G.P. with first term 'a' and common ratio r².",
+     "source_card_id": "wc-math11-sas-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "ratio"
+      ],
+      "why": "Shows the ratio of the sub-sequences is r squared."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-058.f3",
+     "text": "Requires 2n terms",
+     "peek": "This formula specifically applies to a G.P. with an even number of terms.",
+     "level": 30,
+     "level_reason": "Setting the length of the sequence for symmetry.",
+     "type": "condition",
+     "source_quote": "Consider a G.P. with 2n terms.",
+     "source_card_id": "wc-math11-sas-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number"
+      ],
+      "why": "Condition for the specific result to be perfectly balanced."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-058"
+   ],
+   "source_quotes": [
+    "If Sodd is the sum of odd terms and S(even) is the sum of even terms, then S(even) = r · Sodd.",
+    "The odd-positioned terms (1st, 3rd, ...) form a G.P. with first term 'a' and common ratio r².",
+    "Consider a G.P. with 2n terms."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the common ratio by comparing the total sum to the sum of odd-placed terms."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-059",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Reciprocal of a G.P.",
+    "level": 20,
+    "why": "Crucial for transforming geometric sequences and finding sums of reciprocals."
+   },
+   "level": 20,
+   "level_reason": "Basic transformation property of geometric progressions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-059.f1",
+     "text": "New ratio: 1/r",
+     "peek": "The sequence of its reciprocals is also a G.P. with common ratio 1/r",
+     "level": 15,
+     "level_reason": "Basic property of common ratio under transformation",
+     "type": "consequence",
+     "source_quote": "sequence of its reciprocals is also a G.P. with common ratio 1/r",
+     "source_card_id": "wc-math11-sas-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio"
+      ],
+      "why": "Gives the common ratio of the new sequence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-059.f2",
+     "text": "Condition: r ≠ 0",
+     "peek": "The reciprocal transformation works for all r ≠ 0",
+     "level": 30,
+     "level_reason": "Domain constraint for the existence of reciprocals",
+     "type": "condition",
+     "source_quote": "It works for all r ≠ 0",
+     "source_card_id": "wc-math11-sas-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "condition_domain"
+      ],
+      "why": "Condition needed for reciprocals to exist."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-059.f3",
+     "text": "New first term: 1/a",
+     "peek": "The first term of the new sequence is 1/a",
+     "level": 20,
+     "level_reason": "Fundamental change in sequence starting value",
+     "type": "consequence",
+     "source_quote": "The new first term is 1/a",
+     "source_card_id": "wc-math11-sas-v3-059",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio"
+      ],
+      "why": "Identifies the leading term of the new sequence."
+     }
+    }
+   ],
+   "lookalike_key": "gp-transform",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-059"
+   ],
+   "source_quotes": [
+    "sequence of its reciprocals is also a G.P. with common ratio 1/r",
+    "It works for all r ≠ 0",
+    "The new first term is 1/a"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Crucial for transforming geometric sequences and finding sums of reciprocals."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-062",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Max Product",
+    "level": 30,
+    "why": "Solves optimization problems when the sum of positive numbers is fixed."
+   },
+   "level": 30,
+   "level_reason": "Fundamental application of A.M.-G.M. inequality",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-062.f1",
+     "text": "Max at a = b",
+     "peek": "Product is maximized when the numbers are equal (a = b)",
+     "level": 25,
+     "level_reason": "Core optimization condition for two variables",
+     "type": "condition",
+     "source_quote": "their product is maximized when the numbers are equal (a = b)",
+     "source_card_id": "wc-math11-sas-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "identity"
+      ],
+      "why": "Defines the exact condition yielding the maximum product."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-062.f2",
+     "text": "P ≤ (S/2)²",
+     "peek": "For constant sum S, the product P is at most (S/2)²",
+     "level": 30,
+     "level_reason": "Direct result of the A.M.-G.M. inequality",
+     "type": "consequence",
+     "source_quote": "which implies P ≤ (S/2)²",
+     "source_card_id": "wc-math11-sas-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "order"
+      ],
+      "why": "Shows the absolute maximum bound in terms of the sum."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-062.f3",
+     "text": "Only for a, b > 0",
+     "peek": "This principle applies only to positive real numbers",
+     "level": 50,
+     "level_reason": "Critical trap: non-positive numbers invalidate the bound",
+     "type": "condition",
+     "source_quote": "This applies only to positive real numbers",
+     "source_card_id": "wc-math11-sas-v3-062",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "order",
+       "condition_domain"
+      ],
+      "why": "Specifies the domain required for AM-GM approach."
+     }
+    }
+   ],
+   "lookalike_key": "am-gm-opt",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-062"
+   ],
+   "source_quotes": [
+    "their product is maximized when the numbers are equal (a = b)",
+    "which implies P ≤ (S/2)²",
+    "This applies only to positive real numbers"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Solves optimization problems when the sum of positive numbers is fixed."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-065",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Roots in G.P.",
+    "level": 60,
+    "why": "Uses G.P. properties to solve polynomial equations via Vieta's formulas."
+   },
+   "level": 60,
+   "level_reason": "Integrates sequences with theory of equations",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-065.f1",
+     "text": "Cubic: a³ = −r",
+     "peek": "For x³+px²+qx+r=0, the middle root 'a' satisfies a³ = -r",
+     "level": 55,
+     "level_reason": "Specific application for cubic polynomials",
+     "type": "consequence",
+     "source_quote": "for a cubic equation x³ + px² + qx + r = 0, if roots are a/k, a, ak, then their product is a³ = -r",
+     "source_card_id": "wc-math11-sas-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "sign",
+       "identity"
+      ],
+      "why": "Shows the consequence for roots of a cubic."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-065.f2",
+     "text": "Quad G.M. = √(C/A)",
+     "peek": "For Ax²+Bx+C=0, the G.M. of roots is the square root of the ratio C/A",
+     "level": 50,
+     "level_reason": "Relates quadratic theory to geometric means",
+     "type": "consequence",
+     "source_quote": "their G.M. is √ab = √(C/A)",
+     "source_card_id": "wc-math11-sas-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "ratio",
+       "identity"
+      ],
+      "why": "Links geometric mean of roots directly to coefficients."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-065"
+   ],
+   "source_quotes": [
+    "for a cubic equation x³ + px² + qx + r = 0, if roots are a/k, a, ak, then their product is a³ = -r",
+    "their G.M. is √ab = √(C/A)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Uses G.P. properties to solve polynomial equations via Vieta's formulas."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-066",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "R = Sₙ/(a · l)",
+    "level": 40,
+    "why": "Relates the sum of terms to the sum of their reciprocals in a G.P."
+   },
+   "level": 40,
+   "level_reason": "Specific identity for finite geometric series",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-066.f1",
+     "text": "R: sum of reciprocals",
+     "peek": "In this formula, R represents the sum of the reciprocals of n terms",
+     "level": 20,
+     "level_reason": "Definition of symbol R",
+     "type": "symbol",
+     "source_quote": "R represents the sum of their reciprocals",
+     "source_card_id": "wc-math11-sas-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no"
+      ],
+      "why": "Defines the variable R used in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-066.f2",
+     "text": "l = arⁿ⁻¹",
+     "peek": "The last term 'l' is the nth term of the G.P.",
+     "level": 15,
+     "level_reason": "Definition of the last term",
+     "type": "symbol",
+     "source_quote": "the last term be 'l' (where l = arⁿ⁻¹)",
+     "source_card_id": "wc-math11-sas-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "identity"
+      ],
+      "why": "Defines the variable l used in the formula."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-066.f3",
+     "text": "R ≠ 1/Sₙ",
+     "peek": "The sum of reciprocals is not simply the reciprocal of the sum",
+     "level": 45,
+     "level_reason": "Important conceptual trap for students",
+     "type": "other",
+     "source_quote": "The sum of reciprocals is never the reciprocal of the sum",
+     "source_card_id": "wc-math11-sas-v3-066",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "condition_domain"
+      ],
+      "why": "Clarifies a common trap."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-066"
+   ],
+   "source_quotes": [
+    "R represents the sum of their reciprocals",
+    "the last term be 'l' (where l = arⁿ⁻¹)",
+    "The sum of reciprocals is never the reciprocal of the sum"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the sum of terms to the sum of their reciprocals in a G.P."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-069",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "V = P(1 − r)ⁿ",
+    "level": 35,
+    "why": "Calculates the diminishing value of assets over time using a G.P. model."
+   },
+   "level": 35,
+   "level_reason": "Standard G.P. application for depreciation",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-069.f1",
+     "text": "Common ratio: 1 − r",
+     "peek": "The value follows a G.P. with a common ratio equal to (1 - r)",
+     "level": 30,
+     "level_reason": "Identifies the decay factor in the G.P.",
+     "type": "value",
+     "source_quote": "the common ratio is (1 - r)",
+     "source_card_id": "wc-math11-sas-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "sign"
+      ],
+      "why": "Identifies the correct expression for the base."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-069.f2",
+     "text": "r: depreciation rate",
+     "peek": "The variable r represents the annual percentage loss in value",
+     "level": 25,
+     "level_reason": "Basic symbol definition",
+     "type": "symbol",
+     "source_quote": "the annual depreciation rate is r",
+     "source_card_id": "wc-math11-sas-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Defines the variable r within the context of the anchor."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-069.f3",
+     "text": "V never reaches zero",
+     "peek": "Mathematically, the asset value becomes negligible but never zero",
+     "level": 50,
+     "level_reason": "Asymptotic property of geometric decay",
+     "type": "consequence",
+     "source_quote": "The value theoretically never reaches zero",
+     "source_card_id": "wc-math11-sas-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Explains a key asymptotic property of the depreciation model."
+     }
+    }
+   ],
+   "lookalike_key": "interest-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-069"
+   ],
+   "source_quotes": [
+    "the common ratio is (1 - r)",
+    "the annual depreciation rate is r",
+    "The value theoretically never reaches zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the diminishing value of assets over time using a G.P. model."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-070",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Worker Dropout Sum",
+    "level": 55,
+    "why": "Solves work-time problems where the labor force changes linearly."
+   },
+   "level": 55,
+   "level_reason": "Problem-solving technique for mixed A.P. scenarios",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-070.f1",
+     "text": "Work = A.P. sum",
+     "peek": "The total work done is the sum of terms in an A.P.",
+     "level": 50,
+     "level_reason": "Relates physical work to series summation",
+     "type": "consequence",
+     "source_quote": "total work done is the sum of an Arithmetic Progression of the number of workers per day",
+     "source_card_id": "wc-math11-sas-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "identity"
+      ],
+      "why": "Provides the mathematical model for the specific problem."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-070.f2",
+     "text": "Unit: work­er−days",
+     "peek": "Work is measured by the product of workers and days",
+     "level": 40,
+     "level_reason": "Defines the physical constant in the problem",
+     "type": "unit",
+     "source_quote": "The work required is usually constant, measured in worker-days",
+     "source_card_id": "wc-math11-sas-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Specifies the standard unit of measurement for this problem type."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-070"
+   ],
+   "source_quotes": [
+    "total work done is the sum of an Arithmetic Progression of the number of workers per day",
+    "The work required is usually constant, measured in worker-days"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Solves work-time problems where the labor force changes linearly."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-071",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sequence f(n)",
+    "level": 20,
+    "why": "Defines a sequence formally as a function with a discrete domain."
+   },
+   "level": 20,
+   "level_reason": "Conceptual foundation of sequences as mappings",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-071.f1",
+     "text": "Domain is N",
+     "peek": "The input of the sequence function must be a natural number",
+     "level": 15,
+     "level_reason": "Formal definition of sequence domain",
+     "type": "condition",
+     "source_quote": "domain is the set of natural numbers (N)",
+     "source_card_id": "wc-math11-sas-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "condition_domain"
+      ],
+      "why": "States the fundamental domain of a sequence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-071.f2",
+     "text": "n: term position",
+     "peek": "The input n represents the index or position in the sequence",
+     "level": 10,
+     "level_reason": "Definition of the index variable",
+     "type": "symbol",
+     "source_quote": "The input (domain) is the position of the term",
+     "source_card_id": "wc-math11-sas-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Explains the meaning of the input variable n."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-071.f3",
+     "text": "Discrete, no derivatives",
+     "peek": "Sequences do not have continuous derivatives due to the discrete domain N",
+     "level": 40,
+     "level_reason": "Distinguishes sequences from real-valued functions",
+     "type": "consequence",
+     "source_quote": "Because the domain is discrete (N), we do not have continuous derivatives",
+     "source_card_id": "wc-math11-sas-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Explains the calculus limitation due to discrete domain."
+     }
+    }
+   ],
+   "lookalike_key": "seq-def",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-071"
+   ],
+   "source_quotes": [
+    "domain is the set of natural numbers (N)",
+    "The input (domain) is the position of the term",
+    "Because the domain is discrete (N), we do not have continuous derivatives"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines a sequence formally as a function with a discrete domain."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-079",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Sum from p-th term",
+    "level": 55,
+    "why": "Aryabhatta derived a general formula to find the sum of an arithmetic sequence starting from any arbitrary p-th term."
+   },
+   "level": 55,
+   "level_reason": "Generalization of standard AP sum requiring index shifting.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-079.f1",
+     "text": "New first term: aₚ",
+     "peek": "The p-th term acts as the first term for the sub-sequence sum",
+     "level": 40,
+     "level_reason": "Core substitution required for the formula.",
+     "type": "condition",
+     "source_quote": "This is mathematically equivalent to taking the p-th term as the 'new' first term of a sub-sequence.",
+     "source_card_id": "wc-math11-sas-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Explains the transformation needed for partial AP sums."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-079.f2",
+     "text": "aₚ = a + (p − 1)d",
+     "peek": "The starting term value depends on the original first term and difference",
+     "level": 25,
+     "level_reason": "Prerequisite calculation.",
+     "type": "value",
+     "source_quote": "one identifies the value of the p-th term (aₚ = a + (p-1)d)",
+     "source_card_id": "wc-math11-sas-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "sign",
+       "identity"
+      ],
+      "why": "Defines the new starting term algebraically."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-079"
+   ],
+   "source_quotes": [
+    "This is mathematically equivalent to taking the p-th term as the 'new' first term of a sub-sequence.",
+    "one identifies the value of the p-th term (aₚ = a + (p-1)d)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Aryabhatta derived a general formula to find the sum of an arithmetic sequence starting from any arbitrary p-th term."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-089",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Recursive Sequence",
+    "level": 35,
+    "why": "Recursive definitions use previous terms to find the next, and their series is the sum of these generated terms."
+   },
+   "level": 35,
+   "level_reason": "Introduces dependency between terms (n and n-1).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-089.f1",
+     "text": "Uses aₙ₋₁ to find aₙ",
+     "peek": "A recursive definition provides a rule to find aₙ using its predecessors like aₙ₋₁.",
+     "level": 25,
+     "level_reason": "Basic definition of recursive calculation.",
+     "type": "other",
+     "source_quote": "a rule to find aₙ using its predecessors (like aₙ₋₁).",
+     "source_card_id": "wc-math11-sas-v3-089",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Explains the operational rule of recursive sequences."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-089.f2",
+     "text": "Needs initial terms",
+     "peek": "A recursive definition provides one or more initial terms (like a₁).",
+     "level": 30,
+     "level_reason": "Requirement of a starting point for recursion.",
+     "type": "condition",
+     "source_quote": "provides one or more initial terms (like a₁)",
+     "source_card_id": "wc-math11-sas-v3-089",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "State a necessary condition for a recursive sequence."
+     }
+    }
+   ],
+   "lookalike_key": "recursion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-089"
+   ],
+   "source_quotes": [
+    "a rule to find aₙ using its predecessors (like aₙ₋₁).",
+    "provides one or more initial terms (like a₁)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Recursive definitions use previous terms to find the next, and their series is the sum of these generated terms."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-095",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "aₙ = n²/2ⁿ",
+    "level": 55,
+    "why": "Sequences involving n in the exponent grow or decay much faster than polynomial sequences."
+   },
+   "level": 55,
+   "level_reason": "Comparing growth rates of different functional types.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-095.f1",
+     "text": "an → 0 as n → ∞",
+     "peek": "As n increases, the exponential term in the denominator will eventually grow much faster, causing terms to approach zero",
+     "level": 60,
+     "level_reason": "Behavior of the limit as n grows.",
+     "type": "consequence",
+     "source_quote": "causing the terms to approach zero for very large n.",
+     "source_card_id": "wc-math11-sas-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "limit_special"
+      ],
+      "why": "States the limit behavior of the sequence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-095.f2",
+     "text": "2ⁿ grows faster than n²",
+     "peek": "Sequences involving n in the exponent grow or decay much faster than polynomial sequences.",
+     "level": 50,
+     "level_reason": "Core insight on growth comparison.",
+     "type": "consequence",
+     "source_quote": "n in the exponent grow or decay much faster than polynomial sequences.",
+     "source_card_id": "wc-math11-sas-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "order"
+      ],
+      "why": "Explains the dominance of the exponential term."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-095"
+   ],
+   "source_quotes": [
+    "causing the terms to approach zero for very large n.",
+    "n in the exponent grow or decay much faster than polynomial sequences."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Sequences involving n in the exponent grow or decay much faster than polynomial sequences."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-098",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Discrete Measure­ments",
+    "level": 25,
+    "why": "Biological populations or physical quantities measured at regular intervals generate a mathematical sequence."
+   },
+   "level": 25,
+   "level_reason": "Relating natural numbers to real-world discrete time steps.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-098.f1",
+     "text": "n represents step number",
+     "peek": "Each measurement corresponds to a specific position 'n' in the sequence, denoted as aₙ.",
+     "level": 15,
+     "level_reason": "Connecting indices to physical steps.",
+     "type": "symbol",
+     "source_quote": "Each measurement corresponds to a specific position 'n' in the sequence",
+     "source_card_id": "wc-math11-sas-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no"
+      ],
+      "why": "Defines the physical meaning of the index n."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-098.f2",
+     "text": "Not for continuous time",
+     "peek": "It fails to describe systems where time must be treated as a continuous variable.",
+     "level": 40,
+     "level_reason": "Understanding the limits of discrete sequence models.",
+     "type": "condition",
+     "source_quote": "fails to describe systems where time must be treated as a continuous variable.",
+     "source_card_id": "wc-math11-sas-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "condition_domain"
+      ],
+      "why": "Clarifies a limitation of discrete models."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-098"
+   ],
+   "source_quotes": [
+    "Each measurement corresponds to a specific position 'n' in the sequence",
+    "fails to describe systems where time must be treated as a continuous variable."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Biological populations or physical quantities measured at regular intervals generate a mathematical sequence."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-100",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Bacteria Growth",
+    "level": 30,
+    "why": "Standard JEE model for exponential growth and Geometric Progressions."
+   },
+   "level": 30,
+   "level_reason": "Real-world application of G.P. formulas.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-100.f1",
+     "text": "Doubling: r = 2",
+     "peek": "For 'doubling' problems, the common ratio r is always 2.",
+     "level": 20,
+     "level_reason": "Standard parameter for doubling growth.",
+     "type": "value",
+     "source_quote": "For 'doubling' problems, the common ratio r is always 2",
+     "source_card_id": "wc-math11-sas-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "identity"
+      ],
+      "why": "Translates doubling into the mathematical parameter."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-100.f2",
+     "text": "n hours count: term aₙ₊₁",
+     "peek": "The initial count is a₁, so the population at the end of n hours is actually term aₙ₊₁.",
+     "level": 45,
+     "level_reason": "Common trap involving start-time vs term-index.",
+     "type": "condition",
+     "source_quote": "population at the end of n hours is the (n+1)th term",
+     "source_card_id": "wc-math11-sas-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash+calib",
+      "why": "Clarifies index alignment with time."
+     }
+    }
+   ],
+   "lookalike_key": "gp-applications",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-100"
+   ],
+   "source_quotes": [
+    "For 'doubling' problems, the common ratio r is always 2",
+    "population at the end of n hours is the (n+1)th term"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard JEE model for exponential growth and Geometric Progressions."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-103",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Depre­ciation",
+    "level": 35,
+    "why": "Calculates declining value of assets using Geometric Progression."
+   },
+   "level": 35,
+   "level_reason": "Applying G.P. to decreasing exponential models.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-103.f1",
+     "text": "r = (100 − d)/100",
+     "peek": "Common ratio r = (100 - R)/100. If it depreciates by 20%, r = 0.8.",
+     "level": 30,
+     "level_reason": "Converting percentage loss to common ratio.",
+     "type": "value",
+     "source_quote": "Common ratio r = (100 - R)/100",
+     "source_card_id": "wc-math11-sas-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "sign",
+       "identity"
+      ],
+      "why": "Shows how to compute r for depreciation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-103.f2",
+     "text": "Vₙ = V₀(1 − d/100)ⁿ",
+     "peek": "The value after each year forms a sequence Vₙ = V₀(1 - d/100)ⁿ.",
+     "level": 40,
+     "level_reason": "Formula for value after n years of depreciation.",
+     "type": "other",
+     "source_quote": "Vₙ = V₀(1 - d/100)ⁿ",
+     "source_card_id": "wc-math11-sas-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "ratio",
+       "sign",
+       "identity"
+      ],
+      "why": "Provides the specific formula for depreciation."
+     }
+    }
+   ],
+   "lookalike_key": "gp-applications",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-103"
+   ],
+   "source_quotes": [
+    "Common ratio r = (100 - R)/100",
+    "Vₙ = V₀(1 - d/100)ⁿ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates declining value of assets using Geometric Progression."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-104",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "G.P. Sum",
+    "level": 40,
+    "why": "Formula for the total of n terms in a geometric series."
+   },
+   "level": 40,
+   "level_reason": "Calculating sums and geometric means.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-104.f1",
+     "text": "r = 1: Sₙ = n × a",
+     "peek": "If r = 1, all terms are simply 'a', so the sum is n × a.",
+     "level": 30,
+     "level_reason": "Special case for sum formula.",
+     "type": "condition",
+     "source_quote": "If r = 1, all terms are simply 'a', so the sum is n × a",
+     "source_card_id": "wc-math11-sas-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "identity"
+      ],
+      "why": "Covers the edge case where the standard formula fails."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-104.f2",
+     "text": "Sₙ uses rⁿ, not rⁿ⁻¹",
+     "peek": "Using n as the power for the (n-1)th term instead of the count of terms. Sₙ uses rⁿ, not rⁿ⁻¹.",
+     "level": 55,
+     "level_reason": "Common exponent trap in G.P. summation.",
+     "type": "condition",
+     "source_quote": "Sₙ uses rⁿ, not rⁿ⁻¹",
+     "source_card_id": "wc-math11-sas-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "trap"
+      ],
+      "why": "Points out a common confusion with the general term."
+     }
+    }
+   ],
+   "lookalike_key": "gp-formulas",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-104"
+   ],
+   "source_quotes": [
+    "If r = 1, all terms are simply 'a', so the sum is n × a",
+    "Sₙ uses rⁿ, not rⁿ⁻¹"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Formula for the total of n terms in a geometric series."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-107",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "aₙ = (2n − 3)/6",
+    "level": 25,
+    "why": "Example of a rational general term forming an A.P."
+   },
+   "level": 25,
+   "level_reason": "Working with fractional general terms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-107.f1",
+     "text": "n=1 gives −1/6",
+     "peek": "For aₙ = (2n-3)/6: n=1 gives (-1/6).",
+     "level": 15,
+     "level_reason": "Direct evaluation of the first term.",
+     "type": "value",
+     "source_quote": "n=1 gives (-1/6)",
+     "source_card_id": "wc-math11-sas-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "ratio",
+       "sign",
+       "identity"
+      ],
+      "why": "Demonstrates evaluating the specific sequence."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-107.f2",
+     "text": "d = 1/3",
+     "peek": "To find the common difference d of a linear aₙ, just look at the coefficient of n; here 2/6 = 1/3.",
+     "level": 40,
+     "level_reason": "Extracting A.P. parameters from a fractional formula.",
+     "type": "value",
+     "source_quote": "common difference d of a linear aₙ, just look at the coefficient of n",
+     "source_card_id": "wc-math11-sas-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "number",
+       "ratio",
+       "identity"
+      ],
+      "why": "Extracts the common difference efficiently."
+     }
+    }
+   ],
+   "lookalike_key": "sequence-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-107"
+   ],
+   "source_quotes": [
+    "n=1 gives (-1/6)",
+    "common difference d of a linear aₙ, just look at the coefficient of n"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Example of a rational general term forming an A.P."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-111",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "aₙ = (−1)ⁿ⁻¹n³",
+    "level": 30,
+    "why": "Sign-flipping sequence of cubes."
+   },
+   "level": 30,
+   "level_reason": "Evaluating alternating cubic terms.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-111.f1",
+     "text": "a₉ = 729",
+     "peek": "For aₙ = (-1)ⁿ⁻¹n³, a₉ = 729 because 9 is odd and 9 cubed is 729.",
+     "level": 20,
+     "level_reason": "Specific value calculation.",
+     "type": "value",
+     "source_quote": "a₉ = 729",
+     "source_card_id": "wc-math11-sas-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "identity"
+      ],
+      "why": "Correct example calculation for the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-111.f2",
+     "text": "(−1)⁰ is +1, not −1",
+     "peek": "Forgetting that (-1) raised to an even power is +1, not -1.",
+     "level": 15,
+     "level_reason": "Basic power rule trap.",
+     "type": "condition",
+     "source_quote": "raised to an even power is +1, not -1",
+     "source_card_id": "wc-math11-sas-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "sign"
+      ],
+      "why": "Addresses a common sign pitfall"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-111.f3",
+     "text": "Magnitude: perfect cubes",
+     "peek": "the magnitude follows the sequence of perfect cubes (1, 8, 27, 64...).",
+     "level": 25,
+     "level_reason": "Describing the growth pattern.",
+     "type": "consequence",
+     "source_quote": "magnitude follows the sequence of perfect cubes",
+     "source_card_id": "wc-math11-sas-v3-111",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3-flash-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "flash",
+      "why": "Identifies the underlying sequence magnitude."
+     }
+    }
+   ],
+   "lookalike_key": "alternating-sequences",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-111"
+   ],
+   "source_quotes": [
+    "a₉ = 729",
+    "raised to an even power is +1, not -1",
+    "magnitude follows the sequence of perfect cubes"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Sign-flipping sequence of cubes."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-114",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Sequence an",
+    "level": 10,
+    "why": "It defines the foundational structure of all series and mathematical patterns."
+   },
+   "level": 10,
+   "level_reason": "Basics of mathematical notation and functional mapping of natural numbers.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-114.f1",
+     "text": "Domain: Natural numbers",
+     "peek": "A sequence is formally defined as a function whose domain is the set of natural numbers (1, 2, 3...)",
+     "level": 15,
+     "level_reason": "Fundamental domain requirement for sequences.",
+     "type": "condition",
+     "source_quote": "defined as a function whose domain is the set of natural numbers (1, 2, 3...)",
+     "source_card_id": "wc-math11-sas-v3-114",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "condition_domain"
+      ],
+      "why": "Defines the sequence domain"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-114.f2",
+     "text": "aₙ: general term",
+     "peek": "We represent the term at the n-th position as aₙ, which is also known as the general term.",
+     "level": 5,
+     "level_reason": "Standard notation for sequence entries.",
+     "type": "symbol",
+     "source_quote": "represent the term at the n-th position as aₙ, which is also known as the general term",
+     "source_card_id": "wc-math11-sas-v3-114",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no"
+      ],
+      "why": "Defines the notation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-114.f3",
+     "text": "n: position of the term",
+     "peek": "The subscript 'n' denotes the position or rank of the term.",
+     "level": 10,
+     "level_reason": "Basic understanding of indices.",
+     "type": "symbol",
+     "source_quote": "subscript 'n' denotes the position or rank of the term",
+     "source_card_id": "wc-math11-sas-v3-114",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no"
+      ],
+      "why": "Explains the subscript index"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-114"
+   ],
+   "source_quotes": [
+    "defined as a function whose domain is the set of natural numbers (1, 2, 3...)",
+    "represent the term at the n-th position as aₙ, which is also known as the general term",
+    "subscript 'n' denotes the position or rank of the term"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It defines the foundational structure of all series and mathematical patterns."
+  },
+  {
+   "set_id": "mf-wc-math11-sas-v3-115",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Fibonacci Sequence",
+    "level": 25,
+    "why": "The quintessential example of a recurrence relation where terms are built from previous values."
+   },
+   "level": 25,
+   "level_reason": "Introduction to recursive definitions and basic number patterns.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math11-sas-v3-115.f1",
+     "text": "aₙ = aₙ₋₂ + aₙ₋₁",
+     "peek": "Every subsequent term is the sum of the two immediately preceding terms.",
+     "level": 10,
+     "level_reason": "The standard recurrence formula for Fibonacci numbers.",
+     "type": "symbol",
+     "source_quote": "every subsequent term is the sum of the two immediately preceding terms",
+     "source_card_id": "wc-math11-sas-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "sign",
+       "identity"
+      ],
+      "why": "Standard recurrence rule"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-115.f2",
+     "text": "n > 2 for recurrence",
+     "peek": "The rule applies only for n > 2 because a₃ is the first term with two predecessors available to sum.",
+     "level": 35,
+     "level_reason": "Crucial boundary condition to avoid undefined terms.",
+     "type": "condition",
+     "source_quote": "The rule applies only for n > 2 because a₃ is the first term with two predecessors",
+     "source_card_id": "wc-math11-sas-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number",
+       "order"
+      ],
+      "why": "States the necessary index condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math11-sas-v3-115.f3",
+     "text": "1, 1, 2, 3, 5, 8...",
+     "peek": "This process generates the pattern 1, 1, 2, 3, 5, 8, 13, and so on.",
+     "level": 10,
+     "level_reason": "Common recognition pattern for students.",
+     "type": "example",
+     "source_quote": "generates the pattern 1, 1, 2, 3, 5, 8, 13, and so on",
+     "source_card_id": "wc-math11-sas-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "flash_no",
+       "number"
+      ],
+      "why": "Shows the resulting sequence terms"
+     }
+    }
+   ],
+   "lookalike_key": "recurrence",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math11-sas-v3-115"
+   ],
+   "source_quotes": [
+    "every subsequent term is the sum of the two immediately preceding terms",
+    "The rule applies only for n > 2 because a₃ is the first term with two predecessors",
+    "generates the pattern 1, 1, 2, 3, 5, 8, 13, and so on"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The quintessential example of a recurrence relation where terms are built from previous values."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-d93f9bec-b075-",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Recurring decimal 0.777__ equals:",
+    "level": 25,
+    "why": "7/10 + 7/100 + … is an infinite GP: (7/10)/(1 − 1/10) = 7/9."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-d93f9bec-b075-.a",
+     "text": "7/9",
+     "peek": "The recurring decimal 0.777__ equals:",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "7/9",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served+stem-verified"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "d93f9bec-b075-49e3-a47b-fc98905027a5"
+   ],
+   "source_quotes": [
+    "Recurring decimal 0.777__ equals:",
+    "7/9"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "7/10 + 7/100 + … is an infinite GP: (7/10)/(1 − 1/10) = 7/9."
+  },
+  {
+   "set_id": "mq-fe8430f5-3727-",
+   "chapter_id": "jee-math-11-sequences-and-series",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Which of these sequences is an AP?",
+    "level": 25,
+    "why": "(n+1)² − n² = 2n+1 is linear in n, so d = 2; the others are not linear."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-fe8430f5-3727-.a",
+     "text": "aₙ = (n+1)² − n²",
+     "peek": "Which of these sequences is an AP?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "aₙ = (n+1)² − n²",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "fe8430f5-3727-4fc0-b645-2bb336f5af5a"
+   ],
+   "source_quotes": [
+    "Which of these sequences is an AP?",
+    "aₙ = (n+1)² − n²"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "(n+1)² − n² = 2n+1 is linear in n, so d = 2; the others are not linear."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-math11-sas-v3-018",
+   "title": "Sum of a series: The resulting numerical value",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-sas-v3-042",
+   "title": "Derivation and Proof of A ≥ G",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math11-sas-v3-051",
+   "title": "Inequality Logic to Prove a, b, c, d in G.P.",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math11-sas-v3-067",
+   "title": "Calculating Total Cost in a G.P. Series",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-math11-sas-v3-008",
+   "title": "Odd natural numbers sequence: aₙ = 2n - 1",
+   "reason": "near_duplicate",
+   "of": "wc-math11-sas-v3-007"
+  },
+  {
+   "card": "wc-math11-sas-v3-004",
+   "title": "Finite sequence: A fixed number of terms",
+   "reason": "near_duplicate",
+   "of": "wc-math11-sas-v3-016"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math11-sas-v3-001",
+  "wc-math11-sas-v3-002",
+  "wc-math11-sas-v3-003",
+  "wc-math11-sas-v3-005",
+  "wc-math11-sas-v3-006",
+  "wc-math11-sas-v3-007",
+  "wc-math11-sas-v3-009",
+  "wc-math11-sas-v3-010",
+  "wc-math11-sas-v3-011",
+  "wc-math11-sas-v3-012",
+  "wc-math11-sas-v3-014",
+  "wc-math11-sas-v3-015",
+  "wc-math11-sas-v3-016",
+  "wc-math11-sas-v3-017",
+  "wc-math11-sas-v3-019",
+  "wc-math11-sas-v3-020",
+  "wc-math11-sas-v3-021",
+  "wc-math11-sas-v3-022",
+  "wc-math11-sas-v3-023",
+  "wc-math11-sas-v3-024",
+  "wc-math11-sas-v3-025",
+  "wc-math11-sas-v3-026",
+  "wc-math11-sas-v3-027",
+  "wc-math11-sas-v3-028",
+  "wc-math11-sas-v3-029",
+  "wc-math11-sas-v3-030",
+  "wc-math11-sas-v3-031",
+  "wc-math11-sas-v3-032",
+  "wc-math11-sas-v3-033",
+  "wc-math11-sas-v3-034",
+  "wc-math11-sas-v3-035",
+  "wc-math11-sas-v3-036",
+  "wc-math11-sas-v3-037",
+  "wc-math11-sas-v3-038",
+  "wc-math11-sas-v3-039",
+  "wc-math11-sas-v3-040",
+  "wc-math11-sas-v3-041",
+  "wc-math11-sas-v3-043",
+  "wc-math11-sas-v3-044",
+  "wc-math11-sas-v3-045",
+  "wc-math11-sas-v3-046",
+  "wc-math11-sas-v3-047",
+  "wc-math11-sas-v3-049",
+  "wc-math11-sas-v3-050",
+  "wc-math11-sas-v3-052",
+  "wc-math11-sas-v3-053",
+  "wc-math11-sas-v3-054",
+  "wc-math11-sas-v3-055",
+  "wc-math11-sas-v3-056",
+  "wc-math11-sas-v3-058",
+  "wc-math11-sas-v3-059",
+  "wc-math11-sas-v3-060",
+  "wc-math11-sas-v3-061",
+  "wc-math11-sas-v3-062",
+  "wc-math11-sas-v3-063",
+  "wc-math11-sas-v3-064",
+  "wc-math11-sas-v3-065",
+  "wc-math11-sas-v3-066",
+  "wc-math11-sas-v3-068",
+  "wc-math11-sas-v3-069",
+  "wc-math11-sas-v3-070",
+  "wc-math11-sas-v3-071",
+  "wc-math11-sas-v3-072",
+  "wc-math11-sas-v3-073",
+  "wc-math11-sas-v3-074",
+  "wc-math11-sas-v3-075",
+  "wc-math11-sas-v3-076",
+  "wc-math11-sas-v3-077",
+  "wc-math11-sas-v3-078",
+  "wc-math11-sas-v3-079",
+  "wc-math11-sas-v3-080",
+  "wc-math11-sas-v3-081",
+  "wc-math11-sas-v3-082",
+  "wc-math11-sas-v3-083",
+  "wc-math11-sas-v3-084",
+  "wc-math11-sas-v3-087",
+  "wc-math11-sas-v3-088",
+  "wc-math11-sas-v3-089",
+  "wc-math11-sas-v3-090",
+  "wc-math11-sas-v3-091",
+  "wc-math11-sas-v3-092",
+  "wc-math11-sas-v3-093",
+  "wc-math11-sas-v3-094",
+  "wc-math11-sas-v3-095",
+  "wc-math11-sas-v3-096",
+  "wc-math11-sas-v3-097",
+  "wc-math11-sas-v3-098",
+  "wc-math11-sas-v3-099",
+  "wc-math11-sas-v3-100",
+  "wc-math11-sas-v3-101",
+  "wc-math11-sas-v3-103",
+  "wc-math11-sas-v3-104",
+  "wc-math11-sas-v3-106",
+  "wc-math11-sas-v3-107",
+  "wc-math11-sas-v3-108",
+  "wc-math11-sas-v3-109",
+  "wc-math11-sas-v3-111",
+  "wc-math11-sas-v3-112",
+  "wc-math11-sas-v3-113",
+  "wc-math11-sas-v3-114",
+  "wc-math11-sas-v3-115"
+ ],
+ "import": {
+  "batch_id": "b-3fb5ccc932cc",
+  "at": "2026-12-21T22:22:08.860092+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 47,
+  "imported": 47,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-11-sequences-and-series",
+    "set_count": 47,
+    "content_ceiling": 65,
+    "content_hash": "sha256:16b0604cc7878fc77b270eb8992f954ff33e19ee238c4d161184f2e8a879f7c6"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-3d9768c57b70",
+   "at": "2026-12-21T22:22:08.901821+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 2,
+   "imported": 2,
+   "rejected": [],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-math-11-sequences-and-series",
+     "set_count": 49,
+     "content_ceiling": 65,
+     "content_hash": "sha256:eae2ff4455c301301d35e12c240ba468ef7a10fccfc1230ede1e7182d66e2447"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

@@ -167,14 +167,14 @@
 | 1 | 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂ | 45 | First, Fe³⁺ oxidizes I⁻ to I₂ while being reduced to Fe²⁺. | wc-chem12-tdafbe-v3-304 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | 2Fe²⁺ + S₂O₈²⁻ → 2Fe³⁺ + 2SO₄²⁻ | 45 | Second, the newly formed Fe²⁺ is oxidized back to Fe³⁺ by S₂O₈²⁻, which is reduced to SO₄²⁻. | wc-chem12-tdafbe-v3-304 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 17. ΔᵢH₂ of Mn vs Cr  ·  L55 (value)  ·  `mf-wc-chem12-tdafbe-v3-216`
+## 17. IE₂ of Mn vs Cr  ·  L55 (value)  ·  `mf-wc-chem12-tdafbe-v3-216`
 - level reason: Requires knowledge of stable half-filled configurations and IE trends.
 - why: The general increase in second ionisation enthalpy across the 3d series shows a break at Mn due to the stable d⁵ configuration.
 - lint/fit: clean · schema: ok · sources: wc-chem12-tdafbe-v3-216
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Δᵢ H₂(Mn) < Δᵢ H₂(Cr) | 50 | second ionisation enthalpy (removing an electron from 3d⁵4s¹) is lower than expected compared to Chromium | wc-chem12-tdafbe-v3-216 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | IE₂(Mn) < IE₂(Cr) | 50 | second ionisation enthalpy (removing an electron from 3d⁵4s¹) is lower than expected compared to Chromium | wc-chem12-tdafbe-v3-216 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | Cr⁺ is already d⁵ | 60 | Chromium, the M⁺ ion is already d⁵, and removing a second electron requires breaking this stable configuration | wc-chem12-tdafbe-v3-216 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 18. MnO₄²⁻ vs MnO₄⁻  ·  L60 (concept)  ·  `mf-wc-chem12-tdafbe-v3-160`

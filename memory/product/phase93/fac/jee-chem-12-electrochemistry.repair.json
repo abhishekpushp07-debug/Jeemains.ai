@@ -1,0 +1,5770 @@
+{
+ "at": "2026-12-21T23:07:07.976037+00:00",
+ "chapter": "jee-chem-12-electrochemistry",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-12-electrochemistry",
+  "skipped_by_model": 3,
+  "traps": 3,
+  "traps_verified": 8,
+  "traps_unresolved": 7,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Κ = (Cell Constant) / Resistance [teaches] (pro): pure substitution of anchor terms",
+   "Κ = G × G* [teaches] (pro): pure algebraic restatement",
+   "ΔG = −nFEcell [this_anchor] (pro): belongs to its own formula anchor",
+   "R = l/(κ A) [this_anchor] (pro): formula better under definition",
+   "G* = l/A = R κ [this_anchor] (pro): formula is a distinct anchor",
+   "Λₘ = κ/c [this_anchor] (pro): belongs under specific formula anchor",
+   "α = Λₘ/Λ°m [this_anchor] (pro): formula has its own anchor",
+   "Thermal plant η ≈ 40% [this_anchor] (pro): Describes thermal plants, not fuel cells.",
+   "Q = I × t [this_anchor] (pro): Pure formula for charge, better placed under its own anchor.",
+   "σ increases with temperature [this_anchor] (pro): General property of semiconductors.",
+   "Has two types of carriers [this_anchor] (pro): Describes general semiconductor charge carriers.",
+   "κ decreases with dilution [this_anchor] (pro): This is a universal property of electrolytes.",
+   "Ions do not interact [this_anchor] (pro): Describes the general theoretical condition, better elsewhere.",
+   "κ drops with dilution [this_anchor] (pro): General property of solutions upon dilution.",
+   "Needs AC source [this_anchor] (pro): Describes the bridge source rather than the detector itself.",
+   "R₁R₄ = R₂R₃ at balance [teaches] (pro): Pure algebraic rearrangement of the anchor formula",
+   "R = 100 Ω at 298 K [correct/teaches] (pro): Resistance depends on the cell constant, not just the solution",
+   "G* = κR [this_anchor] (pro): Defines cell constant, belongs under its own anchor",
+   "κ = 1/ρ [this_anchor] (pro): General definition of conductivity, better under that concept",
+   "Λₘ = 1000κ/c [this_anchor] (pro): Formula for molar conductivity belongs under its specific anchor",
+   "Λₘ° = ν₊λ₊° + ν₋λ₋° [this_anchor] (pro): This is exactly the formula known as Kohlrausch Law",
+   "Needs moisture and O₂ [correct/this_anchor] (pro): These specific requirements apply to rusting, not all metallic corrosion",
+   "Rust is porous and flakes [this_anchor] (pro): Specific property of iron rust, better under a rust anchor",
+   "E°cell > 0: sponta­neous [this_anchor] (pro): General thermodynamic principle, belongs under its own concept",
+   "λ°(H⁺) = 349.6 S cm²/mol [this_anchor] (pro): Belongs under the specific anchor for H+ limiting conductivity",
+   "α = Λₘ / Λₘ° [this_anchor] (pro): General formula for degree of dissociation belongs under its anchor",
+   "Al³⁺ reduction needs 3 F [this_anchor] (pro): Relates charge in Faradays to moles of electrons, better under Q=nF",
+   "Moles = (I × t) / (n × F) [this_anchor] (pro): General stoichiometric application of Faraday's laws",
+   "d ↑: R ↓ 4 times [correct/teaches] (pro): Missing condition: it implies any increase in d causes a 4x decrease",
+   "Anode is on the left [this_anchor] (pro): Convention for drawing cells, belongs under Cell Notation",
+   "||: salt bridge symbol [this_anchor] (pro): Symbol convention, belongs under Cell Notation",
+   "1 Faraday ≈ 96487 C [this_anchor] (pro): Definition of the Faraday constant belongs under its own anchor",
+   "R = V/I [this_anchor] (pro): Ohm's law definition belongs under general resistance anchor",
+   "Joule = kg·m²/s² [this_anchor/teaches] (pro): Generic physics unit fact, disconnected from the Ohm specifically",
+   "κ is reciprocal of ρ [this_anchor] (pro): Concept of conductivity belongs under a conductivity anchor.",
+   "Pt(s) | Br₂(aq) | Br⁻(aq) [this_anchor] (pro): Specifically represents the bromine half-cell.",
+   "Determines Kc from E° [this_anchor] (pro): Finding Kc from cell potential is based on cell equilibrium.",
+   "Determines pH and Ksp [this_anchor] (pro): General applications of galvanic cells belong under Galvanic Cell."
+  ],
+  "lint_examples": [
+   "Cu deposits on cathode: label_tile",
+   "Used to measure EMF: label_tile",
+   "Zn deposits at Zn site: label_tile",
+   "Ions migrate for balance: label_tile",
+   "Intensive property: label_tile",
+   "Written as reduction: label_tile",
+   "Unmea­surable in isolation: label_tile",
+   "Measured vs SHE: label_tile",
+   "Act as terminal: label_tile",
+   "Voltage drops as it runs: label_tile",
+   "Pure solids omitted: label_tile",
+   "Constant chemical potential: label_tile",
+   "Replaces pure metals in Q: label_tile",
+   "Intrinsic property: label_tile",
+   "Chemical composition fixed: label_tile",
+   "Calibrated with KCl: label_tile",
+   "For weak electrolytes: label_tile",
+   "Doped poly­acetylene: label_tile",
+   "Works even if scratched: label_tile",
+   "Rust slower in alkali: label_tile",
+   "Valid at infinite dilution: label_tile",
+   "Delocalized electron system: label_tile",
+   "Behave like metals: label_tile",
+   "Flexible and tensile: label_tile",
+   "Made by low-cost printing: label_tile",
+   "Conduc­tivity survives flex: label_tile",
+   "H₂O ⇌ H⁺ + OH⁻: ascii_subscript",
+   "Resistivity drops with temp: label_tile",
+   "Dissociates completely: label_tile",
+   "For weak electrolytes: label_tile",
+   "λ°(H⁺) + λ°(OH⁻): ascii_subscript",
+   "Ionic at high temp: label_tile",
+   "Ions carry current: label_tile",
+   "Partial dissociation: label_tile",
+   "Detects the null point: label_tile",
+   "Used to find G*: label_tile",
+   "Linear for strong salts: label_tile",
+   "Salt water speeds rusting: label_tile",
+   "ΔG° = −RT ln K: ascii_subscript",
+   "log K = nE° / 0.0591: ascii_subscript",
+   "Infinite dilution condition: label_tile",
+   "Ions experience greater drag: label_tile",
+   "Scratched Sn speeds rusting: label_tile",
+   "Strongest oxidizing agent: label_tile",
+   "Ecell = E°cell − RT/(nF) ln Q: ascii_subscript",
+   "Placed at end of notation: label_tile",
+   "High hydration enthalpy: label_tile",
+   "Oxidation highly favorable: label_tile",
+   "Linear plot for KCl: label_tile",
+   "Independent ion migration: label_tile",
+   "Common ion diffs constant: label_tile",
+   "Uses platinum black: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 47,
+   "fact_ascii_subscript": 5
+  },
+  "reject": {
+   "under_2_after_lint": 9,
+   "quote_not_verbatim": 11,
+   "under_2_after_gates": 7,
+   "tile_fit": 5,
+   "number_not_in_source": 1,
+   "verifier_teaches": 6,
+   "under_2_after_verify": 19,
+   "verifier_this_anchor": 33,
+   "verifier_correct": 3,
+   "ambiguous_across_anchors": 13,
+   "under_2_after_ambiguity": 6
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-chem12-e-v3-128",
+    "fact": "R = 100 Ω at 298 K",
+    "quote": "In a standard cell, this solution exhibits a resistance of 100 Ω at 298 K.",
+    "why": "Resistance depends on the cell constant, not just the solution",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-e-v3-137",
+    "fact": "Needs moisture and O₂",
+    "quote": "Iron rusting specifically requires both oxygen and liquid water to proceed.",
+    "why": "These specific requirements apply to rusting, not all metallic corrosion",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-e-v3-150",
+    "fact": "d ↑: R ↓ 4 times",
+    "quote": "Doubling the diameter reduces resistance by four times.",
+    "why": "Missing condition: it implies any increase in d causes a 4x decrease",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 18,
+   "canon": 0
+  },
+  "facts_checked": 159,
+  "escalated": 159,
+  "escalate_why": {
+   "all_pro": 159
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 121,
+  "struct_sets": 1,
+  "writer_cards": 81,
+  "writer_skips": [
+   {
+    "card": "wc-chem12-e-v3-077",
+    "why": "redundant with c7 H2-O2 cell"
+   },
+   {
+    "card": "wc-chem12-e-v3-099",
+    "why": "Fewer than 2 distinct grounded facts"
+   },
+   {
+    "card": "wc-chem12-e-v3-161",
+    "why": "No formula or 2+ grounded facts."
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem12-e-v3-032",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-032",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-032",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-001",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-001",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-005",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-005",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-008",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-019",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-035",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-035",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-035",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-036",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-036",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-037",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-037",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-044",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-049",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-055",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-069",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-074",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-074",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-079",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-080",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-080",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-083",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-083",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-083",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-083",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-086",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-086",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-088",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-088",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-089",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-089",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-089",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-093",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-093",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-093",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-104",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-104",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-105",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-105",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-105",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-110",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-110",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-110",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-111",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-111",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-111",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-112",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-112",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-113",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-113",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-114",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-114",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-114",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-115",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-115",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-115",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-117",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-117",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-117",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-117",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-120",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-120",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-121",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-121",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-122",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-122",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-125",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-125",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-126",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-126",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-126",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-128",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-128",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-128",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-130",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-130",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-132",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-132",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-133",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-133",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-135",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-135",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-135",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-137",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-137",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-137",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-139",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-139",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-142",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-142",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-143",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-143",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-143",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-144",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-144",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-150",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-150",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-153",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-153",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-155",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-155",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-155",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-157",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-157",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-157",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-158",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-158",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-158",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-168",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-168",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-168",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-171",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-171",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-171",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-173",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-173",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-173",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-176",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-176",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-179",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-179",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-179",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-180",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-180",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-180",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-182",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-182",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-182",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-182",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-184",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-184",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-190",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-e-v3-190",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 0,
+  "circle_misfit": 8,
+  "live_cards": 176,
+  "pilot_cards": 0,
+  "eligible": 82,
+  "skipped": 7,
+  "skip_reasons": {
+   "worked_example": 3,
+   "history_trivia": 1,
+   "near_duplicate": 3
+  },
+  "drafted_sets": 63,
+  "traps_proposed": 8,
+  "reanchor": [
+   {
+    "from_anchor": "Galvanic Cell",
+    "fact": "ΔG = −nFEcell",
+    "quote": "A galvanic cell harnesses the Gibbs free energy decrease of a spontaneous chemical reaction to drive electrical current.",
+    "source_card_id": "wc-chem12-e-v3-001",
+    "level": 25,
+    "better": "ΔrG= −nFEcell"
+   },
+   {
+    "from_anchor": "Conduc­tivity Cell",
+    "fact": "R = l/(κ A)",
+    "quote": "The solution trapped between them acts as a column of length l and cross-section A",
+    "source_card_id": "wc-chem12-e-v3-035",
+    "level": 20,
+    "better": "R = ρ l/A"
+   },
+   {
+    "from_anchor": "Cell Constant (G*)",
+    "fact": "G* = l/A = R κ",
+    "quote": "The ratio l/A is called the cell constant, G*",
+    "source_card_id": "wc-chem12-e-v3-036",
+    "level": 25,
+    "better": "G* = l / A"
+   },
+   {
+    "from_anchor": "Molar Conduc­tivity",
+    "fact": "Λₘ = κ/c",
+    "quote": "It is defined as the conductance of a volume V of solution containing exactly one mole of electrolyte",
+    "source_card_id": "wc-chem12-e-v3-037",
+    "level": 25,
+    "better": "Λₘ = 1000 κ / M"
+   },
+   {
+    "from_anchor": "Degree of Dissociation",
+    "fact": "α = Λₘ/Λ°m",
+    "quote": "the ratio of the measured Λₘ to the maximum possible Λ°m gives an estimate of the degree of dissociation (α)",
+    "source_card_id": "wc-chem12-e-v3-044",
+    "level": 40,
+    "better": "α = Λₘ / Λ°ₘ"
+   },
+   {
+    "from_anchor": "Fuel cell efficiency",
+    "fact": "Thermal plant η ≈ 40%",
+    "quote": "Thermal power plants are limited to about 40% efficiency",
+    "source_card_id": "wc-chem12-e-v3-086",
+    "level": 15,
+    "better": "Thermal Power Plants"
+   },
+   {
+    "from_anchor": "Faraday constant (F)",
+    "fact": "Q = I × t",
+    "quote": "total charge Q delivered is the product of current I and time t",
+    "source_card_id": "wc-chem12-e-v3-089",
+    "level": 15,
+    "better": "Q = I × t"
+   },
+   {
+    "from_anchor": "Pure Silicon (Si)",
+    "fact": "σ increases with temperature",
+    "quote": "Conductivity in semiconductors is highly temperature-sensitive, increasing as thermal energy allows more electrons to bridge the energy gap.",
+    "source_card_id": "wc-chem12-e-v3-111",
+    "level": 40,
+    "better": "Semicon­ductors"
+   },
+   {
+    "from_anchor": "Pure Silicon (Si)",
+    "fact": "Has two types of carriers",
+    "quote": "Electronic conductance in semiconductors like Si is more complex than in metals because it involves two types of charge carriers.",
+    "source_card_id": "wc-chem12-e-v3-111",
+    "level": 30,
+    "better": "Semicon­ductors"
+   },
+   {
+    "from_anchor": "0.1 M HCl Solution",
+    "fact": "κ decreases with dilution",
+    "quote": "Conductivity always decreases with dilution because the number of ions per unit volume decreases.",
+    "source_card_id": "wc-chem12-e-v3-113",
+    "level": 55,
+    "better": "Conduc­tivity (σ)"
+   },
+   {
+    "from_anchor": "Λ°ₘ(H₂O)",
+    "fact": "Ions do not interact",
+    "quote": "The result represents the conductivity of a theoretical state where ions do not interact.",
+    "source_card_id": "wc-chem12-e-v3-115",
+    "level": 40,
+    "better": "Independent Migration"
+   },
+   {
+    "from_anchor": "0.01 M NaCl Solution",
+    "fact": "κ drops with dilution",
+    "quote": "As the solution is diluted, the number of ions per unit volume decreases, leading to a decrease in κ.",
+    "source_card_id": "wc-chem12-e-v3-121",
+    "level": 50,
+    "better": "Conduc­tivity (σ)"
+   },
+   {
+    "from_anchor": "Conduc­tivity Detector",
+    "fact": "Needs AC source",
+    "quote": "Because the source is an AC oscillator in the audio frequency range",
+    "source_card_id": "wc-chem12-e-v3-125",
+    "level": 50,
+    "better": "AC Source"
+   },
+   {
+    "from_anchor": "0.1 M KCl Standard",
+    "fact": "G* = κR",
+    "quote": "By measuring its resistance (R) in a specific cell, we calculate the cell constant G* = κR.",
+    "source_card_id": "wc-chem12-e-v3-128",
+    "level": 30,
+    "better": "Cell Constant (G*)"
+   },
+   {
+    "from_anchor": "R = ρ l/A",
+    "fact": "κ = 1/ρ",
+    "quote": "Always remember they are reciprocals: κ = 1/ρ.",
+    "source_card_id": "wc-chem12-e-v3-130",
+    "level": 15,
+    "better": "Conduc­tivity (σ)"
+   },
+   {
+    "from_anchor": "R = ρ l/A",
+    "fact": "Λₘ = 1000κ/c",
+    "quote": "always use κ in S cm⁻¹ and multiply by 1000 before dividing by molarity.",
+    "source_card_id": "wc-chem12-e-v3-130",
+    "level": 35,
+    "better": "Λₘ = 1000 κ / M"
+   },
+   {
+    "from_anchor": "Independent Migration",
+    "fact": "Λₘ° = ν₊λ₊° + ν₋λ₋°",
+    "quote": "Law of Independent Migration of Ions: Λm° = ν⁺λ⁺° + ν⁻λ⁻°.",
+    "source_card_id": "wc-chem12-e-v3-135",
+    "level": 40,
+    "better": "Kohlrausch Law"
+   },
+   {
+    "from_anchor": "Metallic Corrosion",
+    "fact": "Rust is porous and flakes",
+    "quote": "rust is porous and flakes off, so the process continues.",
+    "source_card_id": "wc-chem12-e-v3-137",
+    "level": 45,
+    "better": "Rust"
+   },
+   {
+    "from_anchor": "E°cell = 1.67 V",
+    "fact": "E°cell > 0: sponta­neous",
+    "quote": "Since E°cell > 0, the process is spontaneous.",
+    "source_card_id": "wc-chem12-e-v3-139",
+    "level": 30,
+    "better": "Sign of E°"
+   },
+   {
+    "from_anchor": "λ°(HCOO⁻) = 54.6",
+    "fact": "λ°(H⁺) = 349.6 S cm²/mol",
+    "quote": "Calculate Λ°ₘ for HCOOH given λ°(H⁺) = 349.6 and λ°(HCOO⁻) = 54.6",
+    "source_card_id": "wc-chem12-e-v3-143",
+    "level": 40,
+    "better": "λ°(H⁺) = 349.6 S cm² mol⁻¹"
+   },
+   {
+    "from_anchor": "λ°(HCOO⁻) = 54.6",
+    "fact": "α = Λₘ / Λₘ°",
+    "quote": "degree of dissociation α = 46.1 / 404.2 = 0.114.",
+    "source_card_id": "wc-chem12-e-v3-143",
+    "level": 50,
+    "better": "α = Λₘ / Λ°ₘ"
+   },
+   {
+    "from_anchor": "Q = I × t",
+    "fact": "Al³⁺ reduction needs 3 F",
+    "quote": "reducing one mole of Al³⁺ requires 3 F, while Mg²⁺ requires 2 F.",
+    "source_card_id": "wc-chem12-e-v3-144",
+    "level": 30,
+    "better": "Q = nF"
+   },
+   {
+    "from_anchor": "Q = I × t",
+    "fact": "Moles = (I × t) / (n × F)",
+    "quote": "Moles of substance = (I × t) / (n × F), where n is the number of electrons",
+    "source_card_id": "wc-chem12-e-v3-144",
+    "level": 45,
+    "better": "Faraday's Laws"
+   },
+   {
+    "from_anchor": "Ecell > 0",
+    "fact": "Anode is on the left",
+    "quote": "we always write the cell representation such that the anode (oxidation) is on the left",
+    "source_card_id": "wc-chem12-e-v3-158",
+    "level": 15,
+    "better": "Cell Notation"
+   },
+   {
+    "from_anchor": "Ecell > 0",
+    "fact": "||: salt bridge symbol",
+    "quote": "a double vertical line represents the salt bridge.",
+    "source_card_id": "wc-chem12-e-v3-158",
+    "level": 10,
+    "better": "Cell Notation"
+   },
+   {
+    "from_anchor": "Faraday's Laws",
+    "fact": "1 Faraday ≈ 96487 C",
+    "quote": "one mole of electrons (1 Faraday ≈ 96487 C) always reduces one equivalent",
+    "source_card_id": "wc-chem12-e-v3-168",
+    "level": 10,
+    "better": "Faraday constant (F)"
+   },
+   {
+    "from_anchor": "1 Ω",
+    "fact": "R = V/I",
+    "quote": "R is the ratio of potential difference (V) to current (I).",
+    "source_card_id": "wc-chem12-e-v3-171",
+    "level": 10,
+    "better": "Resistance R"
+   },
+   {
+    "from_anchor": "ρ unit conversion",
+    "fact": "κ is reciprocal of ρ",
+    "quote": "calculating conductivity (κ), which is the reciprocal of resistivity.",
+    "source_card_id": "wc-chem12-e-v3-173",
+    "level": 15,
+    "better": "κ = G ( l/A ) = G^*/R"
+   },
+   {
+    "from_anchor": "Inert Pt electrode",
+    "fact": "Pt(s) | Br₂(aq) | Br⁻(aq)",
+    "quote": "the half-cell is represented as Pt(s) | Br₂(aq) | Br⁻(aq).",
+    "source_card_id": "wc-chem12-e-v3-176",
+    "level": 35,
+    "better": "Bromine Electrode"
+   },
+   {
+    "from_anchor": "ΔG° = −nFE°cell",
+    "fact": "Determines Kc from E°",
+    "quote": "find the equilibrium constant (Kc) using the Nernst equation.",
+    "source_card_id": "wc-chem12-e-v3-180",
+    "level": 50,
+    "better": "Cell at Equilibrium"
+   },
+   {
+    "from_anchor": "ΔG° = −nFE°cell",
+    "fact": "Determines pH and Ksp",
+    "quote": "cells are used to determine pH, solubility products (Ksp),",
+    "source_card_id": "wc-chem12-e-v3-180",
+    "level": 60,
+    "better": "Galvanic Cell"
+   }
+  ],
+  "accepted_sets": 38,
+  "qa": 0,
+  "spent": 0.6389,
+  "ai_calls": 12,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem12-e-v3-001",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Galvanic Cell",
+    "level": 20,
+    "why": "Converts energy from spontaneous chemical redox reactions into useful electrical work."
+   },
+   "level": 20,
+   "level_reason": "Introduction to electrochemical energy conversion and basic cell components.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-001.f1",
+     "text": "Anode: oxidation site",
+     "peek": "Oxidation always occurs at the anode, while reduction occurs at the cathode.",
+     "level": 15,
+     "level_reason": "Basic definition of electrodes using the AN OX mnemonic.",
+     "type": "site",
+     "source_quote": "oxidation occurs at the anode, while reduction occurs at the cathode.",
+     "source_card_id": "wc-chem12-e-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "defines electrode role"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-001.f2",
+     "text": "Anode is Negative",
+     "peek": "In a galvanic cell, the anode is the negative electrode because it supplies electrons.",
+     "level": 30,
+     "level_reason": "Crucial sign convention that distinguishes galvanic from electrolytic cells.",
+     "type": "condition",
+     "source_quote": "In galvanic cells, Anode is Negative.",
+     "source_card_id": "wc-chem12-e-v3-001",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "states electrode polarity"
+     }
+    }
+   ],
+   "lookalike_key": "cell-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-001"
+   ],
+   "source_quotes": [
+    "oxidation occurs at the anode, while reduction occurs at the cathode.",
+    "In galvanic cells, Anode is Negative."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts energy from spontaneous chemical redox reactions into useful electrical work."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-003",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Eext < 1.1 V",
+    "level": 45,
+    "why": "Describes the normal discharge phase of a Daniell cell against a weak external opposing voltage."
+   },
+   "level": 45,
+   "level_reason": "Analyzes cell behavior under non-zero external potential.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-003.f1",
+     "text": "Zn dissolves as Zn²⁺",
+     "peek": "Zinc continues to dissolve into the solution as Zn²⁺ ions during normal discharge.",
+     "level": 40,
+     "level_reason": "Predicting chemical changes under low external bias.",
+     "type": "other",
+     "source_quote": "zinc continues to dissolve into the solution as Zn²⁺",
+     "source_card_id": "wc-chem12-e-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes chemical change"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-003.f2",
+     "text": "Flow: Zn rod → Cu rod",
+     "peek": "Electrons continue to flow from the zinc rod (anode) to the copper rod (cathode).",
+     "level": 35,
+     "level_reason": "Determining electron flow direction when the cell's EMF dominates.",
+     "type": "consequence",
+     "source_quote": "Electrons continue to flow from the zinc rod (anode) to the copper rod (cathode)",
+     "source_card_id": "wc-chem12-e-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes electron flow"
+     }
+    }
+   ],
+   "lookalike_key": "daniell-bias",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-003"
+   ],
+   "source_quotes": [
+    "zinc continues to dissolve into the solution as Zn²⁺",
+    "Electrons continue to flow from the zinc rod (anode) to the copper rod (cathode)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes the normal discharge phase of a Daniell cell against a weak external opposing voltage."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-005",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Eext > 1.1 V",
+    "level": 60,
+    "why": "Forces a Daniell cell to function as an electrolytic cell, reversing the reaction."
+   },
+   "level": 60,
+   "level_reason": "Advanced concept of electrolysis and battery charging logic.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-005.f1",
+     "text": "Electrons: Cu → Zn",
+     "peek": "Direction of electron flow is reversed, moving from the copper electrode to the zinc electrode.",
+     "level": 55,
+     "level_reason": "Understanding reversal of flow direction at high external bias.",
+     "type": "consequence",
+     "source_quote": "The direction of electron flow is reversed, moving from the copper electrode to the zinc electrode.",
+     "source_card_id": "wc-chem12-e-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes reversed flow"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-005.f2",
+     "text": "Copper acts as Anode",
+     "peek": "The copper electrode becomes the site of oxidation (anode) under high external potential.",
+     "level": 65,
+     "level_reason": "Critical understanding that electrode labels follow oxidation/reduction, not just metal type.",
+     "type": "site",
+     "source_quote": "the copper electrode acts as the anode (losing electrons and dissolving)",
+     "source_card_id": "wc-chem12-e-v3-005",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "identifies reversed electrode role"
+     }
+    }
+   ],
+   "lookalike_key": "daniell-bias",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-005"
+   ],
+   "source_quotes": [
+    "The direction of electron flow is reversed, moving from the copper electrode to the zinc electrode.",
+    "the copper electrode acts as the anode (losing electrons and dissolving)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Forces a Daniell cell to function as an electrolytic cell, reversing the reaction."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-006",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Salt Bridge",
+    "level": 25,
+    "why": "Completes the circuit and maintains electrical neutrality between half-cells."
+   },
+   "level": 25,
+   "level_reason": "Essential component for functioning electrochemical cells.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-006.f1",
+     "text": "Filled with KCl or KNO₃",
+     "peek": "Usually a U-tube filled with an inert electrolyte like KCl or KNO₃ in agar-agar gel.",
+     "level": 20,
+     "level_reason": "Basic composition of the salt bridge.",
+     "type": "example",
+     "source_quote": "Usually a U-tube filled with an inert electrolyte like KCl or KNO₃ in agar-agar gel",
+     "source_card_id": "wc-chem12-e-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "gives composition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-006.f2",
+     "text": "Prevents current halt",
+     "peek": "Without the bridge, charge buildup would immediately halt the flow of current.",
+     "level": 35,
+     "level_reason": "Consequence of removing the internal circuit path.",
+     "type": "consequence",
+     "source_quote": "Without this, charge buildup would immediately halt the current.",
+     "source_card_id": "wc-chem12-e-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "states functional purpose"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-006"
+   ],
+   "source_quotes": [
+    "Usually a U-tube filled with an inert electrolyte like KCl or KNO₃ in agar-agar gel",
+    "Without this, charge buildup would immediately halt the current."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Completes the circuit and maintains electrical neutrality between half-cells."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-008",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ecell = E°R − E°L",
+    "level": 30,
+    "why": "Calculates standard cell EMF from individual standard reduction potentials."
+   },
+   "level": 30,
+   "level_reason": "Foundational formula for determining spontaneity of redox pairs.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-008.f1",
+     "text": "Concen­tration: 1 M",
+     "peek": "Standard Electrode Potential is measured when all ion concentrations are exactly 1 M.",
+     "level": 15,
+     "level_reason": "Defining the 'standard' state for solutes.",
+     "type": "condition",
+     "source_quote": "potential measured at 298 K when the activity of all ions is 1 M",
+     "source_card_id": "wc-chem12-e-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "gives standard condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-008.f2",
+     "text": "Gas Pressure: 1 bar",
+     "peek": "Standard conditions require any involved gases to be at 1 bar pressure.",
+     "level": 40,
+     "level_reason": "Distinguishing modern 1 bar standard from old 1 atm.",
+     "type": "condition",
+     "source_quote": "the pressure of any gas involved is 1 bar.",
+     "source_card_id": "wc-chem12-e-v3-008",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "gives standard condition"
+     }
+    }
+   ],
+   "lookalike_key": "cell-potential-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-008"
+   ],
+   "source_quotes": [
+    "potential measured at 298 K when the activity of all ions is 1 M",
+    "the pressure of any gas involved is 1 bar."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates standard cell EMF from individual standard reduction potentials."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-019",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Nernst Equation",
+    "level": 55,
+    "why": "Determines the dependence of cell potential on ion concentrations."
+   },
+   "level": 55,
+   "level_reason": "Core quantitative concept for non-standard cells.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-019.f1",
+     "text": "Reactant ↑: Ecell ↑",
+     "peek": "Increasing the concentration of reactants (like Cu²⁺) increases the electrical push.",
+     "level": 50,
+     "level_reason": "Applying Le Chatelier's principle to electrochemical potential.",
+     "type": "cause",
+     "source_quote": "cell potential increases if we increase the concentration of the reactant (Cu²⁺)",
+     "source_card_id": "wc-chem12-e-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes variable dependence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-019.f2",
+     "text": "Product ↑: Ecell ↓",
+     "peek": "Decreasing the concentration of products (like Zn²⁺) increases the cell potential.",
+     "level": 50,
+     "level_reason": "Relating ion ratios to the sign of the logarithmic correction.",
+     "type": "cause",
+     "source_quote": "or decrease the concentration of the product (Zn²⁺).",
+     "source_card_id": "wc-chem12-e-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes variable dependence"
+     }
+    }
+   ],
+   "lookalike_key": "nernst-concepts",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-019"
+   ],
+   "source_quotes": [
+    "cell potential increases if we increase the concentration of the reactant (Cu²⁺)",
+    "or decrease the concentration of the product (Zn²⁺)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the dependence of cell potential on ion concentrations."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-030",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ρ = RA/l",
+    "level": 25,
+    "why": "Defines resistivity, an intrinsic material property independent of sample size."
+   },
+   "level": 25,
+   "level_reason": "Introduction to electrolytic and metallic conduction properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-030.f1",
+     "text": "Unit: Ω m",
+     "peek": "The standard SI unit for resistivity (specific resistance) is Ohm-meter.",
+     "level": 15,
+     "level_reason": "Fundamental unit knowledge.",
+     "type": "unit",
+     "source_quote": "Resistivity is the resistance of a conductor with unit length and unit cross-sectional area; unit is Ω m.",
+     "source_card_id": "wc-chem12-e-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "provides SI unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-030.f2",
+     "text": "Metals: 10⁻⁸ to 10⁻⁶ Ω m",
+     "peek": "Conductors (metals) have very low resistivity values, typically in the 10⁻⁸ to 10⁻⁶ Ω m range.",
+     "level": 40,
+     "level_reason": "Familiarity with orders of magnitude for different material types.",
+     "type": "value",
+     "source_quote": "conductors (metals) have very low resistivity (10⁻⁸ to 10⁻⁶ Ω m)",
+     "source_card_id": "wc-chem12-e-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "gives typical range"
+     }
+    }
+   ],
+   "lookalike_key": "conductivity-basics",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-030"
+   ],
+   "source_quotes": [
+    "Resistivity is the resistance of a conductor with unit length and unit cross-sectional area; unit is Ω m.",
+    "conductors (metals) have very low resistivity (10⁻⁸ to 10⁻⁶ Ω m)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines resistivity, an intrinsic material property independent of sample size."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-033",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Electronic Conduc­tance",
+    "level": 15,
+    "why": "Metallic conductance depends on the metal's structure and valence electrons, decreasing linearly as temperature increases due to lattice vib"
+   },
+   "level": 15,
+   "level_reason": "Basic definition of metallic conduction versus electrolytic conduction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-033.f1",
+     "text": "G ∝ 1/T",
+     "peek": "Conductance decreases linearly as temperature increases due to lattice vibrations",
+     "level": 25,
+     "level_reason": "Key temperature dependency for metals",
+     "type": "consequence",
+     "source_quote": "as temperature increases, the thermal vibrations of metal kernels increase, which obstructs the flow of electrons",
+     "source_card_id": "wc-chem12-e-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes temperature dependence"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-033.f2",
+     "text": "Poly­acetylene: conductor",
+     "peek": "Certain organic materials like polyacetylene show electronic conductance",
+     "level": 45,
+     "level_reason": "Specific non-metal examples",
+     "type": "example",
+     "source_quote": "Certain materials like carbon black and polyacetylene also show electronic conductance",
+     "source_card_id": "wc-chem12-e-v3-033",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "provides specific example"
+     }
+    }
+   ],
+   "lookalike_key": "conductance-trends",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-033"
+   ],
+   "source_quotes": [
+    "as temperature increases, the thermal vibrations of metal kernels increase, which obstructs the flow of electrons",
+    "Certain materials like carbon black and polyacetylene also show electronic conductance"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Metallic conductance depends on the metal's structure and valence electrons, decreasing linearly as temperature increases due to lattice vib"
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-035",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Conduc­tivity Cell",
+    "level": 20,
+    "why": "A conductivity cell uses two platinized Pt electrodes of area A separated by distance l to measure ionic solution resistance."
+   },
+   "level": 20,
+   "level_reason": "Introduces the physical setup for electrochemical measurements.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-035.f1",
+     "text": "Electrodes: Platinized Pt",
+     "peek": "Uses two platinum electrodes coated with platinum black to increase area and reduce polarization",
+     "level": 25,
+     "level_reason": "Physical component of the cell",
+     "type": "site",
+     "source_quote": "This specialized vessel contains two platinum electrodes coated with platinum black",
+     "source_card_id": "wc-chem12-e-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes cell construction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-035.f2",
+     "text": "Source: AC power",
+     "peek": "Alternating current (AC) is applied to prevent electrolysis and concentration changes",
+     "level": 40,
+     "level_reason": "Experimental requirement to avoid electrolysis",
+     "type": "condition",
+     "source_quote": "We apply alternating current (AC) instead of direct current (DC) to prevent electrolysis",
+     "source_card_id": "wc-chem12-e-v3-035",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "gives operational condition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-035"
+   ],
+   "source_quotes": [
+    "This specialized vessel contains two platinum electrodes coated with platinum black",
+    "We apply alternating current (AC) instead of direct current (DC) to prevent electrolysis"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A conductivity cell uses two platinized Pt electrodes of area A separated by distance l to measure ionic solution resistance."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-055",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Q = I × t",
+    "level": 10,
+    "why": "The total quantity of electricity passed through a cell is the product of the constant current in amperes and the time in seconds."
+   },
+   "level": 10,
+   "level_reason": "Basic physics/chemistry relation for electrolysis.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-055.f1",
+     "text": "t must be in seconds",
+     "peek": "In the charge formula Q = I × t, time (t) must be measured in seconds (s)",
+     "level": 15,
+     "level_reason": "Crucial unit conversion requirement",
+     "type": "condition",
+     "source_quote": "The time (t) must be measured in seconds (s)",
+     "source_card_id": "wc-chem12-e-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "gives required unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-055.f2",
+     "text": "1 C = 1 A × 1 s",
+     "peek": "One Coulomb is the charge transferred by one Ampere in one second",
+     "level": 10,
+     "level_reason": "Basic unit definition",
+     "type": "unit",
+     "source_quote": "One Coulomb is defined as the charge transferred by a current of one Ampere in one second",
+     "source_card_id": "wc-chem12-e-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "defines unit relationship"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-055.f3",
+     "text": "Current I: constant",
+     "peek": "The formula assumes a constant current (I) measured in Amperes (A)",
+     "level": 20,
+     "level_reason": "Necessary condition for the product formula",
+     "type": "condition",
+     "source_quote": "we maintain a constant current (I) measured in Amperes (A)",
+     "source_card_id": "wc-chem12-e-v3-055",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "gives required condition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-055"
+   ],
+   "source_quotes": [
+    "The time (t) must be measured in seconds (s)",
+    "One Coulomb is defined as the charge transferred by a current of one Ampere in one second",
+    "we maintain a constant current (I) measured in Amperes (A)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The total quantity of electricity passed through a cell is the product of the constant current in amperes and the time in seconds."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-069",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "H₂-O₂ Fuel Cell",
+    "level": 45,
+    "why": "A galvanic cell using hydrogen and oxygen to produce water and electricity with high efficiency, famously powering the Apollo missions."
+   },
+   "level": 45,
+   "level_reason": "Application-based electrochemistry (Apollo missions).",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-069.f1",
+     "text": "Anode: H₂ oxidation",
+     "peek": "Hydrogen gas is oxidized at a porous carbon anode to produce water",
+     "level": 45,
+     "level_reason": "Specific electrode reactions",
+     "type": "site",
+     "source_quote": "At the anode, H₂ is oxidized to water, and at the cathode, O₂ is reduced to OH⁻ ions",
+     "source_card_id": "wc-chem12-e-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "identifies half-reaction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-069.f2",
+     "text": "Efficiency ≈ 70%",
+     "peek": "Fuel cells have high efficiency compared to thermal plants (~40%)",
+     "level": 50,
+     "level_reason": "Comparative performance statistic",
+     "type": "value",
+     "source_quote": "Their efficiency is roughly 70%, far exceeding thermal plants",
+     "source_card_id": "wc-chem12-e-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "provides typical efficiency"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-069.f3",
+     "text": "Electrolyte: aqueous KOH",
+     "peek": "The medium typically used to transport ions in the cell is concentrated aqueous KOH",
+     "level": 40,
+     "level_reason": "Required chemical component",
+     "type": "symbol",
+     "source_quote": "The electrolyte is typically concentrated aqueous KOH",
+     "source_card_id": "wc-chem12-e-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "identifies component"
+     }
+    }
+   ],
+   "lookalike_key": "fuel-cells",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-069"
+   ],
+   "source_quotes": [
+    "At the anode, H₂ is oxidized to water, and at the cathode, O₂ is reduced to OH⁻ ions",
+    "Their efficiency is roughly 70%, far exceeding thermal plants",
+    "The electrolyte is typically concentrated aqueous KOH"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A galvanic cell using hydrogen and oxygen to produce water and electricity with high efficiency, famously powering the Apollo missions."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-074",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Sacrificial protection",
+    "level": 35,
+    "why": "Coating iron with a more reactive metal such as zinc or magnesium prevents corrosion by making the coating act as a sacrificial anode."
+   },
+   "level": 35,
+   "level_reason": "Practical application of standard reduction potentials.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-074.f1",
+     "text": "Zn/Mg: sacrificial anode",
+     "peek": "Iron is protected by a metal with a lower reduction potential like Zn or Mg",
+     "level": 35,
+     "level_reason": "Identifies suitable metals based on E°",
+     "type": "example",
+     "source_quote": "connecting iron to a more active metal with a lower (more negative) reduction potential, such as Zinc or Magnesium",
+     "source_card_id": "wc-chem12-e-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "provides material examples"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-074.f2",
+     "text": "Iron acts as cathode",
+     "peek": "The sacrificial metal oxidizes, forcing the iron to act as the cathode",
+     "level": 40,
+     "level_reason": "Explains the electrochemical mechanism",
+     "type": "cause",
+     "source_quote": "This makes the iron act as a cathode, preventing the formation of Fe²⁺ ions",
+     "source_card_id": "wc-chem12-e-v3-074",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "explains mechanism"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-074"
+   ],
+   "source_quotes": [
+    "connecting iron to a more active metal with a lower (more negative) reduction potential, such as Zinc or Magnesium",
+    "This makes the iron act as a cathode, preventing the formation of Fe²⁺ ions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Coating iron with a more reactive metal such as zinc or magnesium prevents corrosion by making the coating act as a sacrificial anode."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-075",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Thermal Power Plants",
+    "level": 20,
+    "why": "Thermal plants convert chemical energy to steam then electricity with only ~40% efficiency due to multiple energy conversion steps."
+   },
+   "level": 20,
+   "level_reason": "General knowledge context for comparing fuel cell efficiency.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-075.f1",
+     "text": "Efficiency ≈ 40%",
+     "peek": "Traditional combustion-based generation is less than half efficient",
+     "level": 20,
+     "level_reason": "Standard industrial benchmark",
+     "type": "value",
+     "source_quote": "Standard industrial thermal plants typically reach about 40% efficiency",
+     "source_card_id": "wc-chem12-e-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "states approximate value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-075.f2",
+     "text": "Loss: mostly waste heat",
+     "peek": "Multi-stage conversion leads to significant energy loss as heat",
+     "level": 25,
+     "level_reason": "Second law of thermodynamics context",
+     "type": "consequence",
+     "source_quote": "Consequently, energy is typically lost as heat",
+     "source_card_id": "wc-chem12-e-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "identifies primary loss"
+     }
+    }
+   ],
+   "lookalike_key": "plant-efficiency",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-075"
+   ],
+   "source_quotes": [
+    "Standard industrial thermal plants typically reach about 40% efficiency",
+    "Consequently, energy is typically lost as heat"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Thermal plants convert chemical energy to steam then electricity with only ~40% efficiency due to multiple energy conversion steps."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-080",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "O₂ reduction (acidic)",
+    "level": 30,
+    "why": "It is the cathodic driving force for corrosion and fuel cell power."
+   },
+   "level": 30,
+   "level_reason": "Covers standard potentials and half-reactions in acidic media",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-080.f1",
+     "text": "Value: E° = 1.23 V",
+     "peek": "Standard reduction potential is 1.23 V against the SHE at 298 K",
+     "level": 25,
+     "level_reason": "Standard reference value for oxygen half-cells",
+     "type": "value",
+     "source_quote": "Standard reduction potential of oxygen is 1.23 V",
+     "source_card_id": "wc-chem12-e-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "states standard potential"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-080.f2",
+     "text": "Acts as powerful oxidant",
+     "peek": "In electrochemical systems, oxygen acts as a powerful oxidant in acidic environments",
+     "level": 15,
+     "level_reason": "Fundamental chemical role of oxygen in redox",
+     "type": "consequence",
+     "source_quote": "oxygen acts as a powerful oxidant in acidic environments",
+     "source_card_id": "wc-chem12-e-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "describes chemical role"
+     }
+    }
+   ],
+   "lookalike_key": "o2-reduction",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-080"
+   ],
+   "source_quotes": [
+    "Standard reduction potential of oxygen is 1.23 V",
+    "oxygen acts as a powerful oxidant in acidic environments"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It is the cathodic driving force for corrosion and fuel cell power."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-083",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Lead storage battery",
+    "level": 25,
+    "why": "Common secondary cell used for vehicle starting and power backup."
+   },
+   "level": 25,
+   "level_reason": "Basic components and operation of a common commercial cell",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-083.f1",
+     "text": "Electrolyte: 38% H₂SO₄",
+     "peek": "The electrolyte is aqueous sulphuric acid (H₂SO₄) at a mass percentage of 38%",
+     "level": 20,
+     "level_reason": "Standard industrial concentration for lead-acid cells",
+     "type": "condition",
+     "source_quote": "electrolyte is aqueous sulphuric acid (H₂SO₄) at a mass percentage of 38%",
+     "source_card_id": "wc-chem12-e-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Accurately details the specific electrolyte composition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-083.f2",
+     "text": "Cathode: PbO₂",
+     "peek": "Cathode is made of a lead grid packed with lead dioxide (PbO₂)",
+     "level": 15,
+     "level_reason": "Identification of electrode materials",
+     "type": "site",
+     "source_quote": "cathode made of a lead grid packed with lead dioxide (PbO₂)",
+     "source_card_id": "wc-chem12-e-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly states the cathode material."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-083.f3",
+     "text": "Discharge: density drops",
+     "peek": "During discharge, acid is consumed, causing the density of the electrolyte to drop",
+     "level": 40,
+     "level_reason": "Relates chemical consumption to measurable physical changes",
+     "type": "consequence",
+     "source_quote": "causing the density of the electrolyte to drop. Recharging the battery restores the acid concentration",
+     "source_card_id": "wc-chem12-e-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains a key physical change during discharge."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-083"
+   ],
+   "source_quotes": [
+    "electrolyte is aqueous sulphuric acid (H₂SO₄) at a mass percentage of 38%",
+    "cathode made of a lead grid packed with lead dioxide (PbO₂)",
+    "causing the density of the electrolyte to drop. Recharging the battery restores the acid concentration"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Common secondary cell used for vehicle starting and power backup."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-088",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Kohlrausch Law",
+    "level": 40,
+    "why": "Determines limiting molar conductivity, especially for weak electrolytes."
+   },
+   "level": 40,
+   "level_reason": "Essential law for electrolytic conductance and ion mobility",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-088.f1",
+     "text": "Λ⁰m = xλ⁰₊ + yλ⁰₋",
+     "peek": "Molar conductivity at infinite dilution is the sum of contributions of its constituent ions",
+     "level": 25,
+     "level_reason": "Fundamental formula for independent migration of ions",
+     "type": "symbol",
+     "source_quote": "limiting molar conductivity Λ⁰_m is xλ⁰_+ + yλ⁰_-",
+     "source_card_id": "wc-chem12-e-v3-088",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core mathematical expression of the law."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-088.f2",
+     "text": "Finds Λ⁰m for weak acids",
+     "peek": "Allows calculation for weak electrolytes, which cannot be found by extrapolation of graphs",
+     "level": 50,
+     "level_reason": "Key practical application in physical chemistry",
+     "type": "consequence",
+     "source_quote": "allows the calculation of Λ⁰_m for weak electrolytes, which cannot be determined by extrapolation",
+     "source_card_id": "wc-chem12-e-v3-088",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the primary application of the law."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-e-v3-184",
+      "correction": "The linear relation (184) fails for weak acids; Kohlrausch Law (088) calculates their Λ⁰m."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-088"
+   ],
+   "source_quotes": [
+    "limiting molar conductivity Λ⁰_m is xλ⁰_+ + yλ⁰_-",
+    "allows the calculation of Λ⁰_m for weak electrolytes, which cannot be determined by extrapolation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines limiting molar conductivity, especially for weak electrolytes."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-089",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Faraday constant (F)",
+    "level": 20,
+    "why": "Relates the mass of substance reacted to the electrical charge passed."
+   },
+   "level": 20,
+   "level_reason": "Foundational unit and calculation tool for stoichiometry of charge",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-089.f1",
+     "text": "F ≈ 96487 C per mol e⁻",
+     "peek": "One Faraday represents the charge on one mole of electrons, roughly 96487 C",
+     "level": 10,
+     "level_reason": "Fundamental physical constant in electrochemistry",
+     "type": "value",
+     "source_quote": "Faraday represents the charge on one mole of electrons, which is approximately 96487 C",
+     "source_card_id": "wc-chem12-e-v3-089",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the quantitative value of the constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-089.f2",
+     "text": "Determines moles of product",
+     "peek": "Charge flow determines the moles of product formed according to stoichiometry",
+     "level": 30,
+     "level_reason": "Connection to Faraday's Laws of electrolysis",
+     "type": "consequence",
+     "source_quote": "directly determines the moles of product formed according to stoichiometry",
+     "source_card_id": "wc-chem12-e-v3-089",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the stoichiometric use of the constant."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-089"
+   ],
+   "source_quotes": [
+    "Faraday represents the charge on one mole of electrons, which is approximately 96487 C",
+    "directly determines the moles of product formed according to stoichiometry"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the mass of substance reacted to the electrical charge passed."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-093",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Aqueous NaCl electrolysis",
+    "level": 45,
+    "why": "Explains why hydrogen, not sodium, forms at the cathode in water."
+   },
+   "level": 45,
+   "level_reason": "Standard competitive electrolysis scenario in JEE Chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-093.f1",
+     "text": "E° Na⁺/Na = −2.71 V",
+     "peek": "Sodium ions have a very low standard reduction potential of -2.71 V",
+     "level": 30,
+     "level_reason": "Identifying the thermodynamic barrier for sodium reduction",
+     "type": "value",
+     "source_quote": "Sodium ions have a very low E° (-2.71 V)",
+     "source_card_id": "wc-chem12-e-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why sodium isn't reduced."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-093.f2",
+     "text": "H₂O reduced at cathode",
+     "peek": "Water is reduced preferentially at the cathode in aqueous solutions to produce H₂ gas",
+     "level": 40,
+     "level_reason": "Key observation in competitive electrolysis",
+     "type": "product",
+     "source_quote": "water is reduced preferentially at the cathode in aqueous NaCl solutions to produce hydrogen gas",
+     "source_card_id": "wc-chem12-e-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the actual cathodic process."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-093.f3",
+     "text": "Na⁺ is a spectator ion",
+     "peek": "In aqueous medium, Na⁺ acts as a spectator relative to the cathode's electron transfer",
+     "level": 55,
+     "level_reason": "Explains the lack of reactivity of Na+ ions in this system",
+     "type": "condition",
+     "source_quote": "In aqueous medium, Na⁺ acts as a spectator ion relative to the cathode's electron transfer",
+     "source_card_id": "wc-chem12-e-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights the role of sodium ions in the medium."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-093"
+   ],
+   "source_quotes": [
+    "Sodium ions have a very low E° (-2.71 V)",
+    "water is reduced preferentially at the cathode in aqueous NaCl solutions to produce hydrogen gas",
+    "In aqueous medium, Na⁺ acts as a spectator ion relative to the cathode's electron transfer"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why hydrogen, not sodium, forms at the cathode in water."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-104",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Conduc­tivity of pure water",
+    "level": 40,
+    "why": "Sets the baseline limit for electrolytic measurements."
+   },
+   "level": 40,
+   "level_reason": "Advanced baseline consideration for high-precision conductance",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-104.f1",
+     "text": "Value: 3.5 × 10⁻⁵ S m⁻¹",
+     "peek": "Pure water provides a measurable but very low conductivity of 3.5 × 10⁻⁵ S m⁻¹",
+     "level": 35,
+     "level_reason": "Specific numerical benchmark for pure water",
+     "type": "value",
+     "source_quote": "very low conductivity of 3.5 × 10⁻⁵ S m⁻¹",
+     "source_card_id": "wc-chem12-e-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the intrinsic conductivity value."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-104.f2",
+     "text": "[H⁺] ≈ 10⁻⁷ M at 298 K",
+     "peek": "Self-ionisation produces ions at approximately 10⁻⁷ mol/L concentration",
+     "level": 30,
+     "level_reason": "Relates equilibrium concentration to conductivity",
+     "type": "condition",
+     "source_quote": "At 298 K, their concentration is approximately 10⁻⁷ mol/L each",
+     "source_card_id": "wc-chem12-e-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the ionic basis for the conductivity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-104"
+   ],
+   "source_quotes": [
+    "very low conductivity of 3.5 × 10⁻⁵ S m⁻¹",
+    "At 298 K, their concentration is approximately 10⁻⁷ mol/L each"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Sets the baseline limit for electrolytic measurements."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-105",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Cell constant (G*)",
+    "level": 25,
+    "why": "Geometric factor relating a cell's resistance to its conductivity."
+   },
+   "level": 25,
+   "level_reason": "Basic parameter for all conductivity measurements",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-105.f1",
+     "text": "G* = l/A",
+     "peek": "G* is the ratio of electrode distance (l) to cross-sectional area (A)",
+     "level": 15,
+     "level_reason": "Fundamental geometric definition",
+     "type": "symbol",
+     "source_quote": "cell constant G* is defined as l/A",
+     "source_card_id": "wc-chem12-e-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the geometric cell constant."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-105.f2",
+     "text": "G* = R × κ",
+     "peek": "Determined by measuring resistance R of a solution with known conductivity κ",
+     "level": 30,
+     "level_reason": "Operational formula for laboratory calibration",
+     "type": "other",
+     "source_quote": "measuring the resistance R of the cell filled with a standard solution of known conductivity",
+     "source_card_id": "wc-chem12-e-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the practical formula using measurable properties."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-105"
+   ],
+   "source_quotes": [
+    "cell constant G* is defined as l/A",
+    "measuring the resistance R of the cell filled with a standard solution of known conductivity"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Geometric factor relating a cell's resistance to its conductivity."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-110",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Conduc­tivity (σ)",
+    "level": 30,
+    "why": "Standard measure of a material's ability to carry electrical current."
+   },
+   "level": 30,
+   "level_reason": "Categorizes materials based on their physical transport properties",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-110.f1",
+     "text": "CuO: σ ≈ 10⁻⁷ S m⁻¹",
+     "peek": "Copper(II) oxide (CuO) is a semiconductor with a conductivity of 10⁻⁷ S m⁻¹",
+     "level": 35,
+     "level_reason": "Example of a semiconducting oxide's conductivity",
+     "type": "value",
+     "source_quote": "conductivity of 10⁻⁷ S m⁻¹ is a characteristic value for metal oxides",
+     "source_card_id": "wc-chem12-e-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an example conductivity value."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-110.f2",
+     "text": "Conductors: σ > 10³ S/m",
+     "peek": "Metals are conductors with high electrical conductivity",
+     "level": 20,
+     "level_reason": "Classification range for conducting materials",
+     "type": "value",
+     "source_quote": "Conductors > 10³ S/m",
+     "source_card_id": "wc-chem12-e-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the general range for conductors."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-110.f3",
+     "text": "Insulators: σ < 10⁻¹⁰ S/m",
+     "peek": "Glass and ceramics are insulators with extremely low conductivity",
+     "level": 20,
+     "level_reason": "Classification range for insulating materials",
+     "type": "value",
+     "source_quote": "Insulators < 10⁻¹⁰ S/m",
+     "source_card_id": "wc-chem12-e-v3-110",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the general range for insulators."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-110"
+   ],
+   "source_quotes": [
+    "conductivity of 10⁻⁷ S m⁻¹ is a characteristic value for metal oxides",
+    "Conductors > 10³ S/m",
+    "Insulators < 10⁻¹⁰ S/m"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard measure of a material's ability to carry electrical current."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-112",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Germanium (Ge)",
+    "level": 35,
+    "why": "A more conductive semiconductor than Silicon, historically preferred for early transistors."
+   },
+   "level": 35,
+   "level_reason": "Focuses on specific semiconductor values and comparative properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-112.f1",
+     "text": "σ = 2.0 S m⁻¹",
+     "peek": "Germanium exhibits a conductivity of 2.0 S m⁻¹ at room temperature.",
+     "level": 25,
+     "level_reason": "Standard conductivity value for Germanium.",
+     "type": "value",
+     "source_quote": "Germanium (Ge) is a semiconductor with a conductivity of 2.0 S m⁻¹.",
+     "source_card_id": "wc-chem12-e-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides germanium's conductivity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-112.f2",
+     "text": "σ 100x higher than Silicon",
+     "peek": "Germanium is roughly 100 times more conductive than Silicon at room temperature.",
+     "level": 45,
+     "level_reason": "Comparative value highlighting the relative conductivity of Ge vs Si.",
+     "type": "value",
+     "source_quote": "Compared to Silicon (1.5 × 10⁻² S m⁻¹), Germanium has a much higher σ",
+     "source_card_id": "wc-chem12-e-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights its superior conductivity to silicon."
+     }
+    }
+   ],
+   "lookalike_key": "semiconductor-props",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-112"
+   ],
+   "source_quotes": [
+    "Germanium (Ge) is a semiconductor with a conductivity of 2.0 S m⁻¹.",
+    "Compared to Silicon (1.5 × 10⁻² S m⁻¹), Germanium has a much higher σ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A more conductive semiconductor than Silicon, historically preferred for early transistors."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-115",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Λ°ₘ(H₂O)",
+    "level": 60,
+    "why": "Limiting molar conductivity of water, found using Kohlrausch's Law."
+   },
+   "level": 60,
+   "level_reason": "Requires application of Kohlrausch's law for weak electrolytes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-115.f1",
+     "text": "Uses HCl + NaOH − NaCl",
+     "peek": "Λ°m(H₂O) is derived indirectly from strong electrolytes: Λ°m(HCl) + Λ°m(NaOH) - Λ°m(NaCl).",
+     "level": 70,
+     "level_reason": "Indirect determination method for weak electrolytes via strong ones.",
+     "type": "other",
+     "source_quote": "Λ°m(H₂O) = Λ°m(HCl) + Λ°m(NaOH) - Λ°m(NaCl).",
+     "source_card_id": "wc-chem12-e-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the specific calculation method."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-e-v3-088",
+      "correction": "This calculation is a specific application for H₂O, not the general law statement."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-115.f2",
+     "text": "Value: 548 S cm² mol⁻¹",
+     "peek": "The theoretical limiting molar conductivity of water is approximately 548 S cm² mol⁻¹.",
+     "level": 50,
+     "level_reason": "Numerical result of the Kohlrausch summation.",
+     "type": "value",
+     "source_quote": "then Λ°m(H₂O) = 349.6 + 198.3 = 547.9 S cm² mol⁻¹.",
+     "source_card_id": "wc-chem12-e-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the resulting value."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-115"
+   ],
+   "source_quotes": [
+    "Λ°m(H₂O) = Λ°m(HCl) + Λ°m(NaOH) - Λ°m(NaCl).",
+    "then Λ°m(H₂O) = 349.6 + 198.3 = 547.9 S cm² mol⁻¹."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Limiting molar conductivity of water, found using Kohlrausch's Law."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-117",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "H₂SO₄ Electrolysis",
+    "level": 80,
+    "why": "Competitive oxidation at the anode between water and sulfate ions."
+   },
+   "level": 80,
+   "level_reason": "Complex competition involving thermodynamics and concentration effects.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-117.f1",
+     "text": "Dilute: O₂ gas forms",
+     "peek": "In dilute sulfuric acid, water oxidation to oxygen gas dominates at the anode.",
+     "level": 45,
+     "level_reason": "Outcome for low concentration based on thermodynamic preference.",
+     "type": "product",
+     "source_quote": "In dilute sulfuric acid, O₂ evolution dominates.",
+     "source_card_id": "wc-chem12-e-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the dominant product in dilute conditions."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-117.f2",
+     "text": "Water E° = +1.23 V",
+     "peek": "The standard potential for water oxidation to oxygen is +1.23 V.",
+     "level": 50,
+     "level_reason": "Standard electrode potential for the competing water reaction.",
+     "type": "value",
+     "source_quote": "Water oxidation to oxygen gas has a standard potential of +1.23 V",
+     "source_card_id": "wc-chem12-e-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the standard potential of the competing reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-117.f3",
+     "text": "SO₄²⁻ E° = +1.96 V",
+     "peek": "The standard potential for sulfate oxidation to peroxodisulfate is +1.96 V.",
+     "level": 50,
+     "level_reason": "Standard electrode potential for the competing sulfate reaction.",
+     "type": "value",
+     "source_quote": "oxidation of sulfate ions to peroxodisulfate (S₂O₈²⁻) has a much higher E° of +1.96 V.",
+     "source_card_id": "wc-chem12-e-v3-117",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the standard potential for sulfate oxidation."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-117"
+   ],
+   "source_quotes": [
+    "In dilute sulfuric acid, O₂ evolution dominates.",
+    "Water oxidation to oxygen gas has a standard potential of +1.23 V",
+    "oxidation of sulfate ions to peroxodisulfate (S₂O₈²⁻) has a much higher E° of +1.96 V."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Competitive oxidation at the anode between water and sulfate ions."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-120",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Glass Insulator",
+    "level": 25,
+    "why": "Common non-conductive material used for electrical shielding due to bound electrons."
+   },
+   "level": 25,
+   "level_reason": "Basic categorization of materials by conductivity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-120.f1",
+     "text": "κ ≈ 10⁻¹⁶ S m⁻¹",
+     "peek": "Glass has an extremely low conductivity of approximately 1.0 × 10⁻¹⁶ S m⁻¹.",
+     "level": 20,
+     "level_reason": "Order of magnitude for insulator conductivity.",
+     "type": "value",
+     "source_quote": "At 298.15 K, its conductivity is roughly 1.0 × 10⁻¹⁶ S m⁻¹.",
+     "source_card_id": "wc-chem12-e-v3-120",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the quantitative conductivity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-120.f2",
+     "text": "Electrons are tightly bound",
+     "peek": "Valence electrons in glass are tightly bound to atoms and cannot move freely.",
+     "level": 30,
+     "level_reason": "Structural reason for lack of conductivity.",
+     "type": "cause",
+     "source_quote": "its valence electrons are tightly bound to atoms and cannot move freely to conduct current.",
+     "source_card_id": "wc-chem12-e-v3-120",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why it acts as an insulator."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-120"
+   ],
+   "source_quotes": [
+    "At 298.15 K, its conductivity is roughly 1.0 × 10⁻¹⁶ S m⁻¹.",
+    "its valence electrons are tightly bound to atoms and cannot move freely to conduct current."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Common non-conductive material used for electrical shielding due to bound electrons."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-122",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "0.1 M Acetic Acid",
+    "level": 45,
+    "why": "Representative weak electrolyte showing partial ionization and low conductivity."
+   },
+   "level": 45,
+   "level_reason": "Contrasting weak and strong electrolytes using specific values.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-122.f1",
+     "text": "κ < 0.1 M HCl",
+     "peek": "The conductivity of acetic acid is significantly lower than HCl at the same concentration.",
+     "level": 40,
+     "level_reason": "Comparison of weak vs. strong acid conductivity.",
+     "type": "value",
+     "source_quote": "its conductivity is significantly lower than that of a strong acid like HCl at the same concentration.",
+     "source_card_id": "wc-chem12-e-v3-122",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates comparative weakness as an electrolyte."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-122.f2",
+     "text": "κ = 0.047 S m⁻¹",
+     "peek": "A 0.1 M Acetic Acid solution has a conductivity of approximately 0.047 S m⁻¹.",
+     "level": 45,
+     "level_reason": "Specific numerical fact for 0.1 M concentration.",
+     "type": "value",
+     "source_quote": "while 0.1 M HAc has κ = 0.047 S m⁻¹.",
+     "source_card_id": "wc-chem12-e-v3-122",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the specific measurement."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-122"
+   ],
+   "source_quotes": [
+    "its conductivity is significantly lower than that of a strong acid like HCl at the same concentration.",
+    "while 0.1 M HAc has κ = 0.047 S m⁻¹."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Representative weak electrolyte showing partial ionization and low conductivity."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-126",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "R₂ = R₁R₄/R₃",
+    "level": 50,
+    "why": "Equation to calculate unknown electrolytic resistance at bridge balance."
+   },
+   "level": 50,
+   "level_reason": "Application of bridge principles to find unknown ionic resistance.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-126.f1",
+     "text": "I(detector) = 0",
+     "peek": "The bridge is balanced when no current flows through the detector P.",
+     "level": 35,
+     "level_reason": "Mathematical condition for the balance equation to hold.",
+     "type": "condition",
+     "source_quote": "When the variable resistance R₁ is adjusted such that no current flows through the detector P, the bridge is 'balanced'.",
+     "source_card_id": "wc-chem12-e-v3-126",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the physical condition for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-126.f2",
+     "text": "Potentials are identical",
+     "peek": "Balance implies that the potential at the two points connecting the detector is identical.",
+     "level": 55,
+     "level_reason": "Physical insight into what 'balance' means in terms of voltage.",
+     "type": "consequence",
+     "source_quote": "This state implies that the potential at the two points connecting the detector is identical.",
+     "source_card_id": "wc-chem12-e-v3-126",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the physical meaning of the balance condition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-126"
+   ],
+   "source_quotes": [
+    "When the variable resistance R₁ is adjusted such that no current flows through the detector P, the bridge is 'balanced'.",
+    "This state implies that the potential at the two points connecting the detector is identical."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Equation to calculate unknown electrolytic resistance at bridge balance."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-132",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "2-2 Electrolytes",
+    "level": 50,
+    "why": "Ions with high charges show stronger inter-ionic interactions and steeper conductivity drops."
+   },
+   "level": 50,
+   "level_reason": "Explains why different salts have different conductivity slopes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-132.f1",
+     "text": "MgSO₄: 2-2 electrolyte",
+     "peek": "MgSO₄ dissociates into ions with +2 and -2 charges",
+     "level": 15,
+     "level_reason": "Basic categorization based on ionic charge.",
+     "type": "example",
+     "source_quote": "Magnesium sulphate (MgSO₄) dissociates into Mg²⁺ and SO₄²⁻ ions.",
+     "source_card_id": "wc-chem12-e-v3-132",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a standard example of a 2-2 electrolyte"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-132.f2",
+     "text": "High charges: steeper slope",
+     "peek": "Stronger electrostatic interactions in 2-2 electrolytes lead to a larger slope A",
+     "level": 60,
+     "level_reason": "Connects electrostatics to conductivity changes.",
+     "type": "consequence",
+     "source_quote": "slope 'A' for a 2-2 electrolyte is much larger than for a 1-1 electrolyte",
+     "source_card_id": "wc-chem12-e-v3-132",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the 2-2 nature affects physical behavior"
+     }
+    }
+   ],
+   "lookalike_key": "kohlrausch_slope",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-132"
+   ],
+   "source_quotes": [
+    "Magnesium sulphate (MgSO₄) dissociates into Mg²⁺ and SO₄²⁻ ions.",
+    "slope 'A' for a 2-2 electrolyte is much larger than for a 1-1 electrolyte"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ions with high charges show stronger inter-ionic interactions and steeper conductivity drops."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-135",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Independent Migration",
+    "level": 55,
+    "why": "At infinite dilution, ions contribute to conductivity regardless of their partner ions."
+   },
+   "level": 55,
+   "level_reason": "Advanced application of ionic conductivity principles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-135.f1",
+     "text": "Λₘ°(KCl) − Λₘ°(NaCl) ≈ 23.4",
+     "peek": "The difference in limiting molar conductivity for salts with a common anion is constant",
+     "level": 50,
+     "level_reason": "Observation leading to Kohlrausch's law.",
+     "type": "value",
+     "source_quote": "difference between Λm° of pairs of salts like KCl and NaCl is roughly constant",
+     "source_card_id": "wc-chem12-e-v3-135",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates the experimental basis for independent migration"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-135.f2",
+     "text": "Finds Λₘ° for weak acids",
+     "peek": "Kohlrausch's law allows calculating Λm° for weak electrolytes that cannot be extrapolated",
+     "level": 65,
+     "level_reason": "Primary application of the law in JEE problems.",
+     "type": "consequence",
+     "source_quote": "allows us to calculate Λm° for weak electrolytes (like acetic acid)",
+     "source_card_id": "wc-chem12-e-v3-135",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a key application of the principle"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-135"
+   ],
+   "source_quotes": [
+    "difference between Λm° of pairs of salts like KCl and NaCl is roughly constant",
+    "allows us to calculate Λm° for weak electrolytes (like acetic acid)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "At infinite dilution, ions contribute to conductivity regardless of their partner ions."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-142",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Fe₂O₃·xH₂O",
+    "level": 40,
+    "why": "The chemical formula of rust, formed by the further oxidation of ferrous ions."
+   },
+   "level": 40,
+   "level_reason": "Focuses on the chemical identity and products of corrosion.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-142.f1",
+     "text": "Fe²⁺ oxidizes to Fe³⁺",
+     "peek": "Ferrous ions from the anode are converted to ferric ions by atmospheric oxygen",
+     "level": 35,
+     "level_reason": "Describes the second stage of the rusting process.",
+     "type": "other",
+     "source_quote": "converts Fe²⁺ (ferrous) into Fe³⁺ (ferric) ions, depositing as hydrated ferric oxide",
+     "source_card_id": "wc-chem12-e-v3-142",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the oxidation state change required to form rust"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-142.f2",
+     "text": "Reaction releases H⁺",
+     "peek": "The formation of rust produces hydrogen ions which catalyze further corrosion",
+     "level": 60,
+     "level_reason": "Explains the autocatalytic nature of rusting.",
+     "type": "product",
+     "source_quote": "reaction consumes oxygen and releases H⁺ ions, which can further catalyze",
+     "source_card_id": "wc-chem12-e-v3-142",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes an important side product of rust formation"
+     }
+    }
+   ],
+   "lookalike_key": "corrosion_mech",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-142"
+   ],
+   "source_quotes": [
+    "converts Fe²⁺ (ferrous) into Fe³⁺ (ferric) ions, depositing as hydrated ferric oxide",
+    "reaction consumes oxygen and releases H⁺ ions, which can further catalyze"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The chemical formula of rust, formed by the further oxidation of ferrous ions."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-153",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Λₘ vs √c relation",
+    "level": 45,
+    "why": "Describes how molar conductivity of strong electrolytes decreases with concentration."
+   },
+   "level": 45,
+   "level_reason": "Standard graph/relationship for strong electrolytes in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-153.f1",
+     "text": "Λₘ decreases as √c increases",
+     "peek": "For strong electrolytes, molar conductivity decreases linearly with the square root of concentration.",
+     "level": 40,
+     "level_reason": "Relates physical properties to concentration trends.",
+     "type": "consequence",
+     "source_quote": "As concentration increases, the square root of concentration (√c) increases, leading to a reduction in molar conductivity.",
+     "source_card_id": "wc-chem12-e-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the central relationship given by the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-153.f2",
+     "text": "Slope A: electrolyte type",
+     "peek": "The slope A remains constant for a specific electrolyte type (e.g., 1-1, 2-1) in the same solvent.",
+     "level": 55,
+     "level_reason": "Advanced detail on the slope factor 'A' in the Debye-Hückel-Onsager model.",
+     "type": "condition",
+     "source_quote": "The slope 'A' remains constant for a specific electrolyte type (1-1, 2-1, etc.) in the same solvent",
+     "source_card_id": "wc-chem12-e-v3-153",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the meaning of the constant in the relation"
+     }
+    }
+   ],
+   "lookalike_key": "molar-conductivity",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-153"
+   ],
+   "source_quotes": [
+    "As concentration increases, the square root of concentration (√c) increases, leading to a reduction in molar conductivity.",
+    "The slope 'A' remains constant for a specific electrolyte type (1-1, 2-1, etc.) in the same solvent"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Describes how molar conductivity of strong electrolytes decreases with concentration."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-155",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "λ°(Na⁺) in water",
+    "level": 50,
+    "why": "Determines the contribution of Sodium ions to the conductivity of its salts."
+   },
+   "level": 50,
+   "level_reason": "Application of ionic mobility and hydration concepts.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-155.f1",
+     "text": "λ°(Na⁺) = 50.1 S cm² mol⁻¹",
+     "peek": "The limiting molar ionic conductivity of Na⁺ at 298 K is 50.1 S cm² mol⁻¹.",
+     "level": 15,
+     "level_reason": "Specific numerical constant for Class 12 problems.",
+     "type": "value",
+     "source_quote": "For Na⁺, the value is 50.1 S cm² mol⁻¹.",
+     "source_card_id": "wc-chem12-e-v3-155",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the specific value for the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-155.f2",
+     "text": "Li⁺ < Na⁺ < K⁺ in mobility",
+     "peek": "Conductivity increases from Li⁺ to K⁺ because smaller ions have larger hydration shells.",
+     "level": 75,
+     "level_reason": "Counter-intuitive trend due to hydration shell size.",
+     "type": "consequence",
+     "source_quote": "Li⁺ < Na⁺ < K⁺ in conductivity despite atomic size trends.",
+     "source_card_id": "wc-chem12-e-v3-155",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Places the anchor value in its periodic group context"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-155.f3",
+     "text": "Higher charge density on Na⁺",
+     "peek": "Na⁺ is smaller than K⁺, leading to higher charge density and a larger hydration shell.",
+     "level": 60,
+     "level_reason": "Electronic reasoning for hydration effects.",
+     "type": "cause",
+     "source_quote": "While Na⁺ is smaller than K⁺ in atomic radius, it has a higher charge density",
+     "source_card_id": "wc-chem12-e-v3-155",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the physical reason for the mobility trend"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-155"
+   ],
+   "source_quotes": [
+    "For Na⁺, the value is 50.1 S cm² mol⁻¹.",
+    "Li⁺ < Na⁺ < K⁺ in conductivity despite atomic size trends.",
+    "While Na⁺ is smaller than K⁺ in atomic radius, it has a higher charge density"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the contribution of Sodium ions to the conductivity of its salts."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-157",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Mg + 2Ag⁺ → Mg²⁺ + 2Ag",
+    "level": 40,
+    "why": "Standard example for applying the Nernst equation to multi-electron cells."
+   },
+   "level": 40,
+   "level_reason": "Typical Class 12 calculation for non-standard cell potentials.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-157.f1",
+     "text": "n = 2: electrons transferred",
+     "peek": "In the reaction Mg(s) + 2Ag⁺(aq) → Mg²⁺(aq) + 2Ag(s), the number of electrons transferred is 2.",
+     "level": 20,
+     "level_reason": "Identifying 'n' is a basic step in Nernst calculation.",
+     "type": "symbol",
+     "source_quote": "the number of electrons transferred (n) is 2.",
+     "source_card_id": "wc-chem12-e-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the electron transfer number for this specific cell"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-157.f2",
+     "text": "Q = [Mg²⁺]/[Ag⁺]²",
+     "peek": "The reaction quotient Q for the Mg-Ag cell depends on magnesium concentration over silver concentration squared.",
+     "level": 45,
+     "level_reason": "Requires balancing and power assignment for Q.",
+     "type": "other",
+     "source_quote": "Q = [Mg²⁺]/[Ag⁺]². Note that the coefficient of Ag⁺ in the balanced equation becomes the power",
+     "source_card_id": "wc-chem12-e-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the reaction quotient for this specific cell"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-157.f3",
+     "text": "Ecell < E°cell as Q increases",
+     "peek": "As the reaction progresses and Q increases, the cell potential Ecell decreases from its standard value.",
+     "level": 55,
+     "level_reason": "Understanding potential decay during cell operation.",
+     "type": "consequence",
+     "source_quote": "As Mg²⁺ is produced (anode) and Ag⁺ is consumed (cathode), Q increases, making the log term larger and thus reducing the observed Ecell",
+     "source_card_id": "wc-chem12-e-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the cell potential changes with extent of reaction"
+     }
+    }
+   ],
+   "lookalike_key": "nernst-eqn",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-157"
+   ],
+   "source_quotes": [
+    "the number of electrons transferred (n) is 2.",
+    "Q = [Mg²⁺]/[Ag⁺]². Note that the coefficient of Ag⁺ in the balanced equation becomes the power",
+    "As Mg²⁺ is produced (anode) and Ag⁺ is consumed (cathode), Q increases, making the log term larger and thus reducing the observed Ecell"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard example for applying the Nernst equation to multi-electron cells."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-173",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ρ unit conversion",
+    "level": 30,
+    "why": "Converting between SI (Ω·m) and common (Ω·cm) units of resistivity requires a factor of 100, not 10,000."
+   },
+   "level": 30,
+   "level_reason": "Basic unit scaling essential for electrochemistry problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-173.f1",
+     "text": "1 Ω·m = 100 Ω·cm",
+     "peek": "The conversion factor for resistivity is 100: 1 Ω·m = 100 Ω·cm",
+     "level": 25,
+     "level_reason": "Standard conversion factor derivation.",
+     "type": "value",
+     "source_quote": "1 Ω·m = 1 Ω × (10,000 cm² / 100 cm) = 100 Ω·cm",
+     "source_card_id": "wc-chem12-e-v3-173",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct conversion factor explicitly taught."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-173.f2",
+     "text": "1 Ω·cm = 0.01 Ω·m",
+     "peek": "Conversely, 1 Ω·cm equals 0.01 Ω·m",
+     "level": 20,
+     "level_reason": "Reverse conversion factor.",
+     "type": "value",
+     "source_quote": "Conversely, 1 Ω·cm = 0.01 Ω·m.",
+     "source_card_id": "wc-chem12-e-v3-173",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct inverse conversion factor."
+     }
+    }
+   ],
+   "lookalike_key": "resistivity-units",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-173"
+   ],
+   "source_quotes": [
+    "1 Ω·m = 1 Ω × (10,000 cm² / 100 cm) = 100 Ω·cm",
+    "Conversely, 1 Ω·cm = 0.01 Ω·m."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converting between SI (Ω·m) and common (Ω·cm) units of resistivity requires a factor of 100, not 10,000."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-179",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Reducing power trend",
+    "level": 40,
+    "why": "Reducing power of species on the right side of half-reactions increases from top to bottom as E° values decrease."
+   },
+   "level": 40,
+   "level_reason": "Core understanding of the electrochemical series organization.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-179.f1",
+     "text": "Increases as E° decreases",
+     "peek": "Reducing power of right-side species increases as E° values decrease",
+     "level": 35,
+     "level_reason": "Fundamental trend in the reduction potential table.",
+     "type": "consequence",
+     "source_quote": "reducing power of these right-side species increases as you go down.",
+     "source_card_id": "wc-chem12-e-v3-179",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the core trend of reducing power."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-179.f2",
+     "text": "Li: strongest reducer",
+     "peek": "Lithium at the bottom of the series is the strongest reducing agent",
+     "level": 25,
+     "level_reason": "Key landmark of the series.",
+     "type": "example",
+     "source_quote": "Lithium (bottom) is the strongest.",
+     "source_card_id": "wc-chem12-e-v3-179",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the extreme example of the trend."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-179.f3",
+     "text": "F⁻: weakest reducer",
+     "peek": "Fluoride ion at the top of the series is the weakest reducing agent",
+     "level": 25,
+     "level_reason": "Key landmark of the series.",
+     "type": "example",
+     "source_quote": "Fluoride (top) is the weakest reducing agent,",
+     "source_card_id": "wc-chem12-e-v3-179",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the opposite extreme example of the trend."
+     }
+    }
+   ],
+   "lookalike_key": "redox-strength",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-179"
+   ],
+   "source_quotes": [
+    "reducing power of these right-side species increases as you go down.",
+    "Lithium (bottom) is the strongest.",
+    "Fluoride (top) is the weakest reducing agent,"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Reducing power of species on the right side of half-reactions increases from top to bottom as E° values decrease."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-182",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Lead storage cell",
+    "level": 50,
+    "why": "A secondary cell that recharges by reversing its chemical reactions through an external current, converting PbSO₄ back to Pb and PbO₂."
+   },
+   "level": 50,
+   "level_reason": "Requires knowledge of specific chemical reactions and electrolyte.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-182.f1",
+     "text": "38% H₂SO₄ electrolyte",
+     "peek": "The cell uses 38% sulfuric acid as the electrolyte",
+     "level": 40,
+     "level_reason": "Standard specification of the electrolyte.",
+     "type": "condition",
+     "source_quote": "immersed in 38% H₂SO₄.",
+     "source_card_id": "wc-chem12-e-v3-182",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the specific electrolyte concentration."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-182.f2",
+     "text": "Charge: regenerates H₂SO₄",
+     "peek": "Recharging the battery replenishes the concentration of sulfuric acid",
+     "level": 50,
+     "level_reason": "Understanding the chemical regeneration cycle.",
+     "type": "consequence",
+     "source_quote": "This replenishes the electrolyte's sulfuric acid concentration.",
+     "source_card_id": "wc-chem12-e-v3-182",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key reaction detail for battery charging."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-182"
+   ],
+   "source_quotes": [
+    "immersed in 38% H₂SO₄.",
+    "This replenishes the electrolyte's sulfuric acid concentration."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A secondary cell that recharges by reversing its chemical reactions through an external current, converting PbSO₄ back to Pb and PbO₂."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-184",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Λm = Λm° − A√c",
+    "level": 60,
+    "why": "For strong electrolytes like KCl, the molar conductivity follows a linear relationship with the square root of concentration."
+   },
+   "level": 60,
+   "level_reason": "Mathematical modeling of ion interference in solution.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-184.f1",
+     "text": "Λm° found by extrap­olation",
+     "peek": "Limiting molar conductivity is found by extrapolating the line to √c = 0",
+     "level": 60,
+     "level_reason": "Core experimental method for strong electrolytes.",
+     "type": "other",
+     "source_quote": "find the limiting molar conductivity (Λm°) by extrapolating the line",
+     "source_card_id": "wc-chem12-e-v3-184",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the intercept of the plot is used."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-e-v3-088",
+      "correction": "Extrapolation works only for strong electrolytes; Kohlrausch Law is needed for weak ones."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-184.f2",
+     "text": "Slope A: ion drag",
+     "peek": "The constant 'A' represents the drag effect from opposite ions",
+     "level": 65,
+     "level_reason": "Physical meaning of the slope in the equation.",
+     "type": "symbol",
+     "source_quote": "constant 'A', which accounts for the drag exerted by ions",
+     "source_card_id": "wc-chem12-e-v3-184",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the physical meaning of the slope."
+     }
+    }
+   ],
+   "lookalike_key": "kohlrausch-plots",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-184"
+   ],
+   "source_quotes": [
+    "find the limiting molar conductivity (Λm°) by extrapolating the line",
+    "constant 'A', which accounts for the drag exerted by ions"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For strong electrolytes like KCl, the molar conductivity follows a linear relationship with the square root of concentration."
+  },
+  {
+   "set_id": "mf-wc-chem12-e-v3-190",
+   "chapter_id": "jee-chem-12-electrochemistry",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "structure",
+   "anchor": {
+    "text": "Bromine Electrode",
+    "level": 45,
+    "why": "Inert platinum electrodes facilitate electron transfer for non-metal redox couples like bromine without participating in the chemical reacti"
+   },
+   "level": 45,
+   "level_reason": "Specific case study for inert electrode application.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-e-v3-190.f1",
+     "text": "½Br₂(aq) + e⁻ → Br⁻(aq)",
+     "peek": "Reduction half-reaction for the bromine electrode",
+     "level": 40,
+     "level_reason": "Stoichiometry of the bromine half-reaction.",
+     "type": "other",
+     "source_quote": "The half-reaction is ½Br₂(aq) + e⁻ → Br⁻(aq).",
+     "source_card_id": "wc-chem12-e-v3-190",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the specific half-reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-e-v3-190.f2",
+     "text": "E°(Br₂|Br⁻) = 1.09 V",
+     "peek": "Standard reduction potential of the bromine half-cell is 1.09 V",
+     "level": 45,
+     "level_reason": "Reference value for electrochemical calculations.",
+     "type": "value",
+     "source_quote": "Since E°(SHE) = 0 V and E°(Br₂|Br⁻) = 1.09 V,",
+     "source_card_id": "wc-chem12-e-v3-190",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the standard reduction potential."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-e-v3-190"
+   ],
+   "source_quotes": [
+    "The half-reaction is ½Br₂(aq) + e⁻ → Br⁻(aq).",
+    "Since E°(SHE) = 0 V and E°(Br₂|Br⁻) = 1.09 V,"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Inert platinum electrodes facilitate electron transfer for non-metal redox couples like bromine without participating in the chemical reacti"
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem12-e-v3-022",
+   "title": "Calculating Kc from Standard Potential",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-e-v3-028",
+   "title": "Calculating Ecell: The Nernst Procedure",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-e-v3-101",
+   "title": "The Nobel Prize for Conducting Polymers",
+   "reason": "history_trivia"
+  },
+  {
+   "card": "wc-chem12-e-v3-127",
+   "title": "Calculating Unknown Resistance R₂",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-e-v3-174",
+   "title": "Standard Potential of Cu²⁺/Cu Electrode: 0.34 V",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-e-v3-078"
+  },
+  {
+   "card": "wc-chem12-e-v3-147",
+   "title": "Conductivity of 0.01 M KCl Solution",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-e-v3-123"
+  },
+  {
+   "card": "wc-chem12-e-v3-146",
+   "title": "Conductivity of 0.1 M KCl Solution",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-e-v3-123"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem12-e-v3-001",
+  "wc-chem12-e-v3-003",
+  "wc-chem12-e-v3-004",
+  "wc-chem12-e-v3-005",
+  "wc-chem12-e-v3-006",
+  "wc-chem12-e-v3-007",
+  "wc-chem12-e-v3-008",
+  "wc-chem12-e-v3-016",
+  "wc-chem12-e-v3-019",
+  "wc-chem12-e-v3-020",
+  "wc-chem12-e-v3-025",
+  "wc-chem12-e-v3-030",
+  "wc-chem12-e-v3-032",
+  "wc-chem12-e-v3-033",
+  "wc-chem12-e-v3-035",
+  "wc-chem12-e-v3-036",
+  "wc-chem12-e-v3-037",
+  "wc-chem12-e-v3-044",
+  "wc-chem12-e-v3-049",
+  "wc-chem12-e-v3-055",
+  "wc-chem12-e-v3-069",
+  "wc-chem12-e-v3-074",
+  "wc-chem12-e-v3-075",
+  "wc-chem12-e-v3-077",
+  "wc-chem12-e-v3-079",
+  "wc-chem12-e-v3-080",
+  "wc-chem12-e-v3-083",
+  "wc-chem12-e-v3-086",
+  "wc-chem12-e-v3-088",
+  "wc-chem12-e-v3-089",
+  "wc-chem12-e-v3-093",
+  "wc-chem12-e-v3-098",
+  "wc-chem12-e-v3-099",
+  "wc-chem12-e-v3-100",
+  "wc-chem12-e-v3-104",
+  "wc-chem12-e-v3-105",
+  "wc-chem12-e-v3-110",
+  "wc-chem12-e-v3-111",
+  "wc-chem12-e-v3-112",
+  "wc-chem12-e-v3-113",
+  "wc-chem12-e-v3-114",
+  "wc-chem12-e-v3-115",
+  "wc-chem12-e-v3-117",
+  "wc-chem12-e-v3-120",
+  "wc-chem12-e-v3-121",
+  "wc-chem12-e-v3-122",
+  "wc-chem12-e-v3-125",
+  "wc-chem12-e-v3-126",
+  "wc-chem12-e-v3-128",
+  "wc-chem12-e-v3-130",
+  "wc-chem12-e-v3-131",
+  "wc-chem12-e-v3-132",
+  "wc-chem12-e-v3-133",
+  "wc-chem12-e-v3-135",
+  "wc-chem12-e-v3-137",
+  "wc-chem12-e-v3-139",
+  "wc-chem12-e-v3-142",
+  "wc-chem12-e-v3-143",
+  "wc-chem12-e-v3-144",
+  "wc-chem12-e-v3-148",
+  "wc-chem12-e-v3-150",
+  "wc-chem12-e-v3-151",
+  "wc-chem12-e-v3-153",
+  "wc-chem12-e-v3-155",
+  "wc-chem12-e-v3-157",
+  "wc-chem12-e-v3-158",
+  "wc-chem12-e-v3-161",
+  "wc-chem12-e-v3-162",
+  "wc-chem12-e-v3-163",
+  "wc-chem12-e-v3-168",
+  "wc-chem12-e-v3-169",
+  "wc-chem12-e-v3-170",
+  "wc-chem12-e-v3-171",
+  "wc-chem12-e-v3-173",
+  "wc-chem12-e-v3-176",
+  "wc-chem12-e-v3-178",
+  "wc-chem12-e-v3-179",
+  "wc-chem12-e-v3-180",
+  "wc-chem12-e-v3-182",
+  "wc-chem12-e-v3-184",
+  "wc-chem12-e-v3-187",
+  "wc-chem12-e-v3-190"
+ ],
+ "import": {
+  "batch_id": "b-5c9ec90b811d",
+  "at": "2026-12-21T23:07:07.954890+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 38,
+  "imported": 30,
+  "rejected": [
+   {
+    "set_id": "mf-wc-chem12-e-v3-006",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-181"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-e-v3-019",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-017"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-e-v3-055",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-116"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-e-v3-074",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-141"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-e-v3-083",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-067"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-e-v3-088",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-043"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-e-v3-142",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-082"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-e-v3-184",
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-e-v3-134"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-12-electrochemistry",
+    "set_count": 117,
+    "content_ceiling": 75,
+    "content_hash": "sha256:15c75b60f36fa5fdc33fb03c63e644c425d5898cf439015454ac9ea28d1d875a"
+   }
+  ],
+  "status": "ok"
+ }
+}

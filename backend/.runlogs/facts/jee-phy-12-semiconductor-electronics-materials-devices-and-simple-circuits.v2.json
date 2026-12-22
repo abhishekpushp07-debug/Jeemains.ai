@@ -1,0 +1,2147 @@
+[
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "A junction diode allows current to pass only when it is forward biased.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Rectification is the process of using a diode's property to rectify alternating voltages.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "A rectifier is the circuit used for the purpose of rectifying alternating voltages.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "In a half-wave rectifier, pulsating voltage appears across the load only during half cycles where the diode is forward biased.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Figure 14.18(a) shows a half-wave rectifier circuit.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Figure 14.18(b) shows input ac voltage and output voltage waveforms from the half-wave rectifier circuit.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "The secondary of a transformer supplies desired ac voltage across terminals A and B.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "When terminal A is positive, the diode is forward biased and conducts.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "When terminal A is negative, the diode is reverse-biased and does not conduct.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "For practical purposes, the reverse saturation current of a diode is considered equal to zero.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "The reverse breakdown voltage of the diode must be sufficiently higher than the peak ac voltage to protect the diode.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "In a half-wave rectifier, there is current through load resistor RL only during the positive half-cycle of ac.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "A full-wave rectifier circuit uses two diodes to give rectified output for both positive and negative half cycles.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Figure 14.19(a) shows a full-wave rectifier circuit.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "In a full-wave rectifier, p-sides of two diodes are connected to the ends of the transformer secondary.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "The n-sides of diodes in a full-wave rectifier are connected together.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Full-wave rectifier output is taken between the common diode point and the midpoint of the transformer secondary.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "A centre-tap transformer provides a centre tapping for the secondary in a full-wave rectifier.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "The voltage rectified by each diode in a centre-tap rectifier is only half the total secondary voltage.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Each diode in a full-wave rectifier rectifies only for half the cycle, doing so for alternate cycles.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "A specific full-wave rectifier circuit exists that needs four diodes but no centre-tap transformer.",
+  "type": "exception"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "When voltage at A is positive with respect to centre tap, voltage at B is negative (out of phase).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "During the positive half cycle, diode D1 is forward biased (conducts) while D2 is reverse biased (not conducting).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "During the negative half cycle, D1 is reverse biased and D2 is forward biased (conducts).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Figure 14.19(b) shows input waveforms given to diode D1 at A and diode D2 at B.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Figure 14.19(c) shows the output waveform across the load RL in a full-wave rectifier.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Full-wave rectifiers are more efficient for getting rectified voltage than half-wave rectifiers.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Rectified voltage is in the form of pulses shaped like half sinusoids.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Filters are circuits used to filter out ac ripple and provide a pure dc voltage.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "A capacitor filter is normally connected across the output terminals, parallel to the load RL.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "An inductor filter can be used in series with RL to get steady dc output.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "A capacitor charges to the peak voltage of the rectified output if there is no external load.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "When a load is present, the capacitor discharges through the load and its voltage begins to fall.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "The time constant is the product of capacitance C and effective resistance RL.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "The rate of fall of voltage across the capacitor depends inversely upon the time constant (C times RL).",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Capacitor input filters use large capacitors to make the time constant a large value.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "The output voltage using a capacitor input filter is nearer to the peak voltage of the rectified voltage.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Capacitor input filters are most widely used in power supplies.",
+  "type": "example organism"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Figure 14.20(a) shows a full-wave rectifier with a capacitor filter.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Figure 14.20(b) shows the input and output voltage of a rectifier using a capacitor filter.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "A semiconductor diode is basically a p-n junction with metallic contacts provided at the ends.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "A semiconductor diode is a two terminal device.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The direction of the arrow in the diode symbol indicates the conventional direction of current under forward bias.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Figure 14.12(a) represents a semiconductor diode and Figure 14.12(b) represents its symbol.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Equilibrium barrier potential can be altered by applying an external voltage V across the diode.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "In forward bias, the p-side of the diode is connected to the positive terminal and n-side to the negative terminal.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Under forward bias, the applied voltage mostly drops across the depletion region.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The resistance of the depletion region is very high compared to the resistance of the n-side and p-side.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "In forward bias, the direction of applied voltage (V) is opposite to the built-in potential V0.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Under forward bias, the depletion layer width decreases and the barrier height is reduced.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The effective barrier height under forward bias is (V0 \u2013 V).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Minority carrier injection is the process where electrons from n-side reach p-side and holes from p-side reach n-side under forward bias.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Total diode forward current is the sum of hole diffusion current and conventional current due to electron diffusion.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The magnitude of forward current is usually in mA.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "In reverse bias, the n-side is connected to the positive terminal and p-side to the negative terminal.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "In reverse bias, the direction of applied voltage is the same as the direction of barrier potential.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Under reverse bias, the barrier height increases and the depletion region widens.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The effective barrier height under reverse bias is (V0 + V).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Drift current is produced when minority carriers (electrons on p-side or holes on n-side) are swept across the junction.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The drift current is of the order of a few \u03bcA.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The diode reverse current is essentially voltage independent up to a critical reverse bias voltage called breakdown voltage (Vbr).",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "At V = Vbr, the diode reverse current increases sharply.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The diode gets destroyed due to overheating if the reverse current exceeds the rated value specified by the manufacturer.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "A milliammeter is used in forward bias measurement, while a microammeter is used in reverse bias.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Threshold voltage (cut-in voltage) is the voltage after which the diode current increases significantly.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The threshold voltage for a germanium diode is approximately 0.2 V.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The threshold voltage for a silicon diode is approximately 0.7 V.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Figure 14.11(a) shows the diode under equilibrium (V = 0).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Figure 14.11(b) shows the barrier potential under no bias.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Figure 14.16(c) shows typical V-I characteristics of a silicon diode.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "For the diode in reverse bias, the current is very small (~mA).",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Reverse bias current almost remains constant with change in bias.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Reverse saturation current is the almost constant current of a diode in reverse bias.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "At very high reverse bias, the current suddenly increases.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Break down voltage is the very high reverse bias where current suddenly increases.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "General purpose diodes are not used beyond the reverse saturation current region.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The p-n junction diode primarily allows the flow of current only in one direction (forward bias).",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Forward bias resistance is low as compared to the reverse bias resistance.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The unidirectional flow property of diodes is used for rectification of ac voltages.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Dynamic resistance is the ratio of small change in voltage \u0394V to a small change in current \u0394I.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Equation 14.6 defines dynamic resistance as rd = \u0394V / \u0394I.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Figure 14.17 shows the V-I characteristic of a silicon diode.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Example 14.4 calculates silicon diode resistance at ID = 15 mA and VD = \u201310 V.",
+  "type": "example"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Silicon diode characteristic is considered a straight line between I = 10 mA to I = 20 mA.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "From the silicon diode curve, at I = 20 mA, V = 0.8 V.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "From the silicon diode curve, at I = 10 mA, V = 0.7 V.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Forward resistance rfb is calculated as 0.1V/10 mA.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The calculated forward resistance rfb of the silicon diode is 10 \u03a9.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "From the silicon diode curve, at V = \u201310 V, I = \u20131 mA.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Reverse resistance rrb is calculated as 10 V/1mA.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The calculated reverse resistance rrb of the silicon diode is 1.0 \u00d7 10^7 \u03a9.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "A p-n junction is the basic building block of semiconductor devices like diodes and transistors.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "To form a junction, a small quantity of pentavalent impurity is added to a thin p-type silicon wafer.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "The metallurgical junction is the interface between the p-region and n-region in a semiconductor wafer.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Diffusion and drift are the two important processes occurring during p-n junction formation.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "In n-type semiconductors, the concentration of electrons is higher than the concentration of holes.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "In p-type semiconductors, the concentration of holes is higher than the concentration of electrons.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Holes diffuse from the p-side to the n-side (p \u2192 n) due to the concentration gradient.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Electrons diffuse from the n-side to the p-side (n \u2192 p) due to the concentration gradient.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Diffusion current is the motion of charge carriers across the junction due to concentration gradients.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "An ionized donor is a positive, immobile charge left on the n-side when an electron diffuses to the p-side.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "An ionized acceptor is a negative, immobile charge left on the p-side when a hole diffuses to the n-side.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "The depletion region consists of space-charge regions on both sides of the junction depleted of free charges.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "The thickness of the depletion region is of the order of one-tenth of a micrometre.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "An electric field develops at the junction, directed from the positive n-side charge towards the negative p-side charge.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Drift is the motion of charge carriers caused by the electric field at the junction.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Under the electric field, electrons on the p-side move to the n-side and holes on the n-side move to the p-side.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Drift current is opposite in direction to the diffusion current.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Initially, the diffusion current is large while the drift current is small.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "A p-n junction is formed when the increasing drift current eventually equals the diffusion current.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "In a p-n junction under equilibrium, there is no net current.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Barrier potential is the potential difference across the junction that opposes the further flow of carriers.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "At equilibrium, the n-material is positive relative to the p-material.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Figure 14.10 labels the p-n junction formation process.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Figure 14.11 labels the p-n junction at equilibrium and the potential across the junction.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Physically joining two slabs of p-type and n-type semiconductor cannot form a p-n junction.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Inter-atomic crystal spacing is approximately 2 to 3 \u00c5.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Roughness larger than inter-atomic spacing prevents continuous atomic contact, acting as a discontinuity for flowing charge carriers.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Intrinsic semiconductor conductivity depends on temperature but is very low at room temperature.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Intrinsic semiconductors at room temperature are unsuitable for developing important electronic devices.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Extrinsic or impurity semiconductors are formed by adding small amounts of suitable impurities to pure semiconductors.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Conductivity of a semiconductor increases manifold when impurity is added at a few parts per million (ppm).",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Doping is the deliberate addition of a desirable impurity to a pure semiconductor.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Dopants are the impurity atoms added during the doping process.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "A dopant must not distort the original pure semiconductor lattice.",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Dopant atoms occupy only a very few of the original semiconductor atom sites in the crystal.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Dopant and semiconductor atoms must have nearly the same size to prevent lattice distortion.",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Tetravalent Si or Ge can be doped with pentavalent (valency 5) or trivalent (valency 3) dopants.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Arsenic (As), Antimony (Sb), and Phosphorous (P) are examples of pentavalent dopants.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Figure 14.6(a): An intrinsic semiconductor at T = 0 K behaves like an insulator.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Figure 14.6(b): At T > 0 K, there are four thermally generated electron-hole pairs.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In Figure 14.6, filled circles represent electrons and empty circles represent holes.",
+  "type": "label"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Indium (In), Boron (B), and Aluminium (Al) are examples of trivalent dopants.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Si or Ge belong to the fourth group in the Periodic table.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Dopants are chosen from the nearby fifth or third group of the Periodic table.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In n-type semiconductors, a +5 valency element atom occupies a position in the Si crystal lattice.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Four electrons of a pentavalent dopant bond with Si neighbors; the fifth remains weakly bound to the parent atom.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Ionisation energy to free the fifth electron of a pentavalent dopant is very small.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Energy to separate the fifth electron from its atom is ~ 0.01 eV for germanium.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Energy to separate the fifth electron from its atom is 0.05 eV for silicon.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Forbidden band energy gap is about 0.72 eV for germanium at room temperature.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Forbidden band energy gap is about 1.1 eV for silicon at room temperature.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Pentavalent dopants are known as donor impurities because they donate one extra electron for conduction.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Number of conduction electrons from dopants depends strongly on doping level and is independent of ambient temperature.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Number of free electrons generated by Si atoms increases weakly with temperature.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In n-type semiconductors, total conduction electrons (ne) come from donors and intrinsic generation.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In n-type semiconductors, holes (nh) come only from the intrinsic source.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Increased electron concentration in n-type material increases the rate of hole recombination, further reducing hole numbers.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In n-type semiconductors, electrons are majority carriers and holes are minority carriers.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "For n-type semiconductors, the relationship is ne >> nh.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Figure 14.7(b): n-type material shows fixed donor cores with one effective positive charge and one extra electron.",
+  "type": "label"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "p-type semiconductors are obtained by doping Si or Ge with trivalent impurities like Al, B, or In.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "A trivalent dopant atom forms covalent bonds with three Si neighbors, leaving a vacancy (hole) for the fourth.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "A trivalent foreign atom becomes effectively negatively charged when it shares a fourth electron with a neighboring Si atom.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "A p-type dopant atom is treated as a core of one negative charge with an associated hole.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "One acceptor atom gives one hole.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In p-type semiconductors, holes are majority carriers and electrons are minority carriers.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Trivalent impurities are called acceptor impurities.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "For p-type semiconductors, the relationship is nh >> ne.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Extrinsic crystals maintain overall charge neutrality as carrier charges equal and opposite ionized core charges.",
+  "type": "condition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Doping indirectly reduces the intrinsic concentration of minority carriers by increasing the recombination rate.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Doping affects a semiconductor's energy band structure by adding donor energy states (ED) or acceptor energy states (EA).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In n-type Si, the donor energy level ED is slightly below the bottom of the conduction band.",
+  "type": "structure"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Electrons from the donor level move into the conduction band with a very small supply of energy.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "At room temperature, very few (~10^12) atoms of Si get ionised in n-type semiconductors.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In n-type semiconductors, the conduction band contains mostly electrons coming from donor impurities.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Trivalent acceptor atoms include Indium (In), Aluminium (Al), and Boron (B).",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Trivalent atoms doped in tetravalent Si or Ge lattice produce a p-type semiconductor.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Schematic p-type material shows a fixed acceptor core with one effective additional negative charge and its associated hole.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In p-type semiconductors, the acceptor energy level EA is slightly above the top EV of the valence band.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "An electron from the valence band can jump to level EA and ionise the acceptor negatively with small energy supply.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "With very small energy supply, the hole from level EA sinks down into the valence band.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Electrons rise up and holes fall down when they gain external energy.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "At room temperature, most acceptor atoms get ionised, leaving holes in the valence band.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "At room temperature, hole density in the valence band is predominantly due to impurity in extrinsic semiconductors.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In thermal equilibrium, electron and hole concentration is given by nenh = ni^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Resistivity differences in C, Si, and Ge depend on the energy gap between conduction and valence bands.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "The energy gap for C (diamond) is 5.4 eV.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "The energy gap for Silicon (Si) is 1.1 eV.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "The energy gap for Germanium (Ge) is 0.7 eV.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Sn is a group IV element but is a metal because its energy gap is 0 eV.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Figure 14.9(a) labels energy bands of an n-type semiconductor at T > 0K.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Figure 14.9(b) labels energy bands of a p-type semiconductor at T > 0K.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Pure Si crystal contains 5 \u00d7 10^28 atoms m\u20133.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Pentavalent Arsenic (As) is used to dope Si at 1 ppm concentration.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Intrinsic carrier concentration (ni) for the Si example is 1.5 \u00d7 10^16 m\u20133.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Thermally generated electrons (ni ~10^16 m\u20133) are negligibly small compared to those produced by doping.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In the provided example, the number of electrons (ne) is approximately equal to donor concentration (ND).",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "The number of holes (nh) in the As-doped Si example is approximately 4.5 \u00d7 10^9 m\u20133.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Germanium (Ge) and Silicon (Si) are the most common cases of intrinsic semiconductors.",
+  "type": "example"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Ge and Si possess a diamond-like lattice structure.",
+  "type": "structure"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "In the lattice, each atom is surrounded by four nearest neighbours.",
+  "type": "structure"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Silicon (Si) and Germanium (Ge) have four valence electrons.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Every Si or Ge atom shares one valence electron with each of its four nearest neighbour atoms.",
+  "type": "structure"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Shared electron pairs in the crystal form a covalent bond or valence bond.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Two shared electrons shuttle back-and-forth between associated atoms to hold them together strongly.",
+  "type": "structure"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "At low temperatures, an idealised semiconductor picture shows all bonds are intact with no broken bonds.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "As temperature increases, thermal energy causes some electrons to break away and become free electrons.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Thermal energy ionises only a few atoms in the crystalline lattice.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "A vacancy created in a bond when an electron breaks away is called a hole.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "A free electron has a charge of -q.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "A hole leaves a vacancy with an effective positive electronic charge of +q.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "A hole behaves as an apparent free particle with effective positive charge.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "In intrinsic semiconductors, the number of free electrons (ne) equals the number of holes (nh).",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "The equation for intrinsic carrier concentration is ne = nh = ni.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Semiconductors possess the unique property where both electrons and holes move.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Hole movement occurs when a bound electron from a neighboring covalent bond jumps into an existing vacancy.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "The electron originally set free is not involved in the process of hole motion.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Free electrons move independently as conduction electrons giving rise to electron current (Ie).",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Hole motion is a convenient way of describing the actual motion of bound electrons.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Under an electric field, holes move towards negative potential giving hole current (Ih).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Total current (I) in an intrinsic semiconductor is the sum: I = Ie + Ih.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Recombination is a simultaneous process where electrons recombine with holes.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "At equilibrium, the rate of generation of charge carriers equals the rate of recombination.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Recombination occurs due to an electron colliding with a hole.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Carbon (C) lattice spacing (a) is 3.56 \u00c5.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Silicon (Si) lattice spacing (a) is 5.43 \u00c5.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Germanium (Ge) lattice spacing (a) is 5.66 \u00c5.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Figure 14.4 uses the +4 symbol to indicate the inner cores of Si or Ge.",
+  "type": "label"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "At T = 0 K, an intrinsic semiconductor behaves like an insulator.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Thermal energy at T > 0 K excites electrons from the valence band to the conduction band.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "In the energy-band diagram at T > 0 K, the conduction band is partially occupied.",
+  "type": "structure"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "The number of electrons in the conduction band equals the number of holes in the valence band.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Carbon, Silicon, and Germanium have the same lattice structure.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "The four bonding electrons of C, Si, and Ge lie in the second, third, and fourth orbits respectively.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Ionisation energy (Eg) is highest for C, followed by Si, and least for Ge.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Carbon is an insulator because its number of free electrons for conduction is negligibly small.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Basic building blocks of electronic circuits are devices in which a controlled flow of electrons can be obtained.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The transistor was discovered in 1948.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Before transistors, vacuum tubes (also called valves) were used to control electron flow.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "A vacuum diode has two electrodes: the anode (plate) and the cathode.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "A triode has three electrodes: cathode, plate, and grid.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "A tetrode has 4 electrodes and a pentode has 5 electrodes.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In a vacuum tube, electrons are supplied by a heated cathode.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Vacuum is required in vacuum tubes to prevent moving electrons from losing energy on collision with air molecules.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In vacuum tubes, electrons can flow only from the cathode to the anode (one direction).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Vacuum tube devices are bulky, consume high power, and operate at high voltages (~100 V).",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Vacuum tubes have limited life and low reliability.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Development of modern solid-state semiconductor electronics began in the 1930s.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Semiconductors allow controlling the number and direction of charge carriers through simple excitations like light, heat, or small applied voltage.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In semiconductor devices, the flow of charge carriers occurs within the solid itself.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Semiconductor devices are small, consume low power, operate at low voltages, and have long life.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Cathode Ray Tubes (CRT) used in televisions work on the principle of vacuum tubes.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "CRTs are being replaced by Liquid Crystal Display (LCD) monitors with supporting solid state electronics.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Naturally occurring crystal of galena (Lead sulphide, PbS) was used as a detector of radio waves.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "A junction diode is a 2-electrode semiconductor device.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "A bipolar junction transistor is a 3-electrode semiconductor device.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Metals possess very low resistivity (\u03c1 ~ 10\u20132 \u2013 10\u20138 \u03a9 m).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Metals possess high conductivity (\u03c3 ~ 102 \u2013 108 S m\u20131).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Semiconductors have resistivity \u03c1 ~ 10\u20135 \u2013 106 \u03a9 m.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Semiconductors have conductivity \u03c3 ~ 105 \u2013 10\u20136 S m\u20131.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Insulators have high resistivity (\u03c1 ~ 1011 \u2013 1019 \u03a9 m).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Insulators have low conductivity (\u03c3 ~ 10\u201311 \u2013 10\u201319 S m\u20131).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Elemental semiconductors include Silicon (Si) and Germanium (Ge).",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Inorganic compound semiconductors include CdS, GaAs, CdSe, and InP.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Organic compound semiconductors include anthracene and doped pthalocyanines.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Organic polymer semiconductors include polypyrrole, polyaniline, and polythiophene.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Organic semiconductor devices were developed after 1990, leading to polymer-electronics and molecular-electronics.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "According to the Bohr atomic model, electron energy in an isolated atom is decided by its orbit.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Energy bands are formed in solids because continuous variations in energy levels occur due to overlapping electron orbits.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The valence band is the energy band which includes the energy levels of the valence electrons.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The conduction band is the energy band located above the valence band.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In metallic conductors, the conduction band overlaps with the valence band.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In insulators, there is a gap between the conduction band and the valence band where no electrons reside.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In semiconductors, some electrons can cross the gap to the conduction band, creating vacancies in the valence band.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "For Silicon (Si), the outermost orbit is the third orbit (n = 3).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "For Germanium (Ge), the outermost orbit is the fourth orbit (n = 4).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The number of electrons in the outermost orbit of Si and Ge is 4.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The 4 outermost electrons are comprised of 2s and 2p electrons.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The total number of outer electrons in a crystal with N atoms is 4N.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The maximum possible number of electrons in the outer orbit is 8 (2s + 6p electrons).",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "For the 4N valence electrons, there are 8N available energy states.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The 8N discrete energy levels can form a continuous band or group into different bands based on interatomic distance.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In Si and Ge crystals, the 8N states split into two bands separated by an energy gap Eg.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The valence band is the lower band completely occupied by 4N valence electrons at absolute zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The conduction band is the upper band consisting of 4N energy states that is completely empty at absolute zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "EC represents the lowest energy level in the conduction band.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "EV represents the highest energy level in the valence band.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Energy band gap (Eg) is the gap between the top of the valence band and the bottom of the conduction band.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Figure 14.1 shows energy band positions in a semiconductor at 0 K with a completely filled valence band and empty conduction band.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In metals (Case I), the conduction band may be partially filled and the valence band partially empty.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In metals, the conduction and valence bands can overlap, allowing electrons to move easily for electrical conduction.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Metals have low resistance or high conductivity due to the large number of electrons available for conduction.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In insulators (Case II), a large band gap Eg exists where Eg > 3 eV.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In insulators, electrons cannot be excited from the valence band to the conduction band by thermal excitation.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In semiconductors (Case III), a finite but small band gap exists where Eg < 3 eV.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "In semiconductors at room temperature, some electrons acquire enough energy to cross the small energy gap into the conduction band.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "The resistance of semiconductors is not as high as that of insulators.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Figure 14.2(a) depicts the energy bands of metals showing overlap or partial filling.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Figure 14.2(b) depicts the energy bands of insulators with a large energy gap.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Figure 14.2(c) depicts the energy bands of semiconductors with a small energy gap.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Semiconductors are basic materials used in present solid state electronic devices.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Solid state electronic devices include diodes, transistors, and ICs.",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Lattice structure decides if a material is an insulator, metal, or semiconductor.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Atomic structure of constituent elements decides the material classification as metal, insulator, or semiconductor.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Metals have low resistivity ranging from 10\u20132 to 10\u20138 Wm.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Insulators have very high resistivity greater than 108 Wm\u20131.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Semiconductors have intermediate values of resistivity.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Elemental semiconductors include Si and Ge.",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Compound semiconductors include GaAs and CdS.",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Pure semiconductors are called intrinsic semiconductors.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "Electrons and holes are charge carriers in semiconductors.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Charge carriers in intrinsic semiconductors are obtained through thermal excitation.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "In intrinsic conductors, the number of electrons (ne) equals the number of holes (nh).",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Holes are electron vacancies with an effective positive charge.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Charge carrier numbers can be changed by doping with suitable impurities.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Doped semiconductors are known as extrinsic semiconductors.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Extrinsic semiconductors are categorized into n-type and p-type.",
+  "type": "classification",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "In n-type semiconductors, ne is much greater than nh.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "In p-type semiconductors, nh is much greater than ne.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "n-type semiconducting Si or Ge is obtained by doping with pentavalent atoms.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Pentavalent donor atoms include As, Sb, and P.",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "p-type Si or Ge is obtained by doping with trivalent atoms.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Trivalent acceptor atoms include B, Al, and In.",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "The equation nenh = ni 2 holds in all semiconductor cases.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Semiconductor materials possess an overall charge neutrality.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "14.3",
+  "fact": "Electrons in a material lie in valence bands and conduction bands.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Valence band energies are low compared to conduction band energies.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "All energy levels in the valence band are filled.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Conduction band energy levels may be fully empty or partially filled.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Electrons in the conduction band are free to move in a solid.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Conduction band electrons are responsible for conductivity.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Conductivity extent depends on the energy gap (Eg) between bands.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "Eg is the gap between the valence band top (EV) and conduction band bottom (EC).",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Heat, light, or electrical energy can excite electrons to the conduction band.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "For insulators, the energy gap Eg is greater than 3 eV.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "For semiconductors, Eg ranges from 0.2 eV to 3 eV.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "For metals, Eg is approximately 0.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "The p-n junction is the key to all semiconductor devices.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "A depletion layer consisting of immobile ion-cores forms at a p-n junction.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "The depletion layer is devoid of electrons or holes.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "The depletion layer is responsible for a junction potential barrier.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Junction barriers change by varying the external applied voltage.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "In forward bias, n-side connects to negative and p-side connects to positive terminals.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The junction barrier decreases in forward bias.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "The junction barrier increases in reverse bias.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Forward bias current is measured in mA.",
+  "type": "unit",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Reverse bias current in a p-n junction diode is very small (mA).",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "Diodes rectify ac voltage by restricting it to one direction.",
+  "type": "application",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "14.7",
+  "fact": "DC voltage is obtained using a capacitor or a suitable filter.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Energy bands EC or EV are space delocalised inside the solid.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "EC and EV straight lines represent band bottom and top energy levels.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "14.4",
+  "fact": "In elemental semiconductors, n-type or p-type are obtained by introducing dopant defects.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Compound semiconductor types can change by varying the relative stoichiometric ratio.",
+  "type": "process",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "14.6",
+  "fact": "Ideal GaAs has a Ga:As ratio of 1:1.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "Ga-rich GaAs could be Ga1.1 As0.9.",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "14.2",
+  "fact": "As-rich GaAs could be Ga0.9 As1.1.",
+  "type": "example",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "14.5",
+  "fact": "The presence of defects controls semiconductor properties in many ways.",
+  "type": "property",
+  "from": "summary"
+ }
+]

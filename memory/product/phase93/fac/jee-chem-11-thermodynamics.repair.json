@@ -1,0 +1,4974 @@
+{
+ "at": "2026-12-21T23:13:41.152394+00:00",
+ "chapter": "jee-chem-11-thermodynamics",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-11-thermodynamics",
+  "skipped_by_model": 1,
+  "traps": 5,
+  "traps_verified": 8,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "Þlta G < 0 [teaches] (pro): Missing 'spontaneous'; pure algebraic inequality",
+   "Þlta G > 0 [teaches] (pro): Missing 'non-spontaneous'; pure algebraic inequality",
+   "Þlta G = 0 [teaches] (pro): Missing 'equilibrium'; pure algebraic equality",
+   "ΔU is a state function [this_anchor] (pro): Belongs more directly under State functions",
+   "Ideal gas: ΔU = 0 [correct/entailed/teaches] (pro): Missing 'isothermal' condition; ideal gas alone does not mean ΔU=0",
+   "T must be in Kelvin [teaches] (pro): Method tip regarding units",
+   "Multiply ΔH by n [correct/teaches] (pro): Missing context: must multiply the balanced equation by n",
+   "Needs vaporization H values [correct/teaches] (pro): Missing condition 'if substances are liquids/solids'",
+   "Enthalpy is a state function [this_anchor] (pro): Explains the theoretical basis but better under State functions",
+   "Multiply: ΔH same factor [correct/teaches] (pro): Missing context: 'multiply reaction equation'",
+   "S: state function [this_anchor] (pro): State function concept is better grouped together",
+   "Gas: highest entropy [this_anchor] (pro): Belongs precisely under the phase entropy anchor",
+   "Isolated system: ΔS > 0 [correct/entailed/teaches] (pro): Missing condition: true only for spontaneous changes",
+   "Needs external energy [correct/teaches] (pro): Missing context of the reaction type (non-spontaneous)",
+   "Valid for any T > 0 K [correct/teaches] (pro): Missing context: what is valid?",
+   "T(cross) = ΔH/ΔS [this_anchor] (pro): Belongs under the specific formula anchor",
+   "S = 0 at 0 K [correct] (pro): Missing condition: only true for a perfect crystal",
+   "T ↑ increases K if ΔS° > 0 [correct] (pro): If endothermic, T increase raises K regardless of entropy sign",
+   "ΔG = 0 [this_anchor] (pro): Thermodynamic condition is an exact match for the ΔrG=0 anchor",
+   "K lab data → ΔrG° [this_anchor] (pro): Conversion from K to ΔrG° uses the other formula",
+   "O₃ at 298 K: Kp = 2.47 × 10⁻²⁹ [this_anchor] (pro): Highly specific fact better placed under the ozone anchor",
+   "ΔrG° < 0: K > 1 [this_anchor] (pro): Relates ΔrG° to K, belongs under their linking equation",
+   "Exothermic: K >> 1 [correct] (pro): Missing 'highly' exothermic; mild exothermicity does not guarantee K >> 1",
+   "Equilibrium: ΔS = 0 [correct] (pro): Misleading notation: at equilibrium ΔS(total)=0, not just ΔS(sys)",
+   "ΔH < 0 favors spontaneity [this_anchor] (pro): Specifically about enthalpy's role, better suited to an enthalpy anchor",
+   "ΔS is path dependent for q [correct] (pro): Entropy is a state function and thus path independent",
+   "Ideal Gas: ΔU = 0 [correct] (pro): Missing crucial condition: must be isothermal",
+   "ΔSsurr = −ΔrH° / T [this_anchor] (pro): Belongs under the specific formula for surroundings entropy",
+   "Exothermic: ΔSsurr > 0 [this_anchor] (pro): Direct conceptual link to the surroundings formula",
+   "No phase change needed [correct/entailed/teaches] (pro): Implies phase change is optional; it must strictly not occur.",
+   "ΔfH°(NH₃) = ΔrH° / 2 [correct/teaches] (pro): Missing condition: strictly applies only to N2 + 3H2 -> 2NH3.",
+   "Melting ice: Sponta­neous [correct/teaches] (pro): Missing temperature condition; spontaneous only above 0°C.",
+   "Second Law: ΔS(total) > 0 [this_anchor] (pro): General statement of the Second Law.",
+   "ΔrS° depends on states [this_anchor] (pro): General property of state functions.",
+   "Solid to gas: ΔrS° > 0 [this_anchor] (pro): General rule for predicting entropy sign.",
+   "Sponta­neous: ΔG < 0 [this_anchor] (pro): Direct definition of spontaneity.",
+   "Final H₂O: liquid (l) [this_anchor] (pro): Applies generally to all standard enthalpies of combustion.",
+   "Exothermic: ΔH < 0 [this_anchor] (pro): Applies generally to all combustion reactions.",
+   "2 mol fuel: ΔH × 2 [this_anchor] (pro): General property of extensive variables.",
+   "CH₄: mean bond enthalpy [this_anchor] (pro): Specific application better suited under Mean Bond Enthalpy."
+  ],
+  "lint_examples": [
+   "Exchanges matter and energy: label_tile",
+   "Conser­vation of heat: label_tile",
+   "Used for combustion: label_tile",
+   "Constant T and P: label_tile",
+   "Example: 6.00 kJ/mol (H₂O): ascii_subscript",
+   "Exo flips to Endo: label_tile",
+   "Probes bond strength: label_tile",
+   "Reacts with oxygen: label_tile",
+   "Exactly one mole of fuel: label_tile",
+   "One mole of specific bond: label_tile",
+   "Valid for gaseous state: label_tile",
+   "CH₄: mean = 416.25 kJ mol⁻¹: ascii_subscript",
+   "Uses Born-Haber cycle: label_tile",
+   "NaCl: ΔsolH° = +4 kJ/mol: ascii_subscript",
+   "ANCHOR ΔᵢH° = E₀ + 5/2 RT: worked_calc",
+   "Strong acid/base: −57.1 kJ: ascii_subscript",
+   "Naturally irreversible: label_tile",
+   "Unidi­rectional potential: label_tile",
+   "Large -ΔrH°: K ≫ 1: ascii_minus",
+   "ΔrG° = −RT ln K: ascii_subscript",
+   "Products favored at equilib: label_tile",
+   "Minimal product formation: label_tile",
+   "System G at minimum: label_tile",
+   "Optimizes industrial yields: label_tile",
+   "Use T in Kelvin: label_tile",
+   "ΔrG° = +163 kJ/mol: ascii_subscript",
+   "Minimum free energy state: label_tile",
+   "Proceeds without external aid: label_tile",
+   "Independent of rate: label_tile",
+   "ΔS = nR ln(V₂/V₁): ascii_subscript",
+   "Driven by randomness: label_tile",
+   "N₂ + 3H₂ → 2NH₃: −92.4 kJ: ascii_subscript",
+   "H₂O(g): ΔfH° = −242 kJ/mol: ascii_subscript",
+   "Occurs even in solids: label_tile",
+   "Bond stretch and bend: label_tile",
+   "ΔS = ∫ (Cp / T) dT: ascii_subscript",
+   "Main LPG component: label_tile",
+   "Saturated hydrocarbon: label_tile",
+   "Easily liquefied: label_tile",
+   "Value: −2658 kJ/mol: ascii_subscript",
+   "Lowers activation energy: label_tile",
+   "Captures energy as ATP: label_tile",
+   "Value: −3267.0 kJ/mol: ascii_subscript",
+   "ΔfH° (C₆H₆): +48.6 kJ/mol: ascii_subscript"
+  ],
+  "lint": {
+   "fact_label_tile": 29,
+   "fact_ascii_subscript": 13,
+   "anchor_worked_calc": 1,
+   "fact_ascii_minus": 1
+  },
+  "reject": {
+   "anchor_fit": 1,
+   "under_2_after_lint": 13,
+   "no_source_card": 4,
+   "under_2_after_gates": 3,
+   "quote_not_verbatim": 7,
+   "tile_fit": 2,
+   "verifier_teaches": 14,
+   "under_2_after_verify": 17,
+   "verifier_this_anchor": 20,
+   "verifier_correct": 16,
+   "verifier_entailed": 3,
+   "ambiguous_across_anchors": 4,
+   "under_2_after_ambiguity": 1
+  },
+  "trap_sources": {
+   "card": 2,
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-chem11-t-v3-015",
+    "fact": "Ideal gas: ΔU = 0",
+    "quote": "internal energy change (ΔU) for such a process in an ideal gas is zero",
+    "why": "Missing 'isothermal' condition; ideal gas alone does not mean ΔU=0",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-032",
+    "fact": "Multiply ΔH by n",
+    "quote": "multiply the coefficients of a balanced equation by a factor 'n', you must also multiply the ΔH by that same factor",
+    "why": "Missing context: must multiply the balanced equation by n",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-041",
+    "fact": "Needs vaporization H values",
+    "quote": "enthalpies of vaporization or sublimation must also be included",
+    "why": "Missing condition 'if substances are liquids/solids'",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-049",
+    "fact": "Multiply: ΔH same factor",
+    "quote": "reaction is multiplied by a factor, ΔH must also be multiplied",
+    "why": "Missing context: 'multiply reaction equation'",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-055",
+    "fact": "Isolated system: ΔS > 0",
+    "quote": "isolated system, the driving force for a spontaneous change is the tendency to move toward a more chaotic state",
+    "why": "Missing condition: true only for spontaneous changes",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-065",
+    "fact": "Needs external energy",
+    "quote": "reactions cannot occur on their own without continuous external energy input",
+    "why": "Missing context of the reaction type (non-spontaneous)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-065",
+    "fact": "Valid for any T > 0 K",
+    "quote": "This rule is absolute for any temperature above 0 K",
+    "why": "Missing context: what is valid?",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-069",
+    "fact": "S = 0 at 0 K",
+    "quote": "entropy of a perfectly crystalline substance approaches zero as the temperature reaches absolute zero (0 K)",
+    "why": "Missing condition: only true for a perfect crystal",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-072",
+    "fact": "T ↑ increases K if ΔS° > 0",
+    "quote": "extent of the reaction can still be affected by temperature if the entropy change ΔrS° is positive",
+    "why": "If endothermic, T increase raises K regardless of entropy sign",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-084",
+    "fact": "Exothermic: K >> 1",
+    "quote": "highly exothermic reactions, ΔrH° is large and negative, making K much greater than 1",
+    "why": "Missing 'highly' exothermic; mild exothermicity does not guarantee K >> 1",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-090",
+    "fact": "Equilibrium: ΔS = 0",
+    "quote": "At equilibrium, entropy is maximum and ΔS = 0",
+    "why": "Misleading notation: at equilibrium ΔS(total)=0, not just ΔS(sys)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-092",
+    "fact": "ΔS is path dependent for q",
+    "quote": "ΔS is a state function that depends on the path taken for the heat exchange (qrev/T)",
+    "why": "Entropy is a state function and thus path independent",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-092",
+    "fact": "Ideal Gas: ΔU = 0",
+    "quote": "For an ideal gas at constant temperature, ΔU is zero regardless of how the expansion occurs",
+    "why": "Missing crucial condition: must be isothermal",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-096",
+    "fact": "No phase change needed",
+    "quote": "formula q = n Cₘ ΔT applies when no phase change occurs.",
+    "why": "Implies phase change is optional; it must strictly not occur.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-097",
+    "fact": "ΔfH°(NH₃) = ΔrH° / 2",
+    "quote": "standard enthalpy of formation ΔfH°(NH₃) = ΔrH° / 2 = -92.4 / 2 = -46.2 kJ/mol.",
+    "why": "Missing condition: strictly applies only to N2 + 3H2 -> 2NH3.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem11-t-v3-099",
+    "fact": "Melting ice: Sponta­neous",
+    "quote": "Endothermic reactions like the melting of ice are spontaneous at room temperature.",
+    "why": "Missing temperature condition; spontaneous only above 0°C.",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 44,
+   "canon": 1
+  },
+  "facts_checked": 132,
+  "escalated": 132,
+  "escalate_why": {
+   "all_pro": 132
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 3,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 92,
+  "struct_sets": 1,
+  "writer_cards": 70,
+  "writer_skips": [
+   {
+    "card": "wc-chem11-t-v3-101",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-chem11-t-v3-110",
+    "why": "Redundant facts with cluster c2 anchor"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem11-t-v3-100",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-100",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-100",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-009",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-009",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-009",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-012",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-012",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-015",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-015",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-015",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-021",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-032",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-040",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-041",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-041",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-043",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-043",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-043",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-049",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-049",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-049",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-053",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-053",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-055",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-055",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-055",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-065",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-065",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-066",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-066",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-069",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-072",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-076",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-077",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-077",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-078",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-078",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-079",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-080",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-080",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-080",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-082",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-082",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-083",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-083",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-083",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-084",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-084",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-085",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-085",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-085",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-087",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-087",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-090",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-090",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-090",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-092",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-092",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-092",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-093",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-093",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-093",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-094",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-094",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-094",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-095",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-095",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-095",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-096",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-096",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-096",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-097",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-097",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-098",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-098",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-099",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-099",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-099",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-102",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-102",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-104",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-104",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-104",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-105",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-105",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-107",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-107",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-107",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-107",
+    "i": 3,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-108",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-108",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-108",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-109",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-109",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-112",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-112",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-113",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-113",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-113",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-115",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-115",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-116",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-116",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-116",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem11-t-v3-116",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 1,
+  "circle_misfit": 13,
+  "live_cards": 105,
+  "pilot_cards": 0,
+  "eligible": 71,
+  "skipped": 1,
+  "skip_reasons": {
+   "worked_example": 1
+  },
+  "drafted_sets": 51,
+  "traps_proposed": 10,
+  "reanchor": [
+   {
+    "from_anchor": "ΔU = q + w",
+    "fact": "ΔU is a state function",
+    "quote": "sum (q + w) is always path-independent because ΔU is a state function",
+    "source_card_id": "wc-chem11-t-v3-009",
+    "level": 30,
+    "better": "State functions"
+   },
+   {
+    "from_anchor": "Hess's Law",
+    "fact": "Enthalpy is a state function",
+    "quote": "Hess's Law is a consequence of enthalpy being a state function.",
+    "source_card_id": "wc-chem11-t-v3-049",
+    "level": 25,
+    "better": "State functions"
+   },
+   {
+    "from_anchor": "Entropy (S)",
+    "fact": "S: state function",
+    "quote": "entropy is a state function; its change depends only on initial and final states, not the path",
+    "source_card_id": "wc-chem11-t-v3-055",
+    "level": 20,
+    "better": "State functions"
+   },
+   {
+    "from_anchor": "Entropy (S)",
+    "fact": "Gas: highest entropy",
+    "quote": "gaseous state has the highest entropy, and the crystalline solid has the lowest",
+    "source_card_id": "wc-chem11-t-v3-055",
+    "level": 15,
+    "better": "S(g) ≫ S(l) > S(s)"
+   },
+   {
+    "from_anchor": "Entropy driven",
+    "fact": "T(cross) = ΔH/ΔS",
+    "quote": "This 'crossover' temperature is T = ΔH/ΔS",
+    "source_card_id": "wc-chem11-t-v3-066",
+    "level": 60,
+    "better": "T = ΔH / ΔS"
+   },
+   {
+    "from_anchor": "Dynamic Equilibrium",
+    "fact": "ΔG = 0",
+    "quote": "Gibbs energy of the system reaches its minimum value at the equilibrium point",
+    "source_card_id": "wc-chem11-t-v3-078",
+    "level": 30,
+    "better": "ΔrG= 0"
+   },
+   {
+    "from_anchor": "ΔrG° = ΔrH° − TΔrS°",
+    "fact": "K lab data → ΔrG°",
+    "quote": "Measuring K in the lab allows for the calculation of ΔG°",
+    "source_card_id": "wc-chem11-t-v3-079",
+    "level": 25,
+    "better": "ΔrG° = −RT ln K"
+   },
+   {
+    "from_anchor": "K = e^(−ΔrG°/(RT))",
+    "fact": "O₃ at 298 K: Kp = 2.47 × 10⁻²⁹",
+    "quote": "For the ozone formation reaction at 298 K, Kᵢ is 2.47 × 10⁻²⁹",
+    "source_card_id": "wc-chem11-t-v3-083",
+    "level": 50,
+    "better": "3/2 O₂ → O₃"
+   },
+   {
+    "from_anchor": "ΔrG= 0",
+    "fact": "ΔrG° < 0: K > 1",
+    "quote": "If ΔrG° < 0, then K > 1 (product favored)",
+    "source_card_id": "wc-chem11-t-v3-084",
+    "level": 30,
+    "better": "ΔrG° = −RT ln K"
+   },
+   {
+    "from_anchor": "ΔS(total) > 0",
+    "fact": "ΔH < 0 favors spontaneity",
+    "quote": "While exothermic reactions (ΔH < 0) are common, endothermic ones can be spontaneous if the entropy increase outweighs",
+    "source_card_id": "wc-chem11-t-v3-090",
+    "level": 45,
+    "better": "Spontaneity vs Enthalpy"
+   },
+   {
+    "from_anchor": "ΔS(total) = ΔSsys + ΔSsurr",
+    "fact": "ΔSsurr = −ΔrH° / T",
+    "quote": "Δ Stotal = Δ Ssys + (-Δᵣ H°)/T",
+    "source_card_id": "wc-chem11-t-v3-094",
+    "level": 30,
+    "better": "ΔSsurr = −ΔHsys / T"
+   },
+   {
+    "from_anchor": "ΔS(total) = ΔSsys + ΔSsurr",
+    "fact": "Exothermic: ΔSsurr > 0",
+    "quote": "Exothermic reactions (negative ΔH) favor spontaneity by increasing the entropy of the surroundings.",
+    "source_card_id": "wc-chem11-t-v3-094",
+    "level": 25,
+    "better": "ΔSsurr = −ΔHsys / T"
+   },
+   {
+    "from_anchor": "Exothermic spontaneity",
+    "fact": "Second Law: ΔS(total) > 0",
+    "quote": "Second Law of Thermodynamics states that for any spontaneous process, Þlta S(total) > 0.",
+    "source_card_id": "wc-chem11-t-v3-102",
+    "level": 25,
+    "better": "ΔS(total) > 0"
+   },
+   {
+    "from_anchor": "ΔrS° Calculation",
+    "fact": "ΔrS° depends on states",
+    "quote": "entropy change for a chemical reaction (ΔrS°) depends only on the initial and final states",
+    "source_card_id": "wc-chem11-t-v3-107",
+    "level": 15,
+    "better": "State functions"
+   },
+   {
+    "from_anchor": "ΔrS° Calculation",
+    "fact": "Solid to gas: ΔrS° > 0",
+    "quote": "reaction entropy increases if the products are more disordered (e.g., solid to gas)",
+    "source_card_id": "wc-chem11-t-v3-107",
+    "level": 20,
+    "better": "Predicting ΔS"
+   },
+   {
+    "from_anchor": "ΔG = ΔH − TΔS",
+    "fact": "Sponta­neous: ΔG < 0",
+    "quote": "Spontaneity requires ΔG to be negative",
+    "source_card_id": "wc-chem11-t-v3-108",
+    "level": 10,
+    "better": "ΔG < 0 (sponta­neous)"
+   },
+   {
+    "from_anchor": "ΔcH° (Butane)",
+    "fact": "Final H₂O: liquid (l)",
+    "quote": "measurement assumes the final state of water is liquid (l) and carbon dioxide is gas (g)",
+    "source_card_id": "wc-chem11-t-v3-112",
+    "level": 40,
+    "better": "ΔcH°"
+   },
+   {
+    "from_anchor": "ΔcH° (Butane)",
+    "fact": "Exothermic: ΔH < 0",
+    "quote": "negative sign indicates an exothermic process where energy is liberated to the surroundings",
+    "source_card_id": "wc-chem11-t-v3-112",
+    "level": 15,
+    "better": "ΔcH°"
+   },
+   {
+    "from_anchor": "Butane combustion",
+    "fact": "2 mol fuel: ΔH × 2",
+    "quote": "If the coefficients are doubled, the ΔH value must also be doubled",
+    "source_card_id": "wc-chem11-t-v3-113",
+    "level": 30,
+    "better": "Thermo­chemical equation"
+   },
+   {
+    "from_anchor": "ΔaH°: Atomization",
+    "fact": "CH₄: mean bond enthalpy",
+    "quote": "mean C-H bond enthalpy is calculated by dividing the total atomization enthalpy by the number of bonds",
+    "source_card_id": "wc-chem11-t-v3-116",
+    "level": 50,
+    "better": "Mean Bond Enthalpy"
+   }
+  ],
+  "accepted_sets": 33,
+  "qa": 0,
+  "spent": 0.5083,
+  "ai_calls": 10,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem11-t-v3-009",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔU = q + w",
+    "level": 20,
+    "why": "The total energy of an isolated system is constant; energy change equals heat added plus work done."
+   },
+   "level": 20,
+   "level_reason": "Core law of thermodynamics",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-009.f1",
+     "text": "Isolated system: ΔU = 0",
+     "peek": "For an isolated system, where q = 0 and w = 0, ΔU is zero, meaning energy cannot be created or destroyed.",
+     "level": 25,
+     "level_reason": "Special case for isolated systems",
+     "type": "consequence",
+     "source_quote": "For an isolated system, where q = 0 and w = 0, ΔU is zero",
+     "source_card_id": "wc-chem11-t-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correct condition for isolated system"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-009.f2",
+     "text": "Work done on system: +w",
+     "peek": "Always write the equation first, then plug in values with signs: + for 'into system'.",
+     "level": 40,
+     "level_reason": "IUPAC sign convention",
+     "type": "condition",
+     "source_quote": "plug in values with signs: + for 'into system'",
+     "source_card_id": "wc-chem11-t-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard IUPAC sign convention"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-009"
+   ],
+   "source_quotes": [
+    "For an isolated system, where q = 0 and w = 0, ΔU is zero",
+    "plug in values with signs: + for 'into system'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The total energy of an isolated system is constant; energy change equals heat added plus work done."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-012",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "w = −∫ Pex dV",
+    "level": 35,
+    "why": "The magnitude of work done during a process is equal to the area under the path curve on a Pressure vs"
+   },
+   "level": 35,
+   "level_reason": "Calculus-based work definition",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-012.f1",
+     "text": "Equal to area under curve",
+     "peek": "The magnitude of work done during a process is equal to the area under the path curve on a Pressure vs. Volume graph.",
+     "level": 35,
+     "level_reason": "Graphical interpretation",
+     "type": "other",
+     "source_quote": "work done during a process is equal to the area under the path curve",
+     "source_card_id": "wc-chem11-t-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Geometric interpretation of the work integral"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-012.f2",
+     "text": "Work is a path function",
+     "peek": "Different routes between the same two (P, V) states will enclose different areas, proving that work is a path function.",
+     "level": 45,
+     "level_reason": "Fundamental nature of work",
+     "type": "other",
+     "source_quote": "different routes between the same two (P, V) states will enclose different areas",
+     "source_card_id": "wc-chem11-t-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important property of thermodynamic work"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-012"
+   ],
+   "source_quotes": [
+    "work done during a process is equal to the area under the path curve",
+    "different routes between the same two (P, V) states will enclose different areas"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The magnitude of work done during a process is equal to the area under the path curve on a Pressure vs"
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-017",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔU = qv",
+    "level": 40,
+    "why": "In a constant volume process, no pressure-volume work is done, so the heat exchanged equals the change in internal energy."
+   },
+   "level": 40,
+   "level_reason": "Special thermodynamic condition",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-017.f1",
+     "text": "Isochoric: ΔV = 0",
+     "peek": "When a chemical reaction or physical change occurs at a constant volume (ΔV = 0), the system cannot perform expansion wo",
+     "level": 30,
+     "level_reason": "Defining process",
+     "type": "condition",
+     "source_quote": "a chemical reaction or physical change occurs at a constant volume (ΔV = 0)",
+     "source_card_id": "wc-chem11-t-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines isochoric condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-017.f2",
+     "text": "Work w = 0",
+     "peek": "Since w = -pex ΔV, the work term becomes zero during a constant volume process.",
+     "level": 35,
+     "level_reason": "Mechanical implication",
+     "type": "consequence",
+     "source_quote": "w = -pex ΔV, the work term becomes zero",
+     "source_card_id": "wc-chem11-t-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States that PV work is zero at constant volume"
+     }
+    }
+   ],
+   "lookalike_key": "qv_qp",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-017"
+   ],
+   "source_quotes": [
+    "a chemical reaction or physical change occurs at a constant volume (ΔV = 0)",
+    "w = -pex ΔV, the work term becomes zero"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In a constant volume process, no pressure-volume work is done, so the heat exchanged equals the change in internal energy."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-037",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ΔcH°",
+    "level": 20,
+    "why": "It measures the energy released by fuels and foods during complete combustion."
+   },
+   "level": 20,
+   "level_reason": "Basic thermochemical definition for class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-037.f1",
+     "text": "ΔcH° is invariably negative",
+     "peek": "Standard enthalpy of combustion is invariably negative (exothermic).",
+     "level": 15,
+     "level_reason": "Basic definition of combustion energy sign.",
+     "type": "consequence",
+     "source_quote": "ΔcH° is invariably negative (exothermic).",
+     "source_card_id": "wc-chem11-t-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Combustion is always exothermic"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-037.f2",
+     "text": "Pressure: 1 bar",
+     "peek": "Standard state conditions for enthalpy of combustion imply 1 bar pressure.",
+     "level": 25,
+     "level_reason": "Standard state specification.",
+     "type": "condition",
+     "source_quote": "The standard state implies 1 bar pressure.",
+     "source_card_id": "wc-chem11-t-v3-037",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard state definition"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-037"
+   ],
+   "source_quotes": [
+    "ΔcH° is invariably negative (exothermic).",
+    "The standard state implies 1 bar pressure."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "It measures the energy released by fuels and foods during complete combustion."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-040",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Mean Bond Enthalpy",
+    "level": 40,
+    "why": "Provides an average bond strength for polyatomic molecules like methane."
+   },
+   "level": 40,
+   "level_reason": "Extension of bond enthalpy to polyatomic systems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-040.f1",
+     "text": "Total ΔaH° / number of bonds",
+     "peek": "Mean bond enthalpy is the total enthalpy of atomization divided by the number of bonds broken.",
+     "level": 30,
+     "level_reason": "Basic calculation method for averages.",
+     "type": "value",
+     "source_quote": "total enthalpy of atomization divided by the number of bonds broken.",
+     "source_card_id": "wc-chem11-t-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Definition of mean bond enthalpy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-040.f2",
+     "text": "Step values are different",
+     "peek": "Bond dissociation enthalpy of the same type of bond differs for each bond broken sequentially.",
+     "level": 60,
+     "level_reason": "Distinguishes between step-wise and mean values.",
+     "type": "cause",
+     "source_quote": "differs for each bond broken sequentially.",
+     "source_card_id": "wc-chem11-t-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Sequential bonds have different dissociation energies"
+     }
+    }
+   ],
+   "lookalike_key": "bond-enthalpy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-040"
+   ],
+   "source_quotes": [
+    "total enthalpy of atomization divided by the number of bonds broken.",
+    "differs for each bond broken sequentially."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Provides an average bond strength for polyatomic molecules like methane."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-041",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔrH° = Σ B.E.ᵣ−Σ B.E.ₚ",
+    "level": 55,
+    "why": "Estimates reaction enthalpy when formation enthalpies are unavailable."
+   },
+   "level": 55,
+   "level_reason": "Advanced application of Hess's Law in bond energy.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-041.f1",
+     "text": "Uses mean bond enthalpies",
+     "peek": "This method is generally considered an approximation because it uses mean bond enthalpies.",
+     "level": 50,
+     "level_reason": "Highlights the approximate nature of the method.",
+     "type": "condition",
+     "source_quote": "approximation because it uses mean bond enthalpies.",
+     "source_card_id": "wc-chem11-t-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Approximation based on mean values"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-041.f2",
+     "text": "Stronger product bonds: exo",
+     "peek": "A reaction is exothermic if the bonds in the products are stronger (more stable) than the bonds in the reactants.",
+     "level": 65,
+     "level_reason": "Conceptual link between stability and heat release.",
+     "type": "consequence",
+     "source_quote": "exothermic if the bonds in the products are stronger",
+     "source_card_id": "wc-chem11-t-v3-041",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Thermodynamic basis for exothermicity in bond terms"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-041"
+   ],
+   "source_quotes": [
+    "approximation because it uses mean bond enthalpies.",
+    "exothermic if the bonds in the products are stronger"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Estimates reaction enthalpy when formation enthalpies are unavailable."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-042",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Lattice Enthalpy",
+    "level": 35,
+    "why": "Represents the strength of electrostatic forces in an ionic crystal."
+   },
+   "level": 35,
+   "level_reason": "Standard ionic bonding concept in thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-042.f1",
+     "text": "Lattice enthalpy is positive",
+     "peek": "Lattice enthalpy is always positive as it involves overcoming strong coulombic attractions.",
+     "level": 20,
+     "level_reason": "Sign convention for dissociation.",
+     "type": "value",
+     "source_quote": "lattice enthalpy is always positive.",
+     "source_card_id": "wc-chem11-t-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard definition is endothermic dissociation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-042.f2",
+     "text": "Forms isolated gaseous ions",
+     "peek": "Energy required to separate one mole of solid crystal into isolated gaseous ions at infinite distance.",
+     "level": 30,
+     "level_reason": "Precise definition of the final state.",
+     "type": "condition",
+     "source_quote": "separate one mole of solid crystal into isolated gaseous ions",
+     "source_card_id": "wc-chem11-t-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lattice breaks into infinite distance gaseous ions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-042.f3",
+     "text": "Smaller ions: higher energy",
+     "peek": "Lattice energy depends on the distance between ions (smaller ions = higher energy).",
+     "level": 65,
+     "level_reason": "Relates physical size to thermodynamic stability.",
+     "type": "cause",
+     "source_quote": "smaller ions = higher energy",
+     "source_card_id": "wc-chem11-t-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Coulombic attraction is stronger for smaller ions"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-042"
+   ],
+   "source_quotes": [
+    "lattice enthalpy is always positive.",
+    "separate one mole of solid crystal into isolated gaseous ions",
+    "smaller ions = higher energy"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Represents the strength of electrostatic forces in an ionic crystal."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-043",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Born-Haber Cycle",
+    "level": 60,
+    "why": "A cycle using Hess's Law to determine hard-to-measure lattice enthalpies."
+   },
+   "level": 60,
+   "level_reason": "Complex thermodynamic cycle requiring multiple steps.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-043.f1",
+     "text": "Step 1: sublimation of Na(s)",
+     "peek": "The Born-Haber cycle steps for NaCl include the sublimation of Na(s).",
+     "level": 30,
+     "level_reason": "First step of the cycle.",
+     "type": "other",
+     "source_quote": "sublimation of Na(s), ionization of Na(g),",
+     "source_card_id": "wc-chem11-t-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Initial step in forming gaseous metal ions (for NaCl)"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-043.f2",
+     "text": "Use 1/2 bond enthalpy for Cl₂",
+     "peek": "Do not forget to use half the bond dissociation enthalpy for a diatomic halogen like Cl₂.",
+     "level": 70,
+     "level_reason": "Common stoichiometric trap for students.",
+     "type": "condition",
+     "source_quote": "half the bond dissociation enthalpy for a diatomic halogen",
+     "source_card_id": "wc-chem11-t-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Stoichiometry requires half a mole of Cl2"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-040",
+      "correction": "Use 1/2 ΔbondH because only one atom of Cl is needed for 1 mole of NaCl."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-043.f3",
+     "text": "Total sum = ΔfH° of solid",
+     "peek": "The sum of enthalpies for these steps must equal the standard enthalpy of formation of the solid.",
+     "level": 50,
+     "level_reason": "Application of Hess's Law.",
+     "type": "consequence",
+     "source_quote": "must equal the standard enthalpy of formation of the solid.",
+     "source_card_id": "wc-chem11-t-v3-043",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Cycle equates step sum to standard formation enthalpy"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-042",
+      "correction": "Lattice enthalpy is one step in the cycle, not the total sum (which is ΔfH°)."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-043"
+   ],
+   "source_quotes": [
+    "sublimation of Na(s), ionization of Na(g),",
+    "half the bond dissociation enthalpy for a diatomic halogen",
+    "must equal the standard enthalpy of formation of the solid."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A cycle using Hess's Law to determine hard-to-measure lattice enthalpies."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-045",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔsolH° = ΔlatticeH° + ΔhydH°",
+    "level": 50,
+    "why": "Determines if a salt dissolves and if the process releases or absorbs heat."
+   },
+   "level": 50,
+   "level_reason": "Combines crystal and solution thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-045.f1",
+     "text": "ΔhydH° is energy released",
+     "peek": "Ions interact with solvent molecules, releasing energy known as hydration enthalpy.",
+     "level": 30,
+     "level_reason": "Sign convention for hydration.",
+     "type": "consequence",
+     "source_quote": "releasing energy known as hydration enthalpy (ΔhydH° in water).",
+     "source_card_id": "wc-chem11-t-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Hydration is an exothermic process"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-045.f2",
+     "text": "Insoluble: high lattice energy",
+     "peek": "If the lattice energy is significantly higher than the hydration energy, the substance may be insoluble.",
+     "level": 65,
+     "level_reason": "Predicts solubility based on enthalpy.",
+     "type": "condition",
+     "source_quote": "lattice energy is significantly higher than the hydration energy,",
+     "source_card_id": "wc-chem11-t-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Lattice energy exceeding hydration causes insolubility"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-045"
+   ],
+   "source_quotes": [
+    "releasing energy known as hydration enthalpy (ΔhydH° in water).",
+    "lattice energy is significantly higher than the hydration energy,"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines if a salt dissolves and if the process releases or absorbs heat."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-047",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Neutral­ization Enthalpy",
+    "level": 45,
+    "why": "Constant for strong acids and bases, it measures the formation of liquid water."
+   },
+   "level": 45,
+   "level_reason": "Fundamental solution chemistry concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-047.f1",
+     "text": "Weak species: less negative",
+     "peek": "If a weak acid or base is involved, the observed enthalpy of neutralization is less negative.",
+     "level": 60,
+     "level_reason": "Explains energy loss due to dissociation.",
+     "type": "condition",
+     "source_quote": "weak acid or base is involved, the observed enthalpy is less negative.",
+     "source_card_id": "wc-chem11-t-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Energy is consumed dissociating the weak electrolyte"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-047.f2",
+     "text": "Process is always exothermic",
+     "peek": "The process of neutralization is always exothermic as bond formation between H and OH releases energy.",
+     "level": 25,
+     "level_reason": "Sign convention for neutralization.",
+     "type": "consequence",
+     "source_quote": "process is always exothermic as bond formation between H and OH releases energy.",
+     "source_card_id": "wc-chem11-t-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Neutralization consistently releases heat"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-047"
+   ],
+   "source_quotes": [
+    "weak acid or base is involved, the observed enthalpy is less negative.",
+    "process is always exothermic as bond formation between H and OH releases energy."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Constant for strong acids and bases, it measures the formation of liquid water."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-053",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Spontaneity vs Rate",
+    "level": 30,
+    "why": "Distinguishes if a reaction can happen from how fast it actually proceeds."
+   },
+   "level": 30,
+   "level_reason": "Introduces the critical concept of thermodynamic vs kinetic control in Chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-053.f1",
+     "text": "ΔG < 0: possible process",
+     "peek": "A reaction is spontaneous if the total entropy of the universe increases (often ΔG < 0), making the process feasible.",
+     "level": 25,
+     "level_reason": "Fundamental distinction between thermodynamic feasibility and kinetic speed.",
+     "type": "condition",
+     "source_quote": "Thermodynamics predicts the feasibility of a process but is silent on the time required",
+     "source_card_id": "wc-chem11-t-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Thermodynamics predicts feasibility, not speed"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-053.f2",
+     "text": "Diamond → Graphite: ΔG < 0",
+     "peek": "The conversion of diamond to graphite is spontaneous (ΔG < 0), yet too slow to observe at room temperature.",
+     "level": 40,
+     "level_reason": "Classic example of a spontaneous but kinetically inhibited process.",
+     "type": "example",
+     "source_quote": "conversion of diamond to graphite is spontaneous (ΔG < 0), yet your diamond ring doesn't turn into lead",
+     "source_card_id": "wc-chem11-t-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Classic example of kinetically slow spontaneous process"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-053.f3",
+     "text": "Rate: kinetic factors",
+     "peek": "Reaction rate is governed by kinetic factors like temperature and catalysts, not just the ΔG of the reaction.",
+     "level": 30,
+     "level_reason": "Explains the physical drivers of speed vs spontaneity.",
+     "type": "cause",
+     "source_quote": "rate is governed by kinetic factors like temperature and catalysts, not just the ΔG",
+     "source_card_id": "wc-chem11-t-v3-053",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Rates depend on activation energy/kinetics"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-053"
+   ],
+   "source_quotes": [
+    "Thermodynamics predicts the feasibility of a process but is silent on the time required",
+    "conversion of diamond to graphite is spontaneous (ΔG < 0), yet your diamond ring doesn't turn into lead",
+    "rate is governed by kinetic factors like temperature and catalysts, not just the ΔG"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Distinguishes if a reaction can happen from how fast it actually proceeds."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-054",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔH spontaneity",
+    "level": 25,
+    "why": "Examines if enthalpy decrease alone is sufficient to predict reaction direction."
+   },
+   "level": 25,
+   "level_reason": "Corrects the common misconception that only exothermic reactions are spontaneous.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-054.f1",
+     "text": "ΔH < 0: often sponta­neous",
+     "peek": "Exothermic reactions (ΔH < 0) are often spontaneous due to the tendency to reach a state of minimum energy.",
+     "level": 15,
+     "level_reason": "Basic early theory of spontaneity related to energy decrease.",
+     "type": "consequence",
+     "source_quote": "implies exothermic reactions (ΔH < 0) are spontaneous",
+     "source_card_id": "wc-chem11-t-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Enthalpy decrease is a strong driving force"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-054.f2",
+     "text": "ΔH < 0: not sufficient",
+     "peek": "While a decrease in enthalpy is common, it is not a universal or sufficient criterion for spontaneity on its own.",
+     "level": 40,
+     "level_reason": "Clarifies that spontaneity requires more than just enthalpy considerations.",
+     "type": "condition",
+     "source_quote": "decrease in enthalpy is a common contributing factor, it is not a universal or sufficient criterion",
+     "source_card_id": "wc-chem11-t-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Entropy can drive endothermic spontaneous reactions"
+     }
+    }
+   ],
+   "lookalike_key": "spontaneity_criteria",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-054"
+   ],
+   "source_quotes": [
+    "implies exothermic reactions (ΔH < 0) are spontaneous",
+    "decrease in enthalpy is a common contributing factor, it is not a universal or sufficient criterion"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Examines if enthalpy decrease alone is sufficient to predict reaction direction."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-069",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Third Law of Thermo",
+    "level": 40,
+    "why": "Provides an absolute reference point for entropy at absolute zero."
+   },
+   "level": 40,
+   "level_reason": "Fundamental thermodynamic law establishing entropy scales.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-069.f1",
+     "text": "Glass: S > 0 at 0 K",
+     "peek": "Supercooled liquids like glass retain residual entropy even at 0 K due to structural defects.",
+     "level": 75,
+     "level_reason": "Important exception involving non-crystalline/disordered solids.",
+     "type": "condition",
+     "source_quote": "supercooled liquids (like glass) retain 'residual entropy' even at 0 K",
+     "source_card_id": "wc-chem11-t-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a key exception to the third law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-069.f2",
+     "text": "Allows absolute S values",
+     "peek": "The Third Law provides a fixed reference point, allowing calculation of absolute entropy at any temperature.",
+     "level": 50,
+     "level_reason": "Highlights the utility of the law compared to ΔH or ΔU.",
+     "type": "consequence",
+     "source_quote": "provides a fixed reference point (S=0), allowing us to calculate the absolute entropy",
+     "source_card_id": "wc-chem11-t-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the fundamental utility of the third law"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-069"
+   ],
+   "source_quotes": [
+    "supercooled liquids (like glass) retain 'residual entropy' even at 0 K",
+    "provides a fixed reference point (S=0), allowing us to calculate the absolute entropy"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Provides an absolute reference point for entropy at absolute zero."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-076",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "ΔrG° calculation",
+    "level": 30,
+    "why": "Standard method to find reaction free energy using formation values."
+   },
+   "level": 30,
+   "level_reason": "Standard computational procedure in 11th Chemistry thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-076.f1",
+     "text": "ΣΔfG°(prod) − ΣΔfG°(react)",
+     "peek": "Standard Gibbs energy of reaction is calculated as the sum of formation energies of products minus reactants.",
+     "level": 25,
+     "level_reason": "Basic application of Hess's Law logic to Gibbs energy.",
+     "type": "other",
+     "source_quote": "subtracting the sum of the standard Gibbs energies of formation (ΔfG°) of all reactants from that of the products",
+     "source_card_id": "wc-chem11-t-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Standard formula for standard Gibbs energy calculation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-076.f2",
+     "text": "ΔfG° = 0 for stable elements",
+     "peek": "The ΔfG° of any element in its most stable physical state at 1 bar is zero by convention.",
+     "level": 35,
+     "level_reason": "Important standard state convention for calculation.",
+     "type": "condition",
+     "source_quote": "ΔfG° of any element in its most stable physical state at 1 bar and specified temperature is zero",
+     "source_card_id": "wc-chem11-t-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Key convention required for calculations"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-105",
+      "correction": "Standard entropy (S°) is absolute and non-zero for elements, unlike ΔfG° or ΔfH°."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-076.f3",
+     "text": "Measures useful work",
+     "peek": "Standard Gibbs energy provides a measure of the maximum 'useful' work obtainable from a reaction.",
+     "level": 45,
+     "level_reason": "Defines the physical utility of the Gibbs energy function.",
+     "type": "other",
+     "source_quote": "provides a measure of the 'useful' work obtainable",
+     "source_card_id": "wc-chem11-t-v3-076",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches physical significance of standard Gibbs energy"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-076"
+   ],
+   "source_quotes": [
+    "subtracting the sum of the standard Gibbs energies of formation (ΔfG°) of all reactants from that of the products",
+    "ΔfG° of any element in its most stable physical state at 1 bar and specified temperature is zero",
+    "provides a measure of the 'useful' work obtainable"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard method to find reaction free energy using formation values."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-077",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Temper­ature and Yield",
+    "level": 60,
+    "why": "Optimizes industrial production by balancing thermodynamics and reaction speed."
+   },
+   "level": 60,
+   "level_reason": "Application of thermodynamics to chemical engineering and industrial optimization.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-077.f1",
+     "text": "ΔH > 0: T ↑ increases K",
+     "peek": "In endothermic reactions, increasing temperature usually increases K, improving the equilibrium yield.",
+     "level": 55,
+     "level_reason": "Relates temperature increase to yield improvement for endothermic reactions.",
+     "type": "condition",
+     "source_quote": "In endothermic reactions, increasing T usually increases K, improving yield",
+     "source_card_id": "wc-chem11-t-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Applies van't Hoff principle to yield"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-077.f2",
+     "text": "ΔH < 0: T ↑ decreases K",
+     "peek": "In exothermic reactions, higher temperatures may decrease K, driving the equilibrium backward.",
+     "level": 55,
+     "level_reason": "Explains why heating can reduce yield for exothermic processes despite faster rates.",
+     "type": "condition",
+     "source_quote": "In exothermic reactions, higher T may decrease K, even if it speeds up the reaction",
+     "source_card_id": "wc-chem11-t-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Applies van't Hoff principle to yield"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-077.f3",
+     "text": "Assumes ΔH, ΔS constant",
+     "peek": "Industrial prediction models often assume ΔH° and ΔS° remain constant over the temperature range.",
+     "level": 70,
+     "level_reason": "Subtle assumption required for using the Gibbs-Helmholtz relation over ranges.",
+     "type": "condition",
+     "source_quote": "This model assumes ΔH° and ΔS° remain constant over the temperature range",
+     "source_card_id": "wc-chem11-t-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the assumption needed to predict yields over T ranges"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-077"
+   ],
+   "source_quotes": [
+    "In endothermic reactions, increasing T usually increases K, improving yield",
+    "In exothermic reactions, higher T may decrease K, even if it speeds up the reaction",
+    "This model assumes ΔH° and ΔS° remain constant over the temperature range"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Optimizes industrial production by balancing thermodynamics and reaction speed."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-080",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "xᵢ = nᵢ / Σn",
+    "level": 20,
+    "why": "Defines relative presence of species, essential for partial pressure."
+   },
+   "level": 20,
+   "level_reason": "Basic mole concept applied to equilibrium mixtures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-080.f1",
+     "text": "Mole fractions sum to 1",
+     "peek": "The sum of mole fractions of all components must equal exactly 1.",
+     "level": 15,
+     "level_reason": "Fundamental property of mole fractions.",
+     "type": "condition",
+     "source_quote": "These fractions must sum to exactly 1",
+     "source_card_id": "wc-chem11-t-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core property of mole fractions"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-080.f2",
+     "text": "Unit: Dimen­sionless",
+     "peek": "Mole fractions are dimensionless quantities.",
+     "level": 10,
+     "level_reason": "Basic definition of the ratio.",
+     "type": "unit",
+     "source_quote": "Mole fractions are dimensionless",
+     "source_card_id": "wc-chem11-t-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches unit property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-080.f3",
+     "text": "N₂O₄ ⇌ 2NO₂: x(NO₂) = 2α/(1+α)",
+     "peek": "In A ⇌ 2B dissociation, the mole fraction of B is 2α / (1 + α).",
+     "level": 55,
+     "level_reason": "Application to dissociation equilibrium systems.",
+     "type": "example",
+     "source_quote": "In A ⇌ 2B dissociation, xB = 2α / (1 + α)",
+     "source_card_id": "wc-chem11-t-v3-080",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a useful algebraic shortcut for A -> 2B dissociation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-080"
+   ],
+   "source_quotes": [
+    "These fractions must sum to exactly 1",
+    "Mole fractions are dimensionless",
+    "In A ⇌ 2B dissociation, xB = 2α / (1 + α)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines relative presence of species, essential for partial pressure."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-082",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "3/2 O₂ → O₃",
+    "level": 40,
+    "why": "Ozone formation thermodynamics at standard conditions."
+   },
+   "level": 40,
+   "level_reason": "Combines specific reaction data with thermodynamic principles.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-082.f1",
+     "text": "Non-sponta­neous at 298 K",
+     "peek": "A positive ΔᵣG° implies the reaction is non-spontaneous.",
+     "level": 25,
+     "level_reason": "Significance of positive Gibbs energy.",
+     "type": "consequence",
+     "source_quote": "positive ΔᵣG⁰ implies that the reaction is non-spontaneous",
+     "source_card_id": "wc-chem11-t-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches standard thermodynamic reality of ozone"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-082.f2",
+     "text": "Needs UV or discharge",
+     "peek": "Energy must be supplied via ultraviolet radiation or electrical discharge.",
+     "level": 35,
+     "level_reason": "External energy requirement for endergonic reactions.",
+     "type": "cause",
+     "source_quote": "energy must be supplied to the system, often via ultraviolet radiation or electrical discharge",
+     "source_card_id": "wc-chem11-t-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how the non-spontaneous reaction is driven"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-082"
+   ],
+   "source_quotes": [
+    "positive ΔᵣG⁰ implies that the reaction is non-spontaneous",
+    "energy must be supplied to the system, often via ultraviolet radiation or electrical discharge"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ozone formation thermodynamics at standard conditions."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-083",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "K = e^(−ΔrG°/(RT))",
+    "level": 40,
+    "why": "Relates the magnitude of K to standard free energy changes."
+   },
+   "level": 40,
+   "level_reason": "Advanced link between energy and the quantitative extent of reaction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-083.f1",
+     "text": "K << 1: Reactants favored",
+     "peek": "Extremely small K (K << 1) indicates equilibrium consists almost entirely of reactants.",
+     "level": 30,
+     "level_reason": "Interpretation of equilibrium constant magnitude.",
+     "type": "consequence",
+     "source_quote": "extremely small value (K << 1) indicates that the equilibrium mixture consists almost entirely of reactants",
+     "source_card_id": "wc-chem11-t-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches meaning of a small K value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-083.f2",
+     "text": "K is never zero",
+     "peek": "Even for non-spontaneous reactions, K is never zero, just extremely small.",
+     "level": 45,
+     "level_reason": "Conceptual trap regarding non-spontaneous limits.",
+     "type": "other",
+     "source_quote": "K is never zero; it is just extremely small",
+     "source_card_id": "wc-chem11-t-v3-083",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies common misconception about non-spontaneous reactions"
+     }
+    }
+   ],
+   "lookalike_key": "gibbs-equilibrium",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-083"
+   ],
+   "source_quotes": [
+    "extremely small value (K << 1) indicates that the equilibrium mixture consists almost entirely of reactants",
+    "K is never zero; it is just extremely small"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the magnitude of K to standard free energy changes."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-085",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "2 Cl(g) → Cl₂(g)",
+    "level": 45,
+    "why": "Enthalpy and entropy changes during bond formation."
+   },
+   "level": 45,
+   "level_reason": "Specific application of ΔG = ΔH - TΔS to chemical bonding.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-085.f1",
+     "text": "ΔS < 0: Less disorder",
+     "peek": "Two particles forming one diatomic unit reduces randomness, so ΔS is negative.",
+     "level": 30,
+     "level_reason": "Entropy change in gas mole reduction.",
+     "type": "consequence",
+     "source_quote": "This decrease in randomness means the entropy change ΔS is also negative",
+     "source_card_id": "wc-chem11-t-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains entropy sign for bond formation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-085.f2",
+     "text": "Needs low T for spontaneity",
+     "peek": "Reaction is spontaneous at lower temperatures where |ΔH| dominates over |TΔS|.",
+     "level": 60,
+     "level_reason": "Temperature dependence of spontaneity for exothermic/ordering reactions.",
+     "type": "condition",
+     "source_quote": "reaction remains spontaneous at lower temperatures where the |ΔH| term dominates over |TΔS|",
+     "source_card_id": "wc-chem11-t-v3-085",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Applies Gibbs equation to predict condition for spontaneity"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-085"
+   ],
+   "source_quotes": [
+    "This decrease in randomness means the entropy change ΔS is also negative",
+    "reaction remains spontaneous at lower temperatures where the |ΔH| term dominates over |TΔS|"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enthalpy and entropy changes during bond formation."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-087",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Heat Flow",
+    "level": 30,
+    "why": "Directional constraints imposed by the Second Law of Thermodynamics."
+   },
+   "level": 30,
+   "level_reason": "Essential Second Law principle regarding heat and work.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-087.f1",
+     "text": "Hot → Cold is sponta­neous",
+     "peek": "Energy transfer as heat is restricted; it never moves from colder to warmer bodies spontaneously.",
+     "level": 20,
+     "level_reason": "Fundamental observation of thermal spontaneity.",
+     "type": "consequence",
+     "source_quote": "Heat will never move from a colder body to a warmer body spontaneously",
+     "source_card_id": "wc-chem11-t-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches fundamental directionality of heat"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-087.f2",
+     "text": "Total entropy must increase",
+     "peek": "Natural flow follows the path that increases the total entropy of the universe.",
+     "level": 45,
+     "level_reason": "Entropy-based justification for heat flow direction.",
+     "type": "consequence",
+     "source_quote": "natural flow of heat is the path that increases the total entropy of the universe",
+     "source_card_id": "wc-chem11-t-v3-087",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Links heat flow direction to the Second Law"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-087"
+   ],
+   "source_quotes": [
+    "Heat will never move from a colder body to a warmer body spontaneously",
+    "natural flow of heat is the path that increases the total entropy of the universe"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Directional constraints imposed by the Second Law of Thermodynamics."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-093",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Entropy in gas formation",
+    "level": 20,
+    "why": "Gases have much higher disorder than solids, driving many chemical reactions forward."
+   },
+   "level": 20,
+   "level_reason": "Basic introduction to entropy changes and state transitions in Class 11.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-093.f1",
+     "text": "Δng > 0: ΔS > 0",
+     "peek": "If moles of gas increase (Δng > 0), the entropy of the system generally increases (ΔS > 0)",
+     "level": 25,
+     "level_reason": "Basic predictive rule for entropy changes based on stoichiometry.",
+     "type": "condition",
+     "source_quote": "Count the moles of gas. If Δng > 0, the entropy of the system generally increases (ΔS > 0).",
+     "source_card_id": "wc-chem11-t-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a simple rule of thumb for entropy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-093.f2",
+     "text": "Solid to gas: ΔS > 0",
+     "peek": "Transition from a structured solid phase to gaseous phases results in a massive increase in entropy",
+     "level": 15,
+     "level_reason": "Fundamental phase change concept in thermodynamics.",
+     "type": "consequence",
+     "source_quote": "transition from a structured solid phase to multiple gaseous phases results in a massive increase",
+     "source_card_id": "wc-chem11-t-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains phase change entropy direction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-093.f3",
+     "text": "2NaHCO₃(s) → ΔS > 0",
+     "peek": "For the decomposition of 2 moles of NaHCO₃, ΔS is positive because the products contain 2 moles of gas (CO₂ + H₂O)",
+     "level": 35,
+     "level_reason": "Application of entropy rules to a specific chemical decomposition.",
+     "type": "example",
+     "source_quote": "decomposition of 2 moles of NaHCO₃, ΔS is positive because the products contain 2 moles of gas",
+     "source_card_id": "wc-chem11-t-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides concrete example"
+     }
+    }
+   ],
+   "lookalike_key": "entropy-trends",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-093"
+   ],
+   "source_quotes": [
+    "Count the moles of gas. If Δng > 0, the entropy of the system generally increases (ΔS > 0).",
+    "transition from a structured solid phase to multiple gaseous phases results in a massive increase",
+    "decomposition of 2 moles of NaHCO₃, ΔS is positive because the products contain 2 moles of gas"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Gases have much higher disorder than solids, driving many chemical reactions forward."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-095",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔSsurr = −ΔHsys / T",
+    "level": 45,
+    "why": "Quantifies how heat exchange at a specific temperature alters the disorder of the environment."
+   },
+   "level": 45,
+   "level_reason": "Focuses on the relationship between thermal energy and environment disorder.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-095.f1",
+     "text": "Low T: higher |ΔSsurr|",
+     "peek": "The impact of a specific amount of heat is greater at lower temperatures because relative increase in disorder is higher",
+     "level": 55,
+     "level_reason": "Subtle understanding of temperature's inverse role in entropy change.",
+     "type": "consequence",
+     "source_quote": "impact of a specific amount of heat is greater at lower temperatures because the relative increase in disorder is higher",
+     "source_card_id": "wc-chem11-t-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains temperature dependence of surroundings entropy"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-095.f2",
+     "text": "Endo­thermic: ΔSsurr < 0",
+     "peek": "In an endothermic reaction, heat is absorbed from the surroundings, making their entropy change negative",
+     "level": 25,
+     "level_reason": "Basic sign conventions for surroundings entropy.",
+     "type": "condition",
+     "source_quote": "Exothermic reactions make ΔSsurr positive; endothermic ones make it negative.",
+     "source_card_id": "wc-chem11-t-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects enthalpy sign to surroundings entropy sign"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-095.f3",
+     "text": "ΔSsurr needs ΔH, not ΔSsys",
+     "peek": "Surroundings entropy change depends on the system's enthalpy change, not its own entropy change",
+     "level": 50,
+     "level_reason": "Crucial distinction to avoid common calculation errors.",
+     "type": "cause",
+     "source_quote": "ΔSsurr depends on ΔH, not ΔSsys.",
+     "source_card_id": "wc-chem11-t-v3-095",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies a common confusion in calculating surroundings entropy"
+     }
+    }
+   ],
+   "lookalike_key": "spontaneity-criteria",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-095"
+   ],
+   "source_quotes": [
+    "impact of a specific amount of heat is greater at lower temperatures because the relative increase in disorder is higher",
+    "Exothermic reactions make ΔSsurr positive; endothermic ones make it negative.",
+    "ΔSsurr depends on ΔH, not ΔSsys."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies how heat exchange at a specific temperature alters the disorder of the environment."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-096",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "q = n Cm ΔT",
+    "level": 20,
+    "why": "Relates heat absorbed or released to temperature change using molar heat capacity."
+   },
+   "level": 20,
+   "level_reason": "Foundational calorimetry formula used in basic thermochemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-096.f1",
+     "text": "Cm unit: J mol⁻¹ K⁻¹",
+     "peek": "Molar heat capacity (Cm) is the heat needed to raise one mole of a substance by one Kelvin",
+     "level": 15,
+     "level_reason": "Standard units for molar heat capacity.",
+     "type": "unit",
+     "source_quote": "24 J mol⁻± K⁻± is close to the Dulong-Petit value of 3R",
+     "source_card_id": "wc-chem11-t-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Accurately states the unit."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-096.f2",
+     "text": "ΔT in °C equals ΔT in K",
+     "peek": "For temperature changes (ΔT), the magnitude in Celsius is identical to the magnitude in Kelvin",
+     "level": 10,
+     "level_reason": "Basic numerical fact for unit conversions.",
+     "type": "other",
+     "source_quote": "for ΔT, ΔT(°C) = ΔT(K).",
+     "source_card_id": "wc-chem11-t-v3-096",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Temperature difference is identical in Celsius and Kelvin."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-096"
+   ],
+   "source_quotes": [
+    "24 J mol⁻± K⁻± is close to the Dulong-Petit value of 3R",
+    "for ΔT, ΔT(°C) = ΔT(K)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates heat absorbed or released to temperature change using molar heat capacity."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-098",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ΔfH°[H₂O(l)] = −286 kJ",
+    "level": 35,
+    "why": "Standard reference value for water formation used in Hess's Law calculations."
+   },
+   "level": 35,
+   "level_reason": "Essential reference values for enthalpy calculations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-098.f1",
+     "text": "H₂ + ½O₂ → H₂O(l)",
+     "peek": "Reaction forming one mole of liquid water from gaseous elements releases 286 kJ",
+     "level": 25,
+     "level_reason": "Standard definition of formation enthalpy.",
+     "type": "example",
+     "source_quote": "reaction H₂(g) + ½O₂(g) → H₂O(l) has ΔfH° = -286 kJ/mol.",
+     "source_card_id": "wc-chem11-t-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Correctly provides the standard formation reaction."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-098.f2",
+     "text": "Gas vs Liquid: ΔH differs",
+     "peek": "Using the value for H₂O(l) when the reaction produces H₂O(g) is a trap; the state changes ΔH by ΔvapH",
+     "level": 55,
+     "level_reason": "Importance of state symbols in thermochemistry.",
+     "type": "condition",
+     "source_quote": "physical state (l vs g) changes the ΔH by ΔvapH.",
+     "source_card_id": "wc-chem11-t-v3-098",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Physical state significantly affects enthalpy value."
+     }
+    }
+   ],
+   "lookalike_key": "enthalpy-types",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-098"
+   ],
+   "source_quotes": [
+    "reaction H₂(g) + ½O₂(g) → H₂O(l) has ΔfH° = -286 kJ/mol.",
+    "physical state (l vs g) changes the ΔH by ΔvapH."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard reference value for water formation used in Hess's Law calculations."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-099",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Spontaneity vs Enthalpy",
+    "level": 40,
+    "why": "Enthalpy reduction (exothermic) is a driver but not the sole criterion for spontaneity."
+   },
+   "level": 40,
+   "level_reason": "Explores the nuanced drivers of spontaneous change.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-099.f1",
+     "text": "ΔH < 0: Incomplete check",
+     "peek": "Assuming all spontaneous reactions must be exothermic is a trap; endothermic ones can be spontaneous too",
+     "level": 50,
+     "level_reason": "Corrects a common misconception about spontaneity.",
+     "type": "condition",
+     "source_quote": "Assuming all spontaneous reactions must be exothermic. Endothermic reactions like the melting of ice are spontaneous",
+     "source_card_id": "wc-chem11-t-v3-099",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Enthalpy alone cannot determine spontaneity."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-099.f2",
+     "text": "Falls: lower potential energy",
+     "peek": "Systems trend towards lower potential energy, such as a stone falling to reach a more stable state",
+     "level": 20,
+     "level_reason": "Mechanical analogy for chemical enthalpy.",
+     "type": "cause",
+     "source_quote": "systems tend towards a state of lower potential energy. Water flows downhill and stones fall",
+     "source_card_id": "wc-chem11-t-v3-099",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates the mechanical analogy for enthalpy reduction."
+     }
+    }
+   ],
+   "lookalike_key": "spontaneity-criteria",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-099"
+   ],
+   "source_quotes": [
+    "Assuming all spontaneous reactions must be exothermic. Endothermic reactions like the melting of ice are spontaneous",
+    "systems tend towards a state of lower potential energy. Water flows downhill and stones fall"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enthalpy reduction (exothermic) is a driver but not the sole criterion for spontaneity."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-104",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Third Law of Thermo­dynamics",
+    "level": 50,
+    "why": "Defines absolute zero entropy for pure crystals, enabling absolute entropy calculations."
+   },
+   "level": 50,
+   "level_reason": "Fundamental law with specific conditions and subtle exceptions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-104.f1",
+     "text": "S = 0 for pure crystals at 0 K",
+     "peek": "The entropy of a pure, perfectly crystalline substance approaches zero as the temperature approaches 0 K",
+     "level": 30,
+     "level_reason": "Core statement of the Third Law.",
+     "type": "condition",
+     "source_quote": "entropy of a pure, perfectly crystalline substance approaches zero as the temperature approaches 0 K.",
+     "source_card_id": "wc-chem11-t-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the core of the Third Law."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-104.f2",
+     "text": "Glasses have residual entropy",
+     "peek": "Supercooled liquids or glasses have residual entropy at 0 K because their disorder is 'frozen' in place",
+     "level": 80,
+     "level_reason": "Advanced concept of residual entropy in non-crystalline solids.",
+     "type": "example",
+     "source_quote": "supercooled liquids or glasses have 'residual entropy' because their disordered liquid-like structure is 'frozen'",
+     "source_card_id": "wc-chem11-t-v3-104",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Residual entropy exists in non-crystalline states."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-104"
+   ],
+   "source_quotes": [
+    "entropy of a pure, perfectly crystalline substance approaches zero as the temperature approaches 0 K.",
+    "supercooled liquids or glasses have 'residual entropy' because their disordered liquid-like structure is 'frozen'"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines absolute zero entropy for pure crystals, enabling absolute entropy calculations."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-105",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Absolute Entropy",
+    "level": 60,
+    "why": "Unlike Enthalpy, Entropy has an absolute scale starting from zero at 0 K."
+   },
+   "level": 60,
+   "level_reason": "Advanced thermochemical calculation method.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-105.f1",
+     "text": "Area under Cp/T vs T curve",
+     "peek": "Absolute entropy S is the area under the curve of (Cp/T) plotted against T from 0 K",
+     "level": 55,
+     "level_reason": "Graphical interpretation of entropy integration.",
+     "type": "other",
+     "source_quote": "Absolute entropy S is the area under the curve of (Cp/T) vs T from 0 K",
+     "source_card_id": "wc-chem11-t-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the mathematical derivation of absolute entropy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-105.f2",
+     "text": "S is absolute; H is not",
+     "peek": "Only S can be an absolute value; H and U are always measured as differences from a baseline",
+     "level": 45,
+     "level_reason": "Critical conceptual distinction between thermodynamic properties.",
+     "type": "condition",
+     "source_quote": "Only S can be absolute; H and U are always measured as differences (ΔH, ΔU).",
+     "source_card_id": "wc-chem11-t-v3-105",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important distinction between entropy and enthalpy."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-042",
+      "correction": "Enthalpy has no absolute zero; only entropy has a defined zero point at 0 K."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-105"
+   ],
+   "source_quotes": [
+    "Absolute entropy S is the area under the curve of (Cp/T) vs T from 0 K",
+    "Only S can be absolute; H and U are always measured as differences (ΔH, ΔU)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Unlike Enthalpy, Entropy has an absolute scale starting from zero at 0 K."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-107",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔrS° Calculation",
+    "level": 20,
+    "why": "Calculates reaction disorder change using absolute entropies from the Third Law of Thermodynamics."
+   },
+   "level": 20,
+   "level_reason": "Core standard entropy calculations taught early in Thermochemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-107.f1",
+     "text": "S° of elements > 0",
+     "peek": "Unlike ΔfH°, absolute entropies (S°) for elements in their standard states are positive non-zero values.",
+     "level": 30,
+     "level_reason": "Basic differentiation between S° and ΔfH° definitions.",
+     "type": "value",
+     "source_quote": "absolute entropies (S°) for elements in their standard states are positive non-zero values",
+     "source_card_id": "wc-chem11-t-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important distinction from standard enthalpies of formation."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-107.f2",
+     "text": "ΔrS°: Hess Law type",
+     "peek": "ΔrS° = ΣS°(products) − ΣS°(reactants), each multiplied by their stoichiometric coefficients.",
+     "level": 25,
+     "level_reason": "Standard summation method for thermodynamic changes.",
+     "type": "other",
+     "source_quote": "subtracting the total entropy of the reactants from the total entropy of the products",
+     "source_card_id": "wc-chem11-t-v3-107",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Calculated via products minus reactants."
+     }
+    }
+   ],
+   "lookalike_key": "hess-summation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-107"
+   ],
+   "source_quotes": [
+    "absolute entropies (S°) for elements in their standard states are positive non-zero values",
+    "subtracting the total entropy of the reactants from the total entropy of the products"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates reaction disorder change using absolute entropies from the Third Law of Thermodynamics."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-108",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔG = ΔH − TΔS",
+    "level": 40,
+    "why": "The Gibbs equation determines reaction spontaneity at constant temperature and pressure."
+   },
+   "level": 40,
+   "level_reason": "The central quantitative tool for chemical spontaneity.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-108.f1",
+     "text": "−ΔH & +ΔS: Sponta­neous",
+     "peek": "If ΔH is negative and ΔS is positive, the reaction is spontaneous at all temperatures.",
+     "level": 35,
+     "level_reason": "Identifying the enthalpy/entropy driven favorable case.",
+     "type": "consequence",
+     "source_quote": "ΔH is negative (exothermic) and ΔS is positive (increasing disorder), ΔG is always negative",
+     "source_card_id": "wc-chem11-t-v3-108",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Unconditional spontaneity condition."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-108.f2",
+     "text": "+ΔH & +ΔS: High T only",
+     "peek": "If both ΔH and ΔS are positive, the reaction is spontaneous only at high temperatures.",
+     "level": 45,
+     "level_reason": "Analyzing temperature-dependent spontaneity cases.",
+     "type": "condition",
+     "source_quote": "both are positive, it is spontaneous only at high temperatures (where |TΔS| > |ΔH|)",
+     "source_card_id": "wc-chem11-t-v3-108",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Condition for entropy-driven spontaneity."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-108"
+   ],
+   "source_quotes": [
+    "ΔH is negative (exothermic) and ΔS is positive (increasing disorder), ΔG is always negative",
+    "both are positive, it is spontaneous only at high temperatures (where |TΔS| > |ΔH|)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The Gibbs equation determines reaction spontaneity at constant temperature and pressure."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-109",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Teq = ΔH / ΔS",
+    "level": 45,
+    "why": "Defines the equilibrium temperature where ΔG = 0 and spontaneity flips."
+   },
+   "level": 45,
+   "level_reason": "Explains the relative nature of temperature in thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-109.f1",
+     "text": "High T means T > ΔH/ΔS",
+     "peek": "High temperature refers to any temperature above the equilibrium temperature T = ΔH/ΔS.",
+     "level": 40,
+     "level_reason": "Defining 'high temperature' relative to enthalpy and entropy.",
+     "type": "value",
+     "source_quote": "refers to any temperature above the equilibrium temperature T = ΔH/ΔS",
+     "source_card_id": "wc-chem11-t-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies relative nature of 'high temperature'."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-109.f2",
+     "text": "Ice melting: Teq ≈ 273 K",
+     "peek": "For ice melting, T_eq = 6010 / 22.0 ≈ 273 K, matching the 0°C melting point.",
+     "level": 45,
+     "level_reason": "Applying the transition temperature to a real physical process.",
+     "type": "example",
+     "source_quote": "Teq = 6010 / 22 ≈ 273 K, matching the melting point of ice at 0°C",
+     "source_card_id": "wc-chem11-t-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Concrete example illustrating the formula."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-109"
+   ],
+   "source_quotes": [
+    "refers to any temperature above the equilibrium temperature T = ΔH/ΔS",
+    "Teq = 6010 / 22 ≈ 273 K, matching the melting point of ice at 0°C"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the equilibrium temperature where ΔG = 0 and spontaneity flips."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-113",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Butane combustion",
+    "level": 35,
+    "why": "Stoichiometry of complete butane oxidation used for heat calculations."
+   },
+   "level": 35,
+   "level_reason": "Applying stoichiometry to thermochemical equations.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-113.f1",
+     "text": "Needs 13/2 O₂(g)",
+     "peek": "For 1 mole of fuel, butane reacts with 6.5 moles (13/2) of oxygen gas.",
+     "level": 35,
+     "level_reason": "Stoichiometric coefficient for standard combustion enthalpy.",
+     "type": "other",
+     "source_quote": "fractional coefficient for oxygen (13/2) is used because the definition of ΔcH° is strictly per mole of the fuel",
+     "source_card_id": "wc-chem11-t-v3-113",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the use of a fractional coefficient."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-113.f2",
+     "text": "Yields 4CO₂ and 5H₂O",
+     "peek": "C₄H₁₀(g) reacts to yield 4 moles of CO₂(g) and 5 moles of H₂O(l).",
+     "level": 25,
+     "level_reason": "Balancing products for a C4 hydrocarbon.",
+     "type": "product",
+     "source_quote": "C₄H₁₀(g) reacts with 6.5 moles of O₂(g) to yield 4 moles of CO₂(g) and 5 moles of H₂O(l)",
+     "source_card_id": "wc-chem11-t-v3-113",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies standard products for this fuel."
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-113"
+   ],
+   "source_quotes": [
+    "fractional coefficient for oxygen (13/2) is used because the definition of ΔcH° is strictly per mole of the fuel",
+    "C₄H₁₀(g) reacts with 6.5 moles of O₂(g) to yield 4 moles of CO₂(g) and 5 moles of H₂O(l)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Stoichiometry of complete butane oxidation used for heat calculations."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-115",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ΔcH° (Benzene)",
+    "level": 45,
+    "why": "Standard combustion enthalpy of benzene used to find formation enthalpy."
+   },
+   "level": 45,
+   "level_reason": "Requires application of Hess's Law to relate ΔcH° and ΔfH°.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-115.f1",
+     "text": "Standard state: liquid",
+     "peek": "The standard state of benzene at 298 K is liquid (l).",
+     "level": 25,
+     "level_reason": "Correct phase identification for standard state.",
+     "type": "condition",
+     "source_quote": "standard state of benzene at 298 K is liquid (l)",
+     "source_card_id": "wc-chem11-t-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies standard state crucial for calculations."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-115.f2",
+     "text": "Uses 7.5 moles O₂(g)",
+     "peek": "One mole of C₆H₆(l) reacts with 7.5 moles of O₂(g) for complete combustion.",
+     "level": 40,
+     "level_reason": "Specific stoichiometry for benzene combustion.",
+     "type": "other",
+     "source_quote": "When one mole of C₆H₆(l) reacts with 7.5 moles of O₂(g)",
+     "source_card_id": "wc-chem11-t-v3-115",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides stoichiometric oxygen requirement."
+     }
+    }
+   ],
+   "lookalike_key": "enthalpy-values",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-115"
+   ],
+   "source_quotes": [
+    "standard state of benzene at 298 K is liquid (l)",
+    "When one mole of C₆H₆(l) reacts with 7.5 moles of O₂(g)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard combustion enthalpy of benzene used to find formation enthalpy."
+  },
+  {
+   "set_id": "mf-wc-chem11-t-v3-116",
+   "chapter_id": "jee-chem-11-thermodynamics",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ΔaH°: Atomization",
+    "level": 40,
+    "why": "Enthalpy required to break all bonds in a mole of substance into gaseous atoms."
+   },
+   "level": 40,
+   "level_reason": "A bridge between macroscopic enthalpy and microscopic bond strengths.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem11-t-v3-116.f1",
+     "text": "Always endothermic (+)",
+     "peek": "Values for enthalpy of atomization are always positive (endothermic).",
+     "level": 15,
+     "level_reason": "Fundamental energy requirement for breaking bonds.",
+     "type": "condition",
+     "source_quote": "Values are always positive (endothermic)",
+     "source_card_id": "wc-chem11-t-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Breaking bonds always requires energy."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-116.f2",
+     "text": "Product: gaseous atoms",
+     "peek": "Substance must be dissociated into its constituent atoms in the gas phase.",
+     "level": 30,
+     "level_reason": "Specific definition of the final state in atomization.",
+     "type": "product",
+     "source_quote": "dissociate one mole of a substance into its constituent atoms in the gas phase",
+     "source_card_id": "wc-chem11-t-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies exact phase requirement of products."
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem11-t-v3-116.f3",
+     "text": "Metals: = sublimation",
+     "peek": "For metals, atomization is synonymous with the enthalpy of sublimation.",
+     "level": 45,
+     "level_reason": "Connecting lattice energy/sublimation with atomization.",
+     "type": "other",
+     "source_quote": "For metals, the enthalpy of atomization is synonymous with the enthalpy of sublimation",
+     "source_card_id": "wc-chem11-t-v3-116",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Connects atomization to sublimation for metals."
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem11-t-v3-042",
+      "correction": "Atomization of metals is sublimation; lattice enthalpy involves ions in a crystal."
+     }
+    }
+   ],
+   "lookalike_key": "bond-enthalpy",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem11-t-v3-116"
+   ],
+   "source_quotes": [
+    "Values are always positive (endothermic)",
+    "dissociate one mole of a substance into its constituent atoms in the gas phase",
+    "For metals, the enthalpy of atomization is synonymous with the enthalpy of sublimation"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Enthalpy required to break all bonds in a mole of substance into gaseous atoms."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem11-t-v3-106",
+   "title": "Calculation of Absolute Entropy Increments",
+   "reason": "worked_example"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem11-t-v3-001",
+  "wc-chem11-t-v3-002",
+  "wc-chem11-t-v3-009",
+  "wc-chem11-t-v3-012",
+  "wc-chem11-t-v3-015",
+  "wc-chem11-t-v3-017",
+  "wc-chem11-t-v3-020",
+  "wc-chem11-t-v3-021",
+  "wc-chem11-t-v3-025",
+  "wc-chem11-t-v3-032",
+  "wc-chem11-t-v3-033",
+  "wc-chem11-t-v3-034",
+  "wc-chem11-t-v3-037",
+  "wc-chem11-t-v3-039",
+  "wc-chem11-t-v3-040",
+  "wc-chem11-t-v3-041",
+  "wc-chem11-t-v3-042",
+  "wc-chem11-t-v3-043",
+  "wc-chem11-t-v3-045",
+  "wc-chem11-t-v3-046",
+  "wc-chem11-t-v3-047",
+  "wc-chem11-t-v3-049",
+  "wc-chem11-t-v3-051",
+  "wc-chem11-t-v3-052",
+  "wc-chem11-t-v3-053",
+  "wc-chem11-t-v3-054",
+  "wc-chem11-t-v3-055",
+  "wc-chem11-t-v3-065",
+  "wc-chem11-t-v3-066",
+  "wc-chem11-t-v3-067",
+  "wc-chem11-t-v3-069",
+  "wc-chem11-t-v3-071",
+  "wc-chem11-t-v3-072",
+  "wc-chem11-t-v3-076",
+  "wc-chem11-t-v3-077",
+  "wc-chem11-t-v3-078",
+  "wc-chem11-t-v3-079",
+  "wc-chem11-t-v3-080",
+  "wc-chem11-t-v3-081",
+  "wc-chem11-t-v3-082",
+  "wc-chem11-t-v3-083",
+  "wc-chem11-t-v3-084",
+  "wc-chem11-t-v3-085",
+  "wc-chem11-t-v3-086",
+  "wc-chem11-t-v3-087",
+  "wc-chem11-t-v3-088",
+  "wc-chem11-t-v3-090",
+  "wc-chem11-t-v3-092",
+  "wc-chem11-t-v3-093",
+  "wc-chem11-t-v3-094",
+  "wc-chem11-t-v3-095",
+  "wc-chem11-t-v3-096",
+  "wc-chem11-t-v3-097",
+  "wc-chem11-t-v3-098",
+  "wc-chem11-t-v3-099",
+  "wc-chem11-t-v3-100",
+  "wc-chem11-t-v3-101",
+  "wc-chem11-t-v3-102",
+  "wc-chem11-t-v3-103",
+  "wc-chem11-t-v3-104",
+  "wc-chem11-t-v3-105",
+  "wc-chem11-t-v3-107",
+  "wc-chem11-t-v3-108",
+  "wc-chem11-t-v3-109",
+  "wc-chem11-t-v3-110",
+  "wc-chem11-t-v3-111",
+  "wc-chem11-t-v3-112",
+  "wc-chem11-t-v3-113",
+  "wc-chem11-t-v3-114",
+  "wc-chem11-t-v3-115",
+  "wc-chem11-t-v3-116"
+ ],
+ "import": {
+  "batch_id": "b-1ad240d253a5",
+  "at": "2026-12-21T23:13:41.130504+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 33,
+  "imported": 32,
+  "rejected": [
+   {
+    "set_id": "mf-wc-chem11-t-v3-108",
+    "chapter_id": "jee-chem-11-thermodynamics",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem11-t-v3-062"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-11-thermodynamics",
+    "set_count": 68,
+    "content_ceiling": 75,
+    "content_hash": "sha256:4c3fe1142a3fd12f77726fdde7b5ced73583c1845146cfa1e15459bf8b86237b"
+   }
+  ],
+  "status": "ok"
+ }
+}

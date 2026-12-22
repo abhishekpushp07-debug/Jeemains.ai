@@ -331,7 +331,7 @@ def glue_regate(db=None, dry: bool = False) -> dict:
         mis0 += not tilefit.circle_fits(x["anchor"]["text"])
         for i, t in enumerate([x["anchor"]] + x["fact_pool"]):
             o = t["text"]
-            n = lint.subject_fix(o, "Chemistry") if x["subject"] == "Chemistry" else lint.unglue(o)
+            n = lint.subject_fix(o, x["subject"]) if x["subject"] in ("Chemistry", "Mathematics") else lint.unglue(o)
             n = tilefit.soft_hyphenate(n) if n != o else n
             if n == o:
                 continue
@@ -378,6 +378,29 @@ def minus_species_regate(db=None, dry: bool = False) -> dict:
     return rep
 
 
+def unsplit_names_regate(db=None, dry: bool = False) -> dict:
+    """root 21 Dec (chem12b sheet, $0): a capitalised English word or name split as a symbol + subscript in prose is restored
+    (P(russian) blue -> Prussian blue, J(ones) reagent -> Jones reagent); one beside an operator (V(end) − V(eq)) stays."""
+    db = db if db is not None else sync_db()
+    EN = lint._en()[0]
+    changed, by_owner = [], {}
+    for x in db[SETS].find({"status": "published"}, {"_id": 0}):
+        hit = False
+        for t in [x["anchor"]] + x["fact_pool"]:
+            o = t["text"]
+            n = re.sub(r"(?<![A-Za-z0-9])([A-Z])\(([a-z]{2,})\)", lambda m: m.group(1) + m.group(2) if (m.group(1) + m.group(2)).lower() in EN and not lint._beside_op(o, m.start(), m.end()) else m.group(0), o)
+            if n != o:
+                changed.append({"set_id": x["set_id"], "from": o, "to": n})
+                t["text"], hit = n, True
+        if hit:
+            by_owner.setdefault(x["set_id"].split("-", 1)[0], []).append(x)
+    rep = {"changed": changed}
+    if not dry:
+        rep["import"] = {o: {k: v for k, v in importer.import_batch(ys, o, db=db, reason="root 21 Dec $0: names are not symbol + subscript").items() if k in ("imported", "rejected", "status")}
+                         for o, ys in by_owner.items()}
+    return rep
+
+
 def one_form_regate(db=None, dry: bool = False) -> dict:
     """root 21 Dec ($0, format only): one subscript form per chapter - once a chapter writes a symbol's word subscript bracketed
     (Z(eff), r(inst), E(bond)), its glued spelling elsewhere in that chapter (Zeff ↑ ..., rinst from graph) gets the brackets too."""
@@ -397,7 +420,7 @@ def one_form_regate(db=None, dry: bool = False) -> dict:
             continue
         for i, t in enumerate([x["anchor"]] + x["fact_pool"]):
             o = t["text"].replace("\u00ad", "")
-            n = re.sub(rf"(?<![A-Za-z0-9(])({sym})([a-z]{{3,}}|[A-Z]{{1,3}})(?![A-Za-z(])", lambda m: f"{m.group(1)}({m.group(2)})" if (m.group(1), m.group(2)) in pairs else m.group(0), o)
+            n = re.sub(rf"(?<![A-Za-z0-9(])({sym})([a-z]{{3,}}|[A-Z]{{1,3}})(?![A-Za-z(])", lambda m: f"{m.group(1)}({m.group(2)})" if (m.group(1), m.group(2)) in pairs and not (m.group(1)[0].isupper() and (m.group(1)[0] + m.group(2)).lower() in lint._en()[0]) else m.group(0), o)
             if n == o:
                 continue
             n = tilefit.soft_hyphenate(n)
@@ -410,4 +433,113 @@ def one_form_regate(db=None, dry: bool = False) -> dict:
     if not dry:
         rep["import"] = {o: {k: v for k, v in importer.import_batch(ys, o, db=db, reason="root 21 Dec $0: one subscript form per chapter").items() if k in ("imported", "rejected", "status")}
                          for o, ys in by_owner.items()}
+    return rep
+
+
+Q3_FORCED = {"Value is ratio a/b", "Prevents overlap or omission", "No 'next' element", "Substitute: sin(kx) → kx"}  # root 22 Dec examples
+Q3_METHOD = re.compile(r"^(Substitute|Multiply|Divide|Use|Apply|Take|Put|Replace|Rearrange|Expand|Simplify|Differentiate|Integrate|Factori[sz]e|Let|Add|Subtract|Solve|"
+                       r"Draw|Count|Consider|Equate|Write|Group|Cancel|Rationali[sz]e|Square both|Convert|Check|Compare|Split|Shift|Plot|Start|First,?|Then|Try|Look)\b")
+Q3_LABEL = re.compile(r"^(Represents|Denotes|Stands for|Symbol(ises|izes)?|Notation|Label(led)?|Named?|Called|Known as|Value is|Refers to)\b|^\S{1,3} is the [a-z]+( [a-z]+)?$")
+Q3_META = re.compile(r"^(Prevents|Avoids|Helps|Useful|Makes|Saves|Simplifies|Ensures|Allows|Easier|Quick|Shortcut|Trick|Tip|Remember|Note|Important|Common|Standard|"
+                     r"Primary|Basic|Key step|Method|Technique|Approach|Way to|Used (to|for|in)|Frequently|Visual|Graphical)\b|^No '?\w+'? element$")
+Q3_KEEP = re.compile(r"=|≠|<|>|≤|≥|∈|∉|⊂|⊆|≈|∝|[0-9±√²³ⁿ!×÷+−/()^]|\b(if|when|only|unless|provided|iff|for all|every|where|always|never|both|either|not|zero|"
+                     r"non-?zero|parallel|perpendicular|family of curves|equating coefficients)\b", re.I)  # condition / value / property / formula: kept
+
+
+Q3_KEEP_TEXT = {"Allows flat segments", "Represents concavity change", "Standard forms: center origin", "Represents plane rotation",
+                "Makes identical angles", "θ is the acute angle"}  # math12 review 22 Dec: these state a property or convention - kept
+
+
+def q3_kind(text: str) -> str | None:
+    """root 22 Dec ($0, conservative): a pure label, method tip or meta statement with no mathematical content. Anything stating a
+    condition, value, property or formula (=, inequalities, membership, condition words) is kept; root's four examples retire."""
+    t = text.strip()
+    if t in Q3_KEEP_TEXT:
+        return None
+    if t in Q3_FORCED:
+        return "root example"
+    if Q3_KEEP.search(t):
+        return None
+    for k, rx in (("method tip", Q3_METHOD), ("label", Q3_LABEL), ("meta", Q3_META)):
+        if rx.search(t):
+            return k
+    return None
+
+
+def q3_retire(chapters: list, db=None, dry: bool = False, reason: str = "root 22 Dec $0 q3 retire: label / method tip / meta") -> dict:
+    from features.match.store import refresh_chapter
+    db = db if db is not None else sync_db()
+    lines, retired_sets, changed = [], [], []
+    for x in db[SETS].find({"status": "published", "chapter_id": {"$in": chapters}}, {"_id": 0}):
+        hit = [(f, q3_kind(f["text"])) for f in x["fact_pool"]]
+        drop = [(f, k) for f, k in hit if k]
+        if not drop:
+            continue
+        keep = [f for f, k in hit if not k]
+        whole = len(keep) < (1 if x.get("kind") == "question" else 2)
+        for f, k in drop:
+            lines.append({"set_id": x["set_id"], "fact_id": f["fact_id"], "text": f["text"], "reason": k, "anchor": x["anchor"]["text"], "set_retired": whole})
+        if whole:
+            retired_sets.append(x["set_id"])
+        else:
+            x["fact_pool"] = keep
+            x["source_quotes"] = [f["source_quote"] for f in keep]
+            x["source_card_ids"] = sorted({f["source_card_id"] for f in keep if f.get("source_card_id")}) or x["source_card_ids"]
+            changed.append(x)
+    rep = {"lines": lines, "sets_retired": retired_sets, "sets_trimmed": [x["set_id"] for x in changed]}
+    if dry:
+        return rep
+    for sid in retired_sets:
+        db[SETS].update_one({"set_id": sid, "status": "published"}, {"$set": {"status": "retired", "retire_reason": f"{reason} {now()[:10]} (below minimum facts)"}})
+    by_owner = {}
+    for x in changed:
+        by_owner.setdefault(x["set_id"].split("-", 1)[0], []).append(x)
+    rep["import"] = {o: {k: v for k, v in importer.import_batch(xs, o, db=db, reason=reason).items() if k in ("imported", "rejected", "status")} for o, xs in by_owner.items()}
+    for ch in chapters:
+        refresh_chapter(db, ch)
+    return rep
+
+
+MARKS = "\u0304\u0305\u20d7"  # macron / overline (means x̄, ȳ) and the vector arrow
+ABBR_LABEL = {"Pos": "Position", "Vel": "Velocity", "Acc": "Acceleration", "Accn": "Acceleration", "Disp": "Displacement", "Freq": "Frequency",
+              "Eqn": "Equation", "Coeff": "Coefficient", "Approx": "Approximately", "Avg": "Average", "Const": "Constant",
+              "Conc": "Concentration", "Prob": "Probability", "Dist": "Distance", "Mag": "Magnitude", "Dir": "Direction", "Max": "Maximum", "Min": "Minimum"}
+ABBR_RX = re.compile(r"(?<![A-Za-z])(" + "|".join(sorted(ABBR_LABEL, key=len, reverse=True)) + r")(?=:)")
+
+
+def _card_text(c: dict) -> str:
+    import unicodedata
+    parts = [v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, default=str) for k, v in c.items() if k in ("title", "core", "gist", "insight", "shortcut", "trap", "example", "glyphs")]
+    return unicodedata.normalize("NFD", " ".join(parts)).replace("\u00ad", "")
+
+
+def overbar_regate(fixes: list, db=None, dry: bool = False) -> dict:
+    """root 22 Dec ($0): restore overbars / conjugate bars that a tile lost, from the reviewed hits of the deterministic source-card scan
+    (`fixes`: [{set_id, tile, to}], each checked against the source card), and expand cramped label abbreviations ("Pos:") where the
+    tile still fits. Lint + tile fit gate every change; the importer re-gates."""
+    import unicodedata
+    from features.match import tilefit
+    db = db if db is not None else sync_db()
+    want = {(x["set_id"], x["tile"]): unicodedata.normalize("NFD", x["to"]) for x in fixes}
+    changed, kept, by_owner = [], [], {}
+    for x in db[SETS].find({"status": "published"}, {"_id": 0}):
+        hit = False
+        for i, t in enumerate([x["anchor"]] + x["fact_pool"]):
+            o = t["text"]
+            n = want.get((x["set_id"], "anchor" if i == 0 else t["fact_id"]), o)
+            n = ABBR_RX.sub(lambda m: ABBR_LABEL[m.group(1)], n)
+            if n == o:
+                continue
+            if tilefit.fits(n) and not (lint.anchor_flags(n) if i == 0 else lint.fact_flags(n)) and lint.glyph_safe(n) == n:
+                changed.append({"set_id": x["set_id"], "subject": x["subject"], "tile": "anchor" if i == 0 else t["fact_id"], "from": o, "to": n})
+                t["text"] = n
+                hit = True
+            else:
+                kept.append({"set_id": x["set_id"], "from": o, "would_be": n, "why": "no fit" if not tilefit.fits(n) else "lint"})
+        if hit:
+            by_owner.setdefault(x["set_id"].split("-", 1)[0], []).append(x)
+    rep = {"changed": changed, "kept_original": kept}
+    if not dry:
+        rep["import"] = {o: {k: v for k, v in importer.import_batch(xs, o, db=db, reason="root 22 Dec $0: overbar / conjugate bar restored from the source card; label abbreviations expanded").items()
+                             if k in ("imported", "rejected", "status")} for o, xs in by_owner.items()}
     return rep

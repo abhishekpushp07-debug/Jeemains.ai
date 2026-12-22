@@ -1,0 +1,2578 @@
+[
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The moving coil galvanometer (MCG) is a device used to measure currents and voltages in circuits.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The MCG consists of a coil with many turns free to rotate about a fixed axis in a uniform radial magnetic field.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "A cylindrical soft iron core makes the magnetic field radial and increases its strength.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "When current flows through the coil, the acting torque is \u03c4 = NIAB.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "In the MCG torque expression, sin \u03b8 = 1 because the magnetic field is radial by design.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "A spring Sp provides a counter torque k\u03c6 that balances the magnetic torque NIAB.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The torsional constant k is defined as the restoring torque per unit twist of the spring.",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "In equilibrium, the steady angular deflection \u03c6 is given by k\u03c6 = NIAB.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The deflection \u03c6 equals (NAB/k)I, where the quantity in brackets is constant for a given galvanometer.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "A pointer attached to the spring indicates the deflection \u03c6 on a scale.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "As a detector, the galvanometer checks if a current is flowing, such as in a Wheatstone\u2019s bridge arrangement.",
+  "type": "example"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "In detector usage, the neutral position of the pointer is in the middle of the scale.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The pointer deflects to the right or left depending on the direction of the current.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The galvanometer gives a full-scale deflection for a current of the order of \u00b5A.",
+  "type": "number"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "A galvanometer cannot be used directly as an ammeter because its large resistance changes the circuit current.",
+  "type": "exception"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "To create an ammeter, a small resistance rs called a shunt resistance is attached in parallel with the galvanometer coil.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The resistance of an ammeter arrangement is RG rs / (RG + rs), which is approximately rs if RG >> rs.",
+  "type": "number"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Current sensitivity of the galvanometer is defined as the deflection per unit current (\u03c6/I).",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Current sensitivity is calculated as \u03c6/I = NAB/k.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "To increase current sensitivity, the manufacturer can increase the number of turns N.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "To use a galvanometer as a voltmeter, it must be connected in parallel with the circuit section.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "A voltmeter must draw a very small current to avoid disturbing the original voltage setup.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Disturbance due to a measuring device is usually kept below one per cent.",
+  "type": "number"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "To create a voltmeter, a large resistance R is connected in series with the galvanometer.",
+  "type": "structure"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "The resistance of a voltmeter arrangement is RG + R, which is approximately R (large).",
+  "type": "number"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Voltage sensitivity is defined as the deflection per unit voltage (\u03c6/V).",
+  "type": "definition"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Voltage sensitivity is calculated as \u03c6/V = (NAB/k)(1/R).",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Increasing current sensitivity by doubling turns N to 2N does not necessarily increase voltage sensitivity.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Doubling the number of turns N doubles the current sensitivity.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Galvanometer resistance is proportional to the length of the wire.",
+  "type": "principle"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "If N doubles and resistance R doubles, voltage sensitivity remains unchanged.",
+  "type": "comparison"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Figure 4.20: The moving coil galvanometer can be used as a current detector, ammeter, or voltmeter.",
+  "type": "label"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Figure 4.21: Shows conversion of a galvanometer to an ammeter using a shunt resistance rs in parallel.",
+  "type": "label"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Figure 4.22: Shows conversion of a galvanometer to a voltmeter using a large resistance R in series.",
+  "type": "label"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: A galvanometer has a resistance RG = 60.00 \u2126.",
+  "type": "number"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: A shunt resistance rs = 0.02 \u2126 is used to convert the galvanometer to an ammeter.",
+  "type": "number"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: An ideal ammeter is defined as having zero resistance.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "A rectangular loop carrying a steady current I in a uniform magnetic field experiences a torque but no net force.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The behavior of a current loop in a magnetic field is analogous to an electric dipole in a uniform electric field.",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "When the magnetic field B is in the plane of the loop, the field exerts no force on arms AD and BC.",
+  "type": "exception"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Force F1 on arm AB is directed into the plane of the loop with magnitude I b B.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Force F2 on arm CD is directed out of the plane of the paper with magnitude I b B.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The torque \u03c4 on a loop in its plane is I A B, where A = ab is the area of the rectangle.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The angle \u03b8 is defined as the angle between the magnetic field B and the normal to the coil.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "When the loop plane is not along the field, forces on BC and DA are equal, opposite, and collinear along the axis.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Forces on arms BC and DA cancel each other, resulting in no net force or torque from these specific arms.",
+  "type": "exception"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The magnitude of torque on a loop at angle \u03b8 is \u03c4 = I A B sin \u03b8.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "FIGURE 4.18(a) shows a rectangular current-carrying coil in uniform magnetic field with magnetic moment m pointing downwards.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In FIGURE 4.18(a), torque \u03c4 is along the axis and tends to rotate the coil anticlockwise.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "As \u03b8 approaches 0, the perpendicular distance between forces of the couple approaches zero, making forces collinear.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Magnetic moment of a current loop is defined as m = I A.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The direction of area vector A is given by the right-hand thumb rule.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In Fig. 4.18, the area vector A is directed into the plane of the paper.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The vector expression for torque is \u03c4 = m \u00d7 B.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The electrostatic analog of torque is \u03c4 = p_e \u00d7 E, where p_e is the electric dipole moment.",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Dimensions of magnetic moment are [A][L^2] and its unit is Am^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Torque \u03c4 vanishes when magnetic moment m is either parallel or antiparallel to the magnetic field B.",
+  "type": "exception"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Stable equilibrium occurs when m and B are parallel.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Unstable equilibrium occurs when m and B are antiparallel.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "A small magnet or magnetic dipole aligns itself with the external magnetic field due to the presence of torque.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "For a loop with N closely wound turns, the magnetic moment is m = N I A.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In Example 4.10, the circular coil has 100 turns, radius 10 cm, and carries 3.2 A current.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In Example 4.10, the magnetic field at the center is B = \u03bc\u2080NI / 2R, calculated as 2 \u00d7 10\u207b\u00b3 T.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In Example 4.10, the magnetic moment m is calculated as 10 A m^2 using \u03c0 \u00d7 3.2 = 10.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In Example 4.10, initial torque is 0 (\u03b8 = 0) and final torque at 90\u00b0 is 20 N m.",
+  "type": "number"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "FIGURE 4.19(a) shows area vector A of loop ABCD making an arbitrary angle \u03b8 with magnetic field B.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "FIGURE 4.19(b) shows the top view of the loop with forces F1 and F2 acting on arms AB and CD.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In Example 4.11(a), a horizontal loop cannot turn about a vertical axis because torque \u03c4 is always in the loop's plane.",
+  "type": "exception"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Area vector A of a loop is in the direction of the external magnetic field during maximum flux orientation.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Maximum flux occurs when the loop's magnetic field and external field are both normal to the plane of the loop.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "To maximize flux for a given perimeter, a loop assumes a circular shape because it encloses the greatest area.",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The current loop is considered the elementary magnetic element.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Magnetic field magnitude on the axis of a circular loop is B = (\u03bc0 * I * R^2) / [2 * (x^2 + R^2)^(3/2)].",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The direction of the magnetic field on the loop axis is given by the right-hand thumb rule.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Figure 4.10 shows the direction of the magnetic field along the axis of a circular current loop.",
+  "type": "figure label"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "For x >> R, the magnetic field on the axis simplifies to B = (\u03bc0 * I * R^2) / (2 * x^3).",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The area of a circular loop A equals \u03c0R^2.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Magnetic moment m of a current loop has magnitude IA.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "The magnetic field B on the axis for x >> R is expressed as (\u03bc0 * 2m) / (4\u03c0 * x^3).",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Electrostatic analogy: \u03bc0 corresponds to 1/\u03b50.",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Electrostatic analogy: magnetic moment m corresponds to electric dipole moment p.",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Electrostatic analogy: magnetic field B corresponds to electric field E.",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Electric field of a dipole on its axis at distance x is E = (2p) / (4\u03c0 * \u03b50 * x^3).",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Electric field on the perpendicular bisector of a dipole is E = p / (4\u03c0 * \u03b50 * x^3).",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "For x >> R, magnetic field B in the plane of the loop is (\u03bc0 * m) / (4\u03c0 * x^3).",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Equations 4.25(a) and 4.25(b) become exact for a point magnetic dipole.",
+  "type": "exception"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "A planar current loop is equivalent to a magnetic dipole of dipole moment m = I A.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Electric dipoles are built of two elementary units: charges or electric monopoles.",
+  "type": "comparison"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "In magnetism, the magnetic dipole (or current loop) is the most elementary element.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Magnetic monopoles are not known to exist.",
+  "type": "exception"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "A current loop behaves like a magnetic dipole at large distances and is subject to torque like a magnetic needle.",
+  "type": "definition"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Ampere suggested that all magnetism is due to circulating currents.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Elementary particles like electrons or protons carry an intrinsic magnetic moment not accounted for by circulating currents.",
+  "type": "exception"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "A conductor carrying a current produces a magnetic field obeying the Biot-Savart law.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "An external magnetic field exerts a force on a current-carrying conductor following the Lorentz force formula.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Two current-carrying conductors placed near each other exert magnetic forces on each other.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Ampere studied magnetic force dependence on current magnitude, conductor shape, size, and distance between 1820-25.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Figure 4.17 shows two long parallel conductors a and b separated by distance d carrying currents Ia and Ib.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Conductor 'a' produces a magnetic field Ba at all points along conductor 'b'.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The direction of field Ba is downwards when conductors are placed horizontally, according to the right-hand rule.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The magnitude of Ba is given by (mu_0 * Ia) / (2 * pi * d).",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Conductor 'b' carrying current Ib experiences a sideways force Fba due to field Ba directed towards conductor 'a'.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The magnitude of force Fba on segment L is (mu_0 * Ia * Ib * L) / (2 * pi * d).",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The force Fab on segment L of 'a' due to 'b' is equal in magnitude to Fba and directed towards 'b'.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Fba = \u2013Fab, which is consistent with Newton\u2019s third Law for parallel conductors and steady currents.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Currents flowing in the same direction (parallel currents) attract each other.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Oppositely directed currents (antiparallel currents) repel each other.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Magnetic force rule is opposite to electrostatics: like charges repel, but like (parallel) currents attract.",
+  "type": "comparison"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The magnitude of force per unit length fba is (mu_0 * Ia * Ib) / (2 * pi * d).",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The ampere (A) is one of the seven SI base units.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Newton\u2019s third law may not hold for forces between charges/conductors with time-dependent currents or charges in motion.",
+  "type": "exception"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Conservation of momentum holds in time-dependent electromagnetic situations if momentum carried by fields is included.",
+  "type": "exception"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The ampere is the steady current in two very long, straight, parallel conductors of negligible cross-section placed one metre apart in vacuum.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The ampere produces a force of 2 \u00d7 10\u20137 newtons per metre of length on each conductor.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The current definition of the ampere was adopted in 1946.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The ampere definition is theoretical; in practice, earth\u2019s magnetic field must be eliminated and multiturn coils used.",
+  "type": "exception"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "A current balance is an instrument used to measure the mechanical force between conductors.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "One coulomb (1C) is the charge flowing through a cross-section in 1s when a steady current of 1A is set up.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Example 4.9: Earth's horizontal magnetic field component is 3.0 \u00d7 10\u20135 T from geographic south to north.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Example 4.9: Force per unit length f = I B sin\u03b8.",
+  "type": "definition"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Example 4.9(a): Current east to west (\u03b8 = 90\u00b0), force per unit length is 3 \u00d7 10\u20135 N m\u20131 directed downwards.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Example 4.9(b): Current south to north (\u03b8 = 0\u00b0), force per unit length is 0.",
+  "type": "number"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The force 3 \u00d7 10\u20135 N m\u20131 from Earth's field is larger than the 2 \u00d7 10\u20137 N m\u20131 ampere definition value.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "A long solenoid has a length large compared to its radius.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "A solenoid consists of a long wire wound in the form of a helix.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "In a solenoid, neighbouring turns are closely spaced.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Each turn of a solenoid can be regarded as a circular loop.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The net magnetic field is the vector sum of fields due to all turns.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Enamelled wires are used for winding to insulate turns from each other.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Figure 4.15(a) shows a section of a solenoid stretched for clarity.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Magnetic field between two neighbouring turns vanishes.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The field at the interior mid-point P is uniform, strong, and axial.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The field at the exterior mid-point Q is weak and axial.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The exterior mid-point Q field has no perpendicular or normal component.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "A very long solenoid appears like a long cylindrical metal sheet.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "In an idealised long solenoid, the field outside approaches zero.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Inside a long solenoid, the field is everywhere parallel to the axis.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "A rectangular Amperian loop abcd is used to determine the solenoid field.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Along section cd of the Amperian loop, the magnetic field is zero.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Transverse sections bc and ad of the Amperian loop contribute zero field.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The relevant length L of the Amperian loop along ab is h.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The number of turns per unit length is denoted as n.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Total number of turns in length h is nh.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Enclosed current Ie equals I multiplied by (n h).",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Ampere\u2019s circuital law for a solenoid is expressed as Bh = \u00b50I(nh).",
+  "type": "sequence step"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The magnetic field B inside a long solenoid is \u00b50 n I.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The direction of the solenoid field is given by the right-hand rule.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Solenoids are commonly used to obtain a uniform magnetic field.",
+  "type": "definition"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "A large field is possible by inserting a soft iron core inside.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Example 4.8 solenoid has length 0.5 m, radius 1 cm, 500 turns.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Example 4.8 solenoid carries a current of 5 A.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "In Example 4.8, n = 500 / 0.5 = 1000 turns/m.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The condition l >> a (50 >> 1) allows long solenoid formula use.",
+  "type": "comparison"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Example 4.8 magnetic field magnitude is 6.28 \u00d7 10\u20133 T.",
+  "type": "number"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Figure 4.17 shows two long straight parallel conductors separated by distance d.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Ba is the magnetic field set up by conductor 'a' at 'b'.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law is an alternative way to express the Biot-Savart law.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law considers an open surface with a boundary.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Line integral of magnetic field over a closed loop equals \u00b50 times total current passing through the surface.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Mathematical form of Ampere\u2019s law: \u222eB.dl = \u00b50I.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The integral in Ampere's law is taken over the closed loop coinciding with the boundary C of the surface.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Right-hand rule sign-convention: curled fingers in sense of loop traversal, thumb gives positive current direction.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "An Amperian loop is a chosen loop for applying Ampere\u2019s law.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In simplified cases, B is either tangential to the loop and constant, normal to the loop, or vanishes.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Simplified Ampere's law equation: BL = \u00b50Ie.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "L is the length of the part of the loop where B is tangential.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ie is the current enclosed by the loop.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s law enables easy evaluation of magnetic field in systems with symmetry, similar to Gauss\u2019 law.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For a straight infinite wire, the magnetic field at distance r outside is B = \u00b50 I/ (2\u03c0r).",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Andre Marie Ampere (1775\u20131836) was a French physicist, mathematician, and chemist.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere founded the science of electrodynamics.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere mastered advanced mathematics by the age of 12.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In 1827, Ampere published 'Mathematical Theory of Electrodynamic Phenomena Deduced Solely from Experiments'.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere hypothesized all magnetic phenomena are due to circulating electric currents.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere died of pneumonia at age 61; his gravestone bears 'Tandem Felix' (Happy at last).",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The magnetic field of a straight wire possesses cylindrical symmetry.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Magnetic field lines of a straight wire form concentric circles.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Magnetic field lines form closed loops, unlike electrostatic field lines which originate at positive and end at negative charges.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The magnetic field of a straight wire provides theoretical justification to Oersted\u2019s experiments.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Field of an infinite wire is directly proportional to current and inversely proportional to distance.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Right-hand rule for long wire: thumb points in current direction, curled fingers point in magnetic field direction.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s law is to Biot-Savart law what Gauss\u2019s law is to Coulomb\u2019s law.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law holds specifically for steady currents that do not fluctuate with time.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Example 4.7: A long straight wire of circular cross-section (radius a) carries steady current I.",
+  "type": "example organism"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For r > a outside a wire, magnetic field B = \u00b50I / (2\u03c0r).",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For r > a, magnetic field B is proportional to 1/r.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For r < a inside a wire with uniform current, enclosed current Ie = I(r\u00b2/a\u00b2).",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For r < a inside a wire, magnetic field B = (\u00b50Ir) / (2\u03c0a\u00b2).",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "For r < a, magnetic field B is proportional to r.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Figure 4.12: Ampere\u2019s circuital law considers an open surface with a boundary.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Figure 4.13: Straight infinite current-carrying wire with circular Amperian loop.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Figure 4.14: Plot of B vs r showing B \u221d r for r < a and B \u221d 1/r for r > a.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Two distinct right-hand rules: one for current-loop axis, one for straight conducting wire.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law holds for any loop.",
+  "type": "definition"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law may not always facilitate an evaluation of the magnetic field in every case.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law cannot be applied to extract the expression B = \u00b50I/2R for the field at the centre of a circular loop.",
+  "type": "exception"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "The expression for the magnetic field at the centre of a circular loop is B = \u00b50I/2R.",
+  "type": "number"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law can be conveniently applied in a large number of situations of high symmetry.",
+  "type": "comparison"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "A solenoid is a commonly used and very useful magnetic system.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s circuital law is used to calculate the magnetic field produced by a solenoid.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnetic field evaluation for a circular current loop entails summing effects of infinitesimal current elements (I dl).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Current I in the circular loop evaluation is assumed to be steady.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnetic field evaluation for the circular loop is carried out in free space (vacuum).",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The circular loop is placed in a plane with its centre at origin O and radius R.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The x-axis is defined as the axis of the circular loop.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Point P is located on the axis at distance x from centre O.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnitude dB of magnetic field due to dl is given by Biot-Savart law: dB = (\u03bc0/4\u03c0) * I |dl \u00d7 r| / r^3.",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The distance r squared from element dl to axial point P is r^2 = x^2 + R^2.",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Any element dl of the loop is perpendicular to its displacement vector r to the axial point.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The magnitude |dl \u00d7 r| equals r dl for the circular loop elements.",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "dB magnitude is (\u03bc0 / 4\u03c0) * (I dl / (x^2 + R^2)).",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Figure 4.9 depicts magnetic field dB, its axial component dBx, and its perpendicular component dB\u22a5.",
+  "type": "figure/label"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Direction of dB is perpendicular to the plane formed by dl and r.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Components of dB perpendicular to the x-axis sum to zero (cancel out) over the loop.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "The dB\u22a5 component of dl is cancelled by the diametrically opposite dl element.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Only the x-component (dBx) of the magnetic field survives the summation over the loop.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Cos \u03b8 is defined as R / (x^2 + R^2)^(1/2).",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Integrating dBx over the loop requires summing dl, which yields the circumference 2\u03c0R.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnetic field B at axial point P is (\u03bc0 * I * R^2 / 2(x^2 + R^2)^(3/2)) i-hat.",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "At the centre of the loop (x=0), the magnetic field B is (\u03bc0 * I / 2R) i-hat.",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnetic field lines due to a circular wire form closed loops.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Right-hand thumb rule: Curl fingers in current direction; thumb gives magnetic field direction.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Figure 4.10 shows magnetic field lines for a current loop.",
+  "type": "figure/label"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Upper side of loop is thought of as the north pole; lower side as the south pole.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Example 4.5: A 12 A current wire is bent into a semi-circular arc of radius 2.0 cm.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Straight wire segments do not contribute to B at the centre because dl and r are parallel.",
+  "type": "exception"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnetic field magnitude of a semicircle is half that of a circular loop.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "B for the 12 A, 2.0 cm semicircle is 1.9 \u00d7 10^-4 T, normal to plane, going into it.",
+  "type": "number"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Bending the wire in the opposite way results in same B magnitude but opposite direction.",
+  "type": "comparison"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Example 4.6: Tightly wound 100 turn coil, radius 10 cm, current 1 A.",
+  "type": "example"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "For a tightly wound coil, each circular element is taken to have the same radius R.",
+  "type": "definition"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnetic field at the centre of a coil with N turns is B = \u03bc0 * N * I / 2R.",
+  "type": "equation"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Field at centre of 100 turn, 10 cm radius, 1 A coil is 6.28 \u00d7 10^-4 T.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "All magnetic fields are due to currents (moving charges) and intrinsic magnetic moments of particles.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The relation between current and the magnetic field it produces is given by Biot-Savart\u2019s law.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Figure 4.7, XY is a finite conductor carrying current I.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "An infinitesimal element dl of the conductor produces a magnetic field dB at point P.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Figure 4.7, \u03b8 is the angle between the element dl and the displacement vector r.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Magnetic field dB magnitude is proportional to current I and element length |dl|.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Magnetic field dB magnitude is inversely proportional to the square of the distance r.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The direction of dB is perpendicular to the plane containing element dl and displacement vector r.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Vector notation of Biot-Savart law: dB = (\u03bc0/4\u03c0) * (I dl \u00d7 r / r\u00b3).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The Biot-Savart expression dB = (\u03bc0/4\u03c0) * (I dl \u00d7 r / r\u00b3) holds when the medium is vacuum.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Figure 4.7, the \u2297 sign indicates the field is perpendicular to the page plane and directed into it.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The sense of dl \u00d7 r is given by the Right Hand Screw rule.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Right Hand Screw rule, anticlockwise movement from first to second vector results in direction towards you.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In Right Hand Screw rule, clockwise movement from first to second vector results in direction away from you.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Magnitude of magnetic field: dB = (\u03bc0 / 4\u03c0) * (I dl sin\u03b8 / r\u00b2).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The constant \u03bc0/4\u03c0 in SI units has the exact value 10\u207b\u2077 Tm/A.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "\u03bc0 is called the permeability of free space (or vacuum).",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Both Biot-Savart law and Coulomb\u2019s law are long range fields.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Both magnetic and electrostatic fields depend inversely on the square of distance from the source.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The principle of superposition applies to both magnetic and electrostatic fields.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Magnetic field is linear in its source I dl, just as electrostatic field is linear in charge.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Electrostatic field is produced by a scalar source, the electric charge.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Magnetic field is produced by a vector source, I dl.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Electrostatic field is along the displacement vector joining source and field point.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Magnetic field is perpendicular to the plane containing displacement vector r and current element I dl.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Biot-Savart law has angle dependence; Coulomb\u2019s law for electrostatic field does not.",
+  "type": "comparison"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Magnetic field at any point in the direction of element dl (where \u03b8 = 0) is zero.",
+  "type": "exception"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Relation between constants: \u03bc0\u03b50 = 1 / c\u00b2, where c is the speed of light in vacuum.",
+  "type": "definition"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The value of c, speed of light in vacuum, is 3 \u00d7 10\u2078 m/s.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "In SI units, \u03bc0 magnitude is fixed to be 4\u03c0 \u00d7 10\u207b\u2077.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Example 4.4: Element \u0394l = \u0394x i^ is at the origin with I = 10 A.",
+  "type": "example organism"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Example 4.4: For \u0394x = 1 cm at distance 0.5 m on y-axis, \u03b8 = 90\u00b0.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Example 4.4: The magnitude of the magnetic field is 4 \u00d7 10\u207b\u2078 T.",
+  "type": "number"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Example 4.4: The direction of the field is in the +z-direction (k^).",
+  "type": "structure/label"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Cyclic property of cross-products: i^ \u00d7 j^ = k^; j^ \u00d7 k^ = i^; k^ \u00d7 i^ = j^.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Force on a particle does work if it has a component along or opposed to the direction of motion.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The magnetic force on a charge is perpendicular to the velocity of the particle.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "No work is done by the magnetic force on a moving charge.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "No change in the magnitude of velocity is produced by a magnetic field.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Magnetic force can change the direction of momentum of a charged particle.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Electric field force qE can transfer energy in addition to momentum.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Electric field force can have a component parallel or antiparallel to the motion.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Magnetic force q v \u00d7 B acts as a centripetal force when velocity is perpendicular to the magnetic field.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "A charged particle describes a circle if velocity and magnetic field are perpendicular to each other.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The velocity component along the magnetic field remains unchanged during motion.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Motion in a plane perpendicular to B is circular, combined with parallel motion to produce helical motion.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Centripetal force m v^2 / r acts perpendicular to the path towards the center of the circle.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The magnitude of the magnetic centripetal force is q v B when velocity is perpendicular to magnetic field.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The radius of the circular path is given by r = m v / qB.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The radius of the circle increases as the momentum of the particle increases.",
+  "type": "comparison"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Angular frequency w = 2p n = q B/ m is independent of velocity or energy.",
+  "type": "exception"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The independence of frequency from energy is applied in the design of a cyclotron.",
+  "type": "named scientist/experiment"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Time taken for one revolution is T = 2p/ w = 1/n.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Pitch p is the distance moved along the magnetic field in one rotation.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The formula for pitch is p = v||T = 2pm v|| / q B.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The radius of the helix is the radius of the circular component of motion.",
+  "type": "definition"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Figure 4.5 depicts Circular motion.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Figure 4.6 depicts Helical motion.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "In Example 4.3, electron mass is 9 \u00d7 10^-31 kg and charge is 1.6 \u00d7 10\u201319 C.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Example 4.3 electron speed is 3 \u00d7 10^7 m/s in a field of 6 \u00d7 10\u20134 T.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The calculated radius for the electron in Example 4.3 is 28 cm.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The calculated frequency for the electron in Example 4.3 is 17 MHz.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The calculated energy for the electron in Example 4.3 is 2.5 keV.",
+  "type": "number"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "1 eV is equal to 1.6 \u00d7 10\u201319 J.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Electricity and magnetism have been known for more than 2000 years.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In 1820, it was realized that electricity and magnetism are intimately related.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Hans Christian Oersted noticed a current in a straight wire caused a deflection in a nearby magnetic compass needle in 1820.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Oersted found the needle alignment is tangential to an imaginary circle centered on the wire and perpendicular to its plane.",
+  "type": "experiment"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Deflection of the needle is noticeable when the current is large and the needle is sufficiently close to ignore earth's magnetic field.",
+  "type": "condition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Reversing the direction of the current reverses the orientation of the magnetic needle.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The magnetic needle deflection increases on increasing the current or bringing the needle closer to the wire.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Iron filings around a wire arrange themselves in concentric circles with the wire as the centre.",
+  "type": "experiment"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Oersted concluded that moving charges or currents produced a magnetic field in the surrounding space.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "James Maxwell unified and formulated the laws of electricity and magnetism in 1864.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "James Maxwell realized that light was electromagnetic waves.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Radio waves were discovered by Hertz by the end of the 19th century.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Radio waves were produced by J.C. Bose and G. Marconi by the end of the 19th century.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The cyclotron is a device used to accelerate particles to very high energies.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Currents and voltages are detected by a galvanometer.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "A dot (symbol) depicts a current or field emerging out of the plane of the paper.",
+  "type": "convention"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "A cross (symbol) depicts a current or field going into the plane of the paper.",
+  "type": "convention"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Figure 4.1(a) shows current emerging out of the plane of paper; 4.1(b) shows current moving into the plane of paper.",
+  "type": "label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In Figure 4.1, darkened ends of the compass needle represent north poles.",
+  "type": "label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "A dot appears like the tip of an arrow pointed at you; a cross is like the feathered tail of an arrow moving away.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Hans Christian Oersted (1777\u20131851) was a Danish physicist and chemist, professor at Copenhagen.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Electric field E due to charge Q is E = Q r_hat / (4 pi epsilon_0 r^2).",
+  "type": "formula"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Electric force F on charge q is F = q E.",
+  "type": "formula"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The electric field E can convey energy and momentum.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The electric field takes finite time to propagate and is not established instantaneously.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The concept of a field was specially stressed by Faraday.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Principle of superposition: the field at a point due to multiple charges is the vector addition of individual fields.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Static charges produce an electric field; currents or moving charges produce a magnetic field B(r).",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Magnetic field obeys the principle of superposition: the total field is the vector addition of fields from individual sources.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Lorentz force F = q [ E(r) + v x B(r) ] is the force on charge q in electric and magnetic fields.",
+  "type": "formula"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Lorentz force was given first by H.A. Lorentz based on experiments of Ampere and others.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Magnetic force depends on charge q, velocity v, and magnetic field B.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The force on a negative charge is opposite to that on a positive charge in a magnetic field.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Magnetic force includes a vector product of velocity and magnetic field: F_magnetic = q [ v x B ].",
+  "type": "formula"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Hendrik Antoon Lorentz (1853\u20131928) was a Dutch theoretical physicist and professor at Leiden.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Lorentz was awarded the Nobel Prize in 1902 for postulating electric charges in the atom to explain the Zeeman effect.",
+  "type": "scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Lorentz derived transformation equations (Lorentz transformation) which hinge on a new concept of space and time.",
+  "type": "fact"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Magnetic field vanishes (becomes zero) if velocity and magnetic field are parallel or anti-parallel.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The magnetic force acts in a direction perpendicular to both the velocity and the magnetic field.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The direction of magnetic force is given by the screw rule or right hand rule for vector product.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Magnetic force is zero if the charge is not moving (velocity is zero).",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Only a moving charge feels the magnetic force.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The expression for magnetic force is F = q [v \u00d7 B] = q v B sin \u03b8 n-cap.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Theta is the angle between velocity v and magnetic field B.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Magnitude of magnetic field B is 1 SI unit when force on 1 C moving at 1m/s perpendicular to B is 1 Newton.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The dimensional formula for magnetic field B is [F/qv].",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The unit of magnetic field B is Newton second / (coulomb metre).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The SI unit of magnetic field B is called tesla (T).",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Tesla (T) is named after Nikola Tesla (1856 \u2013 1943).",
+  "type": "named scientist"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Tesla is a rather large unit.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "A smaller non-SI unit of magnetic field is gauss.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "One gauss is equal to 10\u20134 tesla.",
+  "type": "comparison"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The earth\u2019s magnetic field is about 3.6 \u00d7 10\u20135 T.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In a conductor, mobile charge carriers are assumed to be electrons.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Total number of mobile charge carriers in a rod of area A and length l is nlA.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Variable n represents the number density of mobile charge carriers.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Mobile carriers have an average drift velocity vd for a steady current I.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Force on carriers in an external magnetic field is F = (nlA)q vd \u00d7 B.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Current density j is equal to nq vd.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Current I is equal to |(nq vd)|A.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Magnetic force on a straight rod is F = Il \u00d7 B.",
+  "type": "definition"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Vector l has magnitude l and direction identical to the current I.",
+  "type": "structure/label"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Current I is not a vector.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "In F = Il \u00d7 B, B is the external magnetic field, not the field produced by the rod.",
+  "type": "exception"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "For an arbitrary shaped wire, Lorentz force is the sum of forces on linear strips dlj.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Figure 4.2(a): Force on positive charge with velocity v making angle q with B follows right-hand rule.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Figure 4.2(b): A moving charged particle q is deflected in an opposite sense to \u2013q in magnetic field.",
+  "type": "figure caption"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Example 4.1: A wire of mass 200 g and length 1.5 m carries 2 A current.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Mid-air suspension occurs when upward magnetic force IlB balances gravitational force mg.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Example 4.1 solution: Magnetic field B required for suspension is 0.65 T.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Earth\u2019s magnetic field is approximately 4 \u00d7 10\u20135 T in Example 4.1 text.",
+  "type": "number"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "If v is along positive x-axis and B is along positive y-axis, v \u00d7 B is along z-axis.",
+  "type": "sequence step"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "For an electron (negative charge) moving x-ward in y-ward B, force is along \u2013z axis.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "For a proton (positive charge) moving x-ward in y-ward B, force is along +z axis.",
+  "type": "example organism"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Lorentz force is the total force on charge q moving with velocity v in magnetic field B and electric field E.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Lorentz force is given by the expression: F = q (v \u00d7 B + E).",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "The magnetic force q (v \u00d7 B) is normal to velocity v.",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Work done by the magnetic force is zero.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "A straight conductor of length l carrying steady current I in uniform magnetic field B experiences force F = I l \u00d7 B.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "The direction of length l is given by the direction of the current.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "In a uniform magnetic field B, a charge q executes a circular orbit in a plane normal to B.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Frequency of uniform circular motion in a magnetic field is called cyclotron frequency.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Cyclotron frequency is given by the formula 2 c q B m\u03bd = \u03c0 (per text provided).",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "Cyclotron frequency is independent of the particle\u2019s speed and radius.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s02",
+  "section": "4.3",
+  "fact": "A cyclotron is a machine used to accelerate charged particles.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Biot-Savart law asserts magnetic field dB due to element dl carrying steady current I is 0 3 dd 4 I r \u03bc \u00d7= \u03c0 l rB.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Total magnetic field at a point is obtained by integrating the Biot-Savart vector expression over the entire conductor length.",
+  "type": "procedure",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "Magnetic field magnitude of circular coil radius R at axial distance x is B = \u03bc0 I R^2 / 2(x^2 + R^2)^3/2.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s04",
+  "section": "4.5",
+  "fact": "At the centre of a circular coil, magnetic field B = \u03bc0 I / 2R.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: Total resistance in the circuit (a) is 63 \u03a9.",
+  "type": "value",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: Current I in circuit (a) is 0.048 A.",
+  "type": "value",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: Resistance of galvanometer converted to ammeter is \u2243 0.02 \u03a9.",
+  "type": "value",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: Total resistance in the circuit (b) is 3.02 \u03a9.",
+  "type": "value",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: Current I in circuit (b) is 0.99 A.",
+  "type": "value",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Example 4.12: For an ideal ammeter with zero resistance, I = 1.00 A.",
+  "type": "value",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s Circuital Law states the loop integral of B.dl equals \u03bc0 I.",
+  "type": "law",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "In Ampere's Law, I refers to the current passing through open surface S bounded by loop C.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "The sign of current I in Ampere's Law is determined from the right-hand rule.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "If B is tangent to perimeter L and constant in magnitude, BL = \u03bc0 Ie.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Magnetic field magnitude at distance R from long, straight wire carrying current I is B = \u03bc0 I / 2\u03c0 R.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Field lines of a long straight wire are circles concentric with the wire.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "Magnetic field B inside a long solenoid is B = \u03bc0nI.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s06",
+  "section": "4.7",
+  "fact": "In a solenoid, n is the number of turns per unit length.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Parallel currents attract and anti-parallel currents repel.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "A planar loop carrying current I with N turns and area A has magnetic moment m = N I A.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Direction of magnetic moment m is given by the right-hand thumb rule.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Total force F on a current loop in a uniform magnetic field B is 0.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Torque \u03c4 on a current loop in uniform magnetic field B is \u03c4 = m \u00d7 B.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "In moving coil galvanometers, torque is balanced by spring counter-torque: k\u03c6 = NIAB.",
+  "type": "formula",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "\u03c6 is the equilibrium deflection and k is the torsion constant of the spring.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Moving coil galvanometers convert to ammeters by introducing small shunt resistance rs in parallel.",
+  "type": "procedure",
+  "from": "summary"
+ },
+ {
+  "k": "s09",
+  "section": "4.10",
+  "fact": "Moving coil galvanometers convert to voltmeters by introducing a large resistance in series.",
+  "type": "procedure",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Permeability of free space \u03bc0 is a scalar with value 4\u03c0 \u00d7 10\u20137 T m A\u20131.",
+  "type": "value",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Magnetic Field B is a vector measured in T (tesla) with dimensions [M T\u20132A\u20131].",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s08",
+  "section": "4.9",
+  "fact": "Magnetic Moment m is a vector with units A m2 or J/T and dimensions [L2A].",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s03",
+  "section": "4.4",
+  "fact": "Torsion Constant k is a scalar with units N m rad\u20131 and dimensions [M L2T\u20132].",
+  "type": "property",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Electrostatic field lines originate at positive charges and terminate at negative charges.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Magnetic field lines always form closed loops.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Newton\u2019s third law for varying currents is valid only if field momentum is considered.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "The magnetic part of Lorentz force vanishes in a frame with instantaneous velocity v.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s01",
+  "section": "4.2",
+  "fact": "Electricity and magnetism are linked phenomena called electromagnetism.",
+  "type": "definition",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "The Lorentz force expression does not imply a universal preferred frame of reference.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s07",
+  "section": "4.8",
+  "fact": "Ampere\u2019s Circuital law can be derived from the Biot-Savart law.",
+  "type": "fact",
+  "from": "summary"
+ },
+ {
+  "k": "s05",
+  "section": "4.6",
+  "fact": "Ampere\u2019s law relates to Biot-Savart law similarly to Gauss\u2019s law and Coulomb\u2019s law.",
+  "type": "analogy",
+  "from": "summary"
+ }
+]

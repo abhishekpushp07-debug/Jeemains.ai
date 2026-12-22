@@ -13,6 +13,8 @@ import { hueOf } from "@/src/match/ui/colours";
 import { SymbolMark } from "@/src/match/ui/Symbol";
 import { VecText } from "@/src/match/ui/Vec";
 import { storage } from "@/src/utils/storage";
+import type { CardRef } from "@/src/match/state/cards";
+import { Icon } from "@/src/icons/Icon";
 import type { Learned, Toast } from "./useMatchGame";
 
 /** 94c (a): text that may hold a combining vector arrow (U+20D7) - drawn by VecText (a real "→" over its letter), never
@@ -62,9 +64,10 @@ function Stat({ testID, label, value }: { testID: string; label: string; value: 
 
 export function LearnedStrip({ items, onOpen }: { items: Learned[]; onOpen: (i: number) => void }) {
   const { colors } = useTheme();
-  if (!items.length) return <T testID="match-learned-empty" variant="caption" tone="secondary" style={{ textAlign: "center" }}>Complete a set to add it here.</T>;
+  // 98b (Q-9803): one fixed 38 pt row, empty or not, so the first completion never moves the board under a finger
+  if (!items.length) return <View style={styles.stripBox}><T testID="match-learned-empty" variant="caption" tone="secondary" style={{ textAlign: "center" }}>Complete a set to add it here.</T></View>;
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.strip}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.stripScroll} contentContainerStyle={styles.strip}>
       {items.map((l, i) => (
         <Pressable key={l.set} testID={`match-learned-${i}`} accessibilityRole="button" accessibilityLabel={`Learned: ${l.anchor}. Open`} onPress={() => onOpen(i)}
           style={({ pressed }) => [styles.chip, { borderColor: colors.hairline, backgroundColor: colors.glassTop, opacity: pressed ? 0.75 : 1 }]}>
@@ -75,9 +78,48 @@ export function LearnedStrip({ items, onOpen }: { items: Learned[]; onOpen: (i: 
   );
 }
 
+/** REQ-9507 (results): one row per learned set: the anchor (tap -> peek) and "Open card" when its card resolved. */
+export function LearnedList({ items, onOpen, hasCard, onCard, actions, isChapter }: { items: Learned[]; onOpen: (i: number) => void; hasCard: (i: number) => boolean; onCard: (i: number) => void; actions?: (i: number) => React.ReactNode; isChapter?: (i: number) => boolean }) {
+  const { colors } = useTheme();
+  if (!items.length) return <T testID="match-learned-empty" variant="caption" tone="secondary" style={{ textAlign: "center" }}>Complete a set to add it here.</T>;
+  return (
+    <View style={styles.list}>
+      {items.map((l, i) => (
+        <View key={l.set} style={styles.lrow}>
+          <Pressable testID={`match-learned-${i}`} accessibilityRole="button" accessibilityLabel={`Learned: ${l.anchor}. Open`} onPress={() => onOpen(i)}
+            style={({ pressed }) => [styles.chip, styles.lchip, { borderColor: colors.hairline, backgroundColor: colors.glassTop, opacity: pressed ? 0.75 : 1 }]}>
+            {l.anchor.includes(V) ? <VT text={l.anchor} size={12} color={colors.text} /> : <T variant="caption" numberOfLines={1} style={{ color: colors.text }}>{l.anchor}</T>}
+          </Pressable>
+          {hasCard(i) ? <Pressable testID={isChapter?.(i) ? `match-open-chapter-${i}` : `match-open-card-${i}`} accessibilityRole="button" accessibilityLabel={isChapter?.(i) ? `Open the chapter for ${l.anchor}` : `Open the card for ${l.anchor}`} onPress={() => onCard(i)} hitSlop={6}
+            style={({ pressed }) => [styles.open, { borderColor: colors.hairline, backgroundColor: "rgba(255,255,255,0.7)", opacity: pressed ? 0.75 : 1 }]}>
+            <T variant="caption" style={{ color: colors.text, fontFamily: fonts.bold }}>{isChapter?.(i) ? "Open chapter" : "Open card"}</T>
+            <Icon name="arrowUpRight" size={14} color={colors.text} />
+          </Pressable> : null}
+          {actions ? actions(i) : null}{/* 98b: the Important star + Report */}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** REQ-9507: a set made from 2-3 cards: which one to open. */
+export function CardChooser({ cards, onPick, onClose }: { cards: CardRef[]; onPick: (c: CardRef) => void; onClose: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <Scrim onClose={onClose}>
+      <GlassSurface testID="match-card-chooser" kind="sheet" radius={26} style={styles.sheet}>
+        <T variant="eyebrow" style={{ color: colors.textTertiary }}>OPEN CARD</T>
+        <T variant="title">Which card?</T>
+        {cards.map((c, i) => <GlassButton key={c.card_id} testID={`match-card-choice-${i}`} label={c.title} onPress={() => onPick(c)} />)}
+        <GlossyCTA testID="match-card-chooser-close" label="Cancel" onPress={onClose} />
+      </GlassSurface>
+    </Scrim>
+  );
+}
+
 const titles = new Map<string, string>();
 /** REQ-9426: the learned peek: anchor, its facts, the why line and the source card title (looked up once per chapter). */
-export function Peek({ l, chapter, onClose }: { l: Learned; chapter: string; onClose: () => void }) {
+export function Peek({ l, chapter, onClose, onCard, cardLabel = "Open card" }: { l: Learned; chapter: string; onClose: () => void; onCard?: () => void; cardLabel?: string }) {
   const { colors } = useTheme();
   const [n, tick] = useState(0); // n < 0: the titles could not load
   useEffect(() => {
@@ -98,6 +140,7 @@ export function Peek({ l, chapter, onClose }: { l: Learned; chapter: string; onC
         {l.why ? <T testID="match-peek-why" variant="callout" tone="secondary">{l.why}</T> : null}
         {pending ? <View testID="match-peek-source-pending" accessibilityLabel="Loading the source card" style={[styles.srcPh, { backgroundColor: colors.hairline }]} />
           : <T testID="match-peek-source" variant="caption" tone="tertiary">{src ? `From the card: ${src}` : "From your Wit Cards"}</T>}
+        {onCard ? <GlassButton testID={cardLabel === "Open card" ? "match-peek-open-card" : "match-peek-open-chapter"} label={cardLabel} onPress={onCard} /> : null}{/* REQ-9507: results only, when the card resolved */}
         <GlossyCTA testID="match-peek-close" label="Close" onPress={onClose} />
       </GlassSurface>
     </Scrim>
@@ -215,7 +258,13 @@ const styles = StyleSheet.create({
   lifeGlint: { position: "absolute", left: 2.5, top: 2.5, width: 4, height: 5, borderRadius: 3, backgroundColor: "rgba(255,255,255,0.7)" },
   srcPh: { height: 10, width: "55%", borderRadius: 5, marginVertical: 3, opacity: 0.8 }, // the caption line's height (16)
   tip: { paddingHorizontal: 14, paddingVertical: 10 },
-  strip: { gap: 8, paddingVertical: 2 },
+  strip: { gap: 8, paddingVertical: 2, alignItems: "center" },
+  stripBox: { height: 38, flexGrow: 0, justifyContent: "center" },
+  stripScroll: { height: 38, flexGrow: 0 },
+  list: { gap: 8 },
+  lrow: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
+  lchip: { flex: 1, maxWidth: undefined, minHeight: 40 },
+  open: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, borderWidth: 1, paddingHorizontal: 12, minHeight: 40 },
   chip: { borderRadius: 999, borderWidth: 1, paddingHorizontal: 12, minHeight: 34, justifyContent: "center", maxWidth: 220 },
   sheet: { padding: 20, gap: 10, width: "100%", maxWidth: 460 },
   holdWrap: { position: "absolute", left: 16, right: 16, top: "30%", alignItems: "center" },

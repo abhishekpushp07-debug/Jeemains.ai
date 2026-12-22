@@ -1,49 +1,45 @@
-# Sample sheet · jee-chem-12-biomolecules · 20 of 96 factory sets (v2)
+# Sample sheet · jee-chem-12-biomolecules · 20 of 121 factory sets (v2)
 
-## 1. Aldose vs Ketose  ·  L15 (concept)  ·  `mf-wc-chem12-b-v3-007`
-- level reason: Foundational functional group classification.
-- why: Basic structural categorization of monosaccharides based on their carbonyl position.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-007
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Aldose: -CHO at C₁ | 15 | Aldoses have the carbonyl group at the end of the carbon chain (C1), forming an aldehyde. | wc-chem12-b-v3-007 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Ketose: >C=O at C₂ | 15 | Ketoses have the carbonyl group typically at the C2 position, forming a ketone. | wc-chem12-b-v3-007 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Glyceraldehyde: Aldotriose | 30 | Glyceraldehyde (C₃H₆O₃) has a -CHO group (Aldotriose). | wc-chem12-b-v3-007 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 2. Tetrose  ·  L15 (concept)  ·  `mf-wc-chem12-b-v3-145`
-- level reason: Fundamental classification of monosaccharides.
-- why: A monosaccharide containing exactly four carbon atoms.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-145
+## 1. Carbo­hydrates  ·  L15 (concept)  ·  `mf-wc-chem12-b-v3-001`
+- level reason: Introductory definition of the biomolecule class.
+- why: Basic definition of biomolecules based on functional groups and optical activity.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-001
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Contains 4 carbon atoms | 10 | If a sugar contains four carbon atoms, it is generically termed a tetrose. | wc-chem12-b-v3-145 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Aldotetrose: C₁ aldehyde | 20 | If the carbonyl is an aldehyde at C1, it is an aldotetrose | wc-chem12-b-v3-145 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Ketotetrose: C₂ ketone | 20 | if it is a ketone at C2, it is a ketotetrose. | wc-chem12-b-v3-145 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Most are optically active | 25 | Most are optically active because they possess asymmetric carbon atoms. | wc-chem12-b-v3-001 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | In nature: D-isomers rule | 30 | In nature, D-isomers are most prevalent. | wc-chem12-b-v3-001 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Acetic acid is NOT a carb | 40 | some compounds like acetic acid follow it but are not carbohydrates. | wc-chem12-b-v3-001 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 3. DNA vs RNA Role  ·  L20 (concept)  ·  `mf-wc-chem12-b-v3-071`
-- level reason: Basic functional differences in biomolecules.
-- why: Defines the flow of genetic information (Central Dogma) in cells.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-071
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | DNA: genetic reservoir | 10 | DNA acts as the chemical foundation of heredity | wc-chem12-b-v3-071 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | mRNA: carries code | 25 | mRNA carries the code (transcription) | wc-chem12-b-v3-071 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | tRNA: fetches amino acids | 25 | tRNA fetches amino acids | wc-chem12-b-v3-071 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 4 | rRNA: protein machinery | 25 | rRNA provides the machinery | wc-chem12-b-v3-071 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 4. Glycine  ·  L20 (structure)  ·  `mf-wc-chem12-b-v3-170`
-- level reason: Fundamental amino acid structure and properties.
-- why: Glycine, the simplest α-amino acid, is named after the Greek word 'glykos' meaning sweet, due to its characteristic taste.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-170
+## 2. Chromo­somes  ·  L15 (structure)  ·  `mf-wc-chem12-b-v3-104`
+- level reason: Foundation of molecular genetics.
+- why: Physical carriers of genetic information in the cell.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-104
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Side chain R = H | 15 | Glycine is the only achiral α-amino acid because its side chain (R) is simply a hydrogen atom. | wc-chem12-b-v3-170 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Only achiral amino acid | 40 | It is the only natural amino acid without a stereocenter. | wc-chem12-b-v3-170 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Codes: Gly, G | 10 | represented by the three-letter code 'Gly' and the one-letter code 'G'. | wc-chem12-b-v3-170 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Site: cell nucleus | 10 | Within the nucleus, distinct particles called chromosomes act as the physical carriers | wc-chem12-b-v3-104 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Role: transmit traits | 15 | transmit genetic traits from one generation to the next. | wc-chem12-b-v3-104 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 3. Vitamin C  ·  L20 (value)  ·  `mf-wc-chem12-b-v3-058`
+- level reason: Foundational dietary vitamin knowledge.
+- why: Vitamin C, found in citrus fruits, is an antioxidant essential for collagen and gum health; its lack causes scurvy.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-058
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Name: Ascorbic acid | 15 | Vitamin C, or ascorbic acid, is a powerful water-soluble antioxidant. | wc-chem12-b-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Lack causes Scurvy | 20 | A primary symptom of deficiency is scurvy, characterized by bleeding gums and delayed wound healing. | wc-chem12-b-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 4. Vitamin sources  ·  L20 (concept)  ·  `mf-wc-chem12-b-v3-161`
+- level reason: Introductory biological chemistry facts.
+- why: Plants can synthesize almost all vitamins, making them the fundamental source of these essential food factors.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-161
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Plants: primary producers | 10 | Plants can synthesize almost all vitamins, making them the fundamental source of these essential food factors. | wc-chem12-b-v3-161 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Human: Vitamin D via sunlight | 40 | the human body can produce Vitamin D (via sunlight) and some others via gut flora | wc-chem12-b-v3-161 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 5. Tertiary structure  ·  L25 (structure)  ·  `mf-wc-chem12-b-v3-044`
 - level reason: Fundamental biology-chemistry interface for Class 12.
@@ -56,145 +52,141 @@
 | 2 | Forms fibrous or globular | 20 | This level of organization determines whether the protein is fibrous or globular. | wc-chem12-b-v3-044 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Stabilized by S−S linkages | 40 | Stability is provided by a variety of interactions: hydrogen bonds, disulfide linkages (Cys-Cys) | wc-chem12-b-v3-044 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 6. Functional RNA  ·  L25 (process)  ·  `mf-wc-chem12-b-v3-089`
-- level reason: Biochemical machinery for protein synthesis.
-- why: Three distinct types of RNA necessary for protein synthesis.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-089
+## 6. Vitamin A  ·  L25 (value)  ·  `mf-wc-chem12-b-v3-098`
+- level reason: Basic classification and dietary sources are foundational Class 12 biology/chemistry.
+- why: Vitamin A is a fat-soluble vitamin found predominantly in fish liver oil, carrots, butter, and milk, essential for visual health.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-098
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | mRNA: carries genetic code | 20 | Messenger RNA (mRNA) carries the coded genetic sequence from DNA to the ribosomes. | wc-chem12-b-v3-089 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | rRNA: structural core | 25 | Ribosomal RNA (rRNA) forms the structural and catalytic core of the ribosomes | wc-chem12-b-v3-089 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | tRNA: amino acid adapter | 30 | Transfer RNA (tRNA) acts as an adapter, bringing the correct amino acids to the ribosome | wc-chem12-b-v3-089 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Source: fish liver oil | 15 | Natural sources include animal products like fish liver oil, butter, and milk | wc-chem12-b-v3-098 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Source: carrots | 15 | plant sources rich in carotenoids like carrots. | wc-chem12-b-v3-098 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Risk: hypervitaminosis | 45 | excess intake of fat-soluble vitamins can lead to hypervitaminosis since they are not readily excreted in urine. | wc-chem12-b-v3-098 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 7. (+) and (−) Sign  ·  L30 (value)  ·  `mf-wc-chem12-b-v3-015`
-- level reason: Experimental optical property identification.
-- why: Indicates the physical direction in which a molecule rotates plane-polarized light.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-015
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | (+) = Dextrorotatory | 20 | rotates plane-polarized light to the right (clockwise) is called dextrorotatory and is denoted by the (+) sign | wc-chem12-b-v3-015 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | (−) = Laevorotatory | 20 | rotation to the left (counter-clockwise) is laevorotatory, denoted by (-) or 'l'. | wc-chem12-b-v3-015 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 8. Protein denat­uration  ·  L30 (process)  ·  `mf-wc-chem12-b-v3-047`
-- level reason: Standard concept in biomolecules curriculum.
-- why: Explains how environmental stress leads to loss of biological function.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-047
+## 7. Fructose  ·  L25 (structure)  ·  `mf-wc-chem12-b-v3-153`
+- level reason: Core monosaccharide properties.
+- why: The sweetest natural sugar, an important ketohexose isomer of glucose.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-153
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 1° structure stays intact | 45 | the covalent peptide bonds of the primary structure are not broken during this process. | wc-chem12-b-v3-047 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | H-bonds are disrupted | 35 | When exposed to heat (thermal energy) or changes in pH (chemical stress), the delicate stabilizing interactions like hydrogen bonds are disrupted. | wc-chem12-b-v3-047 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Irreversible: boiled egg | 20 | In many cases, like the boiling of an egg, this change is permanent. | wc-chem12-b-v3-047 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Formula: C₆H₁₂O₆ | 10 | It shares the molecular formula C₆H₁₂O₆ with glucose, making them functional isomers. | wc-chem12-b-v3-153 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Is a Ketohexose | 20 | fructose is a ketohexose, meaning it contains a ketonic carbonyl group located at carbon number 2. | wc-chem12-b-v3-153 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Is strongly levorotatory | 40 | It belongs to the D-series but is strongly levorotatory, hence the name D(-)-fructose. | wc-chem12-b-v3-153 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 4 | Forms a furanose ring | 50 | In the solid state and in solution, it primarily exists as a five-membered cyclic furanose ring. | wc-chem12-b-v3-153 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 9. Simple proteins  ·  L30 (concept)  ·  `mf-wc-chem12-b-v3-088`
-- level reason: Biochemical classification of proteins.
-- why: Proteins composed exclusively of amino acid residues.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-088
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Gives only α-amino acids | 25 | yield only α-amino acids upon complete chemical or enzymatic hydrolysis. | wc-chem12-b-v3-088 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Examples: albumin, globulin | 35 | Common examples include albumin and globulin. | wc-chem12-b-v3-088 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | No non-protein groups | 40 | no non-protein groups (like carbohydrates or lipids) are produced. | wc-chem12-b-v3-088 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 10. Histidine  ·  L30 (structure)  ·  `mf-wc-chem12-b-v3-135`
-- level reason: Core amino acid knowledge for JEE/NEET Biomolecules.
-- why: Essential basic amino acid whose side chain acts as a biological pH switch in enzyme catalysis.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-135
+## 8. Quaternary structure  ·  L30 (structure)  ·  `mf-wc-chem12-b-v3-045`
+- level reason: Higher-order protein architecture detail.
+- why: Describes the assembly of multiple polypeptide subunits into a functional protein.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-045
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Side chain: Imidazole | 15 | Histidine is characterized by its imidazole side chain, which contains two nitrogen atoms. | wc-chem12-b-v3-135 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Side chain pKa ≈ 6.0 | 75 | Because Histidine's side chain pKa is ~6.0, small changes in cellular pH can change its charge | wc-chem12-b-v3-135 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | pH 7.4: Mostly uncharged | 80 | at pH 7.4, the majority of Histidine side chains are actually uncharged. | wc-chem12-b-v3-135 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Needs ≥ 2 subunits | 25 | This level of organization is only found in proteins with more than one chain | wc-chem12-b-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Eg: Haemoglobin tetramer | 35 | Haemoglobin is a tetramer consisting of four subunits: two α-chains and two β-chains. | wc-chem12-b-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem12-b-v3-044: Quaternary requires separate polypeptide chains; tertiary is the fold of a single chain. |
 
-## 11. Structural Denat­uration  ·  L35 (process)  ·  `mf-wc-chem12-b-v3-048`
-- level reason: Focuses on the fate of specific structural levels during stress.
-- why: Focuses on which structural levels are lost vs preserved in a denatured state.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-048
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 2° and 3° are destroyed | 40 | heavy metal ions, heat, or organic solvents disrupt the secondary (α-helix, β-pleated sheet) and tertiary folds. | wc-chem12-b-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Active sites are lost | 35 | Because these folds are responsible for the protein's 'active site' or 'binding pocket', the protein becomes non-functional. | wc-chem12-b-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Milk curdling: pH drop | 25 | When milk is curdled by adding lactic acid (produced by bacteria), the pH drops. | wc-chem12-b-v3-048 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 12. Starch hydrolysis  ·  L35 (process)  ·  `mf-wc-chem12-b-v3-147`
-- level reason: Covers specific industrial conditions (T, P, catalyst) for a major reaction.
-- why: Industrial method to produce large-scale glucose for food and medicine.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-147
+## 9. Vitamin A deficiency  ·  L30 (concept)  ·  `mf-wc-chem12-b-v3-099`
+- level reason: Direct links between deficiency and clinical conditions (NCERT standard).
+- why: Lack of Vitamin A causes Xerophthalmia (corneal hardening) and Night Blindness, leading to significant impairment of the visual system.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-099
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Catalyst: Dilute H₂SO₄ | 30 | When boiled with dilute H₂SO₄ at a specific temperature of 393 K under 2-3 atmospheres of pressure | wc-chem12-b-v3-147 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Temp: 393 K | 35 | Large-scale glucose is synthesized by acid-catalyzed hydrolysis of starch at 393 K and 2-3 atm pressure. | wc-chem12-b-v3-147 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Pressure: 2−3 atm | 35 | the glycosidic linkages in the starch polymer break down completely to yield individual glucose monomers. | wc-chem12-b-v3-147 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Causes Night Blindness | 20 | Deficiency leads to 'Night Blindness', where the individual struggles to see in dim light | wc-chem12-b-v3-099 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Causes Xerophthalmia | 35 | Xerophthalmia', characterized by the abnormal dryness and eventual hardening of the cornea | wc-chem12-b-v3-099 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 13. Tertiary folding forces  ·  L40 (concept)  ·  `mf-wc-chem12-b-v3-046`
-- level reason: Requires knowledge of specific amino acid interactions.
-- why: Different covalent and non-covalent bonds that lock a protein into its native 3D shape.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-046
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Covalent S−S linkages | 50 | covalent disulphide (-S-S-) linkages between cysteine residues provide strong structural reinforcement. | wc-chem12-b-v3-046 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Sensitivity: temp & pH | 35 | These forces are sensitive to the environment, such as temperature and pH. | wc-chem12-b-v3-046 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 14. Paternity testing  ·  L40 (process)  ·  `mf-wc-chem12-b-v3-093`
-- level reason: Logical application of DNA fingerprinting principles.
-- why: Determining biological parentage via DNA inheritance patterns.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-093
+## 10. Cysteine  ·  L30 (structure)  ·  `mf-wc-chem12-b-v3-131`
+- level reason: Core biochemistry topic focusing on specific amino acid side chains.
+- why: Crucial for forming disulfide bridges that stabilize protein structures.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-131
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Child = 1/2 Mom + 1/2 Dad | 20 | Child DNA = 1/2Mother + 1/2Father | wc-chem12-b-v3-093 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Unique bands: from Father | 55 | sequence motif in the child's DNA profile that does not match the mother must originate from the biological father. | wc-chem12-b-v3-093 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Exclusion: 100% definitive | 40 | If he lacked Y, he would be 100% excluded. | wc-chem12-b-v3-093 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Side chain: -CH₂SH | 15 | Its unique feature is the thiol (sulfhydryl) group, -SH, in its side chain (-CH₂SH). | wc-chem12-b-v3-131 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Forms disulfide bond | 40 | This group is highly reactive and can undergo oxidation to form a disulfide bond (-S-S-) with another cysteine residue. | wc-chem12-b-v3-131 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Cys + Cys → Cystine + 2 H | 55 | Two cysteine molecules (M = 121 g/mol each) can oxidize to form one cystine molecule. In this process, 2 atoms of Hydrogen are removed. | wc-chem12-b-v3-131 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 15. Har Gobind Khorana  ·  L40 (process)  ·  `mf-wc-chem12-b-v3-157`
-- level reason: Biographical science history required for contextual biology and chemistry knowledge.
-- why: Pioneering scientist who deciphered how DNA translates to proteins.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-157
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Nobel: 1968 Medicine | 30 | In 1968, he was awarded the Nobel Prize in Medicine and Physiology alongside Marshall Nirenberg and Robert Holley. | wc-chem12-b-v3-157 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Work: Deciphered genetic code | 40 | Their collective work successfully cracked the genetic code, proving how nucleotide sequences translate into proteins. | wc-chem12-b-v3-157 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Mentor: Vladimir Prelog | 70 | After his M.Sc. at Punjab University, his scientific philosophy was shaped by Professor Vladimir Prelog. | wc-chem12-b-v3-157 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 16. β-Pleated Sheet  ·  L45 (structure)  ·  `mf-wc-chem12-b-v3-043`
-- level reason: Detailed structural understanding of a specific secondary form.
-- why: A sheet-like secondary structure providing tensile strength to proteins.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-043
+## 11. D-(−)-fruc­tose  ·  L35 (structure)  ·  `mf-wc-chem12-b-v3-021`
+- level reason: Core biomolecule with specific structural and chemical properties.
+- why: A ketohexose that forms furanose rings and acts as a reducing sugar.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-021
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Chains: Fully extended | 35 | polypeptide chains are stretched out to nearly their maximum possible extension | wc-chem12-b-v3-043 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | H-bond: Intermolecular | 40 | held together by intermolecular hydrogen bonds | wc-chem12-b-v3-043 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Rise: ~3.5 Å per residue | 80 | Silk fibroin β-sheets have ~3.5 Å rise per residue | wc-chem12-b-v3-043 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Type: ketohexose | 20 | Fructose (C₆H₁₂O₆) is a ketohexose found in fruits and honey | wc-chem12-b-v3-021 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Ring: 5-membered furanose | 40 | form a five-membered hemiacetal ring. This structure is called furanose | wc-chem12-b-v3-021 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Property: reducing sugar | 75 | Fructose is a reducing sugar because, in basic solution, it tautomerizes to glucose/mannose | wc-chem12-b-v3-021 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 17. Oxidore­ductase  ·  L45 (process)  ·  `mf-wc-chem12-b-v3-140`
-- level reason: Specific enzyme classification from NCERT Biology/Chemistry.
-- why: Class of enzymes that catalyze simultaneous redox reactions in biological systems.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-140
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Transfers e⁻, H, or O atoms | 40 | They facilitate the transfer of electrons, hydrogen atoms, or oxygen atoms between molecules. | wc-chem12-b-v3-140 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Needs a reduction partner | 50 | one substrate (the electron donor) undergoes oxidation, while another substrate (the electron acceptor) is simultaneously reduced. | wc-chem12-b-v3-140 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Suffix: -ase | 10 | end with the suffix '-ase'. | wc-chem12-b-v3-140 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 18. Nucleoside  ·  L50 (structure)  ·  `mf-wc-chem12-b-v3-066`
-- level reason: Understanding the naming and linkages of nucleosides.
-- why: A nucleoside is a base-sugar unit formed by attaching the base to the C1' position of the pentose sugar.
-- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-066
+## 12. Beri beri  ·  L35 (concept)  ·  `mf-wc-chem12-b-v3-121`
+- level reason: Pathological consequences of vitamin deficiency
+- why: Disease caused by Thiamine deficiency affecting nerves and heart.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-121
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | β-N-glycosidic linkage | 65 | It is formed when a nitrogenous base attaches to the 1' carbon atom of the pentose sugar via a β-N-glycosidic linkage. | wc-chem12-b-v3-066 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Sugar carbons use 1', 2' | 40 | The carbons of the sugar are numbered 1', 2', 3', 4', and 5' to distinguish them from the atoms of the nitrogenous base. | wc-chem12-b-v3-066 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Cause: B₁ deficiency | 15 | Beri beri is the classic deficiency disease associated with a lack of Vitamin B1 | wc-chem12-b-v3-121 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Symptom: loss of appetite | 30 | Clinical symptoms include a severe loss of appetite (anorexia) and retarded growth | wc-chem12-b-v3-121 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 13. L-Amino Acids  ·  L40 (structure)  ·  `mf-wc-chem12-b-v3-034`
+- level reason: Differentiates configuration from rotation, a common JEE confusion.
+- why: Standard nomenclature for the spatial arrangement of amino acids in proteins.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-034
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | -NH₂: On the left | 20 | the -NH₂ group is located on the left side of the vertical axis | wc-chem12-b-v3-034 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | L ≠ Levorotatory | 55 | 'L' does not necessarily mean 'levorotatory' (rotation to the left) | wc-chem12-b-v3-034 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 14. Adrenal Cortex  ·  L40 (concept)  ·  `mf-wc-chem12-b-v3-078`
+- level reason: Detailed functional knowledge of endocrine glands.
+- why: Produces steroids for metabolism and electrolyte balance.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-078
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Cortisol: carbohydrate met | 35 | Glucocorticoids, such as cortisol, are primarily involved in carbohydrate metabolism | wc-chem12-b-v3-078 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Aldosterone: salt balance | 35 | Mineralocorticoids, like aldosterone, act on the kidneys to regulate the excretion of water and salts | wc-chem12-b-v3-078 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 15. Pernicious Anaemia  ·  L40 (concept)  ·  `mf-wc-chem12-b-v3-124`
+- level reason: Specific medical condition resulting from biochemical deficiency
+- why: Specifically linked to B₁₂ deficiency, distinguishing it from iron-deficiency anaemia.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-124
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Cause: B₁₂ deficiency | 20 | Vitamin B12 deficiency leads to Pernicious Anaemia, characterized by Red Blood Cells (RBCs) being deficient in haemoglobin. | wc-chem12-b-v3-124 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | RBCs: Abnormally large | 55 | RBCs do not divide properly and become abnormally large (megaloblastic) | wc-chem12-b-v3-124 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 16. Amylose  ·  L45 (structure)  ·  `mf-wc-chem12-b-v3-026`
+- level reason: Detailed component analysis of starch.
+- why: The linear, water-soluble component of starch.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-026
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Is water-soluble | 40 | helix is responsible for the solubility in water (compared to amylopectin) | wc-chem12-b-v3-026 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem12-b-v3-027: Amylose is the water-soluble component of starch; amylopectin is insoluble. |
+| 2 | Only C₁-C₄ linkages | 50 | monomers are held together solely by C1-C4 glycosidic linkages | wc-chem12-b-v3-026 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Forms helical structure | 60 | Because it is unbranched, the chain can form a helical structure in space | wc-chem12-b-v3-026 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 17. Nucleotide  ·  L45 (structure)  ·  `mf-wc-chem12-b-v3-062`
+- level reason: Detailing the chemical components and their connectivity.
+- why: A nucleotide is the monomeric unit of nucleic acids, comprising a pentose sugar, a nitrogenous base, and phosphoric acid.
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-062
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Base at 1' position | 50 | The sugar is the central structural component, with the base attached to the 1' position | wc-chem12-b-v3-062 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Phosphate at 5' position | 50 | the phosphate group attached to the 5' position. This arrangement allows nucleotides to link together | wc-chem12-b-v3-062 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 18. Glycocon­jugates  ·  L45 (concept)  ·  `mf-wc-chem12-b-v3-166`
+- level reason: Advanced biological chemistry concepts beyond simple sugars.
+- why: In living systems, carbohydrates often covalentely bond with proteins and lipids to form essential glycoconjugates like glycoproteins and gl
+- lint/fit: clean · schema: ok · sources: wc-chem12-b-v3-166
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Sugar + Protein: glycoprotein | 30 | When linked to proteins, they form glycoproteins; when linked to lipids, they form glycolipids. | wc-chem12-b-v3-166 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Cell walls: peptidoglycans | 50 | the cell walls of bacteria are composed of peptidoglycans (sugar-protein complexes). | wc-chem12-b-v3-166 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 19. Anomers  ·  L60 (concept)  ·  `mf-wc-chem12-b-v3-018`
 - level reason: Key stereochemical concept in sugar chemistry.

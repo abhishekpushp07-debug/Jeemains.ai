@@ -1,0 +1,192 @@
+{
+"specs": {
+"Ammonia synthesis N2 (g) + 3H2 (g) ⇌ 2NH3 (g) has Kc = 1.7 × 10² at 500 K.": {
+"family": "eqconc",
+"kf": 170.0,
+"kr": 1,
+"A0": 1,
+"caption": "Equilibrium of N₂ + 3H₂ ⇌ 2NH₃"
+},
+"Reaction H2(g) + Br2(g) ⇌ 2HBr(g) has Kc = 1.6 × 10⁵ at 1024 K.": {
+"family": "eqconc",
+"kf": 160000.0,
+"kr": 1,
+"A0": 1,
+"caption": "Equilibrium of H₂ + Br₂ ⇌ 2HBr"
+},
+"The water gas shift reaction has Kp = 10.1 at 400°C.": {
+"family": "kpkc",
+"Kc": 10.1,
+"T": 673,
+"dn": 0,
+"caption": "Water gas shift reaction Kₚ at 400°C"
+},
+"Vinegar sample pH is measured as 3.76.": {
+"family": "phscale",
+"H": 0.000174,
+"caption": "pH of vinegar sample"
+},
+"The first ionization constant (Ka1) of hydrogen sulphide H2S is 9.1 × 10⁻⁸.": {
+"family": "weakacid",
+"Ka": 9.1e-08,
+"C": 0.1,
+"caption": "First ionization of hydrogen sulphide"
+},
+"The ionization constant for acetic acid Ka is 1.74 × 10⁻⁵.": {
+"family": "weakacid",
+"Ka": 1.74e-05,
+"C": 0.1,
+"caption": "Ionization of acetic acid"
+},
+"A 0.1M bromoacetic acid solution has a degree of ionization α of 0.132.": {
+"family": "weakacid",
+"Ka": 0.002,
+"C": 0.1,
+"caption": "Ionization of 0.1M bromoacetic acid"
+},
+"A 0.005M solution of the base codeine has a pH of 9.95.": {
+"family": "phscale",
+"H": 1.12e-10,
+"caption": "pH of 0.005M codeine solution"
+},
+"Human muscle-fluid maintains a slightly acidic pH of 6.83.": {
+"family": "phscale",
+"H": 1.48e-07,
+"caption": "pH of human muscle-fluid"
+},
+"Human stomach fluid is highly acidic with a pH of approximately 1.2.": {
+"family": "phscale",
+"H": 0.063,
+"caption": "pH of human stomach fluid"
+},
+"Human blood is maintained at a slightly basic pH of 7.38.": {
+"family": "phscale",
+"H": 4.17e-08,
+"caption": "pH of human blood"
+},
+"Tomato juice typically has a pH of approximately 4.2.": {
+"family": "phscale",
+"H": 6.31e-05,
+"caption": "pH of tomato juice"
+},
+"A 0.1M solution of cyanic acid (HCNO) has a pH of 2.34.": {
+"family": "phscale",
+"H": 0.00457,
+"caption": "pH of 0.1M cyanic acid"
+},
+"Nitrous acid (HNO2) has an ionization constant Ka of 4.5 × 10⁻⁴.": {
+"family": "weakacid",
+"Ka": 0.00045,
+"C": 0.1,
+"caption": "Ionization of nitrous acid"
+},
+"Chloroacetic acid has an ionization constant Ka of 1.35 × 10⁻³.": {
+"family": "weakacid",
+"Ka": 0.00135,
+"C": 0.1,
+"caption": "Ionization of chloroacetic acid"
+},
+"Silver chromate (Ag2CrO4) has a solubility product Ksp of 1.1 × 10⁻¹².": {
+"family": "ksp",
+"salt": "Ag₂CrO₄",
+"Ksp": 1.1e-12,
+"x": 2,
+"y": 1,
+"common": 0,
+"caption": "Solubility product of Silver chromate"
+},
+"Silver bromide (AgBr) has a solubility product Ksp of 5.0 × 10⁻¹³.": {
+"family": "ksp",
+"salt": "AgBr",
+"Ksp": 5e-13,
+"x": 1,
+"y": 1,
+"common": 0,
+"caption": "Solubility product of Silver bromide"
+}
+},
+"report": {
+"template_planned": 43,
+"spec_written": 38,
+"code_ok": 37,
+"judged_ok": 17,
+"ideas": 52,
+"template_coverage_after": 0.327
+},
+"why": {
+"Barium sulphate molar solubility S at 298 K is 1.05 × 10⁻⁵ mol L⁻¹.": "Incorrect Ksp and solubility values for Barium sulphate.",
+"The solubility product constant Ksp of salt A2X3 is 1.1 × 10⁻²³ at 298 K.": "Formula and value for molar solubility s are incorrect.",
+"Reaction 2NOCl (g) ⇌ 2NO (g) + Cl2 (g) has Kp = 1.8 × 10⁻² at 500 K.": "Kc value shown does not match Kp for this reaction.",
+"The reaction NO (g) + O3 (g) ⇌ NO2 (g) + O2 (g) has Kc = 6.3 × 10¹⁴.": "Incorrect axes labels and strange flat concentration curve.",
+"The synthesis of nitrous oxide 2N2 (g) + O2 (g) ⇌ 2N2O (g) has Kc = 2.0 × 10⁻³⁷.": "Reaction concentration curves are completely flat and incorrect.",
+"For 2SO2(g) + O2(g) ⇌ 2SO3 (g), Kp = 2.0 × 10¹⁰ /bar at 450 K.": "Kc value does not correctly correspond to given Kp.",
+"Standard Gibbs energy ΔfG° values at 298K: NO2 (52.0), NO (87.0), O2 (0) kJ/mol.": "Uses generic log K instead of specific reaction data",
+"Dihydrogen production from natural gas via CH4 (g) + H2O (g) ⇌ CO (g) + 3H2 (g) is endothermic.": "Generic template fails specific methane steam reforming data",
+"Decomposition PCl5 (g) ⇌ PCl3 (g) + Cl2 (g) has reaction enthalpy ΔrH° = 124.0 kJ/mol.": "Generic template fails specific PCl5 decomposition enthalpy",
+"A 0.02M solution of pyridinium hydrochloride salt has a pH of 3.44.": "Incorrect formula and label referencing NH4Cl instead of pyridinium hydrochloride.",
+"Ammonium nitrate (NH4NO3) salt forms an acidic solution in water.": "Incorrect formula and label referencing NH4Cl instead of ammonium nitrate.",
+"Cupric iodate [Cu(IO3)2] has a solubility product Ksp of 7.4 × 10⁻⁸.": "Incorrect formula: Cu(IO3)2 gives s = (Ksp / 4)^(1/3), but expression says 4."
+},
+"figplan": {
+"Barium sulphate molar solubility S at 298 K is 1.05 × 10⁻⁵ mol L⁻¹.": "concept",
+"The solubility product constant Ksp of salt A2X3 is 1.1 × 10⁻²³ at 298 K.": "concept",
+"The molar solubility S of A2X3 calculated from its Ksp is 1.0 × 10⁻⁵ mol/L.": "ksp",
+"Barium ion is quantitatively estimated by precipitation as its insoluble sulphate salt.": "photo:barium sulphate precipitate",
+"For a weak acid HX, the ratio [X⁻] / [HX] equals Ka / [H⁺].": "concept",
+"Solubility S at specific pH relates to Ksp by Ksp = S² {Ka / (Ka + [H⁺])}.": "concept",
+"The pH-dependent solubility formula is S = {Ksp ([H⁺] + Ka) / Ka}¹/².": "concept",
+"Water ionization always satisfies the relationship pH + pOH = pKw.": "concept",
+"pH paper determines the pH of fresh juices, soft drinks, body fluids, and water.": "photo:pH indicator paper",
+"Reaction 2NOCl (g) ⇌ 2NO (g) + Cl2 (g) has Kp = 1.8 × 10⁻² at 500 K.": "concept",
+"The reaction NO (g) + O3 (g) ⇌ NO2 (g) + O2 (g) has Kc = 6.3 × 10¹⁴.": "concept",
+"The synthesis of nitrous oxide 2N2 (g) + O2 (g) ⇌ 2N2O (g) has Kc = 2.0 × 10⁻³⁷.": "concept",
+"For 2SO2(g) + O2(g) ⇌ 2SO3 (g), Kp = 2.0 × 10¹⁰ /bar at 450 K.": "concept",
+"Ammonia synthesis N2 (g) + 3H2 (g) ⇌ 2NH3 (g) has Kc = 1.7 × 10² at 500 K.": "eqconc",
+"Water and CO reach equilibrium at 725 K: H2O (g) + CO (g) ⇌ H2 (g) + CO2 (g).": "concept",
+"The equilibrium constant Kc for N2 (g) + 3H2 (g) ⇌ 2NH3 (g) at 500 K is 0.061.": "kpkc",
+"Standard Gibbs energy ΔfG° values at 298K: NO2 (52.0), NO (87.0), O2 (0) kJ/mol.": "concept",
+"Reaction H2(g) + Br2(g) ⇌ 2HBr(g) has Kc = 1.6 × 10⁵ at 1024 K.": "eqconc",
+"Dihydrogen production from natural gas via CH4 (g) + H2O (g) ⇌ CO (g) + 3H2 (g) is endothermic.": "concept",
+"Decomposition PCl5 (g) ⇌ PCl3 (g) + Cl2 (g) has reaction enthalpy ΔrH° = 124.0 kJ/mol.": "concept",
+"Industrial methane is primarily extracted from natural gas sources.": "photo:natural gas well",
+"High temperature steam reacts with methane to form CO and H2 in stage one.": "concept",
+"The water gas shift reaction has Kp = 10.1 at 400°C.": "kpkc",
+"Chlorine dissociation Cl2 (g) ⇌ 2Cl (g) has a very low Kc of 5 × 10⁻³⁹.": "concept",
+"Nitrosyl chloride synthesis Cl2 (g) + 2NO (g) ⇌ 2NOCl (g) has Kc = 3.7 × 10⁸.": "eqconc",
+"Nitryl chloride formation Cl2 (g) + 2NO2 (g) ⇌ 2NO2Cl (g) has Kc = 1.8.": "concept",
+"Ozone formation 3O2 (g) ⇌ 2O3 (g) has Kc = 2.0 × 10⁻⁵⁰ at 25°C.": "concept",
+"Equilibrium concentration of O2 in air at 25°C is 1.6 × 10⁻² M.": "concept",
+"Soft drinks typically contain a hydrogen ion concentration of 3.8 × 10⁻³ M.": "concept",
+"Vinegar sample pH is measured as 3.76.": "phscale",
+"The ionization constant of hydrofluoric acid HF at 298 K is 6.8 × 10⁻⁴.": "concept",
+"The ionization constant of formic acid HCOOH at 298 K is 1.8 × 10⁻⁴.": "weakacid",
+"The ionization constant of hydrocyanic acid HCN at 298 K is 4.8 × 10⁻⁹.": "weakacid",
+"Phenol has an ionization constant Ka of 1.0 × 10⁻¹⁰.": "concept",
+"The first ionization constant (Ka1) of hydrogen sulphide H2S is 9.1 × 10⁻⁸.": "weakacid",
+"The second dissociation constant (Ka2) of hydrogen sulphide H2S is 1.2 × 10⁻¹³.": "weakacid",
+"The ionization constant for acetic acid Ka is 1.74 × 10⁻⁵.": "weakacid",
+"A 0.1M bromoacetic acid solution has a degree of ionization α of 0.132.": "weakacid",
+"Codeine is an alkaloid with the chemical formula C18H21NO3.": "concept",
+"A 0.005M solution of the base codeine has a pH of 9.95.": "phscale",
+"The ionization constant values for aniline are listed in NCERT Table 6.7.": "concept",
+"The pKa value of acetic acid at 298 K is 4.74.": "weakacid",
+"Dimethylamine has a base ionization constant Kb of 5.4 × 10⁻⁴.": "concept",
+"Human muscle-fluid maintains a slightly acidic pH of 6.83.": "phscale",
+"Human stomach fluid is highly acidic with a pH of approximately 1.2.": "phscale",
+"Human blood is maintained at a slightly basic pH of 7.38.": "phscale",
+"Tomato juice typically has a pH of approximately 4.2.": "phscale",
+"Strontium hydroxide Sr(OH)2 has a solubility of 19.23 g/L at 298 K.": "concept",
+"Propanoic acid has an ionization constant Ka of 1.32 × 10⁻⁵.": "concept",
+"A 0.1M solution of cyanic acid (HCNO) has a pH of 2.34.": "phscale",
+"Nitrous acid (HNO2) has an ionization constant Ka of 4.5 × 10⁻⁴.": "weakacid",
+"A 0.02M solution of pyridinium hydrochloride salt has a pH of 3.44.": "concept",
+"NaCl and KBr form neutral solutions; NaCN, NaNO2, and KF form basic solutions.": "concept",
+"Ammonium nitrate (NH4NO3) salt forms an acidic solution in water.": "concept",
+"Chloroacetic acid has an ionization constant Ka of 1.35 × 10⁻³.": "weakacid",
+"The ionic product of water Kw at 310 K is 2.7 × 10⁻¹⁴.": "kw",
+"Table 6.9 provides solubility product constants for various sparingly soluble salts.": "concept",
+"Silver chromate (Ag2CrO4) has a solubility product Ksp of 1.1 × 10⁻¹².": "ksp",
+"Silver bromide (AgBr) has a solubility product Ksp of 5.0 × 10⁻¹³.": "ksp",
+"Cupric iodate [Cu(IO3)2] has a solubility product Ksp of 7.4 × 10⁻⁸.": "concept"
+}
+}

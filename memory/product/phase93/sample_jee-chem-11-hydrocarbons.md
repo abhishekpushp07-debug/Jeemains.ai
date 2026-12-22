@@ -41,7 +41,7 @@
 | 2 | Hybridization: sp | 25 | The shorter length is due to the greater overlap of sp orbitals and the pull of two π bonds. | wc-chem11-h-v3-055 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | s-character: 50% | 35 | The increased s-character (50%) in sp orbitals pulls electrons closer to the nucleus, shortening the bond. | wc-chem11-h-v3-055 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 5. Isomerism in Disub­stituted Benzenes  ·  L20 (concept)  ·  `mf-wc-chem11-h-v3-068`
+## 5. Benzene Isomerism  ·  L20 (concept)  ·  `mf-wc-chem11-h-v3-068`
 - level reason: from the card's own fields
 - why: Two substituents on a benzene ring can be arranged in three ways: ortho (1,2), meta (1,3), and para (1,4).
 - lint/fit: clean · schema: ok · sources: wc-chem11-h-v3-068
@@ -64,7 +64,7 @@
 | 3 | Byproduct: Na₂CO₃ | 30 | the missing carbon is lost as sodium carbonate (Na₂CO₃) | wc-chem11-h-v3-028 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 4 | CaO: keeps NaOH dry | 45 | The CaO keeps the NaOH dry and facilitates the reaction | wc-chem11-h-v3-028 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 7. Benzene sp² geometry  ·  L25 (structure)  ·  `mf-wc-chem11-h-v3-071`
+## 7. Benzene Geometry  ·  L25 (structure)  ·  `mf-wc-chem11-h-v3-071`
 - level reason: Structural basics crucial for understanding molecular shape
 - why: Explains the flat, hexagonal shape of the molecule.
 - lint/fit: clean · schema: ok · sources: wc-chem11-h-v3-071

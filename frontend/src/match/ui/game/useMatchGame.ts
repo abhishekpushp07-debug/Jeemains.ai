@@ -1,28 +1,66 @@
 // Phase 94b/94c: one Match round's life on the REAL rules 2.0.0 engine. Start a server round (POST /sessions with
 // rules_version 2.0.0: the server's rotation picks the deck and returns its sets as the round content) or, with no
 // server, an offline practice round from the cached pack with a local deck pick (never submitted, no level change).
-// Every entry (U/D/L/R swipes - no-ops included - Z undo, H hint) goes through engine `step` with the running-time delta
-// since the previous entry (>= 80 ms: a faster entry is held until it is due); a 250 ms `tick` fires due time-outs.
-// The log (moves, ms, tail_ms, timeouts) is exactly what was passed to the engine; finish submits it and shows the
-// server-verified score, stars, best and next level (saved via levels.ts).
+// Every entry (U/D/L/R swipes, Z undo, H hint) goes through engine `step` with the running-time delta since the previous
+// entry (>= 80 ms: a faster entry is held until it is due); a 250 ms `tick` fires due time-outs. A swipe the engine
+// treats as a no-op (nothing moved, no time-out) is not an entry: its result is discarded and its time stays on the
+// clock for the next entry (same board, same verdict, a shorter log). The log (moves, ms, tail_ms, timeouts) is exactly
+// the entries passed to the engine and committed; finish submits it (logOf), the resume record holds the same thing, and
+// a log never grows past the server's per-round cap (rounds.max_entries, see logCap.ts; the round ends there). Finish shows the server-verified score,
+// stars, best and next level (saved via levels.ts).
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useAccount } from "@/src/account/AccountProvider";
-import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, type Round, type RoundConfig, type RoundEvent, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
+import { capFor, deckContent, type Dir, type Entry, type Event, finishRound, makeRoundConfig, MIN_DELTA_MS, replayRound, type Round, type RoundConfig, type RoundEvent, type RoundLog, type Session, type SetDef, startRound, step, summary, type Summary, tick } from "@/src/match/engine";
+import { clearResumeIf, loadResume, roundLogOf, saveHead, saveLog, sendEnded } from "@/src/match/state/resume";
+import { roundEnd, sendRoundEnd } from "@/src/match/state/events";
+import type { Reward } from "@/src/match/api/group";
 import { finishRound2, loadCatalog, loadPack, startRound2, acceptsChapterIds, ApiError, type Best } from "@/src/match/state/api";
 import { getLevel, setLevel } from "@/src/match/state/levels";
+import { maxEntries } from "@/src/match/state/logCap";
 import { localDeck, type RoundOutcome, type Status, type StatusKind, statusOf, useAppActive, useRunClock } from "@/src/match/state/round";
 
 export type Toast = { key: number; kind: "trap" | "rescue"; title: string; lines: string[] };
 export type Learned = { set: string; anchor: string; facts: string[]; why: string; cards: string[] };
-export type Result = { summary: Summary; practice: boolean; error?: string; levels: { chapter: string; from: number; to: number }[]; round: RoundOutcome };
+export type Result = { summary: Summary; practice: boolean; error?: string; levels: { chapter: string; from: number; to: number }[]; round: RoundOutcome; reward?: Reward | null;
+  traps: { set: string; factId: string; trapSet: string }[]; revise: boolean }; // 98: traps in summary order (set = the set the fact belongs to); revise round // reward: the server's, never computed here
 export type Fx = { events: Event[]; prev: Session; seq: number };
 type Phase = "loading" | "playing" | "finishing" | "results" | "error";
 type G = { content: SetDef[]; byId: Map<string, SetDef>; config: RoundConfig; sid: string | null; moves: string; ms: number[]; timeouts: number[]; lastE: number; played: string[]; pack?: SetDef[] }; // pack: dev only (the Force-trap search)
 const LETTER: Record<Dir, Entry> = { up: "U", down: "D", left: "L", right: "R" };
+/** The log of the entries the engine stepped, closed at `elapsed` (the round clock): what finish submits. */
+const logOf = (cur: G, elapsed: number): RoundLog => roundLogOf({ config: cur.config, moves: cur.moves, ms: cur.ms, timeouts: cur.timeouts, elapsed });
+/** REQ-9508: the resume record, one atomic write (server rounds only; never once the round is over). */
+const persist = (cur: G, r: Round) => { if (cur.sid && !r.over) void saveLog({ sid: cur.sid, config: cur.config, moves: cur.moves, ms: [...cur.ms], timeouts: [...cur.timeouts], elapsed: r.elapsedMs, savedAt: Date.now() }); };
+/** DEV ONLY invariant: replayRound(the log so far) must rebuild the live round exactly (board, score, lives, moves, clock).
+ *  Every entry up to 200, then every 10th (a replay costs one step per entry). Metro drops it from production. */
+const sig = (r: Round) => JSON.stringify([r.session.board, r.score, r.session.lives, r.session.moves, r.over, r.elapsedMs, r.limitMs, r.timeouts]);
+function devReplayCheck(cur: G, live: Round) {
+  if (!__DEV__) return;
+  const n = cur.moves.length;
+  if (n > 200 && n % 10) return;
+  const log = logOf(cur, live.elapsedMs);
+  const k = ((globalThis as { __matchInvariant?: { checks: number; fails: number } }).__matchInvariant ??= { checks: 0, fails: 0 }); // read by the repro script
+  k.checks += 1;
+  try {
+    const rp = replayRound(log, [...cur.byId.values()]).round;
+    if (sig(rp) !== sig(live)) k.fails += 1;
+    if (sig(rp) !== sig(live)) console.error("MATCH INVARIANT: replayRound(log) != the live round", JSON.stringify({ log, replay: { moves: rp.session.moves, score: rp.score, lives: rp.session.lives, elapsed: rp.elapsedMs }, live: { moves: live.session.moves, score: live.score, lives: live.session.lives, elapsed: live.elapsedMs } }));
+  } catch (e) { k.fails += 1; console.error("MATCH INVARIANT: the log does not replay", String(e), JSON.stringify({ log })); }
+}
 const engineEvents = (ev: RoundEvent[]) => ev.filter((e) => e.t !== "timeout" && e.t !== "undo" && e.t !== "hint" && e.t !== "round") as Event[];
 
-export function useMatchGame(chapterIds: string[], level: number, hold = false) {
+/** Phase 96 (duels): the round comes from the duel (its server RoundConfig, the same for both seats), the content from the
+ *  chapters' packs, and the log goes to the duel (onEntry after every committed entry / idle beat, onEnd at the round's
+ *  end) instead of the solo session. `restore` rebuilds a reloaded duel board with replayRound. Absent = solo, unchanged. */
+export type DuelMode = { config: RoundConfig; chapters: string[]; restore: RoundLog | null; onEntry: (log: RoundLog, r: Round, merged: boolean) => void; onEnd: (log: RoundLog, r: Round, quit: boolean) => void };
+
+export function useMatchGame(chapterIds: string[], level: number, hold = false, resume = false, duel?: DuelMode, revise = false) {
+  const reviseRef = useRef(revise); // 98 (REQ-9807): the first begin is the Revise round; Replay / Next level are normal rounds
+  const [revised, setRevised] = useState(false);
+  const revisedRef = useRef(false); revisedRef.current = revised;
+  const resumeRef = useRef(resume); // phase 95 (REQ-9508): the first begin restores the saved round, once
+  const duelRef = useRef(duel); duelRef.current = duel;
   const { token, guestId } = useAccount();
   const whoRef = useRef({ token, guestId }); whoRef.current = { token, guestId };
   const [idReady, setIdReady] = useState(!!(token || guestId)); // wait for the app's identity (a guest id arrives a moment after launch), at most 3 s
@@ -62,22 +100,68 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
     toastTimer.current = setTimeout(() => setToast(null), t.kind === "trap" ? 3000 : 2600); // REQ-9428: >= 2.5 s
   }, []);
 
+  /** REQ-9508: rebuild the saved round with replayRound (loadResume ran it: the same check the server runs); the rebuilt
+   *  round IS the live round (board, time, lives), the clock resumes at its time and play continues; finishing goes to
+   *  the server as usual. A log that doesn't replay can't be resumed (the prompt only offers Abandon for it). */
+  const restore = useCallback(async (me: number): Promise<boolean> => {
+    const sv = await loadResume();
+    if (me !== run.current || !sv || sv.expired || !sv.round || sv.ended) return false;
+    const { config, sets, log, round } = sv;
+    g.current = { content: deckContent(config, sets), byId: new Map(sets.map((x) => [x.set_id, x])), config, sid: sv.sid, moves: log.moves, ms: [...log.ms], timeouts: [...log.timeouts], lastE: log.ms.reduce((a, b) => a + b, 0), played: sv.played };
+    setPractice(false); setBest(null); setSingle(false); setCeiling(100);
+    seq.current += 1; setFx(null);
+    clock.reset(); clock.add(round.elapsedMs); put(round, true);
+    setPhase("playing");
+    return true;
+  }, [clock, put]);
+
   const begin = useCallback(async (lv: number) => {
     const me = ++run.current, stale = () => me !== run.current; // a newer start wins; an older one never lands
-    setPhase("loading"); setErr(""); setR(null); rRef.current = null; setFx(null); setLearned([]); setResult(null); setToast(null); setHint(null); ended.current = false;
+    setPhase("loading"); setErr(""); setRevised(false); setR(null); rRef.current = null; setFx(null); setLearned([]); setResult(null); setToast(null); setHint(null); ended.current = false;
     setStatus({ key: 0, kind: "start", title: "" });
+    const dm = duelRef.current;
+    if (dm) { // phase 96: a duel round (never the solo session, resume record, levels or events)
+      const pks = await Promise.all(dm.chapters.map((c) => loadPack(c)));
+      if (stale()) return;
+      if (pks.some((pk) => !pk)) { setErr("This chapter couldn't be loaded. Check your connection."); setPhase("error"); return; }
+      const sets = pks.flatMap((pk) => pk!.sets);
+      g.current = { content: deckContent(dm.config, sets), byId: new Map(sets.map((x) => [x.set_id, x])), config: dm.config, sid: null, moves: "", ms: [], timeouts: [], lastE: 0, played: dm.chapters };
+      setPractice(false); setBest(null); setSingle(false); setCeiling(100);
+      seq.current += 1;
+      if (dm.restore) { // a reload mid-duel: the local log, rebuilt by the engine's replay
+        try {
+          const rp = replayRound(dm.restore, sets).round;
+          if (!rp.over) {
+            Object.assign(g.current, { moves: dm.restore.moves, ms: [...dm.restore.ms], timeouts: [...dm.restore.timeouts], lastE: dm.restore.ms.reduce((a, b) => a + b, 0) });
+            setFx(null); clock.reset(); clock.add(rp.elapsedMs); put(rp, true); setPhase("playing");
+            dm.onEntry(logOf(g.current, rp.elapsedMs), rp, false); // -> the reconnect checkpoint
+            return;
+          }
+        } catch { /* doesn't replay: a fresh board on the same round */ }
+      }
+      const st0 = startRound(dm.config, sets);
+      setFx({ events: engineEvents(st0.events), prev: st0.round.session, seq: seq.current });
+      clock.reset(); put(st0.round, true); setPhase("playing");
+      return;
+    }
+    if (resumeRef.current) { resumeRef.current = false; if (await restore(me)) return; } // REQ-9508: the saved round, if it still replays
+    const pend = await loadResume(); // a finished round whose finish never got an answer: send it before a new round replaces it
+    if (stale()) return;
+    if (pend?.ended && !pend.expired) { await sendEnded(whoRef.current, pend); if (stale()) return; }
     const ids = dealRef.current?.length ? dealRef.current : key.split(",").filter(Boolean); // v5.1: a subject tab can narrow the next deal
     const [many, cat] = await Promise.all([ids.length > 1 ? acceptsChapterIds() : Promise.resolve(false), loadCatalog()]);
     const play = many ? ids : ids.slice(0, 1);
     setSingle(ids.length > 1 && !many);
     let config: RoundConfig, sid: string | null = null, content: SetDef[] = [], b: Best = null;
     try {
-      const st = await startRound2(whoRef.current, play, lv, many);
+      const rv = reviseRef.current; reviseRef.current = false;
+      const st = await startRound2(whoRef.current, play, lv, many, rv);
       if (stale()) return;
-      config = st.config; sid = st.session_id; content = st.sets; b = st.best;
+      config = st.config; sid = st.session_id; content = st.sets; b = st.best; setRevised(!!st.revise);
     } catch (e) {
       if (stale()) return;
       const status = (e as ApiError).status;
+      if ((e as ApiError).code === "nothing_due") { setErr("Nothing to revise — nice!"); setPhase("error"); return; } // 98 (REQ-9808)
       if (status && status < 500 && status !== 401) { setErr("This chapter can't be played yet."); setPhase("error"); return; }
       const pks = await Promise.all(play.map((c) => loadPack(c))); // REQ-9422: no server -> practice from the cached pack
       if (stale()) return;
@@ -91,12 +175,13 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
     setCeiling(Math.min(...play.map((c) => cat?.[c]?.content_ceiling ?? 100)));
     if (__DEV__) void loadPack(play[0]).then((pk) => { if (g.current && pk) g.current.pack = pk.sets; });
     setPractice(!sid); setBest(b);
+    if (sid) { void saveHead({ sid, config, sets: content, played: play, ids, names: JSON.stringify(Object.fromEntries(play.map((c) => [c, cat?.[c]?.title ?? c]))), exam: play[0].split("-")[0].toUpperCase(), startedAt: Date.now() }); void saveLog({ sid, config, moves: "", ms: [], timeouts: [], elapsed: 0, savedAt: Date.now() }); }
     const st = startRound(config, content);
     seq.current += 1;
     setFx({ events: engineEvents(st.events), prev: st.round.session, seq: seq.current });
     clock.reset(); put(st.round, true);
     setPhase("playing");
-  }, [key, clock, put]);
+  }, [key, clock, put, restore]);
 
   useEffect(() => { if (idReady) void begin(level); }, [begin, level, idReady]);
 
@@ -109,21 +194,33 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
     if (!r0.over) { const f = finishRound(r0, Math.max(0, clock.now() - r0.elapsedMs)); fin = f.round; f.events.forEach((e) => { if (e.t === "timeout") cur.timeouts.push(cur.moves.length); }); }
     put(fin, true);
     setPhase("finishing");
-    const log = { rules_version: cur.config.rules_version, config: cur.config, moves: cur.moves, ms: cur.ms, tail_ms: Math.max(0, fin.elapsedMs - cur.lastE), timeouts: cur.timeouts };
+    const log = logOf(cur, fin.elapsedMs); // the same log the resume record holds
+    if (duelRef.current) { duelRef.current.onEnd(log, fin, quit); return; } // phase 96: the duel posts it; the server settles
+    // REQ-9508: the closed log (no new entry, only the tail) stays saved until the server answers: a kill / reload / no network
+    // now leaves "Send result" on the next open instead of a lost round
+    if (cur.sid) void saveLog({ sid: cur.sid, config: cur.config, moves: cur.moves, ms: [...cur.ms], timeouts: [...cur.timeouts], elapsed: fin.elapsedMs, savedAt: Date.now(), final: quit ? "quit" : "end" });
     const sum = summary(fin.session, cur.content);
     const client = { score: fin.score, stars: fin.stars };
     const leftS = Math.floor(Math.max(0, fin.limitMs - fin.elapsedMs) / 1000), lost = fin.lives0 - fin.session.lives;
     let out: RoundOutcome = { outcome: fin.over === "cleared" ? "cleared" : "failed", stars: fin.stars, score: fin.score, timeBonus: fin.timeBonus, best: Math.max(best?.score ?? 0, fin.score), nextLevel: cur.config.level, livesLost: lost, leftS, verified: false, client };
     const levels: Result["levels"] = [];
+    let reward: Reward | null = null; // phase 97 (REQ-9709)
     if (cur.sid) {
       try {
         const v = await finishRound2(whoRef.current, cur.sid, log);
-        out = { ...out, outcome: v.cleared ? "cleared" : "failed", stars: v.stars as RoundOutcome["stars"], score: v.score, timeBonus: v.time_bonus, best: v.best?.score ?? Math.max(best?.score ?? 0, v.score), nextLevel: v.next_level, verified: v.verified };
+        out = { ...out, outcome: v.cleared ? "cleared" : "failed", stars: v.stars as RoundOutcome["stars"], score: v.score, timeBonus: v.time_bonus, best: v.best?.score ?? Math.max(best?.score ?? 0, v.score), nextLevel: v.next_level, verified: v.verified }; reward = v.reward ?? null;
         if (!quit) for (const ch of cur.played) { levels.push({ chapter: ch, from: (await getLevel(ch)) ?? cur.config.level, to: v.next_level }); await setLevel(ch, v.next_level); }
-      } catch (e) { out = { ...out, error: e instanceof ApiError ? `Not verified (${e.code})` : "Couldn't reach the server to verify this round." }; }
+        void clearResumeIf(cur.sid);
+      } catch (e) {
+        out = { ...out, error: e instanceof ApiError ? `Not verified (${e.code})` : "Couldn't reach the server to verify this round. It will be sent next time." };
+        if (e instanceof ApiError) reward = e.body?.reward ?? null; // phase 97: the server's zero reason
+        if (e instanceof ApiError) void clearResumeIf(cur.sid); // answered (refused): nothing to send again; offline keeps it
+      }
     }
+    if (!quit) sendRoundEnd(whoRef.current, roundEnd({ sid: cur.sid, chapters: cur.played, level: cur.config.level, cleared: out.outcome === "cleared", stars: out.stars ?? 0, // REQ-9511: fire-and-forget, server or offline practice
+      timeUsedMs: Math.min(fin.elapsedMs, fin.limitMs), traps: sum.traps.length, completed: sum.completed.map((c) => c.set), unfinished: sum.unfinished.map((u) => u.set) }));
     if (quit) return;
-    setResult({ summary: sum, practice: !cur.sid, error: out.error, levels, round: out });
+    setResult({ summary: sum, practice: !cur.sid, error: out.error, levels, round: out, reward, traps: fin.session.traps.map((t) => ({ set: t.set, factId: t.factId, trapSet: t.trapSet })), revise: revisedRef.current });
     setPhase("results");
   }, [clock, put, best]);
 
@@ -131,12 +228,16 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
   const queued = useRef<Entry | null>(null), qTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const apply = useCallback((entry: Entry, quiet = false): boolean => {
     const cur = g.current, r0 = rRef.current;
-    if (!cur || !r0 || r0.over || ended.current) return true;
+    if (!cur || !r0 || r0.over || ended.current || cur.moves.length >= maxEntries(cur.config)) return true; // nothing to step: dropped, never logged (per-round cap = rounds.max_entries)
     const n = clock.now(), delta = n - cur.lastE;
     if (delta < MIN_DELTA_MS) return false;
     const res = step(r0, entry, n - r0.elapsedMs, cur.content);
+    if (entry !== "Z" && entry !== "H" && res.round.session === r0.session && res.events.every((e) => e.t === "noop")) return true; // a swipe that moved nothing: not an entry
     res.events.forEach((e) => { if (e.t === "timeout") cur.timeouts.push(cur.moves.length); }); // fired BEFORE this entry
-    cur.moves += entry; cur.ms.push(delta); cur.lastE = n;
+    cur.moves += entry; cur.ms.push(delta); cur.lastE = n; // committed: exactly what step() was given
+    persist(cur, res.round); // REQ-9508: one atomic record after every committed entry
+    duelRef.current?.onEntry(logOf(cur, res.round.elapsedMs), res.round, res.round.score !== r0.score); // phase 96: progress / checkpoint
+    if (__DEV__) devReplayCheck(cur, res.round);
     const ev = engineEvents(res.events);
     if (!quiet) {
       if (res.events.some((e) => e.t === "timeout")) say("time");
@@ -158,7 +259,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
       if (ev.length && ev[0].t !== "noop") { seq.current += 1; setFx({ events: ev, prev: r0.session, seq: seq.current }); }
     }
     put(res.round, true);
-    if (res.round.over) void end(false);
+    if (res.round.over || cur.moves.length >= maxEntries(cur.config)) void end(false); // at the per-round cap (rounds.max_entries) the round closes (still verifiable)
     return true;
   }, [clock, put, say, show, end, learned.length, hint]);
   const applyRef = useRef(apply);
@@ -173,6 +274,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
   }, [apply, phase]);
   useEffect(() => () => { if (qTimer.current) clearTimeout(qTimer.current); }, []);
 
+  const beat = useRef(0);
   useEffect(() => { // the 250 ms clock: due time-outs fire (-1 life, +15 s each; 0 lives ends the round)
     if (!running) return;
     const id = setInterval(() => {
@@ -182,7 +284,9 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
       if (d <= 0) return;
       const res = tick(r0, d);
       res.events.forEach((e) => { if (e.t === "timeout") cur.timeouts.push(cur.moves.length); });
-      if (res.events.some((e) => e.t === "timeout")) say("time");
+      const out = res.events.some((e) => e.t === "timeout");
+      if (out) say("time");
+      if (out || ++beat.current % 8 === 0) { persist(cur, res.round); duelRef.current?.onEntry(logOf(cur, res.round.elapsedMs), res.round, false); if (__DEV__) devReplayCheck(cur, res.round); } // REQ-9508: the idle time (every 2 s, and on a time-out) as the record's clock: no entry, ms[] untouched
       put(res.round, res.events.length > 0);
       if (res.round.over) void end(false);
     }, 250);
@@ -258,7 +362,7 @@ export function useMatchGame(chapterIds: string[], level: number, hold = false) 
     tiles: { total: x?.tilesTotal ?? 0, left: x?.tilesLeft ?? 0, cleared: x?.over === "cleared" }, score: x?.score ?? 0,
     best: Math.max(best?.score ?? 0, 0), status, outcome: result?.round ?? null, source: practice ? "practice" : "server",
   };
-  return { phase, err, s: x?.session ?? null, fx, toast, learned, result, practice, single, ceiling, game: g, swipe, auto, forceTrap, quit, again: begin, setDeal: (ids: string[] | null) => { dealRef.current = ids; }, dismissToast: () => setToast(null), round, undo, hint: useHint, devTimeout };
+  return { revised, phase, err, s: x?.session ?? null, fx, toast, learned, result, practice, single, ceiling, game: g, swipe, auto, forceTrap, quit, again: begin, setDeal: (ids: string[] | null) => { dealRef.current = ids; }, dismissToast: () => setToast(null), round, undo, hint: useHint, devTimeout };
 }
 
 function learnedOf(byId: Map<string, SetDef>, set: string, s: Session): Learned {

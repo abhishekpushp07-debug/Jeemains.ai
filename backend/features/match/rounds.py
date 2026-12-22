@@ -12,11 +12,19 @@ from features.match.engine.core import cap_for, content_ceiling, level_window
 from features.match.engine.v1 import MatchError
 from features.match.engine.v2 import RULES_V2, make_round_config, replay_round
 from core.db import get_db
+from features.match import rewards
 from features.match.store import SESSIONS
 
 SEEN, BEST = "match_v2_seen", "match_v2_best"
 SESSION_TTL = timedelta(hours=24)
-MAX_ENTRIES, FAIL_RETURN, WALL_SLACK_MS = 600, 2, 2000
+FAIL_RETURN, WALL_SLACK_MS = 2, 2000
+
+
+def max_entries(cfg: dict) -> int:
+    """root 22 Dec (phase 95 resume bug): the legal maximum log length - every entry takes >= 80 ms and the clock cannot pass the base
+    limit plus one 15 s extension per life (L100: (129 s + 5 x 15 s) / 80 ms = 2,550). No-op swipes are legal entries."""
+    from features.match.engine.v2 import MIN_DELTA_MS, TIMEOUT_EXTEND_MS
+    return (cfg["time_limit_s"] * 1000 + cfg["lives"] * TIMEOUT_EXTEND_MS) // MIN_DELTA_MS
 
 
 def _err(status: int, code: str, msg: str):
@@ -41,28 +49,37 @@ def rotate(window_ids: list, cap: int, seen: dict, player: str, key: str, level:
     return sorted(out[:cap])
 
 
-async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, level: int):
+async def start(who: dict, ids: list, chs: list, cfg1: dict, content: list, level: int, revise: bool = False):
+    from features.match import learning
     db = get_db()
     key = ",".join(ids)
     pid = who["player_id"]
     round_no = await db[SESSIONS].count_documents({"player_id": pid, "chapter_key": key, "config.rules_version": RULES_V2})
     cap = cap_for(level)
-    window = sorted(x["set_id"] for x in level_window(content, min(level, content_ceiling(content)), cap)["sets"])
+    pool = await learning.dealable(content, db)  # phase 98a: paused sets are never dealt (the pinned pack still replays the deck)
+    window = sorted(x["set_id"] for x in level_window(pool, min(level, content_ceiling(pool)), cap)["sets"]) if pool else []
     seen = {d["set_id"]: d async for d in db[SEEN].find({"player_id": pid, "chapter_key": key}, {"_id": 0})}
-    deck = rotate(window, cap, seen, pid, key, level, round_no)
+    head = []
+    if revise:  # phase 98a: due sets first (oldest due first), up to the level's deck size, topped up by the normal rotation
+        head = (await learning.due_ids(pid, ids, {x["set_id"] for x in pool}, db))[:cap]
+        if not head:
+            return _err(409, "nothing_due", "Nothing to revise — nice!")
+    deck = sorted(head + rotate([w for w in window if w not in head], cap - len(head), seen, pid, key, level, round_no)) if len(head) < cap else sorted(head)
     if not deck:
         return _err(404, "no_deck", "no dealable sets at this level")
     cfg = make_round_config(_h(pid, key, level, round_no), level, ids[0], deck, round_no, content_hash=cfg1.get("content_hash"),
                             chapter_ids=cfg1.get("chapter_ids"), excluded_set_ids=cfg1.get("excluded_set_ids"))
+    if revise:
+        cfg["revise"] = True  # pinned: the finish compares the whole config (and duels' config_hash covers every key)
     now = datetime.now(timezone.utc)
     sid = "mr_" + uuid.uuid4().hex
     await db[SESSIONS].insert_one({"session_id": sid, "player_id": pid, "player_kind": who["kind"], "chapter_id": ids[0], "chapter_ids": ids, "chapter_key": key,
                                    "content_hashes": {ch["chapter_id"]: ch["content_hash"] for ch in chs}, "config": cfg, "status": "open",
-                                   "created_at": now, "expires_at": now + SESSION_TTL})
+                                   "created_at": now, "expires_at": now + SESSION_TTL, **({"revise": True} if revise else {})})
     best = await db[BEST].find_one({"player_id": pid, "chapter_key": key}, {"_id": 0, "score": 1, "stars": 1, "level": 1})
     by = {x["set_id"]: x for x in content}
     return JSONResponse({"session_id": sid, "seed": cfg["seed"], "config": cfg, "rules_version": RULES_V2, "time_limit_s": cfg["time_limit_s"],
-                         "deck_set_ids": cfg["deck_set_ids"], "round_no": round_no, "best": best, "sets": [by[i] for i in cfg["deck_set_ids"]],
+                         "deck_set_ids": cfg["deck_set_ids"], "round_no": round_no, "best": best, "revise": revise, "revise_set_ids": sorted(head), "sets": [by[i] for i in cfg["deck_set_ids"]],
                          "expires_at": (now + SESSION_TTL).isoformat()}, status_code=201)
 
 
@@ -82,8 +99,10 @@ async def finish(doc: dict, log: dict, who: dict):
         return _err(409, "rules_version_mismatch", f"log rules {log.get('rules_version')}, this session plays rules {RULES_V2}")
     if log.get("config") != doc["config"]:
         return _err(422, "config_mismatch", "the log's config is not this round's (seed, level, deck are server-chosen)")
-    if not isinstance(log.get("moves"), str) or len(log["moves"]) > MAX_ENTRIES:
-        return _err(422, "bad_moves", f"moves must be a string of at most {MAX_ENTRIES} entries (U D L R Z H)")
+    if not isinstance(log.get("moves"), str):
+        return _err(422, "bad_moves", "moves must be a string of entries (U D L R Z H)")
+    if len(log["moves"]) > max_entries(doc["config"]):
+        return _err(422, "log_too_long", f"{len(log['moves'])} entries; this round allows at most {max_entries(doc['config'])} (time limit + extensions ÷ 80 ms)")
     ms, tail = log.get("ms"), log.get("tail_ms")
     if not isinstance(ms, list) or not isinstance(tail, int) or any(not isinstance(m, int) for m in ms):
         return _err(422, "bad_timer", "ms must be a list of integer deltas and tail_ms an integer")
@@ -95,8 +114,9 @@ async def finish(doc: dict, log: dict, who: dict):
     content = multi.merged(packs, doc["config"].get("excluded_set_ids") or [])
     try:
         v = await asyncio.to_thread(_verify, log, content)
-    except MatchError as e:
-        return _err(409 if e.code == "rules_version_mismatch" else 422, e.code, str(e))
+    except MatchError as e:  # phase 97a: an unverified log pays nothing (shown, not booked: a corrected log may still finish the round)
+        return JSONResponse({"error": {"code": e.code, "message": str(e)}, "reward": rewards.zero("not verified")},
+                            status_code=409 if e.code == "rules_version_mismatch" else 422)
     cfg, key, pid = doc["config"], doc["chapter_key"], doc["player_id"]
     lvl = cfg["level"]
     next_level = min(100, lvl + 1) if v["cleared"] else lvl
@@ -108,11 +128,17 @@ async def finish(doc: dict, log: dict, who: dict):
     for sid in cfg["deck_set_ids"]:  # the rotation's history
         await db[SEEN].update_one({"player_id": pid, "chapter_key": key, "set_id": sid},
                                   {"$set": {"last_round": cfg["round_no"], "failed_round": None if v["cleared"] else cfg["round_no"]}, "$inc": {"seen": 1}}, upsert=True)
+    from features.match import learning
+    await learning.record_safe(who, f"solo:{doc['session_id']}", log, content, db)  # phase 98a: outcomes + Leitner, verified rounds only
     best = await db[BEST].find_one({"player_id": pid, "chapter_key": key}, {"_id": 0})
     if v["cleared"] and (not best or (v["score"], v["stars"]) > (best.get("score", 0), best.get("stars", 0)) or lvl > best.get("level", 0)):
         nb = {"score": max(v["score"], (best or {}).get("score", 0)), "stars": max(v["stars"], (best or {}).get("stars", 0)), "level": max(lvl, (best or {}).get("level", 0))}
         await db[BEST].update_one({"player_id": pid, "chapter_key": key}, {"$set": {**nb, "at": datetime.now(timezone.utc)}}, upsert=True)
         best = nb
     best = {k: best[k] for k in ("score", "stars", "level")} if best else None
+    from features.match.store import CHAPTERS
+    exam = (await db[CHAPTERS].find_one({"chapter_id": doc.get("chapter_id") or next(iter(doc["content_hashes"]))}, {"_id": 0, "exam": 1}) or {}).get("exam")
+    reward = await rewards.award_match(db, who["uid"], f"match:solo:{doc['session_id']}", "solo", exam, v, level_key=f"{key}:L{lvl}")  # phase 97a: only this request finished it
     return {"session_id": doc["session_id"], "status": "finished", "verified": True, "score": v["score"], "stars": v["stars"], "cleared": v["cleared"],
-            "next_level": next_level, "best": best, "time_bonus": v["time_bonus"], "timeouts": v["timeouts"], "elapsed_ms": v["elapsed_ms"], "result": v}
+            "next_level": next_level, "best": best, "time_bonus": v["time_bonus"], "timeouts": v["timeouts"], "elapsed_ms": v["elapsed_ms"], "result": v,
+            "reward": reward}

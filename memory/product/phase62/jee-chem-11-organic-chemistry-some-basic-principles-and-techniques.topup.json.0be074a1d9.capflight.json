@@ -1,0 +1,165 @@
+{
+"specs": {
+"Carbocation stability follows the order: (CH3)3C+ > (CH3)2CH+ > CH3CH+CH2CH3 > CH3CH2CH2+.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Stability order of 1°, 2°, and 3° carbocations"
+},
+"The structural formula of 2,3-Dibromo-1-phenylpentane consists of a five-carbon chain with bromine and phenyl substituents.": {
+"family": "skeletal",
+"smiles": "CCC(Br)C(Br)Cc1ccccc1",
+"name": "2,3-dibromo-1-phenylpentane",
+"caption": "Skeletal structure of 2,3-dibromo-1-phenylpentane"
+},
+"4-Ethyl-1-fluoro-2-nitrobenzene is represented by a benzene ring with fluoro, nitro, and ethyl groups.": {
+"family": "skeletal",
+"smiles": "Fc1c([N+](=O)[O-])cc(CC)cc1",
+"name": "4-ethyl-1-fluoro-2-nitrobenzene",
+"caption": "4-Ethyl-1-fluoro-2-nitrobenzene skeletal formula"
+},
+"Hexane is a straight-chain alkane with 6 carbon atoms and the molecular formula C6H14.": {
+"family": "skeletal",
+"smiles": "CCCCCC",
+"name": "hexane",
+"caption": "Hexane (C6H14) skeletal formula"
+},
+"In the trivial system, 1,3-Dibromobenzene is commonly referred to as m-dibromobenzene.": {
+"family": "skeletal",
+"smiles": "Brc1cc(Br)ccc1",
+"name": "1,3-dibromobenzene",
+"caption": "m-Dibromobenzene (1,3-dibromobenzene)"
+},
+"The molecular formula C5H12 represents three distinct compounds that are classified as chain isomers.": {
+"family": "skeletal",
+"smiles": "CCCCC",
+"name": "pentane",
+"caption": "n-Pentane, a chain isomer of C5H12"
+},
+"Cyclohexane serves as a typical example of a homocyclic alicyclic organic compound.": {
+"family": "skeletal",
+"smiles": "C1CCCCC1",
+"name": "cyclohexane",
+"caption": "Cyclohexane homocyclic skeletal formula"
+},
+"Cyclohexene is classified as a homocyclic alicyclic compound containing a double bond within the ring.": {
+"family": "skeletal",
+"smiles": "C1=CCCCC1",
+"name": "cyclohexene",
+"caption": "Cyclohexene homocyclic skeletal formula"
+},
+"Thiophene is a heterocyclic aromatic compound containing a sulphur atom in its ring structure.": {
+"family": "skeletal",
+"smiles": "c1ccsc1",
+"name": "thiophene",
+"caption": "Thiophene heterocyclic aromatic structure"
+},
+"Pyridine is an example of a heterocyclic aromatic compound featuring a nitrogen atom.": {
+"family": "skeletal",
+"smiles": "c1ccncc1",
+"name": "pyridine",
+"caption": "Pyridine heterocyclic aromatic structure"
+},
+"Lone pairs of electrons on heteroatoms like oxygen or nitrogen may be omitted in structures.": {
+"family": "skeletal",
+"smiles": "CCO",
+"name": "ethanol",
+"caption": "Ethanol structure with lone pairs omitted"
+},
+"In bond-line formulas, heteroatoms such as oxygen, chlorine, and nitrogen must be specifically written.": {
+"family": "skeletal",
+"smiles": "ClCCNC=O",
+"name": "2-chloroethylformamide",
+"caption": "Bond-line formula showing heteroatoms O, Cl, N"
+},
+"3-Methyloctane is represented as CH3CH2CH(CH3)CH2CH2CH2CH2CH3 or in its corresponding zigzag bond-line form.": {
+"family": "skeletal",
+"smiles": "CCCCCC(C)CC",
+"name": "3-methyloctane",
+"caption": "3-Methyloctane zigzag bond-line formula"
+},
+"The expanded formula of CH3CH2COCH2CH3 shows a central carbonyl C=O bonded to two ethyl groups.": {
+"family": "skeletal",
+"smiles": "CCC(=O)CC",
+"name": "3-pentanone",
+"caption": "3-Pentanone expanded skeletal structure"
+},
+"The compound HOCH2CH2NH2 is represented in bond-line form as a segment with terminal OH and NH2.": {
+"family": "skeletal",
+"smiles": "OCCN",
+"name": "2-aminoethanol",
+"caption": "Skeletal form of ethanolamine (HOCH2CH2NH2)"
+},
+"Pi bonds serve as the most reactive centres in organic molecules containing multiple bonds.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Pi and sigma bonding in ethene (C2H4)"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 17,
+"code_ok": 17,
+"judged_ok": 16,
+"ideas": 49,
+"template_coverage_after": 0.327
+},
+"why": {},
+"figplan": {
+"Hydrogen percentage is calculated using the formula: %H = (2 * m1 * 100) / (18 * m).": "concept",
+"In the Dumas method, nitrogen gas is collected in the upper part of the graduated tube.": "photo:Dumas nitrometer",
+"Percentage of nitrogen by Kjeldahl method is calculated as (1.4 * M * 2 * (V - V1/2)) / m.": "concept",
+"In Problem 8.24, 0.157 g of organic compound yielded 0.4813 g of barium sulphate precipitate.": "concept",
+"The quantitative percentage of sulphur calculated in Problem 8.24 is exactly 42.10%.": "concept",
+"Carbocation stability follows the order: (CH3)3C+ > (CH3)2CH+ > CH3CH+CH2CH3 > CH3CH2CH2+.": "cstab",
+"Hyperconjugation in propropene is illustrated by the orbital diagram shown in Figure 8.4(b).": "concept",
+"Resonance in hyperconjugation gives the C-H bond a partial ionic character.": "concept",
+"The structural formula of 2,3-Dibromo-1-phenylpentane consists of a five-carbon chain with bromine and phenyl substituents.": "skeletal",
+"4-Ethyl-1-fluoro-2-nitrobenzene is represented by a benzene ring with fluoro, nitro, and ethyl groups.": "skeletal",
+"Hexane is a straight-chain alkane with 6 carbon atoms and the molecular formula C6H14.": "skeletal",
+"Nonane is a straight-chain alkane with 9 carbon atoms and the molecular formula C9H20.": "skeletal",
+"Icosane is a straight-chain alkane with 20 carbon atoms and the molecular formula C20H42.": "skeletal",
+"Triacontane is a straight-chain alkane with 30 carbon atoms and the molecular formula C30H62.": "skeletal",
+"Alkanes form a homologous series where members differ from each other by -CH2 groups.": "concept",
+"Sulfonic acids containing the -SO3H functional group use the suffix -sulfonic acid in nomenclature.": "concept",
+"The suffix -ol is used to denote the presence of the -OH (hydroxyl) functional group.": "concept",
+"In the trivial system, 1,3-Dibromobenzene is commonly referred to as m-dibromobenzene.": "skeletal",
+"In the trivial system, 1,4-Dibromobenzene is commonly referred to as p-dibromobenzene.": "skeletal",
+"The molecular formula C5H12 represents three distinct compounds that are classified as chain isomers.": "skeletal",
+"Cyclohexane serves as a typical example of a homocyclic alicyclic organic compound.": "skeletal",
+"Cyclohexene is classified as a homocyclic alicyclic compound containing a double bond within the ring.": "skeletal",
+"Alicyclic rings containing atoms other than carbon are specifically referred to as heterocyclic.": "skeletal",
+"Thiophene is a heterocyclic aromatic compound containing a sulphur atom in its ring structure.": "skeletal",
+"Pyridine is an example of a heterocyclic aromatic compound featuring a nitrogen atom.": "skeletal",
+"The hydroxyl functional group in organic chemistry is represented by the notation –OH.": "concept",
+"Individual members belonging to a specific homologous series are termed homologues.": "concept",
+"Haloalkanes, alkanols, and alkanals are common examples of different homologous series.": "concept",
+"Lone pairs of electrons on heteroatoms like oxygen or nitrogen may be omitted in structures.": "skeletal",
+"In bond-line formulas, heteroatoms such as oxygen, chlorine, and nitrogen must be specifically written.": "skeletal",
+"3-Methyloctane is represented as CH3CH2CH(CH3)CH2CH2CH2CH2CH3 or in its corresponding zigzag bond-line form.": "skeletal",
+"A dashed-wedge depicts a covalent bond projecting out of the paper plane away from the observer.": "concept",
+"In wedge formulas, the broad end of the wedge is always oriented towards the observer.": "concept",
+"Figure 8.1 illustrates the standard Wedge-and-dash representation of a methane (CH4) molecule.": "concept",
+"Ball-and-spring models utilize springs instead of sticks to represent multiple bonds like C=C in ethene.": "photo:ball and spring model",
+"The space-filling model conveys atomic volume but does not explicitly show chemical bonds.": "photo:space filling model",
+"Figure 8.2 compares the Framework, Ball-and-stick, and Space-filling models of an organic molecule.": "photo:molecular models",
+"The expanded formula of CH3CH2COCH2CH3 shows a central carbonyl C=O bonded to two ethyl groups.": "skeletal",
+"The compound HOCH2CH2NH2 is represented in bond-line form as a segment with terminal OH and NH2.": "skeletal",
+"A carbon atom utilizing an sp hybrid orbital possesses exactly 50% s character.": "concept",
+"Pi bonds serve as the most reactive centres in organic molecules containing multiple bonds.": "sigmapi",
+"The structure HC≡CCH=CHCH3 consists of 10 sigma bonds and 3 pi bonds in total.": "concept",
+"The molecule CH2=C=CHCH3 contains exactly 9 sigma bonds and 2 pi bonds.": "concept",
+"The central carbon atom in methyl chloride (CH3Cl) is sp3 hybridized.": "concept",
+"In acetone (CH3)2CO, the methyl carbons are sp3 while the carbonyl carbon is sp2 hybridized.": "concept",
+"In methyl cyanide (CH3CN), the carbons are sp3 and sp hybridized respectively.": "concept",
+"The carbon atom in formamide (HCONH2) exhibits sp2 hybridization.": "concept",
+"In CH3CH=CHCN, the carbon atoms follow the hybridization sequence: sp3, sp2, sp2, and sp.": "concept",
+"Formaldehyde (H2C=O) contains an sp2 hybridized carbon, resulting in a trigonal planar shape.": "concept",
+"Organic compounds are essential and vital for sustaining all known life on Earth.": "concept",
+"Organic chemistry includes complex molecules like DNA for genetic information and various proteins.": "photo:DNA double helix",
+"Proteins are essential compounds that constitute our blood, muscles, and skin tissues.": "photo:human muscle tissue",
+"Organic compounds are found in clothing, fuels, polymers, dyes, and modern medicines.": "photo:textiles and medicines",
+"The chemical formula for ammonium cyanate, used in Wöhler's synthesis, is NH4CNO.": "concept",
+"The chemical formula for urea, synthesized from ammonium cyanate in 1828, is NH2CONH2.": "concept",
+"Modern organic chemistry was established following the development of the electronic theory of covalent bonding.": "concept"
+}
+}

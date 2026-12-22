@@ -1,4 +1,4 @@
-# Sample sheet · jee-chem-11-thermodynamics · 20 of 33 factory sets (v2)
+# Sample sheet · jee-chem-11-thermodynamics · 20 of 65 factory sets (v2)
 
 ## 1. S(g) ≫ S(l) > S(s)  ·  L10 (value)  ·  `mf-wc-chem11-t-v3-056`
 - level reason: Basic introduction to entropy and states of matter
@@ -10,18 +10,7 @@
 | 1 | Gas: molecules move randomly | 15 | In a gas, molecules move randomly at high speeds throughout the entire container | wc-chem11-t-v3-056 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | Solid: particles fixed | 15 | In a crystalline solid, particles are restricted to fixed positions, resulting in high order and low entropy | wc-chem11-t-v3-056 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 2. Heat transfer convention  ·  L15 (concept)  ·  `mf-wc-chem11-t-v3-008`
-- level reason: Essential bookkeeping for the First Law.
-- why: Heat entering a system is positive (+q), while heat leaving a system is negative (-q).
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-008
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Heat entering: +q | 10 | If the system absorbs heat from the surroundings, its internal energy increases, and q is assigned a positive sign. | wc-chem11-t-v3-008 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Heat leaving: −q | 10 | If the system releases heat to the surroundings, its internal energy decreases, and q is negative. | wc-chem11-t-v3-008 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Endothermic reactions: +q | 20 | Endothermic reactions have +q (heat taken in), while exothermic reactions have -q (heat given out). | wc-chem11-t-v3-008 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 3. Isolated system  ·  L20 (concept)  ·  `mf-wc-chem11-t-v3-004`
+## 2. Isolated system  ·  L20 (concept)  ·  `mf-wc-chem11-t-v3-004`
 - level reason: Highest level of system restriction.
 - why: An isolated system exchanges neither matter nor energy with its surroundings, keeping its total energy constant.
 - lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-004
@@ -32,16 +21,26 @@
 | 2 | Boundary is adiabatic | 25 | An isolated system is enclosed by a boundary that is both sealed (no mass transfer) and adiabatic (no heat transfer). | wc-chem11-t-v3-004 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Example: Universe | 20 | The universe itself is often considered the ultimate isolated system. | wc-chem11-t-v3-004 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 4. State variables  ·  L25 (concept)  ·  `mf-wc-chem11-t-v3-006`
-- level reason: Transitions from descriptive to macroscopic quantitative thermodynamics.
-- why: Macroscopic properties like P, V, T, and n that uniquely define the condition of a system at equilibrium.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-006
+## 3. xᵢ = nᵢ / Σn  ·  L20 (formula)  ·  `mf-wc-chem11-t-v3-080`
+- level reason: Basic mole concept applied to equilibrium mixtures.
+- why: Defines relative presence of species, essential for partial pressure.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-080
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Properties: P, V, T, n | 15 | Macroscopic properties like P, V, T, and n that uniquely define the condition of a system | wc-chem11-t-v3-006 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Fixed: System is in equilibrium | 35 | A system is in a definite state when these variables have fixed values. | wc-chem11-t-v3-006 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Are bulk macroscopic | 20 | These properties are 'macroscopic' because they apply to large groups of particles, not single atoms. | wc-chem11-t-v3-006 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Mole fractions sum to 1 | 15 | These fractions must sum to exactly 1 | wc-chem11-t-v3-080 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Unit: Dimensionless | 10 | Mole fractions are dimensionless | wc-chem11-t-v3-080 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | N₂O₄ ⇌ 2NO₂: x(NO₂) = 2α/(1+α) | 55 | In A ⇌ 2B dissociation, xB = 2α / (1 + α) | wc-chem11-t-v3-080 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 4. ΔrS° Calculation  ·  L20 (formula)  ·  `mf-wc-chem11-t-v3-107`
+- level reason: Core standard entropy calculations taught early in Thermochemistry.
+- why: Calculates reaction disorder change using absolute entropies from the Third Law of Thermodynamics.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-107
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | S° of elements > 0 | 30 | absolute entropies (S°) for elements in their standard states are positive non-zero values | wc-chem11-t-v3-107 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | ΔrS°: Hess Law type | 25 | subtracting the total entropy of the reactants from the total entropy of the products | wc-chem11-t-v3-107 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 5. ΔvapH°  ·  L25 (value)  ·  `mf-wc-chem11-t-v3-026`
 - level reason: Basic thermodynamic definition of phase change enthalpy.
@@ -54,17 +53,7 @@
 | 2 | H₂O(l) → H₂O(g): ΔvapH° > 0 | 30 | H₂O(l) → H₂O(g); ΔvapH° = +40.79 kJ/mol. | wc-chem11-t-v3-026 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 3 | Condition: 1 bar pressure | 20 | vaporize one mole of liquid at constant temperature and 1 bar pressure. | wc-chem11-t-v3-026 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 6. Thermo­chemical equation  ·  L25 (process)  ·  `mf-wc-chem11-t-v3-036`
-- level reason: Basic bookkeeping for chemical reactions.
-- why: A balanced equation including physical states (s, l, g, aq) and the ΔrH° value
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-036
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | States (s, l, g) are vital | 20 | must specify the physical state of every reactant and product because the enthalpy of a substance depends on | wc-chem11-t-v3-036 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | ΔrH° < 0: Exothermic | 10 | negative sign indicates an exothermic process | wc-chem11-t-v3-036 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 7. wrev = −∫ Pin dV  ·  L30 (formula)  ·  `mf-wc-chem11-t-v3-014`
+## 6. wrev = −∫ Pin dV  ·  L30 (formula)  ·  `mf-wc-chem11-t-v3-014`
 - level reason: Foundational calculus-based definition of work in thermodynamics.
 - why: It calculates work for reversible processes by using system pressure instead of external pressure.
 - lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-014
@@ -74,90 +63,91 @@
 | 1 | Valid: any reversible path | 35 | It is valid for any reversible path, whether isothermal, adiabatic, or otherwise | wc-chem11-t-v3-014 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | Area under P−V curve | 25 | This integral represents the area under the specific path curve on a P-V diagram | wc-chem11-t-v3-014 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 8. ΔfH°  ·  L30 (concept)  ·  `mf-wc-chem11-t-v3-028`
-- level reason: Central concept in thermochemistry for competitive exams.
-- why: Enthalpy change to form 1 mole of a compound from its constituent elements in their most stable states.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-028
+## 7. Spontaneity vs Rate  ·  L30 (concept)  ·  `mf-wc-chem11-t-v3-053`
+- level reason: Introduces the critical concept of thermodynamic vs kinetic control in Chemistry.
+- why: Distinguishes if a reaction can happen from how fast it actually proceeds.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-053
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Produces exactly 1 mole | 20 | heat change when exactly one mole of a compound is synthesized | wc-chem11-t-v3-028 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | HBr: ΔfH° = ΔrH° / 2 | 40 | Since 2 moles are formed, ΔfH° = -72.8 / 2 = -36.4 kJ/mol. | wc-chem11-t-v3-028 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | ΔG < 0: possible process | 25 | Thermodynamics predicts the feasibility of a process but is silent on the time required | wc-chem11-t-v3-053 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Diamond → Graphite: ΔG < 0 | 40 | conversion of diamond to graphite is spontaneous (ΔG < 0), yet your diamond ring doesn't turn into lead | wc-chem11-t-v3-053 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Rate: kinetic factors | 30 | rate is governed by kinetic factors like temperature and catalysts, not just the ΔG | wc-chem11-t-v3-053 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 9. ΔS Qualitative Prediction  ·  L30 (concept)  ·  `mf-wc-chem11-t-v3-057`
-- level reason: Application of entropy concepts to physical and chemical changes
-- why: Allows predicting the sign of entropy change without complex calculations.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-057
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | ΔS > 0: solid melts | 20 | Entropy increases when: (1) A solid melts or a liquid vaporizes. | wc-chem11-t-v3-057 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | ΔS > 0: gas moles increase | 35 | The number of gaseous moles increases during a reaction, as in CaCO₃(s) → CaO(s) + CO₂(g). | wc-chem11-t-v3-057 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | ΔS > 0: temperature rises | 25 | The temperature of a system rises, as heat increases molecular vibrations and rotations. | wc-chem11-t-v3-057 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 4 | ΔS < 0: gas dissolves | 40 | entropy decreases when a gas dissolves in a liquid or during crystallization. | wc-chem11-t-v3-057 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 10. PV work  ·  L35 (formula)  ·  `mf-wc-chem11-t-v3-010`
-- level reason: Introduction of mechanical work in chemical systems.
-- why: Mechanical work performed by or on a system when its volume changes against an external pressure.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-010
+## 8. Heat Flow  ·  L30 (process)  ·  `mf-wc-chem11-t-v3-087`
+- level reason: Essential Second Law principle regarding heat and work.
+- why: Directional constraints imposed by the Second Law of Thermodynamics.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-087
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | w = −Pex ΔV | 30 | force is pressure times area and the volume change (ΔV) is area times distance, work is Pex ΔV. In chemistry, we use the IUPAC convention | wc-chem11-t-v3-010 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Expansion: w < 0 | 35 | Always check if expansion (w < 0) or compression (w > 0). | wc-chem11-t-v3-010 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Hot → Cold is spontaneous | 20 | Heat will never move from a colder body to a warmer body spontaneously | wc-chem11-t-v3-087 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Total entropy must increase | 45 | natural flow of heat is the path that increases the total entropy of the universe | wc-chem11-t-v3-087 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 11. Adiabatic process  ·  L35 (process)  ·  `mf-wc-chem11-t-v3-018`
-- level reason: Crucial for understanding cycles and atmospheric science.
-- why: A process with no heat exchange, forcing internal energy to change via work.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-018
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | ΔU = wad | 30 | According to the First Law (ΔU = q + w), the internal energy change becomes ΔU = wad | wc-chem11-t-v3-018 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Expansion: T decreases | 45 | If the system does work (expansion), its internal energy decreases, typically leading to a drop in temperature | wc-chem11-t-v3-018 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 12. ΔH < 0 and ΔS > 0  ·  L35 (concept)  ·  `mf-wc-chem11-t-v3-064`
-- level reason: Case study of thermodynamics where both factors favor the products
-- why: Conditions for a process to be spontaneous regardless of temperature.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-064
+## 9. Free expansion  ·  L35 (concept)  ·  `mf-wc-chem11-t-v3-016`
+- level reason: Common trap in JEE where students try to apply PΔV using internal pressure.
+- why: Describes a gas expanding into a vacuum where no resisting force exists.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-016
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ΔG is always negative | 45 | This ensures that ΔG will remain negative regardless of the temperature value. | wc-chem11-t-v3-064 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Example: combustion | 40 | combustion reactions where the number of gaseous moles increases. | wc-chem11-t-v3-064 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Pex = 0: w = 0 | 20 | if the external pressure is zero, the work done is zero regardless of the change in volume | wc-chem11-t-v3-016 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Isothermal ideal gas: q = 0 | 50 | For an ideal gas undergoing isothermal free expansion, Joule's experiments showed that no heat is absorbed (q = 0) | wc-chem11-t-v3-016 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem11-t-v3-018: q=0 here because w=0 and ΔU=0, not because the boundary is adiabatic. |
 
-## 13. ΔaH°  ·  L40 (concept)  ·  `mf-wc-chem11-t-v3-038`
-- level reason: Bridges bonding concepts with thermochemical values.
-- why: The enthalpy change required to break one mole of a substance completely into individual atoms in the gas phase.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-038
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Forms gaseous atoms | 30 | break one mole of a substance completely into individual atoms in the gas phase. | wc-chem11-t-v3-038 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Metals: ΔaH° = ΔsubH° | 50 | For metals, it is equivalent to the enthalpy of sublimation | wc-chem11-t-v3-038 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 14. ΔG = ΔH − TΔS  ·  L40 (formula)  ·  `mf-wc-chem11-t-v3-062`
-- level reason: Central equation of chemical thermodynamics
-- why: Combines enthalpy and entropy to determine energy available for work.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-062
+## 10. ΔS(total) = ΔSsys + ΔSsurr  ·  L35 (formula)  ·  `mf-wc-chem11-t-v3-059`
+- level reason: Introduction to the Second Law of Thermodynamics
+- why: Determines the spontaneity of a process based on the Second Law.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-059
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | TΔS: energy locked | 55 | TΔS term represents energy 'locked' in disordered motion that cannot be used for work. | wc-chem11-t-v3-062 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Is an extensive property | 40 | It is an extensive property and its value depends only on the state of the system | wc-chem11-t-v3-062 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | Needs constant T and P | 35 | At constant temperature and pressure, the change is ΔG = ΔH - TΔS. | wc-chem11-t-v3-062 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Spontaneous: ΔS(total) > 0 | 30 | for any spontaneous process, the entropy of the universe must increase. | wc-chem11-t-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | ΔSsurr = −ΔH / T | 55 | heat released (ΔH < 0) increases the entropy of the surroundings (ΔS(surr) = -ΔH/T) | wc-chem11-t-v3-059 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem11-t-v3-058: ΔS = q/T is general; ΔSsurr = -ΔH/T specifically links surround. to sys. enthalpy. |
 
-## 15. ΔsubH° = ΔfusH° + ΔvapH°  ·  L45 (formula)  ·  `mf-wc-chem11-t-v3-027`
-- level reason: Requires understanding state functions and multi-step phase changes.
-- why: The enthalpy change when one mole of a solid directly converts into gas at constant temperature and 1 bar.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-027
+## 11. ΔU = qv  ·  L40 (formula)  ·  `mf-wc-chem11-t-v3-017`
+- level reason: Special thermodynamic condition
+- why: In a constant volume process, no pressure-volume work is done, so the heat exchanged equals the change in internal energy.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-017
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ΔsubH° is the largest | 40 | ΔsubH° = ΔfusH° + ΔvapH°, so ΔsubH° is the largest of the three. | wc-chem11-t-v3-027 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Must use constant temperature | 50 | it must be measured or calculated at a specific constant temperature. | wc-chem11-t-v3-027 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | Isochoric: ΔV = 0 | 30 | a chemical reaction or physical change occurs at a constant volume (ΔV = 0) | wc-chem11-t-v3-017 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Work w = 0 | 35 | w = -pex ΔV, the work term becomes zero | wc-chem11-t-v3-017 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 16. ΔStotal = 0  ·  L45 (concept)  ·  `mf-wc-chem11-t-v3-061`
+## 12. ΔS = qrev / T  ·  L40 (formula)  ·  `mf-wc-chem11-t-v3-058`
+- level reason: Quantitative definition of entropy
+- why: Mathematical definition of entropy change for reversible processes.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-058
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Unit: J / (K mol) | 15 | For a reversible process, the change in entropy is the ratio of heat exchanged to the absolute temperature. Units are J/(K mol). | wc-chem11-t-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | ΔS is inversely ∝ to T | 45 | ΔS is directly proportional to qrev and inversely proportional to T. | wc-chem11-t-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Needs reversible qrev | 60 | Entropy change is mathematically defined for a reversible path. | wc-chem11-t-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 4 | Isothermal: ΔS = ΔH / T | 50 | In isothermal processes, ΔS = ΔH / T at constant pressure. | wc-chem11-t-v3-058 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 13. 3/2 O₂ → O₃  ·  L40 (process)  ·  `mf-wc-chem11-t-v3-082`
+- level reason: Combines specific reaction data with thermodynamic principles.
+- why: Ozone formation thermodynamics at standard conditions.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-082
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Non-spontaneous at 298 K | 25 | positive ΔᵣG⁰ implies that the reaction is non-spontaneous | wc-chem11-t-v3-082 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Needs UV or discharge | 35 | energy must be supplied to the system, often via ultraviolet radiation or electrical discharge | wc-chem11-t-v3-082 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 14. Irreversible work  ·  L45 (process)  ·  `mf-wc-chem11-t-v3-011`
+- level reason: Deals with non-equilibrium transitions and constant Pex.
+- why: Work done in a single step against a fixed external pressure, calculated as the product of Pex and volume change.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-011
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | w = −Pex(Vf − Vi) | 40 | the work done on the system is simply the negative product of that pressure and the total change in volume. | wc-chem11-t-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Pin is not equal to Pex | 50 | Irreversible processes occur when there is a significant, finite difference between internal and external pressure | wc-chem11-t-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 3 | Area is a rectangle | 55 | On a P-V diagram, this work corresponds to the rectangular area under the Pex line. | wc-chem11-t-v3-011 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 15. ΔS(total) = 0  ·  L45 (concept)  ·  `mf-wc-chem11-t-v3-061`
 - level reason: Thermodynamic definition of the equilibrium state
 - why: The thermodynamic hallmark of a system at equilibrium.
 - lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-061
@@ -167,36 +157,45 @@
 | 1 | Rate: forward = reverse | 30 | In this state, the rate of the forward process equals the rate of the reverse process. | wc-chem11-t-v3-061 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 | 2 | ΔSsys may be non-zero | 75 | Assuming ΔS(system) must be zero at equilibrium. Only the sum ΔSsys + ΔS(surr) must be zero. | wc-chem11-t-v3-061 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 17. ΔH = ΔU + ΔngRT  ·  L50 (formula)  ·  `mf-wc-chem11-t-v3-022`
-- level reason: Extremely common numerical problem source in JEE chemistry.
-- why: Relates enthalpy and internal energy changes using gas stoichiometry.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-022
+## 16. Teq = ΔH / ΔS  ·  L45 (concept)  ·  `mf-wc-chem11-t-v3-109`
+- level reason: Explains the relative nature of temperature in thermodynamics.
+- why: Defines the equilibrium temperature where ΔG = 0 and spontaneity flips.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-109
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Δng: gas moles only | 30 | where Δng is the change in the number of moles of gaseous products minus gaseous reactants | wc-chem11-t-v3-022 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Δng = 0: ΔH = ΔU | 35 | If Δng is zero, then ΔH = ΔU | wc-chem11-t-v3-022 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 3 | PΔV = ΔngRT | 50 | Assuming ideal gas behavior, PV = nRT. At constant temperature and pressure, PΔV = ΔngRT | wc-chem11-t-v3-022 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | High T means T > ΔH/ΔS | 40 | refers to any temperature above the equilibrium temperature T = ΔH/ΔS | wc-chem11-t-v3-109 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Ice melting: Teq ≈ 273 K | 45 | Teq = 6010 / 22 ≈ 273 K, matching the melting point of ice at 0°C | wc-chem11-t-v3-109 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
-## 18. ln K = −(ΔrH°/(RT)) + (ΔrS°/R)  ·  L55 (formula)  ·  `mf-wc-chem11-t-v3-073`
-- level reason: Requires combining Gibbs energy and equilibrium formulas.
-- why: The equilibrium constant K varies with temperature; it increases for endothermic reactions and decreases for exothermic ones.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-073
-
-| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Exothermic: T up, K down | 40 | For an exothermic reaction (ΔrH° < 0), increasing the temperature T makes the term -(ΔrH°/RT) less positive, thereby decreasing ln K and K. | wc-chem11-t-v3-073 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-| 2 | Endothermic: T up, K up | 40 | For an endothermic reaction (ΔrH° > 0), increasing T makes -(ΔrH°/RT) less negative, increasing ln K and K. | wc-chem11-t-v3-073 | yes / yes / yes / yes | pro (all_pro) | clean |  |
-
-## 19. Reversible process  ·  L60 (process)  ·  `mf-wc-chem11-t-v3-013`
-- level reason: Abstract concept involving infinitesimal changes and maximum work.
-- why: A process that proceeds infinitely slowly such that the system and surroundings remain in near-equilibrium at all times.
-- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-013
+## 17. ΔsolH° = ΔlatticeH° + ΔhydH°  ·  L50 (formula)  ·  `mf-wc-chem11-t-v3-045`
+- level reason: Combines crystal and solution thermodynamics.
+- why: Determines if a salt dissolves and if the process releases or absorbs heat.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-045
 
 | # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Produces maximum expansion work | 75 | Reversible expansion produces the maximum possible work from a system | wc-chem11-t-v3-013 | yes / yes / yes / yes | pro (all_pro) | clean | → mf-wc-chem11-t-v3-011: Irreversible processes produce less expansion work than reversible ones. |
-| 2 | Requires infinite time | 60 | True reversibility is only approached in the limit of infinite time. | wc-chem11-t-v3-013 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 1 | ΔhydH° is energy released | 30 | releasing energy known as hydration enthalpy (ΔhydH° in water). | wc-chem11-t-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Insoluble: high lattice energy | 65 | lattice energy is significantly higher than the hydration energy, | wc-chem11-t-v3-045 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 18. ΔrH° = Σ B.E.ᵣ−Σ B.E.ₚ  ·  L55 (formula)  ·  `mf-wc-chem11-t-v3-041`
+- level reason: Advanced application of Hess's Law in bond energy.
+- why: Estimates reaction enthalpy when formation enthalpies are unavailable.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-041
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Uses mean bond enthalpies | 50 | approximation because it uses mean bond enthalpies. | wc-chem11-t-v3-041 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Stronger product bonds: exo | 65 | exothermic if the bonds in the products are stronger | wc-chem11-t-v3-041 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+
+## 19. T = ΔH / ΔS  ·  L60 (formula)  ·  `mf-wc-chem11-t-v3-068`
+- level reason: Calculation of the temperature-dependent spontaneity threshold
+- why: Calculates the crossover temperature where spontaneity flips.
+- lint/fit: clean · schema: ok · sources: wc-chem11-t-v3-068
+
+| # | tile | L | quote (verbatim) | card | q0 / q1 / q2 / q3 | tier (escalated because) | lint/fit | trap |
+|---|---|---|---|---|---|---|---|---|
+| 1 | At crossover: ΔG = 0 | 50 | At this specific crossover point, the system is at equilibrium (ΔG = 0). | wc-chem11-t-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
+| 2 | Valid for same-sign ΔH, ΔS | 65 | marks the transition between spontaneous and non-spontaneous behavior for reactions where ΔH and ΔS have the same sign. | wc-chem11-t-v3-068 | yes / yes / yes / yes | pro (all_pro) | clean |  |
 
 ## 20. ΔvapU= ΔvapH° − ΔngRT  ·  L65 (formula)  ·  `mf-wc-chem11-t-v3-035`
 - level reason: Involves gas work and unit conversions, typical of harder JEE problems.

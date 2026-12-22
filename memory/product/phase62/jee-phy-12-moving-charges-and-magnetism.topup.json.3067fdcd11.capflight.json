@@ -1,0 +1,378 @@
+{
+"specs": {
+"Galvanometers act as detectors to verify current flow, commonly used in Wheatstone’s bridge circuits.": {
+"family": "circuit",
+"layout": "wheatstone",
+"arms": [
+"P",
+"Q",
+"R",
+"S"
+],
+"elements": [
+{
+"type": "galvanometer",
+"label": "G"
+}
+]
+},
+"An ammeter's resistance is RG rs / (RG + rs), roughly equal to rs when RG >> rs.": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "galvanometer",
+"label": "R_G=60Ω"
+}
+],
+[
+{
+"type": "resistor",
+"label": "r_s=0.02Ω"
+}
+]
+],
+"labels": [
+"I_G",
+"I_s"
+]
+},
+"To measure voltage, a galvanometer must be connected in parallel with the circuit section.": {
+"family": "circuit",
+"layout": "parallel",
+"branches": [
+[
+{
+"type": "resistor",
+"label": "R_L"
+}
+],
+[
+{
+"type": "galvanometer",
+"label": "G"
+},
+{
+"type": "resistor",
+"label": "R"
+}
+]
+],
+"labels": [
+"I",
+"I_V"
+]
+},
+"Measuring device disturbances are standardly kept under one per cent of the measured value.": {
+"family": "graph",
+"x": {
+"label": "Value",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Reading",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "x",
+"label": "Ideal"
+},
+{
+"fn": "0.99*x",
+"label": "Actual"
+}
+],
+"shade": {
+"fn": "0.99*x",
+"from": 0,
+"to": 100,
+"label": "error < 1%"
+}
+},
+"A voltmeter is constructed by connecting a high resistance R in series with a galvanometer.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "galvanometer",
+"label": "G",
+"side": "top"
+},
+{
+"type": "resistor",
+"label": "R",
+"side": "top"
+}
+]
+},
+"The total resistance of a voltmeter arrangement is RG + R, which is approximately R.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "galvanometer",
+"label": "R_G",
+"side": "top"
+},
+{
+"type": "resistor",
+"label": "R",
+"side": "top"
+}
+]
+},
+"In Example 4.12, the galvanometer to be converted has a resistance of 60.00 ohms.": {
+"family": "circuit",
+"layout": "loop",
+"elements": [
+{
+"type": "galvanometer",
+"label": "60.00 Ω",
+"side": "top"
+},
+{
+"type": "cell",
+"label": "V",
+"side": "bottom"
+}
+]
+},
+"Figure 4.19(a) shows area vector A at an arbitrary angle θ relative to magnetic field B.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 10,
+"label": "B"
+},
+{
+"deg": 45,
+"mag": 8,
+"label": "A",
+"angle_label": "θ"
+}
+],
+"resultant": null
+},
+"Magnetic field on a circular loop's axis is B = (μ0 I R²) / [2(x² + R²)^(3/2)].": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": -5,
+"max": 5
+},
+"y": {
+"label": "B",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1/((x**2+1)**1.5)",
+"label": "B(x)"
+}
+]
+},
+"For distances x >> R, the axial magnetic field simplifies to B = (μ0 I R²) / (2x³).": {
+"family": "graph",
+"x": {
+"label": "x/R",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "B",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1/((x**2+1)**1.5)",
+"label": "Exact"
+},
+{
+"fn": "1/x**3",
+"label": "Approx (1/x³)"
+}
+]
+},
+"Axial magnetic field for x >> R can be expressed as B = (μ0 2m) / (4π x³).": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "B",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "2/x**3",
+"label": "B = (μ₀/4π)(2m/x³)"
+}
+]
+},
+"For x >> R, the magnetic field in the loop's plane is (μ0 m) / (4π x³).": {
+"family": "graph",
+"x": {
+"label": "x",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "B",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1/x**3",
+"label": "B = (μ₀/4π)(m/x³)"
+}
+]
+},
+"For horizontal conductors, the right-hand rule indicates the magnetic field Ba is directed downwards.": {
+"family": "field",
+"kind": "wire",
+"current": "out"
+}
+},
+"report": {
+"template_planned": 26,
+"spec_written": 18,
+"code_ok": 16,
+"judged_ok": 13,
+"ideas": 56,
+"template_coverage_after": 0.232
+},
+"why": {
+"Example 4.9(a): Current flowing east-to-west (θ = 90°) experiences a 3 × 10⁻⁵ N/m downward force.": "Diagram does not show the current-carrying wire and force.",
+"In an ideal long solenoid, the magnetic field between adjacent neighboring turns effectively vanishes.": "Solenoid magnetic field lines incorrectly pass between adjacent turns.",
+"At the exterior mid-point Q, the magnetic field has no component perpendicular to the axis.": "Diagram shows solenoid interior rather than exterior mid-point Q."
+},
+"figplan": {
+"Hydrogen percentage is calculated using the formula: %H = (2 * m1 * 100) / (18 * m).": "concept",
+"In the Dumas method, nitrogen gas is collected in the upper part of the graduated tube.": "photo:Dumas nitrometer",
+"Percentage of nitrogen by Kjeldahl method is calculated as (1.4 * M * 2 * (V - V1/2)) / m.": "concept",
+"In Problem 8.24, 0.157 g of organic compound yielded 0.4813 g of barium sulphate precipitate.": "concept",
+"The quantitative percentage of sulphur calculated in Problem 8.24 is exactly 42.10%.": "concept",
+"Carbocation stability follows the order: (CH3)3C+ > (CH3)2CH+ > CH3CH+CH2CH3 > CH3CH2CH2+.": "cstab",
+"Hyperconjugation in propropene is illustrated by the orbital diagram shown in Figure 8.4(b).": "concept",
+"Resonance in hyperconjugation gives the C-H bond a partial ionic character.": "concept",
+"The structural formula of 2,3-Dibromo-1-phenylpentane consists of a five-carbon chain with bromine and phenyl substituents.": "skeletal",
+"4-Ethyl-1-fluoro-2-nitrobenzene is represented by a benzene ring with fluoro, nitro, and ethyl groups.": "skeletal",
+"Hexane is a straight-chain alkane with 6 carbon atoms and the molecular formula C6H14.": "skeletal",
+"Nonane is a straight-chain alkane with 9 carbon atoms and the molecular formula C9H20.": "skeletal",
+"Icosane is a straight-chain alkane with 20 carbon atoms and the molecular formula C20H42.": "skeletal",
+"Triacontane is a straight-chain alkane with 30 carbon atoms and the molecular formula C30H62.": "skeletal",
+"Alkanes form a homologous series where members differ from each other by -CH2 groups.": "concept",
+"Sulfonic acids containing the -SO3H functional group use the suffix -sulfonic acid in nomenclature.": "concept",
+"The suffix -ol is used to denote the presence of the -OH (hydroxyl) functional group.": "concept",
+"In the trivial system, 1,3-Dibromobenzene is commonly referred to as m-dibromobenzene.": "skeletal",
+"In the trivial system, 1,4-Dibromobenzene is commonly referred to as p-dibromobenzene.": "skeletal",
+"The molecular formula C5H12 represents three distinct compounds that are classified as chain isomers.": "skeletal",
+"Cyclohexane serves as a typical example of a homocyclic alicyclic organic compound.": "skeletal",
+"Cyclohexene is classified as a homocyclic alicyclic compound containing a double bond within the ring.": "skeletal",
+"Alicyclic rings containing atoms other than carbon are specifically referred to as heterocyclic.": "skeletal",
+"Thiophene is a heterocyclic aromatic compound containing a sulphur atom in its ring structure.": "skeletal",
+"Pyridine is an example of a heterocyclic aromatic compound featuring a nitrogen atom.": "skeletal",
+"The hydroxyl functional group in organic chemistry is represented by the notation –OH.": "concept",
+"Individual members belonging to a specific homologous series are termed homologues.": "concept",
+"Haloalkanes, alkanols, and alkanals are common examples of different homologous series.": "concept",
+"Lone pairs of electrons on heteroatoms like oxygen or nitrogen may be omitted in structures.": "skeletal",
+"In bond-line formulas, heteroatoms such as oxygen, chlorine, and nitrogen must be specifically written.": "skeletal",
+"3-Methyloctane is represented as CH3CH2CH(CH3)CH2CH2CH2CH2CH3 or in its corresponding zigzag bond-line form.": "skeletal",
+"A dashed-wedge depicts a covalent bond projecting out of the paper plane away from the observer.": "concept",
+"In wedge formulas, the broad end of the wedge is always oriented towards the observer.": "concept",
+"Figure 8.1 illustrates the standard Wedge-and-dash representation of a methane (CH4) molecule.": "concept",
+"Ball-and-spring models utilize springs instead of sticks to represent multiple bonds like C=C in ethene.": "photo:ball and spring model",
+"The space-filling model conveys atomic volume but does not explicitly show chemical bonds.": "photo:space filling model",
+"Figure 8.2 compares the Framework, Ball-and-stick, and Space-filling models of an organic molecule.": "photo:molecular models",
+"The expanded formula of CH3CH2COCH2CH3 shows a central carbonyl C=O bonded to two ethyl groups.": "skeletal",
+"The compound HOCH2CH2NH2 is represented in bond-line form as a segment with terminal OH and NH2.": "skeletal",
+"A carbon atom utilizing an sp hybrid orbital possesses exactly 50% s character.": "concept",
+"Pi bonds serve as the most reactive centres in organic molecules containing multiple bonds.": "sigmapi",
+"The structure HC≡CCH=CHCH3 consists of 10 sigma bonds and 3 pi bonds in total.": "concept",
+"The molecule CH2=C=CHCH3 contains exactly 9 sigma bonds and 2 pi bonds.": "concept",
+"The central carbon atom in methyl chloride (CH3Cl) is sp3 hybridized.": "concept",
+"In acetone (CH3)2CO, the methyl carbons are sp3 while the carbonyl carbon is sp2 hybridized.": "concept",
+"In methyl cyanide (CH3CN), the carbons are sp3 and sp hybridized respectively.": "concept",
+"The carbon atom in formamide (HCONH2) exhibits sp2 hybridization.": "concept",
+"In CH3CH=CHCN, the carbon atoms follow the hybridization sequence: sp3, sp2, sp2, and sp.": "concept",
+"Formaldehyde (H2C=O) contains an sp2 hybridized carbon, resulting in a trigonal planar shape.": "concept",
+"Organic compounds are essential and vital for sustaining all known life on Earth.": "concept",
+"Organic chemistry includes complex molecules like DNA for genetic information and various proteins.": "photo:DNA double helix",
+"Proteins are essential compounds that constitute our blood, muscles, and skin tissues.": "photo:human muscle tissue",
+"Organic compounds are found in clothing, fuels, polymers, dyes, and modern medicines.": "photo:textiles and medicines",
+"The chemical formula for ammonium cyanate, used in Wöhler's synthesis, is NH4CNO.": "concept",
+"The chemical formula for urea, synthesized from ammonium cyanate in 1828, is NH2CONH2.": "concept",
+"Modern organic chemistry was established following the development of the electronic theory of covalent bonding.": "concept",
+"Galvanometers act as detectors to verify current flow, commonly used in Wheatstone’s bridge circuits.": "circuit",
+"When used as a detector, the galvanometer pointer's neutral position is in the scale's middle.": "photo:galvanometer scale",
+"The galvanometer pointer deflects right or left based on the specific direction of current flow.": "concept",
+"Galvanometers are sensitive enough to produce full-scale deflection with currents of approximately one microampere.": "concept",
+"An ammeter's resistance is RG rs / (RG + rs), roughly equal to rs when RG >> rs.": "circuit",
+"To measure voltage, a galvanometer must be connected in parallel with the circuit section.": "circuit",
+"Voltmeters must draw minimal current to prevent significant alteration of the original circuit voltage.": "concept",
+"Measuring device disturbances are standardly kept under one per cent of the measured value.": "graph",
+"A voltmeter is constructed by connecting a high resistance R in series with a galvanometer.": "circuit",
+"The total resistance of a voltmeter arrangement is RG + R, which is approximately R.": "circuit",
+"The internal resistance of a galvanometer is directly proportional to the length of its wire.": "concept",
+"In Example 4.12, the galvanometer to be converted has a resistance of 60.00 ohms.": "circuit",
+"In Example 4.12, a shunt resistance of 0.02 ohms is applied for ammeter conversion.": "circuit",
+"An ideal ammeter is defined as a measuring instrument with zero internal resistance.": "concept",
+"When loops are tilted, forces on arms BC and DA are equal, opposite, and collinear.": "concept",
+"Figure 4.18(a) depicts a rectangular coil in a B-field with magnetic moment m pointing down.": "concept",
+"In Figure 4.18(a), torque acts along the axis, initiating anticlockwise rotation of the coil.": "concept",
+"The right-hand thumb rule determines the direction of a current loop's area vector A.": "photo:right-hand rule",
+"In Figure 4.18, the defined area vector A is directed into the plane of the paper.": "concept",
+"Example 4.10 describes a 100-turn, 10 cm radius circular coil carrying 3.2 A current.": "photo:circular coil",
+"Using B = μ₀NI / 2R, the central magnetic field in Example 4.10 is 2 × 10⁻³ T.": "concept",
+"In Example 4.10, the magnetic moment m is 10 A m² since π × 3.2 ≈ 10.": "concept",
+"In Example 4.10, torque increases from 0 at θ = 0 to 20 N m at 90°.": "concept",
+"Figure 4.19(a) shows area vector A at an arbitrary angle θ relative to magnetic field B.": "vectors",
+"Horizontal loops cannot rotate about vertical axes because torque always stays in the loop's plane.": "concept",
+"Maximum flux orientation occurs when the loop's area vector aligns with the external magnetic field.": "concept",
+"Flux is maximized when the loop's field and the external field are both normal to the plane.": "concept",
+"Loops assume a circular shape to maximize flux because circles enclose the greatest area per perimeter.": "concept",
+"The current loop is fundamentally regarded as the most elementary magnetic element.": "concept",
+"Magnetic field on a circular loop's axis is B = (μ0 I R²) / [2(x² + R²)^(3/2)].": "graph",
+"For distances x >> R, the axial magnetic field simplifies to B = (μ0 I R²) / (2x³).": "graph",
+"The area A of a circular current loop is calculated as πR².": "concept",
+"Axial magnetic field for x >> R can be expressed as B = (μ0 2m) / (4π x³).": "graph",
+"In the electrostatic analogy, the magnetic constant μ0 corresponds to the electric constant 1/ε0.": "concept",
+"Electric field E is (2p)/(4πε₀x³) on the axis and (p)/(4πε₀x³) on the perpendicular bisector.": "concept",
+"For x >> R, the magnetic field in the loop's plane is (μ0 m) / (4π x³).": "graph",
+"Equations 4.25(a) and 4.25(b) reach exact precision when applied to a point magnetic dipole.": "concept",
+"Electric dipoles consist of two elementary units known as charges or electric monopoles.": "concept",
+"In magnetic studies, the magnetic dipole or current loop is the most fundamental unit.": "concept",
+"Scientific observations have not yet confirmed the existence of magnetic monopoles.": "concept",
+"Ampere proposed the theory that all magnetic phenomena result from circulating electric currents.": "concept",
+"Electrons and protons possess intrinsic magnetic moments not produced by any circulating currents.": "photo:spinning electron",
+"Ampere researched how magnetic force varies with current, conductor geometry, and distance between 1820-25.": "photo:Andre-Marie Ampere",
+"For horizontal conductors, the right-hand rule indicates the magnetic field Ba is directed downwards.": "field",
+"The magnitude of the magnetic field Ba is calculated as (mu_0 * Ia) / (2 * pi * d).": "concept",
+"Force Fba on segment L of conductor 'b' is (mu_0 * Ia * Ib * L) / (2 * pi * d).": "concept",
+"Force Fab on segment L is equal to Fba but directed specifically toward conductor 'b'.": "field",
+"Parallel currents flowing in opposite directions (antiparallel) exert a repulsive force on each other.": "concept",
+"Unlike electrostatic charges, like (parallel) currents attract while like charges repel.": "concept",
+"Newton’s third law might not apply to forces involving time-dependent currents or moving charges.": "concept",
+"The current definition of the ampere was officially adopted by the international community in 1946.": "concept",
+"Example 4.9: Earth's horizontal magnetic field is 3.0 × 10⁻⁵ T, south to north.": "concept",
+"Example 4.9(a): Current flowing east-to-west (θ = 90°) experiences a 3 × 10⁻⁵ N/m downward force.": "concept",
+"Example 4.9(b): Current flowing south-to-north (θ = 0°) experiences zero magnetic force.": "vectors",
+"Standardizing the ampere requires eliminating Earth's field, which is stronger than the 2 × 10⁻⁷ N/m definition.": "concept",
+"In an ideal long solenoid, the magnetic field between adjacent neighboring turns effectively vanishes.": "concept",
+"At the exterior mid-point Q, the magnetic field has no component perpendicular to the axis.": "concept",
+"Total enclosed current Ie in an Amperian loop equals current I multiplied by (n h).": "concept",
+"Example 4.8 specifies a solenoid with length 0.5 m, radius 1 cm, and 500 turns.": "photo:solenoid",
+"The solenoid in Example 4.8 operates with a steady electric current of 5 A.": "concept"
+}
+}

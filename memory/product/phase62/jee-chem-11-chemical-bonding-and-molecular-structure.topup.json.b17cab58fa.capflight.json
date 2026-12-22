@@ -1,0 +1,151 @@
+{
+"specs": {
+"H2 forms through the linear combination of singly occupied 1s atomic orbitals from two atoms.": {
+"family": "mooverlap",
+"caption": "Linear combination of 1s orbitals to form H2"
+},
+"The hydrogen molecule is formed by the overlap of 1s-orbitals of two hydrogen atoms.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "Overlap of 1s atomic orbitals in H2"
+},
+"Carbon dioxide (CO2) has a dipole moment of 0 and linear geometry.": {
+"family": "dipole",
+"molecule": "CO2",
+"caption": "Zero net dipole moment in linear CO2"
+},
+"Methane (CH4) has a dipole moment of 0 and tetrahedral geometry.": {
+"family": "dipole",
+"molecule": "CH4",
+"caption": "Zero net dipole moment in tetrahedral CH4"
+},
+"The bond length of the hydrogen fluoride (H–F) molecule is 92 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 50,
+"max": 400
+},
+"y": {
+"label": "E",
+"min": -1.5,
+"max": 2
+},
+"curves": [
+{
+"fn": "(92/x)**12 - 2*(92/x)**6",
+"label": "HF Potential"
+}
+],
+"points": [
+{
+"x": 92,
+"y": -1,
+"label": "re = 92 pm"
+}
+],
+"caption": "Potential energy curve for HF (bond length 92 pm)"
+},
+"The bond length of the hydrogen iodide (H–I) molecule is 160 pm.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 80,
+"max": 500
+},
+"y": {
+"label": "E",
+"min": -1.5,
+"max": 2
+},
+"curves": [
+{
+"fn": "(160/x)**12 - 2*(160/x)**6",
+"label": "HI Potential"
+}
+],
+"points": [
+{
+"x": 160,
+"y": -1,
+"label": "re = 160 pm"
+}
+],
+"caption": "Potential energy curve for HI (bond length 160 pm)"
+},
+"The net dipole moment of nitrogen trifluoride (NF3) is 0.8 × 10⁻³⁰ C m.": {
+"family": "dipole",
+"molecule": "NF3",
+"caption": "Net dipole moment of NF3"
+},
+"Initial configurations: Calcium is [Ar] 4s² and Fluorine is [He] 2s² 2p⁵.": {
+"family": "kossel",
+"metal": "Ca",
+"nonmetal": "F",
+"caption": "Ionic bond formation in CaF2 by electron transfer"
+},
+"NCERT Table 4.1 provides Lewis dot representations for H2, O2, O3, NF3, and C2H4.": {
+"family": "lewisdot",
+"elements": [
+"H",
+"C",
+"N",
+"O",
+"F"
+],
+"caption": "Lewis dot symbols for H, C, N, O, and F"
+},
+"Hybridisation effectively explains multiple bond formation in molecules like C2H2 and C2H4.": {
+"family": "sigmapi",
+"molecule": "C2H4",
+"caption": "Sigma framework and pi lobes in ethene"
+}
+},
+"report": {
+"template_planned": 21,
+"spec_written": 16,
+"code_ok": 15,
+"judged_ok": 10,
+"ideas": 21,
+"template_coverage_after": 0.476
+},
+"why": {
+"The electronic configuration of the Be2 molecule is σ1s² σ*1s² σ2s² σ*2s².": "Missing 1s orbitals in MO diagram, incomplete electrons.",
+"Square planar geometry is observed in coordination complexes like [Ni(CN)4]2– and [Pt(Cl)4]2–.": "Square planar XeF4 shown instead of [Ni(CN)4]2–.",
+"Standard VSEPR examples for AB3, AB4, and AB5 are BF3, CH4, and PCl5 respectively.": "Trigonal bipyramidal PCl5 shown instead of AB3, AB4, AB5.",
+"Hydrogen sulfide (H2S) possesses a dipole moment of 0.95 D and bent geometry.": "Angle 104.5° is for H2O, incorrect for H2S.",
+"Carbon tetrachloride (CCl4) has a dipole moment of 0 and tetrahedral geometry.": "CCl4 has zero dipole moment, text incorrectly says mu != 0 polar."
+},
+"figplan": {
+"The electronic configuration of the Be2 molecule is σ1s² σ*1s² σ2s² σ*2s².": "concept",
+"A 2pz orbital can combine with another 2pz but not with 2px or 2py orbitals.": "mooverlap",
+"H2 forms through the linear combination of singly occupied 1s atomic orbitals from two atoms.": "mooverlap",
+"Square planar geometry is observed in coordination complexes like [Ni(CN)4]2– and [Pt(Cl)4]2–.": "concept",
+"H2 formation: Potential energy is minimized when attractive forces balance repulsion at 74 pm.": "graph",
+"The hydrogen molecule is formed by the overlap of 1s-orbitals of two hydrogen atoms.": "overlap",
+"Standard VSEPR examples for AB3, AB4, and AB5 are BF3, CH4, and PCl5 respectively.": "concept",
+"Hydrogen fluoride (HF) has a dipole moment of 1.78 D and linear geometry.": "concept",
+"Hydrogen chloride (HCl) has a dipole moment of 1.07 D and linear geometry.": "dipole",
+"Hydrogen bromide (HBr) has a dipole moment of 0.79 D and linear geometry.": "dipole",
+"Hydrogen iodide (HI) has a dipole moment of 0.38 D and linear geometry.": "dipole",
+"The hydrogen molecule (H2) has a dipole moment of 0 and linear geometry.": "dipole",
+"Hydrogen sulfide (H2S) possesses a dipole moment of 0.95 D and bent geometry.": "concept",
+"Carbon dioxide (CO2) has a dipole moment of 0 and linear geometry.": "dipole",
+"Methane (CH4) has a dipole moment of 0 and tetrahedral geometry.": "dipole",
+"Chloroform (CHCl3) has a dipole moment of 1.04 D and tetrahedral geometry.": "concept",
+"Carbon tetrachloride (CCl4) has a dipole moment of 0 and tetrahedral geometry.": "concept",
+"In AB2E molecules, lone pair repulsion reduces the bond angle from 120° to 119.5°.": "concept",
+"The average covalent bond length of a C–N single bond is 143 pm.": "graph",
+"The bond length of the hydrogen fluoride (H–F) molecule is 92 pm.": "graph",
+"The bond length of the hydrogen iodide (H–I) molecule is 160 pm.": "graph",
+"The net dipole moment of ammonia (NH3) is 4.90 × 10⁻³⁰ C m.": "dipole",
+"The net dipole moment of nitrogen trifluoride (NF3) is 0.8 × 10⁻³⁰ C m.": "dipole",
+"Initial configurations: Calcium is [Ar] 4s² and Fluorine is [He] 2s² 2p⁵.": "kossel",
+"Total valence electrons for the CO molecule are 4 (C) + 6 (O) = 10.": "concept",
+"Nitrite ion (NO2–) valence electrons: 5 (N) + 12 (O) + 1 (charge) = 18.": "concept",
+"In the ozone (O3) Lewis structure, the central oxygen atom has a formal charge +1.": "concept",
+"In ozone (O3), the terminal oxygen atom forming a single bond has formal charge –1.": "lewis",
+"NCERT Table 4.1 provides Lewis dot representations for H2, O2, O3, NF3, and C2H4.": "lewisdot",
+"Hybridisation effectively explains multiple bond formation in molecules like C2H2 and C2H4.": "sigmapi"
+}
+}

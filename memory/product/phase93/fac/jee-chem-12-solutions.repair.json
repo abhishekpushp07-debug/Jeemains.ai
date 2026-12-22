@@ -1,0 +1,5369 @@
+{
+ "at": "2026-12-21T22:59:05.931862+00:00",
+ "chapter": "jee-chem-12-solutions",
+ "subject": "chem",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-chem-12-solutions",
+  "skipped_by_model": 4,
+  "traps": 2,
+  "traps_verified": 4,
+  "traps_unresolved": 4,
+  "traps_dropped_by_verifier": 1,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "ΔTf calculation [teaches] (pro): It is merely a label or heading, missing conditional information",
+   "Units: R = 0.0831 L bar/K mol [entailed] (pro): The specific value 0.0831 is not stated in the source text",
+   "Measured at 298 K [entailed] (pro): Quote mentions ambient temperatures, not specifically 298 K",
+   "i = M(normal) / M(abnormal) [this_anchor] (pro): Is simply the definition of i, better placed under that anchor",
+   "M(abnormal) > M(normal) [this_anchor] (pro): General rule for abnormal molar mass, not specific to this equation",
+   "For association, i < 1 [this_anchor] (pro): This is a general rule for i, not specific to ethanoic acid",
+   "M₂ ∝ 1 / ΔTf [this_anchor] (pro): Matches a dedicated anchor for M vs delta T",
+   "Depends on particle count [this_anchor] (pro): Defines colligative properties generally",
+   "i = Normal / Abnormal [this_anchor] (pro): Matches the dedicated anchor for this formula",
+   "m = moles / kg solvent [this_anchor] (pro): General definition of molality, not specific to 10% glucose",
+   "Heptane P° = 105.2 kPa [this_anchor/teaches] (pro): Just a specific data point, does not teach Raoult's law",
+   "Octane P° = 46.8 kPa [this_anchor/teaches] (pro): Specific data point, does not teach the law generally",
+   "Ideal sol: ΔS(mix) > 0 [this_anchor] (pro): Property of ideal solutions, better suited there",
+   "Units: K kg/mol [this_anchor] (pro): Better placed under the dedicated anchor for the constant",
+   "Name: Cryoscopic constant [this_anchor] (pro): General name for Kf, not specific to water",
+   "Depends only on solvent [this_anchor] (pro): General property of Kf, not specific to water",
+   "Formula: R·M₁·Tf²/(1000·ΔfH) [this_anchor] (pro): General formula for Kf, better under the general anchor",
+   "Benzene: i ≈ 0.5 [correct/entailed/this_anchor/teaches] (pro): Misleading; i=0.5 applies to the solute, not the solvent",
+   "i = ΔTf(obs) / ΔTf(calc) [this_anchor] (pro): Matches dedicated formula anchor",
+   "i = M(normal) / M(abnormal) [this_anchor] (pro): Matches the specific molar mass formula anchor",
+   "Lower M → Greater ΔTf [correct/this_anchor/teaches] (pro): Missing condition 'at equal mass percentage'",
+   "Needs: Kelvin for T [correct/entailed/this_anchor/teaches] (pro): Delta T is the same in Celsius and Kelvin; K is not required",
+   "−I groups: Ka ↑ [this_anchor/teaches] (pro): General organic chemistry fact, doesn't teach the formula",
+   "i = 1 + x [this_anchor] (pro): General expression for i for monobasic acids",
+   "Water: Kf = 1.86 [this_anchor] (pro): Matches the specific anchor for water's Kf",
+   "H₂O: p° = 12.3 kPa [this_anchor/teaches] (pro): Just a specific data point; better under Vapour Pressure",
+   "Δp/p° = x₂ [this_anchor] (pro): It is the formula for relative lowering of vapour pressure",
+   "Impurities reduce VP [correct/teaches] (pro): Volatile impurities can increase vapour pressure",
+   "ΔTb = Kb · m [this_anchor/teaches] (pro): Algebraic restatement; belongs under its own formula anchor",
+   "Solute lowers VP: Tb rises [this_anchor] (pro): Relates VP lowering directly to boiling elevation concept",
+   "Acetone + CHCl₃: negative [this_anchor] (pro): Deviation behavior belongs under deviation anchors",
+   "SPM: only solvent moves [this_anchor] (pro): Definition of semipermeable membrane belongs under Osmosis",
+   "i: van't Hoff factor [this_anchor/teaches] (pro): Just a label for a variable",
+   "KCl: i = 2 [this_anchor] (pro): Specific example better suited for its own anchor",
+   "Kb unit: K kg mol⁻¹ [this_anchor] (pro): Units of Kb fit better under Kb formula",
+   "ΔTb ∝ total particles [this_anchor] (pro): General property definition fits Colligative properties",
+   "A−B > A−A or B−B [this_anchor] (pro): Interaction strength describes negative deviation fundamentally",
+   "x: mole fraction [teaches] (pro): Just a label for variable x",
+   "STP: p = 0.987 bar [correct/teaches] (pro): STP pressure is exactly 1 bar or 1 atm, not 0.987 bar",
+   "No reaction with solvent [this_anchor] (pro): Essential condition for Henry's law to hold",
+   "CH₂Cl₂: 415 mm Hg [teaches] (pro): Specific data point lacking general teaching value",
+   "I₂ and S₈: non-polar [this_anchor] (pro): Polarity classification best under Like Dissolves Like",
+   "Solvent: CS₂ [this_anchor/teaches] (pro): Lacks full context on its own",
+   "Benzoic acid: dimerizes [this_anchor] (pro): Belongs under the specific example anchor",
+   "Association: i < 1 [this_anchor] (pro): General rule for association belongs under van't Hoff factor",
+   "Cause: H-bonding [this_anchor] (pro): Cause of dimerization fits Benzoic Acid Dimer best",
+   "i = 1 − α/2 [this_anchor] (pro): Formula for association degree belongs under Dimerisation",
+   "He: ideal for scuba tanks [this_anchor] (pro): Application belongs under scuba anchor",
+   "p₁ = p₁° χ₁ [this_anchor] (pro): Formula is its own anchor",
+   "1 m aq: χ₁ ≈ 0.9823 [this_anchor/teaches] (pro): Specific calculation value does not teach the law",
+   "Solubility varies linearly [correct/teaches] (pro): Missing condition 'with partial pressure'",
+   "Vinyl chloride: 0.611 kbar [this_anchor/teaches] (pro): Specific data point does not teach equilibrium concept",
+   "Mixture: homo­geneous [this_anchor] (pro): Applies to all solutions, better under a general anchor",
+   "0.1 M: specific mole count [this_anchor] (pro): Specific to molarity rather than general concentration"
+  ],
+  "lint_examples": [
+   "Independent of temperature: label_tile",
+   "Maximum amount dissolved: label_tile",
+   "p = KH x: ascii_subscript",
+   "Seal under high partial p: label_tile",
+   "Liquid-gas equilibrium: label_tile",
+   "Independent of container size: label_tile",
+   "n-hexane + n-heptane: label_tile",
+   "P = pA⁰ xA + pB⁰ xB: ascii_subscript",
+   "Ost­wald-Walker method: label_tile",
+   "Elevates boiling point: label_tile",
+   "Exothermic dissolution: label_tile",
+   "Flow through SPM: label_tile",
+   "Colligative property: label_tile",
+   "Uses molarity (C): label_tile",
+   "Best for macro­molecules: label_tile",
+   "Taken at room temperature: label_tile",
+   "Water flows into cells: label_tile",
+   "Water flows out of cell: label_tile",
+   "Isotonic with blood: label_tile",
+   "Ratio of reality to ideal: label_tile",
+   "Best for polymers & proteins: label_tile",
+   "Acetic acid: ρ = 1.06 g/(mL): ascii_subscript",
+   "0.6 mL = 0.636 g acid: ascii_subscript",
+   "Dissociates in water: label_tile",
+   "Strong oxidizing agent: label_tile",
+   "Density = 1.504 g/(mL): ascii_subscript",
+   "Density = 1.2 g/(mL): ascii_subscript",
+   "Suspected carcinogen: label_tile",
+   "VOC pollutant: label_tile",
+   "Valid for dilute solutions: label_tile",
+   "ANCHOR i = 1 + (n − 1)α: worked_calc",
+   "Temp ↑: KH ↑: ascii_subscript",
+   "KH ↑: solubility ↓: ascii_subscript",
+   "Non-volatile solute: BP ↑: ascii_subscript",
+   "T ↑: VP increases: ascii_subscript",
+   "Solution VP < Pure VP: ascii_subscript",
+   "Pure solvent freezes: label_tile",
+   "Tf drops with solute: label_tile",
+   "Count-based property: label_tile",
+   "Solvent specific: label_tile",
+   "BP always > 100 °C: ascii_subscript",
+   "Blocks large solutes: label_tile",
+   "Size-based selection: label_tile",
+   "Uses room temperature: label_tile",
+   "Best for macro­molecules: label_tile",
+   "Solute lowers crystal T: label_tile",
+   "H-bonds restrict escape: label_tile",
+   "Polar protic solvent: label_tile",
+   "Acetone breaks H-bonds: label_tile",
+   "FA-B < FA-A or FB-B: ascii_subscript, ascii_minus",
+   "Positive deviation: label_tile",
+   "Strong A-B H-bond: label_tile",
+   "Total VP drops: label_tile",
+   "Minimum boiling type: label_tile",
+   "Distillation fails: label_tile",
+   "Mango shrivels in brine: label_tile",
+   "Hypertonic environment: label_tile",
+   "Salinity reverses flow: label_tile",
+   "Negative deviation: label_tile",
+   "KH increases: solubility ↓: ascii_subscript",
+   "Indep. of liquid amount: label_tile",
+   "n-hexane + n-heptane: label_tile",
+   "Ethanol + Acetone: label_tile",
+   "Like dissolves like: label_tile",
+   "Formula: p = KH · x: ascii_subscript",
+   "Assumes ideal gas behavior: label_tile",
+   "x = p / KH: ascii_subscript",
+   "HCHO: KH = 1.83 × 10⁻⁸ bar: ascii_subscript",
+   "Law fails if gas reacts: label_tile",
+   "Total Volume = 100 mL: ascii_subscript",
+   "Density ≈ 1.03 g/(mL): ascii_subscript",
+   "Negative deviation: label_tile",
+   "Strong Hydrogen bonding: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 53,
+   "fact_ascii_subscript": 19,
+   "anchor_worked_calc": 1,
+   "fact_ascii_minus": 1
+  },
+  "reject": {
+   "quote_not_verbatim": 14,
+   "under_2_after_gates": 9,
+   "under_2_after_lint": 21,
+   "no_source_card": 3,
+   "tile_fit": 3,
+   "verifier_teaches": 18,
+   "under_2_after_verify": 22,
+   "verifier_entailed": 4,
+   "verifier_this_anchor": 46,
+   "verifier_correct": 6,
+   "ambiguous_across_anchors": 12,
+   "under_2_after_ambiguity": 5
+  },
+  "trap_sources": {
+   "rf": 1,
+   "writer": 1
+  },
+  "card_review": [
+   {
+    "card": "wc-chem12-s-v3-101",
+    "fact": "Benzene: i ≈ 0.5",
+    "quote": "For 100% dimerisation, the van't Hoff factor i = 0.5",
+    "why": "Misleading; i=0.5 applies to the solute, not the solvent",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-s-v3-104",
+    "fact": "Lower M → Greater ΔTf",
+    "quote": "At equal mass %, the solute with the lower molar mass causes a greater freezing point depression.",
+    "why": "Missing condition 'at equal mass percentage'",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-s-v3-104",
+    "fact": "Needs: Kelvin for T",
+    "quote": "always subtract from the pure solvent's freezing point (usually 273.15 K for water).",
+    "why": "Delta T is the same in Celsius and Kelvin; K is not required",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-s-v3-127",
+    "fact": "Impurities reduce VP",
+    "quote": "The presence of impurities always reduces the vapour pressure compared to the pure state.",
+    "why": "Volatile impurities can increase vapour pressure",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-s-v3-158",
+    "fact": "STP: p = 0.987 bar",
+    "quote": "For H₂S at STP (Standard Temperature and Pressure), the pressure p is 0.987 bar.",
+    "why": "STP pressure is exactly 1 bar or 1 atm, not 0.987 bar",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-chem12-s-v3-192",
+    "fact": "Solubility varies linearly",
+    "quote": "The solubility increases linearly with the partial pressure of the gas above the liquid.",
+    "why": "Missing condition 'with partial pressure'",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 45,
+   "canon": 1
+  },
+  "facts_checked": 156,
+  "escalated": 156,
+  "escalate_why": {
+   "all_pro": 156
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 102,
+  "struct_sets": 0,
+  "writer_cards": 98,
+  "writer_skips": [
+   {
+    "card": "wc-chem12-s-v3-146",
+    "why": "Redundant with c3: same anchor/facts."
+   },
+   {
+    "card": "wc-chem12-s-v3-160",
+    "why": "Molar mass calculation is arithmetic only"
+   },
+   {
+    "card": "wc-chem12-s-v3-163",
+    "why": "No recognizable formula/anchor in cluster"
+   },
+   {
+    "card": "wc-chem12-s-v3-181",
+    "why": "Molar mass sum is arithmetic"
+   },
+   {
+    "card": "wc-chem12-s-v3-199",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-chem12-s-v3-202",
+    "why": "omitted"
+   },
+   {
+    "card": "wc-chem12-s-v3-211",
+    "why": "omitted"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-chem12-s-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-006",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-006",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-012",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-012",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-012",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-037",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-037",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-041",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-041",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-046",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-046",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-047",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-047",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-047",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-050",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-051",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-051",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-056",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-056",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-060",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-061",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-068",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-068",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-068",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-072",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-072",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-075",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-075",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-075",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-076",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-076",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-076",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-078",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-078",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-082",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-082",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-084",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-084",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-086",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-086",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-086",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-087",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-087",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-090",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-090",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-090",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-091",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-091",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-091",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-093",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-093",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-093",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-100",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-100",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-101",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-101",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-101",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-102",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-102",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-102",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-103",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-103",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-104",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-104",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-105",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-105",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-109",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-109",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-109",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-112",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-112",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-114",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-114",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-115",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-115",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-127",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-127",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-127",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-130",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-130",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-131",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-131",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-140",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-140",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-140",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-140",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-144",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-144",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-152",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-152",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-154",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-154",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-156",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-156",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-156",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-156",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-157",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-157",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-157",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-158",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-158",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-158",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-159",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-159",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-161",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-161",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-161",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-166",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-166",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-166",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-166",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-175",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-175",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-175",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-180",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-180",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-182",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-182",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-186",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-186",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-186",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-188",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-188",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-188",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-192",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-192",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-192",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-193",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-193",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-213",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-213",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-213",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-216",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-216",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-216",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-217",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-217",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-chem12-s-v3-217",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   }
+  ],
+  "circle_tightened": 1,
+  "circle_misfit": 7,
+  "live_cards": 194,
+  "pilot_cards": 0,
+  "eligible": 98,
+  "skipped": 5,
+  "skip_reasons": {
+   "worked_example": 4,
+   "near_duplicate": 1
+  },
+  "drafted_sets": 60,
+  "traps_proposed": 4,
+  "reanchor": [
+   {
+    "from_anchor": "α = n(1 − i)/(n − 1)",
+    "fact": "i = M(normal) / M(abnormal)",
+    "quote": "i = M(normal) / M(abnormal)",
+    "source_card_id": "wc-chem12-s-v3-068",
+    "level": 25,
+    "better": "i = M(normal) / M(abnormal)"
+   },
+   {
+    "from_anchor": "α = n(1 − i)/(n − 1)",
+    "fact": "M(abnormal) > M(normal)",
+    "quote": "M(abnormal) > M(normal) signifies association",
+    "source_card_id": "wc-chem12-s-v3-068",
+    "level": 35,
+    "better": "Abnormal molar mass"
+   },
+   {
+    "from_anchor": "Ethanoic acid dimer",
+    "fact": "For association, i < 1",
+    "quote": "for association (like acids in benzene), i is always less than 1.",
+    "source_card_id": "wc-chem12-s-v3-075",
+    "level": 20,
+    "better": "i = M(normal) / M(abnormal)"
+   },
+   {
+    "from_anchor": "ΔTf(obs) = i ΔTf(calc)",
+    "fact": "M₂ ∝ 1 / ΔTf",
+    "quote": "molar mass is inversely proportional to these properties",
+    "source_card_id": "wc-chem12-s-v3-076",
+    "level": 50,
+    "better": "M(obs) ∝ 1/(ΔT)"
+   },
+   {
+    "from_anchor": "ΔTf(obs) = i ΔTf(calc)",
+    "fact": "Depends on particle count",
+    "quote": "directly proportional to the number of solute particles present in the solution.",
+    "source_card_id": "wc-chem12-s-v3-076",
+    "level": 15,
+    "better": "Colligative properties"
+   },
+   {
+    "from_anchor": "Abnormal molar mass",
+    "fact": "i = Normal / Abnormal",
+    "quote": "i = (Normal Molar Mass) / (Abnormal Molar Mass).",
+    "source_card_id": "wc-chem12-s-v3-078",
+    "level": 25,
+    "better": "i = M(normal) / M(abnormal)"
+   },
+   {
+    "from_anchor": "10% w/w Glucose",
+    "fact": "m = moles / kg solvent",
+    "quote": "molality (moles per kg solvent)",
+    "source_card_id": "wc-chem12-s-v3-084",
+    "level": 20,
+    "better": "Molality (m)"
+   },
+   {
+    "from_anchor": "Raoult's Law: pᵢ = pᵢ⁰ xᵢ",
+    "fact": "Ideal sol: ΔS(mix) > 0",
+    "quote": "Entropy of mixing is positive (ΔSmix > 0) even though ΔHmix = 0.",
+    "source_card_id": "wc-chem12-s-v3-086",
+    "level": 60,
+    "better": "Ideal solutions"
+   },
+   {
+    "from_anchor": "ΔTf = Kf m",
+    "fact": "Units: K kg/mol",
+    "quote": "Kf units are K kg/mol.",
+    "source_card_id": "wc-chem12-s-v3-087",
+    "level": 15,
+    "better": "Kf constant"
+   },
+   {
+    "from_anchor": "Kf = 1.86 K kg/mol",
+    "fact": "Name: Cryoscopic constant",
+    "quote": "The molal depression constant (Kf) is also called the cryoscopic constant.",
+    "source_card_id": "wc-chem12-s-v3-090",
+    "level": 15,
+    "better": "Kf constant"
+   },
+   {
+    "from_anchor": "Kf = 1.86 K kg/mol",
+    "fact": "Depends only on solvent",
+    "quote": "It is strictly a property of the solvent (water) and does not depend on the nature of the solute",
+    "source_card_id": "wc-chem12-s-v3-090",
+    "level": 35,
+    "better": "Kf constant"
+   },
+   {
+    "from_anchor": "Kf = 1.86 K kg/mol",
+    "fact": "Formula: R·M₁·Tf²/(1000·ΔfH)",
+    "quote": "calculated using the formula Kf = R × M₁ × Tf² / (1000 × ΔfH)",
+    "source_card_id": "wc-chem12-s-v3-090",
+    "level": 75,
+    "better": "Kf constant"
+   },
+   {
+    "from_anchor": "van't Hoff factor",
+    "fact": "i = ΔTf(obs) / ΔTf(calc)",
+    "quote": "i = (Observed Δ Tf)/(Calculated Δ Tf)",
+    "source_card_id": "wc-chem12-s-v3-102",
+    "level": 40,
+    "better": "i = Obs C.P./Calc C.P."
+   },
+   {
+    "from_anchor": "van't Hoff factor",
+    "fact": "i = M(normal) / M(abnormal)",
+    "quote": "i = (Normal Molar Mass) / (Abnormal Molar Mass). Always use this to correct",
+    "source_card_id": "wc-chem12-s-v3-102",
+    "level": 60,
+    "better": "i = M(normal) / M(abnormal)"
+   },
+   {
+    "from_anchor": "ΔTf = i Kf m",
+    "fact": "i = 1 + x",
+    "quote": "ΔTf depends on the total number of particles (i = 1+x for monobasic acids)",
+    "source_card_id": "wc-chem12-s-v3-105",
+    "level": 50,
+    "better": "van't Hoff factor i"
+   },
+   {
+    "from_anchor": "Kf constant",
+    "fact": "Water: Kf = 1.86",
+    "quote": "cyclohexane has a much higher Kf (20.0) compared to water (1.86)",
+    "source_card_id": "wc-chem12-s-v3-115",
+    "level": 25,
+    "better": "Kf = 1.86 K kg/mol"
+   },
+   {
+    "from_anchor": "Raoult's law",
+    "fact": "Δp/p° = x₂",
+    "quote": "this lowering is proportional to the mole fraction of the solute.",
+    "source_card_id": "wc-chem12-s-v3-127",
+    "level": 40,
+    "better": "RLVP"
+   },
+   {
+    "from_anchor": "Boiling point",
+    "fact": "Solute lowers VP: Tb rises",
+    "quote": "the boiling point rises (ΔTb) because the solute lowers the vapour pressure",
+    "source_card_id": "wc-chem12-s-v3-140",
+    "level": 30,
+    "better": "Boiling Elevation"
+   },
+   {
+    "from_anchor": "p(total) = p₁⁰ x₁ + p₂⁰ x₂",
+    "fact": "Acetone + CHCl₃: negative",
+    "quote": "Acetone and chloroform specifically show negative deviation.",
+    "source_card_id": "wc-chem12-s-v3-152",
+    "level": 40,
+    "better": "Negative Deviation"
+   },
+   {
+    "from_anchor": "Turgor pressure",
+    "fact": "SPM: only solvent moves",
+    "quote": "cell membranes function as semipermeable membranes, allowing water molecules to enter the cells.",
+    "source_card_id": "wc-chem12-s-v3-154",
+    "level": 20,
+    "better": "Osmosis"
+   },
+   {
+    "from_anchor": "ΔTb = i Kb m",
+    "fact": "KCl: i = 2",
+    "quote": "When 1 mole of KCl is dissolved in 1 kg of water, it dissociates into 1 mole of K⁺ and 1 mole of Cl⁻ ions",
+    "source_card_id": "wc-chem12-s-v3-156",
+    "level": 25,
+    "better": "KCl van't Hoff factor"
+   },
+   {
+    "from_anchor": "ΔTb = i Kb m",
+    "fact": "Kb unit: K kg mol⁻¹",
+    "quote": "i = 2 and Kb = 0.52 K kg mol⁻¹",
+    "source_card_id": "wc-chem12-s-v3-156",
+    "level": 10,
+    "better": "Kb formula"
+   },
+   {
+    "from_anchor": "ΔTb = i Kb m",
+    "fact": "ΔTb ∝ total particles",
+    "quote": "Colligative properties depend on the total number of particles.",
+    "source_card_id": "wc-chem12-s-v3-156",
+    "level": 30,
+    "better": "Colligative properties"
+   },
+   {
+    "from_anchor": "Max Boiling Azeotrope",
+    "fact": "A−B > A−A or B−B",
+    "quote": "A-B interactions (hydrogen bonding between the acid and water) are stronger than the A-A or B-B interactions.",
+    "source_card_id": "wc-chem12-s-v3-157",
+    "level": 55,
+    "better": "Negative Deviation"
+   },
+   {
+    "from_anchor": "p = KH x",
+    "fact": "No reaction with solvent",
+    "quote": "This law assumes the gas does not chemically react with the solvent.",
+    "source_card_id": "wc-chem12-s-v3-158",
+    "level": 50,
+    "better": "Henry's Law"
+   },
+   {
+    "from_anchor": "Psoln = x(solvent) P°",
+    "fact": "I₂ and S₈: non-polar",
+    "quote": "Iodine (I2) and sulphur (S8) are non-polar molecular solids.",
+    "source_card_id": "wc-chem12-s-v3-161",
+    "level": 20,
+    "better": "Like Dissolves Like"
+   },
+   {
+    "from_anchor": "i = M(norm) / M(abn)",
+    "fact": "Benzoic acid: dimerizes",
+    "quote": "When benzoic acid (C₆H₅COOH) dissolves in benzene, it undergoes dimerization",
+    "source_card_id": "wc-chem12-s-v3-166",
+    "level": 45,
+    "better": "Benzoic Acid Dimer"
+   },
+   {
+    "from_anchor": "i = M(norm) / M(abn)",
+    "fact": "Association: i < 1",
+    "quote": "For 100% dimerization, i = 0.5.",
+    "source_card_id": "wc-chem12-s-v3-166",
+    "level": 50,
+    "better": "van't Hoff factor"
+   },
+   {
+    "from_anchor": "i = M(norm) / M(abn)",
+    "fact": "Cause: H-bonding",
+    "quote": "it undergoes dimerization due to inter-molecular hydrogen bonding.",
+    "source_card_id": "wc-chem12-s-v3-166",
+    "level": 55,
+    "better": "Benzoic Acid Dimer"
+   },
+   {
+    "from_anchor": "i = M(norm) / M(abn)",
+    "fact": "i = 1 − α/2",
+    "quote": "For dimerization, i = 1 - α/2.",
+    "source_card_id": "wc-chem12-s-v3-166",
+    "level": 70,
+    "better": "Dimerisation"
+   },
+   {
+    "from_anchor": "KH and Solubility",
+    "fact": "He: ideal for scuba tanks",
+    "quote": "This property makes Helium ideal for diluting oxygen in scuba diving tanks.",
+    "source_card_id": "wc-chem12-s-v3-186",
+    "level": 40,
+    "better": "Scuba Gas Mix"
+   },
+   {
+    "from_anchor": "Raoult's Law",
+    "fact": "p₁ = p₁° χ₁",
+    "quote": "Raoult's law for a non-volatile solute states p₁ = p₁° χ₁.",
+    "source_card_id": "wc-chem12-s-v3-188",
+    "level": 15,
+    "better": "p₁ = x₁ p₁°"
+   },
+   {
+    "from_anchor": "Liquid Solution",
+    "fact": "Mixture: homo­geneous",
+    "quote": "A solution is a homogeneous mixture where the component in the largest quantity",
+    "source_card_id": "wc-chem12-s-v3-216",
+    "level": 12,
+    "better": "Homo­geneous mixture"
+   },
+   {
+    "from_anchor": "Concen­tration",
+    "fact": "0.1 M: specific mole count",
+    "quote": "a 0.1 M solution is defined by a specific count of moles per liter",
+    "source_card_id": "wc-chem12-s-v3-217",
+    "level": 25,
+    "better": "Molarity (M)"
+   }
+  ],
+  "accepted_sets": 33,
+  "qa": 0,
+  "spent": 0.607,
+  "ai_calls": 14,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-chem12-s-v3-003",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "(v/v)%",
+    "level": 15,
+    "why": "Defines concentration of liquid solutes like engine antifreeze to prevent freezing."
+   },
+   "level": 15,
+   "level_reason": "Introduction to concentration units in Class 12 Chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-003.f1",
+     "text": "Solute: 35 mL in 100 mL total",
+     "peek": "A 35% (v/v) ethylene glycol solution has 35 mL glycol in 100 mL total solution",
+     "level": 15,
+     "level_reason": "Basic definition of volume percent.",
+     "type": "example",
+     "source_quote": "A 35% (v/v) ethylene glycol solution has 35 mL glycol in 100 mL total solution.",
+     "source_card_id": "wc-chem12-s-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Interprets v/v percentage accurately and teaches its meaning"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-003.f2",
+     "text": "Volume is not always additive",
+     "peek": "The solution volume is not always the simple sum of component volumes",
+     "level": 45,
+     "level_reason": "Addresses common trap regarding non-ideal mixing.",
+     "type": "condition",
+     "source_quote": "the solution volume is not always the simple sum of component volumes.",
+     "source_card_id": "wc-chem12-s-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an important caveat for liquid-in-liquid mixtures"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-003.f3",
+     "text": "Antifreeze: 35% (v/v) glycol",
+     "peek": "A 35% (v/v) solution of ethylene glycol in water lowers the freezing point to 255.4 K",
+     "level": 20,
+     "level_reason": "Industrial application example.",
+     "type": "example",
+     "source_quote": "a 35% (v/v) solution of ethylene glycol in water lowers the freezing point to 255.4 K",
+     "source_card_id": "wc-chem12-s-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives a standard industrial application for this unit"
+     }
+    }
+   ],
+   "lookalike_key": "conc-units",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-003"
+   ],
+   "source_quotes": [
+    "A 35% (v/v) ethylene glycol solution has 35 mL glycol in 100 mL total solution.",
+    "the solution volume is not always the simple sum of component volumes.",
+    "a 35% (v/v) solution of ethylene glycol in water lowers the freezing point to 255.4 K"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines concentration of liquid solutes like engine antifreeze to prevent freezing."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-006",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Mole fraction (x)",
+    "level": 15,
+    "why": "Indispensable for relating vapour pressure and gas mixtures independently of temperature."
+   },
+   "level": 15,
+   "level_reason": "Foundational mole concept applied to solutions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-006.f1",
+     "text": "Unit: Dimen­sionless",
+     "peek": "Mole fraction (x) is a dimensionless concentration unit",
+     "level": 10,
+     "level_reason": "Basic property of the ratio.",
+     "type": "unit",
+     "source_quote": "Mole fraction (x) is a dimensionless concentration unit",
+     "source_card_id": "wc-chem12-s-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the dimensionless nature of the unit"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-006.f2",
+     "text": "Σxi = 1",
+     "peek": "A fundamental property is that Σxi = 1 for any solution",
+     "level": 15,
+     "level_reason": "Key mathematical identity for mixtures.",
+     "type": "consequence",
+     "source_quote": "A fundamental property is that Σxi = 1 for any solution.",
+     "source_card_id": "wc-chem12-s-v3-006",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the fundamental property of mole fractions in a mixture"
+     }
+    }
+   ],
+   "lookalike_key": "conc-units",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-006"
+   ],
+   "source_quotes": [
+    "Mole fraction (x) is a dimensionless concentration unit",
+    "A fundamental property is that Σxi = 1 for any solution."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Indispensable for relating vapour pressure and gas mixtures independently of temperature."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-012",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Dynamic equilibrium",
+    "level": 30,
+    "why": "Explains why saturated solutions maintain constant concentration despite active molecular exchange."
+   },
+   "level": 30,
+   "level_reason": "Conceptual transition from general solubility to equilibrium kinetics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-012.f1",
+     "text": "Rate­dissolve = Ratecryst",
+     "peek": "number of solute particles entering the solution matches the number leaving the solution",
+     "level": 35,
+     "level_reason": "Definition of equilibrium in saturation.",
+     "type": "condition",
+     "source_quote": "number of solute particles entering the solution per unit time matches the number of particles leaving the solution",
+     "source_card_id": "wc-chem12-s-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines dynamic equilibrium in terms of opposing rates"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-012.f2",
+     "text": "Concen­tration remains constant",
+     "peek": "In this state, the concentration of the solute remains perfectly constant",
+     "level": 25,
+     "level_reason": "Macroscopic observation of equilibrium.",
+     "type": "consequence",
+     "source_quote": "In this state, the concentration of the solute remains perfectly constant",
+     "source_card_id": "wc-chem12-s-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the macroscopic constancy at equilibrium"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-012.f3",
+     "text": "Exchange never ceases",
+     "peek": "the equilibrium is 'dynamic' because molecular exchange never ceases",
+     "level": 55,
+     "level_reason": "Correcting the static misconception trap.",
+     "type": "other",
+     "source_quote": "the equilibrium is 'dynamic' because molecular exchange never ceases.",
+     "source_card_id": "wc-chem12-s-v3-012",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that microscopic processes continue despite macroscopic stability"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-012"
+   ],
+   "source_quotes": [
+    "number of solute particles entering the solution per unit time matches the number of particles leaving the solution",
+    "In this state, the concentration of the solute remains perfectly constant",
+    "the equilibrium is 'dynamic' because molecular exchange never ceases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why saturated solutions maintain constant concentration despite active molecular exchange."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-046",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Π = CRT",
+    "level": 25,
+    "why": "Determines osmotic pressure in dilute solutions, behaving like the ideal gas law."
+   },
+   "level": 25,
+   "level_reason": "Standard introductory formula for colligative properties",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-046.f1",
+     "text": "Π ∝ Molarity C",
+     "peek": "Osmotic pressure is proportional to the molarity (C) of the solute",
+     "level": 15,
+     "level_reason": "Basics of the van't Hoff law proportionality",
+     "type": "consequence",
+     "source_quote": "It is proportional to the molarity (C) of the solute and the absolute temperature (T).",
+     "source_card_id": "wc-chem12-s-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the proportionality relation in the law"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-046.f2",
+     "text": "T must be in Kelvin",
+     "peek": "Absolute temperature T must be converted from Celsius: T = t°C + 273.15",
+     "level": 35,
+     "level_reason": "Common unit conversion requirement for gas-like laws",
+     "type": "condition",
+     "source_quote": "Always convert to Kelvin (T = t°C + 273.15).",
+     "source_card_id": "wc-chem12-s-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives a crucial unit condition for the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-046.f3",
+     "text": "Solute: non-elec­trolytic",
+     "peek": "The relationship assumes the solute is non-volatile and non-electrolytic",
+     "level": 40,
+     "level_reason": "Boundary conditions for the basic formula",
+     "type": "condition",
+     "source_quote": "This relationship assumes the solute is non-volatile and non-electrolytic.",
+     "source_card_id": "wc-chem12-s-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the nature of the solute for the uncorrected formula"
+     }
+    }
+   ],
+   "lookalike_key": "osmotic-pressure",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-046"
+   ],
+   "source_quotes": [
+    "It is proportional to the molarity (C) of the solute and the absolute temperature (T).",
+    "Always convert to Kelvin (T = t°C + 273.15).",
+    "This relationship assumes the solute is non-volatile and non-electrolytic."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines osmotic pressure in dilute solutions, behaving like the ideal gas law."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-047",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Advantage of Π",
+    "level": 40,
+    "why": "Explains why osmotic pressure is the best colligative property for biomolecules."
+   },
+   "level": 40,
+   "level_reason": "Application-based reasoning for property choice",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-047.f1",
+     "text": "Uses Molarity not Molality",
+     "peek": "Osmotic pressure utilizes molarity (moles per liter) instead of molality",
+     "level": 30,
+     "level_reason": "Comparison with other colligative properties",
+     "type": "other",
+     "source_quote": "osmotic pressure utilizes molarity (moles per liter solution). This is a practical advantage for lab settings.",
+     "source_card_id": "wc-chem12-s-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contrasts the concentration unit with other colligative properties"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-047.f2",
+     "text": "Π value > ΔTb or ΔTf",
+     "peek": "Magnitude of Π is significantly larger than boiling or freezing point changes",
+     "level": 55,
+     "level_reason": "Precision advantage in experimental chemistry",
+     "type": "consequence",
+     "source_quote": "The magnitude of Π is significantly larger than ΔTb or ΔTf for the same dilute concentration",
+     "source_card_id": "wc-chem12-s-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the higher precision of osmotic pressure measurements"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-047"
+   ],
+   "source_quotes": [
+    "osmotic pressure utilizes molarity (moles per liter solution). This is a practical advantage for lab settings.",
+    "The magnitude of Π is significantly larger than ΔTb or ΔTf for the same dilute concentration"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why osmotic pressure is the best colligative property for biomolecules."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-050",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Edema",
+    "level": 45,
+    "why": "Medical condition caused by osmotic fluid retention due to high salt."
+   },
+   "level": 45,
+   "level_reason": "Applying osmosis concepts to human physiology",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-050.f1",
+     "text": "Cause: excessive salt",
+     "peek": "Sodium concentration increases in body fluids leading to water retention",
+     "level": 20,
+     "level_reason": "Basic biological cause-effect",
+     "type": "cause",
+     "source_quote": "When a person consumes excessive salt, the sodium concentration in the body fluids and tissue cells increases.",
+     "source_card_id": "wc-chem12-s-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the root cause of edema in tissues"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-050.f2",
+     "text": "Tissue becomes hypertonic",
+     "peek": "High salt makes tissue fluids hypertonic relative to incoming water",
+     "level": 50,
+     "level_reason": "Connecting biological state to chemical terminology",
+     "type": "condition",
+     "source_quote": "This creates a concentration gradient where the tissue fluids become hypertonic relative to the incoming water/blood.",
+     "source_card_id": "wc-chem12-s-v3-050",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the osmotic gradient that leads to swelling"
+     }
+    }
+   ],
+   "lookalike_key": "osmosis-bio",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-050"
+   ],
+   "source_quotes": [
+    "When a person consumes excessive salt, the sodium concentration in the body fluids and tissue cells increases.",
+    "This creates a concentration gradient where the tissue fluids become hypertonic relative to the incoming water/blood."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Medical condition caused by osmotic fluid retention due to high salt."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-052",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Reverse Osmosis",
+    "level": 50,
+    "why": "Technique to move solvent from solution to pure side using pressure."
+   },
+   "level": 50,
+   "level_reason": "Industrial and theoretical process knowledge",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-052.f1",
+     "text": "Condition: P > π",
+     "peek": "External mechanical pressure must exceed the osmotic pressure",
+     "level": 40,
+     "level_reason": "Defining mathematical threshold for reversal",
+     "type": "condition",
+     "source_quote": "if an external mechanical pressure P, exceeding the osmotic pressure π, is applied to the solution side",
+     "source_card_id": "wc-chem12-s-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the fundamental pressure condition for reverse osmosis"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-052.f2",
+     "text": "Solvent flows: Soln → Pure",
+     "peek": "Solvent molecules move from the solution through the SPM into the pure solvent",
+     "level": 45,
+     "level_reason": "Direction of non-spontaneous flow",
+     "type": "other",
+     "source_quote": "solvent molecules are squeezed out of the solution through the semi-permeable membrane (SPM).",
+     "source_card_id": "wc-chem12-s-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the non-spontaneous direction of solvent flow"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-052.f3",
+     "text": "P = π: flow stops",
+     "peek": "Equilibrium is reached and flow stops when applied pressure equals osmotic pressure",
+     "level": 70,
+     "level_reason": "Equilibrium state analysis",
+     "type": "condition",
+     "source_quote": "if P = π, the flow stops (equilibrium); if P < π, normal osmosis occurs.",
+     "source_card_id": "wc-chem12-s-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains what happens when external pressure matches osmotic pressure"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-052"
+   ],
+   "source_quotes": [
+    "if an external mechanical pressure P, exceeding the osmotic pressure π, is applied to the solution side",
+    "solvent molecules are squeezed out of the solution through the semi-permeable membrane (SPM).",
+    "if P = π, the flow stops (equilibrium); if P < π, normal osmosis occurs."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Technique to move solvent from solution to pure side using pressure."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-054",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "0.9% NaCl solution",
+    "level": 40,
+    "why": "Standard isotonic concentration for human blood cells."
+   },
+   "level": 40,
+   "level_reason": "Core biology-chemistry interface in Solutions chapter",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-054.f1",
+     "text": ">0.9% NaCl: Cell shrivels",
+     "peek": "In hypertonic solutions water leaves the cell causing crenation",
+     "level": 55,
+     "level_reason": "Consequence of hypertonicity",
+     "type": "consequence",
+     "source_quote": "If a cell is placed in a hypertonic solution (higher π, like >0.9% NaCl), water leaves the cell",
+     "source_card_id": "wc-chem12-s-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the effect of a hypertonic solution on a cell"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-054.f2",
+     "text": "Pure water: Cell swells",
+     "peek": "In hypotonic solutions water enters the cell causing it to burst (hemolysis)",
+     "level": 55,
+     "level_reason": "Consequence of hypotonicity",
+     "type": "consequence",
+     "source_quote": "in a hypotonic solution (lower π, like distilled water), water enters the cell, causing it to swell",
+     "source_card_id": "wc-chem12-s-v3-054",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the effect of a hypotonic solution on a cell"
+     }
+    }
+   ],
+   "lookalike_key": "osmosis-bio",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-054"
+   ],
+   "source_quotes": [
+    "If a cell is placed in a hypertonic solution (higher π, like >0.9% NaCl), water leaves the cell",
+    "in a hypotonic solution (lower π, like distilled water), water enters the cell, causing it to swell"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard isotonic concentration for human blood cells."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-056",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔTf = i Kf m",
+    "level": 60,
+    "why": "Modified freezing point depression formula for electrolytes."
+   },
+   "level": 60,
+   "level_reason": "Advanced calculation for electrolytes in solutions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-056.f1",
+     "text": "Observed ΔTf is larger",
+     "peek": "Dissociation magnifies the colligative effect due to more particles",
+     "level": 55,
+     "level_reason": "Effect of i on property magnitude",
+     "type": "consequence",
+     "source_quote": "observed elevation in boiling point (ΔTb) or depression in freezing point (ΔTf) is nearly twice the value",
+     "source_card_id": "wc-chem12-s-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the impact of dissociation on the colligative property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-056.f2",
+     "text": "Dilution: i maxed",
+     "peek": "In very dilute solutions, dissociation of electrolytes is nearly complete",
+     "level": 75,
+     "level_reason": "Limiting behavior of electrolytes",
+     "type": "condition",
+     "source_quote": "In very dilute solutions, the dissociation is nearly complete.",
+     "source_card_id": "wc-chem12-s-v3-056",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes when dissociation is complete and i is maximized"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-056"
+   ],
+   "source_quotes": [
+    "observed elevation in boiling point (ΔTb) or depression in freezing point (ΔTf) is nearly twice the value",
+    "In very dilute solutions, the dissociation is nearly complete."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Modified freezing point depression formula for electrolytes."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-058",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "M(obs) ∝ 1/(ΔT)",
+    "level": 70,
+    "why": "Relationship between observed molar mass and colligative property magnitude."
+   },
+   "level": 70,
+   "level_reason": "Analytical skill linking theory to lab observations",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-058.f1",
+     "text": "Disso­ciation: M(obs) < M(true)",
+     "peek": "Measured mass is lower than true mass when i > 1",
+     "level": 50,
+     "level_reason": "Inverse relationship understanding",
+     "type": "consequence",
+     "source_quote": "Mobs < M(normal) (Dissociation, i > 1); Mobs > M(normal) (Association, i < 1).",
+     "source_card_id": "wc-chem12-s-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how dissociation affects the observed molar mass"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-058.f2",
+     "text": "Dimer­ization: M(obs) = 2 × M",
+     "peek": "When molecules pair up, the perceived mass doubles",
+     "level": 65,
+     "level_reason": "Numerical application of association",
+     "type": "example",
+     "source_quote": "For a dimerizing solute, Mobs would be 2 × M(true).",
+     "source_card_id": "wc-chem12-s-v3-058",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the quantitative molar mass effect for dimerization"
+     }
+    }
+   ],
+   "lookalike_key": "vant-hoff-deviations",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-058"
+   ],
+   "source_quotes": [
+    "Mobs < M(normal) (Dissociation, i > 1); Mobs > M(normal) (Association, i < 1).",
+    "For a dimerizing solute, Mobs would be 2 × M(true)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relationship between observed molar mass and colligative property magnitude."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-061",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "i = Obs C.P./Calc C.P.",
+    "level": 50,
+    "why": "Definition of i using ratios of colligative properties."
+   },
+   "level": 50,
+   "level_reason": "Standard lab-based calculation for van't Hoff factor",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-061.f1",
+     "text": "K₂SO₄: i approaches 3",
+     "peek": "Potassium sulfate produces three ions per unit in dilute solution",
+     "level": 55,
+     "level_reason": "Relating formula to i value",
+     "type": "example",
+     "source_quote": "In very dilute solutions, for K₂SO₄, this ratio i approaches 3.",
+     "source_card_id": "wc-chem12-s-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides an example of a strong electrolyte generating three particles"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-061.f2",
+     "text": "Calculated: assumes intact",
+     "peek": "Theoretical value assumes solute remains as individual formula units",
+     "level": 45,
+     "level_reason": "Clarifying the 'ideal' baseline",
+     "type": "condition",
+     "source_quote": "The 'calculated' value assumes the solute remains as intact, individual formula units.",
+     "source_card_id": "wc-chem12-s-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines what the calculated base value actually represents"
+     }
+    }
+   ],
+   "lookalike_key": "vant-hoff-ratio",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-061"
+   ],
+   "source_quotes": [
+    "In very dilute solutions, for K₂SO₄, this ratio i approaches 3.",
+    "The 'calculated' value assumes the solute remains as intact, individual formula units."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Definition of i using ratios of colligative properties."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-072",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Π = iCRT",
+    "level": 35,
+    "why": "The most accurate colligative property for determining the molar mass of large biomolecules."
+   },
+   "level": 35,
+   "level_reason": "Fundamental colligative property equation with van't Hoff factor.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-072.f1",
+     "text": "iC: effective concen­tration",
+     "peek": "For electrolytes, the colligative property depends on the concentration multiplied by the van't Hoff factor.",
+     "level": 20,
+     "level_reason": "Basic adjustment required for all ionic solutes.",
+     "type": "condition",
+     "source_quote": "For an electrolyte, the effective concentration is iC.",
+     "source_card_id": "wc-chem12-s-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the modified equation represents actual particle count"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-072.f2",
+     "text": "R = 0.0821 L atm/K mol",
+     "peek": "The gas constant R must match the units of pressure (atm) and volume (Liters).",
+     "level": 15,
+     "level_reason": "Critical unit awareness to avoid calculation errors.",
+     "type": "value",
+     "source_quote": "use R = 0.0821 L atm/K mol with liters",
+     "source_card_id": "wc-chem12-s-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the correct gas constant for liter-atmosphere units"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-072.f3",
+     "text": "Isotonic: i₁C₁ = i₂C₂",
+     "peek": "Solutions with equal osmotic pressure must have equal total particle concentrations.",
+     "level": 40,
+     "level_reason": "Standard competitive exam condition for comparing solutions.",
+     "type": "condition",
+     "source_quote": "In isotonic solutions, i₁C₁ = i₂C₂.",
+     "source_card_id": "wc-chem12-s-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the correct equality condition for isotonic electrolytic solutions"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-072"
+   ],
+   "source_quotes": [
+    "For an electrolyte, the effective concentration is iC.",
+    "use R = 0.0821 L atm/K mol with liters",
+    "In isotonic solutions, i₁C₁ = i₂C₂."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The most accurate colligative property for determining the molar mass of large biomolecules."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-075",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Ethanoic acid dimer",
+    "level": 45,
+    "why": "Explains why carboxylic acids show half the expected particle count in non-polar solvents."
+   },
+   "level": 45,
+   "level_reason": "Detailed case study of association in non-polar solvents.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-075.f1",
+     "text": "Solvent: Benzene",
+     "peek": "Dimerization occurs in solvents with low dielectric constants where hydrogen bonding with the solvent is impossible.",
+     "level": 40,
+     "level_reason": "Contextual understanding of when association occurs vs dissociation.",
+     "type": "condition",
+     "source_quote": "In solvents with low dielectric constants like benzene",
+     "source_card_id": "wc-chem12-s-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies a non-polar solvent required for this process"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-075.f2",
+     "text": "M(obs) = 120 g/mol",
+     "peek": "The observed molar mass of ethanoic acid (formula mass 60) doubles due to complete dimerization.",
+     "level": 30,
+     "level_reason": "Standard example used to illustrate abnormal molar mass.",
+     "type": "value",
+     "source_quote": "Molar mass calculated from such experiments appears higher than the actual formula mass of 60 g/mol.",
+     "source_card_id": "wc-chem12-s-v3-075",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Demonstrates the practical consequence of dimerization on molar mass"
+     }
+    }
+   ],
+   "lookalike_key": "van_t_hoff_association",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-075"
+   ],
+   "source_quotes": [
+    "In solvents with low dielectric constants like benzene",
+    "Molar mass calculated from such experiments appears higher than the actual formula mass of 60 g/mol."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why carboxylic acids show half the expected particle count in non-polar solvents."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-082",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "68% HNO₃ by mass",
+    "level": 20,
+    "why": "The standard concentration of laboratory grade nitric acid."
+   },
+   "level": 20,
+   "level_reason": "Standard lab reagent composition and concentration units.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-082.f1",
+     "text": "68 g HNO₃ per 100 g sol",
+     "peek": "Mass percentage (w/w) means 68 grams of solute in every 100 grams of total solution.",
+     "level": 10,
+     "level_reason": "Basic definition of mass percentage.",
+     "type": "value",
+     "source_quote": "solution containing 68% HNO₃ by mass. This mass percentage (w/w) indicates that the solution is prepared by mixing 68 g of pure HNO₃ with water to make 100 g of total solution.",
+     "source_card_id": "wc-chem12-s-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Directly explains the meaning of the anchor percentage"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-082.f2",
+     "text": "32 g H₂O in 100 g sol",
+     "peek": "The mass of solvent is found by subtracting solute mass from total solution mass.",
+     "level": 15,
+     "level_reason": "Required step for calculating molality from mass percent.",
+     "type": "value",
+     "source_quote": "To find mass of solvent, subtract solute mass from 100: 100g - 68g = 32g water.",
+     "source_card_id": "wc-chem12-s-v3-082",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the solvent mass for the anchor mixture"
+     }
+    }
+   ],
+   "lookalike_key": "nitric_acid_standard",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-082"
+   ],
+   "source_quotes": [
+    "solution containing 68% HNO₃ by mass. This mass percentage (w/w) indicates that the solution is prepared by mixing 68 g of pure HNO₃ with water to make 100 g of total solution.",
+    "To find mass of solvent, subtract solute mass from 100: 100g - 68g = 32g water."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The standard concentration of laboratory grade nitric acid."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-091",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "(p₁° − p₁)/p₁° = x₂",
+    "level": 30,
+    "why": "Raoult's Law for non-volatile solutes, used to determine molar mass from vapour pressure lowering."
+   },
+   "level": 30,
+   "level_reason": "Fundamental colligative property and application of Raoult's Law.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-091.f1",
+     "text": "x₂: mole fraction of solute",
+     "peek": "In Raoult's law, the relative lowering of vapour pressure equals the mole fraction of the solute",
+     "level": 25,
+     "level_reason": "Standard definition of Raoult's Law.",
+     "type": "symbol",
+     "source_quote": "relative lowering of vapour pressure (p₁° - p₁)/p₁° is equal to the mole fraction of the solute (x₂).",
+     "source_card_id": "wc-chem12-s-v3-091",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines a variable in the anchor formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-091.f2",
+     "text": "Needs: ideal solution",
+     "peek": "The law assumes the solution behaves ideally with no solute-solvent association",
+     "level": 40,
+     "level_reason": "Fundamental limitation for the applicability of the law.",
+     "type": "condition",
+     "source_quote": "The law assumes an ideal solution and no solute-solvent association.",
+     "source_card_id": "wc-chem12-s-v3-091",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States a necessary condition for the anchor law"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-s-v3-180",
+      "correction": "Ideal solutions have a linear P–x plot with no maximum or minimum, so no azeotrope."
+     }
+    }
+   ],
+   "lookalike_key": "raoult-law",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-091"
+   ],
+   "source_quotes": [
+    "relative lowering of vapour pressure (p₁° - p₁)/p₁° is equal to the mole fraction of the solute (x₂).",
+    "The law assumes an ideal solution and no solute-solvent association."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Raoult's Law for non-volatile solutes, used to determine molar mass from vapour pressure lowering."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-093",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Negative deviation",
+    "level": 55,
+    "why": "Occurs when solute-solvent attractions are stronger than pure component attractions."
+   },
+   "level": 55,
+   "level_reason": "Complex interaction between molecular forces and thermodynamics.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-093.f1",
+     "text": "Cause: A−B > A−A or B−B",
+     "peek": "Stronger intermolecular forces between different components cause negative deviation",
+     "level": 50,
+     "level_reason": "Molecular level explanation of deviations from Raoult's law.",
+     "type": "cause",
+     "source_quote": "These new A-B interactions are stronger than the original A-A or B-B forces.",
+     "source_card_id": "wc-chem12-s-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the molecular cause of negative deviation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-093.f2",
+     "text": "Ex: Acetone + Chloroform",
+     "peek": "Hydrogen bonding between acetone and chloroform leads to lower vapour pressure",
+     "level": 55,
+     "level_reason": "Classic example of H-bonding causing non-ideality.",
+     "type": "example",
+     "source_quote": "When mixed with chloroform, strong intermolecular hydrogen bonds form between the oxygen of acetone and the hydrogen of chloroform.",
+     "source_card_id": "wc-chem12-s-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the classic example for negative deviation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-093.f3",
+     "text": "ΔHmix is negative",
+     "peek": "Mixing for negative deviation solutions is an exothermic process",
+     "level": 60,
+     "level_reason": "Thermodynamic property characteristic of negative deviation.",
+     "type": "consequence",
+     "source_quote": "Negative deviation means Pobs < P(calc) and ΔHmix is negative (exothermic)",
+     "source_card_id": "wc-chem12-s-v3-093",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the enthalpy condition for negative deviation"
+     }
+    }
+   ],
+   "lookalike_key": "raoult-deviation",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-093"
+   ],
+   "source_quotes": [
+    "These new A-B interactions are stronger than the original A-A or B-B forces.",
+    "When mixed with chloroform, strong intermolecular hydrogen bonds form between the oxygen of acetone and the hydrogen of chloroform.",
+    "Negative deviation means Pobs < P(calc) and ΔHmix is negative (exothermic)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Occurs when solute-solvent attractions are stronger than pure component attractions."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-100",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Boiling point",
+    "level": 25,
+    "why": "The temperature at which a liquid's vapour pressure matches the external atmospheric pressure."
+   },
+   "level": 25,
+   "level_reason": "Fundamental physical concept linking pressure and phase changes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-100.f1",
+     "text": "Vp = Pext",
+     "peek": "Boiling occurs when the liquid's vapour pressure equals the external atmospheric pressure",
+     "level": 15,
+     "level_reason": "Fundamental definition of boiling.",
+     "type": "condition",
+     "source_quote": "Boiling is a state where the liquid's vapour pressure reaches the external atmospheric pressure.",
+     "source_card_id": "wc-chem12-s-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines boiling point in terms of pressure"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-100.f2",
+     "text": "Water: 373.15 K at 1 atm",
+     "peek": "The standard boiling point of pure water is 373.15 K under 1.013 bar pressure",
+     "level": 20,
+     "level_reason": "Standard reference value for calculations.",
+     "type": "value",
+     "source_quote": "For pure water, this equilibrium happens at 373.15 K under standard atmospheric pressure of 1.013 bar.",
+     "source_card_id": "wc-chem12-s-v3-100",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives standard boiling point conditions for water"
+     }
+    }
+   ],
+   "lookalike_key": "phase-changes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-100"
+   ],
+   "source_quotes": [
+    "Boiling is a state where the liquid's vapour pressure reaches the external atmospheric pressure.",
+    "For pure water, this equilibrium happens at 373.15 K under standard atmospheric pressure of 1.013 bar."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The temperature at which a liquid's vapour pressure matches the external atmospheric pressure."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-101",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Dimerisation",
+    "level": 65,
+    "why": "Association of molecules (like benzoic acid) that halves the particle count and increases molar mass."
+   },
+   "level": 65,
+   "level_reason": "Advanced topic involving 'abnormal' molar masses and association.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-101.f1",
+     "text": "M(observed) ≈ 2 × M(actual)",
+     "peek": "Association leads to an observed molar mass that is roughly double the true molecular weight",
+     "level": 70,
+     "level_reason": "Quantitative impact of association on colligative measurements.",
+     "type": "consequence",
+     "source_quote": "association makes the observed molar mass about double the true value",
+     "source_card_id": "wc-chem12-s-v3-101",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the effect of dimerisation on observed molar mass"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-101.f2",
+     "text": "Cause: H-bonding",
+     "peek": "Intermolecular hydrogen bonding drives the association of carboxylic acids in non-polar solvents",
+     "level": 55,
+     "level_reason": "Molecular mechanism for dimer formation.",
+     "type": "cause",
+     "source_quote": "carboxylic acids like benzoic acid undergo association through intermolecular hydrogen bonding.",
+     "source_card_id": "wc-chem12-s-v3-101",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the mechanism behind dimerisation"
+     }
+    }
+   ],
+   "lookalike_key": "van-hoff-cases",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-101"
+   ],
+   "source_quotes": [
+    "association makes the observed molar mass about double the true value",
+    "carboxylic acids like benzoic acid undergo association through intermolecular hydrogen bonding."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Association of molecules (like benzoic acid) that halves the particle count and increases molar mass."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-103",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Ka = Cα² / (1 − α)",
+    "level": 50,
+    "why": "Relates the acid dissociation constant to the initial concentration and degree of dissociation."
+   },
+   "level": 50,
+   "level_reason": "Mathematical link between concentration and ionisation constants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-103.f1",
+     "text": "α: degree of dissociation",
+     "peek": "α represents the fraction of the initial weak acid that dissociates into ions",
+     "level": 45,
+     "level_reason": "Definition of α in the context of weak acid equilibrium.",
+     "type": "symbol",
+     "source_quote": "if the initial molality is C and degree of dissociation is x, the concentrations are [H⁺] = Cx",
+     "source_card_id": "wc-chem12-s-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines the alpha term in the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-103.f2",
+     "text": "α << 1: Ka ≈ Cα²",
+     "peek": "For very weak acids, the denominator (1-α) is approximated to 1",
+     "level": 55,
+     "level_reason": "Standard approximation for weak electrolyte equilibrium.",
+     "type": "condition",
+     "source_quote": "For very weak acids where x << 1, Ka ≈ Cx². Always check if (1-x) can be approximated",
+     "source_card_id": "wc-chem12-s-v3-103",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the approximation for weak dissociation"
+     }
+    }
+   ],
+   "lookalike_key": "acid-equil",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-103"
+   ],
+   "source_quotes": [
+    "if the initial molality is C and degree of dissociation is x, the concentrations are [H⁺] = Cx",
+    "For very weak acids where x << 1, Ka ≈ Cx². Always check if (1-x) can be approximated"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Relates the acid dissociation constant to the initial concentration and degree of dissociation."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-109",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔTb = Kb m",
+    "level": 25,
+    "why": "Calculates the boiling point elevation when a non-volatile solute is added."
+   },
+   "level": 25,
+   "level_reason": "Standard colligative property formula introduced in Class 12.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-109.f1",
+     "text": "Unit: K kg mol⁻¹",
+     "peek": "The molal elevation constant Kb is expressed in the units K kg mol⁻¹.",
+     "level": 15,
+     "level_reason": "Basic SI unit of the ebullioscopic constant.",
+     "type": "unit",
+     "source_quote": "Its value depends only on the nature of the solvent and is expressed in K kg mol⁻¹.",
+     "source_card_id": "wc-chem12-s-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the units for the constant in the anchor formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-109.f2",
+     "text": "m: molality needed",
+     "peek": "The boiling point elevation is directly proportional to the molality (m) of the solute, not molarity.",
+     "level": 25,
+     "level_reason": "Crucial distinction from volume-based concentration.",
+     "type": "condition",
+     "source_quote": "boiling point elevation ΔTb is directly proportional to the molality (m) of the solute.",
+     "source_card_id": "wc-chem12-s-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the concentration term in the formula"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-109.f3",
+     "text": "Kb is solvent property",
+     "peek": "The proportionality constant Kb depends only on the nature of the solvent, not the solute identity.",
+     "level": 30,
+     "level_reason": "Identifies that the constant is solvent-specific.",
+     "type": "symbol",
+     "source_quote": "Its value depends only on the nature of the solvent",
+     "source_card_id": "wc-chem12-s-v3-109",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies what the constant depends on"
+     }
+    }
+   ],
+   "lookalike_key": "molal-constants",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-109"
+   ],
+   "source_quotes": [
+    "Its value depends only on the nature of the solvent and is expressed in K kg mol⁻¹.",
+    "boiling point elevation ΔTb is directly proportional to the molality (m) of the solute.",
+    "Its value depends only on the nature of the solvent"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Calculates the boiling point elevation when a non-volatile solute is added."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-112",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Water Kb = 0.52",
+    "level": 15,
+    "why": "Standard value for calculating ebulliscopy in aqueous systems."
+   },
+   "level": 15,
+   "level_reason": "Essential constant for aqueous solution chemistry.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-112.f1",
+     "text": "Value: 0.52 K kg mol⁻¹",
+     "peek": "For water, the molal elevation constant Kb is 0.52 K kg mol⁻¹.",
+     "level": 10,
+     "level_reason": "Commonly memorized constant for JEE problems.",
+     "type": "value",
+     "source_quote": "For water, Kb is 0.52 K kg mol⁻¹.",
+     "source_card_id": "wc-chem12-s-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Directly provides the numerical value for the anchor"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-112.f2",
+     "text": "m = 1: ΔTb = 0.52 K",
+     "peek": "If 1 mole of solute is dissolved in 1 kg of water, the boiling point will rise by 0.52 K.",
+     "level": 20,
+     "level_reason": "Verifies the meaning of the constant.",
+     "type": "example",
+     "source_quote": "if 1 mole of non-electrolyte particles is dissolved in 1 kg of water, the boiling point will rise by 0.52 K.",
+     "source_card_id": "wc-chem12-s-v3-112",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the physical meaning of the value"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-112"
+   ],
+   "source_quotes": [
+    "For water, Kb is 0.52 K kg mol⁻¹.",
+    "if 1 mole of non-electrolyte particles is dissolved in 1 kg of water, the boiling point will rise by 0.52 K."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard value for calculating ebulliscopy in aqueous systems."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-114",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "ΔTf = Kf m",
+    "level": 40,
+    "why": "Linear relation between freezing point drop and molal concentration."
+   },
+   "level": 40,
+   "level_reason": "Applies the cryoscopic constant to calculate temperature changes.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-114.f1",
+     "text": "Needs: dilute solution",
+     "peek": "This linear relationship holds only for dilute, ideal solutions where solute-solute interactions are negligible.",
+     "level": 40,
+     "level_reason": "Crucial limitation of colligative laws.",
+     "type": "condition",
+     "source_quote": "This linear relationship holds only for dilute, ideal solutions where solute-solute interactions are negligible.",
+     "source_card_id": "wc-chem12-s-v3-114",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the required condition for the equation to hold"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-114.f2",
+     "text": "m: molality used",
+     "peek": "Molality is used instead of molarity because it is temperature-independent.",
+     "level": 35,
+     "level_reason": "Reason for choice of concentration unit.",
+     "type": "symbol",
+     "source_quote": "Using molarity (M) instead of molality (m) in the formula. Molality is used because it is temperature-independent.",
+     "source_card_id": "wc-chem12-s-v3-114",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Clarifies that molality must be used, not molarity"
+     }
+    }
+   ],
+   "lookalike_key": "molal-constants",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-114"
+   ],
+   "source_quotes": [
+    "This linear relationship holds only for dilute, ideal solutions where solute-solute interactions are negligible.",
+    "Using molarity (M) instead of molality (m) in the formula. Molality is used because it is temperature-independent."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Linear relation between freezing point drop and molal concentration."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-130",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Boiling Elevation",
+    "level": 25,
+    "why": "Explains why solutions boil at higher temperatures than pure liquids."
+   },
+   "level": 25,
+   "level_reason": "Conceptual understanding of why boiling point rises.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-130.f1",
+     "text": "Sucrose: non-volatile",
+     "peek": "Adding a non-volatile solute like sucrose lowers the vapour pressure, requiring a higher boiling temperature.",
+     "level": 20,
+     "level_reason": "Classic example of an ebullioscopic solute.",
+     "type": "example",
+     "source_quote": "Adding a non-volatile solute like sucrose lowers the vapour pressure of the solvent.",
+     "source_card_id": "wc-chem12-s-v3-130",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Identifies the required condition for the solute"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-130.f2",
+     "text": "Depends on particle #",
+     "peek": "The boiling point elevation depends solely on the number of solute particles.",
+     "level": 30,
+     "level_reason": "Colligative nature of the phenomenon.",
+     "type": "other",
+     "source_quote": "This elevation depends solely on the number of solute particles.",
+     "source_card_id": "wc-chem12-s-v3-130",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches colligative nature"
+     }
+    }
+   ],
+   "lookalike_key": "colligative-delta",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-130"
+   ],
+   "source_quotes": [
+    "Adding a non-volatile solute like sucrose lowers the vapour pressure of the solvent.",
+    "This elevation depends solely on the number of solute particles."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Explains why solutions boil at higher temperatures than pure liquids."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-131",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "Kf formula",
+    "level": 85,
+    "why": "Thermodynamic derivation of the cryoscopic constant from solvent properties."
+   },
+   "level": 85,
+   "level_reason": "High-level thermodynamic formula for solvent constants.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-131.f1",
+     "text": "Kf ∝ M₁ Tf²",
+     "peek": "The cryoscopic constant depends on the molar mass and the square of the freezing point of the solvent.",
+     "level": 80,
+     "level_reason": "Advanced thermodynamic relation from NCERT.",
+     "type": "symbol",
+     "source_quote": "depends on the gas constant R, the molar mass of the solvent M₁, the freezing point of the pure solvent Tf",
+     "source_card_id": "wc-chem12-s-v3-131",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Summarizes the dependencies of Kf"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-131.f2",
+     "text": "Solvent specific only",
+     "peek": "Kf and Kb are properties of the solvent only, not the solute.",
+     "level": 40,
+     "level_reason": "Essential conceptual boundary.",
+     "type": "condition",
+     "source_quote": "Remember that Kf and Kb are properties of the solvent only, not the solute.",
+     "source_card_id": "wc-chem12-s-v3-131",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches that Kf depends only on solvent nature"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-131"
+   ],
+   "source_quotes": [
+    "depends on the gas constant R, the molar mass of the solvent M₁, the freezing point of the pure solvent Tf",
+    "Remember that Kf and Kb are properties of the solvent only, not the solute."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Thermodynamic derivation of the cryoscopic constant from solvent properties."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-140",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Boiling point",
+    "level": 20,
+    "why": "Defines when a liquid's vapour pressure matches the external atmospheric pressure."
+   },
+   "level": 20,
+   "level_reason": "Foundational colligative property and phase equilibrium concept.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-140.f1",
+     "text": "P = 760 mm Hg: Tb = 100°C",
+     "peek": "Standard boiling point at 1.013 bar (760 mm Hg) is 100°C (373.15 K).",
+     "level": 15,
+     "level_reason": "Basic definition of the standard boiling point of water.",
+     "type": "value",
+     "source_quote": "Standard boiling point at 1.013 bar (760 mm Hg) is 100°C (373.15 K).",
+     "source_card_id": "wc-chem12-s-v3-140",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides baseline normal boiling point"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-140.f2",
+     "text": "P = 750 mm Hg: Tb = 99.63°C",
+     "peek": "At 750 mm Hg, the required vapour pressure is reached sooner, at 99.63°C.",
+     "level": 40,
+     "level_reason": "Specific case showing how boiling point varies with external pressure.",
+     "type": "value",
+     "source_quote": "At 750 mm Hg, the required vapour pressure is reached sooner, at 99.63°C.",
+     "source_card_id": "wc-chem12-s-v3-140",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates pressure dependence of boiling point"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-140"
+   ],
+   "source_quotes": [
+    "Standard boiling point at 1.013 bar (760 mm Hg) is 100°C (373.15 K).",
+    "At 750 mm Hg, the required vapour pressure is reached sooner, at 99.63°C."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines when a liquid's vapour pressure matches the external atmospheric pressure."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-144",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Ethanol + Acetone",
+    "level": 45,
+    "why": "Classic case of positive deviation from Raoult's Law due to bond breaking."
+   },
+   "level": 45,
+   "level_reason": "Detailed mechanism of non-ideal behavior in binary mixtures.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-144.f1",
+     "text": "ΔH(mix) > 0",
+     "peek": "This process is endothermic, meaning the container feels slightly cooler.",
+     "level": 40,
+     "level_reason": "Mixing is endothermic due to breaking of strong H-bonds.",
+     "type": "consequence",
+     "source_quote": "This process is endothermic, meaning the container feels slightly cooler.",
+     "source_card_id": "wc-chem12-s-v3-144",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the sign of enthalpy change for this mixture"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-144.f2",
+     "text": "Potential energy increases",
+     "peek": "This transition from a strongly bonded 'host' environment to a mixture with weaker interactions increases the potential ",
+     "level": 60,
+     "level_reason": "Thermodynamic consequence of bond disruption.",
+     "type": "consequence",
+     "source_quote": "mixture with weaker interactions increases the potential energy of the system.",
+     "source_card_id": "wc-chem12-s-v3-144",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains energetic consequence of breaking H-bonds"
+     }
+    }
+   ],
+   "lookalike_key": "ethanol-mixes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-144"
+   ],
+   "source_quotes": [
+    "This process is endothermic, meaning the container feels slightly cooler.",
+    "mixture with weaker interactions increases the potential energy of the system."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Classic case of positive deviation from Raoult's Law due to bond breaking."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-157",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Max Boiling Azeotrope",
+    "level": 45,
+    "why": "A specific mixture that boils at a constant temperature higher than its pure components."
+   },
+   "level": 45,
+   "level_reason": "Intermediate concept involving non-ideal solutions and distillation limits.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-157.f1",
+     "text": "HNO₃ + H₂O: 68% acid",
+     "peek": "Nitric acid and water form an azeotrope at 68% acid by mass.",
+     "level": 45,
+     "level_reason": "Specific NCERT example often tested in JEE.",
+     "type": "example",
+     "source_quote": "At the specific composition of 68% nitric acid and 32% water by mass, the system forms a maximum boiling azeotrope.",
+     "source_card_id": "wc-chem12-s-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specific example of max boiling azeotrope"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-157.f2",
+     "text": "Tbp = 393.5 K",
+     "peek": "The nitric acid-water azeotrope boils at a constant temperature of 393.5 K.",
+     "level": 50,
+     "level_reason": "Specific property of the HNO3-H2O system.",
+     "type": "value",
+     "source_quote": "At 393.5 K, the mixture boils without any change in composition",
+     "source_card_id": "wc-chem12-s-v3-157",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches fixed boiling temperature property"
+     }
+    }
+   ],
+   "lookalike_key": "azeotropes",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-157"
+   ],
+   "source_quotes": [
+    "At the specific composition of 68% nitric acid and 32% water by mass, the system forms a maximum boiling azeotrope.",
+    "At 393.5 K, the mixture boils without any change in composition"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A specific mixture that boils at a constant temperature higher than its pure components."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-180",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Positive Deviation",
+    "level": 50,
+    "why": "Vapour pressure higher than predicted because molecules escape more easily."
+   },
+   "level": 50,
+   "level_reason": "Explains non-ideal behavior using molecular forces.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-180.f1",
+     "text": "A−B < A−A or B−B",
+     "peek": "Solute-solvent forces are weaker than pure component forces.",
+     "level": 45,
+     "level_reason": "Microscopic cause of positive deviation.",
+     "type": "condition",
+     "source_quote": "solute-solvent (A-B) interactions are weaker than pure component interactions",
+     "source_card_id": "wc-chem12-s-v3-180",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Fundamental cause of positive deviation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-180.f2",
+     "text": "ΔmixH > 0",
+     "peek": "Mixing is an endothermic process for solutions with positive deviation.",
+     "level": 50,
+     "level_reason": "Thermodynamic consequence of weak A-B interactions.",
+     "type": "consequence",
+     "source_quote": "ΔmixH is positive (endothermic).",
+     "source_card_id": "wc-chem12-s-v3-180",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Thermodynamic consequence of positive deviation"
+     }
+    }
+   ],
+   "lookalike_key": "soln_type",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-180"
+   ],
+   "source_quotes": [
+    "solute-solvent (A-B) interactions are weaker than pure component interactions",
+    "ΔmixH is positive (endothermic)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Vapour pressure higher than predicted because molecules escape more easily."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-182",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "HCl solubility",
+    "level": 20,
+    "why": "Extremely high solubility in water due to complete ionization."
+   },
+   "level": 20,
+   "level_reason": "Basic inorganic chemistry concept integrated into solutions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-182.f1",
+     "text": "HCl + H₂O → H₃O⁺ + Cl⁻",
+     "peek": "HCl gas reacts with water to form hydronium and chloride ions.",
+     "level": 30,
+     "level_reason": "Chemical basis for high solubility.",
+     "type": "product",
+     "source_quote": "it reacts to form hydronium and chloride ions.",
+     "source_card_id": "wc-chem12-s-v3-182",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the chemical reaction causing high solubility"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-182.f2",
+     "text": "500 L gas in 1 L water",
+     "peek": "Nearly 500 volumes of HCl gas dissolve in one volume of water at 273 K.",
+     "level": 40,
+     "level_reason": "Illustrates the extreme scale of HCl solubility.",
+     "type": "value",
+     "source_quote": "At 273 K, approximately 500 L of HCl gas can dissolve in 1 L of water.",
+     "source_card_id": "wc-chem12-s-v3-182",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Illustrates the massive extent of HCl solubility"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-182"
+   ],
+   "source_quotes": [
+    "it reacts to form hydronium and chloride ions.",
+    "At 273 K, approximately 500 L of HCl gas can dissolve in 1 L of water."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Extremely high solubility in water due to complete ionization."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-186",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "KH and Solubility",
+    "level": 30,
+    "why": "Determines how easily a gas dissolves; critical for diving and industrial gases."
+   },
+   "level": 30,
+   "level_reason": "Focuses on the constant's behavior and inverse relationships.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-186.f1",
+     "text": "High KH: Low Solubility",
+     "peek": "A very large KH value means a gas is very difficult to dissolve in the solvent.",
+     "level": 25,
+     "level_reason": "Conceptual understanding of inverse proportionality.",
+     "type": "consequence",
+     "source_quote": "this very large value means Helium is very difficult to dissolve.",
+     "source_card_id": "wc-chem12-s-v3-186",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Core relationship between KH and gas solubility"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-186.f2",
+     "text": "KH increases with Temp",
+     "peek": "For most gases, Henry's Law constant KH values increase as temperature rises.",
+     "level": 50,
+     "level_reason": "Effect of temperature on gas solubility constants.",
+     "type": "condition",
+     "source_quote": "KH values generally increase with temperature for most gases.",
+     "source_card_id": "wc-chem12-s-v3-186",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Important temperature dependency of Henry's constant"
+     }
+    }
+   ],
+   "lookalike_key": "gas-solubility",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-186"
+   ],
+   "source_quotes": [
+    "this very large value means Helium is very difficult to dissolve.",
+    "KH values generally increase with temperature for most gases."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines how easily a gas dissolves; critical for diving and industrial gases."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-193",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Antifreeze Solution",
+    "level": 30,
+    "why": "Lowers the freezing point of water to prevent ice formation in engines."
+   },
+   "level": 30,
+   "level_reason": "Application of colligative properties in automotive engineering.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-193.f1",
+     "text": "35% v/v Glycol: 255.4 K",
+     "peek": "A 35% v/v aqueous solution of ethylene glycol lowers the freezing point of water to 255.4 K.",
+     "level": 30,
+     "level_reason": "Standard industrial concentration for engine protection.",
+     "type": "value",
+     "source_quote": "lowers the freezing point from 273.15 K to 255.4 K (-17.6°C).",
+     "source_card_id": "wc-chem12-s-v3-193",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the standard composition and effect"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-193.f2",
+     "text": "Prevents rigid ice lattice",
+     "peek": "Ethylene glycol molecules interfere with the formation of the rigid ice lattice of water.",
+     "level": 50,
+     "level_reason": "Molecular level explanation of freezing point depression.",
+     "type": "cause",
+     "source_quote": "Ethylene glycol molecules interfere with the formation of the rigid ice lattice of water",
+     "source_card_id": "wc-chem12-s-v3-193",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the physical mechanism of antifreeze"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-chem12-s-v3-112",
+      "correction": "This explains the mechanism of freezing point depression, not the constant value for water."
+     }
+    }
+   ],
+   "lookalike_key": "colligative-apps",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-193"
+   ],
+   "source_quotes": [
+    "lowers the freezing point from 273.15 K to 255.4 K (-17.6°C).",
+    "Ethylene glycol molecules interfere with the formation of the rigid ice lattice of water"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Lowers the freezing point of water to prevent ice formation in engines."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-216",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Liquid Solution",
+    "level": 15,
+    "why": "Determines the physical phase of a mixture based on the solvent's state."
+   },
+   "level": 15,
+   "level_reason": "Introduces basic classification of solutions by phase",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-216.f1",
+     "text": "Solvent: dictates state",
+     "peek": "The component in the largest quantity, the solvent, dictates the physical state",
+     "level": 15,
+     "level_reason": "Fundamental definition of solution phases",
+     "type": "condition",
+     "source_quote": "the component in the largest quantity, the solvent, dictates the physical state",
+     "source_card_id": "wc-chem12-s-v3-216",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the defining characteristic of the solution phase"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-216.f2",
+     "text": "O₂ in water: liquid state",
+     "peek": "In the case of dissolved oxygen in water, water acts as the liquid solvent while oxygen is the gaseous solute",
+     "level": 10,
+     "level_reason": "Standard example of gas-in-liquid solution",
+     "type": "example",
+     "source_quote": "water acts as the liquid solvent while oxygen is the gaseous solute",
+     "source_card_id": "wc-chem12-s-v3-216",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides a counter-intuitive example of a liquid solution"
+     }
+    }
+   ],
+   "lookalike_key": "solution-phase",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-216"
+   ],
+   "source_quotes": [
+    "the component in the largest quantity, the solvent, dictates the physical state",
+    "water acts as the liquid solvent while oxygen is the gaseous solute"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the physical phase of a mixture based on the solvent's state."
+  },
+  {
+   "set_id": "mf-wc-chem12-s-v3-217",
+   "chapter_id": "jee-chem-12-solutions",
+   "subject": "Chemistry",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Concen­tration",
+    "level": 20,
+    "why": "Quantifies the ratio of solute to solvent for precise chemical work."
+   },
+   "level": 20,
+   "level_reason": "Distinguishes between qualitative and quantitative measurements in chemistry",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-chem12-s-v3-217.f1",
+     "text": "Dilute: small solute amount",
+     "peek": "Describing a solution as 'dilute' implies a small amount of solute relative to solvent",
+     "level": 5,
+     "level_reason": "Qualitative basics",
+     "type": "other",
+     "source_quote": "Describing a solution as 'dilute' implies a small amount of solute relative to solvent",
+     "source_card_id": "wc-chem12-s-v3-217",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Defines a qualitative concentration term"
+     }
+    },
+    {
+     "fact_id": "mf-wc-chem12-s-v3-217.f2",
+     "text": "Units: provide exact values",
+     "peek": "Units like molarity provide exact numerical values that represent the ratio of solute to the total solution",
+     "level": 20,
+     "level_reason": "Transition to quantitative scientific descriptions",
+     "type": "value",
+     "source_quote": "These units provide exact numerical values that represent the ratio of solute",
+     "source_card_id": "wc-chem12-s-v3-217",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Contrasts quantitative units with qualitative terms"
+     }
+    }
+   ],
+   "lookalike_key": "conc-methods",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-chem12-s-v3-217"
+   ],
+   "source_quotes": [
+    "Describing a solution as 'dilute' implies a small amount of solute relative to solvent",
+    "These units provide exact numerical values that represent the ratio of solute"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Quantifies the ratio of solute to solvent for precise chemical work."
+  }
+ ],
+ "qa": [],
+ "skipped": [
+  {
+   "card": "wc-chem12-s-v3-065",
+   "title": "Calculating Degree of Dissociation (α)",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-s-v3-139",
+   "title": "Molar Mass from Osmotic Pressure: Example 1.11",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-s-v3-169",
+   "title": "Example 1.11: Molar Mass of Protein via Osmotic Pressure",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-s-v3-170",
+   "title": "Molar Mass Calculation and Significance in Example 1.11",
+   "reason": "worked_example"
+  },
+  {
+   "card": "wc-chem12-s-v3-024",
+   "title": "Raoult's Law for Volatile Binary Liquid Mixtures",
+   "reason": "near_duplicate",
+   "of": "wc-chem12-s-v3-106"
+  }
+ ],
+ "eligible_ids": [
+  "wc-chem12-s-v3-003",
+  "wc-chem12-s-v3-006",
+  "wc-chem12-s-v3-009",
+  "wc-chem12-s-v3-012",
+  "wc-chem12-s-v3-020",
+  "wc-chem12-s-v3-023",
+  "wc-chem12-s-v3-032",
+  "wc-chem12-s-v3-037",
+  "wc-chem12-s-v3-041",
+  "wc-chem12-s-v3-042",
+  "wc-chem12-s-v3-043",
+  "wc-chem12-s-v3-044",
+  "wc-chem12-s-v3-046",
+  "wc-chem12-s-v3-047",
+  "wc-chem12-s-v3-050",
+  "wc-chem12-s-v3-051",
+  "wc-chem12-s-v3-052",
+  "wc-chem12-s-v3-054",
+  "wc-chem12-s-v3-055",
+  "wc-chem12-s-v3-056",
+  "wc-chem12-s-v3-058",
+  "wc-chem12-s-v3-060",
+  "wc-chem12-s-v3-061",
+  "wc-chem12-s-v3-067",
+  "wc-chem12-s-v3-068",
+  "wc-chem12-s-v3-072",
+  "wc-chem12-s-v3-075",
+  "wc-chem12-s-v3-076",
+  "wc-chem12-s-v3-078",
+  "wc-chem12-s-v3-081",
+  "wc-chem12-s-v3-082",
+  "wc-chem12-s-v3-083",
+  "wc-chem12-s-v3-084",
+  "wc-chem12-s-v3-085",
+  "wc-chem12-s-v3-086",
+  "wc-chem12-s-v3-087",
+  "wc-chem12-s-v3-088",
+  "wc-chem12-s-v3-089",
+  "wc-chem12-s-v3-090",
+  "wc-chem12-s-v3-091",
+  "wc-chem12-s-v3-092",
+  "wc-chem12-s-v3-093",
+  "wc-chem12-s-v3-100",
+  "wc-chem12-s-v3-101",
+  "wc-chem12-s-v3-102",
+  "wc-chem12-s-v3-103",
+  "wc-chem12-s-v3-104",
+  "wc-chem12-s-v3-105",
+  "wc-chem12-s-v3-108",
+  "wc-chem12-s-v3-109",
+  "wc-chem12-s-v3-112",
+  "wc-chem12-s-v3-113",
+  "wc-chem12-s-v3-114",
+  "wc-chem12-s-v3-115",
+  "wc-chem12-s-v3-118",
+  "wc-chem12-s-v3-127",
+  "wc-chem12-s-v3-130",
+  "wc-chem12-s-v3-131",
+  "wc-chem12-s-v3-134",
+  "wc-chem12-s-v3-137",
+  "wc-chem12-s-v3-140",
+  "wc-chem12-s-v3-141",
+  "wc-chem12-s-v3-143",
+  "wc-chem12-s-v3-144",
+  "wc-chem12-s-v3-146",
+  "wc-chem12-s-v3-147",
+  "wc-chem12-s-v3-148",
+  "wc-chem12-s-v3-149",
+  "wc-chem12-s-v3-152",
+  "wc-chem12-s-v3-153",
+  "wc-chem12-s-v3-154",
+  "wc-chem12-s-v3-155",
+  "wc-chem12-s-v3-156",
+  "wc-chem12-s-v3-157",
+  "wc-chem12-s-v3-158",
+  "wc-chem12-s-v3-159",
+  "wc-chem12-s-v3-160",
+  "wc-chem12-s-v3-161",
+  "wc-chem12-s-v3-163",
+  "wc-chem12-s-v3-166",
+  "wc-chem12-s-v3-175",
+  "wc-chem12-s-v3-180",
+  "wc-chem12-s-v3-181",
+  "wc-chem12-s-v3-182",
+  "wc-chem12-s-v3-185",
+  "wc-chem12-s-v3-186",
+  "wc-chem12-s-v3-188",
+  "wc-chem12-s-v3-191",
+  "wc-chem12-s-v3-192",
+  "wc-chem12-s-v3-193",
+  "wc-chem12-s-v3-194",
+  "wc-chem12-s-v3-199",
+  "wc-chem12-s-v3-202",
+  "wc-chem12-s-v3-204",
+  "wc-chem12-s-v3-211",
+  "wc-chem12-s-v3-213",
+  "wc-chem12-s-v3-216",
+  "wc-chem12-s-v3-217"
+ ],
+ "import": {
+  "batch_id": "b-f52978843252",
+  "at": "2026-12-21T22:59:05.912772+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 33,
+  "imported": 26,
+  "rejected": [
+   {
+    "set_id": "mf-wc-chem12-s-v3-052",
+    "chapter_id": "jee-chem-12-solutions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-s-v3-053"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-s-v3-056",
+    "chapter_id": "jee-chem-12-solutions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-s-v3-071"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-s-v3-091",
+    "chapter_id": "jee-chem-12-solutions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-s-v3-029"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-s-v3-093",
+    "chapter_id": "jee-chem-12-solutions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-s-v3-034"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-s-v3-103",
+    "chapter_id": "jee-chem-12-solutions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-s-v3-069"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-s-v3-140",
+    "chapter_id": "jee-chem-12-solutions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-s-v3-100"
+    ]
+   },
+   {
+    "set_id": "mf-wc-chem12-s-v3-180",
+    "chapter_id": "jee-chem-12-solutions",
+    "reasons": [
+     "dedup: anchor duplicates mf-wc-chem12-s-v3-033"
+    ]
+   }
+  ],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-chem-12-solutions",
+    "set_count": 117,
+    "content_ceiling": 75,
+    "content_hash": "sha256:1101223798b60949405fae288c6dc377e97e639d10ce17e113819068f268d736"
+   }
+  ],
+  "status": "ok"
+ }
+}

@@ -2,6 +2,7 @@
 
 Wit Cards runs on its own server and database and makes no outbound calls to any other app's server.
 """
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -32,9 +33,20 @@ from features.home.service import seed_home_config
 from features.content import bootstrap as content_bootstrap
 
 
+_release_task: list = []
+
+
+async def _content_release():
+    """Phase 98 R1: fresh / older database -> fill from data/bundle (checksummed; production keeps witcards, story_rings and
+    webimg_block equal to the bundle), then the Match JEE release (production only). Never raises; /api/health/content shows it."""
+    from features.match import release as match_release
+    await content_bootstrap.run()
+    await match_release.run(get_db())
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    await content_bootstrap.run()  # fresh database: fill the cards/tables from data/bundle (checksummed, insert-only)
+    _release_task.append(asyncio.create_task(_content_release()))  # R1: bundle + Match release in the background; the API answers at once
     await seed_home_config()  # insert-if-missing only; never overwrites or deletes
     await ensure_account_indexes(get_db())
     await ensure_rapid_indexes(get_db())
@@ -91,8 +103,10 @@ async def colleges_health():
 
 @app.get("/api/health/content", tags=["health"])
 async def content_health():
-    """Deploy check: the first-start content fill and the data/static checksums."""
-    return content_bootstrap.state
+    """Deploy check: the first-start content fill, the data/static checksums and (R1) the Match JEE release loader."""
+    from features.colleges import mode
+    from features.match import release as match_release
+    return {**content_bootstrap.state, "mode": mode.mode(), "match_release": match_release.state}
 app.include_router(home_router, prefix="/api")
 app.include_router(content_router, prefix="/api")
 app.include_router(accounts_router, prefix="/api")

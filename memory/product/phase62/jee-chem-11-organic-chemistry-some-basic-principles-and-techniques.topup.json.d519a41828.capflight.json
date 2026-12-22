@@ -1,0 +1,234 @@
+{
+"specs": {
+"Calculate Kjeldahl nitrogen percentage using the formula: (1.4 * M * 2 * (V - V1/2)) / m.": {
+"family": "apparatus",
+"kind": "burette",
+"initial": 0.0,
+"final": 25.0,
+"caption": "Burette titration in Kjeldahl nitrogen analysis"
+},
+"Carbocation stability order: (CH3)3C+ > (CH3)2CH+ > CH3CH2CH2+ and secondary isomers like CH3CH+CH2CH3.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Stability: 3° > 2° > 1° alkyl carbocations"
+},
+"Hyperconjugation resonance causes the C-H bond to possess partial ionic character.": {
+"family": "scheme",
+"reactants": [
+"[H]C(C)=C"
+],
+"products": [
+"[H+]C(=C)[C-]"
+],
+"conditions": "Hyperconjugation",
+"arrows": [
+[
+[
+0,
+0,
+1
+],
+[
+0,
+0,
+2
+]
+],
+[
+[
+0,
+2,
+3
+],
+[
+0,
+3
+]
+]
+],
+"caption": "Resonance showing partial ionic character in C-H bond"
+},
+"Reaction example: Ethene (substrate) reacts with bromine (reagent) to form 1,2-dibromoethane (product).": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"BrBr"
+],
+"products": [
+"BrCCBr"
+],
+"conditions": "Addition",
+"caption": "Reaction of ethene with bromine to form 1,2-dibromoethane"
+},
+"Conjugated systems featuring delocalized electrons include 1,3-butadiene, aniline, and nitrobenzene.": {
+"family": "skeletal",
+"smiles": "C=CC=C",
+"name": "1,3-butadiene",
+"caption": "Conjugated system: 1,3-butadiene"
+},
+"Substitution reactions represent the first major category of organic reaction types mentioned.": {
+"family": "scheme",
+"reactants": [
+"C",
+"ClCl"
+],
+"products": [
+"CCl",
+"Cl"
+],
+"conditions": "UV light",
+"caption": "Example of a substitution reaction"
+},
+"The structural formula of p-Nitroaniline consists of a benzene ring with NH2 and NO2 para.": {
+"family": "skeletal",
+"smiles": "Nc1ccc([N+](=O)[O-])cc1",
+"name": "p-nitroaniline",
+"caption": "Structure of p-Nitroaniline"
+},
+"The structural formula for 2,3-Dibromo-1-phenylpentane involves a five-carbon chain with a phenyl at C1.": {
+"family": "skeletal",
+"smiles": "CCCC(Br)C(Br)Cc1ccccc1",
+"name": "2,3-dibromo-1-phenylpentane",
+"caption": "Structure of 2,3-Dibromo-1-phenylpentane"
+},
+"4-Ethyl-1-fluoro-2-nitrobenzene structure: benzene with F at C1, NO2 at C2, and Ethyl at C4.": {
+"family": "skeletal",
+"smiles": "CCc1cc([N+](=O)[O-])c(F)cc1",
+"name": "4-ethyl-1-fluoro-2-nitrobenzene",
+"caption": "Structure of 4-Ethyl-1-fluoro-2-nitrobenzene"
+},
+"Aniline, an aromatic amine, is represented by the formula C6H5NH2.": {
+"family": "skeletal",
+"smiles": "Nc1ccccc1",
+"name": "aniline",
+"caption": "Aniline (C6H5NH2)"
+},
+"Pentane is a straight-chain alkane containing 5 carbon atoms with the formula C5H12.": {
+"family": "skeletal",
+"smiles": "CCCCC",
+"name": "pentane",
+"caption": "Pentane (C5H12) straight-chain alkane"
+},
+"If two chains of equal length exist, select the one with the maximum number of side-chains.": {
+"family": "skeletal",
+"smiles": "CCCC(CC)C(C)C",
+"name": "3-ethyl-2-methylhexane",
+"caption": "Selection of chain with maximum side-chains"
+},
+"A compound containing both alcohol and ketone groups is systematically named as a hydroxyalkanone.": {
+"family": "skeletal",
+"smiles": "CC(=O)CCO",
+"name": "4-hydroxybutan-2-one",
+"caption": "Hydroxyalkanone containing alcohol and ketone groups"
+},
+"The compound HOCH2(CH2)3CH2COCH3 is systematically named 7-hydroxyheptan-2-one.": {
+"family": "skeletal",
+"smiles": "CC(=O)CCCCCO",
+"name": "7-hydroxyheptan-2-one",
+"caption": "Structure of 7-hydroxyheptan-2-one"
+},
+"The unsaturated halide BrCH2CH=CH2 is systematically named 3-bromoprop-1-ene.": {
+"family": "skeletal",
+"smiles": "C=CCBr",
+"name": "3-bromoprop-1-ene",
+"caption": "Structure of 3-bromoprop-1-ene"
+},
+"The simplest diol, CH2(OH)CH2(OH), is systematically named ethane-1,2-diol.": {
+"family": "skeletal",
+"smiles": "OCCO",
+"name": "ethane-1,2-diol",
+"caption": "Structure of ethane-1,2-diol"
+},
+"The conjugated diene CH2=CH-CH=CH2 is systematically named buta-1,3-diene.": {
+"family": "skeletal",
+"smiles": "C=CC=C",
+"name": "buta-1,3-diene",
+"caption": "Conjugated diene buta-1,3-diene"
+},
+"Hexa-1,3-dien-5-yne features C=C bonds at positions 1 and 3, and a C≡C bond at position 5.": {
+"family": "skeletal",
+"smiles": "C=CC=CC#C",
+"name": "hexa-1,3-dien-5-yne",
+"caption": "Structure of hexa-1,3-dien-5-yne"
+},
+"In a cyclohexene ring, the double bond takes numbering preference over a nitro (-NO2) substituent.": {
+"family": "skeletal",
+"smiles": "[O-][N+](=O)C1CCC=CC1",
+"name": "3-nitrocyclohex-1-ene",
+"caption": "Double bond preference over nitro group in cyclohexene"
+}
+},
+"report": {
+"template_planned": 30,
+"spec_written": 27,
+"code_ok": 21,
+"judged_ok": 19,
+"ideas": 45,
+"template_coverage_after": 0.422
+},
+"why": {
+"Alkanes forming a homologous series differ sequentially by a single -CH2- unit.": "Shows single hexane molecule, not homologous series with sequential -CH2- differences."
+},
+"figplan": {
+"Calculate percentage of hydrogen as (2 * m1 * 100) / (18 * m) from water mass m1.": "apparatus",
+"In the Dumas method nitrometer, nitrogen gas is collected in the upper graduated part.": "photo:Dumas nitrometer",
+"Calculate Kjeldahl nitrogen percentage using the formula: (1.4 * M * 2 * (V - V1/2)) / m.": "apparatus",
+"In Problem 8.24, 0.157 g of organic compound yielded 0.4813 g of barium sulphate.": "photo:barium sulphate precipitate",
+"The percentage of sulphur in the organic compound from Problem 8.24 is 42.10%.": "concept",
+"Carbocation stability order: (CH3)3C+ > (CH3)2CH+ > CH3CH2CH2+ and secondary isomers like CH3CH+CH2CH3.": "cstab",
+"Propene's hyperconjugation is visualized via the orbital diagram showing sigma-pi overlap in Figure 8.4(b).": "concept",
+"Hyperconjugation resonance causes the C-H bond to possess partial ionic character.": "scheme",
+"Organic reactions proceeding via homolytic fission are termed free radical, homopolar, or nonpolar reactions.": "cleave",
+"Reaction example: Ethene (substrate) reacts with bromine (reagent) to form 1,2-dibromoethane (product).": "scheme",
+"Conjugated systems featuring delocalized electrons include 1,3-butadiene, aniline, and nitrobenzene.": "skeletal",
+"Substitution reactions represent the first major category of organic reaction types mentioned.": "scheme",
+"Addition reactions represent the second major category of organic reaction types mentioned.": "scheme",
+"Elimination reactions represent the third major category of organic reaction types mentioned.": "scheme",
+"Rearrangement reactions represent the fourth major category of organic reaction types mentioned.": "scheme",
+"Organic reaction types are explored further in Unit 13 and throughout the Class XII syllabus.": "photo:Chemistry textbook",
+"The structural formula of p-Nitroaniline consists of a benzene ring with NH2 and NO2 para.": "skeletal",
+"The structural formula for 2,3-Dibromo-1-phenylpentane involves a five-carbon chain with a phenyl at C1.": "skeletal",
+"4-Ethyl-1-fluoro-2-nitrobenzene structure: benzene with F at C1, NO2 at C2, and Ethyl at C4.": "skeletal",
+"C60 is named buckminsterfullerene due to its resemblance to R. Buckminster Fuller's geodesic domes.": "photo:Buckminsterfullerene model",
+"Benzene is a fundamental aromatic compound with the molecular formula C6H6.": "skeletal",
+"Aniline, an aromatic amine, is represented by the formula C6H5NH2.": "skeletal",
+"Pentane is a straight-chain alkane containing 5 carbon atoms with the formula C5H12.": "skeletal",
+"Hexane is a straight-chain alkane containing 6 carbon atoms with the formula C6H14.": "skeletal",
+"Heptane is a straight-chain alkane containing 7 carbon atoms with the formula C7H16.": "skeletal",
+"Octane is a straight-chain alkane containing 8 carbon atoms with the formula C8H18.": "skeletal",
+"Nonane is a straight-chain alkane containing 9 carbon atoms with the formula C9H20.": "skeletal",
+"Decane is a straight-chain alkane containing 10 carbon atoms with the formula C10H22.": "skeletal",
+"Icosane is a straight-chain alkane containing 20 carbon atoms with the formula C20H42.": "photo:icosane wax",
+"Triacontane is a straight-chain alkane containing 30 carbon atoms with the formula C30H62.": "photo:triacontane wax",
+"Alkanes forming a homologous series differ sequentially by a single -CH2- unit.": "concept",
+"The methyl group, the simplest alkyl fragment, has the formula -CH3.": "concept",
+"The ethyl group is a two-carbon alkyl fragment with the formula -CH2CH3.": "concept",
+"The propyl group is a three-carbon straight-chain alkyl fragment, -CH2CH2CH3.": "concept",
+"The butyl group is a four-carbon straight-chain alkyl fragment, -CH2CH2CH2CH3.": "skeletal",
+"The decyl group is a ten-carbon straight-chain alkyl fragment, -CH2(CH2)8CH3.": "concept",
+"Standard alkyl group abbreviations are Me (methyl), Et (ethyl), Pr (propyl), and Bu (butyl).": "concept",
+"The neopentyl group is a specific branched alkyl unit with the structure –CH2C(CH3)3.": "concept",
+"In IUPAC names, hyphens separate numbers from groups; no spaces exist between substituents and parents.": "concept",
+"When two or more identical substituents are present, their position numbers are separated by commas.": "concept",
+"The prefixes iso- and neo- are alphabetically considered part of the alkyl group's fundamental name.": "concept",
+"The prefixes sec- and tert- are ignored during the alphabetical ordering of substituents.": "concept",
+"IUPAC permits common prefixes like iso- for alkyl groups if they lack further substitution.": "concept",
+"If two chains of equal length exist, select the one with the maximum number of side-chains.": "skeletal",
+"A functional group is an atom or group that defines a molecule's characteristic chemical reactivity.": "concept",
+"Compounds like methanol and ethanol liberate H2 with sodium metal due to the reactive -OH group.": "concept",
+"Priority: -COOH > -SO3H > -COOR > -COCl > -CONH2 > -CN > -CHO > >C=O > -OH > -NH2 > alkenes > alkynes.": "concept",
+"Groups including -R, C6H5-, halogens, -NO2, and -OR are always treated as prefix substituents.": "concept",
+"A compound containing both alcohol and ketone groups is systematically named as a hydroxyalkanone.": "skeletal",
+"The compound HOCH2(CH2)3CH2COCH3 is systematically named 7-hydroxyheptan-2-one.": "skeletal",
+"The unsaturated halide BrCH2CH=CH2 is systematically named 3-bromoprop-1-ene.": "skeletal",
+"The simplest diol, CH2(OH)CH2(OH), is systematically named ethane-1,2-diol.": "skeletal",
+"The '-ne' ending of the parent alkane is dropped for compounds containing multiple unsaturations.": "concept",
+"The conjugated diene CH2=CH-CH=CH2 is systematically named buta-1,3-diene.": "skeletal",
+"Hexa-1,3-dien-5-yne features C=C bonds at positions 1 and 3, and a C≡C bond at position 5.": "skeletal",
+"In a cyclohexene ring, the double bond takes numbering preference over a nitro (-NO2) substituent.": "skeletal",
+"According to Table 8.4, saturated hydrocarbons (alkanes) are identified by the suffix -ane.": "concept",
+"Alcohols (-OH) are named using the prefix hydroxy- or the principal suffix -ol.": "concept",
+"Aldehydes (-CHO) are named using the prefix formyl- (or oxo-) and the suffix -al.": "concept",
+"Ketones (>C=O) are named using the prefix oxo- and the principal suffix -one.": "concept"
+}
+}

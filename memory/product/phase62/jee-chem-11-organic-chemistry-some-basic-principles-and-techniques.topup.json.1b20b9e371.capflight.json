@@ -1,0 +1,225 @@
+{
+"specs": {
+"(CH3)3C⁺ is more stable than (CH3)2CH⁺, CH3CH2CH2⁺, and CH3CH⁺CH2CH3.": {
+"family": "cstab",
+"kind": "carbocation",
+"caption": "Stability order of alkyl carbocations"
+},
+"Examples of conjugated systems include 1,3-butadiene, aniline, and nitrobenzene.": {
+"family": "skeletal",
+"smiles": "C=CC=C",
+"name": "1,3-butadiene",
+"caption": "Conjugated system in 1,3-butadiene"
+},
+"Organic reactions can be classified into substitution, addition, elimination, and rearrangement categories.": {
+"family": "scheme",
+"reactants": [
+"C=C",
+"Br"
+],
+"products": [
+"CCBr"
+],
+"conditions": "Addition",
+"arrows": [
+[
+[
+0,
+0,
+1
+],
+[
+1,
+0
+]
+]
+],
+"caption": "Electrophilic addition reaction category"
+},
+"Pentane (n-pentane) is a chain isomer consisting of a straight carbon chain.": {
+"family": "skeletal",
+"smiles": "CCCCC",
+"name": "n-pentane",
+"caption": "Chain isomer: n-pentane"
+},
+"Molecular formula C3H8O represents two position isomers: Propan-1-ol and Propan-2-ol.": {
+"family": "skeletal",
+"smiles": "CC(O)C",
+"name": "propan-2-ol",
+"caption": "Position isomer: Propan-2-ol"
+},
+"Molecular formula C3H6O represents functional isomers: propanal (aldehyde) and propanone (ketone).": {
+"family": "skeletal",
+"smiles": "CC(=O)C",
+"name": "propanone",
+"caption": "Functional isomer: Propanone (a ketone)"
+},
+"Metamerism arises from different alkyl chains on either side of a polyvalent functional group.": {
+"family": "skeletal",
+"smiles": "CCOCC",
+"name": "ethoxyethane",
+"caption": "Structure of ethoxyethane (a metamer)"
+},
+"Formula C4H10O represents metamers methoxypropane (CH3OC3H7) and ethoxyethane (C2H5OC2H5).": {
+"family": "skeletal",
+"smiles": "COCCC",
+"name": "methoxypropane",
+"caption": "Metamer: Methoxypropane"
+},
+"Problem 8.10(a) requires the structural formula of o-Ethylanisole.": {
+"family": "skeletal",
+"smiles": "COC1=C(CC)C=CC=C1",
+"name": "o-ethylanisole",
+"caption": "Structure of o-Ethylanisole"
+},
+"Methane is the simplest alkane with the formula CH4.": {
+"family": "skeletal",
+"smiles": "C",
+"name": "methane",
+"caption": "Methane: The simplest alkane"
+},
+"n-Butane is a straight-chain hydrocarbon with the formula CH3CH2CH2CH3.": {
+"family": "skeletal",
+"smiles": "CCCC",
+"name": "n-butane",
+"caption": "Straight-chain hydrocarbon: n-butane"
+},
+"Isobutane (2-methylpropane) has the formula (CH3)2CHCH3.": {
+"family": "skeletal",
+"smiles": "CC(C)C",
+"name": "isobutane",
+"caption": "Branched-chain isomer: Isobutane"
+},
+"Neopentane (2,2-dimethylpropane) has the formula (CH3)4C.": {
+"family": "skeletal",
+"smiles": "CC(C)(C)C",
+"name": "neopentane",
+"caption": "Branched alkane: Neopentane"
+},
+"n-Propyl alcohol (Propan-1-ol) has the formula CH3CH2CH2OH.": {
+"family": "skeletal",
+"smiles": "CCCO",
+"name": "propan-1-ol",
+"caption": "Structure of n-propyl alcohol"
+},
+"Acetone (Propanone) is the simplest ketone with the formula CH3COCH3.": {
+"family": "skeletal",
+"smiles": "CC(=O)C",
+"name": "acetone",
+"caption": "Simplest ketone: Acetone"
+},
+"Chloroform (Trichloromethane) has the formula CHCl3.": {
+"family": "skeletal",
+"smiles": "C(Cl)(Cl)Cl",
+"name": "chloroform",
+"caption": "Trichloromethane (Chloroform)"
+},
+"Benzene is the parent aromatic hydrocarbon with the formula C6H6.": {
+"family": "skeletal",
+"smiles": "C1=CC=CC=C1",
+"name": "benzene",
+"caption": "Parent aromatic hydrocarbon: Benzene"
+},
+"Anisole (Methoxybenzene) has the formula C6H5OCH3.": {
+"family": "skeletal",
+"smiles": "COC1=CC=CC=C1",
+"name": "anisole",
+"caption": "Methoxybenzene (Anisole)"
+},
+"Aniline (Aminobenzene) has the formula C6H5NH2.": {
+"family": "skeletal",
+"smiles": "NC1=CC=CC=C1",
+"name": "aniline",
+"caption": "Aminobenzene (Aniline)"
+},
+"Acetophenone (1-phenylethanone) has the formula C6H5COCH3.": {
+"family": "skeletal",
+"smiles": "CC(=O)C1=CC=CC=C1",
+"name": "acetophenone",
+"caption": "1-phenylethanone (Acetophenone)"
+},
+"Ethylamine (Ethanamine) has the formula CH3CH2NH2.": {
+"family": "skeletal",
+"smiles": "CCN",
+"name": "ethylamine",
+"caption": "Ethanamine (Ethylamine)"
+}
+},
+"report": {
+"template_planned": 32,
+"spec_written": 27,
+"code_ok": 27,
+"judged_ok": 21,
+"ideas": 47,
+"template_coverage_after": 0.447
+},
+"why": {
+"Organic reactions are broadly classified into substitution, addition, elimination, and rearrangement reactions.": "Shows specific substitution instead of all four reaction types.",
+"The reaction CH3CH2I + KOH (aq) → CH3CH2OH + KI is classified as nucleophilic substitution.": "Curved arrow starts from C-H bond instead of nucleophile.",
+"After heterolysis, one fragment has a sextet and positive charge; the other has an octet.": "Confusing mix of homolytic and heterolytic labels and products.",
+"Reactions proceeding by homolytic fission are called free radical, homopolar, or nonpolar reactions.": "Homolytic cleavage subtitle incorrectly mentions heterolytic ions.",
+"In CH2=CH2 + Br2 → BrCH2-CH2Br, ethylene is the substrate and bromine is the reagent.": "Diagram shows messy curved arrows and incorrect reactants/products."
+},
+"figplan": {
+"% Carbon = (12 × m2 × 100) / (44 × m), where m2 is mass of CO2.": "concept",
+"% Hydrogen = (2 × m1 × 100) / (18 × m), where m1 is mass of water.": "concept",
+"In Dumas method, nitrogen gas is collected in the upper part of the graduated tube.": "photo:Schiff nitrometer",
+"% Nitrogen (Kjeldahl) = [1.4 × M × 2 × (V - V1/2)] / m.": "concept",
+"In Problem 8.24, 0.157 g of organic compound yields 0.4813 g of barium sulphate.": "concept",
+"The calculated percentage of sulphur in Problem 8.24 is 42.10%.": "concept",
+"Carbon, hydrogen, and nitrogen in a compound are determined using a CHN elemental analyser.": "photo:CHN analyzer",
+"Organic reactions are broadly classified into substitution, addition, elimination, and rearrangement reactions.": "concept",
+"(CH3)3C⁺ is more stable than (CH3)2CH⁺, CH3CH2CH2⁺, and CH3CH⁺CH2CH3.": "cstab",
+"The reaction CH3CH2I + KOH (aq) → CH3CH2OH + KI is classified as nucleophilic substitution.": "concept",
+"Glycerol is separated from spent-lye in the soap industry using distillation under reduced pressure.": "photo:vacuum distillation setup",
+"Hyperconjugation in propene involves orbital overlap, as shown in NCERT Figure 8.4(b).": "concept",
+"C-H bonds possess partial ionic character due to resonance in hyperconjugation.": "concept",
+"The simple distillation apparatus in Figure 8.5 labels the adaptor and conical flask.": "photo:distillation apparatus",
+"A Thin Layer Chromatography (TLC) plate is commonly referred to as a chromaplate.": "photo:TLC plate",
+"Iodine adsorbed by compounds on a TLC plate appears as distinct brown spots.": "photo:TLC iodine chamber",
+"Amino acids on a TLC plate are detected by spraying with ninhydrin solution.": "photo:ninhydrin spots",
+"After heterolysis, one fragment has a sextet and positive charge; the other has an octet.": "concept",
+"Reactions proceeding by homolytic fission are called free radical, homopolar, or nonpolar reactions.": "concept",
+"In CH2=CH2 + Br2 → BrCH2-CH2Br, ethylene is the substrate and bromine is the reagent.": "concept",
+"Common nucleophiles include HS⁻, C2H5O⁻, (CH3)3N:, and H2N:⁻.": "concept",
+"Resonance is particularly important when the contributing structures are equivalent in energy.": "concept",
+"The resonance effect is a permanent effect transmitted through the carbon chain.": "concept",
+"Examples of conjugated systems include 1,3-butadiene, aniline, and nitrobenzene.": "skeletal",
+"CH3⁺ lacks hyperconjugative stability because the vacant p orbital is perpendicular to C-H bonds.": "concept",
+"Organic reactions can be classified into substitution, addition, elimination, and rearrangement categories.": "scheme",
+"Substitution reactions are the first main category of organic reactions mentioned in NCERT.": "concept",
+"Addition reactions are the second main category of organic reactions mentioned in NCERT.": "concept",
+"Elimination reactions are the third main category of organic reactions mentioned in NCERT.": "concept",
+"Rearrangement reactions are the fourth main category of organic reactions mentioned in NCERT.": "concept",
+"Organic reaction types are studied further in Unit 13 and throughout Class XII.": "concept",
+"Pentane (n-pentane) is a chain isomer consisting of a straight carbon chain.": "skeletal",
+"Isopentane (2-methylbutane) is a branched chain isomer of pentane.": "skeletal",
+"Neopentane (2,2-dimethylpropane) is a highly branched chain isomer of pentane.": "skeletal",
+"Molecular formula C3H8O represents two position isomers: Propan-1-ol and Propan-2-ol.": "skeletal",
+"Molecular formula C3H6O represents functional isomers: propanal (aldehyde) and propanone (ketone).": "skeletal",
+"Metamerism arises from different alkyl chains on either side of a polyvalent functional group.": "skeletal",
+"Formula C4H10O represents metamers methoxypropane (CH3OC3H7) and ethoxyethane (C2H5OC2H5).": "skeletal",
+"Problem 8.10(a) requires the structural formula of o-Ethylanisole.": "skeletal",
+"Problem 8.10(b) requires the structural formula of p-Nitroaniline.": "skeletal",
+"Problem 8.10(c) requires the structural formula of 2,3-Dibromo-1-phenylpentane.": "skeletal",
+"Problem 8.10(d) requires the structural formula of 4-Ethyl-1-fluoro-2-nitrobenzene.": "skeletal",
+"Organic chemistry deals with millions of compounds, necessitating a systematic nomenclature system.": "concept",
+"IUPAC stands for the International Union of Pure and Applied Chemistry.": "concept",
+"C60 is named Buckminsterfullerene after its similarity to geodesic domes by R. Buckminster Fuller.": "photo:C60 fullerene",
+"Methane is the simplest alkane with the formula CH4.": "skeletal",
+"n-Butane is a straight-chain hydrocarbon with the formula CH3CH2CH2CH3.": "skeletal",
+"Isobutane (2-methylpropane) has the formula (CH3)2CHCH3.": "skeletal",
+"Neopentane (2,2-dimethylpropane) has the formula (CH3)4C.": "skeletal",
+"n-Propyl alcohol (Propan-1-ol) has the formula CH3CH2CH2OH.": "skeletal",
+"Formaldehyde is the simplest aldehyde with the formula HCHO.": "concept",
+"Acetone (Propanone) is the simplest ketone with the formula CH3COCH3.": "skeletal",
+"Chloroform (Trichloromethane) has the formula CHCl3.": "skeletal",
+"Benzene is the parent aromatic hydrocarbon with the formula C6H6.": "skeletal",
+"Anisole (Methoxybenzene) has the formula C6H5OCH3.": "skeletal",
+"Aniline (Aminobenzene) has the formula C6H5NH2.": "skeletal",
+"Acetophenone (1-phenylethanone) has the formula C6H5COCH3.": "skeletal",
+"Ethylamine (Ethanamine) has the formula CH3CH2NH2.": "skeletal",
+"Paraffin, meaning 'little affinity' in Latin, was the earlier name for alkanes.": "concept",
+"IUPAC prefixes for hydrocarbons from CH4 to C4H10 are derived from trivial names.": "concept"
+}
+}

@@ -22,20 +22,35 @@ import { GameBoard } from "./GameBoard";
 import { ColourBook } from "@/src/match/ui/colours";
 import { StatusLine } from "./Hud5";
 import { HudV5 } from "./HudV5";
-import { Coach, COACH_KEY, DECOR_KEY, DecorTip, Hold, LearnedStrip, PauseSheet, Peek, ToastView } from "./Overlays";
+import { CardChooser, Coach, COACH_KEY, DECOR_KEY, DecorTip, Hold, LearnedStrip, PauseSheet, Peek, ToastView } from "./Overlays";
+import { cardsOf, type CardRef, resolveCards } from "@/src/match/state/cards";
+import { loadResume } from "@/src/match/state/resume";
 import { Results } from "./Results";
 import { SubjectTabs } from "./SubjectTabs";
 import { useMatchGame } from "./useMatchGame";
+import { useAccount } from "@/src/account/AccountProvider";
+import { chapterOnly, chapterRoute, srcIdsOf, useRowKit } from "./rowKit";
+import { LearnedCard, Nudge, NUDGE_IDLE_MS, nudgeDir, ReportSheet, type ReportTile } from "./Learning";
+import type { HoldT } from "./GameBoard";
 
 
 export function PlayScreen() {
-  return <WorldScreen testID="match-play-screen"><Play /></WorldScreen>;
+  const { resume } = useLocalSearchParams<{ resume?: string }>();
+  const router = useRouter();
+  const [ok, setOk] = useState(resume === "1");
+  useEffect(() => { // REQ-9508: a reload / relaunch on this page never overwrites a saved round: setup offers Resume / Abandon first
+    if (ok) return;
+    let live = true;
+    void loadResume().then((sv) => { if (!live) return; if (sv) router.replace("/match"); else setOk(true); });
+    return () => { live = false; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on open
+  return <WorldScreen testID="match-play-screen">{ok ? <Play /> : null}</WorldScreen>;
 }
 
 const GAP = 150; // ms between applied swipes; a faster swipe waits (at most 1 queued, a newer one replaces it)
 
 function Play() {
-  const p = useLocalSearchParams<{ chapter_ids?: string; level?: string; names?: string; forceTrap?: string }>();
+  const p = useLocalSearchParams<{ chapter_ids?: string; level?: string; names?: string; forceTrap?: string; resume?: string; revise?: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -47,10 +62,10 @@ function Play() {
   const [paused, setPaused] = useState(false);
   const [help, setHelp] = useState(false);
   const [coach, setCoach] = useState(false);
-  const m = useMatchGame(ids, level, paused || coach || help);
+  const m = useMatchGame(ids, level, paused || coach || help, p.resume === "1", undefined, p.revise === "1");
   const [scroll, setScroll] = useState(true);
   const [peek, setPeek] = useState<number | null>(null);
-  const [hold, setHold] = useState<{ title: string; body: string } | null>(null);
+  const [hold, setHold] = useState<HoldT | null>(null);
   const [decorTip, setDecorTip] = useState(false);
   const [noTrap, setNoTrap] = useState(false);
   const [deal, setDeal] = useState<string[] | null>(null); // v5.1: the subject tabs' filter for the next round
@@ -85,6 +100,7 @@ function Play() {
   const lastAt = useRef(0), pend = useRef<Dir | null>(null), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onSwipe = useCallback((d: Dir) => { // "butter": input never blocks - a swipe during a slide is queued (1 ahead)
     if (paused || coach || help) return;
+    if (__DEV__ && DEV_ROUTES && Platform.OS === "web") { const g = globalThis as { __matchSwipes?: number }; g.__matchSwipes = (g.__matchSwipes ?? 0) + 1; } // dev tests only: gestures the board recognised (98b Q-9803)
     const now = performance.now(), wait = lastAt.current + GAP - now;
     if (wait <= 0 && !timer.current) { lastAt.current = now; swipeRef.current(d); return; }
     pend.current = d;
@@ -98,6 +114,51 @@ function Play() {
   const next = () => { const n = m.result?.round?.nextLevel ?? m.result?.levels[0]?.to ?? level; setLvl(n); if (n === level) void m.again(n); };
   const again = () => void m.again(level);
   const title = names[ids[0]] ?? "Match";
+  // REQ-9507: "Open card": the learned sets' source cards resolved with one batched call per results screen
+  const [cardsN, setCardsN] = useState(0);
+  const [chooser, setChooser] = useState<CardRef[] | null>(null);
+  const srcIds = (set: string) => srcIdsOf(byId, set);
+  useEffect(() => { // 98b: learned + not finished + traps (the set each trapped fact belongs to), one batch
+    if (m.phase !== "results" || !m.result) return;
+    let live = true;
+    const sets = [...m.learned.map((l) => l.set), ...m.result.summary.unfinished.map((u) => u.set), ...m.result.traps.map((t) => t.set)];
+    void resolveCards([...m.learned.flatMap((l) => l.cards), ...sets.flatMap(srcIds)]).then(() => { if (live) setCardsN((n) => n + 1); });
+    return () => { live = false; };
+  }, [m.phase, m.result]); // eslint-disable-line react-hooks/exhaustive-deps -- once per results screen
+  const qChapter = (set: string) => chapterOnly(byId, set); // a question-sourced set (mq-…): its chapter's Stories, no card
+  const isChapter = (i: number) => !!(m.learned[i] && qChapter(m.learned[i].set));
+  const hasCard = (i: number) => isChapter(i) || (cardsN > 0 && cardsOf(m.learned[i]?.cards ?? []).length > 0);
+  const openChapter = (id: string) => { setChooser(null); setPeek(null); router.push(chapterRoute(id) as never); }; // back returns here
+  const go = (c: CardRef) => { setChooser(null); setPeek(null); router.push({ pathname: c.route.pathname, params: c.route.params } as never); }; // back returns here
+  const openCard = (i: number) => { const ch = m.learned[i] && qChapter(m.learned[i].set); if (ch) { openChapter(ch); return; } const cs = cardsOf(m.learned[i]?.cards ?? []); if (!cs.length) return; if (cs.length <= 3 && cs.length > 1) setChooser(cs); else go(cs[0]); };
+  // 98b (REQ-9809..9811): results row kit: the source cards, the Important star (Wit Cards marks, fav_cards), open, report
+  const { token, guestId } = useAccount(), who = useMemo(() => ({ token, guestId }), [token, guestId]);
+  // 98b (REQ-9814): Report from the Hold view. During a timed round it is QUEUED, never a sheet: the round is not paused
+  // or covered; the sheet opens on the results screen ("Report saved — we'll ask you after the round").
+  const [report, setReport] = useState<ReportTile | null>(null), [rq, setRq] = useState<ReportTile[]>([]);
+  const kit = useRowKit(byId, cardsN, (cs) => { if (cs.length > 1 && cs.length <= 3) setChooser(cs); else go(cs[0]); }, (t) => setReport(t), openChapter);
+  const [held, setHeld] = useState<ReportTile | null>(null), [saved, setSaved] = useState(false), lastHold = useRef<HoldT | null>(null);
+  useEffect(() => {
+    if (hold) { lastHold.current = hold; return; }
+    const h = lastHold.current; lastHold.current = null;
+    if (!h?.set || m.phase !== "playing") return;
+    setHeld({ title: h.title, set: h.set, fact: h.fact }); const t = setTimeout(() => setHeld(null), 4000); return () => clearTimeout(t);
+  }, [hold]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!saved) return; const t = setTimeout(() => setSaved(false), 2500); return () => clearTimeout(t); }, [saved]);
+  useEffect(() => { if (m.phase === "results" && !report && rq.length) { setReport(rq[0]); setRq((q) => q.slice(1)); } }, [m.phase, report, rq]);
+  useEffect(() => { if (m.phase !== "playing") setHeld(null); }, [m.phase]);
+  // 98b (REQ-9813): the low-level nudge: L1-10, 8 s with no swipe, once per round; cleared by the next swipe
+  const [nudge, setNudge] = useState<Dir | null>(null), nudged = useRef(false);
+  const idle = paused || coach || help;
+  useEffect(() => { if (m.phase === "loading") nudged.current = false; }, [m.phase]);
+  useEffect(() => {
+    setNudge(null);
+    if (m.phase !== "playing" || idle || nudged.current || !m.s || m.s.level > 10) return;
+    const t = setTimeout(() => { const cur = m.game.current; if (!m.s || !cur || nudged.current) return; const d = nudgeDir(m.s, cur.content); if (d) { nudged.current = true; setNudge(d); } }, NUDGE_IDLE_MS);
+    return () => clearTimeout(t);
+  }, [m.s?.moves, m.phase, idle]); // eslint-disable-line react-hooks/exhaustive-deps -- a swipe (moves) restarts the idle clock
+  useEffect(() => { if (!nudge) return; const t = setTimeout(() => setNudge(null), 1800); return () => clearTimeout(t); }, [nudge]);
+  useEffect(() => { if (!__DEV__ || !DEV_ROUTES || Platform.OS !== "web") return; (globalThis as { __matchNudge?: () => unknown }).__matchNudge = () => ({ nudge, used: nudged.current, level: m.s?.level ?? null, moves: m.s?.moves ?? null }); }, [nudge, m.s]); // dev tests only
   const tabs = <SubjectTabs ids={ids} deal={deal} width={width} onDeal={(d) => { setDeal(d); m.setDeal(d); }} />; // v5.1: the reference's tab row
 
   return (
@@ -123,19 +184,27 @@ function Play() {
           {tabs}
           <HudV5 s={m.s} r={m.round} width={width} reduce={reduceMotion} anchors={anchors} onHint={() => void m.hint()} onUndo={() => void m.undo()} onHelp={() => setHelp(true)} />
           {decorTip ? <DecorTip onDone={() => setDecorTip(false)} /> : null}
-          <View style={[styles.boardCard, { width: boardW }]}>
+          <View testID="match-board-card" style={[styles.boardCard, { width: boardW }]}>
             <GameBoard s={m.s} fx={m.fx} col={col} byId={byId} w={boardW} reduce={reduceMotion} dark={dark} tint={tint} deep={deep} onSwipe={onSwipe} setScroll={setScroll} onHold={setHold}
               surface={w.board} cell={w.cell} hint={m.round.hint} skin={skin} />
+            <LearnedCard learned={m.learned} playing={m.phase === "playing"} chapters={ids} reduce={reduceMotion} chapterOf={(set) => { const ch = qChapter(set); return ch ? names[ch] ?? null : null; }} />
+            {nudge ? <Nudge dir={nudge} reduce={reduceMotion} /> : null}
           </View>
           <StatusLine st={m.round.status} level={m.s.level} reduce={reduceMotion} />
+          {held || saved ? <View style={styles.repRow}>{saved ? <T testID="match-hold-report-saved" variant="caption" style={{ color: w.deep, fontFamily: fonts.bold }}>{"Report saved — we'll ask you after the round"}</T>
+            : <PressScale testID="match-hold-report" accessibilityRole="button" accessibilityLabel={`Report the tile ${held!.title}`} onPress={() => { setRq((q) => [...q, held!]); setHeld(null); setSaved(true); }} style={[styles.badge, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}>
+              <T variant="caption" numberOfLines={1} style={{ color: colors.text, maxWidth: 240 }}>{`Report “${held!.title}”`}</T>
+            </PressScale>}</View> : null}
           <LearnedStrip items={m.learned} onOpen={setPeek} />
         </View> : null}
         {m.phase === "results" && m.result ? tabs : null}
-        {m.phase === "results" && m.result ? <Results r={m.result} byId={byId} learned={m.learned} names={names} onOpen={setPeek} onNext={next} onAgain={again} onSetup={back} reduce={reduceMotion} /> : null}
+        {m.phase === "results" && m.result ? <Results r={m.result} byId={byId} learned={m.learned} names={names} onOpen={setPeek} hasCard={hasCard} onCard={openCard} onNext={next} onAgain={again} onSetup={back} reduce={reduceMotion} kit={kit} /> : null}
       </ScrollView>
       {m.toast ? <ToastView t={m.toast} bottom={insets.bottom + 16} /> : null}
       {hold ? <Hold t={hold} /> : null}
-      {peek !== null && m.learned[peek] ? <Peek l={m.learned[peek]} chapter={ids[0] ?? ""} onClose={() => setPeek(null)} /> : null}
+      {peek !== null && m.learned[peek] ? <Peek l={m.learned[peek]} chapter={ids[0] ?? ""} onClose={() => setPeek(null)} onCard={m.phase === "results" && hasCard(peek) ? () => openCard(peek) : undefined} cardLabel={isChapter(peek) ? "Open chapter" : "Open card"} /> : null}
+      {chooser ? <CardChooser cards={chooser} onPick={go} onClose={() => setChooser(null)} /> : null}
+      {report ? <ReportSheet tile={report} who={who} onClose={() => setReport(null)} /> : null}
       {paused ? <PauseSheet onResume={() => setPaused(false)} onQuit={() => void quit()} /> : null}
       {coach && m.phase === "playing" ? <Coach onDone={() => setCoach(false)} /> : null}
       {help ? <Coach onDone={() => setHelp(false)} /> : null}
@@ -148,7 +217,8 @@ const styles = StyleSheet.create({
   play: { flexGrow: 1, justifyContent: "center", gap: 12 }, // 94c (b): the HUD + board block sits centred in the height left on tall phones
   head: { flexDirection: "row", alignItems: "center", gap: 10 },
   badge: { borderRadius: 999, borderWidth: 1, paddingHorizontal: 10, minHeight: 28, justifyContent: "center" },
-  boardCard: { alignSelf: "center" }, // wider than the padded column: centred edge to edge
+  boardCard: { alignSelf: "center" },
+  repRow: { alignItems: "center", minHeight: 30, justifyContent: "center" }, // wider than the padded column: centred edge to edge
   err: { padding: 18, gap: 12 },
   pause: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, flexDirection: "row", gap: 4, alignItems: "center", justifyContent: "center" },
   bar: { width: 3.5, height: 14, borderRadius: 2 },

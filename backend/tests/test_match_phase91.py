@@ -223,7 +223,11 @@ def test_openapi_documents_every_v1_route_under_match_v1():
                        "/api/match/v1/sessions", "/api/match/v1/sessions/{session_id}/finish"}
     for p, ops in v1.items():
         for op in ops.values():
-            assert op["tags"] == ["match-v1"], p
+            assert op["tags"] == ([next(t for pre, t in (("/api/match/v1/duels", "match-v1-duels"), ("/api/match/v1/rooms", "match-v1-rooms"),
+                                                          ("/api/match/v1/gangwars", "match-v1-gangwar"), ("/api/match/v1/cups", "match-v1-cups"),
+                                                          ("/api/match/v1/boards", "match-v1-boards"), ("/api/match/v1/learning", "match-v1-learning")) if p.startswith(pre))]
+                                  if p.startswith(("/api/match/v1/duels", "/api/match/v1/rooms", "/api/match/v1/gangwars", "/api/match/v1/cups", "/api/match/v1/boards",
+                                                   "/api/match/v1/learning")) else ["match-v1"]), p
             assert "example" in json.dumps(op) or "examples" in json.dumps(spec["components"]), p
 
 
@@ -231,7 +235,7 @@ def test_module_boundary():
     root = pathlib.Path("/app/backend")
     # The W1 paid pilot builders are offline tools (closed buckets) that read the witcards generation engine; the runtime
     # (router, api_v1, store, importer, engine, identity, ...) may never import them, and only identity.py crosses to the app.
-    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py"}  # factory.py, regate.py: W3 offline content builders (lane-run); factory2.py: W4
+    builders = {"pilot.py", "pilot2.py", "pilot3.py", "factory.py", "factory2.py", "regate.py", "repair2.py"}  # factory.py, regate.py: W3 offline content builders (lane-run); factory2.py, repair2.py: W4
     bad = []
     for f in (root / "features/match").rglob("*.py"):
         for node in ast.walk(ast.parse(f.read_text())):
@@ -240,7 +244,13 @@ def test_module_boundary():
             for m in mods:
                 if f.name not in builders and m.startswith("features.match.pilot"):
                     bad.append(f"{f.name}: runtime imports builder {m}")
-                if m.startswith("features.") and not m.startswith("features.match") and f.name not in builders and not (f.name == "identity.py" and m == "features.accounts.router"):
+                if m.startswith("features.") and not m.startswith("features.match") and f.name not in builders and not (f.name == "identity.py" and m in ("features.accounts.router", "features.duels.social", "features.duels.duels")) \
+                    and m not in {"rewards.py": ("features.rewards.service", "features.trophy.trophy", "features.daily.daily"),  # 97a/c: RF award helpers + the test-player rule
+                                  "economy.py": ("features.rewards.service",),
+                                  "boards.py": ("features.daily", "features.daily.daily", "features.trophy.trophy"),  # 97c: dclock, is_test, week_of
+                                  "cups.py": ("features.cups.clock", "features.cups.cups"),  # 97c: RF cup clock/bracket/gem helpers (pure)
+                                  "learning.py": ("features.daily",),
+                                  "release.py": ("features.colleges",)}.get(f.name, ()):  # 97c: RF cup clock/bracket/gem helpers (pure)  # 96a social adapter; 97a reuses RF award helpers
                     bad.append(f"{f.name}: {m}")
     outside = [str(f) for f in root.rglob("*.py") if ".venv" not in str(f) and "features/match" not in str(f) and not f.name.startswith("test_")
                and not ({"tests", "e1_tests"} & set(f.parts))  # test helpers may drive Match

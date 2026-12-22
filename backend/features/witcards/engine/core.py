@@ -96,6 +96,17 @@ BUCKETS.update({"match-q0-pilot": 0.60})  # root 21 Dec: q0 + q3 over the W1 pil
 BUCKETS.update({"match-jee-chem": 44.03})  # owner 21 Dec: Chemistry $40 + $4.03 carried from Physics ($25 - $20.97); no paid run until the W4 brief
 BUCKETS.update({"match-jee-math": 25.0})  # owner 21 Dec: Maths $25
 BUCKETS.update({"match-jee-phy": 21.0})  # root 21 Dec: option C, $21 total incl. the $2.23 canary  # root (21 Dec, Match W3 / phase 92): content factory v1, all JEE Physics  # owner decision C (20 Dec)  # root (20 Dec): pilot v2, under the parent match cap
+MATCH_CARRIES = "/app/backend/data/match_carries.json"  # root 21 Dec: an unspent subject remainder carried to the next subject (ledger file)
+
+
+def match_carries() -> list:
+    """[{from, to, amount, since, at, note}] - booked by the Match lane's "carry" step; the sum of the subject caps (parent $190) never changes."""
+    return json.load(open(MATCH_CARRIES)) if os.path.exists(MATCH_CARRIES) else []
+
+
+for _c in match_carries():
+    BUCKETS[_c["from"]] = round(BUCKETS[_c["from"]] - _c["amount"], 4)
+    BUCKETS[_c["to"]] = round(BUCKETS[_c["to"]] + _c["amount"], 4)
 MATCH_PARENT_CAP = BUCKETS["match"]  # owner 21 Dec: the parent guard is the sum of the per-subject caps ($190)
 
 

@@ -1,0 +1,5610 @@
+{
+ "at": "2026-12-22T03:26:43.657919+00:00",
+ "chapter": "jee-math-12-inverse-trigonometric-functions",
+ "subject": "math",
+ "mode": "all_pro",
+ "dry": false,
+ "stats": {
+  "chapter": "jee-math-12-inverse-trigonometric-functions",
+  "skipped_by_model": 2,
+  "traps": 3,
+  "traps_verified": 7,
+  "traps_unresolved": 5,
+  "traps_dropped_by_verifier": 2,
+  "budget_skipped_batches": 0,
+  "verifier_why": [
+   "For sin⁻¹, tan⁻¹, cosec⁻¹ [teaches] (pro): Just a list of functions, no mathematical statement",
+   "For cos⁻¹, cot⁻¹, sec⁻¹ [teaches] (pro): Fragment missing a mathematical statement",
+   "Negative in, (π − angle) out [this_anchor] (pro): Applies to inverse cosine, not inverse sine",
+   "Check xy < 1 first [teaches] (pro): A method tip or instruction, not a math statement",
+   "Let tan⁻¹ x = A and tan⁻¹ y = B [teaches] (pro): Pure algebraic substitution step",
+   "X = tan A and y = tan B [teaches] (pro): Pure algebraic substitution step",
+   "Testing x = 1/2 in the original [teaches] (pro): Method step or instruction",
+   "Testing x = 0 [teaches] (pro): Method step or instruction",
+   "Sin⁻¹(1) − 0 = π/2 [teaches] (pro): Worked calculation or verification step",
+   "f⁻¹(y) = x ⇔ f(x) = y [this_anchor] (pro): Better placed under the specific formula anchor",
+   "x is a ratio [correct/teaches] (pro): Not a standard mathematical statement independent of context",
+   "sin⁻¹(0.5) = π/6 [teaches] (pro): Worked calculation, not a general rule",
+   "Shifted by multiples of π [correct/teaches] (pro): Missing the necessary reflection condition for arcsine",
+   "Reflect sin x in y = x [correct/teaches] (pro): Missing the domain restriction needed to be a function",
+   "(1, π/2) is on the graph [teaches] (pro): Isolated specific point, does not teach a general rule",
+   "sin⁻¹(1) + sin⁻¹(−1) = 0 [teaches] (pro): Worked calculation step",
+   "Decreases from 1 to −1 [correct/teaches] (pro): Falsely applies cosine's decrease to the inverse function",
+   "cos⁻¹(−x) = π − cos⁻¹(x) [this_anchor] (pro): Better placed under the specific negative input identity",
+   "Interval: [−π/2, π/2] [correct/teaches] (pro): Mathematically incorrect without excluding zero",
+   "Interval: [0, π] [correct/teaches] (pro): Mathematically incorrect without excluding pi/2",
+   "Range: (−π/2, π/2) [this_anchor] (pro): Refers to the range, better placed under general tan⁻¹ x",
+   "lim (x → ∞) cot⁻¹ x = 0 [this_anchor] (pro): Better placed under the specific limit anchor",
+   "lim (x → −∞) cot⁻¹ x = π [this_anchor] (pro): Relates to limits, better grouped with the limit anchor",
+   "sin⁻¹(−x) = −sin⁻¹ x [this_anchor] (pro): Has its own exact formula anchor",
+   "cot⁻¹(−x) = π − cot⁻¹ x [this_anchor] (pro): Has its own exact formula anchor",
+   "Range: [0, π] [this_anchor] (pro): Describes range, better placed under PVB anchor",
+   "Range: (0, π) [this_anchor] (pro): Describes the range, better under Principal Branch",
+   "Range: [−π/2, π/2] [this_anchor] (pro): Better placed under the anchor for principal value",
+   "Range: [0, π] [this_anchor] (pro): Better placed under Principal Value Branch",
+   "Domain of sin⁻¹: [−1, 1] [this_anchor] (pro): General domain fact better placed under the function anchor",
+   "Range: y ∈ [0, π], y ≠ π/2 [this_anchor] (pro): General range property better placed under the range anchor",
+   "Range: [−π/2, π/2] [this_anchor/teaches] (pro): Range is a general property of the inverse sine function",
+   "Range: [0, π] [this_anchor/teaches] (pro): General property of inverse cosine",
+   "Range: (0, π) [this_anchor/teaches] (pro): Range is a general property better placed under PVB anchor",
+   "Sum is always π/2 [teaches] (pro): Pure restatement of the anchor formula in words",
+   "csc⁻¹ x is sec⁻¹ x complement [teaches] (pro): Pure restatement of the complementary relationship",
+   "Formula: tan⁻¹((x−y)/(1+xy)) [correct/teaches] (pro): Missing necessary condition xy > -1",
+   "Result: sin⁻¹(2x/(1+x²)) [correct/teaches] (pro): Missing necessary condition |x| <= 1",
+   "Value: cos⁻¹((1−x²)/(1+x²)) [correct/teaches] (pro): Missing necessary condition x >= 0",
+   "cos⁻¹ range: [0, π] [this_anchor/teaches] (pro): Range of cos^-1 is a general property",
+   "Value: tan⁻¹(2x/(1−x²)) [correct/teaches] (pro): Missing necessary condition |x| < 1",
+   "Result: π/4 − x [correct/teaches] (pro): Missing valid condition for x",
+   "Step: Divide by cos x [teaches] (pro): Just a method tip",
+   "Uses tan(A − B) formula [teaches] (pro): Just a method tip",
+   "Result: x/2 [correct/teaches] (pro): Missing condition x in (0, pi)",
+   "Result: sin⁻¹(3x − 4x³) [correct/teaches] (pro): Missing required condition x in [-0.5, 0.5]",
+   "Result: cos⁻¹(4x³ − 3x) [correct/teaches] (pro): Missing required condition x in [0.5, 1]",
+   "Range: [π/2, 3π/2] [correct/teaches] (pro): It is the domain of x, not the range.",
+   "PVB: [−π/2, π/2] [this_anchor] (pro): Belongs to the general PVB of inverse sine.",
+   "sin x = sin(π − x) [teaches] (pro): Pure algebraic identity used as a substitution step.",
+   "Range: [π, 2π] [correct/teaches] (pro): It is the domain of x, not the range.",
+   "cos x = cos(2π − x) [teaches] (pro): Pure algebraic identity used as a substitution step.",
+   "Principal Range: [0, π] [this_anchor] (pro): Applies to inverse cosine generally.",
+   "√(a² − x²) ⇒ x = a sin θ [this_anchor] (pro): A specific anchor exists for this substitution.",
+   "√(x² − a²) ⇒ x = a sec θ [this_anchor] (pro): A specific anchor exists for this substitution.",
+   "Sum: (x+y)/(1 − xy) [correct/teaches] (pro): Missing the tan⁻¹ operator for the sum.",
+   "sin(sin⁻¹ x) = x: x ∈ [−1, 1] [this_anchor] (pro): Refers to a different identity with its own anchor.",
+   "Requires one-to-one interval [this_anchor] (pro): General property of invertibility, not specific here.",
+   "Result: π/4 + x/2 [correct/teaches] (pro): Missing the interval condition for this result.",
+   "Valid: −π/2 < x < 3π/2 [teaches] (pro): Isolated condition without the corresponding formula.",
+   "sin⁻¹(x√(1 − y²) + y√(1 − x²)) [correct/teaches] (pro): Missing the conditions required for this sum formula.",
+   "sin x ≈ 4x(180 − x)/(...) [correct/teaches] (pro): The formula in the fact is incomplete.",
+   "H/S = h/s = tan θ [teaches] (pro): Pure restatement of the anchor.",
+   "Sides are proportional [this_anchor/teaches] (pro): General property of similar triangles.",
+   "h = 2, s = 3, S = 150 ⇒ H = 100 [teaches] (pro): Specific worked calculation.",
+   "∫ dx/√(1 − x²) = sin⁻¹x + C [teaches] (pro): Pure restatement of the anchor.",
+   "sin⁻¹(0.5) = π/6 [this_anchor/teaches] (pro): Specific calculation.",
+   "x ∈ [−π/2, π/2] [correct/entailed/teaches] (pro): In this integral, x is in (-1,1), not [-π/2, π/2].",
+   "csc(π/2) = 1 [teaches] (pro): Specific evaluated point.",
+   "f(x) = y ⇔ f⁻¹(y) = x [teaches] (pro): Pure restatement of the anchor.",
+   "(f⁻¹)⁻¹ = f [teaches] (pro): Pure restatement of the anchor.",
+   "sin(sin⁻¹ x) = x [this_anchor] (pro): Specific identity with its own anchor.",
+   "sin⁻¹(sin x) = x : x ∈ Domain [correct/entailed/teaches] (pro): Holds only in PVB, not the entire domain of sin x.",
+   "y = sin⁻¹x ⇔ y = sin⁻¹ x [correct/entailed/teaches] (pro): Typographical error; intended to say arcsin x.",
+   "Range: [−π/2, π/2] [this_anchor] (pro): Better placed under the dedicated PVB anchor.",
+   "sin⁻¹(1) = π/2 [teaches] (pro): Specific evaluation.",
+   "sin(sin⁻¹ x) = x [teaches] (pro): Pure restatement of the anchor without conditions.",
+   "sin(sin⁻¹ 0.8) = 0.8 [teaches] (pro): Specific calculation.",
+   "Domain: R − (−1, 1) [this_anchor] (pro): A specific anchor exists for the domain.",
+   "sec⁻¹ x = cos⁻¹(1/x) [this_anchor] (pro): A specific anchor exists for this identity.",
+   "Domain: R [this_anchor] (pro): A dedicated anchor exists for the domain.",
+   "tan y = x [correct/teaches] (pro): Missing condition that y must be in (-π/2, π/2)."
+  ],
+  "lint_examples": [
+   "Many-to-one on R: label_tile",
+   "Fail horizontal line test: label_tile",
+   "sec⁻¹ range: [0, π] − {π/2}: tex_residue",
+   "Strictly monotonic: label_tile",
+   "Endpoints included: label_tile",
+   "Strictly increasing: label_tile",
+   "Swap (a, b) to (b, a): label_tile",
+   "Strictly decreasing curve: label_tile",
+   "Situated above x-axis: label_tile",
+   "Symmetry point: label_tile",
+   "[0, π] − {π/2}: tex_residue",
+   "Defined for every real x: label_tile",
+   "Strictly bounded range: label_tile",
+   "Includes Quadrants I and II: label_tile",
+   "Unique angle in standard branch: label_tile",
+   "Implicit default for exams: label_tile",
+   "Strictly increasing function: label_tile",
+   "Positive tangent slope: label_tile",
+   "Increasing on R: label_tile",
+   "Preserves inequality order: label_tile",
+   "Neither even nor odd: label_tile",
+   "Strictly decreasing: label_tile",
+   "Range: {π/2}: tex_residue",
+   "Symmetric about origin: label_tile",
+   "Range: [−π/2, π/2] − {0}: tex_residue",
+   "Valid for all real x: label_tile",
+   "Valid for all real x: label_tile",
+   "Valid for positive x: label_tile",
+   "Check for extraneous roots: label_tile",
+   "Based on sin(A + B): label_tile",
+   "sin A cos B + cos A sin B: label_tile",
+   "Proved in Yuktibhasa: label_tile",
+   "ANCHOR sin 18° = (√5 − 1)/4: worked_calc",
+   "Domain: R − {nπ : n ∈ Z}: tex_residue",
+   "Range: [0, π] − {π/2}: tex_residue",
+   "R − {(2n + 1)π/2 : n ∈ Z}: tex_residue",
+   "Range uses open brackets: label_tile"
+  ],
+  "lint": {
+   "fact_label_tile": 29,
+   "fact_tex_residue": 7,
+   "anchor_worked_calc": 1
+  },
+  "reject": {
+   "quote_not_verbatim": 13,
+   "under_2_after_lint": 8,
+   "under_2_after_gates": 5,
+   "tile_fit": 1,
+   "verifier_teaches": 57,
+   "verifier_this_anchor": 31,
+   "under_2_after_verify": 33,
+   "verifier_correct": 24,
+   "verifier_entailed": 3,
+   "ambiguous_across_anchors": 14,
+   "under_2_after_ambiguity": 11
+  },
+  "trap_sources": {
+   "writer": 3
+  },
+  "card_review": [
+   {
+    "card": "wc-math12-itf-v3-008",
+    "fact": "x is a ratio",
+    "quote": "The input of sin⁻¹ x is always a ratio",
+    "why": "Not a standard mathematical statement independent of context",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-010",
+    "fact": "Shifted by multiples of π",
+    "quote": "Secondary branches are just the principal branch shifted by multiples of π",
+    "why": "Missing the necessary reflection condition for arcsine",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-011",
+    "fact": "Reflect sin x in y = x",
+    "quote": "reflect the curve across the line y = x.",
+    "why": "Missing the domain restriction needed to be a function",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-016",
+    "fact": "Decreases from 1 to −1",
+    "quote": "In this range, cosine decreases monotonically from 1 to -1",
+    "why": "Falsely applies cosine's decrease to the inverse function",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-021",
+    "fact": "Interval: [−π/2, π/2]",
+    "quote": "The principal choice is [-π/2, π/2]",
+    "why": "Mathematically incorrect without excluding zero",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-025",
+    "fact": "Interval: [0, π]",
+    "quote": "The standard choice is the interval [0, π]",
+    "why": "Mathematically incorrect without excluding pi/2",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-060",
+    "fact": "Formula: tan⁻¹((x−y)/(1+xy))",
+    "quote": "Subtracts two inverse tangents as tan⁻¹((x-y)/(1+xy))",
+    "why": "Missing necessary condition xy > -1",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-061",
+    "fact": "Result: sin⁻¹(2x/(1+x²))",
+    "quote": "Converts 2 tan⁻¹ x into an inverse sine function: sin⁻¹(2x / (1 + x²))",
+    "why": "Missing necessary condition |x| <= 1",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-062",
+    "fact": "Value: cos⁻¹((1−x²)/(1+x²))",
+    "quote": "Converts 2 tan⁻¹ x to cos⁻¹((1 - x²) / (1 + x²))",
+    "why": "Missing necessary condition x >= 0",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-063",
+    "fact": "Value: tan⁻¹(2x/(1−x²))",
+    "quote": "Convert 2 tan⁻¹ x into a single tan⁻¹ function using the formula tan⁻¹(2x / (1 - x²))",
+    "why": "Missing necessary condition |x| < 1",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-068",
+    "fact": "Result: π/4 − x",
+    "quote": "The expression tan⁻¹((cos x - sin x)/(cos x + sin x)) simplifies to π/4 - x",
+    "why": "Missing valid condition for x",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-069",
+    "fact": "Result: x/2",
+    "quote": "Simplify tan⁻¹(√((1-cos x)/(1+cos x))) to x/2 by applying half-angle identities",
+    "why": "Missing condition x in (0, pi)",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-070",
+    "fact": "Result: sin⁻¹(3x − 4x³)",
+    "quote": "3 sin⁻¹ x = sin⁻¹(3x - 4x³) holds for x in [-½, ½]",
+    "why": "Missing required condition x in [-0.5, 0.5]",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-071",
+    "fact": "Result: cos⁻¹(4x³ − 3x)",
+    "quote": "3 cos⁻¹ x = cos⁻¹(4x³ - 3x) for x in [½, 1]",
+    "why": "Missing required condition x in [0.5, 1]",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-073",
+    "fact": "Range: [π/2, 3π/2]",
+    "quote": "For x in [π/2, 3π/2], sin⁻¹(sin x) = π - x",
+    "why": "It is the domain of x, not the range.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-074",
+    "fact": "Range: [π, 2π]",
+    "quote": "For x in [π, 2π], cos⁻¹(cos x) = 2π - x",
+    "why": "It is the domain of x, not the range.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-076",
+    "fact": "Sum: (x+y)/(1 − xy)",
+    "quote": "tan⁻¹ x + tan⁻¹ y = tan⁻¹ (x+y)/(1-xy)",
+    "why": "Missing the tan⁻¹ operator for the sum.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-080",
+    "fact": "Result: π/4 + x/2",
+    "quote": "The result π/4 + x/2 is valid only for -π/2 < x < 3π/2",
+    "why": "Missing the interval condition for this result.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-081",
+    "fact": "sin⁻¹(x√(1 − y²) + y√(1 − x²))",
+    "quote": "sin⁻¹x + sin⁻¹y = sin⁻¹(x√(1-y²) + y√(1-x²))",
+    "why": "Missing the conditions required for this sum formula.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-083",
+    "fact": "sin x ≈ 4x(180 − x)/(...)",
+    "quote": "Bhaskara I's approximation for sin(x) in degrees is [4x(180-x)] / [40500 - x(180-x)]",
+    "why": "The formula in the fact is incomplete.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-089",
+    "fact": "x ∈ [−π/2, π/2]",
+    "quote": "restrict their domains to specific intervals where they are bijective",
+    "why": "In this integral, x is in (-1,1), not [-π/2, π/2].",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-092",
+    "fact": "sin⁻¹(sin x) = x : x ∈ Domain",
+    "quote": "sin⁻¹(sin x), only equals x if x is within the restricted principal domain.",
+    "why": "Holds only in PVB, not the entire domain of sin x.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-093",
+    "fact": "y = sin⁻¹x ⇔ y = sin⁻¹ x",
+    "quote": "y = sin⁻¹x ⇔ y = arcsin x",
+    "why": "Typographical error; intended to say arcsin x.",
+    "tier": "pro"
+   },
+   {
+    "card": "wc-math12-itf-v3-098",
+    "fact": "tan y = x",
+    "quote": "for any real number x, y = tan⁻¹ x implies tan y = x",
+    "why": "Missing condition that y must be in (-π/2, π/2).",
+    "tier": "pro"
+   }
+  ],
+  "notation": {
+   "changed": 27,
+   "canon": 0
+  },
+  "facts_checked": 188,
+  "escalated": 188,
+  "escalate_why": {
+   "all_pro": 188
+  },
+  "calib_sampled": 0,
+  "calib_evaluated": 0,
+  "calib_agree": 0,
+  "calib_disagree": [],
+  "pro_calls": 4,
+  "accepted_by_flash": 0,
+  "accepted_by_pro": 106,
+  "struct_sets": 3,
+  "writer_cards": 85,
+  "writer_skips": [
+   {
+    "card": "wc-math12-itf-v3-082",
+    "why": "Fewer than two grounded true facts"
+   },
+   {
+    "card": "wc-math12-itf-v3-087",
+    "why": "No recognisable anchor found"
+   }
+  ],
+  "pro_verdicts": [
+   {
+    "set": "wc-math12-itf-v3-036",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-036",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-036",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-059",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-059",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-059",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-077",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-077",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-077",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-077",
+    "i": 3,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-077",
+    "i": 4,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-001",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-001",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-003",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-003",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-003",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-004",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-004",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-004",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-008",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-008",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-009",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-009",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-009",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-010",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-010",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-010",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-011",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-011",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-013",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-013",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-013",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-014",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-014",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-014",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-016",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-016",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-017",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-017",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-019",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-019",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-021",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-021",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-022",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-022",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-025",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-025",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-026",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-026",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-027",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-027",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-028",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-028",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-028",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-029",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-029",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-030",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-030",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-031",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-031",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-031",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-032",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-032",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-032",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-033",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-033",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-034",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-034",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-040",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-040",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-040",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-041",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-041",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-042",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-042",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-042",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-044",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-044",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-045",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-045",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-046",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-046",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-046",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-047",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-047",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-047",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-050",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-050",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-050",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-051",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-051",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-051",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-052",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-052",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-052",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-053",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-053",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-054",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-054",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-055",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-055",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-055",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-056",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-056",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-057",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-057",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-058",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-058",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-058",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-060",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-060",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-060",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-061",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-061",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-061",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-062",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-062",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-062",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-063",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-063",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-063",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-064",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-064",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-064",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-065",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-065",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-065",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-068",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-068",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-068",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-069",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-069",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-069",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-070",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-070",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-070",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-071",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-071",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-071",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-072",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-072",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-073",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-073",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-073",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-074",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-074",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-074",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-075",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-075",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-075",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-076",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-076",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-078",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-078",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-078",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-079",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-079",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-079",
+    "i": 2,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-080",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-080",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-081",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-081",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-083",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-083",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-088",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-088",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-088",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-089",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-089",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-089",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-090",
+    "i": 0,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-090",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-090",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-091",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-091",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-092",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-092",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-092",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-093",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": false,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-093",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-093",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-094",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-094",
+    "i": 1,
+    "ok": true,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-094",
+    "i": 2,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-095",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-095",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-098",
+    "i": 0,
+    "ok": false,
+    "q": {
+     "correct": true,
+     "entailed": true,
+     "this_anchor": false,
+     "teaches": true
+    }
+   },
+   {
+    "set": "wc-math12-itf-v3-098",
+    "i": 1,
+    "ok": false,
+    "q": {
+     "correct": false,
+     "entailed": true,
+     "this_anchor": true,
+     "teaches": false
+    }
+   }
+  ],
+  "circle_tightened": 3,
+  "circle_misfit": 13,
+  "live_cards": 91,
+  "pilot_cards": 0,
+  "eligible": 88,
+  "skipped": 3,
+  "skip_reasons": {
+   "long_derivation": 2,
+   "history_trivia": 1
+  },
+  "drafted_sets": 72,
+  "traps_proposed": 9,
+  "reanchor": [
+   {
+    "from_anchor": "sin⁻¹(−x) = -sin⁻¹ x",
+    "fact": "Negative in, (π − angle) out",
+    "quote": "For cos⁻¹, cot⁻¹, sec⁻¹: negative in, (π - angle) out",
+    "source_card_id": "wc-math12-itf-v3-036",
+    "level": 35,
+    "better": "cos⁻¹(−x) = π−cos⁻¹ x"
+   },
+   {
+    "from_anchor": "Invertibility Condition",
+    "fact": "f⁻¹(y) = x ⇔ f(x) = y",
+    "quote": "If f(x) = y is bijective, we define g: Y → X such that g(y) = x.",
+    "source_card_id": "wc-math12-itf-v3-001",
+    "level": 10,
+    "better": "f(x) = y ⇔ f⁻¹(y) = x"
+   },
+   {
+    "from_anchor": "cos⁻¹ x PVB",
+    "fact": "cos⁻¹(−x) = π − cos⁻¹(x)",
+    "quote": "For negative inputs cos⁻¹(-x), the principal value is always π - cos⁻¹(x)",
+    "source_card_id": "wc-math12-itf-v3-016",
+    "level": 40,
+    "better": "cos⁻¹(−x) = π−cos⁻¹ x"
+   },
+   {
+    "from_anchor": "tan⁻¹ x Domain",
+    "fact": "Range: (−π/2, π/2)",
+    "quote": "valid angle in the principal range (-π/2, π/2).",
+    "source_card_id": "wc-math12-itf-v3-029",
+    "level": 25,
+    "better": "tan⁻¹ x"
+   },
+   {
+    "from_anchor": "cot⁻¹ x Domain",
+    "fact": "lim (x → ∞) cot⁻¹ x = 0",
+    "quote": "As x → ∞, cot⁻¹ x → 0.",
+    "source_card_id": "wc-math12-itf-v3-032",
+    "level": 50,
+    "better": "lim x→∞ cot⁻¹ x = 0"
+   },
+   {
+    "from_anchor": "cot⁻¹ x Domain",
+    "fact": "lim (x → −∞) cot⁻¹ x = π",
+    "quote": "As x → -∞, cot⁻¹ x → π.",
+    "source_card_id": "wc-math12-itf-v3-032",
+    "level": 50,
+    "better": "lim x→∞ cot⁻¹ x = 0"
+   },
+   {
+    "from_anchor": "ITF Odd Functions",
+    "fact": "sin⁻¹(−x) = −sin⁻¹ x",
+    "quote": "For the principal branches of sin⁻¹ and tan⁻¹, this property holds because their ranges are symmetric about zero",
+    "source_card_id": "wc-math12-itf-v3-040",
+    "level": 25,
+    "better": "sin⁻¹(−x) = −sin⁻¹ x"
+   },
+   {
+    "from_anchor": "cos⁻¹(−x) = π−cos⁻¹ x",
+    "fact": "cot⁻¹(−x) = π − cot⁻¹ x",
+    "quote": "Instead, they follow the property f(-x) = π - f(x).",
+    "source_card_id": "wc-math12-itf-v3-041",
+    "level": 45,
+    "better": "cot⁻¹(−x) = π−cot⁻¹ x"
+   },
+   {
+    "from_anchor": "cos⁻¹(−x) = π−cos⁻¹ x",
+    "fact": "Range: [0, π]",
+    "quote": "principal ranges of cos⁻¹ x and cot⁻¹ x are [0, π] and (0, π) respectively.",
+    "source_card_id": "wc-math12-itf-v3-041",
+    "level": 25,
+    "better": "cos⁻¹ x PVB"
+   },
+   {
+    "from_anchor": "lim x→∞ cot⁻¹ x = 0",
+    "fact": "Range: (0, π)",
+    "quote": "The principal value branch for y = cot⁻¹ x is defined in the open interval (0, π).",
+    "source_card_id": "wc-math12-itf-v3-044",
+    "level": 15,
+    "better": "cot⁻¹ x Principal Branch"
+   },
+   {
+    "from_anchor": "sin⁻¹(−x) = −sin⁻¹ x",
+    "fact": "Range: [−π/2, π/2]",
+    "quote": "The principal value branches for sin⁻¹ x and csc⁻¹ x are both centered around zero, specifically [-π/2, π/2]",
+    "source_card_id": "wc-math12-itf-v3-046",
+    "level": 15,
+    "better": "Principal Value of sin⁻¹ x"
+   },
+   {
+    "from_anchor": "cos⁻¹ x ≥ 0",
+    "fact": "Range: [0, π]",
+    "quote": "The principal value branches for cos⁻¹ x and sec⁻¹ x are defined as [0, π] and [0, π] - {π/2} respectively.",
+    "source_card_id": "wc-math12-itf-v3-047",
+    "level": 15,
+    "better": "cos⁻¹ x PVB"
+   },
+   {
+    "from_anchor": "sin⁻¹(1/x) = csc⁻¹ x",
+    "fact": "Domain of sin⁻¹: [−1, 1]",
+    "quote": "This property is strictly valid when 1/x lies within the domain of sin⁻¹ x, which is [-1, 1].",
+    "source_card_id": "wc-math12-itf-v3-050",
+    "level": 20,
+    "better": "y = sin⁻¹ x"
+   },
+   {
+    "from_anchor": "cos⁻¹(1/x) = sec⁻¹ x",
+    "fact": "Range: y ∈ [0, π], y ≠ π/2",
+    "quote": "This relationship is valid within the principal branches where y ∈ [0, π] and y ≠ π/2.",
+    "source_card_id": "wc-math12-itf-v3-051",
+    "level": 30,
+    "better": "Range of sec⁻¹ x"
+   },
+   {
+    "from_anchor": "sin⁻¹(sin x) = π − x",
+    "fact": "PVB: [−π/2, π/2]",
+    "quote": "The function sin⁻¹(sin x) equals x only if x is in the principal branch [-π/2, π/2]",
+    "source_card_id": "wc-math12-itf-v3-073",
+    "level": 25,
+    "better": "Principal Value of sin⁻¹ x"
+   },
+   {
+    "from_anchor": "cos⁻¹(cos x) = 2π − x",
+    "fact": "Principal Range: [0, π]",
+    "quote": "The principal range for inverse cosine is [0, π]",
+    "source_card_id": "wc-math12-itf-v3-074",
+    "level": 25,
+    "better": "Principal Value Range"
+   },
+   {
+    "from_anchor": "ITF Substi­tutions",
+    "fact": "√(a² − x²) ⇒ x = a sin θ",
+    "quote": "For expressions like √(a²-x²), let x = a sin θ",
+    "source_card_id": "wc-math12-itf-v3-075",
+    "level": 30,
+    "better": "√(a² − x²) substitution"
+   },
+   {
+    "from_anchor": "ITF Substi­tutions",
+    "fact": "√(x² − a²) ⇒ x = a sec θ",
+    "quote": "For √(x²-a²), let x = a sec θ",
+    "source_card_id": "wc-math12-itf-v3-075",
+    "level": 35,
+    "better": "√(x² − a²) substitution"
+   },
+   {
+    "from_anchor": "sin⁻¹(sin x) = x",
+    "fact": "sin(sin⁻¹ x) = x: x ∈ [−1, 1]",
+    "quote": "Similarly, for sin(sin⁻¹ x) = x, the value of x must belong to the domain [-1, 1]",
+    "source_card_id": "wc-math12-itf-v3-078",
+    "level": 25,
+    "better": "sin(sin⁻¹ x) = x"
+   },
+   {
+    "from_anchor": "sin⁻¹(sin x) = x",
+    "fact": "Requires one-to-one interval",
+    "quote": "The inverse function 'undoes' the trig function only on the interval where the trig function was restricted to be one-to-one",
+    "source_card_id": "wc-math12-itf-v3-078",
+    "level": 35,
+    "better": "Invertibility Condition"
+   },
+   {
+    "from_anchor": "(f⁻¹)⁻¹ = f",
+    "fact": "sin(sin⁻¹ x) = x",
+    "quote": "identities like sin(sin⁻¹ x) = x",
+    "source_card_id": "wc-math12-itf-v3-092",
+    "level": 35,
+    "better": "sin(sin⁻¹ x) = x"
+   },
+   {
+    "from_anchor": "y = sin⁻¹ x",
+    "fact": "Range: [−π/2, π/2]",
+    "quote": "principal value branch mapping [-1, 1] to [-π/2, π/2]",
+    "source_card_id": "wc-math12-itf-v3-093",
+    "level": 25,
+    "better": "Principal Value of sin⁻¹ x"
+   },
+   {
+    "from_anchor": "y = sec⁻¹ x",
+    "fact": "Domain: R − (−1, 1)",
+    "quote": "sec⁻¹ x, maps the domain R – (-1, 1)",
+    "source_card_id": "wc-math12-itf-v3-095",
+    "level": 40,
+    "better": "sec⁻¹ x Domain"
+   },
+   {
+    "from_anchor": "y = sec⁻¹ x",
+    "fact": "sec⁻¹ x = cos⁻¹(1/x)",
+    "quote": "sec⁻¹ x is simply cos⁻¹(1/x).",
+    "source_card_id": "wc-math12-itf-v3-095",
+    "level": 35,
+    "better": "cos⁻¹(1/x) = sec⁻¹ x"
+   },
+   {
+    "from_anchor": "tan⁻¹ x",
+    "fact": "Domain: R",
+    "quote": "inverse tangent function maps the set of all real numbers to the open interval",
+    "source_card_id": "wc-math12-itf-v3-098",
+    "level": 10,
+    "better": "tan⁻¹ x Domain"
+   }
+  ],
+  "qa": 7,
+  "accepted_sets": 28,
+  "spent": 0.7591,
+  "ai_calls": 13,
+  "cached_ai": 0
+ },
+ "sets": [
+  {
+   "set_id": "mf-wc-math12-itf-v3-077",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sin⁻¹(1−x) − 2sin⁻¹ x = π/2",
+    "level": 30,
+    "why": "A standard NCERT problem solved by isolating sin⁻¹(1-x) and taking the sine of both sides"
+   },
+   "level": 30,
+   "level_reason": "from the card's own fields",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-077.f1",
+     "text": "Only x = 0 is a valid solution",
+     "peek": "Only x = 0 is a valid solution",
+     "level": 45,
+     "level_reason": "a condition stated on the card",
+     "type": "condition",
+     "source_quote": "Only x = 0 is a valid solution",
+     "source_card_id": "wc-math12-itf-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the valid solution to the equation"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-077.f2",
+     "text": "Thus, x=0 is the only solution",
+     "peek": "Thus, x=0 is the only solution",
+     "level": 35,
+     "level_reason": "a short statement on the card",
+     "type": "consequence",
+     "source_quote": "Thus, x=0 is the only solution",
+     "source_card_id": "wc-math12-itf-v3-077",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the valid solution to the equation"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-077"
+   ],
+   "source_quotes": [
+    "Only x = 0 is a valid solution",
+    "Thus, x=0 is the only solution"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "A standard NCERT problem solved by isolating sin⁻¹(1-x) and taking the sine of both sides"
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-003",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "ITF Domain",
+    "level": 20,
+    "why": "The valid input range for inverse trigonometric functions."
+   },
+   "level": 20,
+   "level_reason": "Basic definitions required for evaluating ITF expressions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-003.f1",
+     "text": "sin⁻¹ domain: [−1, 1]",
+     "peek": "The input for inverse sine must be between -1 and 1 inclusive.",
+     "level": 15,
+     "level_reason": "Essential basic fact for sin⁻¹.",
+     "type": "condition",
+     "source_quote": "For sin⁻¹ x and cos⁻¹ x, the domain is [-1, 1]",
+     "source_card_id": "wc-math12-itf-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the domain of inverse sine"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-003.f2",
+     "text": "tan⁻¹ domain: R",
+     "peek": "Inverse tangent is defined for all real numbers.",
+     "level": 20,
+     "level_reason": "Domain for tan⁻¹ inputs.",
+     "type": "condition",
+     "source_quote": "For tan⁻¹ x and cot⁻¹ x, the domain is the set of all real numbers R.",
+     "source_card_id": "wc-math12-itf-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the domain of inverse tangent"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-003.f3",
+     "text": "sec⁻¹ domain: |x| ≥ 1",
+     "peek": "Inverse secant is undefined for inputs between -1 and 1.",
+     "level": 35,
+     "level_reason": "Slightly more complex domain for reciprocal ITFs.",
+     "type": "condition",
+     "source_quote": "For cosec⁻¹ x and sec⁻¹ x, the domain is R - (-1, 1)",
+     "source_card_id": "wc-math12-itf-v3-003",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the domain of inverse secant"
+     }
+    }
+   ],
+   "lookalike_key": "itf_ranges",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-003"
+   ],
+   "source_quotes": [
+    "For sin⁻¹ x and cos⁻¹ x, the domain is [-1, 1]",
+    "For tan⁻¹ x and cot⁻¹ x, the domain is the set of all real numbers R.",
+    "For cosec⁻¹ x and sec⁻¹ x, the domain is R - (-1, 1)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The valid input range for inverse trigonometric functions."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-004",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Principal Value Range",
+    "level": 30,
+    "why": "The standardized output interval for inverse trig functions."
+   },
+   "level": 30,
+   "level_reason": "Core memorization required for all ITF problems.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-004.f1",
+     "text": "sin⁻¹: [−π/2, π/2]",
+     "peek": "The principal range for inverse sine is the closed interval from -π/2 to π/2.",
+     "level": 15,
+     "level_reason": "Most fundamental PVB to memorize.",
+     "type": "value",
+     "source_quote": "For sin⁻¹, the principal range is [-π/2, π/2].",
+     "source_card_id": "wc-math12-itf-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the principal range of inverse sine"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-004.f2",
+     "text": "cos⁻¹: [0, π]",
+     "peek": "The principal range for inverse cosine is the closed interval from 0 to π.",
+     "level": 15,
+     "level_reason": "Standard range for cos⁻¹.",
+     "type": "value",
+     "source_quote": "For cos⁻¹, it is [0, π].",
+     "source_card_id": "wc-math12-itf-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the principal range of inverse cosine"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-004.f3",
+     "text": "tan⁻¹: (−π/2, π/2)",
+     "peek": "The principal range for inverse tangent is the open interval excluding endpoints.",
+     "level": 25,
+     "level_reason": "Subtle difference (open interval) from sin⁻¹.",
+     "type": "value",
+     "source_quote": "For tan⁻¹, it is the open interval (-π/2, π/2)",
+     "source_card_id": "wc-math12-itf-v3-004",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the principal range of inverse tangent"
+     }
+    }
+   ],
+   "lookalike_key": "itf_ranges",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-004"
+   ],
+   "source_quotes": [
+    "For sin⁻¹, the principal range is [-π/2, π/2].",
+    "For cos⁻¹, it is [0, π].",
+    "For tan⁻¹, it is the open interval (-π/2, π/2)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The standardized output interval for inverse trig functions."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-009",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Principal Value of sin⁻¹ x",
+    "level": 30,
+    "why": "Determining the standard angle output for a given sine value."
+   },
+   "level": 30,
+   "level_reason": "Practical application of the range restriction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-009.f1",
+     "text": "x > 0 ⇒ y ∈ [0, π/2]",
+     "peek": "For positive inputs, the principal value is in the first quadrant.",
+     "level": 20,
+     "level_reason": "Basic quadrant rule for ITF.",
+     "type": "consequence",
+     "source_quote": "For positive x, the value is in [0, π/2]",
+     "source_card_id": "wc-math12-itf-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches output range for positive inputs"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-009.f2",
+     "text": "x < 0 ⇒ y ∈ [−π/2, 0]",
+     "peek": "For negative inputs, the principal value is in the fourth quadrant as a negative angle.",
+     "level": 35,
+     "level_reason": "Distinguishes sin⁻¹ from cos⁻¹ (which uses Q2).",
+     "type": "consequence",
+     "source_quote": "for negative x, it is in [-π/2, 0].",
+     "source_card_id": "wc-math12-itf-v3-009",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches output range for negative inputs"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-009"
+   ],
+   "source_quotes": [
+    "For positive x, the value is in [0, π/2]",
+    "for negative x, it is in [-π/2, 0]."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determining the standard angle output for a given sine value."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-010",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "Secondary Branches",
+    "level": 65,
+    "why": "Alternative bijective intervals for the sine function."
+   },
+   "level": 65,
+   "level_reason": "Advanced conceptual depth beyond the principal branch.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-010.f1",
+     "text": "Range: [π/2, 3π/2]",
+     "peek": "One example of a non-principal branch range.",
+     "level": 60,
+     "level_reason": "Higher-level understanding of ITF branches.",
+     "type": "value",
+     "source_quote": "We could also restrict it to [π/2, 3π/2]",
+     "source_card_id": "wc-math12-itf-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches a valid secondary branch interval"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math12-itf-v3-004",
+      "correction": "Principal Value Range is [-π/2, π/2]; [π/2, 3π/2] is a secondary branch."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-010.f2",
+     "text": "Domain remains [−1, 1]",
+     "peek": "Regardless of the branch (range), the domain of sin⁻¹ x is always [-1, 1].",
+     "level": 50,
+     "level_reason": "Important invariant across all branches.",
+     "type": "condition",
+     "source_quote": "In all such branches, the domain remains [-1, 1]",
+     "source_card_id": "wc-math12-itf-v3-010",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches that the domain remains unchanged"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-010"
+   ],
+   "source_quotes": [
+    "We could also restrict it to [π/2, 3π/2]",
+    "In all such branches, the domain remains [-1, 1]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Alternative bijective intervals for the sine function."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-013",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Domain Boundaries",
+    "level": 25,
+    "why": "Extreme values of the inverse sine function."
+   },
+   "level": 25,
+   "level_reason": "Essential for evaluating limits and definite integrals.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-013.f1",
+     "text": "sin⁻¹(1) = π/2",
+     "peek": "The maximum value of the principal branch occurs at x = 1.",
+     "level": 15,
+     "level_reason": "Boundary value memorization.",
+     "type": "value",
+     "source_quote": "Since sin(π/2) = 1 and π/2 is the upper bound of the principal range, sin⁻¹(1) = π/2.",
+     "source_card_id": "wc-math12-itf-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the upper boundary value"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-013.f2",
+     "text": "sin⁻¹(−1) = −π/2",
+     "peek": "The minimum value of the principal branch occurs at x = -1.",
+     "level": 15,
+     "level_reason": "Boundary value memorization.",
+     "type": "value",
+     "source_quote": "since sin(-π/2) = -1 and -π/2 is the lower bound, sin⁻¹(-1) = -π/2.",
+     "source_card_id": "wc-math12-itf-v3-013",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the lower boundary value"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-013"
+   ],
+   "source_quotes": [
+    "Since sin(π/2) = 1 and π/2 is the upper bound of the principal range, sin⁻¹(1) = π/2.",
+    "since sin(-π/2) = -1 and -π/2 is the lower bound, sin⁻¹(-1) = -π/2."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Extreme values of the inverse sine function."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-017",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "cos⁻¹ x branches",
+    "level": 45,
+    "why": "Identifies non-standard intervals where cosine is bijective."
+   },
+   "level": 45,
+   "level_reason": "Advanced understanding of inverse trig multiplicity",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-017.f1",
+     "text": "Interval: [nπ, (n+1)π]",
+     "peek": "Cosine is bijective on any interval of the form [nπ, (n+1)π]",
+     "level": 45,
+     "level_reason": "Generalization beyond the principal branch",
+     "type": "condition",
+     "source_quote": "The cosine function is actually bijective on any interval of the form [nπ, (n+1)π]",
+     "source_card_id": "wc-math12-itf-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the general form of secondary branches"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-017.f2",
+     "text": "Branch example: [π, 2π]",
+     "peek": "Other intervals, such as [π, 2π], represent secondary branches",
+     "level": 50,
+     "level_reason": "Specific examples of secondary branches",
+     "type": "example",
+     "source_quote": "These other intervals, such as [π, 2π], [2π, 3π], or [-π, 0], represent secondary branches",
+     "source_card_id": "wc-math12-itf-v3-017",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches by giving a concrete valid secondary branch"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-017"
+   ],
+   "source_quotes": [
+    "The cosine function is actually bijective on any interval of the form [nπ, (n+1)π]",
+    "These other intervals, such as [π, 2π], [2π, 3π], or [-π, 0], represent secondary branches"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Identifies non-standard intervals where cosine is bijective."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-019",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "cos⁻¹ boundary values",
+    "level": 15,
+    "why": "Determines the endpoints of the principal branch."
+   },
+   "level": 15,
+   "level_reason": "Fundamental specific values",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-019.f1",
+     "text": "cos⁻¹(1) = 0",
+     "peek": "Since cos(0) = 1, the inverse function cos⁻¹(1) returns 0",
+     "level": 15,
+     "level_reason": "Basic boundary value",
+     "type": "value",
+     "source_quote": "Since cos(0) = 1, the inverse function cos⁻¹(1) returns 0",
+     "source_card_id": "wc-math12-itf-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the boundary mapping"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-019.f2",
+     "text": "cos⁻¹(−1) = π",
+     "peek": "Since cos(π) = -1, the inverse function cos⁻¹(-1) returns π",
+     "level": 15,
+     "level_reason": "Basic boundary value",
+     "type": "value",
+     "source_quote": "Since cos(π) = -1, the inverse function cos⁻¹(-1) returns π",
+     "source_card_id": "wc-math12-itf-v3-019",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the boundary mapping"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-019"
+   ],
+   "source_quotes": [
+    "Since cos(0) = 1, the inverse function cos⁻¹(1) returns 0",
+    "Since cos(π) = -1, the inverse function cos⁻¹(-1) returns π"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Determines the endpoints of the principal branch."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-027",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "value",
+   "anchor": {
+    "text": "Range of sec⁻¹ x",
+    "level": 35,
+    "why": "Standardizes the principal outputs for the inverse secant function."
+   },
+   "level": 35,
+   "level_reason": "Standard PVB definition for secant inverse",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-027.f1",
+     "text": "x ≥ 1 ⇒ y ∈ [0, π/2)",
+     "peek": "Values in [0, π/2) correspond to positive inputs (x ≥ 1)",
+     "level": 45,
+     "level_reason": "Quadrant mapping for positive inputs",
+     "type": "consequence",
+     "source_quote": "The values in [0, π/2) correspond to positive inputs (x ≥ 1)",
+     "source_card_id": "wc-math12-itf-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Maps positive inputs to their range values"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-027.f2",
+     "text": "x ≤ −1 ⇒ y ∈ (π/2, π]",
+     "peek": "Values in (π/2, π] correspond to negative inputs (x ≤ -1)",
+     "level": 45,
+     "level_reason": "Quadrant mapping for negative inputs",
+     "type": "consequence",
+     "source_quote": "values in (π/2, π] correspond to negative inputs (x ≤ -1)",
+     "source_card_id": "wc-math12-itf-v3-027",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Maps negative inputs to their range values"
+     }
+    }
+   ],
+   "lookalike_key": "itf-ranges",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-027"
+   ],
+   "source_quotes": [
+    "The values in [0, π/2) correspond to positive inputs (x ≥ 1)",
+    "values in (π/2, π] correspond to negative inputs (x ≤ -1)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standardizes the principal outputs for the inverse secant function."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-028",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "sec⁻¹ x Domain",
+    "level": 20,
+    "why": "Prevents calculation errors by identifying where the function is undefined."
+   },
+   "level": 20,
+   "level_reason": "Standard Class 12 introductory domain concept for ITF.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-028.f1",
+     "text": "Forbidden: x ∈ (−1, 1)",
+     "peek": "The region (-1, 1) is the 'forbidden zone' for the domain of sec⁻¹ x.",
+     "level": 40,
+     "level_reason": "Specific constraint identifying invalid inputs.",
+     "type": "condition",
+     "source_quote": "The region (-1, 1) is the 'forbidden zone' for the domain of sec⁻¹ x",
+     "source_card_id": "wc-math12-itf-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the excluded region"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-028.f2",
+     "text": "|x| < 1 gives no real solution",
+     "peek": "If the domain condition is violated, the equation involving sec⁻¹ x has no real solutions.",
+     "level": 55,
+     "level_reason": "Application of domain constraints in equation solving.",
+     "type": "consequence",
+     "source_quote": "If the condition is violated, the equation has no real solutions.",
+     "source_card_id": "wc-math12-itf-v3-028",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains consequences of invalid inputs"
+     }
+    }
+   ],
+   "lookalike_key": "itf-domain-limits",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-028"
+   ],
+   "source_quotes": [
+    "The region (-1, 1) is the 'forbidden zone' for the domain of sec⁻¹ x",
+    "If the condition is violated, the equation has no real solutions."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Prevents calculation errors by identifying where the function is undefined."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-030",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "y = tan⁻¹ x Asymptotes",
+    "level": 40,
+    "why": "Defines the boundary behavior of the tan⁻¹ x function in limits."
+   },
+   "level": 40,
+   "level_reason": "Calculus-oriented behavior of inverse functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-030.f1",
+     "text": "lim (x → ∞) tan⁻¹ x = π/2",
+     "peek": "As x increases toward positive infinity, the output angle y approaches π/2 from below.",
+     "level": 45,
+     "level_reason": "Standard limit result for inverse tangent at infinity.",
+     "type": "value",
+     "source_quote": "As the input x to the tan⁻¹ x function increases toward positive infinity, the output angle y approaches π/2",
+     "source_card_id": "wc-math12-itf-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the right horizontal asymptote"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-030.f2",
+     "text": "lim (x → −∞) tan⁻¹ x = −π/2",
+     "peek": "As x decreases toward negative infinity, the output angle y approaches -π/2 from above.",
+     "level": 45,
+     "level_reason": "Standard limit result for inverse tangent at negative infinity.",
+     "type": "value",
+     "source_quote": "as x decreases toward negative infinity, the output angle y approaches -π/2",
+     "source_card_id": "wc-math12-itf-v3-030",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the left horizontal asymptote"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-030"
+   ],
+   "source_quotes": [
+    "As the input x to the tan⁻¹ x function increases toward positive infinity, the output angle y approaches π/2",
+    "as x decreases toward negative infinity, the output angle y approaches -π/2"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Defines the boundary behavior of the tan⁻¹ x function in limits."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-031",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "cot x Restriction",
+    "level": 35,
+    "why": "Ensures the cotangent function is invertible by making it bijective."
+   },
+   "level": 35,
+   "level_reason": "Theoretical foundation for inverse trigonometric functions.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-031.f1",
+     "text": "Domain: (0, π)",
+     "peek": "Restricting the cotangent domain to (0, π) creates a one-to-one and onto function.",
+     "level": 30,
+     "level_reason": "Definition of the principal domain for invertibility.",
+     "type": "condition",
+     "source_quote": "By restricting x to the interval (0, π), the cot function becomes strictly decreasing.",
+     "source_card_id": "wc-math12-itf-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the necessary restricted domain"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-031.f2",
+     "text": "Function is strictly decreasing",
+     "peek": "In the interval (0, π), the cotangent function is strictly decreasing and covers R once.",
+     "level": 40,
+     "level_reason": "Property of the function in its principal branch.",
+     "type": "consequence",
+     "source_quote": "In this interval, it covers every real number in its range R exactly once.",
+     "source_card_id": "wc-math12-itf-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the behavior within the restriction"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-031.f3",
+     "text": "Excluded: x = 0, x = π",
+     "peek": "Boundary values 0 and π are excluded because cot x is undefined there.",
+     "level": 45,
+     "level_reason": "Critical domain constraint due to vertical asymptotes.",
+     "type": "condition",
+     "source_quote": "cot x = cos x / sin x is undefined there because sin x = 0.",
+     "source_card_id": "wc-math12-itf-v3-031",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the exclusion points correctly"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-031"
+   ],
+   "source_quotes": [
+    "By restricting x to the interval (0, π), the cot function becomes strictly decreasing.",
+    "In this interval, it covers every real number in its range R exactly once.",
+    "cot x = cos x / sin x is undefined there because sin x = 0."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Ensures the cotangent function is invertible by making it bijective."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-034",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "0 < cot⁻¹ x < π",
+    "level": 40,
+    "why": "Guarantees that principal values of cot⁻¹ are always positive."
+   },
+   "level": 40,
+   "level_reason": "Analysis of the function's range properties.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-034.f1",
+     "text": "Values are always positive",
+     "peek": "Within its principal value branch (0, π), the value of cot⁻¹ x is always positive.",
+     "level": 35,
+     "level_reason": "Important property for inequalities and simplifying expressions.",
+     "type": "consequence",
+     "source_quote": "the resulting principal value for any real input x is always positive.",
+     "source_card_id": "wc-math12-itf-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes the positivity property"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-034.f2",
+     "text": "x < 0 ⇒ cot⁻¹ x ∈ (π/2, π)",
+     "peek": "For negative inputs, the principal value of cot⁻¹ x lies in the second quadrant (π/2, π).",
+     "level": 50,
+     "level_reason": "Specific behavior for negative arguments.",
+     "type": "value",
+     "source_quote": "For negative x, it lies in (π/2, π).",
+     "source_card_id": "wc-math12-itf-v3-034",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes range for negative inputs"
+     }
+    }
+   ],
+   "lookalike_key": "itf-ranges",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-034"
+   ],
+   "source_quotes": [
+    "the resulting principal value for any real input x is always positive.",
+    "For negative x, it lies in (π/2, π)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Guarantees that principal values of cot⁻¹ are always positive."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-040",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "ITF Odd Functions",
+    "level": 30,
+    "why": "Simplifies expressions with negative inputs using symmetry about the origin."
+   },
+   "level": 30,
+   "level_reason": "Fundamental simplification rules for ITF.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-040.f1",
+     "text": "tan⁻¹(−x) = −tan⁻¹ x",
+     "peek": "Inverse tangent is an odd function; replace x with -x to get the negative angle.",
+     "level": 25,
+     "level_reason": "Core symmetry identity.",
+     "type": "symbol",
+     "source_quote": "When you replace x with -x, the angle produced is simply the negative of the original angle.",
+     "source_card_id": "wc-math12-itf-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the odd function property for tan"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-040.f2",
+     "text": "cosec⁻¹ x is also odd",
+     "peek": "The odd property f(-x) = -f(x) is shared by cosec⁻¹ x, sin⁻¹ x, and tan⁻¹ x.",
+     "level": 40,
+     "level_reason": "Extending symmetry properties to reciprocal ITF.",
+     "type": "consequence",
+     "source_quote": "Note that cosec⁻¹ x also shares this odd property.",
+     "source_card_id": "wc-math12-itf-v3-040",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Includes cosec inverse as an odd function"
+     }
+    }
+   ],
+   "lookalike_key": "itf-symmetry",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-040"
+   ],
+   "source_quotes": [
+    "When you replace x with -x, the angle produced is simply the negative of the original angle.",
+    "Note that cosec⁻¹ x also shares this odd property."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies expressions with negative inputs using symmetry about the origin."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-042",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "sin⁻¹ x = cos⁻¹ x",
+    "level": 30,
+    "why": "The curves for inverse sine and inverse cosine cross at exactly one point where their values are equal."
+   },
+   "level": 30,
+   "level_reason": "Combines a standard identity with function properties to find a specific coordinate",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-042.f1",
+     "text": "Inter­section: x = 1/√2",
+     "peek": "The curves for y = sin⁻¹ x and y = cos⁻¹ x cross at exactly x = 1/√2",
+     "level": 25,
+     "level_reason": "Basic intersection point derived from a standard identity",
+     "type": "value",
+     "source_quote": "We seek a value x such that sin⁻¹ x = cos⁻¹ x. Using the identity sin⁻¹ x + cos⁻¹ x = π/2, we substitute to get sin⁻¹ x + sin⁻¹ x = π/2, which implies 2 sin⁻¹ x = π/2, or sin⁻¹ x = π/4.",
+     "source_card_id": "wc-math12-itf-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the intersection x-coordinate"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-042.f2",
+     "text": "y-coor­dinate is π/4",
+     "peek": "At the intersection point, both functions yield the angle π/4",
+     "level": 20,
+     "level_reason": "Output value corresponding to the standard 45-degree angle",
+     "type": "value",
+     "source_quote": "At this coordinate, both functions yield the angle π/4.",
+     "source_card_id": "wc-math12-itf-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Gives the intersection y-coordinate"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-042.f3",
+     "text": "Point is unique",
+     "peek": "The curves intersect at only one unique point on [-1, 1]",
+     "level": 40,
+     "level_reason": "Uses monotonicity to prove uniqueness of the solution",
+     "type": "consequence",
+     "source_quote": "Since sin⁻¹ x is strictly increasing and cos⁻¹ x is strictly decreasing on [-1, 1], they can intersect at only one unique point.",
+     "source_card_id": "wc-math12-itf-v3-042",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Confirms it's a single solution"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-042"
+   ],
+   "source_quotes": [
+    "We seek a value x such that sin⁻¹ x = cos⁻¹ x. Using the identity sin⁻¹ x + cos⁻¹ x = π/2, we substitute to get sin⁻¹ x + sin⁻¹ x = π/2, which implies 2 sin⁻¹ x = π/2, or sin⁻¹ x = π/4.",
+    "At this coordinate, both functions yield the angle π/4.",
+    "Since sin⁻¹ x is strictly increasing and cos⁻¹ x is strictly decreasing on [-1, 1], they can intersect at only one unique point."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "The curves for inverse sine and inverse cosine cross at exactly one point where their values are equal."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-045",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sin⁻¹ x + cos⁻¹ x = π/2",
+    "level": 20,
+    "why": "For any valid input x in [-1, 1], the sum of the inverse sine and inverse cosine is always exactly π/2."
+   },
+   "level": 20,
+   "level_reason": "Basic but essential identity for Class 12 ITF",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-045.f1",
+     "text": "Domain: x ∈ [−1, 1]",
+     "peek": "The identity holds for the entire domain [-1, 1]",
+     "level": 15,
+     "level_reason": "Specifies the valid input range for the identity",
+     "type": "condition",
+     "source_quote": "This holds for the entire domain [-1, 1].",
+     "source_card_id": "wc-math12-itf-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "States the required domain condition for the identity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-045.f2",
+     "text": "From sin(π/2 − θ) = cos θ",
+     "peek": "Identity stems from the complementary angle relationship in trigonometry",
+     "level": 30,
+     "level_reason": "Explains the trigonometric origin of the identity",
+     "type": "cause",
+     "source_quote": "This identity stems from the complementary angle relationship in trigonometry: sin(π/2 - θ) = cos θ.",
+     "source_card_id": "wc-math12-itf-v3-045",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the trigonometric origin of the formula"
+     }
+    }
+   ],
+   "lookalike_key": "itf_sum_identities",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-045"
+   ],
+   "source_quotes": [
+    "This holds for the entire domain [-1, 1].",
+    "This identity stems from the complementary angle relationship in trigonometry: sin(π/2 - θ) = cos θ."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "For any valid input x in [-1, 1], the sum of the inverse sine and inverse cosine is always exactly π/2."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-046",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "sin⁻¹(−x) = −sin⁻¹ x",
+    "level": 25,
+    "why": "Inverse sine and inverse cosecant functions always return a value with the same sign as their input."
+   },
+   "level": 25,
+   "level_reason": "Basic property of odd inverse functions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-046.f1",
+     "text": "Is an odd function",
+     "peek": "The sine function is odd, and its inverse is also an odd function",
+     "level": 25,
+     "level_reason": "Identifies the mathematical symmetry of the function",
+     "type": "consequence",
+     "source_quote": "Because sin(-θ) = -sin θ, the sine function is odd, and its inverse is also an odd function in this symmetric interval.",
+     "source_card_id": "wc-math12-itf-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Classifies the function's symmetry"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-046.f2",
+     "text": "Negative x gives Q IV",
+     "peek": "If the input x is negative, the output angle y is in the fourth quadrant",
+     "level": 35,
+     "level_reason": "Explains the quadrant location for negative inputs",
+     "type": "consequence",
+     "source_quote": "If the input x is negative, the output angle y is in the fourth quadrant (negative).",
+     "source_card_id": "wc-math12-itf-v3-046",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains quadrant behavior for negative inputs"
+     }
+    }
+   ],
+   "lookalike_key": "itf_negative_arg",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-046"
+   ],
+   "source_quotes": [
+    "Because sin(-θ) = -sin θ, the sine function is odd, and its inverse is also an odd function in this symmetric interval.",
+    "If the input x is negative, the output angle y is in the fourth quadrant (negative)."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Inverse sine and inverse cosecant functions always return a value with the same sign as their input."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-047",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "concept",
+   "anchor": {
+    "text": "cos⁻¹ x ≥ 0",
+    "level": 30,
+    "why": "In their principal value branches, cos⁻¹ x and sec⁻¹ x never yield negative values."
+   },
+   "level": 30,
+   "level_reason": "Distinguishes cosine-based range from sine-based range",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-047.f1",
+     "text": "Negative x gives Q II",
+     "peek": "For negative x, the result is in Quadrant II",
+     "level": 40,
+     "level_reason": "Clarifies behavior for negative inputs vs sine-based functions",
+     "type": "consequence",
+     "source_quote": "Regardless of whether the input x is positive (Quadrant I) or negative (Quadrant II), the resulting inverse value is always ≥ 0.",
+     "source_card_id": "wc-math12-itf-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Describes quadrant placement preserving non-negativity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-047.f2",
+     "text": "Result is supplement",
+     "peek": "For negative x, the result is the supplement of the inverse of the positive value",
+     "level": 50,
+     "level_reason": "Describes the 'pi minus' rule conceptually",
+     "type": "consequence",
+     "source_quote": "For negative x, the result is the supplement of the inverse of the positive value.",
+     "source_card_id": "wc-math12-itf-v3-047",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains how the negative value is derived"
+     }
+    }
+   ],
+   "lookalike_key": "itf_negative_arg",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-047"
+   ],
+   "source_quotes": [
+    "Regardless of whether the input x is positive (Quadrant I) or negative (Quadrant II), the resulting inverse value is always ≥ 0.",
+    "For negative x, the result is the supplement of the inverse of the positive value."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "In their principal value branches, cos⁻¹ x and sec⁻¹ x never yield negative values."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-052",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "tan⁻¹(1/x) = cot⁻¹ x",
+    "level": 65,
+    "why": "Inverse tangent of 1/x equals inverse cotangent of x, but strictly for positive x values."
+   },
+   "level": 65,
+   "level_reason": "High-priority JEE trap due to the domain split at x=0",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-052.f1",
+     "text": "Valid only for x > 0",
+     "peek": "The property tan⁻¹(1/x) = cot⁻¹ x holds only when x > 0",
+     "level": 60,
+     "level_reason": "Crucial restriction often tested in JEE to catch students",
+     "type": "condition",
+     "source_quote": "The property tan⁻¹(1/x) = cot⁻¹ x holds only when x > 0.",
+     "source_card_id": "wc-math12-itf-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Crucial condition specific to tan/cot inverse identity"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-052.f2",
+     "text": "x < 0: π offset exists",
+     "peek": "For negative x, there is a π offset due to different principal branches",
+     "level": 75,
+     "level_reason": "Advanced detail regarding the behavior for negative inputs",
+     "type": "consequence",
+     "source_quote": "If x < 0, 1/x is also negative, causing tan⁻¹(1/x) to fall in the fourth quadrant while cot⁻¹ x falls in the second quadrant.",
+     "source_card_id": "wc-math12-itf-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the identity breaks for negative values"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-052.f3",
+     "text": "Outputs in Q I for x > 0",
+     "peek": "When x is positive, the outputs of both functions lie in the first quadrant",
+     "level": 40,
+     "level_reason": "Explains why the identity works for positive x",
+     "type": "consequence",
+     "source_quote": "When x is positive, the outputs of both functions lie in the first quadrant (0, π/2), ensuring equality.",
+     "source_card_id": "wc-math12-itf-v3-052",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains why the identity works for positive values"
+     }
+    }
+   ],
+   "lookalike_key": "itf_reciprocal",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-052"
+   ],
+   "source_quotes": [
+    "The property tan⁻¹(1/x) = cot⁻¹ x holds only when x > 0.",
+    "If x < 0, 1/x is also negative, causing tan⁻¹(1/x) to fall in the fourth quadrant while cot⁻¹ x falls in the second quadrant.",
+    "When x is positive, the outputs of both functions lie in the first quadrant (0, π/2), ensuring equality."
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Inverse tangent of 1/x equals inverse cotangent of x, but strictly for positive x values."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-061",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "2 tan⁻¹ x = sin⁻¹(...)",
+    "level": 45,
+    "why": "Converts a double inverse tangent into an inverse sine form."
+   },
+   "level": 45,
+   "level_reason": "Intermediate conversion formula with a specific domain constraint.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-061.f1",
+     "text": "Condition: |x| ≤ 1",
+     "peek": "The conversion is valid for x in the interval [−1, 1].",
+     "level": 50,
+     "level_reason": "Domain restriction for principal branch alignment.",
+     "type": "condition",
+     "source_quote": "Converts 2 tan⁻¹ x into an inverse sine function: sin⁻¹(2x / (1 + x²)), valid when |x| ≤ 1",
+     "source_card_id": "wc-math12-itf-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the valid domain condition"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math12-itf-v3-063",
+      "correction": "sin⁻¹ conversion allows |x| ≤ 1; tan⁻¹ conversion requires |x| < 1."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-061.f2",
+     "text": "Requires: 2θ ∈ [−π/2, π/2]",
+     "peek": "For the result to lie in the principal branch, the angle 2θ must be in [−π/2, π/2].",
+     "level": 65,
+     "level_reason": "Explains the trigonometric origin of the domain restriction.",
+     "type": "condition",
+     "source_quote": "result to lie in the principal branch [-π/2, π/2], the angle 2θ must be in that range",
+     "source_card_id": "wc-math12-itf-v3-061",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the derivation requirement"
+     }
+    }
+   ],
+   "lookalike_key": "2taninv_conversion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-061"
+   ],
+   "source_quotes": [
+    "Converts 2 tan⁻¹ x into an inverse sine function: sin⁻¹(2x / (1 + x²)), valid when |x| ≤ 1",
+    "result to lie in the principal branch [-π/2, π/2], the angle 2θ must be in that range"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Converts a double inverse tangent into an inverse sine form."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-063",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "2 tan⁻¹ x = tan⁻¹(...)",
+    "level": 45,
+    "why": "Simplifies 2 tan⁻¹ x into a single inverse tangent function."
+   },
+   "level": 45,
+   "level_reason": "Standard double angle ITF identity with domain constraints.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-063.f1",
+     "text": "Condition: |x| < 1",
+     "peek": "The standard NCERT domain for this formula is x between −1 and 1.",
+     "level": 50,
+     "level_reason": "Specific domain where the doubled angle stays in the principal range.",
+     "type": "condition",
+     "source_quote": "The standard NCERT domain for this result is x between -1 and 1",
+     "source_card_id": "wc-math12-itf-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the valid domain condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-063.f2",
+     "text": "Undefined for x = 1",
+     "peek": "At x = 1, the denominator (1 − x²) becomes zero, making the expression undefined.",
+     "level": 40,
+     "level_reason": "Identifies the vertical asymptote/boundary case.",
+     "type": "condition",
+     "source_quote": "if x = 1, the expression is undefined (tan⁻¹ 1 = π/4, 2 tan⁻¹ 1 = π/2)",
+     "source_card_id": "wc-math12-itf-v3-063",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights the critical failure point x=1"
+     }
+    }
+   ],
+   "lookalike_key": "2taninv_conversion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-063"
+   ],
+   "source_quotes": [
+    "The standard NCERT domain for this result is x between -1 and 1",
+    "if x = 1, the expression is undefined (tan⁻¹ 1 = π/4, 2 tan⁻¹ 1 = π/2)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies 2 tan⁻¹ x into a single inverse tangent function."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-064",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "√(a² − x²) substitution",
+    "level": 30,
+    "why": "Standard substitution to remove radicals of the form √(a² − x²)."
+   },
+   "level": 30,
+   "level_reason": "Essential problem-solving strategy for ITF and Calculus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-064.f1",
+     "text": "x = a sin θ or x = a cos θ",
+     "peek": "Use x = a sin θ or x = a cos θ to simplify expressions with √(a² − x²).",
+     "level": 25,
+     "level_reason": "Primary substitution rule.",
+     "type": "symbol",
+     "source_quote": "substitute x = a sin θ or x = a cos θ to utilize the identity 1 - sin² θ = cos² θ",
+     "source_card_id": "wc-math12-itf-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the specific substitution to use"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-064.f2",
+     "text": "Identity: 1 − sin² θ = cos² θ",
+     "peek": "The substitution works by transforming the subtraction into a single squared term.",
+     "level": 20,
+     "level_reason": "Underlying trigonometric identity.",
+     "type": "other",
+     "source_quote": "utilize the identity 1 - sin² θ = cos² θ",
+     "source_card_id": "wc-math12-itf-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the identity that makes the substitution work"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-064.f3",
+     "text": "Domain: x ∈ [−a, a]",
+     "peek": "This method is used where the domain of x is limited to the interval [−a, a].",
+     "level": 40,
+     "level_reason": "Domain requirement for real square roots.",
+     "type": "condition",
+     "source_quote": "standard approach for simplifying inverse trigonometric functions where the domain of x is limited to [-a, a]",
+     "source_card_id": "wc-math12-itf-v3-064",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the valid domain for the expression"
+     },
+     "trap": {
+      "anchor_set_id": "mf-wc-math12-itf-v3-065",
+      "correction": "√(a² - x²) exists for |x| ≤ a; √(x² - a²) exists for |x| ≥ a."
+     }
+    }
+   ],
+   "lookalike_key": "itf_substitutions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-064"
+   ],
+   "source_quotes": [
+    "substitute x = a sin θ or x = a cos θ to utilize the identity 1 - sin² θ = cos² θ",
+    "utilize the identity 1 - sin² θ = cos² θ",
+    "standard approach for simplifying inverse trigonometric functions where the domain of x is limited to [-a, a]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard substitution to remove radicals of the form √(a² − x²)."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-065",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "√(x² − a²) substitution",
+    "level": 30,
+    "why": "Standard substitution for radicals where the variable square leads."
+   },
+   "level": 30,
+   "level_reason": "Essential problem-solving strategy for ITF and Calculus.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-065.f1",
+     "text": "x = a sec θ or x = a csc θ",
+     "peek": "Use x = a sec θ or x = a csc θ to simplify expressions with √(x² − a²).",
+     "level": 25,
+     "level_reason": "Primary substitution rule.",
+     "type": "symbol",
+     "source_quote": "substitute x = a sec θ or x = a csc θ to use the identity sec² θ - 1 = tan² θ",
+     "source_card_id": "wc-math12-itf-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the specific substitution to use"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-065.f2",
+     "text": "Condition: |x| ≥ a",
+     "peek": "This substitution is used when the absolute value of x is greater than or equal to a.",
+     "level": 40,
+     "level_reason": "Domain requirement for the radical to be real.",
+     "type": "condition",
+     "source_quote": "This is used when |x| ≥ a",
+     "source_card_id": "wc-math12-itf-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the valid condition for the expression"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-065.f3",
+     "text": "Identity: sec² θ − 1 = tan² θ",
+     "peek": "The substitution utilizes the identity that relates secant squared to tangent squared.",
+     "level": 20,
+     "level_reason": "Underlying trigonometric identity.",
+     "type": "other",
+     "source_quote": "use the identity sec² θ - 1 = tan² θ",
+     "source_card_id": "wc-math12-itf-v3-065",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Shows the identity that enables the substitution"
+     }
+    }
+   ],
+   "lookalike_key": "itf_substitutions",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-065"
+   ],
+   "source_quotes": [
+    "substitute x = a sec θ or x = a csc θ to use the identity sec² θ - 1 = tan² θ",
+    "This is used when |x| ≥ a",
+    "use the identity sec² θ - 1 = tan² θ"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Standard substitution for radicals where the variable square leads."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-069",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "tan⁻¹√((1−cos x)/(1+cos x))",
+    "level": 45,
+    "why": "Simplifies a nested radical trig expression into a simple linear half-angle."
+   },
+   "level": 45,
+   "level_reason": "Standard simplification problem using half-angle identities.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-069.f1",
+     "text": "Valid for x ∈ (0, π)",
+     "peek": "The simplification to x/2 is specifically valid for x in the interval (0, π).",
+     "level": 55,
+     "level_reason": "Important range restriction for the square root sign.",
+     "type": "condition",
+     "source_quote": "valid for x in (0, π)",
+     "source_card_id": "wc-math12-itf-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Provides the essential domain condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-069.f2",
+     "text": "Ratio is always tan²(x/2)",
+     "peek": "The ratio (1 − cos x)/(1 + cos x) is mathematically equivalent to tan²(x/2).",
+     "level": 30,
+     "level_reason": "Key trigonometric identity used in simplification.",
+     "type": "other",
+     "source_quote": "Their ratio is always tan²(x/2)",
+     "source_card_id": "wc-math12-itf-v3-069",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Highlights a useful property of the ratio"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-069"
+   ],
+   "source_quotes": [
+    "valid for x in (0, π)",
+    "Their ratio is always tan²(x/2)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Simplifies a nested radical trig expression into a simple linear half-angle."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-070",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "3 sin⁻¹ x",
+    "level": 60,
+    "why": "Triple angle identity for inverse sine, useful for cubic term linearization."
+   },
+   "level": 60,
+   "level_reason": "Advanced ITF identity with a narrow valid domain.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-070.f1",
+     "text": "Domain: x ∈ [−½, ½]",
+     "peek": "The identity holds specifically for x in the interval [−0.5, 0.5].",
+     "level": 65,
+     "level_reason": "Crucial domain limit for the principal branch of sine.",
+     "type": "condition",
+     "source_quote": "necessitates the domain x ∈ [-½, ½]",
+     "source_card_id": "wc-math12-itf-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the valid domain"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-070.f2",
+     "text": "Requires: 3θ ∈ [−π/2, π/2]",
+     "peek": "For the identity to work, the triple angle 3θ must lie within the principal branch.",
+     "level": 75,
+     "level_reason": "Explains why the domain is restricted to ±0.5.",
+     "type": "condition",
+     "source_quote": "angle 3θ must lie within the principal value branch [-π/2, π/2]",
+     "source_card_id": "wc-math12-itf-v3-070",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the derivation requirement"
+     }
+    }
+   ],
+   "lookalike_key": "triple_itf",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-070"
+   ],
+   "source_quotes": [
+    "necessitates the domain x ∈ [-½, ½]",
+    "angle 3θ must lie within the principal value branch [-π/2, π/2]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Triple angle identity for inverse sine, useful for cubic term linearization."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-071",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "3 cos⁻¹ x",
+    "level": 60,
+    "why": "Triple angle identity for inverse cosine, applied in cubic equation solving."
+   },
+   "level": 60,
+   "level_reason": "Advanced ITF identity with a specific domain restriction.",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-071.f1",
+     "text": "Domain: x ∈ [½, 1]",
+     "peek": "The identity is valid specifically for x in the interval [0.5, 1].",
+     "level": 65,
+     "level_reason": "Restricted domain for cos inverse principal branch [0, π].",
+     "type": "condition",
+     "source_quote": "the domain for x becomes [cos(π/3), cos(0)], which is [1/2, 1]",
+     "source_card_id": "wc-math12-itf-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Specifies the valid domain condition"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-071.f2",
+     "text": "Requires: 3θ ∈ [0, π]",
+     "peek": "The triple angle 3θ must remain within the range of the principal branch [0, π].",
+     "level": 75,
+     "level_reason": "Deep reasoning for the restricted domain [0.5, 1].",
+     "type": "condition",
+     "source_quote": "triple angle 3θ must remain within the range of the principal branch of cos⁻¹ x, which is [0, π]",
+     "source_card_id": "wc-math12-itf-v3-071",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Explains the derivation requirement"
+     }
+    }
+   ],
+   "lookalike_key": "triple_itf",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-071"
+   ],
+   "source_quotes": [
+    "the domain for x becomes [cos(π/3), cos(0)], which is [1/2, 1]",
+    "triple angle 3θ must remain within the range of the principal branch of cos⁻¹ x, which is [0, π]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Triple angle identity for inverse cosine, applied in cubic equation solving."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-072",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "process",
+   "anchor": {
+    "text": "Right Triangle ITF Conversion",
+    "level": 20,
+    "why": "Fastest way to switch between inverse trig functions to simplify compositions."
+   },
+   "level": 20,
+   "level_reason": "Fundamental skill for simplifying inverse trigonometric expressions",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-072.f1",
+     "text": "sin⁻¹(a/c): p = a, h = c",
+     "peek": "For sin⁻¹(a/c), the perpendicular is 'a' and the hypotenuse is 'c'",
+     "level": 15,
+     "level_reason": "Basic definitions of triangle sides in ITF",
+     "type": "other",
+     "source_quote": "For y = sin⁻¹(a/c), we imagine a right triangle where the perpendicular is 'a' and the hypotenuse is 'c'",
+     "source_card_id": "wc-math12-itf-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches how to set up the reference triangle"
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-072.f2",
+     "text": "Base b = √(c² − a²)",
+     "peek": "The base is found using Pythagoras as b = √(c² - a²)",
+     "level": 20,
+     "level_reason": "Applying Pythagoras to find missing sides",
+     "type": "other",
+     "source_quote": "The base is then found using Pythagoras as b = √(c² - a²)",
+     "source_card_id": "wc-math12-itf-v3-072",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the resulting adjacent side length"
+     }
+    }
+   ],
+   "lookalike_key": "itf-conversion",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-072"
+   ],
+   "source_quotes": [
+    "For y = sin⁻¹(a/c), we imagine a right triangle where the perpendicular is 'a' and the hypotenuse is 'c'",
+    "The base is then found using Pythagoras as b = √(c² - a²)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Fastest way to switch between inverse trig functions to simplify compositions."
+  },
+  {
+   "set_id": "mf-wc-math12-itf-v3-079",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "formula",
+   "anchor": {
+    "text": "tan⁻¹x + tan⁻¹y (xy > 1)",
+    "level": 65,
+    "why": "Correction to the addition formula when the sum exceeds the principal range."
+   },
+   "level": 65,
+   "level_reason": "Key JEE trap involving range shifts",
+   "fact_pool": [
+    {
+     "fact_id": "mf-wc-math12-itf-v3-079.f1",
+     "text": "x, y > 0: Add π",
+     "peek": "If both x and y are positive and xy > 1, the sum is π + tan⁻¹[(x+y)/(1-xy)]",
+     "level": 65,
+     "level_reason": "Advanced case for competitive exam depth",
+     "type": "consequence",
+     "source_quote": "specifically, if both x and y are positive and xy > 1, the sum is π + tan⁻¹[(x+y)/(1-xy)]",
+     "source_card_id": "wc-math12-itf-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the offset needed when inputs are positive."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-079.f2",
+     "text": "x, y < 0: Subtract π",
+     "peek": "If both are negative and xy > 1, the sum is -π + tan⁻¹[(x+y)/(1-xy)]",
+     "level": 65,
+     "level_reason": "Advanced case for competitive exam depth",
+     "type": "consequence",
+     "source_quote": "If both are negative and xy > 1, the sum is -π + tan⁻¹[(x+y)/(1-xy)]",
+     "source_card_id": "wc-math12-itf-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches the offset needed when inputs are negative."
+     }
+    },
+    {
+     "fact_id": "mf-wc-math12-itf-v3-079.f3",
+     "text": "Denom­inator (1 − xy) < 0",
+     "peek": "If xy > 1, the denominator (1 - xy) becomes negative",
+     "level": 50,
+     "level_reason": "Explaining the mechanical cause of the jump",
+     "type": "cause",
+     "source_quote": "If xy > 1, the denominator (1 - xy) becomes negative, which shifts the result outside the principal range",
+     "source_card_id": "wc-math12-itf-v3-079",
+     "verify": {
+      "ok": true,
+      "by": "factory-v2:gemini-3.1-pro-preview",
+      "q": {
+       "correct": true,
+       "entailed": true,
+       "this_anchor": true,
+       "teaches": true
+      },
+      "tier": "pro",
+      "escalated": [
+       "all_pro"
+      ],
+      "why": "Teaches why the offset is necessary."
+     }
+    }
+   ],
+   "lookalike_key": "itf-add",
+   "trap_key": null,
+   "source_card_ids": [
+    "wc-math12-itf-v3-079"
+   ],
+   "source_quotes": [
+    "specifically, if both x and y are positive and xy > 1, the sum is π + tan⁻¹[(x+y)/(1-xy)]",
+    "If both are negative and xy > 1, the sum is -π + tan⁻¹[(x+y)/(1-xy)]",
+    "If xy > 1, the denominator (1 - xy) becomes negative, which shifts the result outside the principal range"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mf",
+   "learned_line": "Correction to the addition formula when the sum exceeds the principal range."
+  }
+ ],
+ "qa": [
+  {
+   "set_id": "mq-065e72a5-ff4f-",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Domain of f(x) = sin⁻¹(√(x − 1)) is?",
+    "level": 25,
+    "why": "Need 0 ≤ √(x−1) ≤ 1, so 0 ≤ x−1 ≤ 1, giving 1 ≤ x ≤ 2."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-065e72a5-ff4f-.a",
+     "text": "[1, 2]",
+     "peek": "Domain of f(x) = sin⁻¹(√(x − 1)) is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "[1, 2]",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "065e72a5-ff4f-4de6-b5b0-775b94829f09"
+   ],
+   "source_quotes": [
+    "Domain of f(x) = sin⁻¹(√(x − 1)) is?",
+    "[1, 2]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "Need 0 ≤ √(x−1) ≤ 1, so 0 ≤ x−1 ≤ 1, giving 1 ≤ x ≤ 2."
+  },
+  {
+   "set_id": "mq-070c2bf2-f9d3-",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Range of sin⁻¹(x) is?",
+    "level": 25,
+    "why": "The principal value branch of sin⁻¹ has range [-π/2, π/2]."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-070c2bf2-f9d3-.a",
+     "text": "[−π/2, π/2]",
+     "peek": "Range of sin⁻¹(x) is?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "[-π/2, π/2]",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "070c2bf2-f9d3-428c-8e2d-143c56edb348"
+   ],
+   "source_quotes": [
+    "Range of sin⁻¹(x) is?",
+    "[-π/2, π/2]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "The principal value branch of sin⁻¹ has range [-π/2, π/2]."
+  },
+  {
+   "set_id": "mq-1097cfce-b962-",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Sin(sin⁻¹(x)) = x for x ∈ ?",
+    "level": 25,
+    "why": "sin(sin⁻¹x) = x holds exactly for x in the domain [-1, 1]."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-1097cfce-b962-.a",
+     "text": "[−1, 1]",
+     "peek": "sin(sin⁻¹(x)) = x for x ∈ ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "[-1, 1]",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "1097cfce-b962-4534-b7a5-e1e5bcfe49d2"
+   ],
+   "source_quotes": [
+    "Sin(sin⁻¹(x)) = x for x ∈ ?",
+    "[-1, 1]"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "sin(sin⁻¹x) = x holds exactly for x in the domain [-1, 1]."
+  },
+  {
+   "set_id": "mq-129becf4-24c8-",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of tan⁻¹(tan 3π/4) = ?",
+    "level": 25,
+    "why": "3π/4 ∉ (−π/2,π/2); tan(3π/4)=−1; tan⁻¹(−1)=−π/4."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-129becf4-24c8-.a",
+     "text": "−π/4",
+     "peek": "Value of tan⁻¹(tan 3π/4) = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "−π/4",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "129becf4-24c8-4be2-a7db-3c5b7fad8dbf"
+   ],
+   "source_quotes": [
+    "Value of tan⁻¹(tan 3π/4) = ?",
+    "−π/4"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "3π/4 ∉ (−π/2,π/2); tan(3π/4)=−1; tan⁻¹(−1)=−π/4."
+  },
+  {
+   "set_id": "mq-1dc18289-442d-",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Value of tan⁻¹(√3) = ?",
+    "level": 25,
+    "why": "tan(π/3)=√3 and π/3∈(−π/2,π/2), so tan⁻¹(√3)=π/3."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-1dc18289-442d-.a",
+     "text": "π/3",
+     "peek": "Value of tan⁻¹(√3) = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "π/3",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "1dc18289-442d-41f7-a750-3c372c625d9d"
+   ],
+   "source_quotes": [
+    "Value of tan⁻¹(√3) = ?",
+    "π/3"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "tan(π/3)=√3 and π/3∈(−π/2,π/2), so tan⁻¹(√3)=π/3."
+  },
+  {
+   "set_id": "mq-1e8ed66e-6dec-",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "2tan⁻¹(1/2) = ?",
+    "level": 25,
+    "why": "2x/(1−x²) = 1/(3/4) = 4/3, and |x|<1 so no correction is needed."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-1e8ed66e-6dec-.a",
+     "text": "tan⁻¹(4/3)",
+     "peek": "2tan⁻¹(1/2) = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "tan⁻¹(4/3)",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "1e8ed66e-6dec-4c7e-bbb6-c49c9e4cbbf0"
+   ],
+   "source_quotes": [
+    "2tan⁻¹(1/2) = ?",
+    "tan⁻¹(4/3)"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "2x/(1−x²) = 1/(3/4) = 4/3, and |x|<1 so no correction is needed."
+  },
+  {
+   "set_id": "mq-267b716c-9cdc-",
+   "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+   "subject": "Mathematics",
+   "exams": [
+    "JEE"
+   ],
+   "kind": "question",
+   "anchor": {
+    "text": "Tan⁻¹(tan 2π/3) = ?",
+    "level": 25,
+    "why": "2π/3∉(−π/2,π/2); tan(2π/3)=tan(−π/3), so result is −π/3."
+   },
+   "level": 25,
+   "level_reason": "served Rapid Fire question, recall basics",
+   "fact_pool": [
+    {
+     "fact_id": "mq-267b716c-9cdc-.a",
+     "text": "−π/3",
+     "peek": "tan⁻¹(tan 2π/3) = ?",
+     "level": 25,
+     "level_reason": "the question's correct option",
+     "type": "answer",
+     "source_quote": "−π/3",
+     "verify": {
+      "ok": true,
+      "by": "rapid-fire-served"
+     }
+    }
+   ],
+   "lookalike_key": null,
+   "trap_key": null,
+   "source_card_ids": [],
+   "source_question_ids": [
+    "267b716c-9cdc-4f3b-bdc5-7fc887565a74"
+   ],
+   "source_quotes": [
+    "Tan⁻¹(tan 2π/3) = ?",
+    "−π/3"
+   ],
+   "version": 1,
+   "status": "published",
+   "owner": "mq",
+   "learned_line": "2π/3∉(−π/2,π/2); tan(2π/3)=tan(−π/3), so result is −π/3."
+  }
+ ],
+ "skipped": [
+  {
+   "card": "wc-math12-itf-v3-066",
+   "title": "Derivation: sin⁻¹(2x√(1-x²)) = 2 sin⁻¹ x",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math12-itf-v3-067",
+   "title": "Derivation: sin⁻¹(2x√(1-x²)) = 2 cos⁻¹ x",
+   "reason": "long_derivation"
+  },
+  {
+   "card": "wc-math12-itf-v3-086",
+   "title": "Notation history: Herschel's inverse symbols",
+   "reason": "history_trivia"
+  }
+ ],
+ "eligible_ids": [
+  "wc-math12-itf-v3-001",
+  "wc-math12-itf-v3-002",
+  "wc-math12-itf-v3-003",
+  "wc-math12-itf-v3-004",
+  "wc-math12-itf-v3-005",
+  "wc-math12-itf-v3-007",
+  "wc-math12-itf-v3-008",
+  "wc-math12-itf-v3-009",
+  "wc-math12-itf-v3-010",
+  "wc-math12-itf-v3-011",
+  "wc-math12-itf-v3-012",
+  "wc-math12-itf-v3-013",
+  "wc-math12-itf-v3-014",
+  "wc-math12-itf-v3-015",
+  "wc-math12-itf-v3-016",
+  "wc-math12-itf-v3-017",
+  "wc-math12-itf-v3-018",
+  "wc-math12-itf-v3-019",
+  "wc-math12-itf-v3-020",
+  "wc-math12-itf-v3-021",
+  "wc-math12-itf-v3-022",
+  "wc-math12-itf-v3-025",
+  "wc-math12-itf-v3-026",
+  "wc-math12-itf-v3-027",
+  "wc-math12-itf-v3-028",
+  "wc-math12-itf-v3-029",
+  "wc-math12-itf-v3-030",
+  "wc-math12-itf-v3-031",
+  "wc-math12-itf-v3-032",
+  "wc-math12-itf-v3-033",
+  "wc-math12-itf-v3-034",
+  "wc-math12-itf-v3-035",
+  "wc-math12-itf-v3-036",
+  "wc-math12-itf-v3-037",
+  "wc-math12-itf-v3-039",
+  "wc-math12-itf-v3-040",
+  "wc-math12-itf-v3-041",
+  "wc-math12-itf-v3-042",
+  "wc-math12-itf-v3-044",
+  "wc-math12-itf-v3-045",
+  "wc-math12-itf-v3-046",
+  "wc-math12-itf-v3-047",
+  "wc-math12-itf-v3-050",
+  "wc-math12-itf-v3-051",
+  "wc-math12-itf-v3-052",
+  "wc-math12-itf-v3-053",
+  "wc-math12-itf-v3-054",
+  "wc-math12-itf-v3-055",
+  "wc-math12-itf-v3-056",
+  "wc-math12-itf-v3-057",
+  "wc-math12-itf-v3-058",
+  "wc-math12-itf-v3-059",
+  "wc-math12-itf-v3-060",
+  "wc-math12-itf-v3-061",
+  "wc-math12-itf-v3-062",
+  "wc-math12-itf-v3-063",
+  "wc-math12-itf-v3-064",
+  "wc-math12-itf-v3-065",
+  "wc-math12-itf-v3-068",
+  "wc-math12-itf-v3-069",
+  "wc-math12-itf-v3-070",
+  "wc-math12-itf-v3-071",
+  "wc-math12-itf-v3-072",
+  "wc-math12-itf-v3-073",
+  "wc-math12-itf-v3-074",
+  "wc-math12-itf-v3-075",
+  "wc-math12-itf-v3-076",
+  "wc-math12-itf-v3-077",
+  "wc-math12-itf-v3-078",
+  "wc-math12-itf-v3-079",
+  "wc-math12-itf-v3-080",
+  "wc-math12-itf-v3-081",
+  "wc-math12-itf-v3-082",
+  "wc-math12-itf-v3-083",
+  "wc-math12-itf-v3-084",
+  "wc-math12-itf-v3-085",
+  "wc-math12-itf-v3-087",
+  "wc-math12-itf-v3-088",
+  "wc-math12-itf-v3-089",
+  "wc-math12-itf-v3-090",
+  "wc-math12-itf-v3-091",
+  "wc-math12-itf-v3-092",
+  "wc-math12-itf-v3-093",
+  "wc-math12-itf-v3-094",
+  "wc-math12-itf-v3-095",
+  "wc-math12-itf-v3-096",
+  "wc-math12-itf-v3-097",
+  "wc-math12-itf-v3-098"
+ ],
+ "import": {
+  "batch_id": "b-787edba3a325",
+  "at": "2026-12-22T03:26:43.626463+00:00",
+  "owner": "mf",
+  "replace": false,
+  "reason": null,
+  "received": 28,
+  "imported": 28,
+  "rejected": [],
+  "countgate_alerts": [],
+  "chapters": [
+   {
+    "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+    "set_count": 28,
+    "content_ceiling": 75,
+    "content_hash": "sha256:4245b5115ea3d3e49185c002147705cea3b14a2e4a30643666cdda235ab8d0aa"
+   }
+  ],
+  "status": "ok",
+  "qa": {
+   "batch_id": "b-d62b1143cac6",
+   "at": "2026-12-22T03:26:43.648782+00:00",
+   "owner": "mq",
+   "replace": false,
+   "reason": null,
+   "received": 7,
+   "imported": 6,
+   "rejected": [
+    {
+     "set_id": "mq-1e8ed66e-6dec-",
+     "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+     "reasons": [
+      "lint: ['worked_calc']"
+     ]
+    }
+   ],
+   "countgate_alerts": [],
+   "chapters": [
+    {
+     "chapter_id": "jee-math-12-inverse-trigonometric-functions",
+     "set_count": 34,
+     "content_ceiling": 75,
+     "content_hash": "sha256:de5f8e5569e8a60827a5afe9909db560f570dff82ec16b7913b8fb6ab784b455"
+    }
+   ],
+   "status": "ok"
+  },
+  "retired_stale": 0
+ }
+}

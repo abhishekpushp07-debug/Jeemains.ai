@@ -246,8 +246,20 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
     - **Owner budget revision (21 Dec 2026):** per-subject caps replace the single $100 cap. Physics $25, Chemistry $40 (inorganic + organic), Maths $25, Biology $50 (Botany $25 + Zoology $25), English $25 and Logical Reasoning $25. Whatever a subject leaves unspent carries forward to the next one. Shared costs (pilots, the q0 recheck) count as already spent, $4.26 at that date.
     - **Owner look (21 Dec 2026):** a colourful board of glossy water-droplet glass, using circles and squares as in the owner's reference (phase94b/ref/owner_ref_colourful.webp). This supersedes the red/white tiles.
     - **Owner roadmap revision (21 Dec 2026): 32 phases.** JEE perfect moves to **phase 12** (more JEE polish); NEET perfect by phase 18; English phases 19–23; Logical Reasoning 24–27; final polish 28–32. Owner also asked for the **full Rapid Fire–style multiplayer for Match**. Friends are already one list across the app (rf_friends), so Rapid Fire friends show up in Match automatically and the reverse.
-      - W7 / 96 **Multiplayer 1**: live 1v1 (Quick Match + friend code, same deck/seed for both players, live opponent score, lives and tiles left, practice bot), rematch (Badla), spectate, server replay of each player's log
+      - **W6 / 95 status (22 Dec 2026): code DONE.** Independent retest iteration_121: 6/6 pass, 0 bugs (resume verified 6/6 runs; per-round log cap `log_too_long`; portal flags untouched). The JEE flag stays OFF until the Maths all-Pro content is reviewed and the owner does a real-phone check.
+      - W7 / 96 **Multiplayer 1** (started 22 Dec: 96a backend by the builder, then 96b duel UI by the Expo specialist; [requirement](phase96/requirement.md), [journeys](phase96/journeys.md)): live 1v1 (Quick Match + friend code, same deck/seed for both players, live opponent score, lives and tiles left, practice bot), rematch (Badla), spectate, server replay of each player's log
+      - **W7 / 96 status: DONE** (iteration_122 16/16, iteration_123 6/6, 0 bugs).
+      - **W8 / 97 status: DONE (22 Dec).** iteration_100 (forced summary) and iteration_124: 8/8 pass, 0 bugs; one timing-dependent browser check is a test-design issue whose rule is covered by backend tests.
+        - Economy (CTO): calibrated to an RF student model of 60 XP/min and 14 coins/min. Daily caps are 3,600 XP and 850 coins (a 1-hour session).
+        - [requirement](phase97/requirement.md), [journeys](phase97/journeys.md).
       - W8 / 97 **Rewards + Multiplayer 2**: XP and diamonds only for server-verified games, rooms (invite up to 4 friends), Gang War, Cups + Cup Night, Friends League + All India boards for Match
+      - **W9 / 98 status: DONE (22 Dec).** iteration_125: 14 pass, 0 bugs. Built: Revise (Leitner 1/3/7/16/35), Open card and star on every results row, the Learned card, the L1–10 nudge, and Report a tile with a 3-reporter pause.
+        - Question-sourced sets (138) show "Open chapter".
+        - [requirement](phase98/requirement.md), [journeys](phase98/journeys.md).
+      - **Release R1 (owner, 22 Dec): deploy with Match ON for JEE.**
+        - Production has its own Mongo. Match content and the full Wit Cards set (13,403; the bundle had 40) must ship through repo bundles.
+        - The flag comes from backend/data/match_release/portal.json, applied in production only, so no owner secrets are needed.
+        - Plan: [deploy_readiness](phase98/deploy_readiness.md), [release_r1](phase98/release_r1.md).
       - W9 / 98 Learning depth (end-of-round review linked to Wit Cards, spaced repetition of missed sets, report a tile)
       - W10 / 99 JEE content QA (strong-model audit, level calibration from play data, Physics/Chemistry coverage repair, Maths)
       - W11 / 100 JEE polish (low-end Android performance, sound and haptics, accessibility, onboarding)

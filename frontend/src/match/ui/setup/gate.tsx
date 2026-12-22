@@ -1,23 +1,20 @@
-// Phase 94a (REQ-9401): Match is not for students yet. Its routes open only with EXPO_PUBLIC_DEV_ROUTES=1 in a dev
-// preview (the /design-lab gate: never in a production build, where __DEV__ is false) or with the `match.enabled` flag
-// on (off by default; a stored true / "1"). Anything else is sent Home.
+// Phase 94a (REQ-9401) / Phase 95 (REQ-9502/9505/9513): who may open the Match routes (/match, /match/play, deep
+// links witcards://match?... and web /match?...). A dev preview with EXPO_PUBLIC_DEV_ROUTES=1 (the /design-lab gate:
+// never in a production build, where __DEV__ is false); otherwise ONLY the server switch features.portal[exam]
+// (src/match/state/portal - "on", or "resting" with the switch cached on, so offline practice still opens). Anything
+// else is sent Home. (The 94a stored `match.enabled` flag is gone: production reaches Match only through the server.)
 import { Redirect } from "expo-router";
-import { useEffect, useState } from "react";
 
 import { DEV_ROUTES } from "@/app/design-lab";
-import { storage } from "@/src/utils/storage";
-
-export const MATCH_FLAG_KEY = "match.enabled";
+import { usePortal } from "@/src/match/state/portal";
+import { usePrefs } from "@/src/prefs/PrefsProvider";
 
 export function useMatchGate(): "on" | "off" | "wait" {
-  const [gate, setGate] = useState<"on" | "off" | "wait">(DEV_ROUTES ? "on" : "wait");
-  useEffect(() => {
-    if (DEV_ROUTES) return;
-    let live = true;
-    void storage.getItem<string | boolean>(MATCH_FLAG_KEY, false).then((v) => { if (live) setGate(v === true || v === "1" || v === "true" ? "on" : "off"); });
-    return () => { live = false; };
-  }, []);
-  return gate;
+  const exam = usePrefs().exam === "NEET" ? "NEET" : "JEE";
+  const p = usePortal(exam);
+  if (DEV_ROUTES) return "on";
+  if (!p.ready) return "wait";
+  return p.state === "off" ? "off" : "on";
 }
 
 export function MatchGate({ children }: { children: React.ReactNode }) {
