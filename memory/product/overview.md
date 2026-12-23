@@ -270,6 +270,11 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
           - NEET: Dream, Physics, Chemistry, Botany, Zoology. No Biology anywhere.
           - The NEET Match portals will later be Physics, Chemistry, Botany and Zoology.
         - **Home background:** sky-blue water droplets in light mode for both exams, navy droplets in dark mode.
+      - **Owner art v3 (23 Dec, "design bekar hai, feedback liya"), supersedes the 22 Dec tile and bubble art where new art exists** ([requirement](phase103/requirement.md), [journeys](phase103/journeys.md)):
+        - New clear-glass tiles with red labels: Physics, Chemistry, Maths, English, LR, College (the red-label College replaces the pink one). NEET Physics, Chemistry and College use the same new tiles. Botany, Zoology and Profile keep their art until the owner sends new ones.
+        - New Stories bubbles: Physics (Atom), Chemistry (Flask), Maths (π), English, LR (Puzzle) and College/Dream (Cap). The JEE set is complete. The NEET set (Botany, Zoology and Profile tiles; Botany and Zoology bubbles) arrived the same day, so all Home art is now owner art v3.
+        - Lighter Home background. The droplets move to the sides, so the middle, behind the tiles, stays clean.
+        - On a fold or tablet, the tiles must not look pasted onto a white screen: no white squares, no empty white side areas, tiles sized and spaced for the wide screen.
       - W9 / 98 Learning depth (end-of-round review linked to Wit Cards, spaced repetition of missed sets, report a tile)
       - **Owner order (22 Dec):**
         - Finish L2 visuals.

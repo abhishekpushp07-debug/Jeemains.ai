@@ -21,7 +21,6 @@ import { useTabContentPad } from "@/src/nav/tabSpace";
 import { GlassDial, GlassStack, GlassTarget } from "@/src/objects/GlassObjects";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { RANK_TOOLS, RankToolId } from "@/src/rank/rankTools";
-import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
 // Phase 36a: the Rank cards in coloured glass (layout and words unchanged).
@@ -32,14 +31,11 @@ const ART: Record<RankToolId, (size: number) => React.ReactNode> = {
   target: (s) => <GlassTarget size={s} />,
 };
 
-// a white veil in light mode only (the text over it is the theme's), so a literal; alpha found by l2_contrast (lowest ≥ 4.5)
-const WASH = { alignSelf: "flex-start", marginHorizontal: -10, paddingHorizontal: 10, paddingVertical: 2, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.22)" } as const;
 
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const { exam } = usePrefs();
-  const { scheme } = useTheme();
   const { animate } = useMotion();
   const { stories } = useHomeConfig();
   const router = useRouter();
@@ -50,26 +46,33 @@ export default function Home() {
   const ex = exam ?? "JEE";
   const pad = useTabContentPad();
   const compact = width < 370 || height < 760;
-  const side = compact ? 18 : 20;
+  // Phase 103 (fold / tablet): from 600 px wide Home is a centred column (720; 840 on big tablets; 1000 on a wide
+  // landscape), the droplet background filling the whole screen around it. Pure arithmetic on the window size, so a
+  // fold / unfold / rotate re-lays in the same frame.
+  const wide = width >= 600;
+  const shelf = width > height && width >= 1100;
+  const colW = wide ? Math.min(width - 48, shelf ? 1000 : width >= 1000 ? 840 : 720) : width;
+  const side = wide ? 24 : compact ? 18 : 20;
+  const inner = colW - side * 2;
   const enter = (i: number) => (animate ? FadeInDown.duration(420).delay(i * 60) : undefined);
 
   return (
     <Screen testID="home-screen">
       <HomeBackdrop />
-      <View style={{ paddingTop: insets.top + 6, paddingHorizontal: side }}>
+      <View style={{ paddingTop: insets.top + 6, paddingHorizontal: side, width: colW, alignSelf: "center" }}>
         <HomeHeader compact={compact} />
       </View>
-      <Animated.ScrollView testID="home-scroll" onScroll={onScroll} scrollEventThrottle={16} onLayout={(e) => { viewH.value = e.nativeEvent.layout.height; }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: side, paddingTop: compact ? 10 : 22, paddingBottom: pad }}>
-        {/* L2: over the light droplet background the greeting gets the lightest local wash that keeps it at 4.5:1 */}
-        <Animated.View entering={enter(0)} testID="home-greeting-wash" style={scheme === "light" ? WASH : undefined}>
+      <Animated.ScrollView testID="home-scroll" onScroll={onScroll} scrollEventThrottle={16} onLayout={(e) => { viewH.value = e.nativeEvent.layout.height; }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: side, width: colW, alignSelf: "center", paddingTop: compact ? 10 : 22, paddingBottom: pad }}>
+        {/* phase 103: the lighter background's centre is clean, so the greeting needs no wash (measured ≥ 7:1 without it) */}
+        <Animated.View entering={enter(0)} testID="home-greeting-wash">
           <Greeting compact={compact} />
         </Animated.View>
         <Animated.View entering={enter(1)} style={{ marginTop: compact ? 18 : 28 }}>
-          <StoriesRow stories={stories[ex]} width={width - side * 2} bleed={side} dream />
+          <StoriesRow stories={stories[ex]} width={inner} bleed={side + (width - colW) / 2} dream />
         </Animated.View>
         <Animated.View entering={enter(2)} style={{ marginTop: compact ? 22 : 30, gap: compact ? 10 : 14 }}>
           <T testID="home-explore-label" variant="section" accessibilityRole="header">Explore</T>
-          <ExploreGrid exam={ex} compact={compact} />
+          <ExploreGrid exam={ex} compact={compact} width={inner} wideShelf={shelf} />
         </Animated.View>
         <View testID="home-big-cards" onLayout={(e) => { cardsY.value = e.nativeEvent.layout.y; }} style={{ marginTop: compact ? 22 : 30, gap: compact ? 12 : 16 }}>
           {RANK_TOOLS.map((t) => (

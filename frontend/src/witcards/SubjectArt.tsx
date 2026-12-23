@@ -90,7 +90,7 @@ export function SubjectArt({ id, width, height, radius, placeholder, style, test
 }) {
   const art = artFor(id);
   const [loaded, setLoaded] = useState(false);
-  const [grow, setGrow] = useState(1); // > 1 only on a box wider than the image itself (e.g. 430 px phones)
+  const [box, setBox] = useState<{ W: number; H: number } | null>(width !== undefined && height !== undefined ? { W: width, H: height } : null);
   const turn = useArtTurn();
   if (!art) return <>{placeholder}</>;
   const c = art.crop;
@@ -98,14 +98,21 @@ export function SubjectArt({ id, width, height, radius, placeholder, style, test
   // the crop box: as tall as the box (or as wide, when the box is narrower than the crop's shape), centred
   const tall = !sized || width / height >= c.w / c.h;
   // a box wider than the whole image at this height would show a sliver of tile at each side: grow the art just enough
-  // to cover it (the glass tile stays whole; its margins shrink a little). One measurement; re-renders only if it changes.
-  const fit = (W: number, H: number) => { const k = Math.max(1, Math.round((W * c.h) / H * 1000) / 1000); if (k !== grow) setGrow(k); };
-  const onLayout = (e: LayoutChangeEvent) => fit(e.nativeEvent.layout.width, e.nativeEvent.layout.height);
+  // to cover it. One measurement; re-renders only if the box changes.
+  const grow = box ? Math.max(1, Math.round((box.W * c.h) / box.H * 1000) / 1000) : 1;
+  // phase 103: the crop is the glass slab itself, clipped with the slab's own corner radius (c.r × its width)
+  const cropW = box ? (box.W / box.H >= c.w / c.h ? (box.H * c.w) / c.h : box.W) * grow : 0;
+  // a box already the crop's shape (Home's tiles) is itself the rounded clip: no second clip inside it (cheaper to scroll)
+  const own = !box || Math.abs(box.W / box.H - c.w / c.h) > 0.01;
+  const onLayout = (e: LayoutChangeEvent) => {
+    const { width: W, height: H } = e.nativeEvent.layout;
+    if (!box || Math.abs(box.W - W) > 0.5 || Math.abs(box.H - H) > 0.5) setBox({ W, H });
+  };
   return (
     <View testID={testID} accessible={false} importantForAccessibility="no-hide-descendants" onLayout={onLayout}
       style={[styles.box, { borderRadius: radius }, sized ? { width, height } : styles.fill, style]}>
       {!loaded ? placeholder : null}
-      {defer || !turn ? null : <View pointerEvents="none" style={[styles.crop, tall ? { height: "100%" } : { width: "100%" }, { aspectRatio: c.w / c.h }, grow > 1 ? { transform: [{ scale: grow }] } : null]}>
+      {defer || !turn ? null : <View pointerEvents="none" style={[styles.crop, tall ? { height: "100%" } : { width: "100%" }, { aspectRatio: c.w / c.h }, own ? { overflow: "hidden", borderRadius: c.r * cropW / grow } : null, grow > 1 ? { transform: [{ scale: grow }] } : null]}>
         <Image testID={testID ? `${testID}-image` : undefined} source={{ uri: art.uri }} cachePolicy="memory-disk" recyclingKey={id}
           transition={120} contentFit="fill" allowDownscaling onLoad={() => setLoaded(true)}
           style={{ position: "absolute", width: `${100 / c.w}%`, height: `${100 / c.h}%`, left: `${(-100 * c.x) / c.w}%`, top: `${(-100 * c.y) / c.h}%` }} />
@@ -117,5 +124,5 @@ export function SubjectArt({ id, width, height, radius, placeholder, style, test
 const styles = StyleSheet.create({
   box: { overflow: "hidden", alignItems: "center", justifyContent: "center" },
   fill: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
-  crop: { overflow: "visible" },
+  crop: {},
 });

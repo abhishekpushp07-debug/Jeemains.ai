@@ -14,7 +14,7 @@ import type { Exam } from "@/src/prefs/PrefsProvider";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { SubjectArt, prefetchHome, useAfterFirstPaint } from "@/src/witcards/SubjectArt";
-import type { ArtId } from "@/src/witcards/subjectArt";
+import { TILE_ASPECT, type ArtId } from "@/src/witcards/subjectArt";
 
 // Pocket L2 (owner's final layout): 6 tiles per exam, 2 columns × 3 rows, in this order, each the owner's logo.
 // NEET has no Biology tile: Botany and Zoology open Biology focused on that group. English and LR have no Wit Cards yet:
@@ -39,22 +39,39 @@ const TILES: Record<Exam, TileData[]> = {
   ],
 };
 
-export function ExploreGrid({ exam, compact }: { exam: Exam; compact: boolean }) {
+/** Phase 103 (wide screens): each tile is the owner's glass slab at its own shape (TILE_ASPECT), size-capped, the grid
+ *  centred with even gaps. Phones: 2 columns. Fold-open / tablet portrait / small landscape: 3 columns (2 rows). A wide
+ *  landscape screen (≥ 1100 px): one shelf of 6. Pure arithmetic on the width Home passes in, so a fold / unfold / rotate
+ *  re-lays in the same frame (no measuring pass). The order is the same row by row. */
+export function gridLayout(avail: number, wideShelf: boolean): { cols: number; gap: number; w: number; h: number } {
+  const cols = avail < 560 ? 2 : wideShelf ? 6 : 3;
+  const gap = cols === 2 ? 12 : cols === 3 ? 20 : 18;
+  const cap = cols === 2 ? 190 : cols === 3 ? (avail >= 760 ? 228 : 208) : 160;
+  const w = Math.floor(Math.min(cap, (avail - gap * (cols - 1)) / cols));
+  return { cols, gap, w, h: Math.round(w / TILE_ASPECT) };
+}
+
+export function ExploreGrid({ exam, compact, width, wideShelf = false }: { exam: Exam; compact: boolean; width: number; wideShelf?: boolean }) {
   const tiles = TILES[exam];
-  const rows = [tiles.slice(0, 2), tiles.slice(2, 4), tiles.slice(4, 6)];
-  // The owner's art is 0.15–1 MB per image: it starts only once Home has painted (with the still tiles) and gone idle, so
-  // it never competes with first paint; the same moment warms this exam's Home set into the memory-disk cache.
+  const L = gridLayout(width, wideShelf);
+  const rows: TileData[][] = [];
+  for (let i = 0; i < tiles.length; i += L.cols) rows.push(tiles.slice(i, i + L.cols));
+  // The owner's art starts only once Home has painted (with the still tiles) and gone idle, so it never competes with
+  // first paint; the same moment warms this exam's Home set into the memory-disk cache.
   const art = useAfterFirstPaint();
   const { animate } = useMotion();
   useEffect(() => { if (art) prefetchHome(exam); }, [art, exam]);
   return (
-    <View testID="home-explore-grid" style={[styles.grid, { gap: compact ? 10 : 12 }]}>
+    <View testID="home-explore-grid" style={[styles.grid, { gap: L.gap }]}>
       {rows.map((row, r) => (
-        // the third row (measured: the 2 extra tiles cost first paint ~60–100 ms at 4× CPU) mounts just after first paint,
-        // in a slot already its size (nothing below moves), with a short fade inside Home's own staggered entrance
-        <View key={r} style={[styles.row, { gap: compact ? 10 : 12 }, r === 2 && { minHeight: compact ? 122 : 136 }]}>
-          {r < 2 || art ? row.map((t, i) => r < 2 ? <Tile key={t.id} t={t} compact={compact} index={r * 2 + i} art={art} />
-            : <Animated.View key={t.id} entering={animate ? FadeIn.duration(200) : undefined} style={styles.cell}><Tile t={t} compact={compact} index={r * 2 + i} art={art} /></Animated.View>) : null}
+        // tiles 5 and 6 (measured: the 2 extra tiles cost first paint ~60–100 ms at 4× CPU) mount just after first paint,
+        // in a slot already their size (nothing moves), with a short fade inside Home's own staggered entrance
+        <View key={r} style={[styles.row, { gap: L.gap }]}>
+          {row.map((t, i) => {
+            const k = r * L.cols + i;
+            return k < 4 ? <Tile key={t.id} t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} />
+              : <View key={t.id} style={{ width: L.w, height: L.h }}>{art ? <Animated.View entering={animate ? FadeIn.duration(200) : undefined}><Tile t={t} compact={compact} index={k} art={art} w={L.w} h={L.h} /></Animated.View> : null}</View>;
+          })}
         </View>
       ))}
     </View>
@@ -77,8 +94,9 @@ function DeckSlot({ id, lift, still, index, dark, pressed }: { id: string; lift:
   return on || pressed ? <DeckPeek id={id} lift={lift} still={still} /> : null;
 }
 
-/** One tile: the approved glass tile, with its deck of cards behind (Phase 26 deck folder). */
-function Tile({ t, compact, index, art }: { t: TileData; compact: boolean; index: number; art: boolean }) {
+/** One tile: the owner's glass slab (phase 103: cropped to the slab, clipped with its own corner radius, a very soft
+ *  shadow under it so it floats), with its deck of cards behind (Phase 26 deck folder). */
+function Tile({ t, compact, index, art, w, h }: { t: TileData; compact: boolean; index: number; art: boolean; w: number; h: number }) {
   const router = useRouter();
   const { colors, scheme } = useTheme();
   const note = useNote();
@@ -88,24 +106,26 @@ function Tile({ t, compact, index, art }: { t: TileData; compact: boolean; index
   const lift = useSharedValue(0);
   const spring = { damping: 15, stiffness: 260, mass: 0.7 }; // settles in about 250 ms
   const [pressed, setPressed] = useState(false);
+  const r = Math.round(w * 0.105); // the slab's own corner (subjectArt.ts)
   const face = <Face t={t} compact={compact} />;
   return (
-    <View style={styles.cell}>
+    <View style={{ width: w, height: h }}>
       <PressScale testID={`home-tile-${t.id}`} accessibilityRole="button" accessibilityLabel={t.soon ? `${t.title} Wit Cards, coming soon` : `${t.title}. ${t.line}`}
+        style={{ borderRadius: r }}
         onPressIn={() => { if (moves) { if (!pressed) setPressed(true); lift.set(withSpring(1, spring)); } }}
         onPressOut={() => { if (moves) lift.set(withSpring(0, spring)); }}
         onPress={() => (moves ? setTimeout(go, 160) : go())}>
         <DeckSlot id={t.id} lift={lift} still={!moves} index={index} dark={scheme === "dark"} pressed={pressed} />
-        <GlassCard blush radius={22} style={[styles.tile, compact && styles.tileCompact]}>
-          {/* Pocket L1: the owner's logo fills the tile (it carries the name itself); the orb tile is its placeholder */}
-          {/* the whole glass tile, centred and fitted by height with an even margin, its own glow either side (NEET's
-              tiles all 2×2 now); the name and line stay in the accessibility label, never over the art */}
-          <SubjectArt testID={`home-tile-${t.id}-art`} id={t.id} radius={22} defer={!art}
-            placeholder={<View style={[StyleSheet.absoluteFill, styles.ph, compact && styles.phCompact]}>{face}</View>} />
-          {t.soon ? <View testID={`home-tile-${t.id}-soon`} pointerEvents="none" style={[styles.soon, { backgroundColor: colors.barFillStill, borderColor: colors.hairline }]}>
+        <View testID={`home-tile-${t.id}-card`} style={[styles.card, { width: w, height: h, borderRadius: r, boxShadow: `0 10px 22px -12px ${colors.shadow}` }]}>
+          {/* the owner's slab fills the card (it carries the name itself); a plain glass card with the name is its
+              placeholder until it loads, and the tile itself offline; the name stays in the accessibility label */}
+          <SubjectArt testID={`home-tile-${t.id}-art`} id={t.id} radius={r} defer={!art}
+            placeholder={<GlassCard blush radius={r} style={StyleSheet.absoluteFill}><View style={[styles.ph, compact && styles.phCompact]}>{face}</View></GlassCard>} />
+          {/* Soon sits in the slab's top-right corner, clear of the printed name at the bottom */}
+          {t.soon ? <View testID={`home-tile-${t.id}-soon`} pointerEvents="none" style={[styles.soon, { top: Math.round(r * 0.55), right: Math.round(r * 0.55), backgroundColor: colors.barFillStill, borderColor: colors.hairline }]}>
             <T variant="caption" tone="secondary" style={styles.soonText}>Soon</T>
           </View> : null}
-        </GlassCard>
+        </View>
       </PressScale>
     </View>
   );
@@ -123,14 +143,12 @@ function Face({ t, compact }: { t: TileData; compact: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  grid: {},
+  grid: { alignSelf: "center" },
   row: { flexDirection: "row" },
-  cell: { flex: 1 },
-  tile: { height: 136 },
-  tileCompact: { height: 122 },
-  ph: { padding: 16, justifyContent: "flex-end" },
+  card: {},
+  ph: { flex: 1, padding: 16, justifyContent: "flex-end" },
   phCompact: { padding: 14 },
-  soon: { position: "absolute", top: 7, right: 7, height: 18, paddingHorizontal: 7, borderRadius: 9, borderWidth: 1, justifyContent: "center" },
+  soon: { position: "absolute", height: 18, paddingHorizontal: 7, borderRadius: 9, borderWidth: 1, justifyContent: "center" },
   soonText: { fontSize: 10, lineHeight: 12, letterSpacing: 0.4 },
   top: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" },
   words: { gap: 3 },

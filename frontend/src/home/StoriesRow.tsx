@@ -35,7 +35,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   const running = useIsFocused(); // the boundaries turn only while Home is on screen
   useStoriesHome(stories, scheme === "dark" ? "navy" : "light");
   useStoriesTick();
-  const col = width / 4; // the approved ring size; the fifth ring peeks in from the right
+  const col = Math.min(width / 4, 104); // the approved ring size; the fifth ring peeks in from the right (phase 103: capped, so a fold / tablet keeps the phone's spacing)
   const ring = Math.min(70, Math.floor(col - 10));
   const portal = usePortal("JEE"); // Phase 95: while the server switch is on for JEE, JEE's subject rings are Match portals
   const jee = (usePrefs().exam ?? "JEE") === "JEE";
@@ -52,7 +52,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
       horizontal
       showsHorizontalScrollIndicator={false}
       style={[styles.row, { marginHorizontal: -bleed }]}
-      contentContainerStyle={{ paddingHorizontal: bleed - 2 }}
+      contentContainerStyle={{ paddingHorizontal: bleed - 2, paddingTop: 7 }} /* phase 103: room for the corner Soon tag */
     >
       {dream ? <DreamRing col={col} ring={ring} running={running} slot={{ i: 0, n }} /> : null}
       {portals ? <MatchPortals portal={portal} col={col} ring={ring} running={running} lead={lead} n={n} /> : stories.map((s, k) => {
@@ -158,7 +158,8 @@ const styles = StyleSheet.create({
   glint: { position: "absolute", width: 9, height: 5, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.9)", transform: [{ rotate: "-32deg" }] },
   cls: { fontSize: 13, lineHeight: 16 },
   label: { textAlign: "center", height: 32, lineHeight: 16 },
-  tagWrap: { position: "absolute", left: 0, right: 0, bottom: -7, alignItems: "center" },
+  // phase 103: the corner of the ring (top right), clear of the bubble's name pill at the bottom
+  tagWrap: { position: "absolute", top: -7, right: -12 },
   tag: { height: 17, paddingHorizontal: 7, borderRadius: radius.pill, borderWidth: 1, justifyContent: "center" },
   tagText: { fontSize: 10, lineHeight: 12, letterSpacing: 0.4 },
 });
